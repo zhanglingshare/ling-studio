@@ -58,10 +58,11 @@ jobs:
           git config user.email "sense@users.noreply.github.com"
           CHANGED=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))")
           LAST=$(git log -1 --format=%ct); NOW=$(date +%s); AGE=$(( (NOW-LAST)/3600 ))
-          echo "变化 $CHANGED 项 · 上次提交 ${AGE}h 前"
-          if [ "$CHANGED" -gt 0 ]; then
+          VIS=$(git status --porcelain vision.json shots/ | wc -l)
+          echo "提交变化 $CHANGED 项 · 视觉快照变动 $VIS 项 · 上次提交 ${AGE}h 前"
+          if [ "$CHANGED" -gt 0 ] || [ "$VIS" -gt 0 ]; then
             git add data.js observations.json changes.json snapshots/latest.json
-            git commit -m "sense: ${CHANGED} 项变化 · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "sense: ${CHANGED} 项提交变化 / ${VIS} 项视觉变动 · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push
           elif [ "$AGE" -ge 12 ]; then
             git add data.js observations.json analyses.json vision.json ark_usage.json changes.json snapshots/latest.json shots/vision_*.png
