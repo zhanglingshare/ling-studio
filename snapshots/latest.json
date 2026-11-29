@@ -1,5 +1,5 @@
 {
-  "taken_at": "2026-11-29T18:17:32+08:00",
+  "taken_at": "2026-11-29T18:21:42+08:00",
   "projects": {
     "region": {
       "status": "parent"
@@ -312,10 +312,10 @@
       "status": "ok",
       "repo": "ling-studio",
       "path": null,
-      "commits_30d": 19,
-      "last_sha": "49440e1",
-      "last_date": "2026-11-29 18:05",
-      "last_msg": "改用 V0.6 为界面基准：补齐 11 个县区、接入真实观测、机房换真实离线结果、合成语音汇报（V0.2 留存为备份）"
+      "commits_30d": 21,
+      "last_sha": "ced9815",
+      "last_date": "2026-11-29 18:21",
+      "last_msg": "全仓库观测：24 个仓库全部纳入（含私有/存档/工作台自身），私有仓库用 OBS_TOKEN 读取；不评判真假，只反映变化"
     }
   }
 }

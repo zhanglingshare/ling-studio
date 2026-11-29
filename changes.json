@@ -1,7 +1,26 @@
 {
-  "generated_at": "2026-11-29T18:17:32+08:00",
-  "changed": [],
-  "first_run_baseline": [
-    "nosurvey"
-  ]
+  "generated_at": "2026-11-29T18:21:42+08:00",
+  "changed": [
+    {
+      "project_id": "studio",
+      "repo": "ling-studio",
+      "path": null,
+      "prev_sha": "49440e1",
+      "last_sha": "ced9815",
+      "new_commits": [
+        {
+          "date": "11-29 18:21",
+          "sha": "ced9815",
+          "msg": "全仓库观测：24 个仓库全部纳入（含私有/存档/工作台自身），私有仓库用 OBS_TOKEN 读取；不评判真假，只反映变化"
+        },
+        {
+          "date": "11-29 18:19",
+          "sha": "db66feb",
+          "msg": "全仓库纳入：24 个仓库全观测（含私有与自指），只看变化，不判真假；补第5项目组"
+        }
+      ],
+      "first_run": false
+    }
+  ],
+  "first_run_baseline": []
 }
