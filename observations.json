@@ -269,15 +269,6 @@
       "evidence_ref": "github.com/zhanglingshare/huizhou-radar/commit/d0514d9"
     },
     {
-      "project_id": "windtunnel",
-      "metric": "commit",
-      "source": "github-read-only",
-      "observed_at": "2026-11-30T01:46:00+08:00",
-      "simulated": false,
-      "value": "最近提交 21 天前 · 近30天 1 次",
-      "evidence_ref": "github.com/zhanglingshare/decision-windtunnel/commit/d609e06"
-    },
-    {
       "project_id": "boluo-internal",
       "metric": "commit",
       "source": "github-read-only",
@@ -285,15 +276,6 @@
       "simulated": false,
       "value": "最近提交 10 天前 · 近30天 108 次",
       "evidence_ref": "github.com/zhanglingshare/boluo-internal/commit/4689a62"
-    },
-    {
-      "project_id": "huicheng-archive",
-      "metric": "commit",
-      "source": "github-read-only",
-      "observed_at": "2026-11-30T01:46:00+08:00",
-      "simulated": false,
-      "value": "最近提交 21 天前 · 近30天 92 次",
-      "evidence_ref": "github.com/zhanglingshare/huicheng-simulator-archive/commit/252b5ab"
     },
     {
       "project_id": "nosurvey",
