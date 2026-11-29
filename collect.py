@@ -21,6 +21,15 @@ FULL = "--full" in sys.argv
 # id → (repo, 子路径|None, 路径状态)
 # 路径状态: ok=已在 contents API 核对存在; unconfirmed=仓库在但目录对不上; none=主项目无独立仓库
 from registry import OWNER, REG, YUTAI, NO_CHANGE
+# Public dashboard only consumes verified public repositories.
+if os.environ.get("LING_PUBLIC_ONLY") == "1":
+    disc = json.load(open(os.path.join(HERE, "discovery.json"), encoding="utf-8"))
+    allowed = {r["full_name"].split("/")[-1] for r in disc["repos"] if not r.get("private")}
+    if not allowed:
+        raise RuntimeError("No public repositories verified")
+    REG = {k: v for k, v in REG.items() if not v[0] or v[0] in allowed}
+else:
+    allowed = None
 def gh(path):
     p = subprocess.run(["gh", "api", path], capture_output=True, text=True)
     if p.returncode != 0:
@@ -203,6 +212,8 @@ except Exception as e:
     print("读取旧事件失败：", e)
 _by_id = {e.get("event_id"): e for e in events}
 for e in _prev_ev:
+    if allowed is not None and e.get("project_id") not in REG and e.get("project_id") not in {"repo:"+n for n in allowed} and e.get("project_id") not in {"auto:"+n for n in allowed}:
+        continue
     if e.get("event_id") and e["event_id"] not in _by_id:
         _by_id[e["event_id"]] = e
 events = sorted(_by_id.values(), key=lambda e: e.get("observed_at", ""), reverse=True)[:200]
@@ -210,7 +221,7 @@ print(f"事件 {len(events)} 条（其中变化 {len([e for e in events if e['ty
 
 # ===== 全仓库清点：不区分真项目/模拟项目，只看有没有变化 =====
 mapped = {v[0]: pid for pid, v in REG.items() if v[0]}
-all_repos = gh("user/repos?per_page=100&sort=pushed&direction=desc") or []
+all_repos = ([{"name": n, "private": False} for n in sorted(allowed)] if allowed is not None else (gh("user/repos?per_page=100&sort=pushed&direction=desc") or []))
 repo_rows, discovered = [], []
 for r in all_repos:
     name = r.get("name"); priv = bool(r.get("private"))
@@ -274,6 +285,17 @@ for ch in changes:
         'observed_at': NOW.isoformat(timespec='seconds'), 'source': 'github-read-only',
         'simulated': False, 'message': '新发现仓库代码变化：{}'.format(repo_name),
         'evidence_ref': 'github.com/{}/commit/{}'.format(repo_name, after), 'change': chg})
+# Merge branch discovery into the same canonical event packet.
+if allowed is not None:
+    try:
+        branch_events = json.load(open(os.path.join(HERE, "events.json"), encoding="utf-8")).get("events", [])
+        by_id = {e["event_id"]: e for e in events}
+        for e in branch_events:
+            if e.get("repo") in {OWNER + "/" + n for n in allowed} and e.get("event_id"):
+                by_id.setdefault(e["event_id"], e)
+        events = list(by_id.values())
+    except (OSError, ValueError, KeyError):
+        pass
 events.sort(key=lambda e: e.get('observed_at', ''), reverse=True)
 events = events[:200]
 
@@ -307,7 +329,12 @@ payload = {"observations": records, "snapshot": snapshot, "heartbeat": heartbeat
 # 保留上一次的认知/视觉结果（由 analyze.py / vision.py 单独更新）
 for kk in ("analysis", "vision", "usage_today"):
     if kk in prev_obj:
-        payload[kk] = prev_obj[kk]
+        if allowed is not None and kk in ("analysis", "vision"):
+            old = prev_obj[kk]
+            if isinstance(old, dict):
+                payload[kk] = {**old, "items": [x for x in old.get("items", []) if x.get("repo") in allowed]}
+        else:
+            payload[kk] = prev_obj[kk]
 with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as f:
     f.write("window.LING_DATA=" + json.dumps(payload, ensure_ascii=False) + ";\n")
 
