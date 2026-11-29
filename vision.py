@@ -113,7 +113,13 @@ def main():
             prev = {}
     results = []
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/local/bin/chromium", args=["--no-sandbox"])
+        exe = os.environ.get("CHROME_PATH")
+        if not exe:
+            for c in ("/usr/local/bin/chromium", "/opt/browser/chrome"):
+                if os.path.exists(c):
+                    exe = c
+                    break
+        b = p.chromium.launch(**({"executable_path": exe} if exe else {}), args=["--no-sandbox"])
         for pid, repo in TARGETS:
             if only and pid not in only:
                 if pid in prev:
