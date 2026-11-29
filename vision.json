@@ -1,0 +1,273 @@
+{
+  "schema": "ling-studio.vision.v1",
+  "generated_at": "2026-11-29 15:08",
+  "note": "HTTP 状态是事实；模型判断是意见，需人核。",
+  "items": [
+    {
+      "project_id": "boluo",
+      "repo": "boluo-simulator",
+      "url": "https://zhanglingshare.github.io/boluo-simulator/",
+      "checked_at": "2026-11-29 15:01",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "shot": "shots/vision_boluo.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "右下角标注200MW、欣旺达储能并网的卡片下半部分被“INPUT - TEST - OUTPUT”标签遮挡"
+        ],
+        "purpose": "能看出这是面向博罗的产业决策模拟器，通过风洞式的经济指标流展示，提供不同维度的博罗经济运行分析、产业决策推演入口",
+        "look": "凌哥需要亲自查看，重点确认右下角被遮挡的储能并网指标卡片的层级是否符合设计预期，以及首屏三个功能入口的交互逻辑是否正常",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1482,
+        "completion_tokens": 2290,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "huicheng",
+      "repo": "huicheng-simulator",
+      "url": "https://zhanglingshare.github.io/huicheng-simulator/",
+      "checked_at": "2026-11-29 15:01",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "shot": "shots/vision_huicheng.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "页面左侧边缘的多个数据指标标签被左边界裁切，仅露出部分文字内容",
+          "首屏右侧中部存在大面积无内容空白区域，标注的“风洞输出·READOUT”区域无对应展示内容",
+          "左下角的“1/17·目录”悬浮控件被页面下边缘裁切，显示不完整"
+        ],
+        "purpose": "能看出这是产业决策模拟器，用于模拟产业运行、开展压力测试选择、预判产业潜在缺口",
+        "look": "凌哥需要亲自看，重点排查左侧数据模块的横向布局裁切问题、右侧风洞输出区域的内容加载缺失问题、悬浮目录控件的位置适配问题",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1482,
+        "completion_tokens": 885,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "huidong",
+      "repo": "huidong-simulator",
+      "url": "https://zhanglingshare.github.io/huidong-simulator/",
+      "checked_at": "2026-11-29 15:08",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "shot": "shots/vision_huidong.png",
+      "result": {
+        "renders": "yes",
+        "faults": [],
+        "purpose": "这是惠东滨海台风情景模拟分析页面，用于模拟台风多停留一天对当地旅游停业损失、GDP及滨海客流恢复的影响。",
+        "look": "可看可不看，首屏已完整展示台风情景模拟的核心数据与功能入口，无明显异常",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 75,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "lilin",
+      "repo": "lilin-decision-simulator",
+      "url": "https://zhanglingshare.github.io/lilin-decision-simulator/",
+      "checked_at": "2026-11-29 15:01",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "shot": "shots/vision_lilin.png",
+      "result": {
+        "renders": "yes",
+        "faults": [],
+        "purpose": "首屏可看出这是服务于沥林镇“十五五”北拓南融规划，围绕“三线三桥”开展镇域发展决策推演的可视化工具，推演逻辑为先预判、再测算、再对照参照方案",
+        "look": "凌哥应当亲自查看，重点核对环形布局内农业、产业、配套节点的分类与关联连线是否匹配沥林本地实际，确认右上角锁定的低经济主导决策码参数是否符合推演预设",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1482,
+        "completion_tokens": 2183,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "hainan",
+      "repo": "hainan-simulator",
+      "url": "https://zhanglingshare.github.io/hainan-simulator/",
+      "checked_at": "2026-11-29 15:08",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "shot": "shots/vision_hainan.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "左侧海南岛网络区域仅中心海南节点清晰，其余外围节点（新加坡、鹿特丹等）文字与节点几乎隐没在深色背景中，辨识度极低",
+          "左侧网络区域存在大面积深色空白，无有效可视化内容",
+          "左右两个网络面板的视觉呈现完整度差异极大，左侧几乎无有效展示内容"
+        ],
+        "purpose": "首屏可看出该项目是对比展示2005-2035年海南与新加坡两地港口航运伙伴关系网络的结构演变情况",
+        "look": "凌哥需要亲自看，重点排查左侧海南岛网络区域的节点、文字显示异常问题，确认是否为渲染故障或设计缺陷",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 148,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "zhongkai",
+      "repo": "zhongkai-simulator",
+      "url": "https://zhanglingshare.github.io/zhongkai-simulator/",
+      "checked_at": "2026-11-29 15:01",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "shot": "shots/vision_zhongkai.png",
+      "result": {
+        "renders": "yes",
+        "faults": [],
+        "purpose": "首屏可看出这是面向仲恺区域的产业决策模拟推演平台，用于展示区域近期产业动态、模拟不同产业变动情景下的产业网络变化，提供大众故事化、专业全息版两类体验入口",
+        "look": "凌哥需要亲自查看，重点确认三个核心体验入口的跳转有效性、侧边栏导航选中态与当前页面的匹配度、首屏免责声明的展示清晰度",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1482,
+        "completion_tokens": 1944,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "math",
+      "repo": "grade7-math-visualized",
+      "url": "https://zhanglingshare.github.io/grade7-math-visualized/",
+      "checked_at": "2026-11-29 15:08",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "shot": "shots/vision_math.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "左侧章节目录中“旧版1组：基础+运算（跨现行第一、二章）”的末尾文字“二章）”被截断，仅显示部分字符",
+          "数轴上的绿色圆点位置标注为2，但下方说明文字称从-2向右跳5格落到3，二者位置存在矛盾"
+        ],
+        "purpose": "这是一款面向初一学生的数学可视化教学工具，通过数轴拖拽、动态演示的方式讲解有理数运算原理，替代死记硬背口诀的学习模式",
+        "look": "建议亲自查看，重点确认数轴演示的位置标注逻辑是否正确，以及左侧目录文字截断的问题是否为布局异常",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 149,
+        "cost": "unknown"
+      },
+      "pageerrors": [
+        "G is not defined"
+      ]
+    },
+    {
+      "project_id": "industry",
+      "repo": "yutai-demo",
+      "url": "https://zhanglingshare.github.io/yutai-demo/",
+      "checked_at": "2026-11-29 15:08",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "shot": "shots/vision_industry.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "右上角“演示环境”文字颜色过浅，辨识度极低",
+          "第二张卡片左侧“3件事”区域与右侧内容的间距偏窄，布局略显局促",
+          "第三张卡片右侧的“11个版本”“7项对照”文字与“打开清单”按钮间距较近，视觉上略显拥挤"
+        ],
+        "purpose": "首屏可看出这是宇泰智能数据中心的演示入口，面向三类不同需求的用户提供对应内容入口，用于展示该数据中心的相关能力、待决策事项及版本评估清单",
+        "look": "凌哥可以亲自看，重点确认三类用户入口的内容匹配度、演示环境标识的辨识度，以及卡片布局的间距合理性",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 158,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "civilization",
+      "repo": "life-simulator",
+      "url": "https://zhanglingshare.github.io/life-simulator/",
+      "checked_at": "2026-11-29 15:08",
+      "kind": "vision",
+      "simulated": false,
+      "http": 503,
+      "shot": "shots/vision_civilization.png",
+      "result": {
+        "renders": "no",
+        "faults": [
+          "页面几乎全为空白，仅左上角有一行控制台式报错文字",
+          "无任何正常页面元素（标题、内容、布局）渲染",
+          "存在大面积空白区域"
+        ],
+        "purpose": "看不出",
+        "look": "该报错为上游连接超时类错误，需亲自查看，重点确认后端服务连通性、代理配置是否正常",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 80,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "father-son",
+      "repo": "parent-vent-observatory",
+      "url": "https://zhanglingshare.github.io/parent-vent-observatory/",
+      "checked_at": "2026-11-29 15:08",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "shot": "shots/vision_father-son.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "底部近7天废话浓度趋势图表仅显示了部分纵轴刻度与折线片段，未完整展示全部7天的趋势内容",
+          "底部不同时段的废话浓度模块仅展示了早晨、放学后两个时段的浓度数据，其余时段内容未在首屏完整呈现"
+        ],
+        "purpose": "该项目是家长废话观测站，可通过语音转写、录音上传等方式统计分析家长日常表达中的无效废话，测算废话浓度、分类统计废话类型并给出优化建议",
+        "look": "需要亲自查看底部未完整展示的近7天废话浓度趋势全图、不同时段废话浓度的完整统计内容，确认首屏被截断的模块是否存在渲染异常",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 155,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    }
+  ]
+}

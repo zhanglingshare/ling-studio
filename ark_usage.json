@@ -4,6 +4,16 @@
       "calls": 4,
       "prompt_tokens": 1699,
       "completion_tokens": 3043
+    },
+    "doubao-seed-2-1-lite-260915": {
+      "calls": 10,
+      "prompt_tokens": 14814,
+      "completion_tokens": 8067
+    },
+    "deepseek-v4-1-flash-261017": {
+      "calls": 5,
+      "prompt_tokens": 3595,
+      "completion_tokens": 3000
     }
   }
 }
