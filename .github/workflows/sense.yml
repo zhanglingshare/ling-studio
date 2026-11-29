@@ -22,6 +22,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 collect.py
+      - name: 认知层（仅有真实变化时调用豆包；免费额度按模型/天轮转）
+        env:
+          ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
+        run: |
+          CHANGED=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))")
+          if [ "$CHANGED" -gt 0 ]; then
+            python3 analyze.py
+          else
+            echo "无变化 → 不调用模型（省钱且不产生无意义分析）"
+          fi
       - name: 快照有变化才提交
         run: |
           git config user.name "ling-sense"
@@ -34,7 +44,7 @@ jobs:
             git commit -m "sense: ${CHANGED} 项变化 · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push
           elif [ "$AGE" -ge 12 ]; then
-            git add data.js observations.json changes.json snapshots/latest.json
+            git add data.js observations.json analyses.json ark_usage.json changes.json snapshots/latest.json
             git commit -m "sense: 心跳刷新（无变化）· $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push
           else

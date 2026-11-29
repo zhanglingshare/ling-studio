@@ -94,7 +94,7 @@ if not FULL and os.path.exists(prev_path):
     except Exception:
         prev = {}
 
-records, changes, snapshot = [], [], {}
+records, changes, snapshot, recent_map = [], [], {}, {}
 reach = {}   # 仓库可达性：ok / fail（gh 调用失败或 404）
 for r in sorted({v[0] for v in REG.values() if v[0]}):
     reach[r] = "ok" if gh(f"repos/{OWNER}/{r}") is not None else "fail"
@@ -117,6 +117,7 @@ for pid, (repo, sub, pst) in REG.items():
     cs = commits(repo, sub)
     last = cs[0] if cs else None
     prev_sha = prev.get(pid, {}).get("last_sha")
+    recent_map[pid] = [{"ts": int(d.timestamp()), "date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m[:80]} for d, s_, m in cs[:5]]
     snap = {"status": "ok", "repo": repo, "path": sub,
             "commits_30d": len(cs),
             "last_sha": last[1] if last else None,
@@ -160,7 +161,7 @@ with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as f:
                  "failed": [k for k, v in reach.items() if v != "ok"],
                  "unconfirmed": [k for k, v in snapshot.items() if v.get("status") == "unconfirmed"],
                  "unreachable": [k for k, v in snapshot.items() if v.get("status") == "unreachable"]}
-    f.write("window.LING_DATA=" + json.dumps({"observations": records, "snapshot": snapshot, "heartbeat": heartbeat,
+    f.write("window.LING_DATA=" + json.dumps({"observations": records, "snapshot": snapshot, "heartbeat": heartbeat, "recent": recent_map,
             "generated_at": NOW.strftime("%Y-%m-%d %H:%M")}, ensure_ascii=False) + ";\n")
 
 print(f"观测 {len(records)} 条 · 变化 {len([c for c in changes if not c['first_run']])} 项 · 首轮基线 {len([c for c in changes if c['first_run']])} 项")
