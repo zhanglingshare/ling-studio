@@ -99,11 +99,11 @@ def main():
         if not sha or not re.fullmatch(r"[0-9a-f]{7,40}",sha) or (repo,sha) in seen:
             continue
         seen.add((repo,sha))
-        p=subprocess.run(["gh","api",f"repos/zhanglingshare/{repo}/commits/{sha}/status"],
-                         capture_output=True,text=True,timeout=25)
         try:
+            p=subprocess.run(["gh","api",f"repos/zhanglingshare/{repo}/commits/{sha}/status"],
+                             capture_output=True,text=True,timeout=25)
             d=json.loads(p.stdout) if p.returncode==0 else {}
-        except ValueError:
+        except (ValueError, OSError, subprocess.TimeoutExpired):
             d={}
         status=d.get("state") if d.get("total_count",0)>0 else "unknown"
         checks.append({"repo":repo,"sha":sha,"commit_status":status,"checks_count":d.get("total_count",0),
