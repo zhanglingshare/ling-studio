@@ -23,11 +23,16 @@ FULL = "--full" in sys.argv
 # 路径状态: ok=已在 contents API 核对存在; unconfirmed=仓库在但目录对不上; none=主项目无独立仓库
 REG = {
     "region":      (None, None, "none"),
-    "boluo":       ("boluo-simulator", None, "ok"),
+    "huizhou":     ("huizhou-simulator", None, "ok"),
     "huicheng":    ("huicheng-simulator", None, "ok"),
-    "zhongkai":    ("zhongkai-simulator", None, "ok"),
+    "huiyang":     ("huiyang-simulator", None, "ok"),
     "huidong":     ("huidong-simulator", None, "ok"),
+    "boluo":       ("boluo-simulator", None, "ok"),
+    "longmen":     ("longmen-simulator", None, "ok"),
+    "zhongkai":    ("zhongkai-simulator", None, "ok"),
+    "dayawan":     ("dayawan-industrial-sandbox", None, "ok"),
     "lilin":       ("lilin-decision-simulator", None, "ok"),
+    "newzk":       ("newzk-simulator", None, "ok"),
     "hainan":      ("hainan-simulator", None, "ok"),
     "math":        ("grade7-math-visualized", None, "ok"),
     "ch1":         ("grade7-math-visualized", "ct1128-chapter1/", "ok"),

@@ -1,17 +1,17 @@
 {
-  "taken_at": "2026-11-29T15:26:55+08:00",
+  "taken_at": "2026-11-29T16:46:30+08:00",
   "projects": {
     "region": {
       "status": "parent"
     },
-    "boluo": {
+    "huizhou": {
       "status": "ok",
-      "repo": "boluo-simulator",
+      "repo": "huizhou-simulator",
       "path": null,
-      "commits_30d": 300,
-      "last_sha": "06f6e27",
-      "last_date": "2026-11-29 14:36",
-      "last_msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
+      "commits_30d": 1,
+      "last_sha": "d61d4d5",
+      "last_date": "2026-11-19 03:18",
+      "last_msg": "惠州市产业决策风洞 v1.0：全市产业网络命运重跑机器"
     },
     "huicheng": {
       "status": "ok",
@@ -22,14 +22,14 @@
       "last_date": "2026-11-26 07:30",
       "last_msg": "数据更新：早档火山实验 8 条，豆包判断后保留 8 条（2026-11-26）"
     },
-    "zhongkai": {
+    "huiyang": {
       "status": "ok",
-      "repo": "zhongkai-simulator",
+      "repo": "huiyang-simulator",
       "path": null,
-      "commits_30d": 6,
-      "last_sha": "7e866e7",
-      "last_date": "2026-11-10 22:27",
-      "last_msg": "Revert \"数据更新 2026-11-10 晚档：补入沥林在线访谈（11/10 窗口内），剔除逾期条目，note 说明近一周口径\""
+      "commits_30d": 9,
+      "last_sha": "9c64b79",
+      "last_date": "2026-11-29 14:36",
+      "last_msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
     },
     "huidong": {
       "status": "ok",
@@ -40,6 +40,42 @@
       "last_date": "2026-11-29 14:36",
       "last_msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
     },
+    "boluo": {
+      "status": "ok",
+      "repo": "boluo-simulator",
+      "path": null,
+      "commits_30d": 300,
+      "last_sha": "06f6e27",
+      "last_date": "2026-11-29 14:36",
+      "last_msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
+    },
+    "longmen": {
+      "status": "ok",
+      "repo": "longmen-simulator",
+      "path": null,
+      "commits_30d": 7,
+      "last_sha": "3d80bd3",
+      "last_date": "2026-11-25 19:14",
+      "last_msg": "话术调整：开场与导语统一口语、去浮词 2026-11-25"
+    },
+    "zhongkai": {
+      "status": "ok",
+      "repo": "zhongkai-simulator",
+      "path": null,
+      "commits_30d": 6,
+      "last_sha": "7e866e7",
+      "last_date": "2026-11-10 22:27",
+      "last_msg": "Revert \"数据更新 2026-11-10 晚档：补入沥林在线访谈（11/10 窗口内），剔除逾期条目，note 说明近一周口径\""
+    },
+    "dayawan": {
+      "status": "ok",
+      "repo": "dayawan-industrial-sandbox",
+      "path": null,
+      "commits_30d": 5,
+      "last_sha": "25d3e4f",
+      "last_date": "2026-11-25 20:03",
+      "last_msg": "话术调整：七幕标题改问题式、导语统一口语 2026-11-25"
+    },
     "lilin": {
       "status": "ok",
       "repo": "lilin-decision-simulator",
@@ -48,6 +84,15 @@
       "last_sha": "1cd9eef",
       "last_date": "2026-11-25 19:14",
       "last_msg": "话术调整：开场与导语统一口语、去浮词 2026-11-25"
+    },
+    "newzk": {
+      "status": "ok",
+      "repo": "newzk-simulator",
+      "path": null,
+      "commits_30d": 5,
+      "last_sha": "60a274f",
+      "last_date": "2026-11-10 22:27",
+      "last_msg": "Revert \"数据更新 2026-11-10 晚档：补入沥林在线访谈（11/10 窗口内），剔除逾期条目，note 说明近一周口径\""
     },
     "hainan": {
       "status": "ok",

@@ -32,6 +32,9 @@ TARGETS = [
     ("hainan", "hainan-simulator"), ("zhongkai", "zhongkai-simulator"),
     ("math", "grade7-math-visualized"), ("industry", "yutai-demo"),
     ("civilization", "life-simulator"), ("father-son", "parent-vent-observatory"),
+    ("huizhou", "huizhou-simulator"), ("huiyang", "huiyang-simulator"),
+    ("longmen", "longmen-simulator"), ("dayawan", "dayawan-industrial-sandbox"),
+    ("newzk", "newzk-simulator"),
 ]
 
 
