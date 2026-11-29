@@ -90,7 +90,7 @@
   ],
   "heartbeat": {
     "at": "2026-11-30T01:46:00+08:00",
-    "status": "24/24 个登记仓库可达"
+    "status": "旧记录已清理；等待下一次公开扫描"
   },
   "collectors": [
     {
@@ -280,22 +280,10 @@
       "detail": "huizhou-radar · 最近提交 2026-11-29 16:52"
     },
     {
-      "project_id": "windtunnel",
-      "status": "ok",
-      "at": "2026-11-30T01:46:00+08:00",
-      "detail": "decision-windtunnel · 最近提交 2026-11-09 00:45"
-    },
-    {
       "project_id": "boluo-internal",
       "status": "ok",
       "at": "2026-11-30T01:46:00+08:00",
       "detail": "boluo-internal · 最近提交 2026-11-19 12:42"
-    },
-    {
-      "project_id": "huicheng-archive",
-      "status": "ok",
-      "at": "2026-11-30T01:46:00+08:00",
-      "detail": "huicheng-simulator-archive · 最近提交 2026-11-09 01:06"
     },
     {
       "project_id": "nosurvey",
