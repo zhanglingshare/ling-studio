@@ -1,6 +1,6 @@
 {
   "schema": "ling-studio.analysis.v1",
-  "generated_at": "2026-11-29 15:23",
+  "generated_at": "2026-11-29 15:25",
   "models": [
     "deepseek-v4-pro-ga-260813",
     "doubao-seed-2-1-lite-260915",
@@ -11,7 +11,7 @@
   ],
   "tokens": {
     "in": 1699,
-    "out": 3015,
+    "out": 2938,
     "cost": "unknown"
   },
   "note": "模型分析属判断，不是事实；事实以 GitHub 提交为准。免费额度按模型/天独立，故优先用强模型。",
@@ -37,21 +37,21 @@
           "msg": "惠城补齐三页并四页互通：现状体检、五条通道账本、口径与证据"
         }
       ],
-      "analyzed_at": "2026-11-29 15:23",
+      "analyzed_at": "2026-11-29 15:25",
       "kind": "analysis",
       "simulated": false,
       "model": "deepseek-v4-pro-ga-260813",
       "result": {
-        "what": "新增雷达最新信号固定入口，并更新惠城数据与页面，核心结论改为投资腰斩。",
-        "impact": "影响雷达读取入口；惠城数据及method/paths/reality/index页面。",
-        "risk": "radar-current入口读取方未验证；惠城数据口径及页面互通未验证。",
-        "look": "建议看惠城facts.json口径改动与radar-current入口是否被雷达实际读取。",
-        "confidence": "high"
+        "what": "新增雷达固定入口，更新惠城数据并补齐三页，核心结论改为投资腰斩。",
+        "impact": "影响 radar-current 入口与惠城数据、报告页面。",
+        "risk": "惠城数据口径改动大，投资腰斩结论未验证。",
+        "look": "需查看惠城 facts 数据与结论是否匹配。",
+        "confidence": "medium"
       },
       "usage": {
         "prompt_tokens": 516,
-        "completion_tokens": 1418,
-        "total_tokens": 1934,
+        "completion_tokens": 496,
+        "total_tokens": 1012,
         "cost": "unknown"
       }
     },
@@ -71,21 +71,21 @@
           "msg": "新增硬信号探测器：2026 前三季官方统计口径 key-signals"
         }
       ],
-      "analyzed_at": "2026-11-29 15:23",
+      "analyzed_at": "2026-11-29 15:25",
       "kind": "analysis",
       "simulated": false,
       "model": "deepseek-v4-pro-ga-260813",
       "result": {
-        "what": "新增两个雷达硬信号 key-signals JSON，并建立 radar-current 固定入口供读取最新信号。",
-        "impact": "影响 artifacts 下雷达信号数据及固定入口，不涉及核心代码。",
-        "risk": "数据准确性与双文件同步漂移风险未验证，无法从提交判断官方口径一致性。",
-        "look": "建议核对 key-signals 数据来源与 radar-current 是否指向最新日期。",
+        "what": "新增 radar-current 固定入口及 2026 前三季官方统计口径 key-signals JSON",
+        "impact": "影响雷达信号读取入口，新增两份静态 key-signals 数据",
+        "risk": "固定入口与日期目录可能不同步，数据来源与读取逻辑未验证",
+        "look": "建议看 radar-current 是否被实际读取及数据来源是否准确",
         "confidence": "medium"
       },
       "usage": {
         "prompt_tokens": 387,
-        "completion_tokens": 609,
-        "total_tokens": 996,
+        "completion_tokens": 623,
+        "total_tokens": 1010,
         "cost": "unknown"
       }
     },
@@ -110,21 +110,21 @@
           "msg": "Build textbook-aligned chapter six geometry classroom with 20 interactive experi"
         }
       ],
-      "analyzed_at": "2026-11-29 15:23",
+      "analyzed_at": "2026-11-29 15:25",
       "kind": "analysis",
       "simulated": false,
       "model": "deepseek-v4-pro-ga-260813",
       "result": {
-        "what": "新增第六章几何课堂页并修正几何符号、展开图和三视图约束，更新首页章节列表",
-        "impact": "影响 math-home 首页入口及 ct1129-chapter6 新章节页面",
-        "risk": "新增20个交互实验未验证；几何符号与三视图约束修改可能影响内容正确性",
-        "look": "凌哥需查看第六章几何课堂交互与首页入口是否匹配",
-        "confidence": "high"
+        "what": "新增第六章几何课堂及20个交互实验，加入章节列表；修正几何符号语音、展开图和三维三视图约束。",
+        "impact": "影响 math-home 首页章节入口和 ct1129-chapter6 第六章页面交互内容。",
+        "risk": "新增交互、语音与三维约束未验证，可能存在兼容性、资源路径或交互逻辑问题；首页链接需确认。",
+        "look": "凌哥应亲自查看第六章实验在主流设备表现及首页入口是否正常。",
+        "confidence": "medium"
       },
       "usage": {
         "prompt_tokens": 417,
-        "completion_tokens": 574,
-        "total_tokens": 991,
+        "completion_tokens": 1214,
+        "total_tokens": 1631,
         "cost": "unknown"
       }
     },
@@ -144,21 +144,21 @@
           "msg": "Build textbook-aligned chapter six geometry classroom with 20 interactive experi"
         }
       ],
-      "analyzed_at": "2026-11-29 15:23",
+      "analyzed_at": "2026-11-29 15:25",
       "kind": "analysis",
       "simulated": false,
       "model": "deepseek-v4-pro-ga-260813",
       "result": {
-        "what": "新增第6章几何课堂首页，并修正几何符号朗读、展开图与三视图约束。",
-        "impact": "影响 ct1129-chapter6/index.html 及其中20个交互实验。",
-        "risk": "语音与三视图/展开图约束逻辑未验证；同一文件连续改动可能引入冲突。",
-        "look": "建议查看 index.html 中几何符号朗读和三视图/展开图约束实现。",
+        "what": "新增教材对齐的第六章几何课堂及20个交互实验，并修正几何符号语音、网络展开和三视图约束。",
+        "impact": "影响 ct1129-chapter6/index.html 单页前端交互。",
+        "risk": "20个实验与约束修正未见测试，单文件改动易引入交互或布局回归。",
+        "look": "需看三视图约束和展开修正是否破坏原有实验逻辑。",
         "confidence": "medium"
       },
       "usage": {
         "prompt_tokens": 379,
-        "completion_tokens": 414,
-        "total_tokens": 793,
+        "completion_tokens": 605,
+        "total_tokens": 984,
         "cost": "unknown"
       }
     }

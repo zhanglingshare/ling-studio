@@ -155,23 +155,26 @@ with open(os.path.join(HERE, "changes.json"), "w", encoding="utf-8") as f:
                "changed": [c for c in changes if not c["first_run"]],
                "first_run_baseline": [c["project_id"] for c in changes if c["first_run"]]}, f, ensure_ascii=False, indent=2)
 # 供页面静态嵌入
-with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as f:
-    heartbeat = {"taken_at": NOW.strftime("%Y-%m-%d %H:%M"), "taken_ts": int(NOW.timestamp()),
-                 "repos_total": len(reach), "repos_ok": sum(1 for v in reach.values() if v == "ok"),
-                 "failed": [k for k, v in reach.items() if v != "ok"],
-                 "unconfirmed": [k for k, v in snapshot.items() if v.get("status") == "unconfirmed"],
-                 "unreachable": [k for k, v in snapshot.items() if v.get("status") == "unreachable"]}
-    payload = {"observations": records, "snapshot": snapshot, "heartbeat": heartbeat, "recent": recent_map,
-               "generated_at": NOW.strftime("%Y-%m-%d %H:%M")}
-    # 保留上一次的认知/视觉结果（由 analyze.py / vision.py 单独更新），避免每次采集被冲掉
-    try:
-        prev_d = open(os.path.join(HERE, "data.js"), encoding="utf-8").read()
+# 注意：必须先读旧文件再以 "w" 打开，否则 open 会立刻清空，读到的就是空串
+heartbeat = {"taken_at": NOW.strftime("%Y-%m-%d %H:%M"), "taken_ts": int(NOW.timestamp()),
+             "repos_total": len(reach), "repos_ok": sum(1 for v in reach.values() if v == "ok"),
+             "failed": [k for k, v in reach.items() if v != "ok"],
+             "unconfirmed": [k for k, v in snapshot.items() if v.get("status") == "unconfirmed"],
+             "unreachable": [k for k, v in snapshot.items() if v.get("status") == "unreachable"]}
+prev_obj = {}
+try:
+    prev_d = open(os.path.join(HERE, "data.js"), encoding="utf-8").read()
+    if prev_d.strip():
         prev_obj = json.loads(prev_d[len("window.LING_DATA="):].rstrip().rstrip(";"))
-        for k in ("analysis", "vision", "usage_today"):
-            if k in prev_obj:
-                payload[k] = prev_obj[k]
-    except Exception:
-        pass
+except Exception as e:
+    print("读取旧 data.js 失败：", e)
+payload = {"observations": records, "snapshot": snapshot, "heartbeat": heartbeat, "recent": recent_map,
+           "generated_at": NOW.strftime("%Y-%m-%d %H:%M")}
+# 保留上一次的认知/视觉结果（由 analyze.py / vision.py 单独更新）
+for kk in ("analysis", "vision", "usage_today"):
+    if kk in prev_obj:
+        payload[kk] = prev_obj[kk]
+with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as f:
     f.write("window.LING_DATA=" + json.dumps(payload, ensure_ascii=False) + ";\n")
 
 print(f"观测 {len(records)} 条 · 变化 {len([c for c in changes if not c['first_run']])} 项 · 首轮基线 {len([c for c in changes if c['first_run']])} 项")
