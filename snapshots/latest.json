@@ -1,5 +1,5 @@
 {
-  "taken_at": "2026-11-29T14:35:43+08:00",
+  "taken_at": "2026-11-29T14:41:23+08:00",
   "projects": {
     "region": {
       "status": "parent"
@@ -9,9 +9,9 @@
       "repo": "boluo-simulator",
       "path": null,
       "commits_30d": 300,
-      "last_sha": "217a53e",
-      "last_date": "2026-11-28 21:45",
-      "last_msg": "惠城第二次取数：补入固投分项/财政/产业结构，缺口 4→2，核心结论改为投资腰斩"
+      "last_sha": "06f6e27",
+      "last_date": "2026-11-29 14:36",
+      "last_msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
     },
     "huicheng": {
       "status": "ok",
@@ -35,10 +35,10 @@
       "status": "ok",
       "repo": "huidong-simulator",
       "path": null,
-      "commits_30d": 80,
-      "last_sha": "42a0295",
-      "last_date": "2026-11-29 14:29",
-      "last_msg": "新增硬信号探测器：2026 前三季官方统计口径 key-signals"
+      "commits_30d": 81,
+      "last_sha": "1e890ed",
+      "last_date": "2026-11-29 14:36",
+      "last_msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
     },
     "lilin": {
       "status": "ok",

@@ -1,5 +1,36 @@
 {
-  "generated_at": "2026-11-29T14:35:43+08:00",
-  "changed": [],
+  "generated_at": "2026-11-29T14:41:23+08:00",
+  "changed": [
+    {
+      "project_id": "boluo",
+      "repo": "boluo-simulator",
+      "path": null,
+      "prev_sha": "217a53e",
+      "last_sha": "06f6e27",
+      "new_commits": [
+        {
+          "date": "11-29 14:36",
+          "sha": "06f6e27",
+          "msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
+        }
+      ],
+      "first_run": false
+    },
+    {
+      "project_id": "huidong",
+      "repo": "huidong-simulator",
+      "path": null,
+      "prev_sha": "42a0295",
+      "last_sha": "1e890ed",
+      "new_commits": [
+        {
+          "date": "11-29 14:36",
+          "sha": "1e890ed",
+          "msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
+        }
+      ],
+      "first_run": false
+    }
+  ],
   "first_run_baseline": []
 }
