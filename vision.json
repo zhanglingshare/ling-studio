@@ -1,31 +1,32 @@
 {
   "schema": "ling-studio.vision.v1",
-  "generated_at": "2026-11-29 15:29",
+  "generated_at": "2026-11-29 18:56",
   "note": "HTTP 状态是事实；模型判断是意见，需人核。",
   "items": [
     {
       "project_id": "boluo",
       "repo": "boluo-simulator",
       "url": "https://zhanglingshare.github.io/boluo-simulator/",
-      "checked_at": "2026-11-29 15:27",
+      "checked_at": "2026-11-29 18:56",
       "kind": "vision",
       "simulated": false,
       "http": 200,
+      "retried": false,
       "shot": "shots/vision_boluo.png",
       "result": {
         "renders": "yes",
         "faults": [
           "风洞示意图内的悬浮数据卡片存在轻微重叠遮挡",
-          "部分悬浮数据卡片带有模糊阴影，视觉上略显突兀"
+          "底部三张功能卡片的下半部分内容被首屏边界裁切，仅露出上半段"
         ],
-        "purpose": "这是面向博罗的产业决策模拟器，用于梳理当地产业经济数据、辅助开展产业相关的分析与决策推演",
-        "look": "该页面核心信息展示清晰，无影响使用的严重故障，无需亲自查看",
+        "purpose": "这是面向博罗的产业决策模拟器，可从不同视角查看博罗的经济运行数据、产业发展情况，开展产业相关的分析推演。",
+        "look": "需要看，重点确认悬浮数据卡片的重叠遮挡是否为设计预期，以及底部功能卡片的裁切是否符合首屏布局规划。",
         "confidence": "high"
       },
       "model": "doubao-seed-2-1-lite-260915",
       "usage": {
         "prompt_tokens": 1481,
-        "completion_tokens": 89,
+        "completion_tokens": 114,
         "cost": "unknown"
       },
       "pageerrors": []
@@ -34,7 +35,7 @@
       "project_id": "huicheng",
       "repo": "huicheng-simulator",
       "url": "https://zhanglingshare.github.io/huicheng-simulator/",
-      "checked_at": "2026-11-29 15:29",
+      "checked_at": "2026-11-29 18:56",
       "kind": "vision",
       "simulated": false,
       "http": 200,
@@ -43,18 +44,18 @@
       "result": {
         "renders": "yes",
         "faults": [
-          "右侧存在大面积灰色未加载/占位区域",
-          "左侧信息流标签存在文字被截断、显示不全的情况",
-          "部分标签文字模糊无法辨认"
+          "页面中部存在大面积空白区域",
+          "左侧部分数据标签（如-37.1%、工业投资-46.1%）仅露出局部，存在内容被裁切的情况",
+          "风洞输出·READOUT区域无对应展示内容，仅显示文字标签"
         ],
-        "purpose": "从首屏可看出这是产业决策模拟器，用于模拟产业运行、开展压力测试选择、预判产业潜在缺口",
-        "look": "凌哥需要亲自查看，重点确认右侧灰色占位区域的加载状态、左侧信息流标签文字截断的问题",
+        "purpose": "首屏可看出该项目是产业决策模拟器，用于模拟产业运行、压力测试选择、预判潜在缺口，辅助产业决策。",
+        "look": "凌哥需要亲自看，重点排查页面中部大面积空白的成因、左侧数据标签被裁切的问题，以及风洞输出区域无内容的异常。",
         "confidence": "high"
       },
       "model": "doubao-seed-2-1-lite-260915",
       "usage": {
         "prompt_tokens": 1481,
-        "completion_tokens": 99,
+        "completion_tokens": 139,
         "cost": "unknown"
       },
       "pageerrors": []
@@ -63,7 +64,7 @@
       "project_id": "huidong",
       "repo": "huidong-simulator",
       "url": "https://zhanglingshare.github.io/huidong-simulator/",
-      "checked_at": "2026-11-29 15:29",
+      "checked_at": "2026-11-29 18:56",
       "kind": "vision",
       "simulated": false,
       "http": 200,
@@ -72,17 +73,17 @@
       "result": {
         "renders": "yes",
         "faults": [
-          "页面右侧及下方存在大面积空白区域，内容排布稀疏",
-          "部分链接文字（如“查看依据”）的下划线样式显示异常"
+          "页面右上角导航栏的“看惠东”“试情景”文字颜色偏浅，辨识度较低",
+          "左侧“当年旅游停业损失”模块的橙色数字“2.3亿”与下方“模型估算”文字间距偏近，视觉上略显拥挤"
         ],
-        "purpose": "该页面是惠东产业风洞的台风情景模拟工具，用于测算台风多停留一天对惠东滨海旅游、GDP等方面的影响",
-        "look": "该页面核心信息已完整展示，无必须人工核查的严重渲染故障，无需亲自查看",
+        "purpose": "首屏可看出该项目是用于模拟台风对惠东滨海产业的经济影响，展示不同台风情景下的旅游停业损失、GDP变化及客流恢复情况",
+        "look": "需要凌哥亲自查看，重点确认右上角导航文字辨识度偏低的问题是否需要调整配色，以及左侧数据模块的文字间距是否需要优化",
         "confidence": "high"
       },
       "model": "doubao-seed-2-1-lite-260915",
       "usage": {
         "prompt_tokens": 1481,
-        "completion_tokens": 99,
+        "completion_tokens": 139,
         "cost": "unknown"
       },
       "pageerrors": []
@@ -91,46 +92,20 @@
       "project_id": "lilin",
       "repo": "lilin-decision-simulator",
       "url": "https://zhanglingshare.github.io/lilin-decision-simulator/",
-      "checked_at": "2026-11-29 15:27",
+      "checked_at": "2026-11-29 18:56",
       "kind": "vision",
       "simulated": false,
       "http": 200,
+      "retried": false,
       "shot": "shots/vision_lilin.png",
       "result": {
         "renders": "yes",
         "faults": [
-          "顶部导航栏的“沥林·三线三桥一张图·决策推演”文字与导航按钮、右上角标签的排版存在轻微拥挤，部分文字间距偏紧",
-          "中心主视觉的节点连线存在部分线条交叉重叠，视觉上略显杂乱"
+          "顶部导航栏的“封面”按钮存在轻微样式错位",
+          "部分节点标签文字与对应节点的位置存在偏移"
         ],
-        "purpose": "首屏可看出这是沥林镇“三线三桥”相关的镇域决策推演可视化项目，用于展示镇域发展相关的产业、空间布局推演内容",
-        "look": "凌哥需要亲自看，重点核对导航栏文字排版是否符合设计规范、中心节点连线的视觉呈现是否清晰易读，避免信息传达混乱",
-        "confidence": "high"
-      },
-      "model": "doubao-seed-2-1-lite-260915",
-      "usage": {
-        "prompt_tokens": 1481,
-        "completion_tokens": 142,
-        "cost": "unknown"
-      },
-      "pageerrors": []
-    },
-    {
-      "project_id": "hainan",
-      "repo": "hainan-simulator",
-      "url": "https://zhanglingshare.github.io/hainan-simulator/",
-      "checked_at": "2026-11-29 15:27",
-      "kind": "vision",
-      "simulated": false,
-      "http": 200,
-      "shot": "shots/vision_hainan.png",
-      "result": {
-        "renders": "yes",
-        "faults": [
-          "左右两个核心内容卡片为大面积空白，未渲染出预期的两地伙伴关系网络可视化内容",
-          "页面下半部分被大面积深色空白占据，无有效内容填充"
-        ],
-        "purpose": "首屏可判断该项目是用于对比展示2005-2035年海南与新加坡两地港口伙伴关系网络的演变形态",
-        "look": "需要看，核心的网络可视化内容完全未渲染，属于页面核心功能区块加载失败",
+        "purpose": "这是沥林镇“三线三桥”相关的镇域决策推演可视化项目，用于展示“十五五”期间沥林北拓南融的相关规划布局",
+        "look": "需要凌哥亲自查看，重点核对节点标签与对应节点的匹配准确性、导航栏按钮的样式对齐问题",
         "confidence": "high"
       },
       "model": "doubao-seed-2-1-lite-260915",
@@ -139,33 +114,60 @@
         "completion_tokens": 106,
         "cost": "unknown"
       },
-      "pageerrors": [
-        "Engine is not defined"
-      ]
+      "pageerrors": []
     },
     {
-      "project_id": "zhongkai",
-      "repo": "zhongkai-simulator",
-      "url": "https://zhanglingshare.github.io/zhongkai-simulator/",
-      "checked_at": "2026-11-29 15:27",
+      "project_id": "hainan",
+      "repo": "hainan-simulator",
+      "url": "https://zhanglingshare.github.io/hainan-simulator/",
+      "checked_at": "2026-11-29 18:56",
       "kind": "vision",
       "simulated": false,
       "http": 200,
-      "shot": "shots/vision_zhongkai.png",
+      "retried": false,
+      "shot": "shots/vision_hainan.png",
       "result": {
         "renders": "yes",
         "faults": [
-          "左侧导航栏文字颜色偏浅，辨识度较低",
-          "首屏右侧内容区域存在大面积深色空白区域"
+          "左侧海南岛网络区域存在大面积空白，仅中心有海南节点，其余参照枢纽节点均为淡显状态，无有效连线展示",
+          "左侧海南岛网络的节点标签文字颜色过浅，与深色背景对比度不足，辨识度低",
+          "左右两个网络面板的视觉权重失衡，左侧内容稀疏、右侧内容饱满，布局协调性差"
         ],
-        "purpose": "该项目是面向仲恺区域的产业风洞模拟推演平台，可通过不同体验入口开展产业动态观测、情景推演、产业研究等相关工作",
-        "look": "凌哥可以亲自看，重点查看左侧导航的文字辨识度优化、首屏右侧空白区域的内容填充情况",
+        "purpose": "首屏可看出该项目用于对比展示2005-2035年间海南与新加坡两地港口伙伴关系网络的结构演变，基于真实港口吞吐量数据呈现两地航运网络的连通状态与演化趋势",
+        "look": "需要亲自查看，重点确认左侧海南岛网络的淡显节点是否为设计预期的待接通状态，以及文字对比度是否符合可读性要求",
         "confidence": "high"
       },
       "model": "doubao-seed-2-1-lite-260915",
       "usage": {
         "prompt_tokens": 1481,
-        "completion_tokens": 100,
+        "completion_tokens": 166,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "zhongkai",
+      "repo": "zhongkai-simulator",
+      "url": "https://zhanglingshare.github.io/zhongkai-simulator/",
+      "checked_at": "2026-11-29 18:56",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "retried": false,
+      "shot": "shots/vision_zhongkai.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "左侧侧边栏与主内容区的文字存在轻微的层级区分不明显问题，无明显错位、遮挡、文字溢出或图片未加载的故障"
+        ],
+        "purpose": "该项目是面向仲恺区域的产业风洞模拟推演平台，用于展示区域产业动态、提供产业相关的推演、研究等工具服务",
+        "look": "凌哥可以亲自查看，重点确认左侧导航栏的交互逻辑、各功能入口的跳转指向，以及首屏引导文案的信息传达清晰度",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 116,
         "cost": "unknown"
       },
       "pageerrors": []
@@ -174,25 +176,25 @@
       "project_id": "math",
       "repo": "grade7-math-visualized",
       "url": "https://zhanglingshare.github.io/grade7-math-visualized/",
-      "checked_at": "2026-11-29 15:27",
+      "checked_at": "2026-11-29 18:56",
       "kind": "vision",
       "simulated": false,
       "http": 200,
+      "retried": false,
       "shot": "shots/vision_math.png",
       "result": {
         "renders": "yes",
         "faults": [
-          "左侧章节目录的旧版1组条目右侧的折叠按钮仅显示短横线，未完整展示折叠图标",
-          "数轴上的绿色圆点当前位于刻度1位置，和下方文字描述的「站在-2，向右跳5格，落到3」的演示状态不匹配"
+          "左侧目录栏中“旧版1组：基础+运算（跨现行第一、二章）”条目末尾的折叠横线显示异常，仅露出半截短横线，不符合常规折叠按钮的完整形态"
         ],
-        "purpose": "这是面向初一学生的有理数数学可视化教学工具，通过数轴拖拽等交互演示有理数运算原理，配套对应章节的专项训练与试卷内容",
-        "look": "需要，重点核对数轴演示的动态状态是否和文字说明同步、左侧目录折叠按钮的显示是否正常",
+        "purpose": "这是面向初一学生的有理数数学可视化教学工具，通过数轴拖拽等交互方式演示有理数运算原理，辅助学生理解数学概念。",
+        "look": "凌哥需要亲自查看，重点确认左侧目录栏折叠按钮的显示异常问题，同时核查数轴交互演示的视觉呈现是否符合设计预期。",
         "confidence": "high"
       },
       "model": "doubao-seed-2-1-lite-260915",
       "usage": {
         "prompt_tokens": 1481,
-        "completion_tokens": 136,
+        "completion_tokens": 125,
         "cost": "unknown"
       },
       "pageerrors": [
@@ -203,25 +205,27 @@
       "project_id": "industry",
       "repo": "yutai-demo",
       "url": "https://zhanglingshare.github.io/yutai-demo/",
-      "checked_at": "2026-11-29 15:27",
+      "checked_at": "2026-11-29 18:56",
       "kind": "vision",
       "simulated": false,
       "http": 200,
+      "retried": false,
       "shot": "shots/vision_industry.png",
       "result": {
         "renders": "yes",
         "faults": [
-          "顶部右上角“演示环境”文字颜色过浅，辨识度偏低",
-          "第二张卡片左侧“3 件事”区域与右侧内容的间距略紧凑，视觉上稍显局促"
+          "无明显错位、遮挡、文字溢出或图片未加载问题",
+          "无控制台式报错文字",
+          "无大面积空白"
         ],
-        "purpose": "首屏可看出这是宇泰智能数据中心的演示入口，面向访客、决策者、评估者三类用户提供不同的信息查看路径，用于展示数据中心相关的业务内容",
-        "look": "凌哥可以亲自看，重点核对三类用户入口的信息是否匹配实际业务，以及浅灰色文字的可读性是否需要优化",
+        "purpose": "首屏能看出这是宇泰智能数据中心的演示环境入口页，面向访客、决策者、评估者三类人群提供不同的内容入口",
+        "look": "凌哥不需要亲自看，该页面仅为入口选择页，无核心业务操作或关键信息",
         "confidence": "high"
       },
       "model": "doubao-seed-2-1-lite-260915",
       "usage": {
         "prompt_tokens": 1481,
-        "completion_tokens": 126,
+        "completion_tokens": 97,
         "cost": "unknown"
       },
       "pageerrors": []
@@ -230,24 +234,26 @@
       "project_id": "civilization",
       "repo": "life-simulator",
       "url": "https://zhanglingshare.github.io/life-simulator/",
-      "checked_at": "2026-11-29 15:27",
+      "checked_at": "2026-11-29 18:56",
       "kind": "vision",
       "simulated": false,
       "http": 200,
+      "retried": false,
       "shot": "shots/vision_civilization.png",
       "result": {
         "renders": "yes",
         "faults": [
-          "无明显故障"
+          "页面底部内容被截断，未完整展示「为什么不是职业规划课」板块的全部文字",
+          "顶部导航栏的「风洞」入口在首屏未对应展示相关功能模块"
         ],
-        "purpose": "首屏能看出用途：这是一个人生模拟器工具，通过看世界、排练场、风洞、账本四个模块，帮助用户预演人生选择、复盘判断能力，而非提供固定职业规划答案。",
-        "look": "凌哥该亲自看，重点核对导航栏四个入口的交互逻辑、各模块的功能说明是否与设计预期一致，以及卡片布局的间距、文字排版是否存在细节问题。",
+        "purpose": "这是一款人生模拟器工具，核心是帮用户预演人生选择、复盘判断能力，而非提供固定的职业规划答案，包含看世界、排练场、风洞、我的账本四个功能模块。",
+        "look": "需要亲自看，重点确认底部被截断的「为什么不是职业规划课」板块的完整内容，以及风洞功能的具体定位。",
         "confidence": "high"
       },
       "model": "doubao-seed-2-1-lite-260915",
       "usage": {
         "prompt_tokens": 1481,
-        "completion_tokens": 110,
+        "completion_tokens": 144,
         "cost": "unknown"
       },
       "pageerrors": []
@@ -256,25 +262,253 @@
       "project_id": "father-son",
       "repo": "parent-vent-observatory",
       "url": "https://zhanglingshare.github.io/parent-vent-observatory/",
-      "checked_at": "2026-11-29 15:27",
+      "checked_at": "2026-11-29 18:56",
       "kind": "vision",
       "simulated": false,
       "http": 200,
+      "retried": false,
       "shot": "shots/vision_father-son.png",
       "result": {
         "renders": "yes",
         "faults": [
-          "顶部导航栏的「语音讲解」按钮文字与图标存在轻微重叠",
-          "右上角对话气泡的引导文字未完整展示，仅露出部分内容"
+          "右上角的对话气泡存在文字截断，“你看看人家”的熟悉配方…内容未完整显示",
+          "近7天废话浓度趋势图表的纵轴刻度仅显示0%、80%、100%，中间刻度缺失，图表展示不完整"
         ],
-        "purpose": "该项目是家长废话观测站智能测算大屏，用于统计分析家长日常表达中的废话占比、类型、高频内容等数据，生成相关分析结论与建议",
-        "look": "凌哥该亲自看，重点检查顶部按钮的文字图标重叠问题、右上角对话气泡的文字截断问题，同时确认整体布局的视觉协调性",
+        "purpose": "该项目是家长废话观测站，用于统计分析家长日常表达中的“废话”占比、类型、高频词等，量化呈现家长的无效沟通情况",
+        "look": "该页面存在内容截断、图表展示不全的问题，需要凌哥亲自查看，重点确认右上角对话气泡的截断问题、近7天趋势图的刻度缺失问题是否为设计疏漏或渲染故障",
         "confidence": "high"
       },
       "model": "doubao-seed-2-1-lite-260915",
       "usage": {
         "prompt_tokens": 1481,
-        "completion_tokens": 118,
+        "completion_tokens": 154,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "huizhou",
+      "repo": "huizhou-simulator",
+      "url": "https://zhanglingshare.github.io/huizhou-simulator/",
+      "checked_at": "2026-11-29 18:56",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "retried": false,
+      "shot": "shots/vision_huizhou.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "左侧产业协同网络图存在大面积深色空白区域，节点分布稀疏",
+          "部分节点文字标签字号过小，辨识度偏低"
+        ],
+        "purpose": "首屏可判断该项目是惠州市产业决策风洞，用于模拟推演全市产业协同网络的运行、调整产业相关变量以辅助产业决策",
+        "look": "凌哥需要亲自看，重点查看左侧产业协同网络图的节点布局合理性、右侧推演交互模块的功能完整性，以及整体深色UI的信息可读性",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 108,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "huiyang",
+      "repo": "huiyang-simulator",
+      "url": "https://zhanglingshare.github.io/huiyang-simulator/",
+      "checked_at": "2026-11-29 18:56",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "retried": false,
+      "shot": "shots/vision_huiyang.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "顶部导航栏的“各镇吃喝玩乐”标签文字被截断，显示为“各镇吃喝玩乐”但末尾文字不完整",
+          "首屏底部的新闻卡片内容被截图边界裁切，无法完整显示"
+        ],
+        "purpose": "这是一个整合惠阳各镇街动态、本地特色标签的资讯聚合页面，用于展示惠阳本地产业、民生、城市等相关公开信息",
+        "look": "凌哥该亲自看，重点检查顶部导航标签文字截断问题、首屏内容裁切问题，以及页面信息分类逻辑是否符合本地资讯聚合的定位",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 125,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "longmen",
+      "repo": "longmen-simulator",
+      "url": "https://zhanglingshare.github.io/longmen-simulator/",
+      "checked_at": "2026-11-29 18:56",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "retried": false,
+      "shot": "shots/vision_longmen.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "顶部导航栏的“各镇吃喝玩乐”按钮左侧图标未正常加载，显示为占位样式",
+          "部分功能卡片内的图标未正常加载，仅显示占位色块"
+        ],
+        "purpose": "首屏可看出该项目是围绕惠州龙门县的本地产业、文旅、民生相关的公开信息整合分析平台，面向本地居民和决策相关人员梳理龙门的产业、文旅发展现状与相关公开资讯",
+        "look": "凌哥该亲自看，重点核查顶部导航栏、功能卡片的图标加载异常问题，同时确认页面内容的信息准确性",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 128,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "dayawan",
+      "repo": "dayawan-industrial-sandbox",
+      "url": "https://zhanglingshare.github.io/dayawan-industrial-sandbox/",
+      "checked_at": "2026-11-29 18:56",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "retried": false,
+      "shot": "shots/vision_dayawan.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "画布区域大面积空白，仅显示石化南区、新材料北区两个分区标题，无任何主体节点或关系连线渲染",
+          "顶部导航栏的「路径与推演」「行动路径图」两个选项带有锁形标识，处于未解锁状态",
+          "当前处于等待开始状态，主体计数为0/34、关系计数为0/77，未加载任何产业相关可视化内容"
+        ],
+        "purpose": "看不出",
+        "look": "该页面为大亚湾产业沙盒的建构世界模块，当前处于未启动重建的空白状态，无有效产业可视化内容，无需亲自查看",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 133,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "newzk",
+      "repo": "newzk-simulator",
+      "url": "https://zhanglingshare.github.io/newzk-simulator/",
+      "checked_at": "2026-11-29 18:56",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "retried": false,
+      "shot": "shots/vision_newzk.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "右侧关系图中“科研院所·创新平…”文字被截断，未完整显示",
+          "右下角“模型中的最大连接枢纽”文字被右侧卡片遮挡",
+          "底部进度条旁的“00:01 / 00:08”与播放控件位置偏下，和整体布局存在轻微错位"
+        ],
+        "purpose": "首屏可看出该项目是做区域经济结构研究，通过可视化关系网络分析城市产业关联、结构张力与潜在脆弱性",
+        "look": "需要亲自看，重点确认右侧关系图的文字截断、遮挡问题是否影响信息读取，以及播放控件的布局错位是否需要调整",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 144,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "huang",
+      "repo": "huang-simulator",
+      "url": "https://zhanglingshare.github.io/huang-simulator/",
+      "checked_at": "2026-11-29 18:56",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "retried": false,
+      "shot": "shots/vision_huang.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "底部雷达图被页面下边缘裁切，仅露出上半部分",
+          "顶部进度条的分段色块与下方对应分类标签未完全对齐",
+          "右下角'调参数'按钮悬浮在页面底部边缘，与左下角的模型首选结局文字区域存在布局挤压"
+        ],
+        "purpose": "这是一款用于模拟推演黄仁勋未来决策走向的社会计算教学研究工具，可展示不同结局的发生概率",
+        "look": "需要看，重点确认底部雷达图的裁切问题、顶部进度条的对齐问题，以及右下角按钮与底部文字区域的布局挤压问题是否为开发缺陷",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 135,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "radar",
+      "repo": "huizhou-radar",
+      "url": "https://zhanglingshare.github.io/huizhou-radar/",
+      "checked_at": "2026-11-29 18:56",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "retried": false,
+      "shot": "shots/vision_radar.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "雷达图内的“大亚湾”“金市”“沥林”文字存在轻微重叠",
+          "雷达图中心的“3/10 ONLINE”文字与右侧绿色扫描扇区存在轻微视觉重叠",
+          "底部卡片内的说明文字被首屏下边缘裁切，无法完整显示"
+        ],
+        "purpose": "这是惠州区域经济情报监测平台，通过雷达图展示各区县、功能区的经济数据信号状态，呈现不同区域的经济指标矛盾情况",
+        "look": "该页面为只读快照，无交互操作，无需亲自查看，仅需关注雷达图信号统计与底部经济指标矛盾卡片的完整内容即可",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 144,
+        "cost": "unknown"
+      },
+      "pageerrors": []
+    },
+    {
+      "project_id": "nosurvey",
+      "repo": "nosurvey-lab",
+      "url": "https://zhanglingshare.github.io/nosurvey-lab/",
+      "checked_at": "2026-11-29 18:56",
+      "kind": "vision",
+      "simulated": false,
+      "http": 200,
+      "retried": false,
+      "shot": "shots/vision_nosurvey.png",
+      "result": {
+        "renders": "yes",
+        "faults": [
+          "页面底部存在大面积无内容的空白区域"
+        ],
+        "purpose": "辅助研究生梳理研究假设/概念图/文档，自动生成标注成熟量表出处的问卷，再用公开数据替代问卷完成研究分析，全程本地运行不上传数据。",
+        "look": "该页面存在底部大面积空白的布局问题，需确认是否为设计预期。",
+        "confidence": "high"
+      },
+      "model": "doubao-seed-2-1-lite-260915",
+      "usage": {
+        "prompt_tokens": 1481,
+        "completion_tokens": 85,
         "cost": "unknown"
       },
       "pageerrors": []
