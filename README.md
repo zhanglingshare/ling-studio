@@ -52,3 +52,15 @@
 惠州八区 + 市级 + 镇域 + 云实验室，全部实测可达（26 条 ok）：
 huizhou（惠州市·全市）、huicheng（惠城）、huiyang（惠阳）、huidong（惠东）、boluo（博罗）、longmen（龙门）、zhongkai（仲恺）、dayawan（大亚湾）、lilin（沥林）、newzk（仲恺·云实验室）、hainan（海南·新加坡）。
 另有 huizhou-radar（八区情报雷达总控台）为独立指挥台，未登记为模拟器。
+
+
+## 2026-11-30 · 每日 Actions 执行架构（覆盖上面的旧设计说明）
+
+- 定时仅保留 UTC 07:00（北京时间 15:00），支持 Actions 手动启动；不再每十分钟轮询，也不依赖 Webhook 或额外服务器。
+- 公开工作台只扫描公开仓库及登记的公开子项目。私有仓库不进入公开快照或方舟输入。
+- 串行执行 `discover.py → collect.py → run_skills.py`；先提交事实，再生成岗位回执与用量。视觉巡检为手动可选。
+- 四岗注册表：`architecture/skills-registry.json`；执行器：`run_skills.py`；执行回执：`skills_run.json`（首次成功运行后生成）。
+- Actions Secret：`ARK_API_KEY`；可选仓库变量：`ARK_MODELS`、`ARK_VLM`。禁止把 Key 写到网页、日志或仓库。
+- 免费额度、模型可用性、实际账单须由方舟账户核实，不从 Token 数推断免费。提交状态不是完整测试结果；战略判断不是已证实商业机会。
+- Pages 前端的每日事件与执行回执从公开 GitHub raw JSON 读取，以免 GITHUB_TOKEN 提交后 Pages 自动构建未触发。页面壳的部署与数据更新仍需分别验证。
+- 首次运行验收：Actions → Daily public project observation and skills → Run workflow；核验四岗状态、模型及 Token 记录、事件时间戳。当前尚未完成实际 API 联调。
