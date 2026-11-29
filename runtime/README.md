@@ -2,7 +2,7 @@
 
 ## Components
 - `server.py`: signed GitHub webhook intake, SQLite durable event inbox, read-only health/events/findings endpoints.
-- `worker.py`: polls inbox and sends one bounded event-analysis request to an OpenAI-compatible Ark endpoint. It does not run repository code.
+- `worker.py`: fetches GitHub compare evidence, then runs the four Skills sequentially through the Ark-compatible endpoint. It never executes repository code.
 - Docker Compose: API and worker share a persistent SQLite volume.
 
 ## Local smoke test
@@ -19,7 +19,7 @@ Requires Python 3.12+ and Docker Compose (for container mode).
 5. Check `GET /events` and `GET /findings`.
 
 ## Important current limitations
-- The first worker version analyses webhook metadata and commit messages only. It does not fetch repository diffs; therefore it must not claim verified feature changes or QA pass.
+- The worker fetches GitHub compare evidence when before/after SHAs exist. It still does not execute project test suites; QA output is evidence review, not a test-pass claim.
 - QA skill is currently an analysis checklist, not an isolated test runner.
 - SQLite is suitable for a small single-instance pilot; use a managed durable queue/database for production concurrency and scale.
 - Put the service behind HTTPS reverse proxy/API Gateway. Do not expose it directly without TLS and rate limiting.
