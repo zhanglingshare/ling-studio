@@ -161,8 +161,18 @@ with open(os.path.join(HERE, "data.js"), "w", encoding="utf-8") as f:
                  "failed": [k for k, v in reach.items() if v != "ok"],
                  "unconfirmed": [k for k, v in snapshot.items() if v.get("status") == "unconfirmed"],
                  "unreachable": [k for k, v in snapshot.items() if v.get("status") == "unreachable"]}
-    f.write("window.LING_DATA=" + json.dumps({"observations": records, "snapshot": snapshot, "heartbeat": heartbeat, "recent": recent_map,
-            "generated_at": NOW.strftime("%Y-%m-%d %H:%M")}, ensure_ascii=False) + ";\n")
+    payload = {"observations": records, "snapshot": snapshot, "heartbeat": heartbeat, "recent": recent_map,
+               "generated_at": NOW.strftime("%Y-%m-%d %H:%M")}
+    # 保留上一次的认知/视觉结果（由 analyze.py / vision.py 单独更新），避免每次采集被冲掉
+    try:
+        prev_d = open(os.path.join(HERE, "data.js"), encoding="utf-8").read()
+        prev_obj = json.loads(prev_d[len("window.LING_DATA="):].rstrip().rstrip(";"))
+        for k in ("analysis", "vision", "usage_today"):
+            if k in prev_obj:
+                payload[k] = prev_obj[k]
+    except Exception:
+        pass
+    f.write("window.LING_DATA=" + json.dumps(payload, ensure_ascii=False) + ";\n")
 
 print(f"观测 {len(records)} 条 · 变化 {len([c for c in changes if not c['first_run']])} 项 · 首轮基线 {len([c for c in changes if c['first_run']])} 项")
 for pid, s in snapshot.items():
