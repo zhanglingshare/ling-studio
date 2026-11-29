@@ -132,11 +132,23 @@ def main():
             errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)[:120]))
             try:
-                try:
-                    resp = pg.goto(url, wait_until="networkidle", timeout=35000)
-                except Exception:
-                    resp = pg.goto(url, wait_until="load", timeout=45000)
+                resp, tries = None, 2
+                for attempt in range(tries):
+                    try:
+                        resp = pg.goto(url, wait_until="networkidle", timeout=30000)
+                    except Exception:
+                        try:
+                            resp = pg.goto(url, wait_until="load", timeout=40000)
+                        except Exception:
+                            resp = None
+                    code = resp.status if resp else 0
+                    # 5xx 多半是 Pages 边缘节点瞬时故障：等一下再验一次
+                    if code >= 500 and attempt < tries - 1:
+                        time.sleep(15)
+                        continue
+                    break
                 rec["http"] = resp.status if resp else None
+                rec["retried"] = code >= 500
                 pg.wait_for_timeout(1500)
                 shot = os.path.join(SHOTS, f"vision_{pid}.png")
                 pg.screenshot(path=shot)
