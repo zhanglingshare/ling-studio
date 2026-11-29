@@ -51,6 +51,14 @@ REG = {
     "civilization":("life-simulator", None, "ok"),
     "father-son":  ("parent-vent-observatory", None, "ok"),
     "experiment":  ("shanhai-sandbox", None, "ok"),
+    "huang":       ("huang-simulator", None, "ok"),
+    "radar":       ("huizhou-radar", None, "ok"),
+    "windtunnel":  ("decision-windtunnel", None, "ok"),
+    "boluo-internal": ("boluo-internal", None, "ok"),
+    "huicheng-archive": ("huicheng-simulator-archive", None, "ok"),
+    "nosurvey":    ("nosurvey-lab", None, "ok"),
+    "profile":     ("zhanglingshare", None, "ok"),
+    "studio":      ("ling-studio", None, "ok"),
 }
 YUTAI = {"industry", "xiaoyu", "devices", "ai-office"}
 
@@ -87,6 +95,17 @@ def commits(repo, sub):
     out.sort(key=lambda x: x[0], reverse=True)
     return out
 
+def last_any(repo):
+    """不限时间窗的最后一次提交：用来给"近 30 天无提交"的仓库补真实最后日期。"""
+    b = gh(f"repos/{OWNER}/{repo}/commits?per_page=1")
+    if not b:
+        return None
+    try:
+        c = b[0]
+        return (dt(c["commit"]["author"]["date"]), c["sha"][:7], (c["commit"]["message"] or "").splitlines()[0])
+    except Exception:
+        return None
+
 def n_ago(d):
     days = int((NOW - d).total_seconds() // 86400)
     return "今天" if days == 0 else "昨天" if days == 1 else f"{days} 天前"
@@ -120,7 +139,7 @@ for pid, (repo, sub, pst) in REG.items():
                         "evidence_ref": f"github.com/{OWNER}/{repo}", "simulated": False})
         continue
     cs = commits(repo, sub)
-    last = cs[0] if cs else None
+    last = cs[0] if cs else last_any(repo)
     prev_sha = prev.get(pid, {}).get("last_sha")
     recent_map[pid] = [{"ts": int(d.timestamp()), "date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m[:80]} for d, s_, m in cs[:5]]
     snap = {"status": "ok", "repo": repo, "path": sub,
@@ -150,6 +169,45 @@ for pid, (repo, sub, pst) in REG.items():
                         "new_commits": [{"date": d.strftime("%m-%d %H:%M"), "sha": s, "msg": m} for d, s, m in (new_cs or cs[:5])][:5],
                         "first_run": prev_sha is None})
 
+# ===== 全仓库清点：不区分真项目/模拟项目，只看有没有变化 =====
+mapped = {v[0]: pid for pid, v in REG.items() if v[0]}
+all_repos = gh("user/repos?per_page=100&sort=pushed&direction=desc") or []
+repo_rows, discovered = [], []
+for r in all_repos:
+    name = r.get("name"); priv = bool(r.get("private"))
+    if not name:
+        continue
+    pid = mapped.get(name)
+    s_ok = pid and snapshot.get(pid, {}).get("status") == "ok"
+    if s_ok:
+        sn = snapshot[pid]
+        row = {"name": name, "private": priv, "project_id": pid, "repo": name,
+               "last_date": sn.get("last_date"), "last_sha": sn.get("last_sha"),
+               "last_msg": sn.get("last_msg"), "commits_30d": sn.get("commits_30d"),
+               "changed": any(c["project_id"] == pid and not c["first_run"] for c in changes)}
+    else:
+        cs = commits(name, None); last = cs[0] if cs else last_any(name)
+        pid2 = pid or ("repo:" + name)
+        if not pid:
+            discovered.append(name)
+            snapshot[pid2] = {"status": "ok", "repo": name, "path": None, "commits_30d": len(cs),
+                              "last_sha": last[1] if last else None,
+                              "last_date": last[0].strftime("%Y-%m-%d %H:%M") if last else None,
+                              "last_msg": last[2][:100] if last else None}
+            prev_sha2 = prev.get(pid2, {}).get("last_sha")
+            recent_map[pid2] = [{"ts": int(d.timestamp()), "date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m[:80]} for d, s_, m in cs[:5]]
+            if prev_sha2 != (last[1] if last else None):
+                changes.append({"project_id": pid2, "repo": name, "path": None, "prev_sha": prev_sha2,
+                                "last_sha": last[1] if last else None, "first_run": prev_sha2 is None,
+                                "new_commits": [{"date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m} for d, s_, m in cs[:5]]})
+        row = {"name": name, "private": priv, "project_id": pid2, "repo": name,
+               "last_date": last[0].strftime("%Y-%m-%d %H:%M") if last else None,
+               "last_sha": last[1] if last else None, "last_msg": last[2][:100] if last else None,
+               "commits_30d": len(cs), "changed": False}
+    repo_rows.append(row)
+repo_rows.sort(key=lambda x: (x["last_date"] or ""), reverse=True)
+print(f"全仓库 {len(repo_rows)} 个 · 新发现 {len(discovered)} 个" + (f"：{', '.join(discovered)}" if discovered else ""))
+
 with open(os.path.join(SNAP, "latest.json"), "w", encoding="utf-8") as f:
     json.dump({"taken_at": NOW.isoformat(timespec="seconds"), "projects": snapshot}, f, ensure_ascii=False, indent=2)
 with open(os.path.join(HERE, "observations.json"), "w", encoding="utf-8") as f:
@@ -174,6 +232,7 @@ try:
 except Exception as e:
     print("读取旧 data.js 失败：", e)
 payload = {"observations": records, "snapshot": snapshot, "heartbeat": heartbeat, "recent": recent_map,
+           "repos": repo_rows, "changed_ids": [c["project_id"] for c in changes if not c["first_run"]],
            "generated_at": NOW.strftime("%Y-%m-%d %H:%M")}
 # 保留上一次的认知/视觉结果（由 analyze.py / vision.py 单独更新）
 for kk in ("analysis", "vision", "usage_today"):

@@ -186,6 +186,34 @@
     q('#lspText').onclick = openBrief;
   }
 
+  /* ================= 全部仓库：GitHub 上有几个就报几个 ================= */
+  function mountRepos() {
+    if (!D || !D.repos || q('#repoPanel')) return;
+    var rows = D.repos, changed = D.changed_ids || [];
+    var priv = rows.filter(function (r) { return r.private; }).length;
+    var recent = rows.filter(function (r) { return r.last_date && Date.parse(r.last_date.replace(' ', 'T')) > NOW - 7 * 86400000; }).length;
+    var live = q('#realPanel');
+    if (!live) return;
+    var sec = document.createElement('section');
+    sec.id = 'repoPanel';
+    sec.className = 'panel';
+    sec.setAttribute('style', 'margin:14px 0');
+    sec.innerHTML = '<div class="panel-head"><div><h2>全部仓库 · 有变化就报</h2><small>' + rows.length + ' 个仓库（私有 ' + priv + '）· 近 7 天有提交 ' + recent + ' 个 · 只反映变化，不评判真假</small></div></div>'
+      + '<div style="padding:10px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;max-height:420px;overflow:auto">'
+      + rows.map(function (r) {
+        var isCh = changed.indexOf(r.project_id) >= 0;
+        return '<div style="border:1px solid ' + (isCh ? '#7fae95' : '#32434e') + ';border-radius:8px;padding:8px 10px;background:#192934">'
+          + '<div style="display:flex;align-items:center;gap:6px"><b style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(r.name) + '</b>'
+          + (r.private ? '<span style="font-size:10px;border:1px solid #7b6a4c;color:#e3c78f;border-radius:4px;padding:0 4px">私有</span>' : '')
+          + (isCh ? '<span style="font-size:10px;color:#79d6af">● 有变化</span>' : '')
+          + '</div>'
+          + '<div style="font-size:11px;color:#9fb3c1;margin-top:3px">' + (r.last_date ? esc(r.last_date) : '无提交') + ' · 30天 ' + (r.commits_30d || 0) + ' 次</div>'
+          + '<div style="font-size:11px;color:#c3d0d9;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc((r.last_msg || '').slice(0, 42)) + '</div>'
+          + '</div>';
+      }).join('') + '</div>';
+    live.parentNode.insertBefore(sec, live.nextSibling);
+  }
+
   /* ================= 方舟机房：换成真实离线结果 ================= */
   function mountArk() {
     var st = q('#arkStatus'), no = q('#arkNotice'), run = q('#arkRun'), dis = q('#arkDiscover'), grid = q('#arkModels');
@@ -243,9 +271,15 @@
     for (var i = 0; i < ps.length; i++) {
       var t = ps[i].textContent;
       if (t.indexOf('实时接入') >= 0) {
-        ps[i].textContent = t.replace(/实时接入\s*\d+/, 'GitHub 只读接入 ' + s.ok);
+        var rc = (D.repos || []).length;
+        ps[i].textContent = t.replace(/实时接入\s*\d+/, 'GitHub 只读接入 ' + s.ok + ' 个节点（' + rc + ' 个仓库）');
         break;
       }
+    }
+    var all = document.body.innerText || '';
+    if (all.indexOf('四个项目组') >= 0) {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+      while (n = w.nextNode()) { if (n.nodeValue.indexOf('四个项目组') >= 0) n.nodeValue = n.nodeValue.replace('四个项目组', '五个项目组'); }
     }
     var badges = document.querySelectorAll('header span, header .demo, header .badge');
     for (var j = 0; j < badges.length; j++) {
@@ -255,6 +289,7 @@
   function boot() {
     var n = applyObs();
     mountPanel();
+    mountRepos();
     mountArk();
     fixCounters();
     setTimeout(fixCounters, 1200);

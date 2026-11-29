@@ -15,6 +15,7 @@ NOW = datetime.now(TZ)
 OWNER = "zhanglingshare"
 USAGE_PATH = os.path.join(HERE, "ark_usage.json")
 
+SKIP_IDS = {"studio", "profile"}   # 自指与个人主页：只观测，不调用模型
 MODELS = [m for m in os.environ.get("ARK_MODELS", "").split(",") if m] or [
     "deepseek-v4-pro-ga-260813",          # 最强，先用
     "doubao-seed-2-1-lite-260915",        # 便宜、稳
@@ -140,7 +141,7 @@ def build_changed():
 
 
 def main():
-    changed = build_changed()
+    changed = [c for c in build_changed() if c.get("project_id") not in SKIP_IDS]
     if not changed:
         print("无变化 → 不调用模型，不产生分析（这是设计，不是失败）")
         return

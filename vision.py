@@ -34,7 +34,8 @@ TARGETS = [
     ("civilization", "life-simulator"), ("father-son", "parent-vent-observatory"),
     ("huizhou", "huizhou-simulator"), ("huiyang", "huiyang-simulator"),
     ("longmen", "longmen-simulator"), ("dayawan", "dayawan-industrial-sandbox"),
-    ("newzk", "newzk-simulator"),
+    ("newzk", "newzk-simulator"), ("huang", "huang-simulator"),
+    ("radar", "huizhou-radar"), ("nosurvey", "nosurvey-lab"),
 ]
 
 
