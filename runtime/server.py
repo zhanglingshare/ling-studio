@@ -6,7 +6,7 @@ from urllib.parse import urlparse, parse_qs
 
 DB = os.getenv("LING_DB", "ling-runtime.sqlite3")
 PORT = int(os.getenv("PORT", "8080"))
-WEBHOOK_SECRET = os.getenv("GITHUB_WEBHOOK_SECRET", "")
+WEBHOOK_SECRET = os.getenv("GITHUB_WEBHOOK_SECRET", "")\nREAD_TOKEN = os.getenv("LING_READ_TOKEN", "")
 MAX_BODY = 2 * 1024 * 1024
 LOCK = threading.Lock()
 
