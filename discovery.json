@@ -1,0 +1,1143 @@
+{
+ "schema": "ling-studio.discovery.v1",
+ "generated_at": "2026-11-30T01:36:50+08:00",
+ "owner": "zhanglingshare",
+ "counts": {
+  "repos": 24,
+  "private": 2,
+  "registered": 24,
+  "unmapped": 0,
+  "branches": 172,
+  "changed_branches": 0,
+  "new_repos": 0,
+  "unreachable": 0,
+  "removed": 0
+ },
+ "unmapped": [],
+ "repos": [
+  {
+   "full_name": "zhanglingshare/huizhou-radar",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-29T08:52:51Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "d0514d93205c012183fc4293e5cf45f4fe5c9dee",
+     "changed": false
+    }
+   ],
+   "project_id": "radar",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/ling-studio",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-29T17:31:06Z",
+   "branches": [
+    {
+     "name": "backup/v08-event-bridge-20261130",
+     "sha": "bd926352f3e05c48c5ded45aa3868b66f6f7d4b3",
+     "changed": false
+    },
+    {
+     "name": "feat/runtime-engine-v1",
+     "sha": "7d67b79b6079a43e17905a2f8f80cd082d78f868",
+     "changed": false
+    },
+    {
+     "name": "main",
+     "sha": "5625efb9881f24c9008c7998f5b5ca6a4cfecf31",
+     "changed": false
+    }
+   ],
+   "project_id": "studio",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/parent-vent-observatory",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-25T19:46:13Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "163ce1440cd25b477b74a0b229340f7a8167d203",
+     "changed": false
+    }
+   ],
+   "project_id": "father-son",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/yutai-demo",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-29T17:28:43Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "a5f7ee511d4f672d1001b2636f06ace2db2ea882",
+     "changed": false
+    }
+   ],
+   "project_id": "industry",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/lilin-decision-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-25T11:14:24Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "1cd9eef47af67d13295b8dde1ad631d243ab771a",
+     "changed": false
+    }
+   ],
+   "project_id": "lilin",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/zhanglingshare",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-25T16:16:24Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "1f8dead206d157eac3d20408ad94acf8fce9cc37",
+     "changed": false
+    }
+   ],
+   "project_id": "profile",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/huizhou-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-18T19:20:27Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "d61d4d570169781bad149b11a20142d3aec08677",
+     "changed": false
+    }
+   ],
+   "project_id": "huizhou",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/life-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-18T19:04:42Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "fc0e8dfb6e96a3dfd0102c83f63fc29f9d43f9ae",
+     "changed": false
+    }
+   ],
+   "project_id": "civilization",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/huang-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-19T13:53:47Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "f8dd46e60fb24834aec0f929902de2c7ede8a289",
+     "changed": false
+    }
+   ],
+   "project_id": "huang",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/shanhai-sandbox",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-18T18:50:11Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "242110b32c4bb5e625966ad19440aa5bce962bbd",
+     "changed": false
+    }
+   ],
+   "project_id": "experiment",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/huidong-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-29T06:36:20Z",
+   "branches": [
+    {
+     "name": "backup-legacy-v1",
+     "sha": "166ceae6e0cc1fc2b262d4bbf769e8673cc9d6c5",
+     "changed": false
+    },
+    {
+     "name": "codex/huidong-decision-loop",
+     "sha": "dc6ad6af325563b3652c198465383e92fd0e1074",
+     "changed": false
+    },
+    {
+     "name": "main",
+     "sha": "1e890ed127a3edf5fccaaf256e293bfa42f01498",
+     "changed": false
+    }
+   ],
+   "project_id": "huidong",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/boluo-internal",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-19T04:42:00Z",
+   "branches": [
+    {
+     "name": "backup/pre-v4-rollback-20261116",
+     "sha": "00f26633d0335b1ac8b75b036710de38364ab77c",
+     "changed": false
+    },
+    {
+     "name": "feature/dynamic-research-cards",
+     "sha": "84a1a94de58da23e011837ec4c4ac69f0165896e",
+     "changed": false
+    },
+    {
+     "name": "feature/v6-problem-discovery",
+     "sha": "373da7910d111e5c401801cb4ba9fde0fed7a54f",
+     "changed": false
+    },
+    {
+     "name": "feature/v6-problem-discovery-final",
+     "sha": "711aac9d43a1e1154108626477a24cfa23bd7f05",
+     "changed": false
+    },
+    {
+     "name": "feature/v7-data-model-adapter",
+     "sha": "8fc39b5f7fdac38d630da518ddd5c9c7490b85b0",
+     "changed": false
+    },
+    {
+     "name": "feature/v7-defense-presentation",
+     "sha": "83f21455da4cbf6b154b7de9fbedbe448706f330",
+     "changed": false
+    },
+    {
+     "name": "fix/decision-support-language",
+     "sha": "3011ce48927242edf11893ff436ef1c4a3506366",
+     "changed": false
+    },
+    {
+     "name": "main",
+     "sha": "4689a62a71826edd22c93503f5cc2fd7de45c694",
+     "changed": false
+    }
+   ],
+   "project_id": "boluo-internal",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/huicheng-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-25T23:30:38Z",
+   "branches": [
+    {
+     "name": "docs/project-introduction-2026-10-29",
+     "sha": "afa816afa6345d78e313c96d205aca9fa01b91f3",
+     "changed": false
+    },
+    {
+     "name": "docs/visual-project-showcase",
+     "sha": "4b5e1604b8d7d9708b286ba26cd598987984bfb0",
+     "changed": false
+    },
+    {
+     "name": "docs/why-and-digital-china",
+     "sha": "6a192e631cdf613eb2dfa6dd2159fd0b562dc1e9",
+     "changed": false
+    },
+    {
+     "name": "fix/path-before-future-20261029",
+     "sha": "08ca1222f97faf9e7599d8f9b7bb1a7b72a8ad20",
+     "changed": false
+    },
+    {
+     "name": "fix/restore-today-and-fun-nav",
+     "sha": "1abb4f07c4d79ee20a77711f329b16c694b41624",
+     "changed": false
+    },
+    {
+     "name": "holo-workspace-preview-2026-10-29",
+     "sha": "862f4bdcaef8572622c3c9705bdf57be373496fb",
+     "changed": false
+    },
+    {
+     "name": "main",
+     "sha": "24cfa513c779a3a3c79eb683e2dca83d0ded6089",
+     "changed": false
+    },
+    {
+     "name": "nav/money-third-after-holo",
+     "sha": "3fb0d7ca8f822ce550ab9d7fa250eb8a2c9e7ff1",
+     "changed": false
+    },
+    {
+     "name": "site/holo-workspace-as-homepage-2026-10-29",
+     "sha": "729c25197a3a346d028a61b3af8b042f4b3e6316",
+     "changed": false
+    },
+    {
+     "name": "site/ten-page-curated-journey",
+     "sha": "84337b43480a1bfe52b8419e261865ebe39f488f",
+     "changed": false
+    },
+    {
+     "name": "ui-redesign",
+     "sha": "8c7069e940a2c0a729e0626257b5cb8716659019",
+     "changed": false
+    },
+    {
+     "name": "ui/choices-knowledge-graph-v4-20261030",
+     "sha": "db7ff91ddcd1176d25136a96a1c5f280f5f3d055",
+     "changed": false
+    },
+    {
+     "name": "ui/choices-v3-planning-network-20261029",
+     "sha": "39f25618e101eded899fbf8791fe64202d8c7804",
+     "changed": false
+    },
+    {
+     "name": "ui/choices-v41-focus-events-20261030",
+     "sha": "2a8e1bf83d0852b82a9f2642d02c4adade0ff406",
+     "changed": false
+    },
+    {
+     "name": "ui/feed-distribution-visualization-2026-10-29",
+     "sha": "2ac3a09c203722ad2e334f6c2a39af014ef666fa",
+     "changed": false
+    },
+    {
+     "name": "ui/fun-city-explorer-20261029",
+     "sha": "adc91fc12c69fdebaa73734cfee6574cfaeaf312",
+     "changed": false
+    },
+    {
+     "name": "ui/fun-v3-cinematic-20261029",
+     "sha": "5b1d9305678c0d5c7ae507f701c9190d143506f0",
+     "changed": false
+    },
+    {
+     "name": "ui/intelligence-visualization-2026-10-29",
+     "sha": "443c6f2e07f33dc9afd291516f22043acb9683f7",
+     "changed": false
+    },
+    {
+     "name": "ui/money-v4-premium-flow-20261029",
+     "sha": "717cf3c51e090dc575ba441586bbd907a8f16a1d",
+     "changed": false
+    },
+    {
+     "name": "ui/today-money-funnel",
+     "sha": "be9e5c790eb7f0e12ac98aaece905e9b7fbc976d",
+     "changed": false
+    },
+    {
+     "name": "ui/unified-ten-page-navigation",
+     "sha": "994b0736ca60a2b666db8c10f19c5a463d77ccde",
+     "changed": false
+    }
+   ],
+   "project_id": "huicheng",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/grade7-math-visualized",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-29T05:57:13Z",
+   "branches": [
+    {
+     "name": "V.2",
+     "sha": "8054a603e4b3f2bc25f90cb2acb3cd17ad340f1e",
+     "changed": false
+    },
+    {
+     "name": "main",
+     "sha": "3a728e747c2d28d28c1989668372deb8ced7edac",
+     "changed": false
+    }
+   ],
+   "project_id": "math",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/boluo-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-29T06:36:14Z",
+   "branches": [
+    {
+     "name": "backup-20261026-before-rollback",
+     "sha": "a6644ee1add3654295c512011e9af28714783a92",
+     "changed": false
+    },
+    {
+     "name": "backup/boluo-v11-before-visual-redesign-2026-11-11",
+     "sha": "10ca72fc2705e177158e43a8d317291e37da0b5d",
+     "changed": false
+    },
+    {
+     "name": "backup/boluo-v11-visual-first-03-12-2026-11-11",
+     "sha": "c76b420c84d15fd58eb490729dc78fe72c07e35b",
+     "changed": false
+    },
+    {
+     "name": "backup/boluo2032-before-industry-page2-20261113",
+     "sha": "90804ce80ddc530edd616a9a31e2e880c134b8f7",
+     "changed": false
+    },
+    {
+     "name": "backup/boluo2032-before-page1-20261113",
+     "sha": "4842ec21fb33748ea19bc0c8d62ca24f8fc70524",
+     "changed": false
+    },
+    {
+     "name": "backup/boluo2032-before-page3-base-20261113",
+     "sha": "203a58e2a684253d2f291f6308a988abce47f758",
+     "changed": false
+    },
+    {
+     "name": "backup/boluo2032-before-page4-relations-20261113",
+     "sha": "ff8d5ae55631f2d885333338b3c503d712608a10",
+     "changed": false
+    },
+    {
+     "name": "backup/boluo2032-before-page5-service-20261113",
+     "sha": "4bb14b00eb0bcd86165d9177e1708d829d860f45",
+     "changed": false
+    },
+    {
+     "name": "backup/boluo2032-before-page6-agri-20261113",
+     "sha": "ee0c9a595e1128098a0dae3e708a5d1b5f4f1d3a",
+     "changed": false
+    },
+    {
+     "name": "backup/boluo2032-before-page7-projects-20261113",
+     "sha": "01fb77e23fe6c44cd3a2e16051631bac7e8c0cc8",
+     "changed": false
+    },
+    {
+     "name": "experiment/holo-v2",
+     "sha": "6715193cf9d3d8b6b7039499a347fd73c229d210",
+     "changed": false
+    },
+    {
+     "name": "experiment/holo-v2-deeplink",
+     "sha": "b357ecdf6ad16d799d6870869c78ae51c13340cc",
+     "changed": false
+    },
+    {
+     "name": "experiment/holo-v2-m2",
+     "sha": "72e1b964a0734b6508a40e7609ea53dee33adc9c",
+     "changed": false
+    },
+    {
+     "name": "experiment/holo-v2-m3",
+     "sha": "d17542e967b3d555aa1b7dfe307ab7fa6f264ba9",
+     "changed": false
+    },
+    {
+     "name": "feat/boluo-five-stage-evidence-experience",
+     "sha": "da6b2ecd3231f5d36c3b7e80397a51b691fea5d7",
+     "changed": false
+    },
+    {
+     "name": "feat/boluo-plain-language-20261029",
+     "sha": "59b25c72a85e30f7b64797fe81bbc9162a651ee1",
+     "changed": false
+    },
+    {
+     "name": "feat/boluo-story-network-graphs-20261029",
+     "sha": "7098f5beeecf2dc5fcbbaca9a8fcfabbfd0f4dd4",
+     "changed": false
+    },
+    {
+     "name": "feat/boluo-world-change-driven-20261029",
+     "sha": "4cb9007d45af950f98c62f8954361a9536f3b3d9",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo-01-05-evidence-editorial-ui-20261103",
+     "sha": "6d06060a2fcdb81976002b382c31816c6588fa36",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo-before-after-05-20261103",
+     "sha": "71a5393b0b7a12c24b068591c3de44cc4b9d2ca5",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo-editorial-03-compatible-20261103",
+     "sha": "7ebc0083c5e0c8c778599d37c0c80224af2ab094",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo-holo-v2-m1",
+     "sha": "b92688129dbaab7ac522c9ad69cdf75ba355bdb3",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo-holo-v2-m1-20261027",
+     "sha": "edc9883eccd707d6726ca0d8fe94879fc369cc15",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo-journey-010304-20261103",
+     "sha": "1c03960d9357abfb1e8e92f586696d6ba788c50b",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo-observation-editorial-ui-20261103",
+     "sha": "a4e84201821b56c96f8f39191ff639c59f3464df",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo2032-industry-page2-20261113",
+     "sha": "b25109c8fd0662d04464bb5603ed31b4c96d0d49",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo2032-page1-target-reality-20261113",
+     "sha": "2b58161fde7a246238de99e4366a706784fee68d",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo2032-page3-base-20261113",
+     "sha": "1e00956c0855433b3408d58a0172e4a877c85912",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo2032-page4-relations-20261113",
+     "sha": "b182c5547f9a95010605e0124ba3895b228fcd41",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo2032-page5-service-20261113",
+     "sha": "1242e4bfb8f62a80866fc15fe016aea757b65c07",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo2032-page6-agri-20261113",
+     "sha": "66699a26918c6a565d4c86bb480876555dbe78a5",
+     "changed": false
+    },
+    {
+     "name": "feature/boluo2032-page7-projects-20261113",
+     "sha": "7a2951660de98e1209d6f26f0dc07831f9cf562c",
+     "changed": false
+    },
+    {
+     "name": "feature/boro-industry-arena-internal-v1",
+     "sha": "61f49ad7d01b996448417a9e0b96bc385e35f455",
+     "changed": false
+    },
+    {
+     "name": "feature/holo-discovery-c004-20261103",
+     "sha": "a0aca4a761e0d41105a438a2bbe072b43c897415",
+     "changed": false
+    },
+    {
+     "name": "feature/holo-workspace-v1",
+     "sha": "310818d823b466b62a5bc10fa023e7b72061ed85",
+     "changed": false
+    },
+    {
+     "name": "fix/overview-mobile-and-navigation-20261104",
+     "sha": "94f6465f58e008dd8c8bffe79b200f55056b0b71",
+     "changed": false
+    },
+    {
+     "name": "intel/boluo-evidence-blindspots-20261103",
+     "sha": "f786f7640d76b15394e7b9333b5d19acb6669e62",
+     "changed": false
+    },
+    {
+     "name": "main",
+     "sha": "06f6e2768c81d30b6fd13276c0ec126b0953bf8d",
+     "changed": false
+    },
+    {
+     "name": "ui/01-05-motion-interaction-20261103",
+     "sha": "e81b52e5f9f75ca83dbe3166deb4b3a8e828e331",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-all-pages-polish-20261029",
+     "sha": "71e39c9c21fc116b67d3dd8629d70be7b50610f2",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-distinct-page-names-20261029",
+     "sha": "6cd4617eae40a1ad0e516e457226c4a962dff7f8",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-easy-entry-20261029",
+     "sha": "bdfa4a38b589c0a00c6efbad8043a9d36ad1ae5c",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-five-scene-world-v3-20261103",
+     "sha": "33d7edb54ea7920dadbe8f633e430742fa8cc1e5",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-fusion-home-20261029",
+     "sha": "64097b2e6be936faa08ebced1279d0ace0d225a6",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-huicheng-interaction-20261103",
+     "sha": "a9cff96c7a232761d4c2e43cb435f412b9fbece9",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-macos-harmony-six-scenes-20261103",
+     "sha": "c91b27b5b0a556802f4fd69707029f1c3da58d0a",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-reality-descriptive-v6-20261105",
+     "sha": "885be74769a06a65b8aea06f7bd408e83b8b34d7",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-reality-real-viz-v7-20261105",
+     "sha": "65e1d1824c6b7c47521beeaddffb96ffcca89b0f",
+     "changed": false
+    },
+    {
+     "name": "ui/boluo-six-native-workspace-20261103",
+     "sha": "e2cd14f01f24a8a703587a1fc4b280bd76171e54",
+     "changed": false
+    },
+    {
+     "name": "ui/coherent-observatory-20261104",
+     "sha": "1f0b9709400038f3e85b60e2b31aeda2ccd6bc45",
+     "changed": false
+    },
+    {
+     "name": "ui/reality-calibration-liveflow-v5-20261105",
+     "sha": "23d255036150abef831503afe052537823042489",
+     "changed": false
+    },
+    {
+     "name": "ui/reality-page-dynamic-v3",
+     "sha": "fc54d2fa8ba29761456b6a7d14a04ac5d717f130",
+     "changed": false
+    },
+    {
+     "name": "ui/reality-page-full-industry-atlas-v8-20261105",
+     "sha": "b0cdc616c9f45db26fc074fe5b3b3d91d1efd31c",
+     "changed": false
+    },
+    {
+     "name": "ui/reality-page-motion-v5",
+     "sha": "7c2b316a0f144976251ef7c599734dd0f40c9220",
+     "changed": false
+    }
+   ],
+   "project_id": "boluo",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/newzk-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-10T14:27:57Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "60a274fba2342e0b65409123ced8851da6d90a1b",
+     "changed": false
+    },
+    {
+     "name": "ui/cloud-lab-light-v2",
+     "sha": "1c17aa52e22145b6b85b76caec5c9e78f0703c84",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-choices-world-v14",
+     "sha": "8eebf2588dbc04ad3d4f9caa4d4c4a5cf7901edd",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-cinematic-home-v6",
+     "sha": "f4be906c162a6237ee07d82824c197523a682bd1",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-impact-animation-v8",
+     "sha": "209a78de68ce4a9018e90a1cd045a1e6676f681e",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-interactive-lab-v5",
+     "sha": "061a5f6407349f96e5a3241452d4cddb1f7312df",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-network-arcade-v13",
+     "sha": "ea80559a2f4012020aa5f1beba95460e2663d816",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-network-full-v11",
+     "sha": "070135daa047c85f997c806c56fe4669cd8e0d40",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-network-motion-v10",
+     "sha": "2c30dbe34ea20db5348d39ee29fdaa15205d27a9",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-network-play-v12",
+     "sha": "105f19b790646eb3e5f07ca5a9cd3c6bdab4e275",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-network-secretworld-v14",
+     "sha": "c76839f8101e6962fac4a6d8c9178804665bd7e5",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-portal-v7",
+     "sha": "805a58c43dfe554f3da9efda84122c531d009006",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-visual-polish-v4",
+     "sha": "c37b37a45a1af2d9cc496ed83a88dac85d540560",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-who-xray-v9",
+     "sha": "fb28e76e47fc2aa25b0d2cdab1dfb3036b5215ee",
+     "changed": false
+    },
+    {
+     "name": "ui/newzk-workbench-v3",
+     "sha": "012e088f2b131a776720fa0f2d203a5aa57b657b",
+     "changed": false
+    },
+    {
+     "name": "ui/visual-only-v4-full-features",
+     "sha": "697724a97ef2d99f59ae37ff73f7965a72965f64",
+     "changed": false
+    }
+   ],
+   "project_id": "newzk",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/zhongkai-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-10T14:27:54Z",
+   "branches": [
+    {
+     "name": "backup-before-restore-20261013",
+     "sha": "f6af36bc430240e4caa4c5c9c094ae402b6b583a",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v2-ui-only-20261014",
+     "sha": "b3a99f86afc7a3c21362e542e2b19ee4e7a53584",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3-workbench-20261014",
+     "sha": "38c86dc1a24ce2c7da394e204d86631281a0eee6",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.1-compare-ui-20261014",
+     "sha": "2189847ad61fd7e7415811ce40570b9e5612cd49",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.10-holo-unlocked-20261015",
+     "sha": "0a9a29afcba9e01e11eab674bee31db3ff81828c",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.11-secondpage-scenario-lab-20261016",
+     "sha": "9e9fc9b6cf2abc56f8a0bdc50c697726cb673b19",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.12-dynamic-evolution-20261016",
+     "sha": "b08389f4c6494dc32b29bc575456d91798c5f499",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.13-inflow-lab-20261017",
+     "sha": "c2323f5d2f5c718e9009831c9188c729e71921d1",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.14-company-research-assist-20261017",
+     "sha": "26f95bd240e6131fddb2576c46d74ad4ecd613df",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.15-china-search-zhongkai-case-20261017",
+     "sha": "a205984c9aeddd31bcb7644de7def0e8f244fc4a",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.16-sourced-dossier-scenario-20261017",
+     "sha": "56ebd63bf5c7fb4a1b3ae75a931c4a05db3031d4",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.17-china-investigation-engine-20261017",
+     "sha": "650396d62c5eaed70bfef37983fd0f1a583bf4d3",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.18-economic-transmission-review-20261017",
+     "sha": "3d6b9e4e82b4b25f89dde727901d6b6d0e4c43ac",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.19-decision-reversal-diligence-20261017",
+     "sha": "b6c68ea5c068209fda720fe8cce232da2c3baf96",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.2-robustness-20261014",
+     "sha": "a8415434dd6a4b23eae90ddb8f68c84b54223392",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.20-evidence-trust-audit-20261017",
+     "sha": "6e0bb38622335ab58689d63f796c2085a02203ff",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.21-enterprise-evidence-closure-20261017",
+     "sha": "82ebeace5dff413c09c796a6b9cd36d0156e10b7",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.21-immersion-readability-polish-20261017",
+     "sha": "87478d4ade28871b0b6b274b65d07145616b8035",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.21-story-explain-who-changed-20261018",
+     "sha": "ef188e546852c6effcf4180ed7b43b0a4a42c701",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.21-story-first-experience-20261017",
+     "sha": "e03bcfc3f3d0461824bdeb55b05fd3da9256751e",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.21-story-narrative-highlight-20261018",
+     "sha": "fb3a95965278dcf9632c376f72a65c7c445641c2",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.21-understandable-results-20261018",
+     "sha": "d17c6e7e0ff32f8064b9c76589c379ece5c35919",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.22-visual-interaction-20261018",
+     "sha": "8ed86814f8140a94f79d97174971f6e4c61a7e39",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.23-home-visible-impact-20261018",
+     "sha": "0bbd6de51d2be369495a22c9e0fec9efaa7cffff",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.24-story-continuity-20261018",
+     "sha": "e6b610cd28b20195e097db36331c0b0dc203b604",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.25-story-contrast-20261018",
+     "sha": "6e0304db4d9feb742a258d0a752462ccee24982d",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.26-story-understanding-20261018",
+     "sha": "91689cf687e4b272dd971af6b187a9c452c1f27f",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.3-evidence-audit-20261014",
+     "sha": "098ac0885695c240dbcdebea081a2695add7ad02",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.4-observations-20261014",
+     "sha": "da50cfa1471366d9224df8269c37eca8717f530e",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.5-prequential-20261015",
+     "sha": "abfd82ed02e5d23899981a37c6364c7460f4cd93",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.6-enterprise-inflow-20261015",
+     "sha": "30e706847e17747d0aa6af7491a7eb395339c98d",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.6-measurement-bridge-20261015",
+     "sha": "7ee670b4ac43c753f5cde310ed6e3d2caccb5733",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.7-explore-share-20261015",
+     "sha": "a0dc037dec4bd912310925d51edaa525977473f3",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.7-immersive-windtunnel-20261015",
+     "sha": "564c4d96df58d688c67d7e9775518eca9e3c3f9c",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.8-holo-unobstructed-20261015",
+     "sha": "547df12f3e7d50285a5880fe16dfd5e53cfd7367",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.8-holographic-stage-20261015",
+     "sha": "6b17e6c8c60a55152ccc61f1ab3eafaf72a629c9",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.9-experiment-impact-20261015",
+     "sha": "1e39ee53534b023f75c78590eafaba6ab54dfa2b",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v3.9-subject-atlas-20261015",
+     "sha": "5ba65b6918c1f896f241d75744e003527d93849f",
+     "changed": false
+    },
+    {
+     "name": "chatgpt/v321-synchronized-role-story-20261018",
+     "sha": "363a8cf2c14a8e252a7fc6f9452ef9964e99fd33",
+     "changed": false
+    },
+    {
+     "name": "feat/visual-first-puzzles-20261019",
+     "sha": "6cf430e1afa90122253c6aa758e3ad325a5b8947",
+     "changed": false
+    },
+    {
+     "name": "feat/zhongkai-three-mysteries-20261019",
+     "sha": "3010c5b33ea227fc2233ce45e67f18eb77084e2c",
+     "changed": false
+    },
+    {
+     "name": "fix/family-release-v3-scope-ci-20261028",
+     "sha": "2ad449a8ba3ecdecad8d5c8cc3e8db17855bbde3",
+     "changed": false
+    },
+    {
+     "name": "integration/zhongkai-family-lilin-20261028",
+     "sha": "76714f6e7ff1c105ee961e8cd0250b46b587fa85",
+     "changed": false
+    },
+    {
+     "name": "main",
+     "sha": "7e866e78128bf38384a7be2f14a77940f2e1f4e1",
+     "changed": false
+    },
+    {
+     "name": "ui/visual-refinement-20261013",
+     "sha": "0a62115a255c8f7b7152bb3d40907492b36b7ebc",
+     "changed": false
+    },
+    {
+     "name": "zhanglingshare-patch-1",
+     "sha": "d5a383c2eff50da9b2181e8e11703a7a844ef96e",
+     "changed": false
+    }
+   ],
+   "project_id": "zhongkai",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/longmen-simulator",
+   "private": false,
+   "default_branch": "master",
+   "pushed_at": "2026-11-25T11:14:30Z",
+   "branches": [
+    {
+     "name": "master",
+     "sha": "3d80bd30566a9b8af349a3278ad647b75e7fa85a",
+     "changed": false
+    }
+   ],
+   "project_id": "longmen",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/huiyang-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-29T06:36:17Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "9c64b79f57259e79f88f944e086c820cc6959e91",
+     "changed": false
+    }
+   ],
+   "project_id": "huiyang",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/dayawan-industrial-sandbox",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-25T12:04:10Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "25d3e4fac1315e3b1f1b1a865331aa3dae08c2be",
+     "changed": false
+    }
+   ],
+   "project_id": "dayawan",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/huicheng-simulator-archive",
+   "private": true,
+   "default_branch": "main",
+   "pushed_at": "2026-11-08T17:06:29Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "252b5ab32c17ef1f9798c333e3283b7713842fac",
+     "changed": false
+    }
+   ],
+   "project_id": "huicheng-archive",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/decision-windtunnel",
+   "private": true,
+   "default_branch": "main",
+   "pushed_at": "2026-11-08T16:45:17Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "d609e0633d5469429c99af936bb17f0eacd02c68",
+     "changed": false
+    }
+   ],
+   "project_id": "windtunnel",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/hainan-simulator",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-11-15T22:43:45Z",
+   "branches": [
+    {
+     "name": "backup/hainan-industry-v1-before-v2",
+     "sha": "037cb270b89acc8e9a3ec781d1d71b136eccb581",
+     "changed": false
+    },
+    {
+     "name": "backup/pre-agent-council-20261116",
+     "sha": "f0987b0cdee8893b4fe3612ee6164d2a2756f7db",
+     "changed": false
+    },
+    {
+     "name": "backup/pre-industry-20261116",
+     "sha": "544483f367b7c2172cd44e3b05568afaa368f195",
+     "changed": false
+    },
+    {
+     "name": "main",
+     "sha": "fcd1081d20b38c51549cafb088be579ca060983f",
+     "changed": false
+    }
+   ],
+   "project_id": "hainan",
+   "registered": true,
+   "reachable": true
+  },
+  {
+   "full_name": "zhanglingshare/nosurvey-lab",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-10-05T05:27:01Z",
+   "branches": [
+    {
+     "name": "main",
+     "sha": "34b8afc0c11dea75d21149596431779435e7d09a",
+     "changed": false
+    }
+   ],
+   "project_id": "nosurvey",
+   "registered": true,
+   "reachable": true
+  }
+ ]
+}

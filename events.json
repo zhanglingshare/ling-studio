@@ -1,258 +1,258 @@
 {
-  "schema": "ling-studio.events.v2",
-  "generated_at": "2026-11-29 18:54",
-  "events": [
-    {
-      "event_id": "gh:huiyang-simulator:9c64b79f57259e79f88f944e086c820cc6959e91",
-      "project_id": "huiyang",
-      "type": "repo.commit",
-      "observed_at": "2026-11-29T18:53:31+08:00",
-      "source": "github-read-only",
-      "simulated": false,
-      "message": "代码变化：建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号 · 1 个文件 +13/-0",
-      "evidence_ref": "github.com/zhanglingshare/huiyang-simulator/commit/9c64b79f57259e79f88f944e086c820cc6959e91",
-      "change": {
-        "after_sha": "9c64b79f57259e79f88f944e086c820cc6959e91",
-        "range": "head_commit",
-        "files_complete": true,
-        "before_sha": "694a7fe2ea8e4dcdad0a0f56c8ab8af1d0cb1a35",
-        "files": [
-          {
-            "path": "artifacts/radar-current/key-signals.json",
-            "status": "added",
-            "additions": 13,
-            "deletions": 0
-          }
-        ]
-      }
-    }
-  ],
-  "heartbeat": {
-    "at": "2026-11-29 18:54",
-    "status": "24/24 个登记仓库可达"
+ "schema": "ling-studio.events.v2",
+ "generated_at": "2026-11-30T01:36:50+08:00",
+ "events": [
+  {
+   "event_id": "gh:huiyang-simulator:9c64b79f57259e79f88f944e086c820cc6959e91",
+   "project_id": "huiyang",
+   "type": "repo.commit",
+   "observed_at": "2026-11-29T18:53:31+08:00",
+   "source": "github-read-only",
+   "simulated": false,
+   "message": "代码变化：建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号 · 1 个文件 +13/-0",
+   "evidence_ref": "github.com/zhanglingshare/huiyang-simulator/commit/9c64b79f57259e79f88f944e086c820cc6959e91",
+   "change": {
+    "after_sha": "9c64b79f57259e79f88f944e086c820cc6959e91",
+    "range": "head_commit",
+    "files_complete": true,
+    "before_sha": "694a7fe2ea8e4dcdad0a0f56c8ab8af1d0cb1a35",
+    "files": [
+     {
+      "path": "artifacts/radar-current/key-signals.json",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0
+     }
+    ]
+   }
+  }
+ ],
+ "heartbeat": {
+  "at": "2026-11-29 18:54",
+  "status": "24/24 个登记仓库可达"
+ },
+ "collectors": [
+  {
+   "project_id": "region",
+   "status": "parent",
+   "at": "2026-11-29 18:54",
+   "detail": "项目组"
   },
-  "collectors": [
-    {
-      "project_id": "region",
-      "status": "parent",
-      "at": "2026-11-29 18:54",
-      "detail": "项目组"
-    },
-    {
-      "project_id": "huizhou",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "huizhou-simulator · 最近提交 2026-11-19 03:18"
-    },
-    {
-      "project_id": "huicheng",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "huicheng-simulator · 最近提交 2026-11-26 07:30"
-    },
-    {
-      "project_id": "huiyang",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "huiyang-simulator · 最近提交 2026-11-29 14:36"
-    },
-    {
-      "project_id": "huidong",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "huidong-simulator · 最近提交 2026-11-29 14:36"
-    },
-    {
-      "project_id": "boluo",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "boluo-simulator · 最近提交 2026-11-29 14:36"
-    },
-    {
-      "project_id": "longmen",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "longmen-simulator · 最近提交 2026-11-25 19:14"
-    },
-    {
-      "project_id": "zhongkai",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "zhongkai-simulator · 最近提交 2026-11-10 22:27"
-    },
-    {
-      "project_id": "dayawan",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "dayawan-industrial-sandbox · 最近提交 2026-11-25 20:03"
-    },
-    {
-      "project_id": "lilin",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "lilin-decision-simulator · 最近提交 2026-11-25 19:14"
-    },
-    {
-      "project_id": "newzk",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "newzk-simulator · 最近提交 2026-11-10 22:27"
-    },
-    {
-      "project_id": "hainan",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "hainan-simulator · 最近提交 2026-11-16 06:43"
-    },
-    {
-      "project_id": "math",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "grade7-math-visualized · 最近提交 2026-11-29 13:57"
-    },
-    {
-      "project_id": "ch1",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "grade7-math-visualized · 最近提交 2026-11-28 04:37"
-    },
-    {
-      "project_id": "ch2",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "grade7-math-visualized · 最近提交 2026-11-28 04:37"
-    },
-    {
-      "project_id": "ch3",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "grade7-math-visualized · 最近提交 2026-11-28 05:50"
-    },
-    {
-      "project_id": "ch4",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "grade7-math-visualized · 最近提交 2026-11-28 05:50"
-    },
-    {
-      "project_id": "ch5",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "grade7-math-visualized · 最近提交 2026-11-28 05:45"
-    },
-    {
-      "project_id": "ch6",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "grade7-math-visualized · 最近提交 2026-11-29 13:56"
-    },
-    {
-      "project_id": "capstone",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "grade7-math-visualized · 最近提交 2026-11-28 14:24"
-    },
-    {
-      "project_id": "mistakes",
-      "status": "unconfirmed",
-      "at": "2026-11-29 18:54",
-      "detail": "grade7-math-visualized"
-    },
-    {
-      "project_id": "industry",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "yutai-demo · 最近提交 2026-11-28 05:57"
-    },
-    {
-      "project_id": "xiaoyu",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "yutai-demo · 最近提交 2026-11-26 01:24"
-    },
-    {
-      "project_id": "devices",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "yutai-demo · 最近提交 2026-11-26 01:13"
-    },
-    {
-      "project_id": "ai-office",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "yutai-demo · 最近提交 2026-11-28 05:57"
-    },
-    {
-      "project_id": "game",
-      "status": "parent",
-      "at": "2026-11-29 18:54",
-      "detail": "项目组"
-    },
-    {
-      "project_id": "civilization",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "life-simulator · 最近提交 2026-11-19 03:04"
-    },
-    {
-      "project_id": "father-son",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "parent-vent-observatory · 最近提交 2026-11-26 03:46"
-    },
-    {
-      "project_id": "experiment",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "shanhai-sandbox · 最近提交 2026-11-19 02:50"
-    },
-    {
-      "project_id": "huang",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "huang-simulator · 最近提交 2026-11-19 21:53"
-    },
-    {
-      "project_id": "radar",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "huizhou-radar · 最近提交 2026-11-29 16:52"
-    },
-    {
-      "project_id": "windtunnel",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "decision-windtunnel · 最近提交 2026-11-09 00:45"
-    },
-    {
-      "project_id": "boluo-internal",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "boluo-internal · 最近提交 2026-11-19 12:42"
-    },
-    {
-      "project_id": "huicheng-archive",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "huicheng-simulator-archive · 最近提交 2026-11-09 01:06"
-    },
-    {
-      "project_id": "nosurvey",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "nosurvey-lab · 最近提交 2026-10-05 13:26"
-    },
-    {
-      "project_id": "profile",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "zhanglingshare · 最近提交 2026-11-26 00:16"
-    },
-    {
-      "project_id": "studio",
-      "status": "ok",
-      "at": "2026-11-29 18:54",
-      "detail": "ling-studio · 最近提交 2026-11-29 18:32"
-    }
-  ]
+  {
+   "project_id": "huizhou",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "huizhou-simulator · 最近提交 2026-11-19 03:18"
+  },
+  {
+   "project_id": "huicheng",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "huicheng-simulator · 最近提交 2026-11-26 07:30"
+  },
+  {
+   "project_id": "huiyang",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "huiyang-simulator · 最近提交 2026-11-29 14:36"
+  },
+  {
+   "project_id": "huidong",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "huidong-simulator · 最近提交 2026-11-29 14:36"
+  },
+  {
+   "project_id": "boluo",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "boluo-simulator · 最近提交 2026-11-29 14:36"
+  },
+  {
+   "project_id": "longmen",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "longmen-simulator · 最近提交 2026-11-25 19:14"
+  },
+  {
+   "project_id": "zhongkai",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "zhongkai-simulator · 最近提交 2026-11-10 22:27"
+  },
+  {
+   "project_id": "dayawan",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "dayawan-industrial-sandbox · 最近提交 2026-11-25 20:03"
+  },
+  {
+   "project_id": "lilin",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "lilin-decision-simulator · 最近提交 2026-11-25 19:14"
+  },
+  {
+   "project_id": "newzk",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "newzk-simulator · 最近提交 2026-11-10 22:27"
+  },
+  {
+   "project_id": "hainan",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "hainan-simulator · 最近提交 2026-11-16 06:43"
+  },
+  {
+   "project_id": "math",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "grade7-math-visualized · 最近提交 2026-11-29 13:57"
+  },
+  {
+   "project_id": "ch1",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "grade7-math-visualized · 最近提交 2026-11-28 04:37"
+  },
+  {
+   "project_id": "ch2",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "grade7-math-visualized · 最近提交 2026-11-28 04:37"
+  },
+  {
+   "project_id": "ch3",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "grade7-math-visualized · 最近提交 2026-11-28 05:50"
+  },
+  {
+   "project_id": "ch4",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "grade7-math-visualized · 最近提交 2026-11-28 05:50"
+  },
+  {
+   "project_id": "ch5",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "grade7-math-visualized · 最近提交 2026-11-28 05:45"
+  },
+  {
+   "project_id": "ch6",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "grade7-math-visualized · 最近提交 2026-11-29 13:56"
+  },
+  {
+   "project_id": "capstone",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "grade7-math-visualized · 最近提交 2026-11-28 14:24"
+  },
+  {
+   "project_id": "mistakes",
+   "status": "unconfirmed",
+   "at": "2026-11-29 18:54",
+   "detail": "grade7-math-visualized"
+  },
+  {
+   "project_id": "industry",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "yutai-demo · 最近提交 2026-11-28 05:57"
+  },
+  {
+   "project_id": "xiaoyu",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "yutai-demo · 最近提交 2026-11-26 01:24"
+  },
+  {
+   "project_id": "devices",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "yutai-demo · 最近提交 2026-11-26 01:13"
+  },
+  {
+   "project_id": "ai-office",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "yutai-demo · 最近提交 2026-11-28 05:57"
+  },
+  {
+   "project_id": "game",
+   "status": "parent",
+   "at": "2026-11-29 18:54",
+   "detail": "项目组"
+  },
+  {
+   "project_id": "civilization",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "life-simulator · 最近提交 2026-11-19 03:04"
+  },
+  {
+   "project_id": "father-son",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "parent-vent-observatory · 最近提交 2026-11-26 03:46"
+  },
+  {
+   "project_id": "experiment",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "shanhai-sandbox · 最近提交 2026-11-19 02:50"
+  },
+  {
+   "project_id": "huang",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "huang-simulator · 最近提交 2026-11-19 21:53"
+  },
+  {
+   "project_id": "radar",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "huizhou-radar · 最近提交 2026-11-29 16:52"
+  },
+  {
+   "project_id": "windtunnel",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "decision-windtunnel · 最近提交 2026-11-09 00:45"
+  },
+  {
+   "project_id": "boluo-internal",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "boluo-internal · 最近提交 2026-11-19 12:42"
+  },
+  {
+   "project_id": "huicheng-archive",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "huicheng-simulator-archive · 最近提交 2026-11-09 01:06"
+  },
+  {
+   "project_id": "nosurvey",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "nosurvey-lab · 最近提交 2026-10-05 13:26"
+  },
+  {
+   "project_id": "profile",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "zhanglingshare · 最近提交 2026-11-26 00:16"
+  },
+  {
+   "project_id": "studio",
+   "status": "ok",
+   "at": "2026-11-29 18:54",
+   "detail": "ling-studio · 最近提交 2026-11-29 18:32"
+  }
+ ]
 }

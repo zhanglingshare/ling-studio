@@ -5,3 +5,8 @@ patch_v02.py
 .env
 *.env
 .env
+
+# webhook 运行时不入仓
+server/.env
+__pycache__/
+*.pyc
