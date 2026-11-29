@@ -4,7 +4,7 @@ name: sense
 # 第二段 analyze：需要才调用方舟（无变化不调用）；模型超时或额度耗尽不会推迟第一段的观测提交。
 on:
   schedule:
-    - cron: '0 */2 * * *'   # UTC，每 2 小时采集
+    - cron: '*/30 * * * *' # UTC，每 30 分钟采集
     - cron: '0 7 * * *'     # UTC 07:00 = 北京 15:00，下午那一轮带视觉巡检
   workflow_dispatch:
     inputs:
@@ -38,7 +38,7 @@ jobs:
           CHANGED=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))")
           LAST=$(git log -1 --format=%ct); NOW=$(date +%s); AGE=$(( (NOW-LAST)/3600 ))
           echo "提交变化 $CHANGED 项 · 上次提交 ${AGE}h 前"
-          git add data.js observations.json changes.json snapshots/latest.json
+          git add data.js observations.json changes.json events.json snapshots/latest.json
           if [ "$CHANGED" -gt 0 ]; then
             git commit -m "sense: ${CHANGED} 项代码变化 · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git pull --rebase -q || true
