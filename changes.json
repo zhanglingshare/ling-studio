@@ -1,5 +1,66 @@
 {
-  "generated_at": "2026-11-29T18:54:24+08:00",
-  "changed": [],
+  "generated_at": "2026-11-30T01:46:00+08:00",
+  "changed": [
+    {
+      "project_id": "industry",
+      "repo": "yutai-demo",
+      "path": null,
+      "prev_sha": "4ffea27",
+      "last_sha": "2a48e76",
+      "new_commits": [
+        {
+          "date": "11-30 01:41",
+          "sha": "2a48e76",
+          "msg": "voice: support ?api= backend override"
+        },
+        {
+          "date": "11-30 01:28",
+          "sha": "a5f7ee5",
+          "msg": "demo: add lite mode (fewer buttons) + voice interaction layer to 6 pages"
+        }
+      ],
+      "first_run": false
+    },
+    {
+      "project_id": "xiaoyu",
+      "repo": "yutai-demo",
+      "path": "yutai-v13-8/",
+      "prev_sha": "3ad4176",
+      "last_sha": "2a48e76",
+      "new_commits": [
+        {
+          "date": "11-30 01:41",
+          "sha": "2a48e76",
+          "msg": "voice: support ?api= backend override"
+        },
+        {
+          "date": "11-30 01:28",
+          "sha": "a5f7ee5",
+          "msg": "demo: add lite mode (fewer buttons) + voice interaction layer to 6 pages"
+        }
+      ],
+      "first_run": false
+    },
+    {
+      "project_id": "ai-office",
+      "repo": "yutai-demo",
+      "path": null,
+      "prev_sha": "4ffea27",
+      "last_sha": "2a48e76",
+      "new_commits": [
+        {
+          "date": "11-30 01:41",
+          "sha": "2a48e76",
+          "msg": "voice: support ?api= backend override"
+        },
+        {
+          "date": "11-30 01:28",
+          "sha": "a5f7ee5",
+          "msg": "demo: add lite mode (fewer buttons) + voice interaction layer to 6 pages"
+        }
+      ],
+      "first_run": false
+    }
+  ],
   "first_run_baseline": []
 }

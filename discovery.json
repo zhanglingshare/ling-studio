@@ -1,6 +1,6 @@
 {
  "schema": "ling-studio.discovery.v1",
- "generated_at": "2026-11-30T01:36:50+08:00",
+ "generated_at": "2026-11-30T01:45:55+08:00",
  "owner": "zhanglingshare",
  "counts": {
   "repos": 24,
@@ -8,7 +8,7 @@
   "registered": 24,
   "unmapped": 0,
   "branches": 172,
-  "changed_branches": 0,
+  "changed_branches": 2,
   "new_repos": 0,
   "unreachable": 0,
   "removed": 0
@@ -35,7 +35,7 @@
    "full_name": "zhanglingshare/ling-studio",
    "private": false,
    "default_branch": "main",
-   "pushed_at": "2026-11-29T17:31:06Z",
+   "pushed_at": "2026-11-29T17:45:43Z",
    "branches": [
     {
      "name": "backup/v08-event-bridge-20261130",
@@ -49,8 +49,8 @@
     },
     {
      "name": "main",
-     "sha": "5625efb9881f24c9008c7998f5b5ca6a4cfecf31",
-     "changed": false
+     "sha": "ccbd1707629d9b46011fada138506c712dfb8fdf",
+     "changed": true
     }
    ],
    "project_id": "studio",
@@ -77,12 +77,12 @@
    "full_name": "zhanglingshare/yutai-demo",
    "private": false,
    "default_branch": "main",
-   "pushed_at": "2026-11-29T17:28:43Z",
+   "pushed_at": "2026-11-29T17:41:15Z",
    "branches": [
     {
      "name": "main",
-     "sha": "a5f7ee511d4f672d1001b2636f06ace2db2ea882",
-     "changed": false
+     "sha": "2a48e76fd4c5e870fbcab917b276b9b6693d1b6d",
+     "changed": true
     }
    ],
    "project_id": "industry",
