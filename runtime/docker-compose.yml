@@ -20,7 +20,7 @@ services:
       LING_DB: /data/ling-runtime.sqlite3
       ARK_API_KEY: ${ARK_API_KEY}
       ARK_BASE_URL: ${ARK_BASE_URL:-https://ark.cn-beijing.volces.com/api/v3}
-      ARK_MODEL: ${ARK_MODEL}
+      ARK_MODEL: ${ARK_MODEL}\n      GH_TOKEN: ${GH_TOKEN:-}
     volumes: ["ling-data:/data"]
     restart: unless-stopped
 volumes:
