@@ -1,7 +1,7 @@
 {
   "schema": "ling-studio.skills-registry.v1",
-  "execution_mode": "hybrid",
-  "coverage": "all_repositories_and_discovered_repositories",
+  "execution_mode": "github_actions_daily",
+  "coverage": "public_repositories_and_registered_public_subprojects",
   "daily_scan": {
     "timezone": "Asia/Shanghai",
     "time": "15:00",
@@ -13,8 +13,8 @@
       "role": "项目侦察员",
       "skill": "skills/project-sentinel/SKILL.md",
       "trigger": [
-        "github_webhook",
-        "daily_scan"
+        "daily_scan",
+        "manual_dispatch"
       ]
     },
     {
@@ -22,7 +22,7 @@
       "role": "项目分析师",
       "skill": "skills/project-analyst/SKILL.md",
       "trigger": [
-        "normalized_change_event"
+        "daily_public_change_batch"
       ]
     },
     {
@@ -30,8 +30,8 @@
       "role": "质量检查员",
       "skill": "skills/project-qa/SKILL.md",
       "trigger": [
-        "risk_based_change",
-        "daily_review"
+        "daily_public_change_batch",
+        "manual_visual_review"
       ]
     },
     {
@@ -55,5 +55,12 @@
     "deploy": false,
     "production_control": false,
     "manual_approval_required": true
+  },
+  "runtime": {
+    "executor": "run_skills.py",
+    "receipt": "skills_run.json",
+    "model_provider": "volcengine_ark",
+    "private_repo_policy": "excluded_from_public_dashboard_and_external_model",
+    "vision": "manual_optional"
   }
 }
