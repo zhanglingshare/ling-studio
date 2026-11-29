@@ -1,0 +1,59 @@
+{
+  "schema": "ling-studio.skills-registry.v1",
+  "execution_mode": "hybrid",
+  "coverage": "all_repositories_and_discovered_repositories",
+  "daily_scan": {
+    "timezone": "Asia/Shanghai",
+    "time": "15:00",
+    "cron_utc": "0 7 * * *"
+  },
+  "agents": [
+    {
+      "id": "project-sentinel",
+      "role": "项目侦察员",
+      "skill": "skills/project-sentinel/SKILL.md",
+      "trigger": [
+        "github_webhook",
+        "daily_scan"
+      ]
+    },
+    {
+      "id": "project-analyst",
+      "role": "项目分析师",
+      "skill": "skills/project-analyst/SKILL.md",
+      "trigger": [
+        "normalized_change_event"
+      ]
+    },
+    {
+      "id": "project-qa",
+      "role": "质量检查员",
+      "skill": "skills/project-qa/SKILL.md",
+      "trigger": [
+        "risk_based_change",
+        "daily_review"
+      ]
+    },
+    {
+      "id": "project-strategist",
+      "role": "战略研究员",
+      "skill": "skills/project-strategist/SKILL.md",
+      "trigger": [
+        "daily_portfolio_review"
+      ]
+    }
+  ],
+  "model_routing": {
+    "simple_classification": "low_cost_text_model",
+    "code_impact": "strong_text_model",
+    "visual_qa": "vision_model",
+    "portfolio_strategy": "strong_text_model_on_demand"
+  },
+  "approval_policy": {
+    "repository_write": false,
+    "merge": false,
+    "deploy": false,
+    "production_control": false,
+    "manual_approval_required": true
+  }
+}
