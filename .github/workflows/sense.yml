@@ -4,7 +4,11 @@ name: sense
 on:
   schedule:
     - cron: '0 */2 * * *'   # UTC，每 2 小时整点
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      recent_hours:
+        description: '回看最近 N 小时并分析（0 = 只按变化触发）'
+        default: '0'
 
 permissions:
   contents: write
@@ -27,7 +31,10 @@ jobs:
           ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
         run: |
           CHANGED=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))")
-          if [ "$CHANGED" -gt 0 ]; then
+          H="${{ github.event.inputs.recent_hours }}"; H=${H:-0}
+          if [ "$H" -gt 0 ]; then
+            python3 analyze.py --recent --since=$H
+          elif [ "$CHANGED" -gt 0 ]; then
             python3 analyze.py
           else
             echo "无变化 → 不调用模型（省钱且不产生无意义分析）"
