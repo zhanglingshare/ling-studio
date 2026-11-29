@@ -44,13 +44,13 @@ def gh(path):
 
 
 def list_repos():
-    """全部仓库（含私有）。分页，避免 100 条上限当成全部。"""
+    """仅公开仓库；公开工作台不得采集私有元数据。"""
     out, page = [], 1
     while page <= 5:
-        b = gh(f"user/repos?affiliation=owner&per_page=100&sort=updated&page={page}")
+        b = gh(f"users/{OWNER}/repos?type=owner&per_page=100&sort=updated&page={page}")
         if not b:
             break
-        out.extend(b)
+        out.extend(r for r in b if not r.get("private") and r.get("owner", {}).get("login", "").lower() == OWNER.lower())
         if len(b) < 100:
             break
         page += 1
@@ -122,7 +122,7 @@ def main():
             prev = json.load(open(DISC, encoding="utf-8"))
         except Exception:
             prev = {}
-    prev_repos = {r["full_name"]: r for r in (prev.get("repos") or [])}
+    prev_repos = {r["full_name"]: r for r in (prev.get("repos") or []) if not r.get("private")}
 
     repos = list_repos()
     if not repos:
@@ -215,6 +215,8 @@ def main():
     seen = {x["full_name"] for x in out_repos}
     for full, p in prev_repos.items():
         if full not in seen:
+            # 不公开已转私有或不再可见的仓库标识。
+            continue
             missing.append(full)
             new_events.append({
                 "event_id": f"gh:{full}:removed:{NOW.strftime('%Y%m%d')}",
@@ -263,6 +265,8 @@ def main():
         except Exception:
             arch = {}
     arch_ids = set(arch.get("ids") or [])
+    allowed_prefixes = tuple("gh:" + r["full_name"] + ":" for r in out_repos)
+    arch_ids = {x for x in arch_ids if x.startswith(allowed_prefixes)}
 
     fresh = []
     for e in new_events:
@@ -272,7 +276,8 @@ def main():
             continue
         fresh.append(e)
 
-    keep = (cur.get("events") or [])[:40]
+    allowed = {r["full_name"] for r in out_repos}
+    keep = [e for e in (cur.get("events") or []) if e.get("repo") in allowed][:40]
     merged = fresh[:20] + keep
     ev = {
         "schema": cur.get("schema") or "ling-studio.events.v2",
