@@ -8,7 +8,8 @@ services:
     environment:
       PORT: "8080"
       LING_DB: /data/ling-runtime.sqlite3
-      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET}\n      LING_READ_TOKEN: ${LING_READ_TOKEN:-}
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET}
+      LING_READ_TOKEN: ${LING_READ_TOKEN:-}
     volumes: ["ling-data:/data"]
     restart: unless-stopped
   worker:
@@ -20,7 +21,8 @@ services:
       LING_DB: /data/ling-runtime.sqlite3
       ARK_API_KEY: ${ARK_API_KEY}
       ARK_BASE_URL: ${ARK_BASE_URL:-https://ark.cn-beijing.volces.com/api/v3}
-      ARK_MODEL: ${ARK_MODEL}\n      GH_TOKEN: ${GH_TOKEN:-}
+      ARK_MODEL: ${ARK_MODEL}
+      GH_TOKEN: ${GH_TOKEN:-}
     volumes: ["ling-data:/data"]
     restart: unless-stopped
 volumes:
