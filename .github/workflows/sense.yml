@@ -1,10 +1,11 @@
 name: sense
-# 凌哥开发工作台 · 感知层定时扫描（GitHub 只读）
-# 每 2 小时增量扫描一次；只有快照有变化才提交 → Pages 自动重建。
+# 凌哥开发工作台 · 两段式流水线
+# 第一段 sense：只读 GitHub，产出观测与 repo.commit 事件并提交，不依赖任何模型 Key。
+# 第二段 analyze：需要才调用方舟（无变化不调用）；模型超时或额度耗尽不会推迟第一段的观测提交。
 on:
   schedule:
-    - cron: '0 */2 * * *'   # UTC，每 2 小时整点（采集）
-    - cron: '0 7 * * *'     # UTC 07:00 = 北京 15:00，每天下午那一轮带视觉巡检
+    - cron: '0 */2 * * *'   # UTC，每 2 小时采集
+    - cron: '0 7 * * *'     # UTC 07:00 = 北京 15:00，下午那一轮带视觉巡检
   workflow_dispatch:
     inputs:
       recent_hours:
@@ -16,7 +17,7 @@ permissions:
 
 concurrency:
   group: sense
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   sense:
@@ -25,18 +26,42 @@ jobs:
       - uses: actions/checkout@v4
       - name: 增量扫描（只读 GitHub，不 push 任何业务仓库）
         env:
-          # OBS_TOKEN 用来读私有仓库（只有 contents:read 能力）；没有则退回本仓库 token
           GH_TOKEN: ${{ secrets.OBS_TOKEN }}
           FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then export GH_TOKEN="$FALLBACK_TOKEN"; fi
           python3 collect.py
+      - name: 有变化就提交（无变化只刷新采集时间，不产生事件）
+        run: |
+          git config user.name "ling-sense"
+          git config user.email "sense@users.noreply.github.com"
+          CHANGED=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))")
+          LAST=$(git log -1 --format=%ct); NOW=$(date +%s); AGE=$(( (NOW-LAST)/3600 ))
+          echo "提交变化 $CHANGED 项 · 上次提交 ${AGE}h 前"
+          git add data.js observations.json changes.json snapshots/latest.json
+          if [ "$CHANGED" -gt 0 ]; then
+            git commit -m "sense: ${CHANGED} 项代码变化 · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase -q || true
+            git push
+          elif [ "$AGE" -ge 12 ]; then
+            git commit -m "sense: 心跳刷新（无变化）· $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase -q || true
+            git push
+          else
+            echo "无变化且心跳未过期，不提交（没有变化就不产生事件）"
+          fi
+
+  analyze:
+    needs: sense
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - name: 认知层（仅有真实变化时调用豆包；免费额度按模型/天轮转）
         env:
           ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
         run: |
-          CHANGED=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))")
           H="${{ github.event.inputs.recent_hours }}"; H=${H:-0}
+          CHANGED=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))")
           if [ "$H" -gt 0 ]; then
             python3 analyze.py --recent --since=$H
           elif [ "$CHANGED" -gt 0 ]; then
@@ -59,22 +84,13 @@ jobs:
           else
             echo "跳过视觉巡检：今天已巡过，或不在下午时段（每天一轮）"
           fi
-      - name: 快照有变化才提交
+      - name: 提交分析/巡检结果
         run: |
           git config user.name "ling-sense"
           git config user.email "sense@users.noreply.github.com"
-          CHANGED=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))")
-          LAST=$(git log -1 --format=%ct); NOW=$(date +%s); AGE=$(( (NOW-LAST)/3600 ))
-          VIS=$(git status --porcelain vision.json shots/ | wc -l)
-          echo "提交变化 $CHANGED 项 · 视觉快照变动 $VIS 项 · 上次提交 ${AGE}h 前"
-          if [ "$CHANGED" -gt 0 ] || [ "$VIS" -gt 0 ]; then
-            git add data.js observations.json changes.json snapshots/latest.json
-            git commit -m "sense: ${CHANGED} 项提交变化 / ${VIS} 项视觉变动 · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git add analyses.json vision.json shots/ data.js 2>/dev/null || true
+          if git diff --cached --quiet; then echo "没有新结果，不提交"; else
+            git commit -m "analyze: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git pull --rebase -q || true
             git push
-          elif [ "$AGE" -ge 12 ]; then
-            git add data.js observations.json analyses.json vision.json ark_usage.json changes.json snapshots/latest.json shots/vision_*.png
-            git commit -m "sense: 心跳刷新（无变化）· $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git push
-          else
-            echo "无变化且心跳未过期，不提交（没有变化就不产生事件）"
           fi

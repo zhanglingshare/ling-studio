@@ -1,5 +1,5 @@
 {
-  "taken_at": "2026-11-29T18:27:50+08:00",
+  "taken_at": "2026-11-29T18:54:24+08:00",
   "projects": {
     "region": {
       "status": "parent"
@@ -10,6 +10,7 @@
       "path": null,
       "commits_30d": 1,
       "last_sha": "d61d4d5",
+      "last_sha_full": "d61d4d570169781bad149b11a20142d3aec08677",
       "last_date": "2026-11-19 03:18",
       "last_msg": "惠州市产业决策风洞 v1.0：全市产业网络命运重跑机器"
     },
@@ -19,6 +20,7 @@
       "path": null,
       "commits_30d": 90,
       "last_sha": "24cfa51",
+      "last_sha_full": "24cfa513c779a3a3c79eb683e2dca83d0ded6089",
       "last_date": "2026-11-26 07:30",
       "last_msg": "数据更新：早档火山实验 8 条，豆包判断后保留 8 条（2026-11-26）"
     },
@@ -28,6 +30,7 @@
       "path": null,
       "commits_30d": 9,
       "last_sha": "9c64b79",
+      "last_sha_full": "9c64b79f57259e79f88f944e086c820cc6959e91",
       "last_date": "2026-11-29 14:36",
       "last_msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
     },
@@ -37,6 +40,7 @@
       "path": null,
       "commits_30d": 81,
       "last_sha": "1e890ed",
+      "last_sha_full": "1e890ed127a3edf5fccaaf256e293bfa42f01498",
       "last_date": "2026-11-29 14:36",
       "last_msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
     },
@@ -46,6 +50,7 @@
       "path": null,
       "commits_30d": 300,
       "last_sha": "06f6e27",
+      "last_sha_full": "06f6e2768c81d30b6fd13276c0ec126b0953bf8d",
       "last_date": "2026-11-29 14:36",
       "last_msg": "建立 radar-current 固定入口：供雷达在无克隆环境读取最新信号"
     },
@@ -55,6 +60,7 @@
       "path": null,
       "commits_30d": 7,
       "last_sha": "3d80bd3",
+      "last_sha_full": "3d80bd30566a9b8af349a3278ad647b75e7fa85a",
       "last_date": "2026-11-25 19:14",
       "last_msg": "话术调整：开场与导语统一口语、去浮词 2026-11-25"
     },
@@ -64,6 +70,7 @@
       "path": null,
       "commits_30d": 6,
       "last_sha": "7e866e7",
+      "last_sha_full": "7e866e78128bf38384a7be2f14a77940f2e1f4e1",
       "last_date": "2026-11-10 22:27",
       "last_msg": "Revert \"数据更新 2026-11-10 晚档：补入沥林在线访谈（11/10 窗口内），剔除逾期条目，note 说明近一周口径\""
     },
@@ -73,6 +80,7 @@
       "path": null,
       "commits_30d": 5,
       "last_sha": "25d3e4f",
+      "last_sha_full": "25d3e4fac1315e3b1f1b1a865331aa3dae08c2be",
       "last_date": "2026-11-25 20:03",
       "last_msg": "话术调整：七幕标题改问题式、导语统一口语 2026-11-25"
     },
@@ -82,6 +90,7 @@
       "path": null,
       "commits_30d": 3,
       "last_sha": "1cd9eef",
+      "last_sha_full": "1cd9eef47af67d13295b8dde1ad631d243ab771a",
       "last_date": "2026-11-25 19:14",
       "last_msg": "话术调整：开场与导语统一口语、去浮词 2026-11-25"
     },
@@ -91,6 +100,7 @@
       "path": null,
       "commits_30d": 5,
       "last_sha": "60a274f",
+      "last_sha_full": "60a274fba2342e0b65409123ced8851da6d90a1b",
       "last_date": "2026-11-10 22:27",
       "last_msg": "Revert \"数据更新 2026-11-10 晚档：补入沥林在线访谈（11/10 窗口内），剔除逾期条目，note 说明近一周口径\""
     },
@@ -100,6 +110,7 @@
       "path": null,
       "commits_30d": 54,
       "last_sha": "fcd1081",
+      "last_sha_full": "fcd1081d20b38c51549cafb088be579ca060983f",
       "last_date": "2026-11-16 06:43",
       "last_msg": "test(hainan-agents): select first of two valid dissent interactions after adding graphical argument "
     },
@@ -109,6 +120,7 @@
       "path": null,
       "commits_30d": 300,
       "last_sha": "3a728e7",
+      "last_sha_full": "3a728e747c2d28d28c1989668372deb8ced7edac",
       "last_date": "2026-11-29 13:57",
       "last_msg": "Add new chapter six to chapter list and its dedicated geometry capstones to priority section"
     },
@@ -118,6 +130,7 @@
       "path": "ct1128-chapter1/",
       "commits_30d": 2,
       "last_sha": "4015f2f",
+      "last_sha_full": "4015f2f3fd9fbcd08b05af922ca684273494aa69",
       "last_date": "2026-11-28 04:37",
       "last_msg": "Correct triple opposite number challenge answer"
     },
@@ -127,6 +140,7 @@
       "path": "ct1128-chapter2/",
       "commits_30d": 1,
       "last_sha": "f31b837",
+      "last_sha_full": "f31b8375e57d4966b39f94f20bb8e626388fa5d0",
       "last_date": "2026-11-28 04:37",
       "last_msg": "Add new chapter 2 rational number operations course with independent teacher and practice modes"
     },
@@ -136,6 +150,7 @@
       "path": "ct1128-chapter3/",
       "commits_30d": 6,
       "last_sha": "0aefc56",
+      "last_sha_full": "0aefc567f4807a471d9ab32e8c140d5bccea7636",
       "last_date": "2026-11-28 05:50",
       "last_msg": "Chapter 3: child focus, safe review, first-attempt and correction outcomes"
     },
@@ -145,6 +160,7 @@
       "path": "ct1128-chapter4/",
       "commits_30d": 6,
       "last_sha": "af94d96",
+      "last_sha_full": "af94d968d5e0f8eca08c6f76b3aeee8dfe5d0f91",
       "last_date": "2026-11-28 05:50",
       "last_msg": "Chapter 4: child focus, safe review, first-attempt and correction outcomes"
     },
@@ -154,6 +170,7 @@
       "path": "ct1128-chapter5/",
       "commits_30d": 14,
       "last_sha": "7a22dd0",
+      "last_sha_full": "7a22dd0db408eb30801760b6be8981162fdd5c4b",
       "last_date": "2026-11-28 05:45",
       "last_msg": "Upgrade chapter 5: child-paced focus, math speech, distinct independent practice outcomes and review"
     },
@@ -163,6 +180,7 @@
       "path": "ct1129-chapter6/",
       "commits_30d": 2,
       "last_sha": "41225ce",
+      "last_sha_full": "41225ce617f4bc3f67d31270b9eca30327ebe056",
       "last_date": "2026-11-29 13:56",
       "last_msg": "Correct geometry notation speech, net flattening and three-view constraints; animate route and measu"
     },
@@ -172,6 +190,7 @@
       "path": "ct1128-capstone-chapters/",
       "commits_30d": 10,
       "last_sha": "d01fb47",
+      "last_sha_full": "d01fb47b7d94ca8f57e674e6c3ae1702853492a1",
       "last_date": "2026-11-28 14:24",
       "last_msg": "Diversify five-chapter capstone models with constraint, operation, transport and salt-water scenes"
     },
@@ -185,6 +204,7 @@
       "path": null,
       "commits_30d": 12,
       "last_sha": "4ffea27",
+      "last_sha_full": "4ffea2748849785f713abbaf6bf152468c4932b6",
       "last_date": "2026-11-28 05:57",
       "last_msg": "day strip: color-only cells"
     },
@@ -194,6 +214,7 @@
       "path": "yutai-v13-8/",
       "commits_30d": 2,
       "last_sha": "3ad4176",
+      "last_sha_full": "3ad4176d0ba1d0ca55fdf995a6d507da2b4dc9e5",
       "last_date": "2026-11-26 01:24",
       "last_msg": "演进时钟入口改挂场景矩阵条，修订事件流边界文案"
     },
@@ -203,6 +224,7 @@
       "path": "yutai-v15-capability/",
       "commits_30d": 1,
       "last_sha": "83c032c",
+      "last_sha_full": "83c032c0cd7288566c387dcc1dd493c94a23e780",
       "last_date": "2026-11-26 01:13",
       "last_msg": "宇泰智能数据中心 · 本地演示站（11 版全量 + 能力矩阵导航 + 演进时钟）"
     },
@@ -212,6 +234,7 @@
       "path": null,
       "commits_30d": 12,
       "last_sha": "4ffea27",
+      "last_sha_full": "4ffea2748849785f713abbaf6bf152468c4932b6",
       "last_date": "2026-11-28 05:57",
       "last_msg": "day strip: color-only cells"
     },
@@ -224,6 +247,7 @@
       "path": null,
       "commits_30d": 1,
       "last_sha": "fc0e8df",
+      "last_sha_full": "fc0e8dfb6e96a3dfd0102c83f63fc29f9d43f9ae",
       "last_date": "2026-11-19 03:04",
       "last_msg": "中国人生模拟器 v1：找到自己、实现自己的决策辅助"
     },
@@ -233,6 +257,7 @@
       "path": null,
       "commits_30d": 4,
       "last_sha": "163ce14",
+      "last_sha_full": "163ce1440cd25b477b74a0b229340f7a8167d203",
       "last_date": "2026-11-26 03:46",
       "last_msg": "feat: 新增「玩点别的」——耳朵翻译器 / 废话段位 / 今日一签"
     },
@@ -242,6 +267,7 @@
       "path": null,
       "commits_30d": 3,
       "last_sha": "242110b",
+      "last_sha_full": "242110b32c4bb5e625966ad19440aa5bce962bbd",
       "last_date": "2026-11-19 02:50",
       "last_msg": "新增黄仁勋结局模拟器（四模型+SNA+SEM+MC+反事实+决策画像）"
     },
@@ -251,6 +277,7 @@
       "path": null,
       "commits_30d": 7,
       "last_sha": "f8dd46e",
+      "last_sha_full": "f8dd46e60fb24834aec0f929902de2c7ede8a289",
       "last_date": "2026-11-19 21:53",
       "last_msg": "fix(sna): 网络页接入全局参数并修复手机端响应式变形"
     },
@@ -260,6 +287,7 @@
       "path": null,
       "commits_30d": 20,
       "last_sha": "d0514d9",
+      "last_sha_full": "d0514d93205c012183fc4293e5cf45f4fe5c9dee",
       "last_date": "2026-11-29 16:52",
       "last_msg": "区页：顶部图提亮、心跳改13周柱、状态条放大"
     },
@@ -269,6 +297,7 @@
       "path": null,
       "commits_30d": 1,
       "last_sha": "d609e06",
+      "last_sha_full": "d609e0633d5469429c99af936bb17f0eacd02c68",
       "last_date": "2026-11-09 00:45",
       "last_msg": "重写项目说明"
     },
@@ -278,6 +307,7 @@
       "path": null,
       "commits_30d": 108,
       "last_sha": "4689a62",
+      "last_sha_full": "4689a62a71826edd22c93503f5cc2fd7de45c694",
       "last_date": "2026-11-19 12:42",
       "last_msg": "Use decision-support language in V7 evidence and scenario workspace"
     },
@@ -287,6 +317,7 @@
       "path": null,
       "commits_30d": 92,
       "last_sha": "252b5ab",
+      "last_sha_full": "252b5ab32c17ef1f9798c333e3283b7713842fac",
       "last_date": "2026-11-09 01:06",
       "last_msg": "私有侧归档：方法档案（撤下的分层定义/来源原文/口径选择）+ 私有索引"
     },
@@ -296,6 +327,7 @@
       "path": null,
       "commits_30d": 0,
       "last_sha": "34b8afc",
+      "last_sha_full": "34b8afc0c11dea75d21149596431779435e7d09a",
       "last_date": "2026-10-05 13:26",
       "last_msg": "feat: update auto-demo to v0.2.0 research-assistant flow with cited scales, graph dashboard, SPSS/Sm"
     },
@@ -305,6 +337,7 @@
       "path": null,
       "commits_30d": 13,
       "last_sha": "1f8dead",
+      "last_sha_full": "1f8dead206d157eac3d20408ad94acf8fce9cc37",
       "last_date": "2026-11-26 00:16",
       "last_msg": "Add Yutai historical version center with verified links and honest archive status"
     },
@@ -312,10 +345,11 @@
       "status": "ok",
       "repo": "ling-studio",
       "path": null,
-      "commits_30d": 22,
-      "last_sha": "937f6db",
-      "last_date": "2026-11-29 18:25",
-      "last_msg": "sense: 1 项提交变化 / 19 项视觉变动 · 2026-11-29T10:25:10Z"
+      "commits_30d": 24,
+      "last_sha": "e7994c7",
+      "last_sha_full": "e7994c7c6bbc4fddd46be4cd5359f48ce585703a",
+      "last_date": "2026-11-29 18:32",
+      "last_msg": "V0.6 重绘会清掉外部区块：加守护，缺失即补"
     }
   }
 }

@@ -89,7 +89,7 @@ def commits(repo, sub):
         for c in b:
             try:
                 out.append((dt(c["commit"]["author"]["date"]), c["sha"][:7],
-                            (c["commit"]["message"] or "").splitlines()[0]))
+                            (c["commit"]["message"] or "").splitlines()[0], c["sha"]))
             except Exception:
                 pass
         if len(b) < 100:
@@ -98,6 +98,26 @@ def commits(repo, sub):
     out.sort(key=lambda x: x[0], reverse=True)
     return out
 
+def commit_files(repo, sha, sub):
+    """读取该次提交的文件差异（GitHub 只读）。失败返回 (None, False)。"""
+    c = gh(f"repos/{OWNER}/{repo}/commits/{sha}")
+    if not c or "files" not in c:
+        return None, False
+    files_all = c.get("files") or []
+    keep = []
+    for f in files_all:
+        path = f.get("filename") or ""
+        if sub and not path.startswith(sub):
+            continue
+        st = f.get("status") or "modified"
+        if st not in ("added", "removed", "modified", "renamed", "copied", "changed", "unchanged"):
+            st = "modified"
+        keep.append({"path": path[:500], "status": st,
+                     "additions": int(f.get("additions") or 0),
+                     "deletions": int(f.get("deletions") or 0)})
+    complete = len(keep) <= 100
+    return keep[:100], complete
+
 def last_any(repo):
     """不限时间窗的最后一次提交：用来给"近 30 天无提交"的仓库补真实最后日期。"""
     b = gh(f"repos/{OWNER}/{repo}/commits?per_page=1")
@@ -105,7 +125,7 @@ def last_any(repo):
         return None
     try:
         c = b[0]
-        return (dt(c["commit"]["author"]["date"]), c["sha"][:7], (c["commit"]["message"] or "").splitlines()[0])
+        return (dt(c["commit"]["author"]["date"]), c["sha"][:7], (c["commit"]["message"] or "").splitlines()[0], c["sha"])
     except Exception:
         return None
 
@@ -144,10 +164,11 @@ for pid, (repo, sub, pst) in REG.items():
     cs = commits(repo, sub)
     last = cs[0] if cs else last_any(repo)
     prev_sha = prev.get(pid, {}).get("last_sha")
-    recent_map[pid] = [{"ts": int(d.timestamp()), "date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m[:80]} for d, s_, m in cs[:5]]
+    recent_map[pid] = [{"ts": int(d.timestamp()), "date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m[:80]} for d, s_, m, _full in cs[:5]]
     snap = {"status": "ok", "repo": repo, "path": sub,
             "commits_30d": len(cs),
             "last_sha": last[1] if last else None,
+            "last_sha_full": last[3] if last else None,
             "last_date": last[0].strftime("%Y-%m-%d %H:%M") if last else None,
             "last_msg": last[2][:100] if last else None}
     snapshot[pid] = snap
@@ -169,8 +190,67 @@ for pid, (repo, sub, pst) in REG.items():
             new_cs.append(c)
         changes.append({"project_id": pid, "repo": repo, "path": sub,
                         "prev_sha": prev_sha, "last_sha": last[1],
-                        "new_commits": [{"date": d.strftime("%m-%d %H:%M"), "sha": s, "msg": m} for d, s, m in (new_cs or cs[:5])][:5],
+                        "new_commits": [{"date": d.strftime("%m-%d %H:%M"), "sha": s, "msg": m} for d, s, m, _f in (new_cs or cs[:5])][:5],
                         "first_run": prev_sha is None})
+
+# ===== 变化 → 事件（V0.7 契约：repo.commit 必须带 change，SHA 为 40 位） =====
+events = []
+repo_of = {pid: (repo, sub) for pid, (repo, sub, _st) in REG.items() if repo}
+prev_snap = {k: v for k, v in prev.items()}
+for ch in changes:
+    pid, repo = ch["project_id"], ch["repo"]
+    if pid in NO_CHANGE:
+        continue
+    sub = (repo_of.get(pid) or (None, None))[1]
+    after = (snapshot.get(pid) or {}).get("last_sha_full")
+    before = (prev_snap.get(pid) or {}).get("last_sha_full")
+    if not after or len(after) != 40:
+        continue
+    if ch["first_run"]:
+        events.append({"event_id": f"gh:{repo}:{after}", "project_id": pid, "type": "repo.baseline",
+                       "observed_at": NOW.isoformat(timespec="seconds"), "source": "github-read-only",
+                       "simulated": False, "message": f"建立观测基线（不算变化）：{ch.get('last_sha') or after[:7]}",
+                       "evidence_ref": f"github.com/{OWNER}/{repo}/commit/{after}",
+                       **({"data_class": "public-development"} if pid in YUTAI else {})})
+        continue
+    files, complete = commit_files(repo, after, sub)
+    chg = {"after_sha": after, "range": "head_commit", "files_complete": bool(complete)}
+    if before and len(before) == 40 and before != after:
+        chg["before_sha"] = before
+    if files is not None:
+        chg["files"] = files
+    head = (ch.get("new_commits") or [{}])[0]
+    add = sum(f["additions"] for f in (files or []))
+    dele = sum(f["deletions"] for f in (files or []))
+    msg = str(head.get("msg") or "有新的提交")[:300]
+    note = f"代码变化：{msg}"
+    if files is None:
+        note += " · 文件清单暂不可得（SHA 已记录）"
+    elif files:
+        note += f" · {len(files)} 个文件 +{add}/-{dele}" + ("" if complete else "（已截断）")
+    else:
+        note += " · 该提交未触及登记路径"
+    events.append({"event_id": f"gh:{repo}:{after}", "project_id": pid, "type": "repo.commit",
+                   "observed_at": NOW.isoformat(timespec="seconds"), "source": "github-read-only",
+                   "simulated": False, "message": note[:2000],
+                   "evidence_ref": f"github.com/{OWNER}/{repo}/commit/{after}",
+                   "change": chg,
+                   **({"data_class": "public-development"} if pid in YUTAI else {})})
+# 事件要跨轮次保留：与上一版 data.js 的事件合并，按 event_id 去重，保留最近 200 条
+events.sort(key=lambda e: e["observed_at"], reverse=True)
+_prev_ev = []
+try:
+    _pd = open(os.path.join(HERE, "data.js"), encoding="utf-8").read()
+    if _pd.strip():
+        _prev_ev = (json.loads(_pd[len("window.LING_DATA="):].rstrip().rstrip(";")).get("events") or [])
+except Exception as e:
+    print("读取旧事件失败：", e)
+_by_id = {e.get("event_id"): e for e in events}
+for e in _prev_ev:
+    if e.get("event_id") and e["event_id"] not in _by_id:
+        _by_id[e["event_id"]] = e
+events = sorted(_by_id.values(), key=lambda e: e.get("observed_at", ""), reverse=True)[:200]
+print(f"事件 {len(events)} 条（其中变化 {len([e for e in events if e['type']=='repo.commit'])} 条）")
 
 # ===== 全仓库清点：不区分真项目/模拟项目，只看有没有变化 =====
 mapped = {v[0]: pid for pid, v in REG.items() if v[0]}
@@ -195,17 +275,22 @@ for r in all_repos:
             discovered.append(name)
             snapshot[pid2] = {"status": "ok", "repo": name, "path": None, "commits_30d": len(cs),
                               "last_sha": last[1] if last else None,
+                              "last_sha_full": last[3] if last else None,
+            "last_sha_full": last[3] if last else None,
                               "last_date": last[0].strftime("%Y-%m-%d %H:%M") if last else None,
                               "last_msg": last[2][:100] if last else None}
             prev_sha2 = prev.get(pid2, {}).get("last_sha")
-            recent_map[pid2] = [{"ts": int(d.timestamp()), "date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m[:80]} for d, s_, m in cs[:5]]
+            recent_map[pid2] = [{"ts": int(d.timestamp()), "date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m[:80]} for d, s_, m, _full in cs[:5]]
             if prev_sha2 != (last[1] if last else None):
                 changes.append({"project_id": pid2, "repo": name, "path": None, "prev_sha": prev_sha2,
-                                "last_sha": last[1] if last else None, "first_run": prev_sha2 is None,
-                                "new_commits": [{"date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m} for d, s_, m in cs[:5]]})
+                                "last_sha": last[1] if last else None,
+                              "last_sha_full": last[3] if last else None,
+            "last_sha_full": last[3] if last else None, "first_run": prev_sha2 is None,
+                                "new_commits": [{"date": d.strftime("%m-%d %H:%M"), "sha": s_, "msg": m} for d, s_, m, _full in cs[:5]]})
         row = {"name": name, "private": priv, "project_id": pid2, "repo": name,
                "last_date": last[0].strftime("%Y-%m-%d %H:%M") if last else None,
-               "last_sha": last[1] if last else None, "last_msg": last[2][:100] if last else None,
+               "last_sha": last[1] if last else None,
+            "last_sha_full": last[3] if last else None, "last_msg": last[2][:100] if last else None,
                "commits_30d": len(cs), "changed": False}
     repo_rows.append(row)
 repo_rows.sort(key=lambda x: (x["last_date"] or ""), reverse=True)
@@ -236,6 +321,7 @@ except Exception as e:
     print("读取旧 data.js 失败：", e)
 payload = {"observations": records, "snapshot": snapshot, "heartbeat": heartbeat, "recent": recent_map,
            "repos": repo_rows, "changed_ids": [c["project_id"] for c in changes if not c["first_run"]],
+           "events": events[-200:],
            "generated_at": NOW.strftime("%Y-%m-%d %H:%M")}
 # 保留上一次的认知/视觉结果（由 analyze.py / vision.py 单独更新）
 for kk in ("analysis", "vision", "usage_today"):

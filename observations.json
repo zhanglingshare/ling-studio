@@ -1,13 +1,13 @@
 {
   "schema": "ling-studio.observations.v1",
-  "generated_at": "2026-11-29T18:27:50+08:00",
+  "generated_at": "2026-11-29T18:54:24+08:00",
   "collector": "ling-studio-github-readonly/0.2",
   "records": [
     {
       "project_id": "huizhou",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 10 天前 · 近30天 1 次",
       "evidence_ref": "github.com/zhanglingshare/huizhou-simulator/commit/d61d4d5"
@@ -16,7 +16,7 @@
       "project_id": "huicheng",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 3 天前 · 近30天 90 次",
       "evidence_ref": "github.com/zhanglingshare/huicheng-simulator/commit/24cfa51"
@@ -25,7 +25,7 @@
       "project_id": "huiyang",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 今天 · 近30天 9 次",
       "evidence_ref": "github.com/zhanglingshare/huiyang-simulator/commit/9c64b79"
@@ -34,7 +34,7 @@
       "project_id": "huidong",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 今天 · 近30天 81 次",
       "evidence_ref": "github.com/zhanglingshare/huidong-simulator/commit/1e890ed"
@@ -43,7 +43,7 @@
       "project_id": "boluo",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 今天 · 近30天 300+ 次",
       "evidence_ref": "github.com/zhanglingshare/boluo-simulator/commit/06f6e27"
@@ -52,7 +52,7 @@
       "project_id": "longmen",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 3 天前 · 近30天 7 次",
       "evidence_ref": "github.com/zhanglingshare/longmen-simulator/commit/3d80bd3"
@@ -61,7 +61,7 @@
       "project_id": "zhongkai",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 18 天前 · 近30天 6 次",
       "evidence_ref": "github.com/zhanglingshare/zhongkai-simulator/commit/7e866e7"
@@ -70,7 +70,7 @@
       "project_id": "dayawan",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 3 天前 · 近30天 5 次",
       "evidence_ref": "github.com/zhanglingshare/dayawan-industrial-sandbox/commit/25d3e4f"
@@ -79,7 +79,7 @@
       "project_id": "lilin",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 3 天前 · 近30天 3 次",
       "evidence_ref": "github.com/zhanglingshare/lilin-decision-simulator/commit/1cd9eef"
@@ -88,7 +88,7 @@
       "project_id": "newzk",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 18 天前 · 近30天 5 次",
       "evidence_ref": "github.com/zhanglingshare/newzk-simulator/commit/60a274f"
@@ -97,7 +97,7 @@
       "project_id": "hainan",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 13 天前 · 近30天 54 次",
       "evidence_ref": "github.com/zhanglingshare/hainan-simulator/commit/fcd1081"
@@ -106,7 +106,7 @@
       "project_id": "math",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 今天 · 近30天 300+ 次",
       "evidence_ref": "github.com/zhanglingshare/grade7-math-visualized/commit/3a728e7"
@@ -115,7 +115,7 @@
       "project_id": "ch1",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 昨天 · 近30天 2 次",
       "evidence_ref": "github.com/zhanglingshare/grade7-math-visualized/commit/4015f2f"
@@ -124,7 +124,7 @@
       "project_id": "ch2",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 昨天 · 近30天 1 次",
       "evidence_ref": "github.com/zhanglingshare/grade7-math-visualized/commit/f31b837"
@@ -133,7 +133,7 @@
       "project_id": "ch3",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 昨天 · 近30天 6 次",
       "evidence_ref": "github.com/zhanglingshare/grade7-math-visualized/commit/0aefc56"
@@ -142,7 +142,7 @@
       "project_id": "ch4",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 昨天 · 近30天 6 次",
       "evidence_ref": "github.com/zhanglingshare/grade7-math-visualized/commit/af94d96"
@@ -151,7 +151,7 @@
       "project_id": "ch5",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 昨天 · 近30天 14 次",
       "evidence_ref": "github.com/zhanglingshare/grade7-math-visualized/commit/7a22dd0"
@@ -160,7 +160,7 @@
       "project_id": "ch6",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 今天 · 近30天 2 次",
       "evidence_ref": "github.com/zhanglingshare/grade7-math-visualized/commit/41225ce"
@@ -169,7 +169,7 @@
       "project_id": "capstone",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 昨天 · 近30天 10 次",
       "evidence_ref": "github.com/zhanglingshare/grade7-math-visualized/commit/d01fb47"
@@ -179,7 +179,7 @@
       "metric": "commit",
       "value": "未连接 · 子项目路径未确认",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "evidence_ref": "github.com/zhanglingshare/grade7-math-visualized",
       "simulated": false
     },
@@ -187,7 +187,7 @@
       "project_id": "industry",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "data_class": "public-development",
       "value": "最近提交 昨天 · 近30天 12 次",
@@ -197,7 +197,7 @@
       "project_id": "xiaoyu",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "data_class": "public-development",
       "value": "最近提交 3 天前 · 近30天 2 次",
@@ -207,7 +207,7 @@
       "project_id": "devices",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "data_class": "public-development",
       "value": "最近提交 3 天前 · 近30天 1 次",
@@ -217,7 +217,7 @@
       "project_id": "ai-office",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "data_class": "public-development",
       "value": "最近提交 昨天 · 近30天 12 次",
@@ -227,7 +227,7 @@
       "project_id": "civilization",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 10 天前 · 近30天 1 次",
       "evidence_ref": "github.com/zhanglingshare/life-simulator/commit/fc0e8df"
@@ -236,7 +236,7 @@
       "project_id": "father-son",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 3 天前 · 近30天 4 次",
       "evidence_ref": "github.com/zhanglingshare/parent-vent-observatory/commit/163ce14"
@@ -245,7 +245,7 @@
       "project_id": "experiment",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 10 天前 · 近30天 3 次",
       "evidence_ref": "github.com/zhanglingshare/shanhai-sandbox/commit/242110b"
@@ -254,7 +254,7 @@
       "project_id": "huang",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 9 天前 · 近30天 7 次",
       "evidence_ref": "github.com/zhanglingshare/huang-simulator/commit/f8dd46e"
@@ -263,7 +263,7 @@
       "project_id": "radar",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 今天 · 近30天 20 次",
       "evidence_ref": "github.com/zhanglingshare/huizhou-radar/commit/d0514d9"
@@ -272,7 +272,7 @@
       "project_id": "windtunnel",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 20 天前 · 近30天 1 次",
       "evidence_ref": "github.com/zhanglingshare/decision-windtunnel/commit/d609e06"
@@ -281,7 +281,7 @@
       "project_id": "boluo-internal",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 10 天前 · 近30天 108 次",
       "evidence_ref": "github.com/zhanglingshare/boluo-internal/commit/4689a62"
@@ -290,7 +290,7 @@
       "project_id": "huicheng-archive",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 20 天前 · 近30天 92 次",
       "evidence_ref": "github.com/zhanglingshare/huicheng-simulator-archive/commit/252b5ab"
@@ -299,7 +299,7 @@
       "project_id": "nosurvey",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 55 天前 · 近30天 0 次",
       "evidence_ref": "github.com/zhanglingshare/nosurvey-lab/commit/34b8afc"
@@ -308,7 +308,7 @@
       "project_id": "profile",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
       "value": "最近提交 3 天前 · 近30天 13 次",
       "evidence_ref": "github.com/zhanglingshare/zhanglingshare/commit/1f8dead"
@@ -317,10 +317,10 @@
       "project_id": "studio",
       "metric": "commit",
       "source": "github-read-only",
-      "observed_at": "2026-11-29T18:27:50+08:00",
+      "observed_at": "2026-11-29T18:54:24+08:00",
       "simulated": false,
-      "value": "最近提交 今天 · 近30天 22 次",
-      "evidence_ref": "github.com/zhanglingshare/ling-studio/commit/937f6db"
+      "value": "最近提交 今天 · 近30天 24 次",
+      "evidence_ref": "github.com/zhanglingshare/ling-studio/commit/e7994c7"
     }
   ]
 }
