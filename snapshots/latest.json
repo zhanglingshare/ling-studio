@@ -291,16 +291,6 @@
       "last_date": "2026-11-29 16:52",
       "last_msg": "区页：顶部图提亮、心跳改13周柱、状态条放大"
     },
-    "windtunnel": {
-      "status": "ok",
-      "repo": "decision-windtunnel",
-      "path": null,
-      "commits_30d": 1,
-      "last_sha": "d609e06",
-      "last_sha_full": "d609e0633d5469429c99af936bb17f0eacd02c68",
-      "last_date": "2026-11-09 00:45",
-      "last_msg": "重写项目说明"
-    },
     "boluo-internal": {
       "status": "ok",
       "repo": "boluo-internal",
@@ -310,16 +300,6 @@
       "last_sha_full": "4689a62a71826edd22c93503f5cc2fd7de45c694",
       "last_date": "2026-11-19 12:42",
       "last_msg": "Use decision-support language in V7 evidence and scenario workspace"
-    },
-    "huicheng-archive": {
-      "status": "ok",
-      "repo": "huicheng-simulator-archive",
-      "path": null,
-      "commits_30d": 92,
-      "last_sha": "252b5ab",
-      "last_sha_full": "252b5ab32c17ef1f9798c333e3283b7713842fac",
-      "last_date": "2026-11-09 01:06",
-      "last_msg": "私有侧归档：方法档案（撤下的分层定义/来源原文/口径选择）+ 私有索引"
     },
     "nosurvey": {
       "status": "ok",
