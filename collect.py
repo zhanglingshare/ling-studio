@@ -336,3 +336,30 @@ for pid, s in snapshot.items():
         print(f"  {pid:<12} {s['repo']:<26} {str(s['path'] or '-'):<28} 30d={s['commits_30d']:<3} last={s['last_date']}")
     elif s.get("status") == "unconfirmed":
         print(f"  {pid:<12} {s['repo']:<26} 未连接（路径未确认）")
+
+
+// ===== V0.8 静态事件桥：供 GitHub Pages 前端轮询 =====
+// 不需要 API 服务器；GitHub Actions 将真实只读事件发布为同源 events.json。
+events_packet = {
+    "schema": "ling-studio.events.v2",
+    "generated_at": NOW.isoformat(timespec="seconds"),
+    "events": events[-200:],
+    "heartbeat": {
+        "at": NOW.isoformat(timespec="seconds"),
+        "status": f"{heartbeat['repos_ok']}/{heartbeat['repos_total']} 个登记仓库可达"
+    },
+    "collectors": [
+        {
+            "project_id": pid,
+            "status": snap.get("status", "unknown"),
+            "at": NOW.isoformat(timespec="seconds"),
+            "detail": (snap.get("repo") or "项目组") + (
+                f" · 最近提交 {snap.get('last_date')}" if snap.get("last_date") else ""
+            )
+        }
+        for pid, snap in snapshot.items()
+    ]
+}
+with open(os.path.join(HERE, "events.json"), "w", encoding="utf-8") as f:
+    json.dump(events_packet, f, ensure_ascii=False, indent=2)
+print(f"V0.8 事件桥：events.json 已生成，{len(events_packet['events'])} 条事件")
