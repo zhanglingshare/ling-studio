@@ -7,7 +7,7 @@ class RuntimeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp=tempfile.TemporaryDirectory()
         os.environ["LING_DB"]=str(Path(cls.tmp.name)/"test.sqlite3")
-        os.environ["GITHUB_WEBHOOK_SECRET"]="test-secret"
+        os.environ["GITHUB_WEBHOOK_SECRET"]="test-secret"\n        os.environ["LING_READ_TOKEN"]="read-secret"
         import server
         cls.server_module=server
         server.connect().close()
@@ -31,7 +31,7 @@ class RuntimeTests(unittest.TestCase):
         with urllib.request.urlopen(self.base+"/events") as r:
             rows=json.loads(r.read())["events"]
         self.assertEqual(len([x for x in rows if x["delivery"]=="delivery-1"]),1)
-    def test_invalid_signature_rejected(self):
+    def test_read_endpoints_require_token(self):\n        req=urllib.request.Request(self.base+"/events")\n        with self.assertRaises(urllib.error.HTTPError) as err: urllib.request.urlopen(req)\n        self.assertEqual(err.exception.code,401)\n        req=urllib.request.Request(self.base+"/events",headers={"Authorization":"Bearer read-secret"})\n        with urllib.request.urlopen(req) as r: self.assertEqual(r.status,200)\n    def test_invalid_signature_rejected(self):
         body=b'{}'
         req=urllib.request.Request(self.base+"/webhooks/github",data=body,headers={"Content-Type":"application/json","X-Hub-Signature-256":"sha256=bad","X-GitHub-Delivery":"bad","X-GitHub-Event":"push"})
         with self.assertRaises(urllib.error.HTTPError) as err: urllib.request.urlopen(req)
