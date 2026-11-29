@@ -26,10 +26,17 @@ jobs:
         run: |
           git config user.name "ling-sense"
           git config user.email "sense@users.noreply.github.com"
-          if git diff --quiet -- data.js observations.json snapshots/latest.json; then
-            echo "无变化，不提交（没有变化就不产生事件）"
-          else
+          CHANGED=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))")
+          LAST=$(git log -1 --format=%ct); NOW=$(date +%s); AGE=$(( (NOW-LAST)/3600 ))
+          echo "变化 $CHANGED 项 · 上次提交 ${AGE}h 前"
+          if [ "$CHANGED" -gt 0 ]; then
             git add data.js observations.json changes.json snapshots/latest.json
-            git commit -m "sense: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "sense: ${CHANGED} 项变化 · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git push
+          elif [ "$AGE" -ge 12 ]; then
+            git add data.js observations.json changes.json snapshots/latest.json
+            git commit -m "sense: 心跳刷新（无变化）· $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          else
+            echo "无变化且心跳未过期，不提交（没有变化就不产生事件）"
           fi

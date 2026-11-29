@@ -23,7 +23,7 @@
 - `collect.py` — 只读采集器：`python3 collect.py`（本机需 `gh auth login`）
 - `observations.json` — 符合 `ling-studio.observations.v1` 契约的观测包，可在“接入设置 → 导入观测 JSON”手动导入
 - `snapshots/latest.json` — 上次快照（变化检测依赖它，必须随仓库提交）
-- `.github/workflows/sense.yml` — 定时扫描；无变化不提交
+- `.github/workflows/sense.yml` — 每 2 小时定时扫描；有变化立刻提交，无变化最多每 12 小时刷一次心跳
 
 ## 老浏览器注意
 
