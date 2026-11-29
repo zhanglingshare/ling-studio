@@ -4,7 +4,7 @@
 .obs-list{margin-top:10px;max-height:230px;overflow:auto;border-top:1px solid #31404c}.obs-head{font-size:11px;color:var(--muted);padding:8px 0 4px}.obs-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:12px;color:inherit;text-decoration:none;border-bottom:1px dashed #26343e}.obs-row:hover{background:#1b2a35}.obs-row span{color:#9fb3c1;text-align:right;white-space:nowrap}.mini{color:#79d6af}@media(max-width:680px){.top{flex-wrap:wrap;row-gap:6px}.brand{flex:1 1 100%}#sound,#connect{white-space:nowrap;padding:5px 8px}.demo{font-size:10px}}
 .mini.ok{color:#79d6af}.mini.stale{color:#e6c17a}.mem{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed #26343e;font-size:12px}.mem span{color:var(--muted)}.mem p{margin:0 0 3px;line-height:1.45}
 .judge{font-size:10px;font-weight:400;color:#e6c17a;border:1px solid #6f5a33;padding:1px 5px;border-radius:4px;margin-left:6px;vertical-align:2px}.anote{font-size:11px;color:var(--muted);padding:2px 0 6px;line-height:1.5}
-</style></head><body><header><div class="top"><div class="brand"><div class="seal">凌</div><div><h1>凌哥开发工作台</h1><small>LING STUDIO · 项目生命体观测中心</small></div></div><div class="spacer"></div><span class="demo" id="demoTag">演练环境 · 非实时</span><button id="sound" class="ghost" aria-pressed="false">语音关</button><button id="connect" class="ghost">接入设置</button></div></header><main class="shell"><div id="summary" class="summary"></div><div class="layout"><section class="panel"><div class="panel-head"><h2>项目办公室</h2><div class="spacer"></div><div class="tabs"><button id="viewOffice" class="selected">空间</button><button id="viewList">名册</button><button id="advance">推进演练</button></div></div><div id="breadcrumb" class="breadcrumb"></div><div id="office" class="office"></div><div id="legend" class="legend"></div><div class="filterbar"><input id="search" placeholder="搜索项目、子项目…" aria-label="搜索项目"><select id="filter" aria-label="筛选状态"><option value="all">全部状态</option><option value="working">执行中</option><option value="review">待验收</option><option value="blocked">阻塞</option><option value="idle">待命</option><option value="sleep">休眠</option><option value="done">已验收</option></select><button id="newProject" class="ghost">＋登记项目</button></div><div id="roster" class="roster"></div></section><aside class="panel"><div class="panel-head"><h2>数字员工档案</h2><div class="spacer"></div><button id="backParent" class="ghost hidden">返回上级</button></div><div id="profile" class="profile"></div></aside></div><div class="bottom"><section class="panel"><div class="panel-head"><h2>项目事件流</h2><div class="spacer"></div><button id="eventScope" class="ghost">全部项目</button><button id="export" class="ghost">导出记录</button></div><div id="events" class="events"></div></section><section class="panel"><div class="panel-head"><h2>真实观测接口</h2><div class="spacer"></div><span class="mini muted" id="integState">尚未连接</span></div><div class="integrations" id="integrations"></div></section></div><footer>V0.2 感知版 · <b>任务流为本地演练</b>；带「GitHub 只读采集」标记的观测为真实记录，可点开追溯到提交。提交 ≠ 部署成功 ≠ 功能合格。宇泰仅接入公开研发信息，内网数据与设备控制禁止接入。</footer></main><dialog id="dialog" class="dialog"></dialog><div id="toast" class="toast hidden" role="status"></div><script src="data.js"></script><script>
+</style></head><body><header><div class="top"><div class="brand"><div class="seal">凌</div><div><h1>凌哥开发工作台</h1><small>LING STUDIO · 项目生命体观测中心</small></div></div><div class="spacer"></div><span class="demo" id="demoTag">演练环境 · 非实时</span><button id="sound" class="ghost" aria-pressed="false">语音关</button><button id="connect" class="ghost">接入设置</button></div></header><main class="shell"><div id="summary" class="summary"></div><div class="layout"><section class="panel"><div class="panel-head"><h2>项目办公室</h2><div class="spacer"></div><div class="tabs"><button id="viewOffice" class="selected">空间</button><button id="viewList">名册</button><button id="advance">推进演练</button></div></div><div id="breadcrumb" class="breadcrumb"></div><div id="office" class="office"></div><div id="legend" class="legend"></div><div class="filterbar"><input id="search" placeholder="搜索项目、子项目…" aria-label="搜索项目"><select id="filter" aria-label="筛选状态"><option value="all">全部状态</option><option value="working">执行中</option><option value="review">待验收</option><option value="blocked">阻塞</option><option value="idle">待命</option><option value="sleep">休眠</option><option value="done">已验收</option></select><button id="newProject" class="ghost">＋登记项目</button></div><div id="roster" class="roster"></div></section><aside class="panel"><div class="panel-head"><h2>数字员工档案</h2><div class="spacer"></div><button id="backParent" class="ghost hidden">返回上级</button></div><div id="profile" class="profile"></div></aside></div><div class="bottom"><section class="panel"><div class="panel-head"><h2>项目事件流</h2><div class="spacer"></div><button id="eventScope" class="ghost">全部项目</button><button id="export" class="ghost">导出记录</button></div><div id="events" class="events"></div></section><section class="panel"><div class="panel-head"><h2>真实观测接口</h2><div class="spacer"></div><span class="mini muted" id="integState">尚未连接</span></div><div class="integrations" id="integrations"></div></section></div><footer>V0.2 感知版 · <b>任务流为本地演练</b>；语音为<b>合成 TTS</b>（浏览器内置，非真人录音）；带「GitHub 只读采集」标记的观测为真实记录，可点开追溯到提交。提交 ≠ 部署成功 ≠ 功能合格。宇泰仅接入公开研发信息，内网数据与设备控制禁止接入。</footer></main><dialog id="dialog" class="dialog"></dialog><div id="toast" class="toast hidden" role="status"></div><script src="data.js"></script><script>
 'use strict';
 /* ===== V0.2 感知层：必须最先定义，顶层渲染代码会直接引用 ===== */
 window.LING=window.LING_DATA||null;
@@ -39,7 +39,80 @@ let db;try{db=JSON.parse(localStorage.getItem(KEY));if(!db||db.version!==1||!Arr
 let selected='math',scope=null,view='office',eventScope=false,speech=false,toastTimer;const get=id=>db.projects.find(p=>p.id===id),kids=id=>db.projects.filter(p=>p.parent===id),roots=()=>kids(null),color=p=>COLORS[p.kind]||COLORS.other;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch{notify('浏览器存储不可用；请导出记录');return false}}
 function notify(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
-function say(s){if(!speech)return;if(!('speechSynthesis'in window)){notify('浏览器不支持语音');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='zh-CN';u.rate=.93;let v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('zh')&&/female|xiaoxiao|ting|女/i.test(v.name));if(v)u.voice=v;speechSynthesis.speak(u)}
+
+/* ===== 合成语音 TTS：浏览器内置，无需 Key、无费用；文字稿永远可核对 ===== */
+const TTS={note:'合成语音（浏览器 TTS）· 非真人录音'};
+function ttsVoice(){
+  if(!('speechSynthesis' in window))return null;
+  const vs=speechSynthesis.getVoices()||[];
+  const zh=vs.filter(v=>/zh|Chinese|普通话/i.test((v.lang||'')+(v.name||'')));
+  if(!zh.length)return null;
+  const score=v=>{let s=0;if(/zh[-_]CN/i.test(v.lang||''))s+=3;if(/Xiaoxiao|Yunxi|Xiaoyi|Huihui|Tingting|Yaoyao|女|Female|Google|Microsoft/i.test(v.name||''))s+=2;if(v.localService)s+=1;return s};
+  return zh.slice().sort((a,b)=>score(b)-score(a))[0];
+}
+function ttsStop(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function ttsSpeak(text,onDone){
+  if(!('speechSynthesis' in window)){notify('这台设备不支持浏览器语音，已显示文字稿');onDone&&onDone(false);return false}
+  let v=ttsVoice();
+  if(!v&&(speechSynthesis.getVoices()||[]).length===0){setTimeout(()=>ttsSpeak(text,onDone),400);return true}
+  if(!v){notify('这台设备没有中文语音包，已显示文字稿');onDone&&onDone(false);return false}
+  speechSynthesis.cancel();
+  const parts=String(text).split(/(?<=[。！？；：\n])/).map(x=>x.trim()).filter(Boolean);
+  const chunks=[];let cur='';
+  for(const p of parts){if((cur+p).length>110){if(cur)chunks.push(cur);cur=p}else cur+=p}
+  if(cur)chunks.push(cur);
+  chunks.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang='zh-CN';u.voice=v;u.rate=.95;u.pitch=1.02;
+    if(i===chunks.length-1)u.onend=()=>onDone&&onDone(true);
+    u.onerror=()=>{if(i===0)notify('朗读中断（设备语音不可用）')};
+    speechSynthesis.speak(u)});
+  return true;
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>{}}
+function say(s){if(!speech)return;ttsSpeak(s)}
+
+/* ===== 今日汇报：只读真实观测，没有就说没有 ===== */
+function briefScript(){
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  const lines=[`凌哥，${now.getMonth()+1}月${now.getDate()}日${now.getHours()}点${pad(now.getMinutes())}分的汇报。`];
+  if(!LING){lines.push('GitHub 观测数据没有加载，今天的状态是未知，不能当作正常。');lines.push('汇报完毕。');return lines.join('')}
+  const news=LING_NEWS||{},ids=Object.keys(news);
+  if(ids.length){
+    const m=ids.reduce((a,k)=>a+news[k].count,0);
+    const top=ids.map(k=>[k,news[k]]).sort((a,b)=>b[1].count-a[1].count)[0];
+    lines.push(`这段时间 ${ids.length} 个数字员工有新提交，共 ${m} 次。最多的是${(get(top[0])||{}).name||top[0]}，${top[1].count} 次，最新一条是“${top[1].latest.msg}”。`);
+  }else lines.push('这段时间没有新提交。没有变化，就不产生事件。');
+  const A=LING.analysis;
+  if(A&&A.items&&A.items.length){
+    const ok=A.items.filter(x=>x.result).slice(0,1);
+    if(ok.length){
+      const f=ok[0],r=f.result||{};
+      lines.push(`认知层分析了 ${A.items.filter(x=>x.result).length} 个项目。拿${(get(f.project_id)||{}).name||f.project_id}举例：${String(r.what||'').slice(0,90).replace(/[。！？]$/,'')}。风险是${String(r.risk||'未说明').slice(0,60).replace(/[。！？]$/,'')}。这是模型判断，不是事实，要你核。`);
+    }
+  }else lines.push('认知层今天没有结论：没有新变化，就没有调用模型。');
+  const V=LING.vision;
+  if(V&&V.items&&V.items.length){
+    const bad=V.items.filter(x=>(((x.result||{}).faults)||[]).length).sort((a,b)=>b.result.faults.length-a.result.faults.length)[0];
+    if(bad)lines.push(`视觉巡检看了 ${V.items.length} 个页面。问题最多的是${(get(bad.project_id)||{}).name||bad.project_id}，${bad.result.faults.length} 条，其中一条是：${String(bad.result.faults[0]).replace(/[。！？]$/,'')}。`);
+    else lines.push(`视觉巡检看了 ${V.items.length} 个页面，没有发现明确故障。`);
+  }
+  const hb=LING.heartbeat;
+  if(hb&&hb.taken_at)lines.push(`观测截至 ${hb.taken_at}。以上都是观测与判断，提交不等于部署成功，也不等于功能合格。`);
+  lines.push('汇报完毕。');
+  return lines.join('');
+}
+function openBrief(){
+  const script=briefScript(),d=$('dialog');
+  d.innerHTML=`<h2>今日汇报 · 文字稿</h2><p class="mini muted">${TTS.note}。文字稿与朗读内容完全一致，可逐句核对。</p><p class="readout" style="margin-top:10px;line-height:1.9">${esc(script)}</p><div class="row" style="margin-top:14px"><button id="playBrief" class="primary">朗读</button><button id="stopBrief">停止</button><button id="copyBrief">复制文字稿</button><button id="closeBrief" class="ghost">关闭</button></div><p class="mini muted" id="ttsState" style="margin-top:10px"></p>`;
+  d.showModal();
+  const v=ttsVoice();
+  $('ttsState').textContent=v?`语音：${v.name}（${v.lang}）`:'这台设备没有中文语音包，只能读文字稿。';
+  $('playBrief').onclick=()=>{const ok=ttsSpeak(script);if(ok)$('ttsState').textContent='正在朗读…'}
+  $('stopBrief').onclick=()=>{ttsStop();$('ttsState').textContent='已停止'}
+  $('copyBrief').onclick=()=>{try{navigator.clipboard.writeText(script);notify('文字稿已复制')}catch(e){notify('复制失败，请手动选中')}}
+  $('closeBrief').onclick=()=>{ttsStop();d.close()}
+  d.onclose=()=>ttsStop();
+}
+
 function event(p,type,text){let e={id:'demo-'+(++db.seq),project_id:p.id,type,message:text,source:'local-demo',observed_at:new Date().toISOString(),simulated:true};db.events.unshift(e);p.history.unshift(e);db.events=db.events.slice(0,500);p.history=p.history.slice(0,100);persist();return e}
 function selectProject(id,drill=false){let p=get(id);if(!p)return;selected=id;if(drill&&kids(id).length){scope=id;view='office';$('search').value='';$('filter').value='all'}render()}
 function status(p){return STATES[p.state]||STATES.idle}
@@ -52,7 +125,7 @@ function renderOffice(){let ps=visible(),n=ps.length,cols=n===1?1:2,w=320,h=233,
 function visLine(){let V=LING.vision,bad=V.items.filter(x=>(x.result||{}).renders==='no'||(x.http&&x.http>=400)),ok=V.items.filter(x=>(x.result||{}).renders==='yes').length,fl=V.items.reduce((a,x)=>a+(((x.result||{}).faults||[]).length),0);return `<p style="margin-top:2px;color:${bad.length?'#ed8b87':'#9fb3c1'};font-size:12px">视觉巡检（模型判断）：${ok} 页正常 · ${bad.length} 页异常${fl?' · '+fl+' 条疑似问题':''} · ${esc(V.generated_at)}</p>`}
 function cogLine(){let A=LING.analysis,ok=A.items.filter(x=>x.result).length,t=A.tokens||{};let ms=[...new Set(A.items.filter(x=>x.result).map(x=>x.model))];return `<p style="margin-top:2px;color:#9fb3c1;font-size:12px">豆包分析（判断，非事实）：${ok} 个项目 · ${esc(ms.join('/'))} · token in ${t.in??'?'} / out ${t.out??'?'} · 费用未知</p>`}
 function newsLine(){let ids=Object.keys(LING_NEWS),n=ids.length,m=ids.reduce((a,k)=>a+LING_NEWS[k].count,0);let t=LING_LAST?new Date(LING_LAST):null;let when=t?`${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`:'';return n?`<p style="margin-top:4px;color:#79d6af">自 ${when} 以来：<b>${n} 个员工有新提交</b>（共 ${m} 次）<button class="ghost" id="replayNews" style="padding:1px 8px;font-size:11px;margin-left:8px">重播近 24h</button></p>`:`<p style="margin-top:4px;color:var(--muted)">自 ${when} 以来无新提交 · <button class="ghost" id="replayNews" style="padding:1px 8px;font-size:11px">看近 24h</button></p>`}
-function renderSummary(){let all=db.projects,active=all.filter(p=>p.state==='working').length,review=all.filter(p=>p.state==='review').length,blocked=all.filter(p=>p.state==='blocked').length;$('summary').innerHTML=`<div class="intro"><strong>作品即员工，状态即事实</strong><p>演练数字员工 ${all.length} 个 · 主项目 ${roots().length} 个 · GitHub 只读接入 <b style="color:#79d6af">${lingConnected()}</b> 个子项目</p>${LING?newsLine():''}${LING&&LING.analysis?cogLine():''}${LING&&LING.vision?visLine():''}</div>${[[active,'模拟执行中',STATES.working[1]],[review,'模拟待验收',STATES.review[1]],[blocked,'演练阻塞',STATES.blocked[1]],[all.filter(p=>p.state==='done').length,'模拟已验收',STATES.done[1]]].map(([n,l,c])=>`<div><strong style="color:${c}">${n}</strong><small>${l}</small></div>`).join('')}`}
+function renderSummary(){let all=db.projects,active=all.filter(p=>p.state==='working').length,review=all.filter(p=>p.state==='review').length,blocked=all.filter(p=>p.state==='blocked').length;$('summary').innerHTML=`<div class="intro"><strong>作品即员工，状态即事实</strong><p>演练数字员工 ${all.length} 个 · 主项目 ${roots().length} 个 · GitHub 只读接入 <b style="color:#79d6af">${lingConnected()}</b> 个子项目</p>${LING?newsLine():''}${LING&&LING.analysis?cogLine():''}${LING&&LING.vision?visLine():''}<p style="margin-top:7px"><button class="ghost" id="brief" style="padding:2px 10px;font-size:12px;min-height:30px">▶ 听今日汇报（合成语音）</button></p></div>${[[active,'模拟执行中',STATES.working[1]],[review,'模拟待验收',STATES.review[1]],[blocked,'演练阻塞',STATES.blocked[1]],[all.filter(p=>p.state==='done').length,'模拟已验收',STATES.done[1]]].map(([n,l,c])=>`<div><strong style="color:${c}">${n}</strong><small>${l}</small></div>`).join('')}`;$('summary').querySelector('#brief').onclick=openBrief}
 function profile(){let p=get(selected)||roots()[0];selected=p.id;let st=status(p),children=kids(p.id),parent=p.parent?get(p.parent):null;$('backParent').classList.toggle('hidden',!parent);$('backParent').onclick=()=>{scope=parent?.parent||null;selected=parent?.id||selected;render()};let can=p.state==='working',rev=p.state==='review',sl=p.state==='sleep',bl=p.state==='blocked';$('profile').innerHTML=`<div class="identity"><div class="portrait">${portrait(p)}</div><div><small>${esc(parent?parent.name+' / 子项目':'主项目数字员工')}</small><h2>${esc(p.name)}</h2><div>${esc(p.role)}</div><span class="state" style="color:${st[1]}">● ${st[0]} · 演练</span><br><span class="tag">${esc(p.priority)}</span><span class="tag">${p.observed?'真实观测 · GitHub 只读':'真实状态未知'}</span></div></div><div class="section"><h3>项目使命</h3><p class="readout">${esc(p.goal)}</p></div><div class="section"><h3>项目记忆 · 凌哥的决策</h3>${memoryHTML(p)}</div>${analysisHTML(p)}${visionHTML(p)}<div class="section"><h3>当前任务</h3><div class="task"><b>${esc(p.task||'尚未安排任务')}</b><p>${p.state==='review'?'产出待人工验收':p.state==='done'?'演练验收已完成':p.state==='working'?esc(STAGES[Math.min(3,p.stage)]):p.state==='blocked'?esc(p.reason||'依赖未满足'):p.state==='sleep'?'暂不投入资源':'待你安排'}</p><div class="progress"><i style="width:${p.state==='done'?100:p.state==='review'?90:p.stage*25}%"></i></div></div><div class="row actions"><button id="assign" class="primary">安排任务</button><button id="step" ${!can?'disabled':''}>推进一步</button><button id="accept" ${!rev?'disabled':''}>验收</button><button id="reject" ${!rev?'disabled':''}>退回</button><button id="pause" ${rev?'disabled':''}>${sl?'唤醒':bl?'解除阻塞':'休眠'}</button><button id="block" ${sl||bl||rev?'disabled':''}>标记阻塞</button><button id="report">听汇报</button></div>${p.kind==='industry'?'<p class="notice">外部研发区。所有任务仅可使用公开、合成或获准脱敏资料；不连接设备控制。</p>':''}</div><div class="section"><h3>真实观测</h3><div class="facts">${[['最近提交','commit'],['部署/可访问性','deployment'],['测试结果','test'],['Token / 成本','usage']].map(([k,key])=>{let o=p.observed?.[key];return `<div class="fact"><span>${k}</span><b>${esc(String(o?.value||'未知').replace(/^最近提交 /,''))}</b>${o?`<small>${esc(o.simulated?'导入演练（非真实）':'GitHub 只读采集 · '+String(o.observed_at).slice(0,16).replace('T',' '))}<br><a href="https://${esc(o.evidence_ref)}" target="_blank" rel="noopener" style="color:#79d6af;word-break:break-all">${esc(o.evidence_ref.replace('github.com/zhanglingshare/',''))}</a></small>`:''}</div>`}).join('')}</div><p class="mini muted" style="margin-top:8px">${p.repo?'登记仓库：zhanglingshare/'+esc(p.repo)+(p.repo_path?' / '+esc(p.repo_path):''):'仓库/路径待配置；不自动推断。'}</p>${p.repo?`<a href="https://github.com/zhanglingshare/${esc(p.repo)}" target="_blank" rel="noopener noreferrer">打开登记的 GitHub 仓库 ↗</a>${p.repo_path?`<br><a href="https://zhanglingshare.github.io/${esc(p.repo)}/${esc(p.repo_path)}" target="_blank" rel="noopener noreferrer">打开登记的项目页面（未验证）↗</a>`:''}`:''}</div>${children.length?`<div class="section"><div class="row"><h3>子项目团队（${children.length}）</h3><div class="spacer"></div><button id="drill" class="ghost">进入办公室 ›</button></div><p class="mini muted" style="margin-bottom:8px">${children.filter(k=>k.state==='working').length} 执行中 · ${children.filter(k=>k.state==='review').length} 待验收 · ${children.filter(k=>k.state==='blocked').length} 阻塞（演练）</p><div class="child-list">${children.map(k=>`<button data-child="${esc(k.id)}"><i class="dot" style="background:${status(k)[1]}"></i>${esc(k.name)}<small>${status(k)[0]} ›</small></button>`).join('')}</div></div>`:''}<div class="section"><h3>成长履历 · 本地演练</h3>${p.history.length?p.history.slice(0,4).map(e=>`<div class="event"><time>${fmtTime(e.observed_at)}</time><div><p>${esc(e.message)}</p><small>${esc(e.type)} · 模拟</small></div></div>`).join(''):'<p class="muted">尚无事件；不伪造历史提交或工作时长。</p>'}</div>`;
 $('assign').onclick=()=>assignDialog(p);$('step').onclick=()=>advance(p);$('accept').onclick=()=>review(p,true);$('reject').onclick=()=>review(p,false);$('pause').onclick=()=>{if(sl||bl){p.state='idle';p.reason=null;event(p,'project.resumed','人工恢复为待命');}else{p.state='sleep';event(p,'project.paused','人工将项目设为休眠');}render()};$('block').onclick=()=>blockDialog(p);$('report').onclick=()=>{let s=`${p.name}向你汇报。当前是演练${st[0]}。${p.task}。真实提交、测试与成本尚未接入。`;notify(s);say(s)};if($('drill'))$('drill').onclick=()=>selectProject(p.id,true);$('profile').querySelectorAll('[data-child]').forEach(b=>b.onclick=()=>{scope=p.id;selectProject(b.dataset.child)})}
 function fmtTime(s){let d=new Date(s);return Number.isFinite(+d)?d.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):'--:--'}
