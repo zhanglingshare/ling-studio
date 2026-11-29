@@ -8,7 +8,7 @@ services:
     environment:
       PORT: "8080"
       LING_DB: /data/ling-runtime.sqlite3
-      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET}
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET}\n      LING_READ_TOKEN: ${LING_READ_TOKEN:-}
     volumes: ["ling-data:/data"]
     restart: unless-stopped
   worker:
