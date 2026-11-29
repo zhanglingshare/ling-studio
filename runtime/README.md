@@ -25,3 +25,17 @@ Requires Python 3.12+ and Docker Compose (for container mode).
 - Put the service behind HTTPS reverse proxy/API Gateway. Do not expose it directly without TLS and rate limiting.
 - Configure GitHub webhook secret and Ark credentials only in deployment secret storage.
 - No live Volcano Engine resources are created by this repository commit. Deployment and account-specific service selection remain to be performed and verified.
+
+
+## Register webhooks across owned repositories
+
+After the service is deployed behind HTTPS, run the installer from a trusted machine:
+
+```bash
+export GH_TOKEN="a fine-grained token with repository Administration: Read and write"
+export WEBHOOK_URL="https://YOUR-HOST/webhooks/github"
+export WEBHOOK_SECRET="same secret configured in the runtime"
+python runtime/register_webhooks.py
+```
+
+The installer enumerates repositories owned by the authenticated user, skips hooks already pointing to the same URL, and reports repositories where permissions prevent installation. It does not modify code, branches, or repository settings other than creating the requested webhook.
