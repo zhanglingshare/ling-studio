@@ -297,6 +297,16 @@
     console.log('[bridge] 观测已应用', n);
   }
 
+  /* V0.6 会因晨会/状态重绘而清掉外部插入的块：加一个守护，缺了就补，不重复插 */
+  function ensure() {
+    if (!D) return;
+    if (!q('#realPanel')) mountPanel();
+    if (!q('#repoPanel')) mountRepos();
+    if (!q('#arkStatus') || !/观测截至|数据未加载/.test(q('#arkStatus').textContent)) mountArk();
+    fixCounters();
+  }
+  setInterval(function () { try { ensure(); } catch (e) {} }, 1800);
+
   window.addEventListener('load', function () { setTimeout(boot, 300); });
   document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 800); });
   window.LSP = { brief: brief, speak: speak, openBrief: openBrief, data: D };
