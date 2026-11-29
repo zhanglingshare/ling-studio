@@ -84,4 +84,16 @@ function applyObservations(packet){if(packet?.schema!=='ling-studio.observations
 if(LING){LING_NEWS=lingComputeNews(0);try{localStorage.setItem('ling-last-visit',String(Date.now()))}catch{}}
 render();
 if(LING&&Array.isArray(LING.observations)){try{applyObservations({schema:'ling-studio.observations.v1',records:LING.observations})}catch(e){console.warn('观测应用失败',e)}render()}
+/* 自愈：首屏 data.js 若被边缘节点 503 打掉，自动重取；仍失败就明说"暂时取不到"，不当正常 */
+if(!window.LING_DATA){
+  let tries=0;
+  const refetch=()=>{tries++;fetch('data.js?r='+tries+'&t='+Date.now(),{cache:'no-store'})
+    .then(r=>r.ok?r.text():Promise.reject('HTTP '+r.status))
+    .then(txt=>{let m=txt.match(/window\.LING_DATA=(.*);\s*$/s);if(!m)throw new Error('格式不符');
+      window.LING_DATA=JSON.parse(m[1]);window.LING=window.LING_DATA;
+      if(LING.observations)applyObservations({schema:'ling-studio.observations.v1',records:LING.observations});
+      LING_NEWS=lingComputeNews(0);render();notify('观测数据已补载（首次加载遇到临时故障）')})
+    .catch(err=>{if(tries<3)setTimeout(refetch,2500);else notify('观测数据暂时取不到（'+err+'）：页面显示的接入数与员工状态为未知，不是正常')})};
+  setTimeout(refetch,1500);
+}
 </script></body></html>
