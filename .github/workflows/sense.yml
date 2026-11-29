@@ -4,7 +4,6 @@ name: sense
 # 第二段 analyze：需要才调用方舟（无变化不调用）；模型超时或额度耗尽不会推迟第一段的观测提交。
 on:
   schedule:
-    - cron: '*/30 * * * *' # UTC，每 30 分钟采集
     - cron: '0 7 * * *'     # UTC 07:00 = 北京 15:00，下午那一轮带视觉巡检
   workflow_dispatch:
     inputs:
