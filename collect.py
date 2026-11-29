@@ -252,6 +252,31 @@ for r in all_repos:
 repo_rows.sort(key=lambda x: (x["last_date"] or ""), reverse=True)
 print(f"全仓库 {len(repo_rows)} 个 · 新发现 {len(discovered)} 个" + (f"：{', '.join(discovered)}" if discovered else ""))
 
+
+# 新发现仓库的后续变化必须进入事件流。全仓库发现发生在前面的事件构建之后，
+# 因此在此补齐，否则新仓库基线后的第一次变化会被快照覆盖并永久漏报。
+for ch in changes:
+    pid = ch.get('project_id', '')
+    if not pid.startswith('repo:') or ch.get('first_run'):
+        continue
+    repo_name = ch.get('repo')
+    after = (snapshot.get(pid) or {}).get('last_sha_full')
+    before = (prev.get(pid) or {}).get('last_sha_full')
+    if not after or len(after) != 40:
+        continue
+    files, complete = commit_files(repo_name, after, None)
+    chg = {'after_sha': after, 'range': 'head_commit', 'files_complete': bool(complete)}
+    if before and len(before) == 40 and before != after:
+        chg['before_sha'] = before
+    if files is not None:
+        chg['files'] = files
+    events.append({'event_id': 'gh:{}:{}'.format(repo_name, after), 'project_id': pid, 'type': 'repo.commit',
+        'observed_at': NOW.isoformat(timespec='seconds'), 'source': 'github-read-only',
+        'simulated': False, 'message': '新发现仓库代码变化：{}'.format(repo_name),
+        'evidence_ref': 'github.com/{}/commit/{}'.format(repo_name, after), 'change': chg})
+events.sort(key=lambda e: e.get('observed_at', ''), reverse=True)
+events = events[:200]
+
 with open(os.path.join(SNAP, "latest.json"), "w", encoding="utf-8") as f:
     json.dump({"taken_at": NOW.isoformat(timespec="seconds"), "projects": snapshot}, f, ensure_ascii=False, indent=2)
 with open(os.path.join(HERE, "observations.json"), "w", encoding="utf-8") as f:
