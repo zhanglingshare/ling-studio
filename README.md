@@ -10,7 +10,7 @@
 |---|---|---|
 | 真实 GitHub 观测 | ✅ | 21 个子项目接入只读采集，每条观测带 commit 链接，可点开追溯 |
 | 登记表核对 | ✅ | 6 个决策模拟器补上仓库；海南改为 `hainan-simulator`；小宇/设备/游戏子项目补仓库与路径 |
-| 增量感知 | ✅ | `collect.py` 按快照比对，上次 SHA ≠ 这次 SHA 才算变化；GitHub Actions 每 30 分钟跑一次 |
+| 增量感知 | ✅ | `collect.py` 按快照比对，上次 SHA ≠ 这次 SHA 才算变化；GitHub Actions 每天北京时间 15:00 跑一次 |
 | 感知系统自观测 | ✅ | 采集心跳：N/N 仓库可达、最后扫描时间；超过 24h 标“观测已过期（暂时不知道）” |
 | 三态区分 | ✅ | 确认（GitHub 只读采集）/ 不知道（部署、测试、Token 显示“未知”）/ 未连接（错题训练路径未确认） |
 | 项目记忆 · 凌哥的决策 | ✅ | 为什么创建 / 已认可 / 已否定 / 不能动 / 验收标准；子项目继承主项目；存浏览器，可导出 |
@@ -22,8 +22,8 @@
 - `data.js` — 最近一次采集的静态快照，页面加载时自动应用
 - `collect.py` — 只读采集器：`python3 collect.py`（本机需 `gh auth login`）
 - `observations.json` — 符合 `ling-studio.observations.v1` 契约的观测包\n- `events.json` — V0.8 `ling-studio.events.v2` 静态事件接口，GitHub Pages 前端每 15 秒读取，无需独立 API 服务器
-- `snapshots/latest.json` — 上次快照（变化检测依赖它，必须随仓库提交）
-- `.github/workflows/sense.yml` — 每 2 小时定时扫描；有变化立刻提交，无变化最多每 12 小时刷一次心跳
+- `snapshots/latest.json` — 上次快照（变化检测依赖它，必须随仓库提交）\n- `architecture/MULTI_AGENT_RUNTIME.md` — 火山引擎 + 方舟 + WorkBuddy Skills 混合运行架构\n- `architecture/skills-registry.json` — 四个 AI 数字员工的技能注册表\n- `skills/*/SKILL.md` — 项目侦察、项目分析、质量检查、战略研究四个可复用技能规范
+- `.github/workflows/sense.yml` — 每天北京时间 15:00 定时扫描；有变化才形成事件
 
 ## 老浏览器注意
 
@@ -33,9 +33,9 @@
 
 | 层 | 现在 | 下一步（按价值排序） |
 |---|---|---|
-| 感知 | GitHub ✅ 心跳 ✅ | 网站可用性检测（每 30min curl Pages，记 deployment/unknown）|
+| 感知 | GitHub 只读扫描；每日 15:00 | 接入 Webhook 增量通知；每日扫描补偿校验 |
 | 记忆 | 决策记忆 ✅（浏览器） | 记忆进仓库文件（`memory/*.json`），让 AI 协作时能读到 |
-| 认知 | 无 | 有变化时才调方舟豆包，输出结构化分析，标“分析判断·非事实” |
+| 认知 | 四个 Skill 规范已建立 | 接入方舟后台执行，输出结构化分析，标“分析判断·非事实” |
 | 表现 | 办公室/人物 ✅ | 有真实提交的员工动作（现有脉冲点） |
 | 协作 | 无 | 跨项目技术资产库 |
 | 行动 | 无 | 任务授权与回执（需单独授权，第一阶段不做） |
