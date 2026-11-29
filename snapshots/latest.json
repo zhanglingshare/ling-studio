@@ -1,5 +1,5 @@
 {
-  "taken_at": "2026-11-29T18:21:42+08:00",
+  "taken_at": "2026-11-29T18:27:50+08:00",
   "projects": {
     "region": {
       "status": "parent"
@@ -312,10 +312,10 @@
       "status": "ok",
       "repo": "ling-studio",
       "path": null,
-      "commits_30d": 21,
-      "last_sha": "ced9815",
-      "last_date": "2026-11-29 18:21",
-      "last_msg": "全仓库观测：24 个仓库全部纳入（含私有/存档/工作台自身），私有仓库用 OBS_TOKEN 读取；不评判真假，只反映变化"
+      "commits_30d": 22,
+      "last_sha": "937f6db",
+      "last_date": "2026-11-29 18:25",
+      "last_msg": "sense: 1 项提交变化 / 19 项视觉变动 · 2026-11-29T10:25:10Z"
     }
   }
 }

@@ -61,6 +61,9 @@ REG = {
     "studio":      ("ling-studio", None, "ok"),
 }
 YUTAI = {"industry", "xiaoyu", "devices", "ai-office"}
+# 自指仓库：仍观测、仍显示最近提交，但不计入"变化事件"——
+# 否则工作台每次替别人提交数据，都会把自己算成一次变化，形成自我触发的死循环。
+NO_CHANGE = {"studio"}
 
 def gh(path):
     p = subprocess.run(["gh", "api", path], capture_output=True, text=True)
@@ -158,7 +161,7 @@ for pid, (repo, sub, pst) in REG.items():
     records.append({**base, "value": f"最近提交 {n_ago(last[0])} · 近30天 {len(cs)}{'+' if len(cs)>=300 else ''} 次",
                     "evidence_ref": f"github.com/{OWNER}/{repo}/commit/{last[1]}"})
     # 变化检测：首轮或 SHA 变了才算变化
-    if prev_sha != last[1]:
+    if prev_sha != last[1] and pid not in NO_CHANGE:
         new_cs = []
         for c in cs:  # 按顺序切到上次快照的 SHA 为止，只算真正的新提交
             if prev_sha and c[1] == prev_sha:
