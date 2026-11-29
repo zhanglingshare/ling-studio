@@ -1,0 +1,35 @@
+name: sense
+# 凌哥开发工作台 · 感知层定时扫描（GitHub 只读）
+# 每 2 小时增量扫描一次；只有快照有变化才提交 → Pages 自动重建。
+on:
+  schedule:
+    - cron: '0 */2 * * *'   # UTC，每 2 小时整点
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sense
+  cancel-in-progress: true
+
+jobs:
+  sense:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 增量扫描（只读 GitHub，不 push 任何业务仓库）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 collect.py
+      - name: 快照有变化才提交
+        run: |
+          git config user.name "ling-sense"
+          git config user.email "sense@users.noreply.github.com"
+          if git diff --quiet -- data.js observations.json snapshots/latest.json; then
+            echo "无变化，不提交（没有变化就不产生事件）"
+          else
+            git add data.js observations.json changes.json snapshots/latest.json
+            git commit -m "sense: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
