@@ -1,4 +1,4 @@
-# 凌哥开发工作台 · Ling Studio V0.2 感知版
+# 凌哥开发工作台 · Ling Studio V0.8 变化图谱版
 
 > 作品即员工，状态即事实。GitHub 是事实源；没有变化就不产生事件；提交 ≠ 部署成功 ≠ 功能合格。
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | 真实 GitHub 观测 | ✅ | 21 个子项目接入只读采集，每条观测带 commit 链接，可点开追溯 |
 | 登记表核对 | ✅ | 6 个决策模拟器补上仓库；海南改为 `hainan-simulator`；小宇/设备/游戏子项目补仓库与路径 |
-| 增量感知 | ✅ | `collect.py` 按快照比对，上次 SHA ≠ 这次 SHA 才算变化；GitHub Actions 每 2 小时跑一次 |
+| 增量感知 | ✅ | `collect.py` 按快照比对，上次 SHA ≠ 这次 SHA 才算变化；GitHub Actions 每 30 分钟跑一次 |
 | 感知系统自观测 | ✅ | 采集心跳：N/N 仓库可达、最后扫描时间；超过 24h 标“观测已过期（暂时不知道）” |
 | 三态区分 | ✅ | 确认（GitHub 只读采集）/ 不知道（部署、测试、Token 显示“未知”）/ 未连接（错题训练路径未确认） |
 | 项目记忆 · 凌哥的决策 | ✅ | 为什么创建 / 已认可 / 已否定 / 不能动 / 验收标准；子项目继承主项目；存浏览器，可导出 |
@@ -21,7 +21,7 @@
 - `index.html` — 工作台（GPT V0.1 原型 + V0.2 感知补丁）
 - `data.js` — 最近一次采集的静态快照，页面加载时自动应用
 - `collect.py` — 只读采集器：`python3 collect.py`（本机需 `gh auth login`）
-- `observations.json` — 符合 `ling-studio.observations.v1` 契约的观测包，可在“接入设置 → 导入观测 JSON”手动导入
+- `observations.json` — 符合 `ling-studio.observations.v1` 契约的观测包\n- `events.json` — V0.8 `ling-studio.events.v2` 静态事件接口，GitHub Pages 前端每 15 秒读取，无需独立 API 服务器
 - `snapshots/latest.json` — 上次快照（变化检测依赖它，必须随仓库提交）
 - `.github/workflows/sense.yml` — 每 2 小时定时扫描；有变化立刻提交，无变化最多每 12 小时刷一次心跳
 
