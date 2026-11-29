@@ -1,141 +1,76 @@
-name: sense
-# 凌哥开发工作台 · 三段式流水线
-#
-#   watch   每 10 分钟：git ls-remote 扫全部仓库与全部分支（不占 API 配额，~40s）
-#           发现位移 → 立刻跑 collect.py 取文件差异 → 提交。这是"近实时"，不是 Webhook。
-#   analyze 只有 watch 真的抓到变化才调用方舟（无变化不花钱）。
-#   daily   每天北京 15:00：全量重建基线 + 完整采集 + 视觉巡检。补偿 watch 漏掉的。
-#
-# 为什么没有真 Webhook：Webhook 需要一个公网 HTTPS 接收端，GitHub Pages 提供不了。
-# server/webhook.py 已经写好，等火山引擎函数计算开通后挂上去，把事件转发成本仓库的
-# repository_dispatch（见 server/README.md）。在那之前，10 分钟轮询是唯一不撒谎的方案。
-
+name: Daily public project observation and skills
 on:
   schedule:
-    - cron: '*/10 * * * *'
     - cron: '0 7 * * *'
   workflow_dispatch:
     inputs:
-      mode:
-        description: 'auto = 增量 | full = 全量重建基线'
-        default: 'auto'
-  repository_dispatch:
-    types: [github-push]
+      vision:
+        description: 'Run public visual inspection (optional)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
-
 concurrency:
   group: sense
   cancel-in-progress: false
 
 jobs:
-  watch:
-    runs-on: ubuntu-latest
-    outputs:
-      changed: ${{ steps.scan.outputs.changed }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: 全仓 + 全分支扫描（git 原生协议，REST 只做回落）
-        id: scan
-        env:
-          GH_TOKEN: ${{ secrets.OBS_TOKEN }}
-          FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -o pipefail
-          if [ -z "$GH_TOKEN" ]; then export GH_TOKEN="$FALLBACK_TOKEN"; fi
-          if [ "${{ github.event.inputs.mode }}" = "full" ] || [ "${{ github.event.schedule }}" = "0 7 * * *" ]; then
-            python3 discover.py --full
-          else
-            python3 discover.py
-          fi
-          CH=$(python3 -c "import json;print(json.load(open('discovery.json'))['counts']['changed_branches'])")
-          echo "changed=$CH" >> "$GITHUB_OUTPUT"
-          echo "位移分支 $CH 个"
-
-      - name: 有位移 → 立刻取文件差异并刷新项目观测
-        if: ${{ steps.scan.outputs.changed != '0' }}
-        env:
-          GH_TOKEN: ${{ secrets.OBS_TOKEN }}
-          FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ -z "$GH_TOKEN" ]; then export GH_TOKEN="$FALLBACK_TOKEN"; fi
-          python3 collect.py
-
-      - name: 提交（没有位移就不提交，不产生事件）
-        if: ${{ steps.scan.outputs.changed != '0' }}
-        run: |
-          git config user.name "ling-sense"
-          git config user.email "sense@users.noreply.github.com"
-          git add discovery.json events.json events_archive.json data.js observations.json changes.json snapshots/latest.json 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "（采集结果与仓库一致，无需提交）"
-          else
-            CH=${{ steps.scan.outputs.changed }}
-            git commit -m "watch: ${CH} 个分支位移 · $(TZ=Asia/Shanghai date +'%m-%d %H:%M')"
-            git pull --rebase -q || true
-            git push
-          fi
-
-  analyze:
-    needs: watch
-    if: ${{ needs.watch.outputs.changed != '0' || github.event.schedule == '0 7 * * *' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: 认知层（仅有真实变化时调用方舟；模型挂了也不影响采集）
-        env:
-          ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
-        run: |
-          CH=$(python3 -c "import json;print(len(json.load(open('changes.json'))['changed']))" 2>/dev/null || echo 0)
-          echo "changes.json 待分析 $CH 项"
-          if [ -n "$ARK_API_KEY" ] && [ "$CH" -gt 0 ]; then
-            python3 analyze.py || echo "!! 分析失败：事件已保存，等下一轮重试"
-          elif [ -z "$ARK_API_KEY" ]; then
-            echo "未配置 ARK_API_KEY → 跳过认知层，事件保留"
-          else
-            echo "无变化 → 不调用模型"
-          fi
-      - name: 提交分析结果
-        run: |
-          git config user.name "ling-sense"
-          git config user.email "sense@users.noreply.github.com"
-          git add analyses.json ark_usage.json 2>/dev/null || true
-          if git diff --cached --quiet; then echo "没有新分析"; else
-            git commit -m "analyze: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git pull --rebase -q || true
-            git push
-          fi
-
   daily:
-    if: ${{ github.event.schedule == '0 7 * * *' || github.event.inputs.mode == 'full' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LING_PUBLIC_ONLY: '1'
+      GIT_TERMINAL_PROMPT: '0'
     steps:
       - uses: actions/checkout@v4
-      - name: 全量采集（兜住 watch 可能漏掉的：新仓库、改名、权限变化）
-        env:
-          GH_TOKEN: ${{ secrets.OBS_TOKEN }}
-          FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          ref: main
+      - name: Syntax check
+        run: python3 -m py_compile discover.py collect.py analyze.py run_skills.py vision.py
+      - name: Public discovery and incremental collection
         run: |
-          if [ -z "$GH_TOKEN" ]; then export GH_TOKEN="$FALLBACK_TOKEN"; fi
-          python3 discover.py --full
-          python3 collect.py --full
-      - name: 视觉巡检（每天一轮：真截图 + 视觉模型判断）
-        env:
-          ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
+          set -e
+          python3 discover.py
+          python3 collect.py
+      - name: Persist facts before model execution
         run: |
-          if [ -z "$ARK_API_KEY" ]; then echo "未配置 ARK_API_KEY → 跳过巡检"; exit 0; fi
-          python3 -m pip install --quiet playwright pillow
-          python3 -m playwright install --with-deps chromium >/dev/null 2>&1 || true
-          python3 vision.py || echo "!! 巡检失败，不阻塞主流程"
-      - name: 提交全量结果
-        run: |
+          set -e
           git config user.name "ling-sense"
           git config user.email "sense@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then echo "全量结果无变化"; else
-            git commit -m "daily: 全量校验 $(TZ=Asia/Shanghai date +'%m-%d %H:%M')"
-            git pull --rebase -q || true
+          git add discovery.json events.json events_archive.json data.js observations.json changes.json snapshots/latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "sense: daily public observations"
+            git pull --rebase
+            git push
+          fi
+      - name: Execute four skill roles
+        env:
+          ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
+          ARK_MODELS: ${{ vars.ARK_MODELS }}
+        run: python3 run_skills.py
+      - name: Optional public-page visual check
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.vision }}
+        env:
+          ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
+          ARK_VLM: ${{ vars.ARK_VLM }}
+        run: |
+          if [ -z "$ARK_API_KEY" ]; then echo "ARK_API_KEY unavailable"; exit 0; fi
+          python3 -m pip install --quiet playwright pillow
+          python3 -m playwright install --with-deps chromium
+          python3 vision.py --only=math --only=boluo
+      - name: Persist skill receipts and usage
+        if: ${{ always() }}
+        run: |
+          set -e
+          git config user.name "ling-sense"
+          git config user.email "sense@users.noreply.github.com"
+          for path in skills_run.json ark_usage.json vision.json data.js; do
+            if [ -f "$path" ]; then git add "$path"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "sense: daily skill receipts"
+            git pull --rebase
             git push
           fi
