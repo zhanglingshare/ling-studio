@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>凌哥开发工作台 · 效果稿</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#080d18;--panel:#101b2d;--panel2:#132038;
+ --line:rgba(158,190,232,.13);--line2:rgba(158,190,232,.24);
+ --ink:#ecf5ff;--ink2:#b7c6dd;--ink3:#8da1bd;--ink4:#5d7290;
+ --blue:#49a5ff;--cyan:#6ce0f1;--green:#47d3a1;--gold:#ffbe6d;--red:#ff7a87;--violet:#8f7cf0;
+ --gold2:#c98a3c;
+}
+html,body{background:var(--bg);color:var(--ink);overflow-x:hidden;
+ font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+ -webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(1000px 520px at 80% -10%,rgba(52,120,190,.22),transparent 64%),
+ radial-gradient(760px 460px at 6% 106%,rgba(255,190,109,.07),transparent 62%)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- 骨架 ---------- */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:228px 1fr;min-height:100vh}
+
+/* 左栏 */
+.sidebar{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);
+ display:flex;flex-direction:column;padding:0;background:linear-gradient(180deg,#0a1526,#080d18)}
+.brand{padding:22px 20px 18px;border-bottom:1px solid var(--line)}
+.brand .mark{display:flex;align-items:center;gap:10px}
+.brand .glyph{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+ background:linear-gradient(150deg,#16355a,#0e1e34);border:1px solid rgba(73,165,255,.34);
+ color:#8fc6ff;font-weight:800;font-size:15px;letter-spacing:-.02em;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.brand b{display:block;font-size:14.5px;letter-spacing:-.01em}
+.brand small{display:block;font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-top:3px}
+.nav{padding:16px 10px 10px;flex:1;overflow:auto}
+.navcap{font-size:9px;letter-spacing:.18em;color:var(--ink4);padding:0 10px 10px}
+.navitem{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border-radius:8px;
+ background:none;border:0;color:var(--ink2);text-align:left;cursor:pointer;font:inherit;
+ transition:.18s}
+.navitem .sym{width:17px;text-align:center;font-size:12px;color:var(--ink3);flex:none}
+.navitem .num{font-size:9.5px;letter-spacing:.08em;color:var(--ink4);width:16px;flex:none}
+.navitem .nm{font-size:13px}
+.navitem:hover{background:rgba(255,255,255,.035);color:var(--ink)}
+.navitem.active{background:linear-gradient(90deg,rgba(73,165,255,.14),rgba(73,165,255,.02) 70%);
+ color:var(--ink);box-shadow:inset 2px 0 0 var(--blue)}
+.navitem.active .sym,.navitem.active .num{color:var(--blue)}
+.sidefoot{margin:10px;padding:12px 12px 13px;border:1px solid var(--line);border-radius:10px;
+ background:rgba(255,255,255,.018)}
+.sidefoot .cap{font-size:9px;letter-spacing:.16em;color:var(--ink4);margin-bottom:8px}
+.sidefoot .st{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink);font-weight:600}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(71,211,161,.14)}
+.sidefoot p{font-size:10.5px;color:var(--ink3);margin-top:8px;line-height:1.55}
+
+/* 主区 */
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;height:58px;display:flex;align-items:center;
+ padding:0 26px;gap:10px;border-bottom:1px solid var(--line);
+ background:rgba(8,13,21,.82);backdrop-filter:blur(14px)}
+.crumb{font-size:11px;color:var(--ink3);letter-spacing:.04em}
+.crumb b{color:var(--ink2);font-weight:600}
+.topright{margin-left:auto;display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;
+ border:1px solid var(--line2);background:rgba(255,255,255,.025);font-size:11px;color:var(--ink2)}
+.chip.live{color:#b9f0e2;border-color:rgba(71,211,161,.3);background:rgba(71,211,161,.07)}
+.chip .mono{font-size:10.5px;color:var(--ink3)}
+.btn{height:30px;padding:0 13px;border-radius:8px;border:1px solid rgba(73,165,255,.36);
+ background:rgba(73,165,255,.10);color:#bcdcff;font:inherit;font-size:11.5px;cursor:pointer}
+.btn:hover{background:rgba(73,165,255,.18)}
+
+.stage{flex:1;padding:0 0 90px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+
+/* 章节头 */
+.sect{padding-top:44px}
+.sect:nth-of-type(2){padding-top:56px}
+.eyebrow{font-size:9.5px;letter-spacing:.2em;color:var(--gold);opacity:.75;font-weight:600}
+.sect h1{font-size:41px;line-height:1.16;letter-spacing:-.035em;font-weight:750;margin:13px 0 11px;max-width:760px}
+.sect h1 em{font-style:normal;color:#8fc6ff}
+.lede{font-size:12.5px;color:var(--ink2);max-width:660px;line-height:1.7}
+.sechead{display:flex;align-items:flex-start;gap:20px}
+.sechead .cta{margin-left:auto;flex:none;margin-top:26px}
+
+/* 卡片 */
+.grid2{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:13px;background:
+ linear-gradient(180deg,rgba(24,42,68,.60),rgba(12,22,38,.72));
+ padding:19px 21px 20px;position:relative;overflow:hidden;min-width:0}
+.card::after{content:'';position:absolute;left:0;right:0;top:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent)}
+.card .cap{font-size:9px;letter-spacing:.19em;color:var(--ink4);font-weight:600}
+.big{font-size:56px;line-height:1;letter-spacing:-.045em;font-weight:780;margin:13px 0 4px;
+ font-variant-numeric:tabular-nums}
+.big.sm{font-size:38px}
+.big .u{font-size:17px;font-weight:600;letter-spacing:0;margin-left:5px;color:var(--ink2)}
+.big .neg{color:var(--red)} .big .pos{color:var(--cyan)}
+.subline{font-size:12px;color:var(--ink2);margin-top:8px;line-height:1.65}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}
+.tag{font-size:10px;padding:3px 8px;border-radius:5px;border:1px solid var(--line2);
+ color:var(--ink3);background:rgba(255,255,255,.02)}
+.tag.ok{color:#a5e8cf;border-color:rgba(71,211,161,.3);background:rgba(71,211,161,.07)}
+.tag.warn{color:#ffb6c0;border-color:rgba(255,122,135,.3);background:rgba(255,122,135,.07)}
+.tag.gold{color:#ffd7a1;border-color:rgba(255,190,109,.3);background:rgba(255,190,109,.07)}
+.acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.acts a,.acts span{font-size:11px;padding:6px 12px;border-radius:7px;text-decoration:none;
+ border:1px solid var(--line2);color:var(--ink2);cursor:pointer}
+.acts .primary{border-color:rgba(73,165,255,.36);background:rgba(73,165,255,.1);color:#bcdcff}
+
+/* 证据卡 */
+.evgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:12px}
+.ev{border:1px solid var(--line);border-radius:11px;padding:14px 15px;background:rgba(18,32,52,.55)}
+.ev .h{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.bdg{font-size:9px;letter-spacing:.06em;padding:2px 6px;border-radius:4px;
+ border:1px solid rgba(108,224,241,.30);color:#a8e8f3;background:rgba(108,224,241,.07)}
+.bdg.g{color:#ffd7a1;border-color:rgba(255,190,109,.32);background:rgba(255,190,109,.07)}
+.bdg.r{color:#ffb6c0;border-color:rgba(255,122,135,.32);background:rgba(255,122,135,.08)}
+.ev h4{font-size:13px;letter-spacing:-.01em;font-weight:650}
+.ev .meta{font-size:10.5px;color:var(--ink3);line-height:1.7}
+.ev .meta b{color:var(--ink2);font-weight:600}
+.ev .sha{margin-top:9px;font-size:10px;color:var(--ink4);letter-spacing:.02em}
+
+/* 球壳 */
+.spherewrap{margin-top:22px;border:1px solid var(--line);border-radius:14px;position:relative;
+ background:radial-gradient(circle at 50% 50%,rgba(32,56,80,.62),rgba(14,26,40,.5) 42%,rgba(7,11,18,.94) 72%);
+ height:600px;overflow:hidden}
+.spherewrap .lbl{position:absolute;font-size:9px;letter-spacing:.16em;color:var(--ink4)}
+#sphere{width:100%;height:100%;display:block}
+.legend{position:absolute;left:20px;bottom:18px;display:flex;flex-direction:column;gap:7px}
+.legend div{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--ink3)}
+.legend i{width:7px;height:7px;border-radius:50%}
+.legend b{color:var(--ink2);font-weight:600}
+.sphereinfo{position:absolute;right:20px;top:18px;text-align:right}
+.sphereinfo .n{font-size:11px;color:var(--ink3)}
+.sphereinfo .n b{color:var(--ink);font-size:13px}
+
+/* 员工条 */
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.wk{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:rgba(18,32,52,.5);
+ display:flex;gap:10px;align-items:flex-start}
+.av{width:28px;height:28px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;
+ background:linear-gradient(150deg,#1d2c3e,#101924);border:1px solid #2b3e52;color:var(--gold)}
+.wk .info{min-width:0}
+.wk .nm{font-size:12px;font-weight:650;letter-spacing:-.01em}
+.wk .st{font-size:10px;color:var(--ink3);margin-top:3px;display:flex;align-items:center;gap:5px}
+.wk .st i{width:5px;height:5px;border-radius:50%;background:var(--ink4)}
+.wk .st i.on{background:var(--cyan);box-shadow:0 0 0 2px rgba(110,231,208,.14)}
+.wk .st i.wait{background:var(--gold);box-shadow:0 0 0 2px rgba(226,192,141,.14)}
+
+/* 待建 */
+.pending{margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+.pending .row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.pend{border:1px dashed rgba(158,190,232,.18);border-radius:10px;padding:13px 15px;background:rgba(18,32,52,.34)}
+.pend .t{font-size:11.5px;color:var(--ink2);font-weight:600}
+.pend .d{font-size:10.5px;color:var(--ink4);margin-top:4px}
+
+.foot{border-top:1px solid var(--line);padding:16px 26px;display:flex;gap:18px;flex-wrap:wrap;
+ font-size:10px;color:var(--ink4);letter-spacing:.04em}
+.foot span:last-child{margin-left:auto}
+
+/* 手机 */
+@media(max-width:900px){
+ .app{grid-template-columns:1fr;width:100%}
+ .sidebar{position:relative;width:100%;max-width:100vw;height:auto;border-right:0;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#0a111b,#080d15)}
+ .brand{padding:12px 15px 10px;border-bottom:0}
+ .brand .glyph{width:27px;height:27px;font-size:12px;border-radius:7px}
+ .brand b{font-size:13.5px}
+ .brand small{font-size:8.5px;letter-spacing:.14em;margin-top:2px}
+ .nav{display:flex;width:100%;max-width:100vw;overflow-x:auto;gap:2px;padding:0 12px 11px;flex:none;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .navcap{display:none}
+ .navitem{flex:0 0 auto;width:auto;padding:7px 10px;border-radius:7px;gap:6px;white-space:nowrap}
+ .navitem .num{display:none}
+ .navitem .nm{font-size:12.5px}
+ .navitem.active{box-shadow:inset 0 -2px 0 var(--gold);background:rgba(226,192,141,.09)}
+ .sidefoot{display:none}
+ .main{width:100%;min-width:0}
+ .topbar{position:relative;height:auto;padding:9px 15px 10px;flex-wrap:wrap;gap:7px}
+ .crumb{display:none}
+ .topright{margin-left:0;width:100%;overflow-x:auto;gap:7px;scrollbar-width:none;padding-bottom:1px}
+ .topright::-webkit-scrollbar{display:none}
+ .chip{flex:0 0 auto;height:26px;font-size:10.5px;padding:0 9px}
+ .btn{flex:0 0 auto;height:27px;font-size:11px}
+ .wrap{max-width:100%;padding:0 15px}
+ .sect{padding-top:26px}
+ .sechead{flex-direction:column;gap:0}
+ .eyebrow{font-size:9px;letter-spacing:.17em}
+ .sect h1{font-size:25px;line-height:1.22;margin:10px 0 9px;word-break:break-word}
+ .lede{font-size:12px;line-height:1.7}
+ .sechead .cta{margin:12px 0 0;align-self:flex-start}
+ .grid2{grid-template-columns:1fr;gap:10px;margin-top:18px}
+ .card{padding:15px 16px 16px;border-radius:11px}
+ .big{font-size:38px;margin:10px 0 3px}
+ .big.sm{font-size:26px}
+ .big .u{font-size:13px}
+ .subline{font-size:11.5px}
+ .tag{font-size:9.5px;padding:2.5px 7px}
+ .acts a,.acts span{font-size:10.5px;padding:5px 10px}
+ .evgrid{grid-template-columns:1fr;gap:9px}
+ .ev{padding:12px 13px}
+ .ev h4{font-size:12.5px}
+ .roster{grid-template-columns:1fr 1fr;gap:8px}
+ .wk{padding:10px 11px;gap:8px}
+ .wk .nm{font-size:11.5px}
+ .wk .st{font-size:9.5px}
+ .pending{margin-top:26px;padding-top:20px}
+ .pending .row{grid-template-columns:1fr;gap:7px}
+ .pend{padding:11px 13px}
+ .spherewrap{height:340px;margin-top:16px}
+ .sphereinfo{right:12px;top:12px}
+ .sphereinfo .n{font-size:9.5px}
+ .sphereinfo .n b{font-size:11px}
+ .legend{left:12px;bottom:11px;gap:5px}
+ .legend div{font-size:9.5px;gap:5px}
+ .legend i{width:6px;height:6px}
+ .foot{padding:13px 15px;flex-direction:column;gap:5px;font-size:9.5px}
+ .foot span:last-child{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 左栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">
+        <div class="glyph">L</div>
+        <div><b>凌哥开发工作台</b><small>LING STUDIO · V1</small></div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="navcap">WORKSPACES</div>
+      <button class="navitem active"><span class="sym">◈</span><span class="num">00</span><span class="nm">今天</span></button>
+      <button class="navitem"><span class="sym">◎</span><span class="num">01</span><span class="nm">项目宇宙</span></button>
+      <button class="navitem"><span class="sym">▤</span><span class="num">02</span><span class="nm">变化时间线</span></button>
+      <button class="navitem"><span class="sym">◉</span><span class="num">03</span><span class="nm">AI 员工</span></button>
+      <button class="navitem"><span class="sym">⌁</span><span class="num">04</span><span class="nm">关系网络</span></button>
+      <button class="navitem"><span class="sym">◭</span><span class="num">05</span><span class="nm">资源账本</span></button>
+      <button class="navitem"><span class="sym">◷</span><span class="num">06</span><span class="nm">证据档案</span></button>
+      <button class="navitem"><span class="sym">⇄</span><span class="num">07</span><span class="nm">我的判断</span></button>
+    </nav>
+    <div class="sidefoot">
+      <div class="cap">DATA STATUS</div>
+      <div class="st"><span class="dot"></span>24 仓库 · 172 分支</div>
+      <p>没变化就不产生事件；读不到就写读不到。</p>
+    </div>
+  </aside>
+
+  <!-- 主区 -->
+  <div class="main">
+    <div class="topbar">
+      <div class="crumb">00 <span style="color:var(--ink4)">/</span> <b>今天</b></div>
+      <div class="topright">
+        <span class="chip live"><span class="dot"></span>采集正常</span>
+        <span class="chip mono">LIVE · 2f71626 · 24 仓</span>
+        <button class="btn">⚙ 校准</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="wrap">
+
+        <!-- 00 -->
+        <section class="sect">
+          <div class="sechead">
+            <div>
+              <div class="eyebrow">00 / WHAT CHANGED TODAY</div>
+              <h1>今天，<em>哪些作品动了?</em></h1>
+              <p class="lede">只看能核对的：仓库、分支、SHA、文件。没有变化就不产生事件，读不到就写读不到 —— 安静本身也是信息。</p>
+            </div>
+            <div class="cta"><span class="btn">查看证据链 ↗</span></div>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <div class="cap">THE QUIET SIGNAL / 位移</div>
+              <div class="big">0<span class="u">个分支</span></div>
+              <div class="subline">172 个分支与上一轮基线全部一致。<b style="color:var(--ink)">这不等于没人在写</b> —— 只等于此刻没有人推。</div>
+              <div class="tags">
+                <span class="tag ok">A/B｜git ls-remote 实测</span>
+                <span class="tag">不等于无变化</span>
+                <span class="tag">下一轮 10 分钟后</span>
+              </div>
+              <div class="acts">
+                <span class="primary">立刻重扫</span>
+                <span>看基线 diff</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="cap">LAST REAL CHANGE / 最近一次真实提交</div>
+              <div class="big sm mono">9c64b79f</div>
+              <div class="subline"><b style="color:var(--ink)">huiyang-simulator</b> · main · 建立 radar-current 固定入口<br><span class="mono" style="font-size:10.5px;color:var(--ink3)">1 个文件 · +13 / −0 · 2026-11-29</span></div>
+              <div class="tags"><span class="tag ok">已取到文件差异</span><span class="tag">commit 证据可点开</span></div>
+              <div class="acts"><span class="primary">在 GitHub 取证 ↗</span><span>这条的时间线 ›</span></div>
+            </div>
+          </div>
+
+          <div class="evgrid">
+            <div class="ev">
+              <div class="h"><span class="bdg">REPO.COMMIT</span></div>
+              <h4>huiyang-simulator</h4>
+              <div class="meta">分支 <b>main</b><br>文件 <b>1</b> · +13/−0</div>
+              <div class="sha mono">9c64b79f57259e79…</div>
+            </div>
+            <div class="ev">
+              <div class="h"><span class="bdg g">BASELINE</span></div>
+              <h4>172 分支建基线</h4>
+              <div class="meta">首次全量扫描<br>私有 <b>2</b> · 不可达 <b>0</b></div>
+              <div class="sha mono">2026-11-30 01:36</div>
+            </div>
+            <div class="ev">
+              <div class="h"><span class="bdg r">NO EVENT</span></div>
+              <h4>ling-studio 自身</h4>
+              <div class="meta">已排除自触发<br>只记位移，不产事件</div>
+              <div class="sha mono">NO_CHANGE = studio</div>
+            </div>
+          </div>
+
+          <div class="roster">
+            <div class="wk"><div class="av">侦</div><div class="info"><div class="nm">项目侦察员</div><div class="st"><i on></i>已跑 · 172 分支</div></div></div>
+            <div class="wk"><div class="av">析</div><div class="info"><div class="nm">项目分析师</div><div class="st"><i wait></i>待命 · 无新变化</div></div></div>
+            <div class="wk"><div class="av">检</div><div class="info"><div class="nm">质量检查员</div><div class="st"><i></i>未运行 · 今晚 15:00</div></div></div>
+            <div class="wk"><div class="av">略</div><div class="info"><div class="nm">战略研究员</div><div class="st"><i></i>未运行 · 需人工触发</div></div></div>
+          </div>
+        </section>
+
+        <!-- 01 球 -->
+        <section class="sect">
+          <div class="sechead">
+            <div>
+              <div class="eyebrow">01 / PROJECT UNIVERSE</div>
+              <h1>你的仓库，<em>分成几块大陆</em></h1>
+              <p class="lede">颜色是项目族，方位固定；灰点是文件骨架。哪一块亮，就是哪个项目今天在动。没有位移的簇是暗的。</p>
+            </div>
+          </div>
+
+          <div class="spherewrap">
+            <svg id="sphere" viewBox="118 96 768 452" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="sphereinfo">
+              <div class="n">仓库 <b id="sRepos">24</b> · 分支 <b id="sBranches">172</b></div>
+              <div class="n">位移 <b id="sChanged">0</b> · 节点 <b id="sNodes">—</b></div>
+            </div>
+            <div class="legend" id="sLegend"></div>
+          </div>
+        </section>
+
+        <!-- 待建 -->
+        <section class="pending">
+          <div class="eyebrow">NEXT / 待建</div>
+          <div class="row">
+            <div class="pend"><div class="t">02 · 变化时间线</div><div class="d">按小时的事件流，每条带 SHA</div></div>
+            <div class="pend"><div class="t">04 · 关系网络</div><div class="d">复用关系，已证实 / 推断分色</div></div>
+            <div class="pend"><div class="t">05 · 资源账本</div><div class="d">Token 与费用，没有就写未知</div></div>
+            <div class="pend"><div class="t">06 · 证据档案</div><div class="d">events_archive 全量检索</div></div>
+            <div class="pend"><div class="t">07 · 我的判断</div><div class="d">你拍板，结论留痕</div></div>
+            <div class="pend"><div class="t">03 · 员工工位</div><div class="d">办公室场景，状态绑真实任务</div></div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="foot">
+        <span>凌哥开发工作台 · 效果稿 V1</span>
+        <span>数据为真实基线：24 仓库 / 172 分支 / 0 不可达</span>
+        <span style="color:var(--gold2)">未经你验收，不算完成</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  var svg=document.getElementById('sphere');
+  var W=1000,H=560;
+
+  // 五块大陆 + 结构层。位置手写死，保证不打架。
+  var CL=[
+    {id:'region',name:'区域决策',c:'#ff8f4d',x:352,y:238,r:82,
+     repos:['huicheng-simulator','huiyang-simulator','huidong-simulator','boluo-simulator','longmen-simulator','zhongkai-simulator','dayawan-industrial-sandbox','lilin-decision-simulator','newzk-simulator','hainan-simulator','huizhou-simulator']},
+    {id:'math',name:'数学教室',c:'#3fc7a8',x:548,y:176,r:70,
+     repos:['grade7-math-visualized'],subs:['ch1','ch2','ch3','ch4','ch5','ch6','capstone','mistakes']},
+    {id:'yutai',name:'宇泰工业',c:'#8d7cf0',x:700,y:252,r:56,
+     repos:['yutai-demo'],subs:['xiaoyu','devices','ai-office','industry']},
+    {id:'radar',name:'雷达 · 风洞',c:'#d8b449',x:330,y:392,r:52,
+     repos:['huizhou-radar','decision-windtunnel','boluo-internal']},
+    {id:'exp',name:'个人实验',c:'#f2607d',x:610,y:376,r:60,
+     repos:['life-simulator','parent-vent-observatory','shanhai-sandbox','huang-simulator','nosurvey-lab','zhanglingshare']},
+    {id:'base',name:'结构层',c:'#4e5c6b',x:762,y:344,r:34,
+     repos:['ling-studio','huicheng-simulator-archive']}
+  ];
+
+  var FALLBACK={counts:{repos:24,branches:172,changed_branches:0},repos:[]};
+  var ALLN=CL.reduce(function(a,c){return a.concat(c.repos)},[]);
+  ALLN.forEach(function(n){FALLBACK.repos.push({full_name:'z/'+n,branches:[{changed:false}]})});
+
+  function draw(D){
+    var counts=D.counts||{}; var info={};
+    (D.repos||[]).forEach(function(r){ info[(r.full_name||'').split('/')[1]]=r; });
+    document.getElementById('sRepos').textContent=counts.repos||24;
+    document.getElementById('sBranches').textContent=counts.branches||172;
+    document.getElementById('sChanged').textContent=counts.changed_branches||0;
+
+    // 球体光晕（给"有厚度"的感觉）
+    var defs=el('defs',{});
+    var rg=el('radialGradient',{id:'glow',cx:'47%',cy:'44%',r:'60%'});
+    rg.appendChild(el('stop',{offset:'0%','stop-color':'rgba(62,116,178,.16)'}));
+    rg.appendChild(el('stop',{offset:'52%','stop-color':'rgba(30,58,88,.09)'}));
+    rg.appendChild(el('stop',{offset:'100%','stop-color':'rgba(8,13,24,0)'}));
+    defs.appendChild(rg); svg.appendChild(defs);
+    svg.appendChild(el('ellipse',{cx:500,cy:300,rx:470,ry:266,fill:'url(#glow)'}));
+
+    // 星尘
+    for(var i=0;i<170;i++){
+      var a=Math.random()*Math.PI*2, rr=Math.sqrt(Math.random());
+      svg.appendChild(el('circle',{cx:500+Math.cos(a)*450*rr, cy:300+Math.sin(a)*255*rr,
+        r:Math.random()*.85+.28, fill:'#93a9c0', opacity:(.03+Math.random()*.09).toFixed(2)}));
+    }
+
+    // ---- 布点 ----
+    var nodes=[];
+    CL.forEach(function(cl){
+      var list=[];
+      // 主仓库
+      cl.repos.forEach(function(rn,ri){
+        var r=info[rn]||{branches:[{changed:false}]};
+        var nb=(r.branches||[]).length||1;
+        var chg=(r.branches||[]).some(function(b){return b.changed});
+        list.push({name:rn,type:'repo',nb:nb,changed:chg,tier:(ri===0?0:1)});
+      });
+      // 子项目（数学 8 / 宇泰 4）
+      (cl.subs||[]).forEach(function(sn){ list.push({name:sn,type:'sub',nb:1,changed:false,tier:3}); });
+
+      var n=list.length;
+      list.forEach(function(o,i){
+        if(i===0){ o.x=cl.x; o.y=cl.y; o.size=Math.min(8,3.4+o.nb*0.5); }
+        else if(o.type==='sub'){
+          // 子项目排在簇心外围的第二圈
+          var k=(i-1)/(n-1), a2=k*Math.PI*2*0.92+1.1;
+          var rr=cl.r*0.66;
+          o.x=cl.x+Math.cos(a2)*rr; o.y=cl.y+Math.sin(a2)*rr*0.82;
+          o.size=3.2;
+        } else {
+          // 其余仓库：内圈环形
+          var k2=(i-1)/Math.max(1,(cl.repos.length-1)), a3=k2*Math.PI*2+0.55;
+          var rr2=cl.r*0.74*(0.55+0.45*Math.random());
+          o.x=cl.x+Math.cos(a3)*rr2; o.y=cl.y+Math.sin(a3)*rr2*0.82;
+          o.size=Math.min(7,3.2+o.nb*0.45);
+        }
+        o.c=cl.c; o.cluster=cl.id;
+        // 卫星
+        o.sat=[];
+        var sn=o.type==='repo'?Math.min(o.nb,4):0;
+        for(var q=0;q<sn;q++){
+          var qa=(q/sn)*Math.PI*2+(i*1.7);
+          var qr=10+Math.random()*10;
+          o.sat.push([o.x+Math.cos(qa)*qr, o.y+Math.sin(qa)*qr*0.85]);
+        }
+        nodes.push(o);
+      });
+    });
+
+    // ---- 簇的体积光斑（让团浮起来） ----
+    CL.forEach(function(c){
+      var g=el('radialGradient',{id:'halo-'+c.id,cx:'50%',cy:'50%',r:'50%'});
+      g.appendChild(el('stop',{offset:'0%','stop-color':c.c,'stop-opacity':'.13'}));
+      g.appendChild(el('stop',{offset:'62%','stop-color':c.c,'stop-opacity':'.05'}));
+      g.appendChild(el('stop',{offset:'100%','stop-color':c.c,'stop-opacity':'0'}));
+      defs.appendChild(g);
+      svg.appendChild(el('ellipse',{cx:c.x,cy:c.y,rx:c.r*1.5,ry:c.r*1.22,fill:'url(#halo-'+c.id+')'}));
+    });
+
+    // ---- 球面暗示：两条极淡的经纬椭圆 ----
+    [0.62,0.92].forEach(function(k){
+      svg.appendChild(el('ellipse',{cx:500,cy:300,rx:452*k,ry:258*k,fill:'none',
+        stroke:'rgba(147,169,192,.10)','stroke-width':1}));
+    });
+
+    // ---- 跨簇灰线 ----
+    CL.forEach(function(c1,i){
+      CL.slice(i+1).forEach(function(c2){
+        svg.appendChild(el('line',{x1:c1.x,y1:c1.y,x2:c2.x,y2:c2.y,
+          stroke:'#8fa6bd','stroke-width':.9,opacity:.11}));
+      });
+    });
+
+    // ---- 簇内连线 + 卫星 ----
+    nodes.forEach(function(o){
+      var hub=nodes.filter(function(m){return m.cluster===o.cluster&&m.type==='repo'&&m.tier===0})[0];
+      if(hub&&hub!==o){
+        svg.appendChild(el('line',{x1:o.x,y1:o.y,x2:hub.x,y2:hub.y,
+          stroke:o.c,opacity:o.type==='sub'?.24:.30,'stroke-width':.9}));
+      }
+      o.sat.forEach(function(p){
+        svg.appendChild(el('line',{x1:o.x,y1:o.y,x2:p[0],y2:p[1],stroke:o.c,opacity:.16,'stroke-width':.7}));
+        svg.appendChild(el('circle',{cx:p[0],cy:p[1],r:1.5,fill:o.c,opacity:.38}));
+      });
+    });
+
+    // ---- 节点 ----
+    nodes.forEach(function(o){
+      svg.appendChild(el('circle',{cx:o.x,cy:o.y,r:o.size+5,fill:o.c,opacity:o.changed?.20:.06}));
+      svg.appendChild(el('circle',{cx:o.x,cy:o.y,r:o.size,fill:o.c,opacity:o.changed?.98:(o.type==='sub'?.62:.76)}));
+      if(o.changed){
+        svg.appendChild(el('circle',{cx:o.x,cy:o.y,r:o.size+10,fill:'none',
+          stroke:o.c,'stroke-width':1.2,opacity:.6}));
+      }
+    });
+
+    // ---- 簇名 ----
+    CL.forEach(function(c){
+      var t=el('text',{x:c.x,y:c.y-c.r-14,'text-anchor':'middle','font-size':10.5,
+        fill:c.c,'letter-spacing':'1.8',opacity:.85,'font-weight':600});
+      t.textContent=c.name; svg.appendChild(t);
+    });
+
+    document.getElementById('sNodes').textContent=nodes.length;
+
+    var lg=document.getElementById('sLegend'); var h='';
+    CL.forEach(function(c){
+      h+='<div><i style="background:'+c.c+'"></i><b>'+c.name+'</b> '+c.repos.length+'</div>';
+    });
+    lg.innerHTML=h;
+  }
+
+  fetch('discovery.json',{cache:'no-store'}).then(function(r){return r.json()})
+    .then(draw).catch(function(){ draw(FALLBACK); });
+})();
+</script>
+</body>
+</html>
