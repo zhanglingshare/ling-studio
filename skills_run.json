@@ -1,0 +1,116 @@
+{
+  "schema": "ling-studio.skills-run.v1",
+  "generated_at": "2026-11-30T20:06:36.123781+00:00",
+  "scope": "public development metadata only",
+  "total_changed": 2,
+  "eligible_changed": 2,
+  "analyzed_batch": 2,
+  "deferred": 0,
+  "roles": {
+    "project-sentinel": {
+      "status": "observed",
+      "checked_at": "2026-11-30T20:04:39.881726+00:00",
+      "counts": {
+        "repos": 22,
+        "private": 0,
+        "registered": 22,
+        "unmapped": 0,
+        "branches": 171,
+        "changed_branches": 5,
+        "new_repos": 0,
+        "unreachable": 0,
+        "removed": 0
+      },
+      "changed_projects": 2,
+      "evidence": [
+        "discovery.json",
+        "events.json",
+        "changes.json"
+      ],
+      "skill_loaded": true
+    },
+    "project-analyst": {
+      "status": "judgment",
+      "checked_at": "2026-11-30T20:05:19.428591+00:00",
+      "model": "deepseek-v4-pro-ga-260813",
+      "usage": {
+        "completion_tokens": 3231,
+        "prompt_tokens": 945,
+        "total_tokens": 4176,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2612
+        }
+      },
+      "result": {
+        "what_changed": {
+          "math_grade7-math-visualized_1ae4e82": "仅能确认修改了 lin-classroom/math-home/index.html。提交说明声称推广第4、5章 paper-canvas 版本及第4章结构可视化、暂停门控和共享单元格模式；由于未提供 diff，无法验证实际代码或资源变化。",
+          "radar_huizhou-radar_f7bef87": "提交说明为自动刷新。文件清单显示修改了 boluo/index.html 以及 data/ 下 digest、history、radar 和 8 个区域 JSON；由于未提供 diff，无法验证具体数据变化。"
+        },
+        "risks": [
+          "math：单一 HTML 文件变更与多条第4/5章新版本声明不匹配，可能存在宣传文案与实际可访问内容不一致，或目标章节资源未随提交提供。",
+          "math：未见第4/5章新增文件、脚本、图片或数据证据，不能认定新版本已可用或可视化功能已生效。",
+          "radar：多区域 JSON 同时刷新，若某个文件写入失败或缺少校验，可能造成各区域数据不一致或页面引用错误。",
+          "radar：提交时间标注为 2026-11-30 02:54 UTC，需核验数据时间戳是否与真实数据源一致，避免时区/未来时间误读。"
+        ],
+        "verification_needed": [
+          "math：获取 1ae4e82 的 diff，确认 index.html 中哪些文案、链接、脚本或嵌入内容被改动。",
+          "math：验证第4/5章 paper-canvas 链接或资源是否存在、可访问，暂停门控与共享单元格模式是否有可验证实现。",
+          "radar：获取各 JSON diff，核对数据时间戳、数据来源、数值范围以及区域一致性。",
+          "radar：检查 boluo/index.html 的渲染是否使用最新数据，是否存在区域文件更新不完整或解析失败。"
+        ],
+        "evidence": [
+          "math/grade7-math-visualized@1ae4e82 文件清单：lin-classroom/math-home/index.html（modified）；提交说明见输入。",
+          "radar/huizhou-radar@f7bef87 文件清单：boluo/index.html、data/digest.json、data/history.json、data/radar.json、data/regions/boluo.json、data/regions/dayawan.json、data/regions/huicheng.json、data/regions/huidong.json、data/regions/huiyang.json、data/regions/huizhou.json、data/regions/lilin.json、data/regions/longmen.json（均为 modified）；提交说明为自动刷新。"
+        ],
+        "confidence": "low"
+      },
+      "kind": "AI 判断，未经独立验收"
+    },
+    "project-qa": {
+      "status": "observed",
+      "checked_at": "2026-11-30T20:05:20.162386+00:00",
+      "checks": [
+        {
+          "repo": "grade7-math-visualized",
+          "sha": "1ae4e82",
+          "commit_status": "unknown",
+          "checks_count": 0,
+          "evidence": "https://github.com/zhanglingshare/grade7-math-visualized/commit/1ae4e82",
+          "build_status": "not_verified",
+          "interaction": "not_tested"
+        },
+        {
+          "repo": "huizhou-radar",
+          "sha": "f7bef87",
+          "commit_status": "unknown",
+          "checks_count": 0,
+          "evidence": "https://github.com/zhanglingshare/huizhou-radar/commit/f7bef87",
+          "build_status": "not_verified",
+          "interaction": "not_tested"
+        }
+      ],
+      "skill_loaded": true,
+      "note": "仅查询已有提交状态；未执行构建或交互测试。视觉巡检单独运行。"
+    },
+    "project-strategist": {
+      "status": "failed",
+      "checked_at": "2026-11-30T20:06:36.123759+00:00",
+      "model": "deepseek-v4-pro-ga-260813",
+      "usage": {
+        "completion_tokens": 6346,
+        "prompt_tokens": 1842,
+        "total_tokens": 8188,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5445
+        }
+      },
+      "reason": "输出不符合 JSON 字段契约"
+    }
+  }
+}
