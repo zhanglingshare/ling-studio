@@ -1,7 +1,10 @@
 {
  "schema": "ling-studio.events.archive.v1",
- "updated_at": "2026-11-30T01:45:55+08:00",
+ "updated_at": "2026-12-01T04:04:02+08:00",
  "ids": [
-  "gh:zhanglingshare/yutai-demo:2a48e76fd4c5e870fbcab917b276b9b6693d1b6d:main"
+  "gh:zhanglingshare/yutai-demo:2a48e76fd4c5e870fbcab917b276b9b6693d1b6d:main",
+  "gh:zhanglingshare/huizhou-radar:f7bef87f0716f15116d311674d71bfa2d81512e7:main",
+  "gh:zhanglingshare/grade7-math-visualized:50d1e68a7c4ef53e22ad63f18145ac5ed1fd5399:chapter4-rebuild-20261201",
+  "gh:zhanglingshare/grade7-math-visualized:1ae4e823f2ecad49ef0eca5b9d550bfc198e6062:main"
  ]
 }

@@ -1,62 +1,52 @@
 {
-  "generated_at": "2026-11-30T01:46:00+08:00",
+  "generated_at": "2026-12-01T04:04:10+08:00",
   "changed": [
     {
-      "project_id": "industry",
-      "repo": "yutai-demo",
+      "project_id": "math",
+      "repo": "grade7-math-visualized",
       "path": null,
-      "prev_sha": "4ffea27",
-      "last_sha": "2a48e76",
+      "prev_sha": "3a728e7",
+      "last_sha": "1ae4e82",
       "new_commits": [
         {
-          "date": "11-30 01:41",
-          "sha": "2a48e76",
-          "msg": "voice: support ?api= backend override"
+          "date": "12-01 03:22",
+          "sha": "1ae4e82",
+          "msg": "Promote new Chapter 4 and 5 paper-canvas editions in Lin classroom portal"
         },
         {
-          "date": "11-30 01:28",
-          "sha": "a5f7ee5",
-          "msg": "demo: add lite mode (fewer buttons) + voice interaction layer to 6 pages"
+          "date": "12-01 02:23",
+          "sha": "d30624b",
+          "msg": "Chapter 4 flagship structural visuals: factor decomposition, fingerprints, signed term sorting and distribution paths"
+        },
+        {
+          "date": "12-01 02:22",
+          "sha": "984593b",
+          "msg": "Chapter 4: preserve distinct curriculum paths, pause-gated demonstration and exact shared-cell pattern"
+        },
+        {
+          "date": "12-01 02:20",
+          "sha": "44216c7",
+          "msg": "Chapter 4 textbook-aligned paper canvas: curated practice, manual teaching rhythm and condition diagrams"
+        },
+        {
+          "date": "12-01 01:59",
+          "sha": "ef9ea24",
+          "msg": "Correct staged work speed and discount transitions; improve formula label fit"
         }
       ],
       "first_run": false
     },
     {
-      "project_id": "xiaoyu",
-      "repo": "yutai-demo",
-      "path": "yutai-v13-8/",
-      "prev_sha": "3ad4176",
-      "last_sha": "2a48e76",
-      "new_commits": [
-        {
-          "date": "11-30 01:41",
-          "sha": "2a48e76",
-          "msg": "voice: support ?api= backend override"
-        },
-        {
-          "date": "11-30 01:28",
-          "sha": "a5f7ee5",
-          "msg": "demo: add lite mode (fewer buttons) + voice interaction layer to 6 pages"
-        }
-      ],
-      "first_run": false
-    },
-    {
-      "project_id": "ai-office",
-      "repo": "yutai-demo",
+      "project_id": "radar",
+      "repo": "huizhou-radar",
       "path": null,
-      "prev_sha": "4ffea27",
-      "last_sha": "2a48e76",
+      "prev_sha": "d0514d9",
+      "last_sha": "f7bef87",
       "new_commits": [
         {
-          "date": "11-30 01:41",
-          "sha": "2a48e76",
-          "msg": "voice: support ?api= backend override"
-        },
-        {
-          "date": "11-30 01:28",
-          "sha": "a5f7ee5",
-          "msg": "demo: add lite mode (fewer buttons) + voice interaction layer to 6 pages"
+          "date": "11-30 10:54",
+          "sha": "f7bef87",
+          "msg": "自动刷新 2026-11-30 02:54 UTC"
         }
       ],
       "first_run": false

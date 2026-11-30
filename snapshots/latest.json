@@ -1,5 +1,5 @@
 {
-  "taken_at": "2026-11-30T01:46:00+08:00",
+  "taken_at": "2026-12-01T04:04:10+08:00",
   "projects": {
     "region": {
       "status": "parent"
@@ -38,7 +38,7 @@
       "status": "ok",
       "repo": "huidong-simulator",
       "path": null,
-      "commits_30d": 54,
+      "commits_30d": 53,
       "last_sha": "1e890ed",
       "last_sha_full": "1e890ed127a3edf5fccaaf256e293bfa42f01498",
       "last_date": "2026-11-29 14:36",
@@ -119,10 +119,10 @@
       "repo": "grade7-math-visualized",
       "path": null,
       "commits_30d": 300,
-      "last_sha": "3a728e7",
-      "last_sha_full": "3a728e747c2d28d28c1989668372deb8ced7edac",
-      "last_date": "2026-11-29 13:57",
-      "last_msg": "Add new chapter six to chapter list and its dedicated geometry capstones to priority section"
+      "last_sha": "1ae4e82",
+      "last_sha_full": "1ae4e823f2ecad49ef0eca5b9d550bfc198e6062",
+      "last_date": "2026-12-01 03:22",
+      "last_msg": "Promote new Chapter 4 and 5 paper-canvas editions in Lin classroom portal"
     },
     "ch1": {
       "status": "ok",
@@ -285,11 +285,11 @@
       "status": "ok",
       "repo": "huizhou-radar",
       "path": null,
-      "commits_30d": 20,
-      "last_sha": "d0514d9",
-      "last_sha_full": "d0514d93205c012183fc4293e5cf45f4fe5c9dee",
-      "last_date": "2026-11-29 16:52",
-      "last_msg": "区页：顶部图提亮、心跳改13周柱、状态条放大"
+      "commits_30d": 21,
+      "last_sha": "f7bef87",
+      "last_sha_full": "f7bef87f0716f15116d311674d71bfa2d81512e7",
+      "last_date": "2026-11-30 10:54",
+      "last_msg": "自动刷新 2026-11-30 02:54 UTC"
     },
     "boluo-internal": {
       "status": "ok",
@@ -325,11 +325,11 @@
       "status": "ok",
       "repo": "ling-studio",
       "path": null,
-      "commits_30d": 41,
-      "last_sha": "ccbd170",
-      "last_sha_full": "ccbd1707629d9b46011fada138506c712dfb8fdf",
-      "last_date": "2026-11-30 01:45",
-      "last_msg": "fix: collect.py 中混入的 JS 注释导致 SyntaxError（watch 采集段失败）"
+      "commits_30d": 65,
+      "last_sha": "f4d4c88",
+      "last_sha_full": "f4d4c8825efd3a2a518cb46a373687ea99acb4fb",
+      "last_date": "2026-12-01 04:03",
+      "last_msg": "intel: daily global AI observations"
     }
   }
 }
