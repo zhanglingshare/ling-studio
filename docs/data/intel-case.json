@@ -1,0 +1,167 @@
+{
+  "schema": "possibility-studio.intel-case.v1",
+  "id": "octoverse-2026-agent-started-prs",
+  "title": "拉取请求的第一稿，开始由可检出的代理来写",
+  "question": "在 2026 年的 GitHub 上，「先做出一件能看的东西」还是稀缺步骤吗？",
+  "not_the_claim": [
+    "不是「40% 的代码由 AI 写成」。原文数的是拉取请求的第一稿，不是代码行。",
+    "不是「张凌因此没有收入」。这篇报告没有提到他。",
+    "不是模型质量排行。本个案不引用任何跑分。"
+  ],
+  "source": {
+    "title": "Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents",
+    "publisher": "The GitHub Blog",
+    "authors": "GitHub Staff",
+    "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+    "published": "2026-10-28",
+    "published_precision": "date",
+    "updated": "2026-11-06",
+    "update_note": "Edited Nov. 6, 2026, to clarify the methodology language for open source rankings.",
+    "retrieved_at": "2026-12-02",
+    "retrieved_precision": "date",
+    "event_window": {
+      "label": "Octoverse year",
+      "start": "2025-10-01",
+      "end": "2026-09-30",
+      "inclusive": true,
+      "section": "Methodology · Scope and window",
+      "prose": "The Octoverse year runs October 1, 2025 to September 30, 2026, inclusive."
+    },
+    "grade": "A",
+    "grade_note": "A 表示这些话和数字能回到上面的 URL。不表示本工作室复算了 GitHub 的遥测，也不表示有第三方审计。"
+  },
+  "glossary": [
+    {
+      "term": "Agent-started pull request",
+      "prose": "A pull request whose first draft came from a coding agent that we can detect.",
+      "zh": "第一稿来自 GitHub 能够检出的编程代理的拉取请求。"
+    },
+    {
+      "term": "Agent signal",
+      "prose": "An observed sign of agent involvement in telemetry, such as an agent-opened pull request. It is a floor, since not all agent use may be detected.",
+      "zh": "遥测里观察得到的代理痕迹。它是下限，因为没被检出的使用不算在里面。"
+    },
+    {
+      "term": "Agent configuration file",
+      "prose": "A repository file that sets up or directs an AI coding agent. Repositories without one may still use AI.",
+      "zh": "用来配置或指挥编程代理的仓库文件。没有这个文件，不代表没有使用 AI。"
+    }
+  ],
+  "primary": {
+    "id": "agent-started-share",
+    "name": "由可检出代理写出第一稿的拉取请求占比",
+    "grade": "A",
+    "population": "GitHub 上的 pull requests。方法论写明：除非另注，指标包含公开与私有仓库。",
+    "definition_en": "A pull request whose first draft came from a coding agent that we can detect.",
+    "definition_zh": "第一稿来自 GitHub 能够检出的编程代理的拉取请求，占当月拉取请求的比例。",
+    "unit": "percent of pull requests",
+    "axis_max": 50,
+    "points": [
+      {
+        "period": "2026-03",
+        "period_precision": "month",
+        "comparator": "eq",
+        "value": 17,
+        "prose": "In March, it was 17%."
+      },
+      {
+        "period": "2026-09",
+        "period_precision": "month",
+        "comparator": "gt",
+        "value": 40,
+        "prose": "By September 2026, more than 40% of pull requests on GitHub started with an agent’s first draft, up from 17% in March."
+      }
+    ],
+    "do_not_interpolate": "两个时点之间没有月度数字。连线会编造中间的月份，所以图上不连成曲线。",
+    "september_count": {
+      "text": "110 million",
+      "comparator_note": "about 6× March’s volume",
+      "prose": "That is 110 million in September alone, about 6x March’s volume.",
+      "zh": "九月当月约 1.1 亿条此类拉取请求，约为三月的 6 倍。原文用 about / 6x。本工作室不把 1.1 亿除以 6 算成三月的精确件数。",
+      "grade": "A"
+    },
+    "limitations": [
+      "这是 GitHub 对自己平台遥测的公开叙述。GitHub 销售 Copilot。",
+      "Agent signal 在术语表里被写成 floor：没被检出的代理使用不在数内。",
+      "指标是拉取请求的第一稿，不是最终合并时的作者，也不是代码行份额。第一稿之后可以被人改写。",
+      "九月是「多于 40%」，不是精确的 40.0。图上不打实心点。",
+      "三月与九月之外的月份，原文没有给出这条比例。"
+    ]
+  },
+  "comparisons": [
+    {
+      "id": "multi-file",
+      "name": "一次改动多个文件的比例",
+      "grade": "A",
+      "definition_zh": "原文用 about。比较的两边是：agent-started pull requests，以及 without detected agent involvement。",
+      "rows": [
+        { "group": "代理写出第一稿", "value_text": "about 87%" },
+        { "group": "没有检出代理参与", "value_text": "79%" }
+      ],
+      "prose": "Agent-started pull requests also more often change multiple files: about 87%, compared with 79% of pull requests without detected agent involvement.",
+      "limitations": ["about 87% 不要收成 87.0。", "「没有检出」不等于「没有使用代理」。"]
+    },
+    {
+      "id": "merge-speed",
+      "name": "两周内合并的比例",
+      "grade": "A",
+      "definition_zh": "这一段原文用的是 agent-involved，不是上一节的 agent-started。两个词不合并成一个指标。",
+      "term_warning": "不要把 agent-involved 和 agent-started 当成同一个数。",
+      "rows": [
+        { "period": "2026-02", "group": "agent-involved", "value_text": "83%" },
+        { "period": "2026-02", "group": "没有检出代理参与", "value_text": "roughly 86%" },
+        { "period": "2026-09", "group": "agent pull requests", "value_text": "90%" },
+        { "period": "2026-09", "group": "没有检出代理参与", "value_text": "about 86%" }
+      ],
+      "prose": "In February, 83% of agent-involved pull requests merged within two weeks, a touch behind the roughly 86% for pull requests without detected agent involvement. By September, agent pull requests were at 90%, while the comparison group held at about 86%.",
+      "limitations": [
+        "只有二月和九月两个时点，不画成连续曲线。",
+        "roughly / about 保留在原文精度，不收成整数点估计。",
+        "九月的主语是 agent pull requests，二月是 agent-involved。原文如此，这里不替它统一口径。"
+      ]
+    },
+    {
+      "id": "config-file-commits",
+      "name": "带代理配置文件的新仓库，平均提交数",
+      "grade": "A",
+      "value_text": "eight times",
+      "population": "repositories created this year（报告年）中的平均值比较。",
+      "prose": "Among repositories created this year, the average repo with an agent configuration file logged eight times as many commits as the average new repo without one.",
+      "causation": "相关，不是因果",
+      "limitations": [
+        "术语表写明：没有该文件的仓库仍可能使用 AI。",
+        "这是两组平均值的比较，原文没有给出这两组各自的平均提交数，所以这里不画柱。",
+        "GitHub 把这称作 pace 的迹象。那是他们的解释。倍数本身和解释分开读。"
+      ]
+    }
+  ],
+  "other_figures_not_used_as_conclusion": [
+    {
+      "text": "Developers pushed code to GitHub 17.9 billion times in the past 12 months, more than in 2024 and 2025 combined.",
+      "why_not_charted": "它说明平台上的 push 很多，不能换成「个人更容易赚到钱」。方法论还写明，往年数字按新窗口重算过，可能和旧报告不同。",
+      "grade": "A"
+    },
+    {
+      "text": "In September, 61% of GitHub Copilot users used more than one model.",
+      "why_not_charted": "总体是 Copilot 用户，不是全部 GitHub 开发者，也不是那条 40% 的拉取请求。换总体就不放进同一张图。",
+      "grade": "A"
+    }
+  ],
+  "empty_axis": {
+    "title": "张凌的公开收款",
+    "unit": "元",
+    "periods": ["2026-03", "2026-09"],
+    "points": [],
+    "grade": "D",
+    "caption": "没有来源。轴可以画，曲线不画。不要把这张空图读成 0 元。"
+  },
+  "relation_to_ling": {
+    "grade": "C",
+    "text": "张凌的公开仓库大多是他自己名下的 HTML 作品，其中惠城产业风洞已经可以在线打开。Octoverse 的比例没有测量这些仓库，也没有测量他的收入。把它和变现诊断放在同一条轨迹上，只提出一种可能：到 2026 年 9 月，在 GitHub 上用可检出的代理写出拉取请求第一稿，已经从 3 月的 17% 变成多于 40%。「页面很难做出来」越来越难单独解释一张空白的收款格。这不是因果。报告没有说代理导致谁赚不到钱。",
+    "rejected": "拒绝的读法：因为 GitHub 上代理变多，所以张凌没有收入。"
+  },
+  "second_case": {
+    "state": "尚未写入",
+    "caption": "这个气候只放一份已经核对过的个案。不另排新闻列表来填满空白。"
+  }
+}

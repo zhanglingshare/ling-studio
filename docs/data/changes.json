@@ -1,0 +1,5 @@
+{
+  "schema": "possibility-studio.changes.v1",
+  "note": "只有前后快照的可比较字段不同时才追加。没有事件时，曲线保持没有点。空白不是 0。",
+  "events": []
+}
