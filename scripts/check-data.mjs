@@ -79,8 +79,14 @@ for (const item of intel.comparisons) {
 const diagnosisText = JSON.stringify(diagnosis);
 if (/@/.test(diagnosisText)) fail("diagnosis contains an email address");
 if (/收入为\s*0|总收入\s*0|¥\s*0|￥\s*0/.test(diagnosisText)) fail("diagnosis writes income as zero");
+if (/买方|收款格|变现气候|商业诊断/.test(diagnosisText)) fail("diagnosis still frames money instead of growth gaps");
 if (!diagnosis.quotes?.length) fail("diagnosis has no quotes");
 if (!diagnosis.cannot_answer?.length) fail("diagnosis has no limits");
+if (!world.climates.some((item) => item.id === "growth" && item.name === "成长")) {
+  fail("growth climate missing");
+}
+if (!world.trails.some((item) => item.id === "not-grown")) fail("not-grown trail missing");
+if (world.trails.some((item) => item.id === "not-income")) fail("old not-income trail must be removed");
 
 if (!Array.isArray(changes.events)) fail("changes.events missing");
 if (!scans.scans?.length) fail("scans missing");

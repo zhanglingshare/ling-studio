@@ -23,7 +23,7 @@ function laneOf(name: string, data: StudioData): Lane {
 }
 
 const laneTitle: Record<Lane, string> = {
-  firewall: "不入账",
+  firewall: "不考核",
   ledger: "沙盘",
   shelf: "无描述",
   quarantine: "隔离",
@@ -213,7 +213,7 @@ export function LanguageBar({ repos }: { repos: Repo[] }) {
   const total = repos.length || 1;
   return (
     <figure className="figure">
-      <figcaption>主语言是 GitHub 对仓库的检测，不是工时，也不是收入。</figcaption>
+      <figcaption>主语言是 GitHub 对仓库的检测，不是工时，也不是成长分。</figcaption>
       <div className="lang-bar" role="img" aria-label="仓库主语言构成">
         {parts.map(([name, count]) => (
           <span key={name} style={{ flex: count }} title={`${name} ${count}`}>
@@ -279,11 +279,11 @@ export function EvidenceMatrix({
   return (
     <figure className="figure">
       <figcaption>
-        深色格是有来源的事实。斜线空格是空白，不是 0 元。星标格里的 0 写着「测到的」，因为它来自 API。
+        每位 AI 员工一行。深色格是有来源的事实。斜线空格是缺口，不是 0。星标格里的 0 写着「测到的」，因为它来自 API，不是成长分。
       </figcaption>
-      <div className="matrix" role="table" aria-label="变现证据矩阵">
+      <div className="matrix" role="table" aria-label="AI 员工状态板">
         <div className="matrix-row matrix-head" role="row">
-          {["作品", "买方", "价格", "收款", "星标", "页面", "许可"].map((cell) => (
+          {["AI 员工", "近况", "页面", "职责说明", "星标", "许可", "生产落地"].map((cell) => (
             <span key={cell}>{cell}</span>
           ))}
         </div>
@@ -299,15 +299,17 @@ export function EvidenceMatrix({
               {labelOf(data, repo)}
               {repo.name === data.world.diagnosis_subject ? " · 诊断" : ""}
             </span>
-            <i className="cell cell-hatch">空白</i>
-            <i className="cell cell-hatch">空白</i>
-            <i className="cell cell-hatch">空白</i>
+            <i className="cell cell-measured">{shanghaiDay(repo.pushed_at).slice(5)}</i>
+            <i className={pageClass(repo)}>{pageText(repo)}</i>
+            <i className={repo.description ? "cell cell-solid" : "cell cell-hatch"}>
+              {repo.description ? "有" : "空白"}
+            </i>
             <i className="cell cell-measured">
               {repo.stargazers_count}
               {repo.stargazers_count === 0 ? " 测到的" : " 星"}
             </i>
-            <i className={pageClass(repo)}>{pageText(repo)}</i>
             <i className={licenseClass(repo)}>{licenseText(repo)}</i>
+            <i className="cell cell-hatch">空白</i>
           </button>
         ))}
       </div>
@@ -340,17 +342,27 @@ function licenseClass(repo: Repo): string {
   return "cell cell-solid";
 }
 
-export function GapFlow({ pageStatus }: { pageStatus: string }) {
+export function GapFlow({
+  pageStatus,
+  hasDescription,
+}: {
+  pageStatus: string;
+  hasDescription?: boolean;
+}) {
   const steps = [
-    { name: "作品", state: "在", kind: "solid" },
-    { name: "页面", state: pageStatus, kind: "solid" },
-    { name: "买方", state: "空白", kind: "hatch" },
-    { name: "价格", state: "空白", kind: "hatch" },
-    { name: "收款", state: "空白", kind: "hatch" },
+    { name: "在场", state: "仓库在", kind: "solid" },
+    { name: "可打开", state: pageStatus, kind: "solid" },
+    {
+      name: "职责",
+      state: hasDescription === false ? "空白" : "有说明",
+      kind: hasDescription === false ? "hatch" : "solid",
+    },
+    { name: "使用", state: "空白", kind: "hatch" },
+    { name: "生产落地", state: "空白", kind: "hatch" },
   ];
   return (
     <figure className="figure">
-      <figcaption>证据在买方之前断开。断开处是空格，不写成 0 元。</figcaption>
+      <figcaption>一位 AI 员工慢慢长大的公开链条。断开处是空格，不写成 0，也不谈钱。</figcaption>
       <ol className="gap-flow">
         {steps.map((step, index) => (
           <li key={step.name} className={step.kind}>
@@ -457,8 +469,8 @@ export function EmptyIncomeFigure({ data }: { data: StudioData }) {
   const axis = data.intel.empty_axis;
   return (
     <figure className="figure chart chart-empty">
-      <figcaption>张凌的公开收款。轴在，曲线不在。</figcaption>
-      <svg viewBox="0 0 420 320" role="img" aria-label="收款坐标轴，没有曲线">
+      <figcaption>我们这边的公开生产落地对照。轴在，曲线不在。</figcaption>
+      <svg viewBox="0 0 420 320" role="img" aria-label="生产落地对照轴，没有曲线">
         <line x1="48" y1="24" x2="48" y2="270" />
         <line x1="48" y1="270" x2="400" y2="270" />
         <text x="56" y="40">

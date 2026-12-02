@@ -26,7 +26,7 @@ export function Reading({
   if (state.view === "access") return <AccessView data={data} />;
   if (state.doc === "diagnosis") {
     return (
-      <article className="reading" aria-label="商业诊断">
+      <article className="reading" aria-label="进展诊断">
         <DiagnosisView data={data} onEnd={onDiagnosisEnd} onClose={onCloseDiagnosis} />
       </article>
     );
@@ -79,15 +79,17 @@ function ClimateEssay({
         </section>
       ) : (
         <p>
-          先在左边点开一件作品，或点一条轨迹。轨迹会带着同一件作品穿过不同气候。兴趣作品走到变现气候时，会停在账外。
+          先在左边点开一位 AI 员工，或点一条轨迹。轨迹会带着同一位员工穿过不同气候。兴趣伙伴走到成长气候时，会停在考核板外。
         </p>
       )}
       {state.climate === "intel" ? <IntelReading data={data} onIntelChecked={onIntelChecked} /> : null}
-      {state.climate === "income" ? (
+      {state.climate === "growth" ? (
         <section>
-          <h3>怎么读这本账</h3>
-          <p>星标列里的 0 来自 API，是测到的公开星标。买方、价格、收款没有来源，所以是空格。空格不能相加，也不能写成总收入 0 元。</p>
-          <p>惠城是唯一展开的诊断。点那一行，再打开诊断。</p>
+          <h3>怎么读状态板</h3>
+          <p>
+            星标列里的 0 来自 API，是测到的公开星标。使用与生产落地没有来源，所以是空格。空格不能加成「成长分为零」。本气候不谈钱。
+          </p>
+          <p>惠城是唯一展开的进展诊断。点那一行，再打开诊断。</p>
         </section>
       ) : null}
       {state.climate === "life" ? (
@@ -99,7 +101,10 @@ function ClimateEssay({
       {state.climate === "works" ? (
         <section>
           <h3>两套时间，不要合成一个分数</h3>
-          <p>上方的日期柱是各仓库最近一次 push 的落点。下方的变化曲线只记录「和上一份快照相比变了没有」。第一次只有基线，所以曲线没有点。仓库昨天有 push，和「还没有变化点」可以同时为真。</p>
+          <p>
+            上方的日期柱是各 AI 员工最近一次 push 的落点。下方的变化曲线只记录「和上一份快照相比变了没有」。第一次只有基线，所以曲线没有点。昨天有
+            push，和「还没有变化点」可以同时为真。不要合成一个长大分数。
+          </p>
         </section>
       ) : null}
     </>
@@ -186,8 +191,8 @@ function WorkSheet({
       ) : null}
       <p className="count-line">
         {countsAsModel(repo)
-          ? "作者把它写成模型、沙盘、风洞或概念演示。这算凌哥干的活。它不因此变成订单，也不因此变成收入。"
-          : "这也是凌哥干的活。公开材料没有证明它是正在运行的生产系统，所以不放进那一格空位。"}
+          ? "作者把它写成模型、沙盘、风洞或概念演示。这是一位独立长大的 AI 员工。它不因此变成生产系统。"
+          : "这也是一位独立长大的 AI 员工。公开材料没有证明它是正在运行的生产系统，所以生产落地格空着。"}
       </p>
       <WorkshopNotes data={data} work={repo.name} />
       <dl className="facts">
@@ -264,7 +269,7 @@ function WorkSheet({
       </p>
       {repo.name === data.world.diagnosis_subject ? (
         <button type="button" onClick={onOpenDiagnosis}>
-          打开完整商业诊断
+          打开完整进展诊断
         </button>
       ) : null}
     </>
@@ -295,7 +300,7 @@ function reasonFor(data: StudioData, name: string): { grade: "A" | "C"; text: st
   const shelf = data.world.name_only_shelf.find((item) => item.id === name);
   if (shelf) return { grade: "A", text: shelf.reason };
   if (data.world.ledger.includes(name)) {
-    return { grade: "C", text: "描述存在，所以放进证据账。收款列仍然空白。这不是认定它正在出售。" };
+    return { grade: "C", text: "描述存在，所以放进状态板。生产落地格仍然空白。这不是认定它已在生产运行。" };
   }
   return null;
 }
@@ -315,14 +320,17 @@ export function DiagnosisView({
   const matched = data.snapshot.repos.filter((item) => item.description?.includes(phrase));
   return (
     <div className="diagnosis" id="diagnosis">
-      <p className="eyebrow">一份商业诊断</p>
+      <p className="eyebrow">一份进展诊断</p>
       <button type="button" className="text-button" onClick={onClose}>
-        回到这件作品的事实栏
+        回到这位员工的事实栏
       </button>
       <h2>{diagnosis.title}</h2>
       <p>{diagnosis.question}</p>
-      <GapFlow pageStatus={repo?.pages_checked[0]?.status ? `HTTP ${repo.pages_checked[0].status}` : "未抽样"} />
-      <p className="count-line">模型系统算他干的活。这张板只标收入证据缺在哪，不把活的多少写成没干活。</p>
+      <GapFlow
+        pageStatus={repo?.pages_checked[0]?.status ? `HTTP ${repo.pages_checked[0].status}` : "未抽样"}
+        hasDescription={Boolean(repo?.description)}
+      />
+      <p className="count-line">每位员工独立长大。这张板只标公开缺口，不把活的多少写成没干活，也不谈钱。</p>
       <aside className="misread">
         <h3>
           <GradeMark grade={diagnosis.misread.grade} /> {diagnosis.misread.title}
@@ -438,10 +446,10 @@ function IdentitySlot({ data, repo }: { data: StudioData; repo: Repo }) {
 
 function GapSlot() {
   const cells = [
-    { name: "作品在公开仓库里", state: "有", kind: "fact" as const },
-    { name: "买方", state: "空白", kind: "blank" as const },
-    { name: "价格", state: "空白", kind: "blank" as const },
-    { name: "收款", state: "空白", kind: "blank" as const },
+    { name: "员工在公开仓库里", state: "有", kind: "fact" as const },
+    { name: "稳定使用", state: "空白", kind: "blank" as const },
+    { name: "下一次明确职责", state: "空白", kind: "blank" as const },
+    { name: "生产落地", state: "空白", kind: "blank" as const },
   ];
   return (
     <ol className="gap-chain">

@@ -58,7 +58,7 @@ export function Field({ data, state, onSelect, onTrail, onAdvance, onSilenceOpen
           onSilenceOpen={onSilenceOpen}
         />
       ) : null}
-      {state.climate === "income" ? <IncomeField data={data} selected={state.work} onSelect={onSelect} /> : null}
+      {state.climate === "growth" ? <IncomeField data={data} selected={state.work} onSelect={onSelect} /> : null}
       {state.climate === "intel" ? <IntelField data={data} /> : null}
     </section>
   );
@@ -138,11 +138,11 @@ function Plate({
       onClick={() => onSelect(repo.name)}
     >
       {mark === "quarantine" ? <span className="stamp">概念 · 合成 · 隔离</span> : null}
-      {mark === "firewall" ? <span className="stamp stamp-quiet">不入收入账</span> : null}
+      {mark === "firewall" ? <span className="stamp stamp-quiet">兴趣伙伴 · 不考核</span> : null}
       <strong>{label.text}</strong>
       <small>{repo.name}</small>
       <span className="plate-meta">
-        <Measured compact title="GitHub stargazers_count。0 是测到的公开星标，不是收入。牌上不重复写「测到的」，账页和事实栏会写。">
+        <Measured compact title="GitHub stargazers_count。0 是测到的公开星标，不是成长分。牌上不重复写「测到的」，状态板和事实栏会写。">
           {repo.stargazers_count}
         </Measured>
         <span>星</span>
@@ -220,7 +220,7 @@ function FarShelf({
   return (
     <div className="far-shelf">
       <h3>远处的架子</h3>
-      <p>模型系统和宇泰在这个气候里退后，不是消失，也都算他干的活。宇泰仍不是订单。</p>
+      <p>模型员工和宇泰在这个气候里退后，不是消失。宇泰仍是隔离试用，不是生产落地。</p>
       <div className="plate-row">
         {repos.map((repo) => (
           <Plate
@@ -257,7 +257,7 @@ function WorksField({
       <header className="field-head">
         <h2>作品气候</h2>
         <p>
-          状态在上面的图。下面先用演示数据跑通工坊：多智能体名册、会话丝带、代码/页面双年轮。真实变化轴仍在更下面，基线可以没有点。
+          上面是员工名册。下面用演示数据跑通制作工坊：多智能体帮手、会话丝带、代码/页面双年轮。真实变化轴仍在更下面，基线可以没有点。每位员工独立长大。
         </p>
       </header>
       <WorkshopPanel data={data} selected={selected} onSelect={onSelect} />
@@ -294,36 +294,36 @@ function groupWorks(data: StudioData) {
   return [
     {
       id: "firewall",
-      title: "兴趣与亲子 · 算活，不入账",
-      note: "这些是他干的活。星标留在这里，不搬去变现，也不当成绩效。",
+      title: "兴趣伙伴 · 不考核",
+      note: "这些是独立的 AI 员工，守着兴趣与亲子。星标留在这里，不搬去岗位缺口板。",
       mark: "firewall" as const,
       repos: take(data.world.firewall.map((item) => item.id)),
     },
     {
       id: "ledger",
-      title: "模型系统",
-      note: "作者写成沙盘、风洞或模拟。算他干的活。诊断只展开惠城。买方、价格、收款仍是空白，不把活的多少写成收入。",
+      title: "模型员工",
+      note: "作者写成沙盘、风洞或模拟。每一位独立长大。诊断只展开惠城。生产落地仍是空白，不把活的多少写成已经长大。",
       mark: undefined,
       repos: take(data.world.ledger),
     },
     {
       id: "shelf",
       title: "只有名字",
-      note: "描述是空的。名字像沙盘，也不因此判成模型或生产系统。作品本身算他干的活。不编造用途，不放入收款链。",
+      note: "描述是空的。名字像沙盘，也不因此判成模型或生产系统。员工在场，职责空白。",
       mark: undefined,
       repos: take(data.world.name_only_shelf.map((item) => item.id)),
     },
     {
       id: "quarantine",
-      title: "宇泰 · 算活，不是订单",
-      note: "这也是他干的活。描述写明概念演示、合成数据。不把它当成订单或生产系统，也不和沙盘画成一条事实曲线。",
+      title: "宇泰 · 隔离试用",
+      note: "这也是一位员工。描述写明概念演示、合成数据。不把它当成生产系统，也不和沙盘画成一条事实曲线。",
       mark: "quarantine" as const,
       repos: take(data.world.quarantine.map((item) => item.id)),
     },
     {
       id: "reference",
       title: "工作台",
-      note: "本工作台仓库和个人主页仓库，也算他干的活。公开材料没有证明它们是生产系统。",
+      note: "本工作台仓库和个人主页仓库。公开材料没有证明它们是生产系统。",
       mark: undefined,
       repos: take([
         ...data.world.reference.map((item) => item.id),
@@ -421,16 +421,25 @@ function IncomeField({
   return (
     <div className="income-room">
       <header className="field-head">
-        <h2>变现气候</h2>
-        <p>模型系统算他干的活。这条链只问收入证据断在哪，不问他干了多少。兴趣作品和宇泰不在链上，也没有从活里删掉。</p>
+        <h2>成长气候</h2>
+        <p>
+          每位项目是一位慢慢长大的 AI 员工。这条链只问公开进展和缺口：在场、可打开、职责、使用、生产落地。兴趣伙伴和宇泰不在考核板上，也没有从名册里删掉。
+        </p>
         <p>{data.world.ledger_note}</p>
       </header>
-      <GapFlow pageStatus={byName.get(data.world.diagnosis_subject)?.pages_checked[0]?.status ? `HTTP ${byName.get(data.world.diagnosis_subject)?.pages_checked[0]?.status}` : "未抽样"} />
+      <GapFlow
+        pageStatus={
+          byName.get(data.world.diagnosis_subject)?.pages_checked[0]?.status
+            ? `HTTP ${byName.get(data.world.diagnosis_subject)?.pages_checked[0]?.status}`
+            : "未抽样"
+        }
+        hasDescription={Boolean(byName.get(data.world.diagnosis_subject)?.description)}
+      />
       <EvidenceMatrix data={data} selected={selected} onSelect={onSelect} />
       <div className="below-ledger">
         <section className="firewall-tray">
-          <h3>算活，不入账</h3>
-          <p>兴趣、亲子、以及作者已声明免费的作品。它们是他干的活。放在链外，是为了看见它们没有被当成收入。</p>
+          <h3>兴趣伙伴 · 不考核</h3>
+          <p>兴趣、亲子、以及作者已声明免费的员工。它们在场。放在板外，是为了看见它们没有被当成岗位催熟。</p>
           <div className="plate-row">
             {firewall.map((repo) => (
               <Plate
@@ -448,12 +457,12 @@ function IncomeField({
         {yutai ? (
           <aside className={`quarantine-slip ${selected === yutai.name ? "is-selected" : ""}`}>
             <span className="stamp">概念 · 合成 · 隔离</span>
-            <h3>宇泰算活，不在收款链上</h3>
-            <p>这也是他干的活。{data.world.quarantine[0]?.reason}</p>
+            <h3>宇泰在场，不在生产落地表</h3>
+            <p>这也是一位员工。{data.world.quarantine[0]?.reason}</p>
             <button type="button" onClick={() => onSelect(yutai.name)}>
               看 {plateLabel(yutai, data.world.display_labels, data.world.display_label_basis).text} 的公开字段
             </button>
-            <p className="struck">买方、价格、收款：不适用。这里没有订单编号。</p>
+            <p className="struck">使用记录、生产落地：不适用。这里没有内部系统接入。</p>
           </aside>
         ) : null}
       </div>

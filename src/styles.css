@@ -32,7 +32,7 @@ a { color: inherit; }
 }
 .app[data-climate="life"] { --accent: #8e3b22; --field: #f4e3cf; }
 .app[data-climate="works"] { --accent: #1d3e55; --field: #e7eef3; }
-.app[data-climate="income"] { --accent: #7a2430; --field: #f6f0e4; }
+.app[data-climate="growth"] { --accent: #7a2430; --field: #f6f0e4; }
 .app[data-climate="intel"] { --accent: #d7e4cc; --field: #132421; --field-ink: #e7f0e4; }
 
 .skip {
@@ -145,7 +145,7 @@ a { color: inherit; }
   background-size: 22px 22px;
   background-color: var(--field);
 }
-.app[data-climate="income"] .field {
+.app[data-climate="growth"] .field {
   background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(122, 36, 48, 0.08) 28px);
 }
 .app[data-climate="life"] .field { background-image: radial-gradient(circle at 20% 0%, #fff8ee, transparent 42%); }
@@ -213,12 +213,12 @@ a { color: inherit; }
 .model-ring { fill: none; stroke: #c4552a; stroke-width: 1.6; stroke-dasharray: 3 2; }
 .state-graph[data-focus="life"] .node:not(.node-firewall),
 .state-graph[data-focus="life"] .cluster:not(.cluster-firewall) { opacity: 0.34; }
-.state-graph[data-focus="income"] .node-shelf,
-.state-graph[data-focus="income"] .node-reference,
-.state-graph[data-focus="income"] .node-firewall,
-.state-graph[data-focus="income"] .cluster-shelf,
-.state-graph[data-focus="income"] .cluster-reference,
-.state-graph[data-focus="income"] .cluster-firewall { opacity: 0.34; }
+.state-graph[data-focus="growth"] .node-shelf,
+.state-graph[data-focus="growth"] .node-reference,
+.state-graph[data-focus="growth"] .node-firewall,
+.state-graph[data-focus="growth"] .cluster-shelf,
+.state-graph[data-focus="growth"] .cluster-reference,
+.state-graph[data-focus="growth"] .cluster-firewall { opacity: 0.34; }
 .state-graph[data-focus="intel"] .node,
 .state-graph[data-focus="intel"] .cluster { opacity: 0.4; }
 .state-graph[data-focus="intel"] .trail-paths,
@@ -359,7 +359,7 @@ blockquote { margin: 0 0 12px; padding-left: 12px; border-left: 3px solid var(--
 .concept .is-dim { opacity: 0.45; }
 .concept[data-focus="life"] .room.is-dim,
 .concept[data-focus="works"] .room.is-dim,
-.concept[data-focus="income"] .room.is-dim,
+.concept[data-focus="growth"] .room.is-dim,
 .concept[data-focus="intel"] .room.is-dim { opacity: 0.38; }
 .svg-muted { fill: #6e6256; font-size: 10px; }
 .lang-bar, .ratio { display: flex; min-height: 36px; border: 1px solid var(--rule); }

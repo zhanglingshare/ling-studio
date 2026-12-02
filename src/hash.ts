@@ -1,6 +1,6 @@
 import type { Climate, DocId, StudioHash, StudioView } from "./types";
 
-const climates = new Set<Climate>(["life", "works", "income", "intel"]);
+const climates = new Set<Climate>(["life", "works", "growth", "intel"]);
 const views = new Set<StudioView>(["studio", "sources", "access"]);
 const docs = new Set<DocId>(["none", "diagnosis", "silence"]);
 

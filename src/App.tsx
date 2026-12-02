@@ -71,7 +71,7 @@ export function App() {
         : [...current.climates, state.climate];
       const trailDone =
         current.trailDone ||
-        Boolean(trail && state.trail === "not-income" && state.stop >= trail.stops.length - 1);
+        Boolean(trail && state.trail === "not-grown" && state.stop >= trail.stops.length - 1);
       const accessOpen = current.accessOpen || state.view === "access";
       if (
         climates.length === current.climates.length &&
@@ -88,7 +88,7 @@ export function App() {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target;
       if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
-      const map: Record<string, Climate> = { "1": "life", "2": "works", "3": "income", "4": "intel" };
+      const map: Record<string, Climate> = { "1": "life", "2": "works", "3": "growth", "4": "intel" };
       const climate = map[event.key];
       if (!climate) return;
       setState((current) => ({ ...current, climate, view: "studio" }));
@@ -151,7 +151,7 @@ export function App() {
               <h1>可能性工作室</h1>
             </div>
           </div>
-          <p className="top-line">同一间屋子，四种气候。空白不是零。兴趣不计入收入。</p>
+          <p className="top-line">同一间屋子，四种气候。每位项目是一位慢慢长大的 AI 员工。交代进展、状态和缺口。空白不是零。</p>
           <nav>
             <button type="button" aria-pressed={state.view === "studio"} onClick={() => patch({ view: "studio" })}>
               工作室
@@ -229,7 +229,7 @@ export function App() {
                   onOpenDiagnosis={() =>
                     patch({
                       doc: "diagnosis",
-                      climate: "income",
+                      climate: "growth",
                       work: data.diagnosis.subject,
                       view: "studio",
                     })
@@ -246,7 +246,7 @@ export function App() {
             <Reading
               data={data}
               state={state}
-              onOpenDiagnosis={() => patch({ doc: "diagnosis", view: "studio", climate: "income" })}
+              onOpenDiagnosis={() => patch({ doc: "diagnosis", view: "studio", climate: "growth" })}
               onDiagnosisEnd={() => setSeen((current) => ({ ...current, diagnosisEnd: true }))}
               onIntelChecked={() => setSeen((current) => ({ ...current, intelOpen: true }))}
               onCloseDiagnosis={() => patch({ doc: "none", view: "studio" })}

@@ -1,4 +1,4 @@
-export type Climate = "life" | "works" | "income" | "intel";
+export type Climate = "life" | "works" | "growth" | "intel";
 export type StudioView = "studio" | "sources" | "access";
 export type DocId = "none" | "diagnosis" | "silence";
 export type Grade = "A" | "B" | "C" | "D";

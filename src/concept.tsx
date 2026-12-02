@@ -38,15 +38,15 @@ export function ConceptMap(props: ConceptMapProps) {
   return (
     <figure className="figure graph-wrap">
       <figcaption>
-        模型系统还是真实系统，凌哥干的活都算。虚线套环是名字或描述里写了模拟、沙盘、风洞、预演或概念演示的作品。图下方的空心是真实生产系统：没有公开材料证明某件作品已在生产里运行，就不填。空着不是没干活。圆一样大。星数不决定大小。变化在图下面的推送柱和空白变化轴。簇内不连线。
+        每位圆点是一位独立长大的 AI 员工。虚线套环是名字或描述里写了模拟、沙盘、风洞、预演或概念演示的员工。图下方空心是生产落地：没有公开材料就不填。空着不是没干活。圆一样大。星数不决定大小。变化在推送柱和空白变化轴。簇内不连线。不谈钱。
       </figcaption>
       <div className="figure-scroll">
-        <svg className="state-graph" viewBox="0 0 1200 700" data-focus={props.climate} role="img" aria-label="公开作品的状态图">
+        <svg className="state-graph" viewBox="0 0 1200 700" data-focus={props.climate} role="img" aria-label="AI 员工名册状态图">
           {(Object.keys(centers) as Cluster[]).map((cluster) => (
             <ClusterField key={cluster} cluster={cluster} onClimate={props.onClimate} />
           ))}
           <TrailPaths at={at} active={props.trailId} />
-          <HollowMark x={900} y={640} title="收款" />
+          <HollowMark x={900} y={640} title="生产落地" />
           <g className="real-empty">
             <ellipse cx={460} cy={650} rx={108} ry={32} />
             <text x={460} y={646} textAnchor="middle">
@@ -133,15 +133,15 @@ function ClusterField({ cluster, onClimate }: { cluster: Cluster; onClimate: (cl
 function clusterClimate(cluster: Cluster): Climate {
   if (cluster === "firewall") return "life";
   if (cluster === "ledger" || cluster === "shelf" || cluster === "reference") return "works";
-  return "income";
+  return "growth";
 }
 
 function clusterName(cluster: Cluster): string {
-  if (cluster === "firewall") return "兴趣与亲子 · 算活，不入账";
-  if (cluster === "ledger") return "模型系统 · 算他干的活";
-  if (cluster === "shelf") return "只有名字 · 也算活";
-  if (cluster === "quarantine") return "宇泰 · 算活，不是订单";
-  return "工作台 · 算活";
+  if (cluster === "firewall") return "兴趣伙伴 · 不算岗位";
+  if (cluster === "ledger") return "模型员工 · 独立长大";
+  if (cluster === "shelf") return "只有名字 · 职责空白";
+  if (cluster === "quarantine") return "宇泰 · 隔离试用";
+  return "工作台 · 名册所在";
 }
 
 function Node({
@@ -226,21 +226,21 @@ function TrailPaths({
         d={`M ${huicheng.x} ${huicheng.y} L ${pay.x} ${pay.y} L ${intel.x} ${intel.y}`}
         fill="none"
         stroke="#8e2f2a"
-        strokeWidth={active === "not-income" ? 2.6 : 1.2}
-        strokeDasharray={active === "not-income" ? undefined : "6 4"}
+        strokeWidth={active === "not-grown" ? 2.6 : 1.2}
+        strokeDasharray={active === "not-grown" ? undefined : "6 4"}
       />
       <path
         d={`M ${grade7.x} ${grade7.y} L ${parent.x} ${parent.y} L ${stop.x} ${stop.y}`}
         fill="none"
         stroke="#8e3b22"
-        strokeWidth={active === "never-monetize" ? 2.6 : 1}
+        strokeWidth={active === "never-score" ? 2.6 : 1}
         strokeDasharray="2 4"
       />
       <text x={stop.x} y={stop.y} textAnchor="middle" fontSize={16} fill="#8e2f2a">
         ×
       </text>
       <text x={stop.x} y={stop.y + 16} textAnchor="middle" fontSize={11} fill="#8e2f2a">
-        不入账
+        不考核
       </text>
       <line
         x1={yutai.x - 16}
