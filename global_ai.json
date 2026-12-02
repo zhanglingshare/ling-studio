@@ -1,6 +1,6 @@
 {
   "schema": "ling-studio.global-ai.v1",
-  "generated_at": "2026-11-30T20:03:55.980531+00:00",
+  "generated_at": "2026-12-02T04:11:10.440966+00:00",
   "scope": "fixed public sample, not comprehensive global market",
   "coverage": {
     "ok": 14,
@@ -12,12 +12,18 @@
       "group": "OpenAI",
       "kind": "github",
       "source": "https://github.com/openai/codex",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 136893,
-        "forks": 21688,
-        "open_issues_and_prs": 29018
+        "stars": 137029,
+        "forks": 21707,
+        "open_issues_and_prs": 29190
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 136,
+        "forks": 19,
+        "open_issues_and_prs": 172
       }
     },
     {
@@ -25,12 +31,18 @@
       "group": "Anthropic",
       "kind": "github",
       "source": "https://github.com/anthropics/claude-code",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 157626,
-        "forks": 25120,
-        "open_issues_and_prs": 16076
+        "stars": 157810,
+        "forks": 25135,
+        "open_issues_and_prs": 16011
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 184,
+        "forks": 15,
+        "open_issues_and_prs": -65
       }
     },
     {
@@ -38,12 +50,18 @@
       "group": "Google",
       "kind": "github",
       "source": "https://github.com/google-gemini/gemini-cli",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 109440,
-        "forks": 15051,
-        "open_issues_and_prs": 786
+        "stars": 109503,
+        "forks": 15062,
+        "open_issues_and_prs": 781
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 63,
+        "forks": 11,
+        "open_issues_and_prs": -5
       }
     },
     {
@@ -51,12 +69,18 @@
       "group": "DeepSeek",
       "kind": "github",
       "source": "https://github.com/deepseek-ai/DeepSeek-V3",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 104943,
-        "forks": 16743,
-        "open_issues_and_prs": 351
+        "stars": 104947,
+        "forks": 16742,
+        "open_issues_and_prs": 352
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 4,
+        "forks": -1,
+        "open_issues_and_prs": 1
       }
     },
     {
@@ -64,12 +88,18 @@
       "group": "Alibaba",
       "kind": "github",
       "source": "https://github.com/QwenLM/Qwen3",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 27783,
+        "stars": 27793,
         "forks": 2114,
-        "open_issues_and_prs": 75
+        "open_issues_and_prs": 73
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 10,
+        "forks": 0,
+        "open_issues_and_prs": -2
       }
     },
     {
@@ -77,12 +107,18 @@
       "group": "Hugging Face",
       "kind": "github",
       "source": "https://github.com/huggingface/transformers",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 169437,
-        "forks": 35343,
-        "open_issues_and_prs": 1235
+        "stars": 169494,
+        "forks": 35364,
+        "open_issues_and_prs": 1233
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 57,
+        "forks": 21,
+        "open_issues_and_prs": -2
       }
     },
     {
@@ -90,12 +126,18 @@
       "group": "Agent infrastructure",
       "kind": "github",
       "source": "https://github.com/langchain-ai/langgraph",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 45624,
-        "forks": 7902,
-        "open_issues_and_prs": 516
+        "stars": 45680,
+        "forks": 7915,
+        "open_issues_and_prs": 529
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 56,
+        "forks": 13,
+        "open_issues_and_prs": 13
       }
     },
     {
@@ -103,12 +145,18 @@
       "group": "Agent infrastructure",
       "kind": "github",
       "source": "https://github.com/n8n-io/n8n",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 212609,
-        "forks": 61711,
-        "open_issues_and_prs": 1342
+        "stars": 212802,
+        "forks": 61723,
+        "open_issues_and_prs": 1334
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 193,
+        "forks": 12,
+        "open_issues_and_prs": -8
       }
     },
     {
@@ -116,12 +164,18 @@
       "group": "Local inference",
       "kind": "github",
       "source": "https://github.com/ollama/ollama",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 188636,
-        "forks": 19302,
-        "open_issues_and_prs": 4872
+        "stars": 188784,
+        "forks": 19325,
+        "open_issues_and_prs": 4906
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 148,
+        "forks": 23,
+        "open_issues_and_prs": 34
       }
     },
     {
@@ -129,12 +183,18 @@
       "group": "Inference",
       "kind": "github",
       "source": "https://github.com/vllm-project/vllm",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "stars": 97914,
-        "forks": 25504,
-        "open_issues_and_prs": 11449
+        "stars": 97991,
+        "forks": 25584,
+        "open_issues_and_prs": 11602
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "stars": 77,
+        "forks": 80,
+        "open_issues_and_prs": 153
       }
     },
     {
@@ -142,11 +202,16 @@
       "group": "DeepSeek",
       "kind": "huggingface",
       "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "downloads_rolling": 1413009,
-        "likes": 14498
+        "downloads_rolling": 1423047,
+        "likes": 14502
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "downloads_rolling": 10038,
+        "likes": 4
       }
     },
     {
@@ -154,11 +219,16 @@
       "group": "Alibaba",
       "kind": "huggingface",
       "source": "https://huggingface.co/Qwen/Qwen3-8B",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "downloads_rolling": 5407244,
-        "likes": 2223
+        "downloads_rolling": 5410511,
+        "likes": 2229
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "downloads_rolling": 3267,
+        "likes": 6
       }
     },
     {
@@ -166,11 +236,16 @@
       "group": "Google",
       "kind": "huggingface",
       "source": "https://huggingface.co/google/gemma-3-4b-it",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "downloads_rolling": 1088177,
-        "likes": 1727
+        "downloads_rolling": 1071001,
+        "likes": 1728
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "downloads_rolling": -17176,
+        "likes": 1
       }
     },
     {
@@ -178,11 +253,16 @@
       "group": "Meta",
       "kind": "huggingface",
       "source": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
-      "observed_at": "2026-11-30T20:03:55.980531+00:00",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
       "status": "ok",
       "metrics": {
-        "downloads_rolling": 3763153,
-        "likes": 9232
+        "downloads_rolling": 3761846,
+        "likes": 9253
+      },
+      "previous_at": "2026-11-30T20:03:55.980531+00:00",
+      "delta": {
+        "downloads_rolling": -1307,
+        "likes": 21
       }
     }
   ],
@@ -256,6 +336,78 @@
         "meta-llama/Llama-3.1-8B-Instruct": {
           "downloads_rolling": 3763153,
           "likes": 9232
+        }
+      }
+    },
+    {
+      "day": "2026-12-02",
+      "observed_at": "2026-12-02T04:11:10.440966+00:00",
+      "metrics": {
+        "openai/codex": {
+          "stars": 137029,
+          "forks": 21707,
+          "open_issues_and_prs": 29190
+        },
+        "anthropics/claude-code": {
+          "stars": 157810,
+          "forks": 25135,
+          "open_issues_and_prs": 16011
+        },
+        "google-gemini/gemini-cli": {
+          "stars": 109503,
+          "forks": 15062,
+          "open_issues_and_prs": 781
+        },
+        "deepseek-ai/DeepSeek-V3": {
+          "stars": 104947,
+          "forks": 16742,
+          "open_issues_and_prs": 352
+        },
+        "QwenLM/Qwen3": {
+          "stars": 27793,
+          "forks": 2114,
+          "open_issues_and_prs": 73
+        },
+        "huggingface/transformers": {
+          "stars": 169494,
+          "forks": 35364,
+          "open_issues_and_prs": 1233
+        },
+        "langchain-ai/langgraph": {
+          "stars": 45680,
+          "forks": 7915,
+          "open_issues_and_prs": 529
+        },
+        "n8n-io/n8n": {
+          "stars": 212802,
+          "forks": 61723,
+          "open_issues_and_prs": 1334
+        },
+        "ollama/ollama": {
+          "stars": 188784,
+          "forks": 19325,
+          "open_issues_and_prs": 4906
+        },
+        "vllm-project/vllm": {
+          "stars": 97991,
+          "forks": 25584,
+          "open_issues_and_prs": 11602
+        },
+        "deepseek-ai/DeepSeek-R1": {
+          "downloads_rolling": 1423047,
+          "likes": 14502
+        },
+        "Qwen/Qwen3-8B": {
+          "downloads_rolling": 5410511,
+          "likes": 2229
+        },
+        "google/gemma-3-4b-it": {
+          "downloads_rolling": 1071001,
+          "likes": 1728
+        },
+        "meta-llama/Llama-3.1-8B-Instruct": {
+          "downloads_rolling": 3761846,
+          "likes": 9253
         }
       }
     }
