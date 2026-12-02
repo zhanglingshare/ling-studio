@@ -746,7 +746,7 @@ var PROJ=[
   ['惠州雷达','intel,data'],['决策风洞','sim,data,net'],['博罗内部版','intel,data,vis'],
   ['惠城归档','intel'],['不问卷实验室','intel,data'],['个人主页','intel'],['本工作台','intel,ai,net']
 ];
-function renderNet(){
+function renderNet(){ /* 只用内置能力表，不依赖外部数据 */
   var svg=$('net'),H=660,W=1000,LX=132,RX=838,PT=40,PB=30;
   var pn=PROJ.length, gap=(H-PT-PB)/(pn-1);
   var capPos={}, proPos={};
@@ -919,27 +919,58 @@ function renderAudit(){
 }
 
 /* ================= 启动 ================= */
-function load(url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-drawChain();
-Promise.all([
-  load('data/intel.json'), load('data/works.json'),
-  load('data/diagnosis.json'), load('data/life.json')
-]).then(function(a){
-  drawGlobe(); renderIntel(a[0]); drawPrice(); renderMatrix(a[1]); renderNet(); renderDiag(a[2]); renderExp(a[2].experiment); initSim(); renderLife(a[3]); renderAudit();
-}).catch(function(e){
-  $('intel').innerHTML='<div class="dcard"><div class="dt">读不到 data/*.json —— 本地直接双击打开会被浏览器拦住。'+
-    '请用 <code style="color:#6ce0f1">python3 -m http.server</code> 起本地服务，或看线上版本。</div></div>';
-  renderAudit();
+function load(url,tries){
+  tries=tries||3;
+  return fetch(url,{cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error(r.status);
+    return r.json();
+  }).catch(function(e){
+    if(tries>1) return new Promise(function(res){setTimeout(res,900)}).then(function(){return load(url,tries-1)});
+    throw e;
+  });
+}
+function lack(el,txt){
+  var n=$(el); if(!n)return;
+  n.innerHTML='<div class="dcard"><div class="dt" style="color:#ff7a87">'+txt+
+    '</div><div class="dg">这不是模型编的，是请求真的失败了。刷新重试，或看 README 的故障说明。</div></div>';
+}
+
+// 三张硬编码图先画，不依赖任何数据
+drawChain(); drawGlobe(); drawPrice();
+
+// 四份数据各自独立，任何一份失败都不影响其它
+load('data/intel.json').then(renderIntel).catch(function(){
+  $('intel').innerHTML='<div class="dcard"><div class="dt" style="color:#ff7a87">'+
+    'intel.json 拉取失败（已重试 3 次）。三条情报暂不显示，不编造替代内容。</div></div>';
 });
+load('data/works.json').then(function(W){renderMatrix(W)}).catch(function(){
+  $('find').innerHTML='<div class="k">读不到 works.json</div><p>作品矩阵的坐标来自 data/works.json，'+
+    '请求失败就不画，不使用内置假数据。</p>';
+});
+load('data/diagnosis.json').then(function(D){
+  renderDiag(D); renderExp(D.experiment); initSim();
+}).catch(function(){
+  lack('ddetail','diagnosis.json 拉取失败，九格诊断暂不显示。');
+});
+load('data/life.json').then(renderLife).catch(function(){
+  lack('life','life.json 拉取失败。');
+});
+renderNet();  // 能力表是内置判断，不依赖外部 json
+renderAudit();
+
 // 顶部真实计数
-fetch('../discovery.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+load('../discovery.json').then(function(d){
   var c=d.counts||{};
   $('stRepo').textContent=c.repos||'—';
   $('stBranch').textContent=c.branches||'—';
+  $('heroRepo').textContent=c.repos||'—';
+  $('heroBranch').textContent=c.branches||'—';
   var t=d.generated_at||d.scanned_at||'';
   $('stTime').textContent=t?t.replace('T',' ').slice(0,16)+' UTC':'读不到';
-  $('heroRepo').textContent=c.repos||'—'; $('heroBranch').textContent=c.branches||'—';
-}).catch(function(){$('stTime').textContent='读不到'});
+}).catch(function(){
+  $('stTime').textContent='读不到';
+  $('heroRepo').textContent='—'; $('heroBranch').textContent='—';
+});
 </script>
 </body>
 </html>
