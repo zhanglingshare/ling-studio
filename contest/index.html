@@ -605,7 +605,7 @@ function drawGlobe(){
   var P=[
     {n:'可汗学院 · Khanmigo', sub:'$4/月 · 家长付费', lat:37.4, lon:-122.1, c:'#ffbe6d'},
     {n:'Pieter Levels', sub:'70 项目 / 4 个赚钱', lat:52.4, lon:4.9, c:'#47d3a1'},
-    {n:'模型价格战场', sub:'$0.50/百万 token', lat:1.3, lon:-51.0, c:'#ff7a87'},
+    {n:'模型价格战场', sub:'$0.50/百万 token', lat:34.0, lon:-24.0, c:'#ff7a87'},
     {n:'你 · 惠州', sub:'24 仓库 / 0 收银台', lat:23.1, lon:114.4, c:'#6ce0f1'}
   ];
   var hz=P[3];
@@ -627,7 +627,7 @@ function drawGlobe(){
     h+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?6.5:4.5)+'" fill="'+p.c+'" '+
       'style="filter:drop-shadow(0 0 8px '+p.c+'aa)"/>';
     h+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?13:9)+'" fill="none" stroke="'+p.c+'" stroke-width=".8" opacity=".4"/>';
-    var tx=x, ty=y+(big?30:-20);
+    var tx=x, ty=y+(big?32:-32);
     if(p.lon<-100){tx=x-10;}
     h+='<text x="'+tx+'" y="'+ty+'" text-anchor="middle" font-size="10" fill="'+
       (big?'#ecf5ff':'#b7c6dd')+'" font-weight="'+(big?600:400)+'">'+p.n+'</text>';
