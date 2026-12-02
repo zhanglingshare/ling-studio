@@ -27,5 +27,12 @@
       "prompt_tokens": 702,
       "completion_tokens": 1508
     }
+  },
+  "2026-12-02": {
+    "deepseek-v4-pro-ga-260813": {
+      "calls": 2,
+      "prompt_tokens": 3621,
+      "completion_tokens": 8440
+    }
   }
 }
