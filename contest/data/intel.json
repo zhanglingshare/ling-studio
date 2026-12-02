@@ -1,0 +1,92 @@
+{
+  "schema": "ling-studio.contest.intel.v1",
+  "generated_at": "2026-12-02",
+  "note": "三条情报都可点开原始来源。fact = 来源里直说的；inference = 我方推断，不算事实。",
+  "items": [
+    {
+      "id": "khanmigo",
+      "no": "01",
+      "title": "可汗学院把 AI 家教卖到 4 美元，然后承认学生不爱用",
+      "headline_number": "$4",
+      "headline_unit": "/ 月",
+      "sub": "家长 $44/年，一个账号最多挂 10 个孩子；老师永久免费；学区按报价",
+      "body": [
+        {"kind": "fact", "text": "Khanmigo 对家长与学生定价 $4/月 或 $44/年，需美国账单地址，未成年由家长订阅并添加。"},
+        {"kind": "fact", "text": "对教师完全免费。学校与学区的学生访问走 District Tools，单独报价，不零售。"},
+        {"kind": "fact", "text": "2026 年 4 月，可汗学院对 Chalkbeat 承认：学生并没有像期望那样主动去找 Khanmigo 帮忙，产品正在重建，把帮助直接嵌进练习环节里。"}
+      ],
+      "mechanism": "它有全球最强的教育品牌、最强的模型、最好的内容库，还有免费教师渠道做漏斗——依然栽在同一件事上：做出了工具，但用户没有主动使用的理由。",
+      "meaning": "你的「林老师数学教室」面对的是同一个问题，而且更硬：可汗学院至少有品牌信任和学校渠道，你连信任都还没建立。这不是产品做得好不好的问题，是「谁有动机打开它」的问题。",
+      "payment_structure": {
+        "user": "学生",
+        "payer": "家长",
+        "beneficiary": "学生 / 家长 / 学校三方不一致",
+        "price_anchor": "$4/月"
+      },
+      "sources": [
+        {"label": "Khanmigo 官方定价页", "url": "https://www.khanmigo.ai/pricing?id=110", "type": "official"},
+        {"label": "Khanmigo 家长订阅说明", "url": "https://www.khanmigo.ai/parents?ref=taskmatchai", "type": "official"},
+        {"label": "ReviewRamble 评测（引用 Chalkbeat 2026-04 原话）", "url": "https://www.reviewramble.com/tools/khanmigo", "type": "secondary", "published": "2026-10-26"},
+        {"label": "KidEdTools 实测定价（2026-11-26 核对）", "url": "https://kidedtools.com/blog/khanmigo-khan-academy-ai-tutor-review-2026/", "type": "secondary", "published": "2026-11-26"}
+      ],
+      "evidence_level": "B（官方定价 A 级；『学生不主动用』为媒体转述官方表态，未见原始访谈全文）",
+      "links_to": ["math-classroom"]
+    },
+    {
+      "id": "levels",
+      "no": "02",
+      "title": "70 多个项目，只有 4 个赚钱——这是全世界最强独立开发者的成绩单",
+      "headline_number": "4 / 70+",
+      "headline_unit": "命中率",
+      "sub": "月流水 $200K–250K，94.5% 利润率，0 员工（全部为本人自述，非审计数据）",
+      "body": [
+        {"kind": "fact", "text": "Pieter Levels 公开表示：70 多个项目里只有少数几个赚到钱并长大；2026 年 9 月他称业务月流水 $200K–250K、利润率 94.5%。"},
+        {"kind": "fact", "text": "上述收入为本人自述，无第三方审计。多家媒体与聚合站在引用时都标注了 self-reported。"},
+        {"kind": "fact", "text": "他的做法是高密度发射：先上线、先看有没有人用，再决定要不要继续投入。"}
+      ],
+      "mechanism": "不是每个项目都该成功。他的优势不是命中率高，是发射成本低、发射次数多、并且公开承认绝大多数会失败。",
+      "meaning": "你有 24 个仓库、0 个收入。按这个基准，你的『命中率』并不异常——异常的是发射方式：你的每个项目都做得很重、很久、很完整，然后才面对市场。他用一周验证，你用三个月建构。",
+      "payment_structure": {
+        "user": "全球 C 端",
+        "payer": "订阅者 / 广告主",
+        "beneficiary": "本人",
+        "price_anchor": "订阅 + 场内广告位（约 $5,000/位/月，自述）"
+      },
+      "sources": [
+        {"label": "Founded.org 人物时间线（明确标注 self-reported）", "url": "https://www.founded.org/founders/pieter-levels/", "type": "secondary", "published": "2026-10-02"},
+        {"label": "Remarkable Magazine 报道", "url": "https://remarkablemag.com/pieter-levels-seventy-startups-ship-more/", "type": "secondary", "published": "2026-10-28"},
+        {"label": "本人博客：我在追剩下的护城河", "url": "https://levels.io/scrambling-to-chase-remaining-moats", "type": "primary(自述)", "published": "2026-10-16"}
+      ],
+      "evidence_level": "C（全部为本人自述 + 媒体转引，无审计；只能当参照系，不能当事实账本）",
+      "links_to": ["portfolio-wide"]
+    },
+    {
+      "id": "token-price",
+      "no": "03",
+      "title": "生成一百万字，成本 0.67 美元",
+      "headline_number": "$0.67",
+      "headline_unit": "/ 百万字",
+      "sub": "GPT-6 Luna 输出 $0.50 / 百万 token；前沿旗舰从 $10/$50 降到 $8/$40，中段被压到 $2/$10",
+      "body": [
+        {"kind": "fact", "text": "按 2026 年 11 月公开价目，最便宜档模型输出 $0.50/百万 token，折合生成一百万字约 $0.67。"},
+        {"kind": "fact", "text": "前沿层价格下调约 20%（$10/$50 → $8/$40）；中段模型普遍落在 $2 输入 / $10 输出。"},
+        {"kind": "inference", "text": "「会写、会画、会做页面、会做可视化」这类能力的边际成本正在趋近于零。判断依据是价格曲线，不是我的感受。"}
+      ],
+      "mechanism": "能力正在变成水电。水电不值钱，值钱的是「知道往哪儿接管道」和「有人愿意为出水付钱」。",
+      "meaning": "这是对你最不舒服的一条：你最强的那些能力——建模、可视化、写页面、做模拟器——恰好是被降价打得最狠的那一类。继续加厚能力，边际收益在下降；把能力接到一个具体付款场景，边际收益才回来。",
+      "payment_structure": {
+        "user": "所有开发者",
+        "payer": "按 token 付费",
+        "beneficiary": "模型厂商",
+        "price_anchor": "$0.50–$50 / 百万 token"
+      },
+      "sources": [
+        {"label": "Spectrum AI Labs 价格指数（逐次记录调价）", "url": "https://spectrumailab.com/blog/ai-api-price-index-2026", "type": "secondary", "published": "2026-11-26"},
+        {"label": "noburn 价格趋势表", "url": "https://noburn.dev/blog/llm-pricing-trends-2026", "type": "secondary", "published": "2026-11-06"},
+        {"label": "Fello AI 全模型对照（含每百万字成本）", "url": "https://felloai.com/ai-pricing-comparison/", "type": "secondary", "published": "2026-11-23"}
+      ],
+      "evidence_level": "B（第三方整理的官方价目，可能滞后于最新调价；单价随促销变动）",
+      "links_to": ["portfolio-wide"]
+    }
+  ]
+}

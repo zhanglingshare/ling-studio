@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凌哥工作台 · 断点</title>
+<style>
+:root{
+  --bg:#080d18; --bg2:#0c1424; --pane:#101b2d;
+  --line:rgba(158,190,232,.13); --line2:rgba(158,190,232,.07);
+  --ink:#ecf5ff; --sub:#b7c6dd; --muted:#8da1bd; --dim:#5b6b7d;
+  --blue:#49a5ff; --cyan:#6ce0f1; --green:#47d3a1; --gold:#ffbe6d; --red:#ff7a87; --violet:#8f7cf0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased}
+body{background:
+  radial-gradient(900px 600px at 12% -10%, rgba(73,165,255,.10), transparent 65%),
+  radial-gradient(700px 500px at 88% 4%, rgba(143,124,240,.07), transparent 62%),
+  var(--bg)}
+.serif{font-family:"Songti SC","Source Han Serif SC",Georgia,serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+/* ---------- 顶部细条 ---------- */
+.status{border-bottom:1px solid var(--line2);padding:10px 0;font-size:11px;color:var(--dim);
+  letter-spacing:.4px;display:flex;gap:18px;flex-wrap:wrap}
+.status b{color:var(--sub);font-weight:500}
+.status .dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px;vertical-align:1px}
+
+/* ---------- HERO ---------- */
+.hero{padding:64px 0 8px}
+.kicker{font-size:10.5px;letter-spacing:3px;color:var(--blue);text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(34px,5.6vw,62px);line-height:1.08;letter-spacing:-1.5px;font-weight:700}
+h1 em{font-style:normal;color:var(--red)}
+.hero .sub{margin-top:20px;font-size:15px;line-height:1.85;color:var(--sub);max-width:640px}
+.hero .sub b{color:var(--ink);font-weight:600}
+
+/* 价值链 */
+.chainwrap{margin-top:46px;position:relative}
+.chainlab{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.4px;
+  color:var(--dim);margin-bottom:8px;text-transform:uppercase}
+.chain{position:relative;height:78px}
+.chain svg{width:100%;height:78px;display:block}
+.cnode{position:absolute;top:22px;transform:translateX(-50%);text-align:center}
+.cnode i{display:block;width:9px;height:9px;border-radius:50%;margin:0 auto 7px;
+  background:var(--dim);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.cnode span{font-size:10px;color:var(--dim);white-space:nowrap;letter-spacing:.5px}
+.cnode.on i{background:var(--red);box-shadow:0 0 12px rgba(255,122,135,.8),0 0 0 1px rgba(255,122,135,.5)}
+.cnode.on span{color:var(--red)}
+.cnode.warn i{background:var(--gold);box-shadow:0 0 10px rgba(255,190,109,.55)}
+.cnode.warn span{color:var(--gold)}
+.chainhint{margin-top:6px;font-size:12px;color:var(--muted)}
+.chainhint b{color:var(--red)}
+
+/* ---------- 段落 ---------- */
+.sec{padding:76px 0 0;border-top:1px solid var(--line2);margin-top:70px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:2.6px;
+  color:var(--muted);text-transform:uppercase;margin-bottom:20px}
+.eyebrow .no{color:var(--blue);font-weight:700;letter-spacing:1px}
+h2{font-size:clamp(24px,3.4vw,38px);line-height:1.25;letter-spacing:-.6px;font-weight:700;max-width:920px}
+h2 em{font-style:normal;color:var(--blue)}
+.lead{margin-top:14px;font-size:14px;line-height:1.85;color:var(--muted);max-width:700px}
+
+/* 情报卡 */
+.intel{margin-top:32px;display:flex;flex-direction:column;gap:0}
+.icard{border-top:1px solid var(--line);padding:30px 0 34px;display:grid;
+  grid-template-columns:150px 1fr;gap:34px}
+.icard:last-child{border-bottom:1px solid var(--line)}
+.icard .num{font-size:46px;line-height:1;letter-spacing:-2px;color:var(--ink)}
+.icard .num small{display:block;font-size:10px;letter-spacing:1.6px;color:var(--dim);margin-top:8px;letter-spacing:1.2px}
+.icard h3{font-size:17px;font-weight:600;line-height:1.5;margin-bottom:12px}
+.icard .facts{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.icard .facts li{font-size:12.5px;line-height:1.7;color:var(--sub);padding-left:14px;position:relative}
+.icard .facts li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--dim)}
+.icard .facts li.inf::before{background:var(--violet)}
+.tag{display:inline-block;font-size:9px;letter-spacing:1px;padding:2px 6px;border-radius:3px;
+  border:1px solid currentColor;margin-right:6px;vertical-align:1px}
+.tag.f{color:var(--green)} .tag.i{color:var(--violet)}
+.mbox{border-left:2px solid var(--gold);background:rgba(255,190,109,.04);padding:11px 14px;border-radius:0 6px 6px 0;margin:12px 0}
+.mbox .k{font-size:9px;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.mbox p{font-size:12.5px;line-height:1.75;color:var(--sub)}
+.meaning{border-left:2px solid var(--blue);background:rgba(73,165,255,.05);padding:11px 14px;border-radius:0 6px 6px 0;margin-top:12px}
+.meaning .k{font-size:9px;letter-spacing:1.8px;color:var(--blue);text-transform:uppercase;margin-bottom:5px}
+.meaning p{font-size:12.5px;line-height:1.8;color:var(--sub)}
+.srcline{margin-top:13px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.srcline a{font-size:10.5px;color:var(--dim);text-decoration:none;border-bottom:1px dotted rgba(141,161,189,.4)}
+.srcline a:hover{color:var(--cyan);border-color:var(--cyan)}
+.evl{font-size:10px;color:var(--dim);margin-top:9px;letter-spacing:.3px}
+
+/* 矩阵 */
+.matrix{margin-top:34px;position:relative}
+.mx{position:relative;height:440px;border:1px solid var(--line);border-radius:10px;
+  background:linear-gradient(180deg,rgba(16,27,45,.5),rgba(8,13,24,.25));overflow:hidden}
+.mx .axis-x{position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--line)}
+.mx .axis-y{position:absolute;top:0;bottom:0;left:0;width:1px;background:var(--line)}
+.qline{position:absolute;background:var(--line2)}
+.qline.h{left:0;right:0;top:50%;height:1px}
+.qline.v{top:0;bottom:0;left:50%;width:1px}
+.qname{position:absolute;font-size:9px;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase}
+.dot2{position:absolute;transform:translate(-50%,-50%);border-radius:50%;cursor:pointer;
+  transition:transform .18s, box-shadow .18s;border:1px solid rgba(255,255,255,.14)}
+.dot2:hover{transform:translate(-50%,-50%) scale(1.35);z-index:9}
+.dlabel{position:absolute;transform:translate(-50%,0);font-size:9.5px;color:var(--muted);background:rgba(8,13,24,.72);padding:1px 4px;border-radius:3px;
+  white-space:nowrap;pointer-events:none;letter-spacing:.2px}
+.tip{position:absolute;z-index:20;max-width:300px;background:rgba(10,18,30,.97);
+  border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:11.5px;line-height:1.7;
+  color:var(--sub);display:none;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.tip b{color:var(--ink);display:block;margin-bottom:6px;font-size:12.5px}
+.axes{display:flex;justify-content:space-between;gap:40px;margin-top:9px;font-size:10px;color:var(--dim);letter-spacing:.6px}
+.axes span:first-child{flex:1;text-align:left}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:10.5px;color:var(--muted)}
+.legend i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+.find{margin-top:26px;border:1px solid rgba(255,122,135,.28);background:rgba(255,122,135,.05);
+  border-radius:10px;padding:20px 22px}
+.find .k{font-size:9px;letter-spacing:2px;color:var(--red);margin-bottom:9px;text-transform:uppercase}
+.find p{font-size:13.5px;line-height:1.85;color:var(--sub)}
+.find p+p{margin-top:9px}
+.find .u{color:var(--gold)}
+.find .c{font-size:11px;color:var(--dim);margin-top:12px;padding-top:11px;border-top:1px solid var(--line2)}
+
+/* 诊断链 */
+.diag{margin-top:34px}
+.dsubject{font-size:12px;color:var(--muted);line-height:1.8;border-left:2px solid var(--line);
+  padding-left:14px;margin-bottom:26px}
+.dchain{display:grid;grid-template-columns:repeat(9,1fr);gap:7px}
+.dstep{border:1px solid var(--line);border-radius:7px;padding:11px 9px;position:relative;
+  background:rgba(16,27,45,.55);min-height:118px;display:flex;flex-direction:column}
+.dstep .n{font-size:9px;color:var(--dim);letter-spacing:1px;margin-bottom:6px}
+.dstep .l{font-size:11.5px;color:var(--ink);font-weight:600;line-height:1.4;margin-bottom:8px}
+.dstep .s{font-size:9px;letter-spacing:.8px;margin-top:auto;padding-top:8px;
+  border-top:1px solid var(--line2);text-transform:uppercase}
+.dstep.evidence .s{color:var(--green)} .dstep.assumption .s{color:var(--gold)}
+.dstep.unknown .s{color:var(--dim)} .dstep.broken{border-color:rgba(255,122,135,.5);
+  background:rgba(255,122,135,.07)} .dstep.broken .s{color:var(--red)}
+.dstep.absent{opacity:.5} .dstep.absent .s{color:var(--dim)}
+.dstep.partial .s{color:var(--cyan)}
+.detail{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcard{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:rgba(16,27,45,.4)}
+.dcard .dl{font-size:9px;letter-spacing:1.6px;color:var(--blue);margin-bottom:7px}
+.dcard .dt{font-size:12.5px;line-height:1.7;color:var(--sub)}
+.dcard .dg{font-size:11px;line-height:1.6;color:var(--gold);margin-top:8px}
+.verdict{margin-top:24px;border-left:3px solid var(--red);padding:4px 0 4px 20px}
+.verdict .k{font-size:9px;letter-spacing:2px;color:var(--red);margin-bottom:8px}
+.verdict p{font-size:17px;line-height:1.65;color:var(--ink);letter-spacing:-.2px}
+.nodo{margin-top:22px}
+.nodo .k{font-size:9px;letter-spacing:1.6px;color:var(--dim);margin-bottom:9px;text-transform:uppercase}
+.nodo ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.nodo li{font-size:12px;color:var(--muted);line-height:1.7;padding-left:16px;position:relative}
+.nodo li::before{content:"✕";position:absolute;left:0;color:var(--dim);font-size:10px}
+
+/* 红队 */
+.redteam{margin-top:34px}
+.rt{border-left:2px solid var(--red);padding:14px 0 14px 18px;margin-bottom:14px}
+.rt q{font-size:14.5px;line-height:1.7;color:var(--ink);quotes:none;display:block}
+.rt .basis{font-size:11px;color:var(--dim);margin-top:8px}
+.rt .counter{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:8px;
+  padding-top:8px;border-top:1px dashed var(--line2)}
+.rt .counter b{color:var(--gold);font-weight:600}
+
+/* 实验 */
+.exp{margin-top:32px;border:1px solid rgba(73,165,255,.3);border-radius:12px;overflow:hidden}
+.exp .eh{background:rgba(73,165,255,.08);padding:18px 24px;border-bottom:1px solid var(--line)}
+.exp .eh .k{font-size:9px;letter-spacing:2.4px;color:var(--blue);margin-bottom:6px}
+.exp .eh h3{font-size:19px;font-weight:600}
+.exp .eb{padding:22px 24px}
+.exhyp{font-size:13px;line-height:1.8;color:var(--sub);padding-bottom:18px;border-bottom:1px solid var(--line2)}
+.exhyp b{color:var(--ink)}
+.exmeta{display:flex;gap:26px;flex-wrap:wrap;margin:16px 0 18px;font-size:11px;color:var(--dim)}
+.exmeta span b{color:var(--sub);font-weight:500}
+.exsteps{list-style:none;counter-reset:s}
+.exsteps li{counter-increment:s;font-size:12.5px;line-height:1.75;color:var(--sub);
+  padding:0 0 12px 30px;position:relative}
+.exsteps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:19px;height:19px;
+  border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+  font-size:10px;color:var(--muted)}
+.exverdict{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.exv{padding:13px 15px;border-radius:8px;font-size:11.5px;line-height:1.7}
+.exv.ok{background:rgba(71,211,161,.06);border:1px solid rgba(71,211,161,.25)}
+.exv.ok .k{color:var(--green)} .exv.no{background:rgba(255,122,135,.06);border:1px solid rgba(255,122,135,.22)}
+.exv.no .k{color:var(--red)}
+.exv .k{font-size:9px;letter-spacing:1.6px;margin-bottom:6px}
+.exv p{color:var(--sub)}
+.exstop{margin-top:12px;font-size:11.5px;color:var(--gold);line-height:1.7}
+.exlimit{margin-top:12px;font-size:10.5px;color:var(--dim);line-height:1.7;font-style:normal}
+
+/* 热爱 */
+.life{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lcard{border:1px solid var(--line);border-radius:10px;padding:22px 20px;background:rgba(16,27,45,.45);
+  display:flex;flex-direction:column}
+.lcard .ln{font-size:9px;letter-spacing:1.6px;color:var(--cyan);margin-bottom:12px}
+.lcard h3{font-size:15.5px;line-height:1.5;font-weight:600;margin-bottom:10px}
+.lcard .hook{font-size:11.5px;line-height:1.75;color:var(--sub);flex:1}
+.lcard .one{font-size:11.5px;line-height:1.7;color:var(--gold);margin-top:14px;padding-top:12px;
+  border-top:1px solid var(--line2)}
+.lcard .money{font-size:10.5px;line-height:1.6;color:var(--dim);margin-top:10px}
+.balance{margin-top:20px;padding:16px 20px;border:1px dashed var(--line);border-radius:9px;
+  font-size:12px;line-height:1.8;color:var(--muted)}
+
+/* 自审 */
+.audit{margin-top:30px}
+.arow{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line2);font-size:12px}
+.arow .k{color:var(--blue);font-size:9px;letter-spacing:1.6px;line-height:1.8}
+.arow .v{color:var(--sub);line-height:1.8}
+.arow .v.warn{color:var(--gold)}
+.foot{margin-top:60px;padding:26px 0 50px;border-top:1px solid var(--line);
+  font-size:10.5px;color:var(--dim);line-height:1.9;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media(max-width:860px){
+  .wrap{padding:0 18px}
+  .hero{padding:40px 0 4px}
+  .icard{grid-template-columns:1fr;gap:14px}
+  .icard .num{font-size:34px}
+  .dchain{grid-template-columns:repeat(3,1fr)}
+  .detail{grid-template-columns:1fr}
+  .life{grid-template-columns:1fr}
+  .mx{height:340px}
+  .exverdict{grid-template-columns:1fr}
+  .arow{grid-template-columns:1fr;gap:6px}
+  .sec{padding:52px 0 0;margin-top:48px}
+  .chain{height:70px}
+  .cnode span{font-size:8.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="status">
+    <span><i class="dot"></i><b id="stRepo">—</b> 个仓库 · <b id="stBranch">—</b> 个分支</span>
+    <span>最后同步 <b id="stTime">读不到</b></span>
+    <span>数据源 <b>GitHub 只读</b></span>
+    <span>模型 <b>火山方舟</b> · Key 不进前端</span>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="kicker">LING STUDIO / 断点</div>
+    <h1>你缺的不是<em>产品</em>。<br>你缺的是一条<br>有人愿意付钱的链。</h1>
+    <p class="sub">
+      <b id="heroRepo">—</b> 个仓库，<b id="heroBranch">—</b> 个分支，<b>0 个付款入口</b>。<br>
+      这页不是来夸你的产出的。它只做一件事：把「能力 → 收入」这条链拆开，
+      告诉你它在<b>哪一格断掉</b>。判断与事实分开写，推断的地方都标了颜色。
+    </p>
+
+    <div class="chainwrap">
+      <div class="chainlab"><span>价值转化链 / VALUE CHAIN</span><span>红 = 断点在这</span></div>
+      <div class="chain" id="chain"><svg id="chainSvg" viewBox="0 0 1000 78" preserveAspectRatio="none"></svg></div>
+      <p class="chainhint">你的能力在<b>第 1 格</b>是满的，往后两格也站得住。<span id="chainNote"></span></p>
+    </div>
+  </div>
+
+  <!-- ============ 01 世界 ============ -->
+  <section class="sec" id="s1">
+    <div class="eyebrow"><span class="no">01</span><span>·</span><span>THE WORLD</span></div>
+    <h2>先看三个人，<em>都比你更接近市场</em>。</h2>
+    <p class="lead">这三条不是"AI 新闻"。它们各自回答一个和你直接有关的问题：能力值不值钱、成功率高不高、别人怎么收钱。</p>
+    <div class="intel" id="intel"></div>
+  </section>
+
+  <!-- ============ 02 矩阵 ============ -->
+  <section class="sec" id="s2">
+    <div class="eyebrow"><span class="no">02</span><span>·</span><span>YOUR WORKS</span></div>
+    <h2>把 24 个作品放到同一张图上，<em>位置很难看</em>。</h2>
+    <p class="lead">横轴是「有没有人真的需要」，纵轴是「AI 能不能便宜地重做一遍」。气泡大小 = 这个仓库的分支数，也就是你实际投进去的力气。</p>
+
+    <div class="matrix">
+      <div class="mx" id="mx">
+        <div class="axis-x"></div><div class="axis-y"></div>
+        <div class="qline h"></div><div class="qline v"></div>
+        <div class="qname" style="left:10px;top:10px">最差位置 · 没人要 + AI 能做</div>
+        <div class="qname" style="right:10px;top:10px">价格战 · 有人要 + 谁都能做</div>
+        <div class="qname" style="left:10px;bottom:10px">独门孤岛 · 只有你会 + 没人买</div>
+        <div class="qname" style="right:10px;bottom:10px">甜点区 · 有人要 + 抄不走</div>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="axes"><span>← 没人要　　　　　　　　　　　　　　　　　　　　　　　明显要 →</span><span>↑ AI 可替代性高</span></div>
+      <div class="legend">
+        <span><i style="background:#ff8f4d"></i>区域决策</span>
+        <span><i style="background:#3fc7a8"></i>教育</span>
+        <span><i style="background:#8f7cf0"></i>工业</span>
+        <span><i style="background:#f2607d"></i>游戏 / 家庭</span>
+        <span><i style="background:#d8b449"></i>情报 / 方法论</span>
+        <span><i style="background:#4e5c6b"></i>基建 / 归档</span>
+      </div>
+    </div>
+
+    <div class="find" id="find"></div>
+  </section>
+
+  <!-- ============ 03 诊断 ============ -->
+  <section class="sec" id="s3">
+    <div class="eyebrow"><span class="no">03</span><span>·</span><span>THE BREAK</span></div>
+    <h2>挑一个作品，走完九格，<em>看它死在第几格</em>。</h2>
+    <div class="dsubject" id="dsub"></div>
+    <div class="diag">
+      <div class="dchain" id="dchain"></div>
+      <div class="detail" id="ddetail"></div>
+      <div class="verdict" id="dverdict"></div>
+      <div class="nodo" id="dnodo"></div>
+    </div>
+    <div class="redteam" id="dred"></div>
+  </section>
+
+  <!-- ============ 04 实验 ============ -->
+  <section class="sec" id="s4">
+    <div class="eyebrow"><span class="no">04</span><span>·</span><span>THIS WEEK</span></div>
+    <h2>不要再多做一个功能。<em>去做这一件事</em>。</h2>
+    <p class="lead">它是可证伪的：有明确的成功信号、失败信号和停止条件。成本接近零，因为它不需要你重新开发。</p>
+    <div id="exp"></div>
+  </section>
+
+  <!-- ============ 05 热爱 ============ -->
+  <section class="sec" id="s5">
+    <div class="eyebrow"><span class="no">05</span><span>·</span><span>NOT FOR SALE</span></div>
+    <h2>有些东西<em>不该卖</em>，也不该被这一页的其它部分绑架。</h2>
+    <p class="lead" id="lifeStance"></p>
+    <div class="life" id="life"></div>
+    <div class="balance" id="balance"></div>
+  </section>
+
+  <!-- ============ 06 自审 ============ -->
+  <section class="sec" id="s6">
+    <div class="eyebrow"><span class="no">06</span><span>·</span><span>SELF AUDIT</span></div>
+    <h2>这一页哪些是真的，哪些是<em>我的判断</em>。</h2>
+    <div class="audit" id="audit"></div>
+    <div class="foot">
+      <span>凌哥工作台 · 断点 v1 · 参赛版，未覆盖线上正式版本。</span>
+      <span>数据只读 · 不上传私有内容 · 宇泰数据不出现在本页</span>
+    </span>
+  </div>
+</div>
+
+<script>
+/* ================= 基础 ================= */
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})}
+var GROUPCOLOR={'区域决策':'#ff8f4d','教育':'#3fc7a8','工业':'#8f7cf0','游戏/体验':'#f2607d',
+  '家庭':'#f2607d','情报':'#d8b449','方法论':'#d8b449','基建':'#4e5c6b','归档':'#4e5c6b'};
+
+/* ================= 价值链 ================= */
+var STEPS=['能力','需求','用户','感知','信任','付费','成交','交付','复购'];
+var STATES=['full','full','full','broken','broken','unknown','absent','partial','absent'];
+function drawChain(){
+  var svg=$('chainSvg'),W=1000,H=78;
+  var pts=STEPS.map(function(_,i){return {x:30+i*(940/(STEPS.length-1)),y:26}});
+  // 线
+  var path='M'+pts[0].x+' '+pts[0].y;
+  pts.slice(1).forEach(function(p,idx){
+    var prev=pts[idx],mx=(prev.x+p.x)/2;
+    path+=' C'+mx+' '+prev.y+','+mx+' '+p.y+','+p.x+' '+p.y;
+  });
+  svg.innerHTML='<path d="'+path+'" stroke="rgba(158,190,232,.22)" stroke-width="1.6" fill="none"/>';
+  // 断点段变红
+  var segs=[[2,3],[3,4]];
+  segs.forEach(function(sg){
+    var a=pts[sg[0]],b=pts[sg[1]],mx=(a.x+b.x)/2;
+    var d='M'+a.x+' '+a.y+' C'+mx+' '+a.y+','+mx+' '+b.y+','+b.x+' '+b.y;
+    svg.innerHTML+= '<path d="'+d+'" stroke="#ff7a87" stroke-width="2" fill="none" opacity=".85"/>';
+  });
+  var box=$('chain');
+  STEPS.forEach(function(s,i){
+    var el=document.createElement('div');
+    el.className='cnode '+(STATES[i]==='broken'?'on':(STATES[i]==='unknown'||STATES[i]==='partial'?'warn':''));
+    el.style.left=(pts[i].x/10)+'%';
+    el.innerHTML='<i></i><span>'+s+'</span>';
+    box.appendChild(el);
+  });
+  $('chainNote').innerHTML=' 第 4 格「感知」和第 5 格「信任」是红的 —— 那才是你现在真正卡住的地方。';
+}
+
+/* ================= 情报 ================= */
+function renderIntel(D){
+  $('intel').innerHTML=D.items.map(function(it){
+    var facts=it.body.map(function(b){
+      return '<li class="'+(b.kind==='inference'?'inf':'')+'"><span class="tag '+
+        (b.kind==='inference'?'i':'f')+'">'+(b.kind==='inference'?'推断':'事实')+'</span>'+
+        esc(b.text)+'</li>';
+    }).join('');
+    var src=it.sources.map(function(s){
+      return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.label)+' ↗</a>';
+    }).join('');
+    return '<div class="icard"><div><div class="num serif">'+esc(it.headline_number)+
+      '<small>'+esc(it.headline_unit)+'</small></div></div><div>'+
+      '<h3>'+esc(it.title)+'</h3>'+
+      '<ul class="facts">'+facts+'</ul>'+
+      '<div class="mbox"><div class="k">机制 / 它到底靠什么成立</div><p>'+esc(it.mechanism)+'</p></div>'+
+      '<div class="meaning"><div class="k">对凌哥意味着什么</div><p>'+esc(it.meaning)+'</p></div>'+
+      '<div class="srcline">'+src+'</div>'+
+      '<div class="evl">证据等级 '+esc(it.evidence_level)+'</div>'+
+      '</div></div>';
+  }).join('');
+}
+
+/* ================= 矩阵 ================= */
+function renderMatrix(W){
+  var mx=$('mx'),padX=58,padY=40;
+  var w=mx.clientWidth,hh=mx.clientHeight;
+  var inW=w-padX*2,inH=hh-padY*2;
+  function jit(str,k){ // 确定性伪随机，同一仓库每次位置一致
+    var h=0; for(var i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))%9973}
+    return ((h%1000)/1000-0.5)*k;
+  }
+  W.works.forEach(function(o){
+    var px=padX+(o.x/3.4)*inW+jit(o.repo+'x',26);
+    var py=hh-padY-(o.y/2.4)*inH+jit(o.repo+'y',22);
+    var size=6+Math.min(18,o.branches*0.9);
+    var c=GROUPCOLOR[o.group]||'#4e5c6b';
+    var d=document.createElement('div');
+    d.className='dot2'; d.style.left=px+'px'; d.style.top=py+'px';
+    d.style.width=size+'px'; d.style.height=size+'px';
+    d.style.background=c; d.style.opacity='0.82';
+    d.style.boxShadow='0 0 '+(size*1.4)+'px '+c+'55';
+    d.setAttribute('data-i',o.repo);
+    d.onmouseenter=function(e){
+      var t=$('tip');
+      t.innerHTML='<b>'+esc(o.name)+'</b>'+esc(o.basis)+
+        '<div style="margin-top:7px;color:#8da1bd">分支 '+o.branches+' · 需求 '+o.x.toFixed(1)+
+        ' / 可替代 '+o.y.toFixed(1)+'</div>';
+      t.style.display='block';
+      var r=mx.getBoundingClientRect();
+      var tx=e.clientX-r.left+14, ty=e.clientY-r.top+14;
+      if(tx>r.width-310)tx=r.width-310;
+      if(ty>r.height-140)ty=r.height-140;
+      t.style.left=tx+'px'; t.style.top=ty+'px';
+    };
+    d.onmouseleave=function(){$('tip').style.display='none'};
+    mx.appendChild(d);
+  });
+  // 只标 5 个标签，避免糊
+  var LB=[['yutai-demo',16],['grade7-math-visualized',16],['huicheng-simulator',-26],['ling-studio',-24]];
+  LB.forEach(function(cfg){
+    var o=W.works.filter(function(x){return x.repo===cfg[0]})[0]; if(!o)return;
+    var px=padX+(o.x/3.4)*inW+jit(o.repo+'x',26);
+    var py=hh-padY-(o.y/2.4)*inH+jit(o.repo+'y',22);
+    var l=document.createElement('div');
+    l.className='dlabel'; l.style.left=px+'px'; l.style.top=(py+cfg[1])+'px';
+    l.style.color=GROUPCOLOR[o.group]||'#8da1bd';
+    l.textContent=o.name; mx.appendChild(l);
+  });
+  // 结论
+  var f=W.headline_finding;
+  $('find').innerHTML='<div class="k">这张图说了一句你可能不爱听的话</div>'+
+    '<p>'+esc(f.inference)+'</p>'+
+    '<p class="u">'+esc(f.uncomfortable)+'</p>'+
+    '<div class="c">'+esc(f.caveat)+'</div>';
+}
+
+/* ================= 诊断 ================= */
+function renderDiag(D){
+  $('dsub').innerHTML='<b style="color:#ecf5ff">'+esc(D.subject.name)+'</b>　'+esc(D.subject.why_this_one)+
+    '<br><span style="color:#ff7a87">'+esc(D.subject.caution)+'</span>';
+  $('dchain').innerHTML=D.chain.map(function(s,i){
+    return '<div class="dstep '+s.state+'"><div class="n">'+(i+1)+'</div>'+
+      '<div class="l">'+esc(s.label)+'</div><div class="s">'+
+      ({evidence:'有证据',assumption:'是假设',broken:'断裂',unknown:'未知',absent:'缺失',partial:'部分'}[s.state]||'')+
+      '</div></div>';
+  }).join('');
+  $('ddetail').innerHTML=D.chain.map(function(s){
+    return '<div class="dcard"><div class="dl">'+esc(s.label)+'</div>'+
+      '<div class="dt">'+esc(s.detail)+'</div>'+
+      (s.gap?'<div class="dg">缺口：'+esc(s.gap)+'</div>':'')+'</div>';
+  }).join('');
+  $('dverdict').innerHTML='<div class="k">判定</div><p>'+esc(D.verdict.one_line)+'</p>';
+  $('dnodo').innerHTML='<div class="k">这一轮明确不做的事</div><ul>'+
+    D.verdict.what_not_to_do.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+  $('dred').innerHTML='<div class="eyebrow" style="margin-top:34px"><span class="no">RED TEAM</span><span>·</span><span>反方意见</span></div>'+
+    D.red_team.map(function(r){
+      var c=r.counter.replace(/^如果/,'<b>如果</b>');
+      return '<div class="rt"><q>“'+esc(r.claim)+'”</q>'+
+        '<div class="basis">依据：'+esc(r.basis)+'</div>'+
+        '<div class="counter">'+c+'</div></div>';
+    }).join('');
+}
+
+/* ================= 实验 ================= */
+function renderExp(E){
+  $('exp').innerHTML='<div class="exp"><div class="eh"><div class="k">THE ONE EXPERIMENT</div>'+
+    '<h3>'+esc(E.title)+'</h3></div><div class="eb">'+
+    '<div class="exhyp"><b>验证的假设：</b>'+esc(E.hypothesis)+'</div>'+
+    '<div class="exmeta"><span>成本 <b>'+esc(E.cost)+'</b></span><span>周期 <b>'+esc(E.duration)+'</b></span></div>'+
+    '<ol class="exsteps">'+E.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>'+
+    '<div class="exverdict">'+
+      '<div class="exv ok"><div class="k">支持假设</div><p>'+esc(E.signal_supports)+'</p></div>'+
+      '<div class="exv no"><div class="k">推翻假设</div><p>'+esc(E.signal_kills)+'</p></div>'+
+    '</div>'+
+    '<p class="exstop">停止条件：'+esc(E.stop_condition)+'</p>'+
+    '<p class="exlimit">它不能证明什么：'+esc(E.what_it_does_not_prove)+'</p>'+
+    '</div></div>';
+}
+
+/* ================= 热爱 ================= */
+function renderLife(L){
+  $('lifeStance').innerHTML=esc(L.stance);
+  $('life').innerHTML=L.items.map(function(it){
+    return '<div class="lcard"><div class="ln">'+esc(it.no)+' / 不卖</div>'+
+      '<h3>'+esc(it.name)+'</h3>'+
+      '<div class="hook">'+esc(it.hook)+'</div>'+
+      '<div class="one">今天就做：'+esc(it.one_step)+'</div>'+
+      '<div class="money">'+esc(it.money)+'</div></div>';
+  }).join('');
+  $('balance').innerHTML=esc(L.balance_note);
+}
+
+/* ================= 自审 ================= */
+function renderAudit(){
+  var rows=[
+    ['真实数据','24 仓库 / 168 分支 / 0 付款入口，来自 GitHub 只读扫描（discovery.json）。页面顶部数字由它实时填充。','ok'],
+    ['情报来源','三条情报均附原始链接，事实与推断用颜色分开标注，证据等级写明。没有一条是编的。','ok'],
+    ['商业诊断','九格诊断基于站点结构与公开信息，属判断不属测量。红队三条各写了「什么会推翻它」。','ok'],
+    ['实验设计','成本、周期、成功/失败信号、停止条件、不能证明什么，五项齐全。','ok'],
+    ['模型调用','本页不调用任何模型 API。所有分析在构建时完成并写成静态 JSON，前端只读。','ok'],
+    ['未完成 1','作品能力矩阵的坐标是我按仓库名/分支数/页面结构推的，没有做代码级审计。若你有真实客户意向，这张图应被覆盖。','warn'],
+    ['未完成 2','没有接入实时 GitHub 变化流。这一版是静态快照，每日 15:00 刷新由 Actions 负责（见 README），本页不假装实时。','warn'],
+    ['未完成 3','商业实验尚无人执行。它写在这里是方案，不是结果。','warn'],
+    ['安全','不含 API Key；不含私有仓库内容；不含宇泰真实设备/生产/客户数据；不修改任何其它仓库。','ok']
+  ];
+  $('audit').innerHTML=rows.map(function(r){
+    return '<div class="arow"><div class="k">'+esc(r[0])+'</div><div class="v '+(r[2]==='warn'?'warn':'')+'">'+esc(r[1])+'</div></div>';
+  }).join('');
+}
+
+/* ================= 启动 ================= */
+function load(url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+drawChain();
+Promise.all([
+  load('data/intel.json'), load('data/works.json'),
+  load('data/diagnosis.json'), load('data/life.json')
+]).then(function(a){
+  renderIntel(a[0]); renderMatrix(a[1]); renderDiag(a[2]); renderExp(a[2].experiment); renderLife(a[3]); renderAudit();
+}).catch(function(e){
+  $('intel').innerHTML='<div class="dcard"><div class="dt">读不到 data/*.json —— 本地直接双击打开会被浏览器拦住。'+
+    '请用 <code style="color:#6ce0f1">python3 -m http.server</code> 起本地服务，或看线上版本。</div></div>';
+  renderAudit();
+});
+// 顶部真实计数
+fetch('../discovery.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var c=d.counts||{};
+  $('stRepo').textContent=c.repos||'—';
+  $('stBranch').textContent=c.branches||'—';
+  var t=d.generated_at||d.scanned_at||'';
+  $('stTime').textContent=t?t.replace('T',' ').slice(0,16)+' UTC':'读不到';
+  $('heroRepo').textContent=c.repos||'—'; $('heroBranch').textContent=c.branches||'—';
+}).catch(function(){$('stTime').textContent='读不到'});
+</script>
+</body>
+</html>
