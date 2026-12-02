@@ -9,6 +9,7 @@ const files = [
   "diagnosis.json",
   "access.json",
   "workshop.json",
+  "github-activity.json",
 ] as const;
 
 export async function loadStudio(): Promise<StudioData> {
@@ -26,6 +27,7 @@ export async function loadStudio(): Promise<StudioData> {
     changes: bag["changes.json"],
     scans: bag["scans.json"],
     world: bag["world.json"],
+    activity: bag["github-activity.json"],
     intel: bag["intel-case.json"],
     diagnosis: bag["diagnosis.json"],
     access: bag["access.json"],

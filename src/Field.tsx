@@ -10,7 +10,7 @@ import {
   ShareFigure,
   TrailMap,
 } from "./figures";
-import { ConceptMap } from "./concept";
+import { ConceptMap, StaffGlance } from "./concept";
 import { Blank, GradeMark, Measured } from "./marks";
 import { WorkshopPanel } from "./workshop";
 import { ChangeDemo } from "./ChangeDemo";
@@ -72,19 +72,7 @@ export function Field({
         {state.scene === "roster" ? (
           <RosterScene data={data} state={state} onSelect={onSelect} onClimate={onClimate} onScene={onScene} />
         ) : null}
-        {state.scene === "staff" ? (
-          <p className="scene-hint">右边阅读席只看这一位员工。左边只留名册入口。</p>
-        ) : null}
-        {state.scene === "staff" ? (
-          <ConceptMap
-            data={data}
-            climate={state.climate}
-            selected={state.work}
-            trailId={state.trail}
-            onSelect={onSelect}
-            onClimate={onClimate}
-          />
-        ) : null}
+        {state.scene === "staff" ? <StaffGlance data={data} name={state.work} /> : null}
         {state.scene === "change" ? (
           <ChangeDemo data={data} selected={state.work} onSelect={onSelect} onPlayed={onChangePlayed} />
         ) : null}
@@ -191,7 +179,7 @@ function TrailBar({
       ) : (
         <p className="trail-hint">选一条轨迹。屋子换场景，不换仓库世界。</p>
       )}
-      <TrailMap data={data} trail={trail ?? null} stopIndex={stopIndex} />
+      {trail ? <TrailMap data={data} trail={trail} stopIndex={stopIndex} /> : null}
     </div>
   );
 }
@@ -302,34 +290,20 @@ function SilencePlate({
     <section className={`silence ${open ? "silence-open" : ""} enter`} id="silence">
       <h3>真实变化轴</h3>
       <p>{data.scans.note}</p>
-      <div className="axis-pair">
-        <figure>
-          <figcaption>检出的变化事件 · 不把基线画成点</figcaption>
-          <svg viewBox="0 0 640 220" role="img" aria-label="只有坐标轴，没有数据点">
-            <line x1="48" y1="20" x2="48" y2="180" />
-            <line x1="48" y1="180" x2="620" y2="180" />
-            {[0, 1, 2].map((tick) => (
-              <g key={tick}>
-                <line x1="42" x2="48" y1={180 - tick * 70} y2={180 - tick * 70} />
-                <text x="36" y={184 - tick * 70} textAnchor="end">
-                  {tick}
-                </text>
-              </g>
-            ))}
-            <text x="56" y="36">变化事件条数</text>
-            <text x="520" y="206">扫描时间</text>
-            <text x="300" y="110" textAnchor="middle">
-              基线不打点
-            </text>
-          </svg>
-          <p>
-            变化记录 {data.changes.events.length} 条。
-            {data.changes.events.length === 0
-              ? "这个 0 是文件里的记录条数。最新一次扫描是「" + (scan?.kind ?? "未知") + "」，所以图上仍然不打点。"
-              : "点只在真正写出事件时才该出现。"}
-          </p>
-        </figure>
-      </div>
+      <figure className="viz empty-plot">
+        <figcaption>工作室自己的前后快照差分。基线不打点。</figcaption>
+        <div className="empty-axis" role="img" aria-label="只有坐标轴，没有数据点">
+          <span>扫描</span>
+          <em>{data.changes.events.length === 0 ? "基线不打点" : `${data.changes.events.length} 条`}</em>
+          <span>{scan?.kind ?? "未知"}</span>
+        </div>
+        <p>
+          变化记录 {data.changes.events.length} 条。
+          {data.changes.events.length === 0
+            ? "这个数字是文件里的记录条数。上面播放的是 GitHub 公开推送，不是这条差分曲线。"
+            : "点只在真正写出事件时才出现。"}
+        </p>
+      </figure>
       <details
         className="demo-inset"
         open={open}

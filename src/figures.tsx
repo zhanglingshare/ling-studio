@@ -44,47 +44,24 @@ export function TrailMap({
   stopIndex: number;
 }) {
   const rooms = data.world.climates;
-  const width = 760;
-  const height = 118;
-  const xs = rooms.map((_, index) => 70 + index * 180);
-  const y = 46;
   const stops = trail?.stops ?? [];
   const current = Math.min(stopIndex, Math.max(stops.length - 1, 0));
+  const currentClimate = stops[current]?.climate;
+  const seen = new Set(stops.slice(0, current + 1).map((stop) => stop.climate));
   return (
-    <figure className="figure trail-map">
-      <figcaption>轨迹画在四间气候上。换气候不是换一间屋子。</figcaption>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="四种气候与当前轨迹">
-        <line x1={xs[0]} x2={xs[3]} y1={y} y2={y} stroke="#c9bba6" />
-        {rooms.map((room, index) => (
-          <g key={room.id}>
-            <rect x={xs[index] - 46} y={18} width={92} height={56} rx={2} fill="#f7f1e6" stroke="#1c1612" />
-            <text x={xs[index]} y={42} textAnchor="middle">
-              {room.name}
-            </text>
-            <text x={xs[index]} y={58} textAnchor="middle" className="svg-muted">
-              {room.mission}
-            </text>
-          </g>
+    <figure className="viz trail-step">
+      <figcaption>轨迹穿过气候。当前站用实心点。</figcaption>
+      <ol>
+        {rooms.map((room) => (
+          <li
+            key={room.id}
+            className={room.id === currentClimate ? "is-current" : seen.has(room.id) ? "is-on" : ""}
+          >
+            <strong>{room.name}</strong>
+            <span>{room.mission}</span>
+          </li>
         ))}
-        {stops.map((stop, index) => {
-          const roomIndex = Math.max(0, rooms.findIndex((room) => room.id === stop.climate));
-          const cx = xs[roomIndex];
-          const cy = 92;
-          const prev = index > 0 ? stops[index - 1] : null;
-          const prevIndex = prev ? Math.max(0, rooms.findIndex((room) => room.id === prev.climate)) : roomIndex;
-          return (
-            <g key={`${stop.title}-${index}`}>
-              {index > 0 ? (
-                <line x1={xs[prevIndex]} y1={92} x2={cx} y2={cy} stroke="#8e2f2a" strokeWidth={index === current ? 2.4 : 1} />
-              ) : null}
-              <circle cx={cx} cy={cy} r={index === current ? 9 : 6} fill={index === current ? "#8e2f2a" : "#f7f1e6"} stroke="#8e2f2a" />
-              <text x={cx} y={cy + 3} textAnchor="middle" fill={index === current ? "#f7f1e6" : "#8e2f2a"} fontSize={9}>
-                {index + 1}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+      </ol>
     </figure>
   );
 }
@@ -235,32 +212,32 @@ export function LifeCensus({
   selected: string | null;
   onSelect: (name: string) => void;
 }) {
-  const wall = new Set(data.world.life_frames.flatMap((frame) => frame.works));
+  const wall = data.world.life_frames.flatMap((frame) => frame.works);
   return (
-    <figure className="figure">
-      <figcaption>
-        {data.snapshot.repos.length} 个公开仓库。编辑规则把 {wall.size} 个放上生活的墙，其余留在远处。这不是生活评分，空框也不计次数。
-      </figcaption>
-      <div className="census" role="list">
-        {data.snapshot.repos.map((repo) => {
-          const lane = laneOf(repo.name, data);
-          const onWall = wall.has(repo.name);
+    <figure className="viz life-count">
+      <figcaption>生活气候只放已经公开的作品。没有仓库的题材不进台，也不画成一堆色块。</figcaption>
+      <p className="life-count-num">
+        {wall.length}
+        <small>件</small>
+      </p>
+      <ul>
+        {wall.map((id) => {
+          const repo = data.snapshot.repos.find((item) => item.name === id);
+          if (!repo) return null;
           return (
-            <button
-              key={repo.name}
-              type="button"
-              role="listitem"
-              className={`census-dot ${onWall ? "on-wall" : ""} ${selected === repo.name ? "is-selected" : ""}`}
-              style={{ background: onWall ? laneColor.firewall : laneColor[lane] }}
-              aria-pressed={selected === repo.name}
-              onClick={() => onSelect(repo.name)}
-              title={labelOf(data, repo)}
-            >
-              <span>{labelOf(data, repo)}</span>
-            </button>
+            <li key={id}>
+              <button
+                type="button"
+                className={selected === id ? "is-selected" : ""}
+                aria-pressed={selected === id}
+                onClick={() => onSelect(id)}
+              >
+                {labelOf(data, repo)}
+              </button>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </figure>
   );
 }
@@ -277,69 +254,48 @@ export function EvidenceMatrix({
   const byName = new Map(data.snapshot.repos.map((repo) => [repo.name, repo]));
   const rows = data.world.ledger.map((id) => byName.get(id)).filter((repo): repo is Repo => Boolean(repo));
   return (
-    <figure className="figure">
+    <figure className="viz status-board">
       <figcaption>
-        每位 AI 员工一行。深色格是有来源的事实。斜线空格是缺口，不是 0。星标格里的 0 写着「测到的」，因为它来自 API，不是成长分。
+        决策模拟器，一位一行。实心是公开事实，空心是还没有材料。星标的 0 来自 API，不是成长分。生产落地一律空心。
       </figcaption>
-      <div className="matrix" role="table" aria-label="AI 员工状态板">
-        <div className="matrix-row matrix-head" role="row">
-          {["AI 员工", "近况", "页面", "职责说明", "星标", "许可", "生产落地"].map((cell) => (
-            <span key={cell}>{cell}</span>
-          ))}
-        </div>
-        {rows.map((repo) => (
-          <button
-            key={repo.name}
-            type="button"
-            className={`matrix-row ${selected === repo.name ? "is-selected" : ""}`}
-            aria-pressed={selected === repo.name}
-            onClick={() => onSelect(repo.name)}
-          >
-            <span className="matrix-name">
-              {labelOf(data, repo)}
-              {repo.name === data.world.diagnosis_subject ? " · 诊断" : ""}
-            </span>
-            <i className="cell cell-measured">{shanghaiDay(repo.pushed_at).slice(5)}</i>
-            <i className={pageClass(repo)}>{pageText(repo)}</i>
-            <i className={repo.description ? "cell cell-solid" : "cell cell-hatch"}>
-              {repo.description ? "有" : "空白"}
-            </i>
-            <i className="cell cell-measured">
-              {repo.stargazers_count}
-              {repo.stargazers_count === 0 ? " 测到的" : " 星"}
-            </i>
-            <i className={licenseClass(repo)}>{licenseText(repo)}</i>
-            <i className="cell cell-hatch">空白</i>
-          </button>
-        ))}
-      </div>
+      <ul>
+        {rows.map((repo) => {
+          const beads = [
+            { name: "在场", on: true },
+            { name: "页面", on: Boolean(repo.pages_checked[0]?.status || repo.has_pages) },
+            { name: "职责", on: Boolean(repo.description) },
+            { name: "许可", on: Boolean(repo.license_spdx && repo.license_spdx !== "NOASSERTION") },
+            { name: "落地", on: false },
+          ];
+          return (
+            <li key={repo.name}>
+              <button
+                type="button"
+                className={selected === repo.name ? "is-selected" : ""}
+                aria-pressed={selected === repo.name}
+                onClick={() => onSelect(repo.name)}
+              >
+                <span className="status-name">
+                  <strong>{labelOf(data, repo)}</strong>
+                  <em>
+                    {shanghaiDay(repo.pushed_at).slice(5)} · {repo.stargazers_count} 星
+                    {repo.name === data.world.diagnosis_subject ? " · 诊断" : ""}
+                  </em>
+                </span>
+                <span className="beads" aria-label={beads.map((bead) => `${bead.name}${bead.on ? "有" : "空"}`).join("，")}>
+                  {beads.map((bead) => (
+                    <i key={bead.name} className={bead.on ? "on" : ""}>
+                      {bead.name}
+                    </i>
+                  ))}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </figure>
   );
-}
-
-function pageText(repo: Repo): string {
-  const status = repo.pages_checked[0]?.status;
-  if (status) return String(status);
-  if (repo.has_pages) return "未抽样";
-  return "无";
-}
-
-function pageClass(repo: Repo): string {
-  if (repo.pages_checked[0]?.status) return "cell cell-solid";
-  if (repo.has_pages) return "cell cell-open";
-  return "cell cell-hatch";
-}
-
-function licenseText(repo: Repo): string {
-  if (!repo.license_spdx) return "未标明";
-  if (repo.license_spdx === "NOASSERTION") return "未识别";
-  return repo.license_spdx;
-}
-
-function licenseClass(repo: Repo): string {
-  if (!repo.license_spdx) return "cell cell-hatch";
-  if (repo.license_spdx === "NOASSERTION") return "cell cell-open";
-  return "cell cell-solid";
 }
 
 export function GapFlow({
@@ -361,14 +317,13 @@ export function GapFlow({
     { name: "生产落地", state: "空白", kind: "hatch" },
   ];
   return (
-    <figure className="figure">
-      <figcaption>一位 AI 员工慢慢长大的公开链条。断开处是空格，不写成 0，也不谈钱。</figcaption>
-      <ol className="gap-flow">
-        {steps.map((step, index) => (
-          <li key={step.name} className={step.kind}>
+    <figure className="viz spine">
+      <figcaption>公开链条。实心走到哪，空心就从哪开始。空心不是 0。</figcaption>
+      <ol>
+        {steps.map((step) => (
+          <li key={step.name} className={step.kind === "hatch" ? "is-open" : "is-on"}>
             <strong>{step.name}</strong>
             <span>{step.state}</span>
-            {index < steps.length - 1 ? <b aria-hidden="true" /> : null}
           </li>
         ))}
       </ol>
@@ -424,43 +379,37 @@ export function PushCalendar({
 
 export function ShareFigure({ data }: { data: StudioData }) {
   const intel = data.intel;
-  const width = 520;
-  const height = 320;
-  const pad = { l: 44, r: 16, t: 24, b: 36 };
   const max = intel.primary.axis_max;
-  const yOf = (value: number) => pad.t + (1 - value / max) * (height - pad.t - pad.b);
-  const xOf = (index: number) => pad.l + (index === 0 ? 0.28 : 0.72) * (width - pad.l - pad.r);
   const march = intel.primary.points[0];
+  const yPct = (value: number) => (value / max) * 100;
   return (
-    <figure className="figure chart">
-      <figcaption>
-        三月是 17% 的实心点。九月只公布了多于 40%，所以是开口，不是精确点。两点之间不连线。
-      </figcaption>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="三月 17%，九月多于 40%，不插值">
-        {[0, 10, 20, 30, 40, 50].map((tick) => (
-          <g key={tick}>
-            <line x1={pad.l} x2={width - pad.r} y1={yOf(tick)} y2={yOf(tick)} stroke="#2c4638" strokeOpacity={tick === 0 ? 1 : 0.35} />
-            <text x={pad.l - 8} y={yOf(tick) + 4} textAnchor="end">
+    <figure className="viz share">
+      <figcaption>三月是 17% 的实心点。九月只公布了多于 40%，所以是开口。两点之间不连线。</figcaption>
+      <div className="share-stage">
+        <div className="share-side">
+          <p className="share-num">
+            {march.value}
+            <small>%</small>
+          </p>
+          <p>2026 年 3 月 · 实心</p>
+        </div>
+        <div className="share-side">
+          <p className="share-num is-open">
+            多于 40
+            <small>%</small>
+          </p>
+          <p>2026 年 9 月 · 开口</p>
+        </div>
+        <div className="share-plot" role="img" aria-label="三月 17%，九月多于 40%，不插值">
+          {[0, 20, 40].map((tick) => (
+            <span key={tick} className="share-grid" style={{ bottom: `${(tick / max) * 100}%` }}>
               {tick}
-            </text>
-          </g>
-        ))}
-        <circle cx={xOf(0)} cy={yOf(march.value)} r={7} fill="#d7e4cc" />
-        <text x={xOf(0)} y={yOf(march.value) - 14} textAnchor="middle">
-          17%
-        </text>
-        <text x={xOf(0)} y={height - 12} textAnchor="middle">
-          2026-03
-        </text>
-        <line x1={xOf(1) - 36} x2={xOf(1) + 36} y1={yOf(40)} y2={yOf(40)} strokeDasharray="5 4" />
-        <path d={`M ${xOf(1)} ${yOf(40) - 6} v -36 m -8 10 l 8 -14 l 8 14`} fill="none" stroke="#d7e4cc" />
-        <text x={xOf(1)} y={yOf(40) - 52} textAnchor="middle">
-          多于 40%
-        </text>
-        <text x={xOf(1)} y={height - 12} textAnchor="middle">
-          2026-09
-        </text>
-      </svg>
+            </span>
+          ))}
+          <i className="share-dot" style={{ left: "22%", bottom: `${yPct(march.value)}%` }} />
+          <i className="share-open" style={{ left: "72%", bottom: `${yPct(40)}%` }} />
+        </div>
+      </div>
     </figure>
   );
 }
@@ -468,24 +417,13 @@ export function ShareFigure({ data }: { data: StudioData }) {
 export function EmptyIncomeFigure({ data }: { data: StudioData }) {
   const axis = data.intel.empty_axis;
   return (
-    <figure className="figure chart chart-empty">
-      <figcaption>我们这边的公开生产落地对照。轴在，曲线不在。</figcaption>
-      <svg viewBox="0 0 420 320" role="img" aria-label="生产落地对照轴，没有曲线">
-        <line x1="48" y1="24" x2="48" y2="270" />
-        <line x1="48" y1="270" x2="400" y2="270" />
-        <text x="56" y="40">
-          {axis.unit}
-        </text>
-        <text x="140" y="298" textAnchor="middle">
-          {axis.periods[0]}
-        </text>
-        <text x="300" y="298" textAnchor="middle">
-          {axis.periods[1]}
-        </text>
-        <text x="220" y="150" textAnchor="middle">
-          没有点
-        </text>
-      </svg>
+    <figure className="viz empty-plot">
+      <figcaption>公开生产落地对照。轴留着，不补一条假曲线。</figcaption>
+      <div className="empty-axis" role="img" aria-label="生产落地对照轴，没有曲线">
+        <span>{axis.periods[0]}</span>
+        <em>还没有可画的点</em>
+        <span>{axis.periods[1]}</span>
+      </div>
       <p>{axis.caption}</p>
     </figure>
   );
@@ -507,10 +445,12 @@ export function CompareBars({ data }: { data: StudioData }) {
               const approx = row.value_text.includes("about") || row.value_text.includes("roughly");
               const value = Number(row.value_text.replace(/[^\d.]/g, ""));
               return (
-                <div key={row.value_text + (row.group ?? "")} className="hbar">
+                <div key={row.value_text + (row.group ?? "")} className="track-row">
                   <span>{row.group}</span>
-                  <i className={approx ? "hbar-approx" : ""} style={{ width: `${value}%` }} />
-                  <b>{row.value_text}</b>
+                  <i>
+                    <b className={approx ? "is-approx" : ""} style={{ width: `${value}%` }} />
+                  </i>
+                  <em>{row.value_text}</em>
                 </div>
               );
             })}
@@ -530,10 +470,12 @@ export function CompareBars({ data }: { data: StudioData }) {
                     const approx = /about|roughly/i.test(row.value_text);
                     const value = Number(row.value_text.replace(/[^\d.]/g, ""));
                     return (
-                      <div key={row.group} className="hbar">
+                      <div key={row.group} className="track-row">
                         <span>{row.group}</span>
-                        <i className={approx ? "hbar-approx" : ""} style={{ width: `${value}%` }} />
-                        <b>{row.value_text}</b>
+                        <i>
+                          <b className={approx ? "is-approx" : ""} style={{ width: `${value}%` }} />
+                        </i>
+                        <em>{row.value_text}</em>
                       </div>
                     );
                   })}
@@ -546,7 +488,7 @@ export function CompareBars({ data }: { data: StudioData }) {
       {ratio ? (
         <figure className="figure">
           <figcaption>只画原文给出的倍数。没有两组各自的平均提交数，所以不标件数。</figcaption>
-          <div className="ratio" aria-label="八倍，相关不是因果">
+          <div className="ratio-viz" aria-label="八倍，相关不是因果">
             <span style={{ flex: 1 }}>无配置文件</span>
             <span style={{ flex: 8 }}>有配置文件 · eight times</span>
           </div>

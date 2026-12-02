@@ -1,5 +1,5 @@
 {
-  "schema": "possibility-studio.world.v1",
+  "schema": "possibility-studio.world.v2",
   "studio": "可能性工作室",
   "subject_login": "zhanglingshare",
   "subject_name_source": {
@@ -12,26 +12,95 @@
     {
       "id": "life",
       "name": "生活",
-      "mission": "热爱生活",
-      "question": "哪些 AI 员工只守着兴趣与亲子，不该被当成岗位考核？"
+      "mission": "有作品才进",
+      "question": "哪些公开作品只守着兴趣与亲子，不该被当成岗位考核？"
     },
     {
       "id": "works",
       "name": "作品",
-      "mission": "员工名册",
-      "question": "公开世界里，实际站着哪些慢慢长大的 AI 员工？"
+      "mission": "按产品线分类",
+      "question": "公开世界里，实际站着哪些产品线？每位员工归哪一类？"
     },
     {
       "id": "growth",
       "name": "成长",
       "mission": "进展与缺口",
-      "question": "每个员工此刻的状态是什么？缺的是哪一块，而不是有没有谈成一笔？"
+      "question": "每个员工此刻的状态是什么？缺的是哪一块？"
     },
     {
       "id": "intel",
       "name": "情报",
       "mission": "全球 AI 量化情报",
-      "question": "外面的变化，怎样对照我们这些员工的长大方式？"
+      "question": "外面的变化，怎样对照这些产品线的长大方式？"
+    }
+  ],
+  "families": [
+    {
+      "id": "decision-simulators",
+      "title": "决策模拟器",
+      "axis": "分县、区、镇与对照",
+      "climate": "works",
+      "note": "同一产品线，按地理单元分册。总控台不算又一个县，算新鲜度总览。描述为空的仓只登记在场，不编造县区职责。",
+      "members": [
+        { "id": "huicheng-simulator", "slot": "惠城区", "role": "区级产业风洞" },
+        { "id": "boluo-simulator", "slot": "博罗县", "role": "县级产业风洞" },
+        { "id": "boluo-internal", "slot": "博罗县", "role": "内部版" },
+        { "id": "huizhou-simulator", "slot": "惠州市", "role": "市级产业风洞" },
+        { "id": "huidong-simulator", "slot": "惠东县", "role": "县级沙盘" },
+        { "id": "huiyang-simulator", "slot": "惠阳区", "role": "区级沙盘" },
+        { "id": "longmen-simulator", "slot": "龙门县", "role": "县级沙盘" },
+        { "id": "zhongkai-simulator", "slot": "仲恺高新区", "role": "单文件版" },
+        { "id": "newzk-simulator", "slot": "仲恺高新区", "role": "云实验室版" },
+        { "id": "dayawan-industrial-sandbox", "slot": "大亚湾", "role": "产业沙盒" },
+        { "id": "lilin-decision-simulator", "slot": "沥林镇", "role": "镇域沙盘" },
+        { "id": "hainan-simulator", "slot": "海南对照", "role": "战略影响力风洞" },
+        { "id": "huizhou-radar", "slot": "八区总控", "role": "决策模拟器新鲜度总控台" },
+        { "id": "huang-simulator", "slot": "未写职责", "role": "有仓、描述为空" },
+        { "id": "shanhai-sandbox", "slot": "未写职责", "role": "有仓、描述为空" }
+      ]
+    },
+    {
+      "id": "math-versions",
+      "title": "数学分版本",
+      "axis": "按教材册次",
+      "climate": "life",
+      "note": "只放已经公开的册次。没有八年级仓库，就不造八年级格子。",
+      "members": [
+        { "id": "grade7-math-visualized", "slot": "七年级上册", "role": "人教版交互可视化" }
+      ]
+    },
+    {
+      "id": "enterprise-ai",
+      "title": "企业 AI 融合",
+      "axis": "分企业",
+      "climate": "growth",
+      "note": "只放有公开仓库的企业。宇泰仓库自己写着概念演示与合成数据。没有别的企业仓，就不进台。",
+      "members": [
+        { "id": "yutai-demo", "slot": "宇泰", "role": "概念演示 · 合成数据" }
+      ]
+    },
+    {
+      "id": "life-companions",
+      "title": "生活与兴趣工具",
+      "axis": "有公开作品才进",
+      "climate": "life",
+      "note": "摄影、运动、自然若没有公开仓库，就不在工作台留空框。",
+      "members": [
+        { "id": "life-simulator", "slot": "人生预演", "role": "人生选择模拟" },
+        { "id": "parent-vent-observatory", "slot": "亲子辅导", "role": "家长语录大屏" },
+        { "id": "nosurvey-lab", "slot": "科研方法", "role": "研究生科研助手" }
+      ]
+    },
+    {
+      "id": "workbench",
+      "title": "工作台自身",
+      "axis": "名册所在",
+      "climate": "works",
+      "note": "观测工作台与个人主页。不是客户交付产品线。",
+      "members": [
+        { "id": "ling-studio", "slot": "本工作台", "role": "名册与观测中心" },
+        { "id": "zhanglingshare", "slot": "个人主页", "role": "Profile 仓库" }
+      ]
     }
   ],
   "life_frames": [
@@ -39,68 +108,50 @@
       "id": "family-work",
       "title": "家长与教材",
       "works": ["parent-vent-observatory", "grade7-math-visualized"],
-      "caption": "架子上只有这两位公开员工。家长语录写的是辅导作业，初一数学写的是教材可视化。都不是家庭事实，也不拿来当岗位绩效。"
+      "caption": "只放已经公开的两位。不另开摄影、运动、自然空框。"
     },
     {
       "id": "interest",
       "title": "兴趣与研究玩具",
       "works": ["life-simulator", "nosurvey-lab"],
-      "caption": "人生模拟器没有「岗位说明书」之外的交付指标。科研助手的描述写着开源免费。免费是声明，不是一次观察到的零次使用。"
-    },
-    {
-      "id": "photo",
-      "title": "摄影",
-      "works": [],
-      "caption": "空框。现有公开工作台首页用过这个词。这里没有找到对应的公开作品。空白不是零次出门。"
-    },
-    {
-      "id": "sport",
-      "title": "运动",
-      "works": [],
-      "caption": "空框。没有公开作品，就不画次数。"
-    },
-    {
-      "id": "nature",
-      "title": "自然",
-      "works": [],
-      "caption": "空框。没有公开作品，就不画次数。"
+      "caption": "人生模拟器与科研助手。有仓才进。"
     }
   ],
   "life_frame_source": {
     "url": "https://zhanglingshare.github.io/ling-studio/",
     "retrieved_at": "2026-12-02",
-    "quote": "摄影、运动、自然、亲子与创造灵感。",
+    "quote": "有公开作品才进生活气候。不存在的题材不留空框。",
     "grade": "B",
-    "note": "这是现有站点首页的句子，不是日记，也不是本工作室新造的人设。亲子不单列成空框，因为已经有两件相关公开作品；那两件放在「家长与教材」。"
+    "note": "空框会被人当成待办。没有仓库就不进工作台。"
   },
   "firewall": [
     {
       "id": "grade7-math-visualized",
-      "reason": "描述是人教版初一数学可视化。兴趣与教材员工不进入岗位考核板，也不把星标当成业绩。"
+      "reason": "数学分版本。教材可视化不进入决策模拟器岗位考核板。"
     },
     {
       "id": "parent-vent-observatory",
-      "reason": "描述是家长辅导作业的语录大屏。家庭与兴趣员工不进入岗位考核板。"
+      "reason": "生活与兴趣工具。亲子语录不进入岗位考核板。"
     },
     {
       "id": "life-simulator",
-      "reason": "描述是人生选择预演。归入兴趣伙伴，不按岗位缺口去催它长大。"
+      "reason": "生活与兴趣工具。人生预演不按岗位缺口催熟。"
     },
     {
       "id": "nosurvey-lab",
-      "reason": "描述写明开源免费、浏览器本地运行。在出现相反材料之前，不把它放进岗位考核板。"
+      "reason": "生活与兴趣工具。科研助手不进入岗位考核板。"
     }
   ],
   "quarantine": [
     {
       "id": "yutai-demo",
-      "reason": "仓库描述写明「概念演示站（合成数据）」。这是一位隔离试用的概念员工：算他干的活，不是生产部署，没有接入任何内部系统。"
+      "reason": "企业 AI 融合 · 宇泰。仓库描述写明概念演示与合成数据。算凌哥干的活，不是生产部署。"
     }
   ],
   "reference": [
     {
       "id": "ling-studio",
-      "reason": "这是本仓库自身——名册与工坊所在的工作台。覆盖前的旧站见 tag pre-possibility-studio。"
+      "reason": "工作台自身。覆盖前的旧站见 tag pre-possibility-studio。"
     }
   ],
   "profile": [
@@ -127,11 +178,11 @@
   "name_only_shelf": [
     {
       "id": "huang-simulator",
-      "reason": "描述字段为空。仓库名里有 simulator，名字不是职责说明书。员工在场，但职责空白。"
+      "reason": "决策模拟器产品线里的仓。描述字段为空。在场，不编造县区职责。"
     },
     {
       "id": "shanhai-sandbox",
-      "reason": "描述字段为空。仓库名里有 sandbox。员工在场，职责空白，不编造它在做什么。"
+      "reason": "决策模拟器产品线里的仓。描述字段为空。在场，不编造县区职责。"
     }
   ],
   "display_labels": {
@@ -152,13 +203,15 @@
     "dayawan-industrial-sandbox": "大亚湾沙盒",
     "lilin-decision-simulator": "沥林沙盘",
     "hainan-simulator": "海南对照风洞",
+    "huang-simulator": "huang",
+    "shanhai-sandbox": "shanhai",
     "yutai-demo": "宇泰 · 概念演示",
     "ling-studio": "本工作台仓库",
     "zhanglingshare": "个人主页仓库"
   },
-  "display_label_basis": "编辑短题，便于上墙。不是仓库字段。描述全文在事实栏。每位员工独立长大。",
+  "display_label_basis": "编辑短题，便于上墙。不是仓库字段。产品线分类见 families。",
   "diagnosis_subject": "huicheng-simulator",
-  "ledger_note": "这是 AI 员工的状态板，不是销售漏斗。没有跟进状态，没有客户。有来源的格子写事实；没有来源的格子保持空白，不写成 0。兴趣伙伴和宇泰隔离区不拿来填岗位缺口。每位员工单独看，不做总产能分。",
+  "ledger_note": "状态板只列决策模拟器产品线里已写职责的员工。未写职责的仓留在名册，不填板。企业 AI、数学、生活工具各有自己的产品线，不混进县区板。不谈钱。",
   "phrase_watch": {
     "phrase": "单文件离线，双击即开",
     "grade": "A",
@@ -169,26 +222,26 @@
       "id": "not-grown",
       "title": "做出来了，为什么还没长大",
       "grade": "C",
-      "summary": "惠城产业风洞已经是公开、可打开、MIT 许可的 AI 员工。成长气候里，职责之外的生产落地仍是空白。情报气候里，GitHub 上由代理写出第一稿的拉取请求从 3 月的 17% 增到 9 月的多于 40%。三件事放在一条轨迹上，是为了看见：做出来不再等于已经长大。这不是因果证明。",
+      "summary": "惠城是决策模拟器产品线里的一位区级员工。成长气候里生产落地仍是空白。情报气候里代理第一稿在变多。三件事放在一条轨迹上，不是因果证明。",
       "stops": [
         {
           "climate": "works",
           "work": "huicheng-simulator",
-          "title": "员工在场",
-          "text": "先看作品气候：仓库、描述、推送时间、星标、Pages。星标若是 0，那是测到的公开星标，不是「这位员工没价值」。"
+          "title": "产品线在场",
+          "text": "先看作品气候：惠城归在决策模拟器 · 惠城区。仓库、描述、推送时间、Pages 都来自 GitHub。"
         },
         {
           "climate": "growth",
           "work": "huicheng-simulator",
           "doc": "diagnosis",
           "title": "缺口板",
-          "text": "同一位员工进入成长气候。状态板上，生产落地没有公开材料，所以是空白。进展诊断从这里展开。"
+          "text": "同一位员工进入成长气候。状态板上，生产落地没有公开材料，所以是空白。"
         },
         {
           "climate": "intel",
           "work": "huicheng-simulator",
           "title": "外面的对照",
-          "text": "去情报气候。只看这一份带来源的个案：可检出的代理第一稿在变多。它不提到张凌，也不能替惠城填上生产落地的空格。"
+          "text": "去情报气候。只看带来源的个案。它不替惠城填上生产落地的空格。"
         }
       ]
     },
@@ -196,25 +249,25 @@
       "id": "never-score",
       "title": "可以永不考核",
       "grade": "C",
-      "summary": "初一数学和家长语录可以一直不当岗位员工，工作室仍然该好好放着它们。轨迹走到成长气候时，它们停在考核板外面。",
+      "summary": "数学分版本与生活工具可以一直不当决策模拟器岗位。工作室仍然该好好放着它们。",
       "stops": [
         {
           "climate": "life",
           "work": "grade7-math-visualized",
-          "title": "教材可视化",
-          "text": "生活气候里，它挂在「家长与教材」。星标可以在作品气候里被看见，但不会被加进岗位缺口。"
+          "title": "数学分版本",
+          "text": "生活气候里，它挂在数学分版本 · 七年级上册。没有八年级仓，就不造八年级。"
         },
         {
           "climate": "life",
           "work": "parent-vent-observatory",
-          "title": "家长语录",
-          "text": "另一位挂在同一面墙上。描述写的是辅导作业的语录，不是一门岗位。"
+          "title": "亲子工具",
+          "text": "另一位挂在生活与兴趣工具。描述写的是辅导作业的语录，不是一门县区岗位。"
         },
         {
           "climate": "growth",
           "work": "grade7-math-visualized",
           "title": "考核板拒绝收下",
-          "text": "成长气候把它们放在板外，让你看见「没有被当岗位催熟」。这不是开始催熟。"
+          "text": "成长气候的县区板不收它们。这不是开始催熟。"
         }
       ]
     },
@@ -222,40 +275,40 @@
       "id": "quarantine",
       "title": "宇泰不是生产员工",
       "grade": "A",
-      "summary": "宇泰仓库的描述自己写着概念演示和合成数据。轨迹从作品气候走到成长气候，停在隔离签上，不进入生产落地表。",
+      "summary": "企业 AI 融合产品线目前只有宇泰这一家公开仓。仓库自己写着概念演示和合成数据。",
       "stops": [
         {
           "climate": "works",
           "work": "yutai-demo",
-          "title": "概念演示",
-          "text": "看描述、主题标签和可见性。合成数据三个字是仓库自己写的。"
+          "title": "企业线 · 宇泰",
+          "text": "看产品线分类、描述、主题标签。合成数据三个字是仓库自己写的。"
         },
         {
           "climate": "growth",
           "work": "yutai-demo",
-          "title": "隔离签",
-          "text": "成长气候里它在状态板外侧。没有生产系统，没有内部接口。"
+          "title": "概念演示",
+          "text": "成长气候里它在企业线。没有生产系统，没有内部接口。"
         }
       ]
     },
     {
       "id": "silence",
-      "title": "仓库安静的时候",
+      "title": "GitHub 自己交代的变动",
       "grade": "A",
-      "summary": "变化曲线可以没有点，员工仍然在场。没有上一份 SHA 可比较，就不是「今天成长为零」。",
+      "summary": "变化演示读的是 GitHub 公开 PushEvent 与仓库 pushed_at。工作室快照差分另算。没有假年轮。",
       "stops": [
         {
           "climate": "works",
           "work": null,
           "doc": "silence",
-          "title": "有轴，没有变化点",
-          "text": "看作品气候的时间刻度和变化曲线。刻度来自 pushed_at。曲线来自前后快照的差异。两套数据不要合成一个分数。"
+          "title": "公开推送事件",
+          "text": "打开变化场景。柱子来自 GitHub 公开事件 API。窗口受保留期限制，不等于全部历史。"
         },
         {
           "climate": "life",
           "work": null,
-          "title": "空框也还在",
-          "text": "即使代码仓库没有新的 SHA，生活气候里的空框依然空着。安静的 GitHub 填不满摄影、运动和自然。"
+          "title": "不造空题材",
+          "text": "生活气候只放有仓的作品。摄影、运动、自然没有公开仓，就不进工作台。"
         }
       ]
     },
@@ -263,19 +316,19 @@
       "id": "public-private",
       "title": "写着内部，仓库却公开",
       "grade": "A",
-      "summary": "博罗内部版的描述写「私有研发」，GitHub 的 visibility 是 public。两句都展示，不裁判哪句更符合作者的意愿，但公开网页不能再被当成私有边界。",
+      "summary": "博罗内部版与公开版同属决策模拟器 · 博罗县。描述写「私有研发」，visibility 是 public。两句都展示。",
       "stops": [
         {
           "climate": "works",
           "work": "boluo-internal",
-          "title": "两句并列",
-          "text": "描述字段与 visibility 字段来自同一次 API 检索。冲突本身是事实。"
+          "title": "同县两版本",
+          "text": "产品线按县归类：公开版与内部版并排。冲突本身是事实。"
         },
         {
           "climate": "growth",
           "work": "boluo-internal",
           "title": "冲突不是生产证明",
-          "text": "它在状态板上，因为描述存在。生产落地格仍然空白。「内部」两个字没有变成已部署。"
+          "text": "它在状态板上，因为描述存在。生产落地格仍然空白。"
         }
       ]
     }

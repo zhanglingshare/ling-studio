@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { StudioData } from "./types";
 import { plateLabel } from "./format";
+import { familyColor, familyMeta } from "./palette";
 
 interface ChangeDemoProps {
   data: StudioData;
@@ -10,12 +11,9 @@ interface ChangeDemoProps {
 }
 
 export function ChangeDemo({ data, selected, onSelect, onPlayed }: ChangeDemoProps) {
-  const rings = data.workshop.demo_rings;
-  const days = useMemo(
-    () => [...new Set([...rings.code.map((item) => item.day), ...rings.pages.map((item) => item.day)])].sort(),
-    [rings],
-  );
-  const [cursor, setCursor] = useState(-1);
+  const activity = data.activity;
+  const days = activity.push_by_day;
+  const [cursor, setCursor] = useState(99);
   const [playing, setPlaying] = useState(false);
   const timer = useRef<number | null>(null);
 
@@ -38,28 +36,45 @@ export function ChangeDemo({ data, selected, onSelect, onPlayed }: ChangeDemoPro
     };
   }, [playing, days.length]);
 
-  const revealed = cursor < 0 ? [] : days.slice(0, cursor + 1);
-  const activeDay = cursor < 0 ? null : days[cursor];
-  const codeMap = new Map(rings.code.map((item) => [item.day, item]));
-  const pageMap = new Map(rings.pages.map((item) => [item.day, item]));
-  const max = Math.max(
-    1,
-    ...rings.code.map((item) => item.count),
-    ...rings.pages.map((item) => item.count),
+  const familyOf = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const family of data.world.families) {
+      for (const member of family.members) map.set(member.id, family.title);
+    }
+    return map;
+  }, [data.world.families]);
+
+  const stacks = useMemo(
+    () =>
+      days.map((bucket) => {
+        const counts = new Map<string, number>();
+        for (const event of activity.push_events) {
+          if (event.day !== bucket.day) continue;
+          const id = familyMeta(data, event.repo)?.family.id ?? "other";
+          counts.set(id, (counts.get(id) ?? 0) + 1);
+        }
+        return [...counts.entries()];
+      }),
+    [activity.push_events, data, days],
   );
-  const width = Math.max(720, days.length * 96 + 80);
-  const activeWorks = new Set([
-    ...(activeDay ? codeMap.get(activeDay)?.works ?? [] : []),
-    ...(activeDay ? pageMap.get(activeDay)?.works ?? [] : []),
-  ]);
+
+  const activeDay = cursor < 0 ? null : days[cursor]?.day ?? null;
+  const activeBucket = cursor < 0 ? null : days[cursor];
+  const max = Math.max(1, ...days.map((item) => item.count));
+  const dayEvents = activeDay
+    ? activity.push_events.filter((item) => item.day === activeDay).slice(0, 6)
+    : [];
 
   return (
-    <section className="scene-panel change-demo" aria-label="变化演示">
+    <section className="scene-panel change-demo" aria-label="GitHub 变化">
       <header className="field-head">
-        <p className="eyebrow">单独一幕</p>
-        <h2>变化怎么长出来</h2>
-        <p>不一次摊开所有日子。按播放，年轮一圈圈出现。这是演示层，盖着章；真实 `changes.json` 仍可能是空的。</p>
-        <p className="stamp">{rings.stamp}</p>
+        <p className="eyebrow">GitHub 自己交代</p>
+        <h2>公开推送怎么落下来</h2>
+        <p>
+          柱子来自 GitHub 公开 PushEvent，不是演示年轮。{activity.note} 检索于{" "}
+          {activity.retrieved_at.replace("T", " ").replace("+00:00", " UTC")}。
+        </p>
+        <p className="stamp">来源 · {activity.source}</p>
       </header>
       <div className="change-controls">
         <button
@@ -70,12 +85,12 @@ export function ChangeDemo({ data, selected, onSelect, onPlayed }: ChangeDemoPro
               setPlaying(false);
               return;
             }
-            if (cursor >= days.length - 1) setCursor(-1);
+            setCursor(-1);
             onPlayed();
             setPlaying(true);
           }}
         >
-          {playing ? "暂停" : cursor >= days.length - 1 ? "再播一次" : "播放变化"}
+          {playing ? "暂停" : "播放变化"}
         </button>
         <button
           type="button"
@@ -87,57 +102,57 @@ export function ChangeDemo({ data, selected, onSelect, onPlayed }: ChangeDemoPro
           回到起点
         </button>
         <p>
-          {activeDay ? `正落到 ${activeDay}` : "还没有落下任何一天"} · 已显现 {revealed.length} / {days.length} 天
+          {playing && activeDay
+            ? `正落到 ${activeDay}`
+            : playing
+              ? "从第一天开始"
+              : "窗口里的推送都在"}{" "}
+          · {days.length} 天 · {activity.push_events.length} 条公开推送
         </p>
       </div>
-      <div className="figure-scroll">
-        <svg className="change-stage" viewBox={`0 0 ${width} 260`} role="img" aria-label="可播放的演示年轮">
-          <line x1="48" y1="24" x2="48" y2="180" />
-          <line x1="48" y1="180" x2={width - 20} y2="180" />
-          <text x="56" y="22" fontSize={12}>
-            事件条数 · 演示
-          </text>
-          {days.map((day, index) => {
+      <div className="viz stem-chart" role="img" aria-label="GitHub 公开推送按日，按产品线分色">
+        <div className="stems">
+          {days.map((bucket, index) => {
             const shown = index <= cursor;
-            const code = codeMap.get(day);
-            const page = pageMap.get(day);
-            const x = 70 + index * ((width - 100) / Math.max(days.length - 1, 1));
-            const yCode = code ? 180 - (code.count / max) * 130 : 180;
-            const yPage = page ? 180 - (page.count / max) * 130 : 180;
+            const height = shown ? (bucket.count / max) * 168 : 0;
             return (
-              <g key={day} className={`change-day ${shown ? "is-on" : ""} ${day === activeDay ? "is-now" : ""}`}>
-                {code ? (
-                  <rect
-                    className="ring-code rise"
-                    x={x - 14}
-                    y={shown ? yCode : 180}
-                    width={12}
-                    height={shown ? 180 - yCode : 0}
-                    onClick={() => code.works[0] && onSelect(code.works[0])}
-                  />
-                ) : null}
-                {page ? (
-                  <rect
-                    className="ring-page rise"
-                    x={x + 2}
-                    y={shown ? yPage : 180}
-                    width={12}
-                    height={shown ? 180 - yPage : 0}
-                    onClick={() => page.works[0] && onSelect(page.works[0])}
-                  />
-                ) : null}
-                <text x={x} y={204} textAnchor="middle" fontSize={11}>
-                  {day.slice(5)}
-                </text>
-              </g>
+              <div key={bucket.day} className={`stem-col ${bucket.day === activeDay ? "is-now" : ""}`}>
+                <strong>{shown ? bucket.count : ""}</strong>
+                <button
+                  type="button"
+                  className="stem"
+                  style={{ height }}
+                  onClick={() => bucket.works[0] && onSelect(bucket.works[0])}
+                  aria-label={`${bucket.day} ${bucket.count} 条推送`}
+                >
+                  {(stacks[index] ?? []).map(([id, count]) => (
+                    <i
+                      key={id}
+                      style={{
+                        flex: count,
+                        background: familyColor[id] ?? "#6e6256",
+                      }}
+                    />
+                  ))}
+                </button>
+                <span>{bucket.day.slice(5)}</span>
+              </div>
             );
           })}
-        </svg>
+        </div>
+        <ul className="stem-legend">
+          {data.world.families.map((family) => (
+            <li key={family.id}>
+              <i style={{ background: familyColor[family.id] }} />
+              {family.title}
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="change-cast" aria-live="polite">
-        <h3>{activeDay ? `${activeDay} 动到的员工` : "等待播放"}</h3>
+        <h3>{activeDay ? `${activeDay} 动到的仓库` : "等待播放"}</h3>
         <div className="plate-row">
-          {[...activeWorks].map((name) => {
+          {(activeBucket?.works ?? []).map((name) => {
             const repo = data.snapshot.repos.find((item) => item.name === name);
             if (!repo) return null;
             const label = plateLabel(repo, data.world.display_labels, data.world.display_label_basis).text;
@@ -150,13 +165,45 @@ export function ChangeDemo({ data, selected, onSelect, onPlayed }: ChangeDemoPro
                 onClick={() => onSelect(name)}
               >
                 <strong>{label}</strong>
-                <small>{name}</small>
+                <small>
+                  {familyOf.get(name) ?? "未分类"} · {name}
+                </small>
               </button>
             );
           })}
-          {activeDay && activeWorks.size === 0 ? <p>这一天演示层没有挂上具体员工。</p> : null}
         </div>
+        {dayEvents.length ? (
+          <ol className="push-log">
+            {dayEvents.map((item) => (
+              <li key={item.event_id}>
+                <button type="button" className="text-button" onClick={() => onSelect(item.repo)}>
+                  {item.at.slice(11, 19)} · {item.repo}
+                </button>
+                <span>
+                  {familyOf.get(item.repo) ?? "未分类"} · {item.size} commit
+                  {item.commit_messages[0] ? ` · ${item.commit_messages[0]}` : ""}
+                </span>
+              </li>
+            ))}
+          </ol>
+        ) : null}
       </div>
+      <aside className="pushed-aside">
+        <h3>各仓最近 pushed_at</h3>
+        <p>这是仓库字段，不是事件流。和上面的公开事件窗口可以不一致。</p>
+        <ul>
+          {activity.repo_pushed_at.slice(0, 8).map((item) => (
+            <li key={item.repo}>
+              <button type="button" className="text-button" onClick={() => onSelect(item.repo)}>
+                {item.repo}
+              </button>
+              <span>
+                {item.pushed_at.replace("T", " ").slice(0, 16)} UTC · {familyOf.get(item.repo) ?? "未分类"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </section>
   );
 }

@@ -120,6 +120,21 @@ export interface Trail {
   stops: TrailStop[];
 }
 
+export interface FamilyMember {
+  id: string;
+  slot: string;
+  role: string;
+}
+
+export interface Family {
+  id: string;
+  title: string;
+  axis: string;
+  climate: Climate;
+  note: string;
+  members: FamilyMember[];
+}
+
 export interface World {
   schema: string;
   studio: string;
@@ -131,6 +146,7 @@ export interface World {
     note: string;
   };
   climates: { id: Climate; name: string; mission: string; question: string }[];
+  families: Family[];
   life_frames: { id: string; title: string; works: string[]; caption: string }[];
   life_frame_source: {
     url: string;
@@ -151,6 +167,33 @@ export interface World {
   ledger_note: string;
   phrase_watch: { phrase: string; grade: Grade; note: string };
   trails: Trail[];
+}
+
+export interface GithubActivity {
+  schema: string;
+  source: string;
+  owner: string;
+  retrieved_at: string;
+  note: string;
+  grade: Grade;
+  push_events: {
+    at: string;
+    day: string;
+    repo: string;
+    full_repo: string;
+    size: number;
+    ref: string | null;
+    head: string | null;
+    commit_messages: string[];
+    event_id: string;
+  }[];
+  push_by_day: { day: string; count: number; works: string[] }[];
+  repo_pushed_at: {
+    repo: string;
+    pushed_at: string;
+    updated_at: string;
+    description: string;
+  }[];
 }
 
 export interface IntelPoint {
@@ -332,6 +375,7 @@ export interface StudioData {
   changes: { schema: string; note: string; events: ChangeEvent[] };
   scans: { schema: string; note: string; scans: Scan[] };
   world: World;
+  activity: GithubActivity;
   intel: IntelCase;
   diagnosis: Diagnosis;
   access: AccessDoc;

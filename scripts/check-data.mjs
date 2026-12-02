@@ -16,6 +16,7 @@ const intel = read("intel-case.json");
 const diagnosis = read("diagnosis.json");
 const access = read("access.json");
 const workshop = read("workshop.json");
+const activity = read("github-activity.json");
 
 const failures = [];
 const fail = (message) => failures.push(message);
@@ -40,6 +41,25 @@ for (const [list, ids] of Object.entries(lists)) {
 }
 for (const name of repoNames) {
   if (!seen.has(name)) fail(`snapshot repo is unclassified and would be invisible: ${name}`);
+}
+
+const familySeen = new Map();
+for (const family of world.families ?? []) {
+  if (!family.members?.length) fail(`family ${family.id} has no members`);
+  for (const member of family.members) {
+    if (!repoNames.has(member.id)) fail(`family ${family.id} names a missing repo: ${member.id}`);
+    if (familySeen.has(member.id)) fail(`${member.id} is in two families`);
+    familySeen.set(member.id, family.id);
+  }
+}
+for (const name of repoNames) {
+  if (!familySeen.has(name)) fail(`snapshot repo is not in a product family: ${name}`);
+}
+if (!Array.isArray(activity.push_events) || activity.push_events.length < 1) {
+  fail("github activity has no public push events");
+}
+for (const event of activity.push_events) {
+  if (event.repo && !repoNames.has(event.repo)) fail(`push event names unknown repo ${event.repo}`);
 }
 
 if (lists.quarantine.length !== 1 || lists.quarantine[0] !== "yutai-demo") {
