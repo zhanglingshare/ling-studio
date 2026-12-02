@@ -1,10 +1,12 @@
 export type Climate = "life" | "works" | "growth" | "intel";
 export type StudioView = "studio" | "sources" | "access";
 export type DocId = "none" | "diagnosis" | "silence";
+export type Scene = "roster" | "staff" | "change" | "workshop" | "growth" | "life" | "intel";
 export type Grade = "A" | "B" | "C" | "D";
 
 export interface StudioHash {
   climate: Climate;
+  scene: Scene;
   work: string | null;
   trail: string | null;
   stop: number;

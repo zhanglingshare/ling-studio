@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { DemoRail, demoDestination } from "./DemoRail";
 import { Field } from "./Field";
 import { formatBeijing } from "./format";
-import { parseHash, serializeHash } from "./hash";
+import { climateForScene, parseHash, sceneForClimate, serializeHash } from "./hash";
 import { loadStudio } from "./load";
 import { Reading } from "./Reading";
-import type { Climate, Seen, StudioData, StudioHash } from "./types";
+import type { Climate, Scene, Seen, StudioData, StudioHash } from "./types";
 
-const seenKey = "possibility-studio-seen-v1";
+const seenKey = "possibility-studio-seen-v2";
 
 const emptySeen: Seen = {
   climates: [],
@@ -35,6 +35,12 @@ function loadSeen(): Seen {
   }
 }
 
+function showReading(state: StudioHash): boolean {
+  if (state.view !== "studio") return true;
+  if (state.doc === "diagnosis") return true;
+  return state.scene === "staff" || state.scene === "intel" || state.scene === "growth";
+}
+
 export function App() {
   const [data, setData] = useState<StudioData | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -42,9 +48,11 @@ export function App() {
   const [seen, setSeen] = useState<Seen>(() => loadSeen());
 
   useEffect(() => {
-    loadStudio().then(setData).catch((reason: unknown) => {
-      setError(reason instanceof Error ? reason.message : "数据没有读到");
-    });
+    loadStudio()
+      .then(setData)
+      .catch((reason: unknown) => {
+        setError(reason instanceof Error ? reason.message : "数据没有读到");
+      });
   }, []);
 
   useEffect(() => {
@@ -91,13 +99,28 @@ export function App() {
       const map: Record<string, Climate> = { "1": "life", "2": "works", "3": "growth", "4": "intel" };
       const climate = map[event.key];
       if (!climate) return;
-      setState((current) => ({ ...current, climate, view: "studio" }));
+      setState((current) => ({
+        ...current,
+        climate,
+        scene: sceneForClimate(climate),
+        view: "studio",
+        doc: "none",
+      }));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   const patch = (partial: Partial<StudioHash>) => setState((current) => ({ ...current, ...partial }));
+
+  const goScene = (scene: Scene) => {
+    patch({
+      scene,
+      climate: climateForScene(scene),
+      view: "studio",
+      doc: scene === "change" && state.doc === "silence" ? "silence" : "none",
+    });
+  };
 
   if (error) {
     return (
@@ -118,8 +141,10 @@ export function App() {
   }
 
   const climate = data.world.climates.find((item) => item.id === state.climate);
+  const reading = showReading(state);
+
   return (
-    <div className="app" data-climate={state.climate}>
+    <div className="app" data-climate={state.climate} data-scene={state.scene}>
       <a className="skip" href="#reading">
         跳到阅读席
       </a>
@@ -137,13 +162,22 @@ export function App() {
         }
         onReset={() => {
           setSeen(emptySeen);
-          patch({ demo: 1, view: "studio", trail: null, work: null, doc: "none", stop: 0, climate: "works" });
+          patch({
+            demo: 1,
+            view: "studio",
+            trail: null,
+            work: null,
+            doc: "none",
+            stop: 0,
+            climate: "works",
+            scene: "roster",
+          });
         }}
       />
       <div className="desk">
         <header className="top">
           <div className="brand">
-            <span className="seal" aria-hidden="true">
+            <span className="seal breathe" aria-hidden="true">
               可
             </span>
             <div>
@@ -151,7 +185,7 @@ export function App() {
               <h1>可能性工作室</h1>
             </div>
           </div>
-          <p className="top-line">同一间屋子，四种气候。每位项目是一位慢慢长大的 AI 员工。交代进展、状态和缺口。空白不是零。</p>
+          <p className="top-line">一幕只做一件事。员工独立长大。变化要播放才显现。空白不是零。不谈钱。</p>
           <nav>
             <button type="button" aria-pressed={state.view === "studio"} onClick={() => patch({ view: "studio" })}>
               工作室
@@ -174,7 +208,14 @@ export function App() {
                   type="button"
                   role="tab"
                   aria-selected={state.climate === item.id}
-                  onClick={() => patch({ climate: item.id, view: "studio" })}
+                  onClick={() =>
+                    patch({
+                      climate: item.id,
+                      scene: sceneForClimate(item.id),
+                      view: "studio",
+                      doc: "none",
+                    })
+                  }
                 >
                   <small>0{index + 1}</small>
                   {item.name}
@@ -183,7 +224,7 @@ export function App() {
               ))}
             </div>
             <p className="climate-question">{climate?.question}</p>
-            <div className={`stage ${state.doc === "diagnosis" ? "doc-open" : ""}`}>
+            <div className={`stage ${reading ? "" : "stage-solo"} ${state.doc === "diagnosis" ? "doc-open" : ""}`}>
               <Field
                 data={data}
                 state={state}
@@ -191,17 +232,21 @@ export function App() {
                   patch({
                     work: name,
                     view: "studio",
+                    scene: "staff",
+                    climate: "works",
                     doc: state.doc === "diagnosis" && name !== data.diagnosis.subject ? "none" : state.doc,
                   })
                 }
                 onTrail={(id) => {
                   const trail = data.world.trails.find((item) => item.id === id);
                   const stop = trail?.stops[0];
+                  const climate = stop?.climate ?? state.climate;
                   patch({
                     trail: id,
                     stop: 0,
                     view: "studio",
-                    climate: stop?.climate ?? state.climate,
+                    climate,
+                    scene: stop?.doc === "diagnosis" ? "growth" : sceneForClimate(climate),
                     work: stop?.work ?? null,
                     doc: stop?.doc ?? "none",
                   });
@@ -214,42 +259,52 @@ export function App() {
                   patch({
                     stop: next,
                     climate: stop.climate,
+                    scene: stop.doc === "diagnosis" ? "growth" : sceneForClimate(stop.climate),
                     work: stop.work,
                     doc: stop.doc ?? "none",
                     view: "studio",
                   });
                 }}
                 onSilenceOpen={() => setSeen((current) => ({ ...current, silenceOpen: true }))}
-                onClimate={(climate) => patch({ climate, view: "studio" })}
+                onClimate={(climate) =>
+                  patch({ climate, scene: sceneForClimate(climate), view: "studio", doc: "none" })
+                }
+                onScene={goScene}
+                onChangePlayed={() => setSeen((current) => ({ ...current, silenceOpen: true }))}
               />
-              <div id="reading">
-                <Reading
-                  data={data}
-                  state={state}
-                  onOpenDiagnosis={() =>
-                    patch({
-                      doc: "diagnosis",
-                      climate: "growth",
-                      work: data.diagnosis.subject,
-                      view: "studio",
-                    })
-                  }
-                  onDiagnosisEnd={() => setSeen((current) => ({ ...current, diagnosisEnd: true }))}
-                  onIntelChecked={() => setSeen((current) => ({ ...current, intelOpen: true }))}
-                  onCloseDiagnosis={() => patch({ doc: "none" })}
-                />
-              </div>
+              {reading ? (
+                <div id="reading" className="enter">
+                  <Reading
+                    data={data}
+                    state={state}
+                    onOpenDiagnosis={() =>
+                      patch({
+                        doc: "diagnosis",
+                        climate: "growth",
+                        scene: "growth",
+                        work: data.diagnosis.subject,
+                        view: "studio",
+                      })
+                    }
+                    onDiagnosisEnd={() => setSeen((current) => ({ ...current, diagnosisEnd: true }))}
+                    onIntelChecked={() => setSeen((current) => ({ ...current, intelOpen: true }))}
+                    onCloseDiagnosis={() => patch({ doc: "none", scene: "staff" })}
+                  />
+                </div>
+              ) : null}
             </div>
           </>
         ) : (
-          <div id="reading" className="stage single">
+          <div id="reading" className="stage single enter">
             <Reading
               data={data}
               state={state}
-              onOpenDiagnosis={() => patch({ doc: "diagnosis", view: "studio", climate: "growth" })}
+              onOpenDiagnosis={() =>
+                patch({ doc: "diagnosis", view: "studio", climate: "growth", scene: "growth" })
+              }
               onDiagnosisEnd={() => setSeen((current) => ({ ...current, diagnosisEnd: true }))}
               onIntelChecked={() => setSeen((current) => ({ ...current, intelOpen: true }))}
-              onCloseDiagnosis={() => patch({ doc: "none", view: "studio" })}
+              onCloseDiagnosis={() => patch({ doc: "none", view: "studio", scene: "roster" })}
             />
           </div>
         )}

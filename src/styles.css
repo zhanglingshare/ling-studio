@@ -60,7 +60,7 @@ a { color: inherit; }
 .rail ol { list-style: none; padding: 0; margin: 16px 0; }
 .rail li { border-top: 1px solid #3c332b; padding: 10px 0; }
 .rail li.is-current { background: #2a221c; margin: 0 -18px; padding: 10px 18px; }
-.step-title, .text-button, .top nav button, .lenses button, .trail-chip, .plate, .ledger-row, .trail-now button, .reading button, .quarantine-slip button {
+.step-title, .text-button, .top nav button, .lenses button, .trail-chip, .plate, .ledger-row, .trail-now button, .reading button, .quarantine-slip button, .scene-chip, .scene-exits button, .change-controls button {
   border: 0;
   background: transparent;
   color: inherit;
@@ -461,6 +461,93 @@ blockquote { margin: 0 0 12px; padding-left: 12px; border-left: 3px solid var(--
   .census-dot span { display: block; }
 }
 
+.stage-solo { grid-template-columns: 1fr; }
+.scene-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.scene-chip {
+  border: 1px solid color-mix(in srgb, var(--field-ink) 28%, transparent);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  color: var(--ink);
+  padding: 8px 10px;
+  min-width: 72px;
+  transition: transform 180ms ease, background 180ms ease, outline 180ms ease;
+}
+.scene-chip strong { display: block; font-family: var(--serif); }
+.scene-chip span { display: block; font-size: 11px; color: var(--muted); }
+.scene-chip[aria-pressed="true"] {
+  outline: 2px solid var(--seal);
+  transform: translateY(-2px);
+}
+.scene-stage { min-height: 58vh; }
+.scene-hint { font-size: 14px; }
+.scene-exits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.scene-exits button, .change-controls button, .play-btn {
+  border: 1px solid currentColor;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.scene-exits button:hover, .change-controls button:hover, .play-btn:hover {
+  transform: translateY(-1px);
+}
+.change-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+.play-btn {
+  background: var(--ink);
+  color: var(--paper);
+}
+.change-day { opacity: 0.18; transition: opacity 280ms ease; }
+.change-day.is-on { opacity: 1; }
+.change-day.is-now .ring-code,
+.change-day.is-now .ring-page {
+  filter: drop-shadow(0 0 0.4rem color-mix(in srgb, var(--seal) 55%, transparent));
+}
+.rise { transition: height 500ms ease, y 500ms ease; }
+.change-cast { margin-top: 8px; }
+.pulse { animation: pulse-in 700ms ease; }
+.enter { animation: scene-in 420ms ease both; }
+.breathe { animation: breathe 3.6s ease-in-out infinite; }
+.plate.is-selected, .plate[aria-pressed="true"] { outline: 2px solid var(--seal); }
+
+@keyframes scene-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse-in {
+  0% { transform: scale(0.92); opacity: 0.2; }
+  60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes breathe {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  50% { transform: rotate(-8deg) scale(1.06); }
+}
+
+.app[data-climate] .field {
+  transition: background-color 380ms ease, color 380ms ease, border-color 380ms ease;
+}
+.state-graph .hit circle {
+  transition: r 180ms ease, fill 180ms ease, opacity 280ms ease;
+}
+.trail-paths path {
+  transition: stroke-width 220ms ease, stroke-dasharray 220ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; }
+  .enter, .pulse, .breathe, .rise { animation: none !important; transition: none !important; }
 }
