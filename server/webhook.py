@@ -129,6 +129,9 @@ def handler(event, context):
         return {"statusCode": 500, "body": json.dumps({"ok": False, "error": str(e)[:120]})}
 
 
+main_handler = handler  # 兼容部分平台的入口命名
+
+
 if __name__ == "__main__":
     if not SECRET:
         print("!! 没有 WEBHOOK_SECRET，拒绝启动（半开状态比不开更危险）")

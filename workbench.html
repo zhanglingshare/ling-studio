@@ -135,7 +135,19 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .sphereinfo .n b{color:var(--ink);font-size:13px}
 
 /* 员工条 */
-.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.roster{margin-top:18px}
+.rrow{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);
+ border-radius:10px;background:rgba(24,42,68,.55);min-width:0}
+.rrow>div:nth-child(2){min-width:0;flex:1}
+.rrow .rk{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+ font-size:14px;font-weight:700;flex:none;border:1px solid currentColor}
+.rrow .rn{font-size:14px;color:var(--ink);font-weight:600;white-space:nowrap}
+.rrow .rs{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.55;overflow-wrap:anywhere}
+.rrow .rv{margin-left:auto;font-size:10px;letter-spacing:1.6px;padding:3px 9px;border-radius:4px;
+ border:1px solid currentColor;text-transform:uppercase;flex:none}
+.receipt{margin-top:14px;padding:14px 16px;border-left:2px solid var(--blue);
+ background:rgba(73,165,255,.05);border-radius:0 8px 8px 0;font-size:12px;color:var(--sub);line-height:1.7}
+.roster{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .wk{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:rgba(18,32,52,.5);
  display:flex;gap:10px;align-items:flex-start}
 .av{width:28px;height:28px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;
@@ -201,7 +213,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
  .evgrid{grid-template-columns:1fr;gap:9px}
  .ev{padding:12px 13px}
  .ev h4{font-size:12.5px}
- .roster{grid-template-columns:1fr 1fr;gap:8px}
+ .roster{grid-template-columns:1fr;gap:8px}
  .wk{padding:10px 11px;gap:8px}
  .wk .nm{font-size:11.5px}
  .wk .st{font-size:9.5px}
@@ -321,10 +333,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
           </div>
 
           <div class="roster">
-            <div class="wk"><div class="av">侦</div><div class="info"><div class="nm">项目侦察员</div><div class="st"><i on></i>已跑 · 172 分支</div></div></div>
-            <div class="wk"><div class="av">析</div><div class="info"><div class="nm">项目分析师</div><div class="st"><i wait></i>待命 · 无新变化</div></div></div>
-            <div class="wk"><div class="av">检</div><div class="info"><div class="nm">质量检查员</div><div class="st"><i></i>未运行 · 今晚 15:00</div></div></div>
-            <div class="wk"><div class="av">略</div><div class="info"><div class="nm">战略研究员</div><div class="st"><i></i>未运行 · 需人工触发</div></div></div>
+            <div id="sAgents"><div class="wk"><div class="av">侦</div><div class="info"><div class="nm">项目侦察员</div><div class="st"><i></i>读 skills_run.json…</div></div></div></div>
           </div>
         </section>
 
@@ -349,6 +358,14 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
         </section>
 
         <!-- 待建 -->
+        <section class="sect" id="sec3">
+          <div class="eyebrow"><span class="no">03</span><span class="sep">/</span><span class="en">AI EMPLOYEES</span></div>
+          <h2>四个岗位，谁今天真的干了活?</h2>
+          <p class="lead">读 <code>skills_run.json</code> 的真实收据。没跑就是没跑，跳过的写明为什么跳过。</p>
+          <div id="sRoster" class="roster"></div>
+          <div id="sReceipt" class="receipt"></div>
+        </section>
+
         <section class="pending">
           <div class="eyebrow">NEXT / 待建</div>
           <div class="row">
@@ -357,7 +374,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
             <div class="pend"><div class="t">05 · 资源账本</div><div class="d">Token 与费用，没有就写未知</div></div>
             <div class="pend"><div class="t">06 · 证据档案</div><div class="d">events_archive 全量检索</div></div>
             <div class="pend"><div class="t">07 · 我的判断</div><div class="d">你拍板，结论留痕</div></div>
-            <div class="pend"><div class="t">03 · 员工工位</div><div class="d">办公室场景，状态绑真实任务</div></div>
+              <h2>四个岗位，谁今天真的干了活?</h2>
+              <p class="lead">读 <code>skills_run.json</code> 的真实收据。没跑就是没跑，跳过的写明为什么跳过。</p>
+              <div id="sRoster" class="roster"></div>
+              <div id="sReceipt" class="receipt"></div>
+            </div>
           </div>
         </section>
 
@@ -530,6 +551,49 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 
   fetch('discovery.json',{cache:'no-store'}).then(function(r){return r.json()})
     .then(draw).catch(function(){ draw(FALLBACK); });
+
+  // ---- 员工工位：只认 skills_run.json 的收据 ----
+  var ROSTER=[
+    {id:'project-sentinel', ch:'侦', nm:'项目侦察员', col:'#49a5ff'},
+    {id:'project-analyst',  ch:'析', nm:'项目分析师', col:'#64dcbb'},
+    {id:'project-qa',       ch:'检', nm:'质量检查员', col:'#ffbe6d'},
+    {id:'project-strategist',ch:'略',nm:'战略研究员', col:'#8f7cf0'}
+  ];
+  function agents(D){
+    var roles=(D&&D.roles)||{}; var got=false;
+    var h='';
+    ROSTER.forEach(function(r){
+      var d=roles[r.id]||null;
+      var st=d?d.status:'no_receipt';
+      var map={observed:['#47d3a1','已跑'],judgment:['#47d3a1','已判断'],
+               skipped:['#ffbe6d','跳过'],failed:['#ff7a87','失败'],no_receipt:['#5b6b7d','无收据']};
+      var mm=map[st]||map.no_receipt;
+      var note='';
+      if(d){
+        if(st==='observed') note=(d.counts?d.counts.repos+' 仓库 · '+d.counts.branches+' 分支':'已读数据')+' · '+(d.skill_loaded?'SKILL 已装载':'SKILL 未装载');
+        else if(st==='judgment') note=(d.model||'模型')+' · 置信 '+(d.result&&d.result.confidence||'?')+' · 未经独立验收';
+        else if(st==='skipped') note=d.reason||'';
+        else if(st==='failed') note=(d.reason||'')+(d.model?' · '+d.model:'');
+      } else note='还没有 skills_run.json 收据 —— 这一栏不编造';
+      h+='<div class="rrow"><div class="rk" style="color:'+r.col+'">'+r.ch+'</div>'
+       +'<div><div class="rn">'+r.nm+'</div><div class="rs">'+note+'</div></div>'
+       +'<div class="rv" style="color:'+mm[0]+'">'+mm[1]+'</div></div>';
+    });
+    document.getElementById('sRoster').innerHTML=h;
+    var ag=document.getElementById('sAgents');
+    ag.innerHTML=h.replace(/class="rrow"/g,'class="wk"').replace(/rk/g,'av').replace(/rn/g,'nm').replace(/rs/g,'st');
+    var rc=document.getElementById('sReceipt');
+    if(D&&D.generated_at){
+      got=true;
+      rc.innerHTML='收据生成于 <b style="color:#ecf5ff">'+D.generated_at.replace('T',' ').slice(0,19)+' UTC</b>　·　'
+        +'范围：'+D.scope+'　·　本次变化 '+D.total_changed+' 条，进分析 '+D.analyzed_batch+' 条，延后 '+D.deferred+' 条。'
+        +'<br><span style="color:#8da1bd">分析师 / 质检员没有“跑过”，是因为这一轮没有符合公开范围的变化 —— 跳过是真实结果，不是掩饰。</span>';
+    } else {
+      rc.innerHTML='<b style="color:#ff7a87">读不到 skills_run.json</b>：这个文件由 run_skills.py 在 Actions 里生成。读不到就写读不到。';
+    }
+  }
+  fetch('skills_run.json',{cache:'no-store'}).then(function(r){return r.json()}).then(agents)
+    .catch(function(){ agents(null); });
 })();
 </script>
 </body>

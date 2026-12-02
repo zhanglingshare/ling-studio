@@ -70,6 +70,11 @@ def call_ark(system, user, tries=3):
                 with urllib.request.urlopen(req, timeout=90) as r:
                     d = json.loads(r.read())
                 text = (d.get("choices") or [{}])[0].get("message", {}).get("content", "") or ""
+                if not text.strip():
+                    # 200 但 content 为空（推理模型把 max_tokens 吃光）→ 视为失败，换下一个模型
+                    last = {"ok": False, "model": model, "code": 0,
+                            "error": "empty content (reasoning consumed max_tokens)"}
+                    break
                 return {"ok": True, "text": text, "model": d.get("model") or model,
                         "usage": d.get("usage") or {}}
             except urllib.error.HTTPError as e:

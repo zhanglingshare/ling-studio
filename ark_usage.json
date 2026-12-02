@@ -17,10 +17,15 @@
     }
   },
   "2026-12-01": {
-    "deepseek-v4-pro-ga-260813": {
-      "calls": 2,
-      "prompt_tokens": 2787,
-      "completion_tokens": 9577
+    "deepseek-v4-1-flash-261017": {
+      "calls": 1,
+      "prompt_tokens": 649,
+      "completion_tokens": 900
+    },
+    "deepseek-v4-flash-ga-260731": {
+      "calls": 1,
+      "prompt_tokens": 702,
+      "completion_tokens": 1508
     }
   }
 }

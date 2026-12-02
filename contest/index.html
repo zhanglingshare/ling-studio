@@ -77,6 +77,9 @@ h2 em{font-style:normal;color:var(--blue)}
 .tag{display:inline-block;font-size:9px;letter-spacing:1px;padding:2px 6px;border-radius:3px;
   border:1px solid currentColor;margin-right:6px;vertical-align:1px}
 .tag.f{color:var(--green)} .tag.i{color:var(--violet)}
+.payrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+.payrow>div{background:rgba(16,27,45,.6);border:1px solid var(--line);border-radius:7px;padding:9px 11px;font-size:11px;color:var(--ink)}
+.payrow .pk{display:block;font-size:9px;letter-spacing:1.2px;color:var(--dim);margin-bottom:4px}
 .mbox{border-left:2px solid var(--gold);background:rgba(255,190,109,.04);padding:11px 14px;border-radius:0 6px 6px 0;margin:12px 0}
 .mbox .k{font-size:9px;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
 .mbox p{font-size:12.5px;line-height:1.75;color:var(--sub)}
@@ -191,6 +194,8 @@ h2 em{font-style:normal;color:var(--blue)}
 .lcard .ln{font-size:9px;letter-spacing:1.6px;color:var(--cyan);margin-bottom:12px}
 .lcard h3{font-size:15.5px;line-height:1.5;font-weight:600;margin-bottom:10px}
 .lcard .hook{font-size:11.5px;line-height:1.75;color:var(--sub);flex:1}
+.lcard .why{font-size:11px;line-height:1.75;color:var(--sub);margin-top:11px;
+  padding-left:11px;border-left:2px solid rgba(108,224,241,.3)}
 .lcard .one{font-size:11.5px;line-height:1.7;color:var(--gold);margin-top:14px;padding-top:12px;
   border-top:1px solid var(--line2)}
 .lcard .money{font-size:10.5px;line-height:1.6;color:var(--dim);margin-top:10px}
@@ -247,6 +252,11 @@ h2 em{font-style:normal;color:var(--blue)}
       <div class="chainlab"><span>价值转化链 / VALUE CHAIN</span><span>红 = 断点在这</span></div>
       <div class="chain" id="chain"><svg id="chainSvg" viewBox="0 0 1000 78" preserveAspectRatio="none"></svg></div>
       <p class="chainhint">你的能力在<b>第 1 格</b>是满的，往后两格也站得住。<span id="chainNote"></span></p>
+      <p class="chainhint" style="margin-top:10px;color:#5b6b7d;font-size:11px">
+        往下不是四个并列栏目，是一条推导线：<b style="color:#6ce0f1">01 世界发生什么</b> →
+        <b style="color:#6ce0f1">02 我哪个东西对得上</b> → <b style="color:#6ce0f1">03 它断在哪</b> →
+        <b style="color:#6ce0f1">04 这周做什么</b>。05 是刹车：提醒你不必全都卖。
+      </p>
     </div>
   </div>
 
@@ -384,6 +394,10 @@ function renderIntel(D){
       '<small>'+esc(it.headline_unit)+'</small></div></div><div>'+
       '<h3>'+esc(it.title)+'</h3>'+
       '<ul class="facts">'+facts+'</ul>'+
+      '<div class="payrow"><div><span class="pk">谁在用</span>'+esc(it.payment_structure.user)+'</div>'+
+        '<div><span class="pk">谁付钱</span>'+esc(it.payment_structure.payer)+'</div>'+
+        '<div><span class="pk">谁受益</span>'+esc(it.payment_structure.beneficiary)+'</div>'+
+        '<div><span class="pk">价格锚</span><b style="color:#ffbe6d">'+esc(it.payment_structure.price_anchor)+'</b></div></div>'+
       '<div class="mbox"><div class="k">机制 / 它到底靠什么成立</div><p>'+esc(it.mechanism)+'</p></div>'+
       '<div class="meaning"><div class="k">对凌哥意味着什么</div><p>'+esc(it.meaning)+'</p></div>'+
       '<div class="srcline">'+src+'</div>'+
@@ -496,6 +510,7 @@ function renderLife(L){
     return '<div class="lcard"><div class="ln">'+esc(it.no)+' / 不卖</div>'+
       '<h3>'+esc(it.name)+'</h3>'+
       '<div class="hook">'+esc(it.hook)+'</div>'+
+      '<div class="why">为什么值得：'+esc(it.why)+'</div>'+
       '<div class="one">今天就做：'+esc(it.one_step)+'</div>'+
       '<div class="money">'+esc(it.money)+'</div></div>';
   }).join('');
