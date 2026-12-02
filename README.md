@@ -21,9 +21,9 @@ npm run dev
 发布到 GitHub Pages：
 
 ```bash
-GITHUB_PAGES=1 npm run build
+npm run pages:publish
 ```
 
-`push` 到 `main` 会触发 `.github/workflows/pages.yml`。
+当前仓库的 GitHub Pages 仍从 `main` 根目录读取。因此发布结果会写进根目录的 `index.html`、`assets/`、`data/`（开发入口备份为 `index.vite.html`）。`docs/` 同步一份，便于以后改成 /docs 源。`push` 到 `main` 也会跑 `.github/workflows/pages.yml`；若仓库尚未改成 Actions 发布源，以根目录静态文件为准。
 
 数据在 `public/data/`。GitHub 公开事实由 `python3 scripts/collect_github.py` 更新。模型接口不是必需的。

@@ -1,0 +1,135 @@
+{
+  "schema": "possibility-studio.workshop.v1",
+  "mode": "demo",
+  "stamp": "演示，不是本次公开采集的事实",
+  "principle": "工坊名册可以先点亮。会话丝带只在有登记时连接工具与交付。公开 push 与页面变化仍是唯一年轮；本文件里的年轮点是演示，用来跑通界面。",
+  "agents": [
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "role": "中文草稿与改写",
+      "grade": "B",
+      "note": "作者自述在用。演示名册不包含真实调用次数。"
+    },
+    {
+      "id": "gpt",
+      "name": "GPT",
+      "role": "方案与长文推敲",
+      "grade": "B",
+      "note": "作者自述在用。演示名册不包含真实调用次数。"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "role": "仓库内编码与改页",
+      "grade": "B",
+      "note": "作者自述在用。本工作室本身也可在 Cursor 里改，但不读取私有会话。"
+    },
+    {
+      "id": "workbuddy",
+      "name": "Workbuddy",
+      "role": "任务协作与会话编排",
+      "grade": "B",
+      "note": "作者自述在用。未导出日志前，不画真实会话量。"
+    },
+    {
+      "id": "volcengine",
+      "name": "火山引擎",
+      "role": "模型与推理通道",
+      "grade": "B",
+      "note": "作者自述在用。未接用量 API，成本轴留空。"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "demo-huicheng-copy",
+      "stamp": "演示",
+      "at": "2026-11-28T10:20:00+08:00",
+      "agents": ["cursor", "doubao"],
+      "work": "huicheng-simulator",
+      "title": "惠城产业风洞：说明文案与「钱去哪了」页核对",
+      "landed": {
+        "kind": "pages",
+        "summary": "演示：假设 Pages 内容指纹变化"
+      },
+      "grade": "C",
+      "note": "演示会话。用来跑通「工具 → 交付叶」丝带。不是导出的真实日志。"
+    },
+    {
+      "id": "demo-grade7-fix",
+      "stamp": "演示",
+      "at": "2026-11-19T16:05:00+08:00",
+      "agents": ["gpt", "cursor"],
+      "work": "grade7-math-visualized",
+      "title": "初一数学可视化：交互节次整理",
+      "landed": {
+        "kind": "code",
+        "summary": "演示：假设默认分支有推送"
+      },
+      "grade": "C",
+      "note": "演示。兴趣作品可有制作附注，仍不进入收款链。"
+    },
+    {
+      "id": "demo-yutai-matrix",
+      "stamp": "演示",
+      "at": "2026-11-20T09:40:00+08:00",
+      "agents": ["workbuddy", "volcengine", "doubao"],
+      "work": "yutai-demo",
+      "title": "宇泰概念演示：能力矩阵导航草稿",
+      "landed": {
+        "kind": "pages",
+        "summary": "演示：假设概念站页面更新"
+      },
+      "grade": "C",
+      "note": "演示。宇泰算活，不是订单；工坊再忙也不生成收款格。"
+    },
+    {
+      "id": "demo-boluo-sandbox",
+      "stamp": "演示",
+      "at": "2026-12-01T21:10:00+08:00",
+      "agents": ["cursor", "gpt", "volcengine"],
+      "work": "boluo-simulator",
+      "title": "博罗县风洞：离线单文件结构调整",
+      "landed": {
+        "kind": "code",
+        "summary": "演示：假设代码推送"
+      },
+      "grade": "C",
+      "note": "演示。模型系统作品上的制作附注，不等于生产部署。"
+    },
+    {
+      "id": "demo-unlanded",
+      "stamp": "演示",
+      "at": "2026-12-02T08:00:00+08:00",
+      "agents": ["workbuddy", "gpt"],
+      "work": null,
+      "title": "选题讨论：还没落到公开仓库",
+      "landed": {
+        "kind": "none",
+        "summary": "演示：会话未落到公开 SHA 或页面"
+      },
+      "grade": "C",
+      "note": "演示。工坊里可以有未落地的会话；树上不因此假装长了一圈。"
+    }
+  ],
+  "demo_rings": {
+    "stamp": "演示，与真实 changes.json 分开。真实变化事件目前仍可能是空的。",
+    "code": [
+      { "day": "2026-10-28", "count": 2, "works": ["life-simulator", "nosurvey-lab"] },
+      { "day": "2026-11-19", "count": 5, "works": ["grade7-math-visualized", "huicheng-simulator", "boluo-simulator", "huidong-simulator", "longmen-simulator"] },
+      { "day": "2026-12-01", "count": 1, "works": ["boluo-simulator"] },
+      { "day": "2026-12-02", "count": 6, "works": ["huicheng-simulator", "huizhou-simulator", "zhongkai-simulator", "newzk-simulator", "dayawan-industrial-sandbox", "ling-studio"] }
+    ],
+    "pages": [
+      { "day": "2026-11-19", "count": 1, "works": ["grade7-math-visualized"] },
+      { "day": "2026-11-20", "count": 1, "works": ["yutai-demo"] },
+      { "day": "2026-11-28", "count": 2, "works": ["huicheng-simulator", "parent-vent-observatory"] }
+    ]
+  },
+  "usage_axis": {
+    "title": "各工具调用量",
+    "unit": "次",
+    "points": [],
+    "caption": "演示环境未接入豆包、GPT、火山等用量 API。轴在，曲线不在。不是 0 次。"
+  }
+}

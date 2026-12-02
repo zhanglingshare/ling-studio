@@ -4,11 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 43123",
-    "build": "tsc --noEmit && vite build",
+    "dev": "cp index.vite.html index.html && vite --host 127.0.0.1 --port 43123",
+    "build": "cp index.vite.html index.html && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 43123",
     "collect": "python3 scripts/collect_github.py",
-    "test": "python3 scripts/test_collect.py && node scripts/check-data.mjs"
+    "test": "python3 scripts/test_collect.py && node scripts/check-data.mjs",
+    "pages:publish": "cp index.vite.html index.html && GITHUB_PAGES=1 npm run build && cp dist/index.html index.html && rm -rf assets data docs && cp -r dist/assets assets && cp -r dist/data data && cp -r dist docs"
   },
   "dependencies": {
     "react": "^19.2.0",

@@ -1,0 +1,20 @@
+{
+  "schema": "possibility-studio.scans.v1",
+  "note": "每次扫描都追加一条日志。基线扫描和「没有变化」的扫描都不产生曲线上的点。",
+  "scans": [
+    {
+      "at": "2026-12-02T01:51:27+00:00",
+      "compared_to": null,
+      "kind": "baseline",
+      "repos_seen": 22,
+      "changes_recorded": 0,
+      "unchanged": [],
+      "incomparable": [],
+      "note": "第一次建立基线，没有上一份快照可比。不写变化事件，也不把变化数画成 0。",
+      "id": "2026-12-02T01:51:27+00:00",
+      "auth": "unauthenticated",
+      "sha_fetched": 7,
+      "sha_skipped": 15
+    }
+  ]
+}
