@@ -1,0 +1,91 @@
+{
+  "schema": "possibility-studio.access.v1",
+  "principle": "接上的写明接上了什么。没接上的保持未接入。禁止接入的写成禁止，而不是失败。模型接口不参与 GitHub 变化检测。",
+  "items": [
+    {
+      "id": "github-public",
+      "name": "GitHub 公开仓库",
+      "state": "已接入",
+      "group": "事实",
+      "detail": "只读 api.github.com 的用户与仓库列表。网页不携带令牌。无令牌时本地和评审环境仍可采集。检索时间、剩余额度、是否使用令牌，以 github-snapshot.json 为准。",
+      "if_model_down": "模型接口宕机不影响这一项。变化检测在采集脚本里完成。"
+    },
+    {
+      "id": "github-sha",
+      "name": "默认分支 SHA",
+      "state": "部分接入",
+      "group": "事实",
+      "detail": "有 Actions 令牌时逐个仓库读取。无令牌时只读焦点仓库，其余标记 skipped_to_save_rate_limit，并用 pushed_at 做比较。跳过不是 SHA 相同。"
+    },
+    {
+      "id": "pages-head",
+      "name": "网页 HTTP 状态",
+      "state": "抽样",
+      "group": "事实",
+      "detail": "只请求采集脚本白名单里的 URL，保存状态码与时间。没有请求过的页面写「未检查」，不写成打不开，也不写成在线。"
+    },
+    {
+      "id": "actions",
+      "name": "每天 15:00（北京时间）采集",
+      "state": "工作流已写入，尚未观察到本仓库的定时运行",
+      "group": "尚未发生",
+      "detail": ".github/workflows/collect.yml 使用 cron「0 7 * * *」，即北京时间 15:00，中国无夏令时。另有 workflow_dispatch 可手动触发。文件存在不等于已经跑成功。"
+    },
+    {
+      "id": "model",
+      "name": "模型 API",
+      "state": "未接入，也不需要",
+      "group": "故意不接",
+      "detail": "scripts/optional_model_pass.py 在没有 MODEL_API_KEY 时直接成功退出。即使环境里有密钥，当前脚本也不外呼、不打印密钥。仓库和网页都没有模型密钥。"
+    },
+    {
+      "id": "workshop",
+      "name": "多智能体工坊名册",
+      "state": "演示名册已接入；用量与真实会话未接入",
+      "group": "演示",
+      "detail": "workshop.json 点亮豆包、GPT、Cursor、Workbuddy、火山引擎等名册，并带演示会话丝带与演示双年轮。这是为了跑通界面。真实调用次数、账单、私有会话导出都还没有。GitHub 变化检测不依赖这些接口。"
+    },
+    {
+      "id": "payment",
+      "name": "付款、发票、银行、订单系统",
+      "state": "未接入",
+      "group": "空白",
+      "detail": "没有支付密钥，没有账本接口。变现气候里的收款格因此是空白，不是 0 元。"
+    },
+    {
+      "id": "crm",
+      "name": "客户与联系人",
+      "state": "不建",
+      "group": "故意不接",
+      "detail": "这不是客户关系管理。诊断不保存客户名，不设跟进状态。"
+    },
+    {
+      "id": "yutai-internal",
+      "name": "宇泰的设备、生产、内网与凭证",
+      "state": "禁止接入",
+      "group": "隔离",
+      "detail": "只保留公开仓库 yutai-demo 的元数据。描述中的合成数据不进入事实曲线，不当作订单或生产部署。"
+    },
+    {
+      "id": "private-repos",
+      "name": "私有仓库",
+      "state": "不扫描",
+      "group": "故意不接",
+      "detail": "公开列表之外的仓库不会出现。不出现不等于不存在，也不要把它加成 0 个私有项目。"
+    },
+    {
+      "id": "life-sensors",
+      "name": "摄影、运动、自然的私人记录",
+      "state": "未接入",
+      "group": "空白",
+      "detail": "生活气候里的空框就来自这里。不从兴趣作品反推出门次数。"
+    },
+    {
+      "id": "ling-studio-write",
+      "name": "写入 ling-studio 仓库或站点",
+      "state": "已按作者授权覆盖",
+      "group": "事实",
+      "detail": "本仓库就是 https://github.com/zhanglingshare/ling-studio 。Pages 在 https://zhanglingshare.github.io/ling-studio/ 。覆盖前的旧站保存在 git tag pre-possibility-studio。"
+    }
+  ]
+}

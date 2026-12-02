@@ -1,0 +1,44 @@
+# Draft workflow. It has not run in this repository yet.
+# 15:00 Asia/Shanghai is 07:00 UTC. China has no daylight-saving time.
+# GitHub change detection does not call a model. The model step cannot fail the job.
+
+name: collect-public-facts
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-public-facts
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Collect public GitHub facts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/collect_github.py
+
+      - name: Model pass does not block the scan
+        continue-on-error: true
+        env:
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+        run: python3 scripts/optional_model_pass.py
+
+      - name: Commit data files if the scan changed them
+        run: |
+          git diff --quiet -- public/data/github-snapshot.json public/data/changes.json public/data/scans.json && exit 0
+          git config user.name "possibility-studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/github-snapshot.json public/data/changes.json public/data/scans.json
+          git commit -m "chore: record public GitHub scan"
+          git push

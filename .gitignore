@@ -1,12 +1,10 @@
-__pycache__/
+node_modules
+dist
+.DS_Store
+__pycache__
 *.pyc
-patch_v02.py
-*.env
 .env
-*.env
-.env
-
-# webhook 运行时不入仓
-server/.env
-__pycache__/
-*.pyc
+.env.*
+.venv
+*.log
+.vite
