@@ -40,6 +40,10 @@ h1 em{font-style:normal;color:var(--red)}
 .chainwrap{margin-top:46px;position:relative}
 .chainlab{display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.4px;
   color:var(--dim);margin-bottom:8px;text-transform:uppercase}
+.funnelbox{position:relative;border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(180deg,rgba(16,27,45,.55),rgba(8,13,24,.2));overflow:hidden}
+#funnel{display:block;width:100%;height:330px}
+.clab-r{color:var(--dim);font-size:9px;letter-spacing:1.2px}
 .chain{position:relative;height:78px}
 .chain svg{width:100%;height:78px;display:block}
 .cnode{position:absolute;top:22px;transform:translateX(-50%);text-align:center}
@@ -91,6 +95,29 @@ h2 em{font-style:normal;color:var(--blue)}
 .srcline a:hover{color:var(--cyan);border-color:var(--cyan)}
 .evl{font-size:10px;color:var(--dim);margin-top:9px;letter-spacing:.3px}
 
+/* 情报地图 */
+.globe{margin-top:34px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:radial-gradient(700px 420px at 50% 50%,rgba(73,165,255,.06),transparent 70%),rgba(8,13,24,.5)}
+.gh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 22px 12px;
+  border-bottom:1px solid var(--line2)}
+.gh .k{font-size:9px;letter-spacing:2px;color:var(--cyan)}
+.gh-r{font-size:9px;color:var(--dim);letter-spacing:.8px}
+#globe{display:block;width:100%;height:330px}
+.gnote{padding:13px 22px 17px;font-size:11.5px;line-height:1.75;color:var(--muted);
+  border-top:1px solid var(--line2)}
+.gnote b{color:var(--gold)}
+
+/* 价格阶梯 */
+.pricemap{margin-top:40px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(16,27,45,.45),rgba(8,13,24,.15))}
+.pmh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  padding:16px 22px 12px;border-bottom:1px solid var(--line2)}
+.pmh .k{font-size:9px;letter-spacing:2px;color:var(--blue)}
+.pmh-r{font-size:9px;color:var(--dim);letter-spacing:.8px}
+#price{display:block;width:100%;height:250px}
+.pmnote{padding:14px 22px 18px;font-size:11.5px;line-height:1.75;color:var(--muted);border-top:1px solid var(--line2)}
+.pmnote b{color:var(--gold)}
+
 /* 矩阵 */
 .matrix{margin-top:34px;position:relative}
 .mx{position:relative;height:440px;border:1px solid var(--line);border-radius:10px;
@@ -121,6 +148,17 @@ h2 em{font-style:normal;color:var(--blue)}
 .find p+p{margin-top:9px}
 .find .u{color:var(--gold)}
 .find .c{font-size:11px;color:var(--dim);margin-top:12px;padding-top:11px;border-top:1px solid var(--line2)}
+
+/* 能力网络 */
+.netbox{position:relative;margin-top:26px;border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(180deg,rgba(16,27,45,.45),rgba(8,13,24,.15));overflow:hidden}
+#net{display:block;width:100%;height:660px}
+.nettip{position:absolute;display:none;max-width:250px;background:rgba(10,18,30,.97);
+  border:1px solid var(--line);border-radius:8px;padding:11px 13px;font-size:11.5px;
+  line-height:1.7;color:var(--sub);box-shadow:0 12px 40px rgba(0,0,0,.6);pointer-events:none;z-index:9}
+.netfind{margin-top:20px;border-left:2px solid var(--cyan);background:rgba(108,224,241,.05);
+  padding:13px 16px;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.8;color:var(--sub)}
+.netfind b{color:var(--ink)}
 
 /* 诊断链 */
 .diag{margin-top:34px}
@@ -187,6 +225,48 @@ h2 em{font-style:normal;color:var(--blue)}
 .exstop{margin-top:12px;font-size:11.5px;color:var(--gold);line-height:1.7}
 .exlimit{margin-top:12px;font-size:10.5px;color:var(--dim);line-height:1.7;font-style:normal}
 
+/* 情景模拟器 */
+.sim{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(16,27,45,.5),rgba(8,13,24,.2))}
+.simh{padding:18px 24px 14px;border-bottom:1px solid var(--line2)}
+.simh .k{font-size:9px;letter-spacing:2px;color:var(--violet);margin-bottom:7px}
+.simh h3{font-size:16px;font-weight:600;line-height:1.5}
+.simh h3 b{color:var(--cyan);font-size:19px;font-family:"Songti SC",Georgia,serif}
+.simb{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;padding:20px 24px}
+.simdots{display:flex;gap:8px;margin-bottom:18px}
+.simdot{flex:1;height:52px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(16,27,45,.6);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;transition:all .18s}
+.simdot .who{font-size:16px;opacity:.45}
+.simdot .lab{font-size:8.5px;letter-spacing:.6px;color:var(--dim)}
+.simdot.on{border-color:rgba(71,211,161,.5);background:rgba(71,211,161,.10);box-shadow:0 0 16px rgba(71,211,161,.18)}
+.simdot.on .who{opacity:1}
+.simdot.on .lab{color:var(--green)}
+.simleft input[type=range]{-webkit-appearance:none;width:100%;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,#49a5ff 0%,#49a5ff var(--pv,40%),rgba(158,190,232,.18) var(--pv,40%));
+  outline:none;cursor:pointer}
+.simdots{display:flex;gap:8px;margin-bottom:18px}
+.simdot{flex:1;height:52px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(16,27,45,.6);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;transition:all .18s}
+.simdot .who{font-size:16px;opacity:.45}
+.simdot .lab{font-size:8.5px;letter-spacing:.6px;color:var(--dim)}
+.simdot.on{border-color:rgba(71,211,161,.5);background:rgba(71,211,161,.10);box-shadow:0 0 16px rgba(71,211,161,.18)}
+.simdot.on .who{opacity:1}
+.simdot.on .lab{color:var(--green)}
+.simleft input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;
+  border-radius:50%;background:#6ce0f1;box-shadow:0 0 12px rgba(108,224,241,.7);cursor:grab}
+.simticks{display:flex;justify-content:space-between;margin-top:9px;font-size:9.5px;color:var(--dim)}
+.simnote{font-size:10.5px;color:var(--dim);margin-top:12px;line-height:1.6}
+.simright{display:flex;flex-direction:column;gap:9px}
+.simstat{display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:8px;border-bottom:1px solid var(--line2);font-size:11px;color:var(--muted)}
+.simstat b{font-size:17px;color:var(--ink);font-family:"Songti SC",Georgia,serif;letter-spacing:-.3px}
+.simverdict{padding:14px 24px 20px;font-size:12.5px;line-height:1.75;border-top:1px solid var(--line2)}
+.simverdict .v{display:flex;gap:10px;align-items:flex-start}
+.simverdict .badge{font-size:9px;letter-spacing:1.2px;padding:3px 8px;border-radius:4px;flex:none;margin-top:1px}
+.simverdict p{flex:1;color:var(--sub)}
+
 /* 热爱 */
 .life{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .lcard{border:1px solid var(--line);border-radius:10px;padding:22px 20px;background:rgba(16,27,45,.45);
@@ -249,10 +329,14 @@ h2 em{font-style:normal;color:var(--blue)}
     </p>
 
     <div class="chainwrap">
-      <div class="chainlab"><span>价值转化链 / VALUE CHAIN</span><span>红 = 断点在这</span></div>
-      <div class="chain" id="chain"><svg id="chainSvg" viewBox="0 0 1000 78" preserveAspectRatio="none"></svg></div>
-      <p class="chainhint">你的能力在<b>第 1 格</b>是满的，往后两格也站得住。<span id="chainNote"></span></p>
-      <p class="chainhint" style="margin-top:10px;color:#5b6b7d;font-size:11px">
+      <div class="chainlab"><div><span>价值转化断层 / WHERE THE CHAIN BREAKS</span></div>
+        <div class="clab-r">通过率 · 百分比是我方估算，非测量</div></div>
+      <div class="funnelbox">
+        <svg id="funnel" viewBox="0 0 1000 330" preserveAspectRatio="none"></svg>
+        <div class="fhole" id="fhole"></div>
+      </div>
+      <p class="chainhint">你把前 3 格做满了，第 4 格开始掉。到第 6 格「付费」是 <b>0</b> —— 不是没人买，是从没摆出来卖过。</p>
+      <p class="chainhint" style="margin-top:8px;color:#5b6b7d;font-size:11px">
         往下不是四个并列栏目，是一条推导线：<b style="color:#6ce0f1">01 世界发生什么</b> →
         <b style="color:#6ce0f1">02 我哪个东西对得上</b> → <b style="color:#6ce0f1">03 它断在哪</b> →
         <b style="color:#6ce0f1">04 这周做什么</b>。05 是刹车：提醒你不必全都卖。
@@ -265,7 +349,19 @@ h2 em{font-style:normal;color:var(--blue)}
     <div class="eyebrow"><span class="no">01</span><span>·</span><span>THE WORLD</span></div>
     <h2>先看三个人，<em>都比你更接近市场</em>。</h2>
     <p class="lead">这三条不是"AI 新闻"。它们各自回答一个和你直接有关的问题：能力值不值钱、成功率高不高、别人怎么收钱。</p>
+    <div class="globe">
+      <div class="gh"><div class="k">情报坐标 / 这三件事发生在哪，离你多远</div>
+        <div class="gh-r">等距柱状投影 · 点按真实经纬度放置</div></div>
+      <svg id="globe" viewBox="0 0 1000 330" preserveAspectRatio="none"></svg>
+      <div class="gnote">三个点都不在惠州。这不是说远方更好，是说：<b>你缺的那部分信息，本地没有</b>。</div>
+    </div>
     <div class="intel" id="intel"></div>
+    <div class="pricemap">
+      <div class="pmh"><div class="k">同一条能力，三种价钱 / 输出侧 · 百万 token</div>
+        <div class="pmh-r">2026-11 公开价目 · 含促销，随时会变</div></div>
+      <svg id="price" viewBox="0 0 1000 250" preserveAspectRatio="none"></svg>
+      <div class="pmnote">横轴是输出价格（对数刻度）。同样「生成一百万字」，最贵和最便宜差 <b>约 100 倍</b>。你花三个月练出来的那类能力，正落在最便宜的那一端。</div>
+    </div>
   </section>
 
   <!-- ============ 02 矩阵 ============ -->
@@ -298,6 +394,17 @@ h2 em{font-style:normal;color:var(--blue)}
     <div class="find" id="find"></div>
   </section>
 
+  <!-- ============ 02b 能力网络 ============ -->
+  <section class="sec" id="s2b">
+    <div class="eyebrow"><span class="no">02b</span><span>·</span><span>CAPABILITY FLOW</span></div>
+    <h2>同一条能力，<em>被几个作品共用</em>？</h2>
+    <p class="lead">左边是能力，右边是作品。一条线 = 这个作品用到了这条能力。线越密，说明你把力气押在同一条能力上；空着的那种能力，就是从来没被复用过。</p>
+    <div class="netbox"><svg id="net" viewBox="0 0 1000 660" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="nettip" id="nettip"></div>
+    </div>
+    <div class="netfind" id="netfind"></div>
+  </section>
+
   <!-- ============ 03 诊断 ============ -->
   <section class="sec" id="s3">
     <div class="eyebrow"><span class="no">03</span><span>·</span><span>THE BREAK</span></div>
@@ -318,6 +425,24 @@ h2 em{font-style:normal;color:var(--blue)}
     <h2>不要再多做一个功能。<em>去做这一件事</em>。</h2>
     <p class="lead">它是可证伪的：有明确的成功信号、失败信号和停止条件。成本接近零，因为它不需要你重新开发。</p>
     <div id="exp"></div>
+    <div class="sim" id="sim">
+      <div class="simh"><div class="k">情景模拟 / 拖一下，看看这条路值不值得走</div>
+        <h3>如果 5 个家长里有 <b id="simN">2</b> 个真的付了 39 元</h3></div>
+      <div class="simb">
+        <div class="simleft">
+          <div class="simdots" id="simDots"></div>
+          <input type="range" id="simRange" min="0" max="5" step="1" value="2">
+          <div class="simticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          <div class="simnote">拖动滑块 = 假设不同人数的真实付款结果（转账为证）</div>
+        </div>
+        <div class="simright">
+          <div class="simstat"><span>转化率</span><b id="simRate">40%</b></div>
+          <div class="simstat"><span>首月收入</span><b id="simMoney">¥78</b></div>
+          <div class="simstat"><span>年化</span><b id="simYear">¥936</b></div>
+        </div>
+      </div>
+      <div class="simverdict" id="simVerdict"></div>
+    </div>
   </section>
 
   <!-- ============ 05 热爱 ============ -->
@@ -352,31 +477,80 @@ var GROUPCOLOR={'区域决策':'#ff8f4d','教育':'#3fc7a8','工业':'#8f7cf0','
 var STEPS=['能力','需求','用户','感知','信任','付费','成交','交付','复购'];
 var STATES=['full','full','full','broken','broken','unknown','absent','partial','absent'];
 function drawChain(){
-  var svg=$('chainSvg'),W=1000,H=78;
-  var pts=STEPS.map(function(_,i){return {x:30+i*(940/(STEPS.length-1)),y:26}});
-  // 线
-  var path='M'+pts[0].x+' '+pts[0].y;
-  pts.slice(1).forEach(function(p,idx){
-    var prev=pts[idx],mx=(prev.x+p.x)/2;
-    path+=' C'+mx+' '+prev.y+','+mx+' '+p.y+','+p.x+' '+p.y;
+  var R=[100,74,60,21,7,0,0,0,0];
+  var NM=['能力','真实需求','目标用户','价值感知','信任','付费意愿','成交','交付','复购'];
+  var ST=['ok','ok','ok','brk','brk','zero','zero','zero','zero'];
+  var svg=$('funnel'),W=1000,H=330,PL=54,PR=54,PT=46,PB=54;
+  var iw=W-PL-PR, ih=H-PT-PB, n=R.length, cw=iw/n;
+  var y=function(v){return PT+ih-(v/100)*ih};
+  var x=function(i){return PL+cw*i+cw/2};
+
+  // 底格
+  for(var i=0;i<n;i++){
+    svg.innerHTML+= '<line x1="'+(PL+cw*i)+'" y1="'+PT+'" x2="'+(PL+cw*i)+'" y2="'+(PT+ih)+
+      '" stroke="rgba(158,190,232,.08)" stroke-width="1"/>';
+  }
+  // 网格 25/50/75/100
+  [0,25,50,75,100].forEach(function(g){
+    svg.innerHTML+= '<line x1="'+PL+'" y1="'+y(g)+'" x2="'+(W-PR)+'" y2="'+y(g)+
+      '" stroke="rgba(158,190,232,.06)" stroke-width="1"/>'+
+      '<text x="'+(PL-10)+'" y="'+(y(g)+3)+'" text-anchor="end" font-size="9" fill="#4a5a6d">'+g+'</text>';
   });
-  svg.innerHTML='<path d="'+path+'" stroke="rgba(158,190,232,.22)" stroke-width="1.6" fill="none"/>';
-  // 断点段变红
-  var segs=[[2,3],[3,4]];
-  segs.forEach(function(sg){
-    var a=pts[sg[0]],b=pts[sg[1]],mx=(a.x+b.x)/2;
-    var d='M'+a.x+' '+a.y+' C'+mx+' '+a.y+','+mx+' '+b.y+','+b.x+' '+b.y;
-    svg.innerHTML+= '<path d="'+d+'" stroke="#ff7a87" stroke-width="2" fill="none" opacity=".85"/>';
-  });
-  var box=$('chain');
-  STEPS.forEach(function(s,i){
-    var el=document.createElement('div');
-    el.className='cnode '+(STATES[i]==='broken'?'on':(STATES[i]==='unknown'||STATES[i]==='partial'?'warn':''));
-    el.style.left=(pts[i].x/10)+'%';
-    el.innerHTML='<i></i><span>'+s+'</span>';
-    box.appendChild(el);
-  });
-  $('chainNote').innerHTML=' 第 4 格「感知」和第 5 格「信任」是红的 —— 那才是你现在真正卡住的地方。';
+
+  // 面积：阶梯填充
+  var top='M'+x(0)+' '+y(R[0]);
+  for(var i=1;i<n;i++){
+    top+=' L'+x(i-1)+' '+y(R[i-1])+' L'+x(i)+' '+y(R[i-1])+' L'+x(i)+' '+y(R[i]);
+  }
+  var area=top+' L'+x(n-1)+' '+(PT+ih)+' L'+x(0)+' '+(PT+ih)+' Z';
+
+  // 渐变：前面蓝，断点后红
+  svg.innerHTML+='<defs>'+
+    '<linearGradient id="fg" x1="0" y1="0" x2="1" y2="0">'+
+      '<stop offset="0%" stop-color="#49a5ff" stop-opacity=".30"/>'+
+      '<stop offset="30%" stop-color="#49a5ff" stop-opacity=".18"/>'+
+      '<stop offset="34%" stop-color="#ff7a87" stop-opacity=".26"/>'+
+      '<stop offset="68%" stop-color="#ff7a87" stop-opacity=".12"/>'+
+      '<stop offset="100%" stop-color="#ff7a87" stop-opacity=".03"/>'+
+    '</linearGradient></defs>';
+  svg.innerHTML+='<path d="'+area+'" fill="url(#fg)"/>';
+
+  // 顶线分段
+  for(var i=1;i<n;i++){
+    var prev=(i-1);
+    var c=(ST[i]==='brk'||ST[prev]==='brk')?'#ff7a87':(ST[i]==='ok'?'#49a5ff':'#5b6b7d');
+    var wd=(ST[i]==='ok'&&ST[prev]==='ok')?2.4:1.6;
+    var d='M'+x(prev)+' '+y(R[prev])+' H'+x(i);
+    svg.innerHTML+='<path d="'+d+'" stroke="'+c+'" stroke-width="'+wd+'" fill="none" opacity="'+
+      (ST[i]==='zero'?'.6':'.95')+'"/>';
+  }
+
+  // 节点 + 数值
+  for(var i=0;i<n;i++){
+    var cc=ST[i]==='ok'?'#49a5ff':(ST[i]==='brk'?'#ff7a87':'#5b6b7d');
+    if(ST[i]==='brk'||ST[i]==='ok'){
+      svg.innerHTML+='<circle cx="'+x(i)+'" cy="'+y(R[i])+'" r="4.6" fill="'+cc+'" '+
+        'style="filter:drop-shadow(0 0 6px '+cc+'88)"/>';
+      svg.innerHTML+='<text x="'+x(i)+'" y="'+(y(R[i])-13)+'" text-anchor="middle" font-size="15" '+
+        'font-weight="600" fill="'+cc+'">'+R[i]+'<tspan font-size="9" fill="#5b6b7d">%</tspan></text>';
+    } else {
+      svg.innerHTML+='<circle cx="'+x(i)+'" cy="'+(PT+ih)+'" r="3" fill="#3a4657"/>';
+      svg.innerHTML+='<text x="'+x(i)+'" y="'+(PT+ih-11)+'" text-anchor="middle" font-size="11" '+
+        'fill="#3a4657">0</text>';
+    }
+    // 标签
+    svg.innerHTML+='<text x="'+x(i)+'" y="'+(PT+ih+22)+'" text-anchor="middle" font-size="10.5" '+
+      'fill="'+(ST[i]==='ok'?'#b7c6dd':(ST[i]==='brk'?'#ff7a87':'#4a5a6d'))+'" letter-spacing=".5">'+NM[i]+'</text>';
+    svg.innerHTML+='<text x="'+x(i)+'" y="'+(PT+ih+37)+'" text-anchor="middle" font-size="7.5" '+
+      'fill="#3f4d5f" letter-spacing="1">'+({ok:'有证据',brk:'断裂',zero:'缺失'}[ST[i]])+'</text>';
+  }
+
+  // 断裂竖线 + 标注
+  var bx=x(3)-cw/2;
+  svg.innerHTML+='<line x1="'+bx+'" y1="'+PT+'" x2="'+bx+'" y2="'+(PT+ih)+
+    '" stroke="#ff7a87" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8"/>';
+  svg.innerHTML+='<rect x="'+(bx+7)+'" y="'+(PT-4)+'" width="112" height="20" rx="3" fill="rgba(255,122,135,.14)"/>';
+  svg.innerHTML+='<text x="'+(bx+13)+'" y="'+(PT+10)+'" font-size="9.5" fill="#ff7a87" letter-spacing="1">断在这里 / BREAK</text>';
 }
 
 /* ================= 情报 ================= */
@@ -404,6 +578,98 @@ function renderIntel(D){
       '<div class="evl">证据等级 '+esc(it.evidence_level)+'</div>'+
       '</div></div>';
   }).join('');
+}
+
+/* ================= 情报地图 ================= */
+function drawGlobe(){
+  var svg=$('globe'); if(!svg)return;
+  var W=1000,H=330;
+  function px(lon){return (lon+180)/360*W}
+  function py(lat){return (64-lat)/76*H}
+  var h='';
+  // 经纬网格
+  for(var lon=-180;lon<=180;lon+=30){
+    h+='<line x1="'+px(lon)+'" y1="0" x2="'+px(lon)+'" y2="'+H+'" stroke="rgba(158,190,232,.055)"/>';
+  }
+  for(var lat=60;lat>=-30;lat-=30){
+    h+='<line x1="0" y1="'+py(lat)+'" x2="'+W+'" y2="'+py(lat)+'" stroke="rgba(158,190,232,.055)"/>';
+  }
+  // 赤道加亮
+  h+='<line x1="0" y1="'+py(0)+'" x2="'+W+'" y2="'+py(0)+'" stroke="rgba(108,224,241,.16)" stroke-width="1"/>';
+  // 经度标注
+  [-120,-60,0,60,120].forEach(function(l){
+    h+='<text x="'+px(l)+'" y="'+(H-8)+'" text-anchor="middle" font-size="7.5" fill="#33404f">'+
+      (l===0?'0°':Math.abs(l)+'°'+(l>0?'E':'W'))+'</text>';
+  });
+
+  var P=[
+    {n:'可汗学院 · Khanmigo', sub:'$4/月 · 家长付费', lat:37.4, lon:-122.1, c:'#ffbe6d'},
+    {n:'Pieter Levels', sub:'70 项目 / 4 个赚钱', lat:52.4, lon:4.9, c:'#47d3a1'},
+    {n:'模型价格战场', sub:'$0.50/百万 token', lat:1.3, lon:-51.0, c:'#ff7a87'},
+    {n:'你 · 惠州', sub:'24 仓库 / 0 收银台', lat:23.1, lon:114.4, c:'#6ce0f1'}
+  ];
+  var hz=P[3];
+  // 弧线：从三点汇向惠州
+  P.slice(0,3).forEach(function(p){
+    var x1=px(p.lon), y1=py(p.lat), x2=px(hz.lon), y2=py(hz.lat);
+    var cx=(x1+x2)/2, cy=Math.min(y1,y2)-70;
+    h+='<path d="M'+x1+' '+y1+' Q'+cx+' '+cy+','+x2+' '+y2+'" stroke="'+p.c+
+      '" stroke-width="1.2" fill="none" opacity=".35" stroke-dasharray="6 5"/>';
+    // 弧上流动点
+    h+='<circle r="2.2" fill="'+p.c+'" opacity=".8"><animateMotion dur="'+(4+Math.random()*2).toFixed(1)+
+      's" repeatCount="indefinite" path="M'+x1+' '+y1+' Q'+cx+' '+cy+','+x2+' '+y2+'"/></circle>';
+  });
+  // 点位
+  P.forEach(function(p,i){
+    var x=px(p.lon), y=py(p.lat);
+    var big=i===3;
+    h+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?22:15)+'" fill="'+p.c+'" opacity=".07"/>';
+    h+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?6.5:4.5)+'" fill="'+p.c+'" '+
+      'style="filter:drop-shadow(0 0 8px '+p.c+'aa)"/>';
+    h+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?13:9)+'" fill="none" stroke="'+p.c+'" stroke-width=".8" opacity=".4"/>';
+    var tx=x, ty=y+(big?30:-20);
+    if(p.lon<-100){tx=x-10;}
+    h+='<text x="'+tx+'" y="'+ty+'" text-anchor="middle" font-size="10" fill="'+
+      (big?'#ecf5ff':'#b7c6dd')+'" font-weight="'+(big?600:400)+'">'+p.n+'</text>';
+    h+='<text x="'+tx+'" y="'+(ty+13)+'" text-anchor="middle" font-size="8" fill="#5b6b7d">'+p.sub+'</text>';
+  });
+  svg.innerHTML=h;
+}
+
+/* ================= 价格阶梯 ================= */
+function drawPrice(){
+  var svg=$('price'); if(!svg)return;
+  var D=[
+    {n:'旗舰（GPT-6 Astra / Claude Fable 5.1）', v:50, was:50, c:'#ff7a87'},
+    {n:'同档已降价（2026-11 起）', v:40, was:50, c:'#ffbe6d'},
+    {n:'中段（GPT-6.1 Sol / Claude Sonnet 5.5）', v:10, was:10, c:'#49a5ff'},
+    {n:'最便宜（GPT-6 Luna）', v:0.5, was:0.5, c:'#47d3a1'}
+  ];
+  var L=250, R=180, PT=28, rowH=52, W=1000;
+  // 对数映射
+  var mn=Math.log10(0.3), mx=Math.log10(70);
+  function px(v){return L+(Math.log10(v)-mn)/(mx-mn)*(W-L-R)}
+  var h='';
+  // 轴
+  [0.5,1,5,10,50].forEach(function(t){
+    h+='<line x1="'+px(t)+'" y1="'+PT+'" x2="'+px(t)+'" y2="'+(PT+rowH*4-8)+
+      '" stroke="rgba(158,190,232,.07)"/>';
+    h+='<text x="'+px(t)+'" y="'+(PT+rowH*4+8)+'" text-anchor="middle" font-size="8.5" fill="#3f4d5f">$'+t+'</text>';
+  });
+  D.forEach(function(d,i){
+    var y=PT+rowH*i+14;
+    h+='<text x="26" y="'+(y+4)+'" font-size="10" fill="#8da1bd">'+d.n+'</text>';
+    h+='<rect x="'+L+'" y="'+(y-9)+'" width="'+(px(d.v)-L)+'" height="18" rx="3" fill="'+d.c+'" opacity=".18"/>';
+    h+='<rect x="'+L+'" y="'+(y-3)+'" width="'+(px(d.v)-L)+'" height="6" rx="2" fill="'+d.c+'" opacity=".85"/>';
+    var cost=(d.v*1000000/750000).toFixed(2);
+    h+='<text x="'+(px(d.v)+10)+'" y="'+(y-2)+'" font-size="11.5" font-weight="600" fill="'+d.c+'">$'+d.v+'</text>';
+    h+='<text x="'+(px(d.v)+10)+'" y="'+(y+10)+'" font-size="8" fill="#5b6b7d">100 万字 ≈ $'+cost+'</text>';
+  });
+  // 降价箭头
+  h+='<path d="M'+px(50)+' '+(PT+18)+' Q'+((px(50)+px(40))/2)+' '+(PT+50)+','+px(40)+' '+(PT+34)+
+    '" stroke="#ffbe6d" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>';
+  h+='<text x="'+((px(50)+px(40))/2)+'" y="'+(PT+62)+'" text-anchor="middle" font-size="8.5" fill="#ffbe6d">-20%</text>';
+  svg.innerHTML=h;
 }
 
 /* ================= 矩阵 ================= */
@@ -460,6 +726,97 @@ function renderMatrix(W){
     '<div class="c">'+esc(f.caveat)+'</div>';
 }
 
+/* ================= 能力网络 ================= */
+var CAPS=[
+  {id:'sim', name:'决策模拟', c:'#ff8f4d'},
+  {id:'math',name:'数学可视化', c:'#3fc7a8'},
+  {id:'net', name:'关系网络', c:'#6ce0f1'},
+  {id:'data',name:'数据分析', c:'#49a5ff'},
+  {id:'game',name:'游戏化', c:'#f2607d'},
+  {id:'intel',name:'情报聚合', c:'#d8b449'},
+  {id:'ai',  name:'AI 协同', c:'#8f7cf0'},
+  {id:'vis', name:'视觉 / 3D', c:'#b7c6dd'}
+];
+var PROJ=[
+  ['惠城','sim,data,net'],['惠阳','sim,data,net'],['惠东','sim,data,net'],['博罗','sim,data,net'],
+  ['龙门','sim,data,net'],['仲恺','sim,data,net'],['大亚湾','sim,data'],['沥林','sim,data'],
+  ['仲恺经济世界','sim,data,net,vis'],['海南','sim,data'],['惠州','sim,data'],
+  ['数学教室','math,game,vis'],['宇泰工业','sim,data,ai'],['人生模拟器','game,net'],
+  ['父子观测站','net,data'],['山海沙盘','game,vis'],['黄氏模拟器','game'],
+  ['惠州雷达','intel,data'],['决策风洞','sim,data,net'],['博罗内部版','intel,data,vis'],
+  ['惠城归档','intel'],['不问卷实验室','intel,data'],['个人主页','intel'],['本工作台','intel,ai,net']
+];
+function renderNet(){
+  var svg=$('net'),H=660,W=1000,LX=132,RX=838,PT=40,PB=30;
+  var pn=PROJ.length, gap=(H-PT-PB)/(pn-1);
+  var capPos={}, proPos={};
+  CAPS.forEach(function(c,i){
+    var y=PT+(H-PT-PB)*(i/(CAPS.length-1));
+    capPos[c.id]={x:LX,y:y,c:c.c,name:c.name};
+  });
+  PROJ.forEach(function(pr,i){
+    proPos[pr[0]]={x:RX,y:PT+gap*i,name:pr[0],caps:pr[1].split(',')};
+  });
+  var h='';
+  // 连线（先画，压在节点下）
+  PROJ.forEach(function(pr){
+    pr[1].split(',').forEach(function(cid){
+      var a=capPos[cid], b=proPos[pr[0]]; if(!a||!b)return;
+      var mx=(a.x+b.x)/2;
+      h+='<path d="M'+a.x+' '+a.y+' C'+mx+' '+a.y+','+mx+' '+b.y+','+b.x+' '+b.y+
+        '" stroke="'+a.c+'" stroke-width="1" fill="none" opacity=".22" data-k="'+cid+'|'+pr[0]+'"/>';
+    });
+  });
+  // 能力节点（左侧）
+  CAPS.forEach(function(c){
+    var p=capPos[c.id], cnt=PROJ.filter(function(x){return x[1].split(',').indexOf(c.id)>=0}).length;
+    var r=5+Math.min(14,cnt*0.85);
+    h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="'+c.c+'" opacity=".9" '+
+       'style="filter:drop-shadow(0 0 '+r+2+'px '+c.c+'66)" data-cap="'+c.id+'"/>';
+    h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(r+5)+'" fill="none" stroke="'+c.c+'" stroke-width=".8" opacity=".25"/>';
+    h+='<text x="'+(p.x-r-12)+'" y="'+(p.y+4)+'" text-anchor="end" font-size="11.5" fill="#b7c6dd">'+c.name+'</text>';
+    h+='<text x="'+(p.x-r-12)+'" y="'+(p.y+18)+'" text-anchor="end" font-size="9" fill="#5b6b7d">'+cnt+' 个作品</text>';
+  });
+  // 项目节点（右侧）
+  PROJ.forEach(function(pr){
+    var p=proPos[pr[0]];
+    h+='<circle cx="'+p.x+'" cy="'+p.y+'" r="3.2" fill="#8da1bd" opacity=".75" data-pro="'+pr[0]+'"/>';
+    h+='<text x="'+(p.x+11)+'" y="'+(p.y+3.5)+'" font-size="9.5" fill="#7f92a8">'+pr[0]+'</text>';
+  });
+  svg.innerHTML=h;
+
+  // hover 高亮
+  svg.querySelectorAll('[data-cap]').forEach(function(el){
+    el.onmouseenter=function(){
+      var cid=el.getAttribute('data-cap');
+      svg.querySelectorAll('path').forEach(function(pp){
+        var k=pp.getAttribute('data-k')||'';
+        pp.setAttribute('opacity', k.split('|')[0]===cid?'0.95':'0.06');
+        pp.setAttribute('stroke-width', k.split('|')[0]===cid?'1.8':'1');
+      });
+      var cnt=PROJ.filter(function(x){return x[1].split(',').indexOf(cid)>=0}).length;
+      var nm=CAPS.filter(function(c){return c.id===cid})[0].name;
+      var t=$('nettip');
+      t.innerHTML='<b style="color:#ecf5ff">'+nm+'</b>被 '+cnt+' 个作品用到。'+
+        '线越密，说明这类力气你反复在投。';
+      t.style.display='block'; t.style.left='50%'; t.style.top='14px';
+    };
+    el.onmouseleave=function(){
+      svg.querySelectorAll('path').forEach(function(pp){
+        pp.setAttribute('opacity','0.22'); pp.setAttribute('stroke-width','1');
+      });
+      $('nettip').style.display='none';
+    };
+  });
+
+  var simN=PROJ.filter(function(x){return x[1].indexOf('sim')>=0}).length;
+  var mathN=PROJ.filter(function(x){return x[1].indexOf('math')>=0}).length;
+  $('netfind').innerHTML='<b>读出来的东西：</b>「决策模拟」被 '+simN+' 个作品共用，'+
+    '「数学可视化」只有 '+mathN+' 个。你把一条最容易被替代的能力，复制到了 '+simN+
+    ' 个地方；把一条真正稀缺的能力，只放在一个地方。<br>'+
+    '<span style="color:#ffbe6d">这不是取舍问题，是分布问题——稀缺能力没有扩散，通用能力过度扩散。</span>';
+}
+
 /* ================= 诊断 ================= */
 function renderDiag(D){
   $('dsub').innerHTML='<b style="color:#ecf5ff">'+esc(D.subject.name)+'</b>　'+esc(D.subject.why_this_one)+
@@ -503,6 +860,32 @@ function renderExp(E){
     '</div></div>';
 }
 
+/* ================= 情景模拟器 ================= */
+function initSim(){
+  var R=$('simRange'); if(!R)return;
+  function upd(){
+    var n=+R.value;
+    R.style.setProperty('--pv',(n/5*100)+'%');
+    $('simN').textContent=n;
+    $('simRate').textContent=(n/5*100).toFixed(0)+'%';
+    $('simMoney').textContent='¥'+(n*39);
+    $('simYear').textContent='¥'+(n*39*12);
+    var v,cls;
+    if(n<=1){ cls='#ff7a87'; v=['推翻','5 人里 0–1 人付款，说明这条路现在走不通。停，不再投入开发，换下一个假设。'] }
+    else if(n<=3){ cls='#ffbe6d'; v=['待扩样','不算通过，也不算失败。值得再找 20 个人重跑一次，看比例会不会稳定。'] }
+    else { cls='#47d3a1'; v=['值得投','5 人里 4 个以上付款。别高兴太早——它只说明「这个人群有需求」，还没证明「能规模化」。下一步是做交付。'] }
+    var dh='';
+    for(var i=0;i<5;i++){
+      dh+='<div class="simdot'+(i<n?' on':'')+'"><div class="who">'+'👤'+
+        '</div><div class="lab">'+(i<n?'已付款':'未付款')+'</div></div>';
+    }
+    $('simDots').innerHTML=dh;
+    $('simVerdict').innerHTML='<div class="v"><span class="badge" style="color:'+cls+';border:1px solid '+cls+'">'+v[0]+
+      '</span><p>'+v[1]+'</p></div>';
+  }
+  R.oninput=upd; upd();
+}
+
 /* ================= 热爱 ================= */
 function renderLife(L){
   $('lifeStance').innerHTML=esc(L.stance);
@@ -542,7 +925,7 @@ Promise.all([
   load('data/intel.json'), load('data/works.json'),
   load('data/diagnosis.json'), load('data/life.json')
 ]).then(function(a){
-  renderIntel(a[0]); renderMatrix(a[1]); renderDiag(a[2]); renderExp(a[2].experiment); renderLife(a[3]); renderAudit();
+  drawGlobe(); renderIntel(a[0]); drawPrice(); renderMatrix(a[1]); renderNet(); renderDiag(a[2]); renderExp(a[2].experiment); initSim(); renderLife(a[3]); renderAudit();
 }).catch(function(e){
   $('intel').innerHTML='<div class="dcard"><div class="dt">读不到 data/*.json —— 本地直接双击打开会被浏览器拦住。'+
     '请用 <code style="color:#6ce0f1">python3 -m http.server</code> 起本地服务，或看线上版本。</div></div>';
