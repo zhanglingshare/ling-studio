@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import type { Climate, Repo, Scene, StudioData, StudioHash } from "./types";
-import { formatBeijing, plateLabel } from "./format";
+import { plateLabel } from "./format";
 import {
   CompareBars,
   EmptyIncomeFigure,
