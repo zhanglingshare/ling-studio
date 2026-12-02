@@ -1,37 +1,112 @@
 {
-  "generated_at": "2026-12-01T04:04:10+08:00",
+  "generated_at": "2026-12-02T12:11:26+08:00",
   "changed": [
+    {
+      "project_id": "huicheng",
+      "repo": "huicheng-simulator",
+      "path": null,
+      "prev_sha": "24cfa51",
+      "last_sha": "8daef0e",
+      "new_commits": [
+        {
+          "date": "12-02 07:28",
+          "sha": "8daef0e",
+          "msg": "数据更新：每周三档火山实验 9 条，豆包判断后保留 9 条（2026-12-02）"
+        }
+      ],
+      "first_run": false
+    },
+    {
+      "project_id": "boluo",
+      "repo": "boluo-simulator",
+      "path": null,
+      "prev_sha": "06f6e27",
+      "last_sha": "6d991e5",
+      "new_commits": [
+        {
+          "date": "12-02 07:45",
+          "sha": "6d991e5",
+          "msg": "信号更新 2026-12-02"
+        }
+      ],
+      "first_run": false
+    },
+    {
+      "project_id": "longmen",
+      "repo": "longmen-simulator",
+      "path": null,
+      "prev_sha": "3d80bd3",
+      "last_sha": "69a60e6",
+      "new_commits": [
+        {
+          "date": "12-02 07:21",
+          "sha": "69a60e6",
+          "msg": "每周三数据更新 2026-12-02：hot话题+life生活脉搏（近7天）"
+        }
+      ],
+      "first_run": false
+    },
+    {
+      "project_id": "zhongkai",
+      "repo": "zhongkai-simulator",
+      "path": null,
+      "prev_sha": "7e866e7",
+      "last_sha": "87c43e1",
+      "new_commits": [
+        {
+          "date": "12-02 07:21",
+          "sha": "87c43e1",
+          "msg": "每周三数据更新 2026-12-02：hot话题+life生活脉搏（近7天）"
+        }
+      ],
+      "first_run": false
+    },
+    {
+      "project_id": "newzk",
+      "repo": "newzk-simulator",
+      "path": null,
+      "prev_sha": "60a274f",
+      "last_sha": "eb4367b",
+      "new_commits": [
+        {
+          "date": "12-02 07:22",
+          "sha": "eb4367b",
+          "msg": "每周三数据更新 2026-12-02：仲恺hot话题+life生活脉搏（近7天）"
+        }
+      ],
+      "first_run": false
+    },
     {
       "project_id": "math",
       "repo": "grade7-math-visualized",
       "path": null,
-      "prev_sha": "3a728e7",
-      "last_sha": "1ae4e82",
+      "prev_sha": "1ae4e82",
+      "last_sha": "ec9f686",
       "new_commits": [
         {
-          "date": "12-01 03:22",
-          "sha": "1ae4e82",
-          "msg": "Promote new Chapter 4 and 5 paper-canvas editions in Lin classroom portal"
+          "date": "12-01 17:15",
+          "sha": "ec9f686",
+          "msg": "Revert \"help-me: 无口令也能拍照选题，讲解前弹锁，不再用全屏门挡人\""
         },
         {
-          "date": "12-01 02:23",
-          "sha": "d30624b",
-          "msg": "Chapter 4 flagship structural visuals: factor decomposition, fingerprints, signed term sorting and distribution paths"
+          "date": "12-01 17:15",
+          "sha": "087aba8",
+          "msg": "Revert \"help-me: 锁里改指向已上线的自包含课，避免外网打不开\""
         },
         {
-          "date": "12-01 02:22",
-          "sha": "984593b",
-          "msg": "Chapter 4: preserve distinct curriculum paths, pause-gated demonstration and exact shared-cell pattern"
+          "date": "12-01 14:41",
+          "sha": "0a0d282",
+          "msg": "help-me: 锁里改指向已上线的自包含课，避免外网打不开"
         },
         {
-          "date": "12-01 02:20",
-          "sha": "44216c7",
-          "msg": "Chapter 4 textbook-aligned paper canvas: curated practice, manual teaching rhythm and condition diagrams"
+          "date": "12-01 14:39",
+          "sha": "a7cda6a",
+          "msg": "Point Lin classroom Chapter 4 portal to teaching-only build ct1201"
         },
         {
-          "date": "12-01 01:59",
-          "sha": "ef9ea24",
-          "msg": "Correct staged work speed and discount transitions; improve formula label fit"
+          "date": "12-01 14:38",
+          "sha": "4a3f7d6",
+          "msg": "help-me: 无口令也能拍照选题，讲解前弹锁，不再用全屏门挡人"
         }
       ],
       "first_run": false
@@ -40,13 +115,13 @@
       "project_id": "radar",
       "repo": "huizhou-radar",
       "path": null,
-      "prev_sha": "d0514d9",
-      "last_sha": "f7bef87",
+      "prev_sha": "f7bef87",
+      "last_sha": "f434b90",
       "new_commits": [
         {
-          "date": "11-30 10:54",
-          "sha": "f7bef87",
-          "msg": "自动刷新 2026-11-30 02:54 UTC"
+          "date": "12-01 18:08",
+          "sha": "f434b90",
+          "msg": "自动刷新 2026-12-01 10:08 UTC"
         }
       ],
       "first_run": false

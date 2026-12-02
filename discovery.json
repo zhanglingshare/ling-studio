@@ -1,14 +1,14 @@
 {
  "schema": "ling-studio.discovery.v1",
- "generated_at": "2026-12-01T04:04:02+08:00",
+ "generated_at": "2026-12-02T12:11:16+08:00",
  "owner": "zhanglingshare",
  "counts": {
   "repos": 22,
   "private": 0,
   "registered": 22,
   "unmapped": 0,
-  "branches": 171,
-  "changed_branches": 5,
+  "branches": 172,
+  "changed_branches": 10,
   "new_repos": 0,
   "unreachable": 0,
   "removed": 0
@@ -16,14 +16,45 @@
  "unmapped": [],
  "repos": [
   {
+   "full_name": "zhanglingshare/grade7-math-visualized",
+   "private": false,
+   "default_branch": "main",
+   "pushed_at": "2026-12-01T09:15:18Z",
+   "branches": [
+    {
+     "name": "V.2",
+     "sha": "8054a603e4b3f2bc25f90cb2acb3cd17ad340f1e",
+     "changed": false
+    },
+    {
+     "name": "chapter4-rebuild-20261201",
+     "sha": "6e7cf559725d07d9616f99bb2a3a57df1d8d9d6b",
+     "changed": true
+    },
+    {
+     "name": "chapter5-expert-capstone-20261201",
+     "sha": "f307eba9b39fd2cb291766d4ed422acc676def51",
+     "changed": true
+    },
+    {
+     "name": "main",
+     "sha": "ec9f686265a736e04f0f1aae049bccd59a8d88cb",
+     "changed": true
+    }
+   ],
+   "project_id": "math",
+   "registered": true,
+   "reachable": true
+  },
+  {
    "full_name": "zhanglingshare/huizhou-radar",
    "private": false,
    "default_branch": "main",
-   "pushed_at": "2026-11-30T02:54:29Z",
+   "pushed_at": "2026-12-01T10:08:48Z",
    "branches": [
     {
      "name": "main",
-     "sha": "f7bef87f0716f15116d311674d71bfa2d81512e7",
+     "sha": "f434b909dd9e75c73019a40b19cbcecb64b51c94",
      "changed": true
     }
    ],
@@ -35,7 +66,7 @@
    "full_name": "zhanglingshare/ling-studio",
    "private": false,
    "default_branch": "main",
-   "pushed_at": "2026-11-30T20:04:01Z",
+   "pushed_at": "2026-12-02T04:11:16Z",
    "branches": [
     {
      "name": "backup/v08-event-bridge-20261130",
@@ -45,11 +76,11 @@
     {
      "name": "feat/runtime-engine-v1",
      "sha": "ebaeaaa5c2e25949f6dad2e9167bbe084ad6d046",
-     "changed": true
+     "changed": false
     },
     {
      "name": "main",
-     "sha": "f4d4c8825efd3a2a518cb46a373687ea99acb4fb",
+     "sha": "3455b43c449e3f307143af16b9409a350b92b869",
      "changed": true
     }
    ],
@@ -266,7 +297,7 @@
    "full_name": "zhanglingshare/huicheng-simulator",
    "private": false,
    "default_branch": "main",
-   "pushed_at": "2026-11-25T23:30:38Z",
+   "pushed_at": "2026-12-01T23:29:14Z",
    "branches": [
     {
      "name": "docs/project-introduction-2026-10-29",
@@ -300,8 +331,8 @@
     },
     {
      "name": "main",
-     "sha": "24cfa513c779a3a3c79eb683e2dca83d0ded6089",
-     "changed": false
+     "sha": "8daef0e180a71fc4b3f0b809cd6aac151683e39a",
+     "changed": true
     },
     {
      "name": "nav/money-third-after-holo",
@@ -379,36 +410,10 @@
    "reachable": true
   },
   {
-   "full_name": "zhanglingshare/grade7-math-visualized",
-   "private": false,
-   "default_branch": "main",
-   "pushed_at": "2026-11-30T19:27:20Z",
-   "branches": [
-    {
-     "name": "V.2",
-     "sha": "8054a603e4b3f2bc25f90cb2acb3cd17ad340f1e",
-     "changed": false
-    },
-    {
-     "name": "chapter4-rebuild-20261201",
-     "sha": "50d1e68a7c4ef53e22ad63f18145ac5ed1fd5399",
-     "changed": true
-    },
-    {
-     "name": "main",
-     "sha": "1ae4e823f2ecad49ef0eca5b9d550bfc198e6062",
-     "changed": true
-    }
-   ],
-   "project_id": "math",
-   "registered": true,
-   "reachable": true
-  },
-  {
    "full_name": "zhanglingshare/boluo-simulator",
    "private": false,
    "default_branch": "main",
-   "pushed_at": "2026-11-29T06:36:14Z",
+   "pushed_at": "2026-12-01T23:45:48Z",
    "branches": [
     {
      "name": "backup-20261026-before-rollback",
@@ -597,8 +602,8 @@
     },
     {
      "name": "main",
-     "sha": "06f6e2768c81d30b6fd13276c0ec126b0953bf8d",
-     "changed": false
+     "sha": "6d991e5e241315f9c5c21a549bf82925bd03ed2f",
+     "changed": true
     },
     {
      "name": "ui/01-05-motion-interaction-20261103",
@@ -689,12 +694,12 @@
    "full_name": "zhanglingshare/newzk-simulator",
    "private": false,
    "default_branch": "main",
-   "pushed_at": "2026-11-10T14:27:57Z",
+   "pushed_at": "2026-12-01T23:22:06Z",
    "branches": [
     {
      "name": "main",
-     "sha": "60a274fba2342e0b65409123ced8851da6d90a1b",
-     "changed": false
+     "sha": "eb4367b7f280ffeb0006265e8797223470bf27c3",
+     "changed": true
     },
     {
      "name": "ui/cloud-lab-light-v2",
@@ -780,7 +785,7 @@
    "full_name": "zhanglingshare/zhongkai-simulator",
    "private": false,
    "default_branch": "main",
-   "pushed_at": "2026-11-10T14:27:54Z",
+   "pushed_at": "2026-12-01T23:21:55Z",
    "branches": [
     {
      "name": "backup-before-restore-20261013",
@@ -999,8 +1004,8 @@
     },
     {
      "name": "main",
-     "sha": "7e866e78128bf38384a7be2f14a77940f2e1f4e1",
-     "changed": false
+     "sha": "87c43e1b66945145c4d6dc5f8fa437354495857a",
+     "changed": true
     },
     {
      "name": "ui/visual-refinement-20261013",
@@ -1021,12 +1026,12 @@
    "full_name": "zhanglingshare/longmen-simulator",
    "private": false,
    "default_branch": "master",
-   "pushed_at": "2026-11-25T11:14:30Z",
+   "pushed_at": "2026-12-01T23:21:52Z",
    "branches": [
     {
      "name": "master",
-     "sha": "3d80bd30566a9b8af349a3278ad647b75e7fa85a",
-     "changed": false
+     "sha": "69a60e64890346b271c9f0987cdfce6e31675930",
+     "changed": true
     }
    ],
    "project_id": "longmen",
