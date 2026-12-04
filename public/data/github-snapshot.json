@@ -1,17 +1,17 @@
 {
   "schema": "possibility-studio.github-snapshot.v1",
   "owner": "zhanglingshare",
-  "retrieved_at": "2026-12-02T01:51:27+00:00",
-  "auth": "unauthenticated",
-  "rate_limit_remaining": 28,
+  "retrieved_at": "2026-12-04T06:45:58+00:00",
+  "auth": "github_token_used_not_stored",
+  "rate_limit_remaining": 4998,
   "sources": [
     {
       "url": "https://api.github.com/users/zhanglingshare",
-      "retrieved_at": "2026-12-02T01:51:27+00:00"
+      "retrieved_at": "2026-12-04T06:45:58+00:00"
     },
     {
       "url": "https://api.github.com/users/zhanglingshare/repos?per_page=100&type=owner",
-      "retrieved_at": "2026-12-02T01:51:27+00:00"
+      "retrieved_at": "2026-12-04T06:45:58+00:00"
     }
   ],
   "field_notes": {
@@ -34,7 +34,7 @@
     "location": null,
     "bio": null,
     "twitter_username": null,
-    "public_repos": 22,
+    "public_repos": 23,
     "public_gists": 0,
     "followers": 0,
     "following": 1,
@@ -43,6 +43,72 @@
     "hireable": null
   },
   "repos": [
+    {
+      "name": "ling-studio",
+      "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知",
+      "html_url": "https://github.com/zhanglingshare/ling-studio",
+      "homepage": null,
+      "created_at": "2026-11-29T06:37:50Z",
+      "updated_at": "2026-12-02T23:55:53Z",
+      "pushed_at": "2026-12-02T22:55:48Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "language": "HTML",
+      "license_spdx": null,
+      "has_pages": true,
+      "visibility": "public",
+      "size_kb": 17076,
+      "default_branch": "main",
+      "archived": false,
+      "fork": false,
+      "topics": [],
+      "branch_sha": "bf6498729764987e2d53f0f98f5a9a2416601f25",
+      "branch_sha_state": "fetched",
+      "pages_checked": [
+        {
+          "url": "https://zhanglingshare.github.io/ling-studio/",
+          "status": 200,
+          "method": "HEAD",
+          "final_url": "https://zhanglingshare.github.io/ling-studio/",
+          "checked_at": "2026-12-04T06:46:09+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "guanyinge-deck",
+      "description": "观音阁镇 1镇1案例 105 分钟工作坊动态课件：一张网・五条路（单文件 HTML，电脑/手机自适应）",
+      "html_url": "https://github.com/zhanglingshare/guanyinge-deck",
+      "homepage": null,
+      "created_at": "2026-12-02T21:51:08Z",
+      "updated_at": "2026-12-02T21:52:28Z",
+      "pushed_at": "2026-12-04T01:03:49Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "language": "HTML",
+      "license_spdx": null,
+      "has_pages": true,
+      "visibility": "public",
+      "size_kb": 4385,
+      "default_branch": "main",
+      "archived": false,
+      "fork": false,
+      "topics": [
+        "decision-simulation",
+        "govtech",
+        "guanyinge",
+        "html",
+        "monte-carlo",
+        "single-file",
+        "sna",
+        "workshop"
+      ],
+      "branch_sha": "a8e2ad015be03fe199ef01de4f9bc734dd2f5623",
+      "branch_sha_state": "fetched",
+      "pages_checked": []
+    },
     {
       "name": "grade7-math-visualized",
       "description": "看得见的初一数学：人教版七年级上册交互式数学可视化（16节动画 · 预测验证 · 3D模型）",
@@ -71,7 +137,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/grade7-math-visualized/",
-          "checked_at": "2026-12-02T01:51:29+00:00",
+          "checked_at": "2026-12-04T06:46:09+00:00",
           "error": null
         }
       ]
@@ -83,7 +149,7 @@
       "homepage": null,
       "created_at": "2026-11-29T04:50:02Z",
       "updated_at": "2026-11-29T09:48:18Z",
-      "pushed_at": "2026-12-01T10:08:48Z",
+      "pushed_at": "2026-12-03T21:09:00Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "open_issues_count": 0,
@@ -91,47 +157,14 @@
       "license_spdx": null,
       "has_pages": true,
       "visibility": "public",
-      "size_kb": 1304,
+      "size_kb": 1314,
       "default_branch": "main",
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
-      "pages_checked": []
-    },
-    {
-      "name": "ling-studio",
-      "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知",
-      "html_url": "https://github.com/zhanglingshare/ling-studio",
-      "homepage": null,
-      "created_at": "2026-11-29T06:37:50Z",
-      "updated_at": "2026-11-29T06:38:00Z",
-      "pushed_at": "2026-12-02T01:48:19Z",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 0,
-      "language": "HTML",
-      "license_spdx": null,
-      "has_pages": true,
-      "visibility": "public",
-      "size_kb": 12367,
-      "default_branch": "main",
-      "archived": false,
-      "fork": false,
-      "topics": [],
-      "branch_sha": "9bdd5dbddae65c288ae15df085242079c1f99fe1",
+      "branch_sha": "dd9d0322b0dfe86dc19f11cd176bf1809bc6fc10",
       "branch_sha_state": "fetched",
-      "pages_checked": [
-        {
-          "url": "https://zhanglingshare.github.io/ling-studio/",
-          "status": 200,
-          "method": "HEAD",
-          "final_url": "https://zhanglingshare.github.io/ling-studio/",
-          "checked_at": "2026-12-02T01:51:29+00:00",
-          "error": null
-        }
-      ]
+      "pages_checked": []
     },
     {
       "name": "parent-vent-observatory",
@@ -161,7 +194,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/parent-vent-observatory/",
-          "checked_at": "2026-12-02T01:51:30+00:00",
+          "checked_at": "2026-12-04T06:46:09+00:00",
           "error": null
         }
       ]
@@ -199,7 +232,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/yutai-demo/",
-          "checked_at": "2026-12-02T01:51:30+00:00",
+          "checked_at": "2026-12-04T06:46:09+00:00",
           "error": null
         }
       ]
@@ -224,8 +257,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "1cd9eef47af67d13295b8dde1ad631d243ab771a",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -248,8 +281,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "1f8dead206d157eac3d20408ad94acf8fce9cc37",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -272,8 +305,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "d61d4d570169781bad149b11a20142d3aec08677",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -320,8 +353,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "f8dd46e60fb24834aec0f929902de2c7ede8a289",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -344,8 +377,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "242110b32c4bb5e625966ad19440aa5bce962bbd",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -368,8 +401,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "1e890ed127a3edf5fccaaf256e293bfa42f01498",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -424,7 +457,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/huicheng-simulator/",
-          "checked_at": "2026-12-02T01:51:30+00:00",
+          "checked_at": "2026-12-04T06:46:09+00:00",
           "error": null
         },
         {
@@ -432,7 +465,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/huicheng-simulator/today.html",
-          "checked_at": "2026-12-02T01:51:30+00:00",
+          "checked_at": "2026-12-04T06:46:09+00:00",
           "error": null
         }
       ]
@@ -457,8 +490,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "6d991e5e241315f9c5c21a549bf82925bd03ed2f",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -481,8 +514,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "eb4367b7f280ffeb0006265e8797223470bf27c3",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -505,8 +538,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "87c43e1b66945145c4d6dc5f8fa437354495857a",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -529,8 +562,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "69a60e64890346b271c9f0987cdfce6e31675930",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -553,8 +586,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "9c64b79f57259e79f88f944e086c820cc6959e91",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -577,8 +610,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "25d3e4fac1315e3b1f1b1a865331aa3dae08c2be",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -601,8 +634,8 @@
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "fcd1081d20b38c51549cafb088be579ca060983f",
+      "branch_sha_state": "fetched",
       "pages_checked": []
     },
     {
@@ -640,15 +673,15 @@
         "survey-research",
         "thesis"
       ],
-      "branch_sha": null,
-      "branch_sha_state": "skipped_to_save_rate_limit",
+      "branch_sha": "34b8afc0c11dea75d21149596431779435e7d09a",
+      "branch_sha_state": "fetched",
       "pages_checked": [
         {
           "url": "https://zhanglingshare.github.io/nosurvey-lab/",
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/nosurvey-lab/",
-          "checked_at": "2026-12-02T01:51:30+00:00",
+          "checked_at": "2026-12-04T06:46:09+00:00",
           "error": null
         }
       ]
