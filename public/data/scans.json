@@ -43,6 +43,20 @@
       "auth": "github_token_used_not_stored",
       "sha_fetched": 23,
       "sha_skipped": 0
+    },
+    {
+      "at": "2026-12-05T16:10:13+00:00",
+      "compared_to": "2026-12-04T15:44:24+00:00",
+      "kind": "comparison",
+      "repos_seen": 24,
+      "changes_recorded": 4,
+      "unchanged_count": 20,
+      "incomparable": [],
+      "note": "只记录前后快照里真正不同的字段。",
+      "id": "2026-12-05T16:10:13+00:00",
+      "auth": "github_token_used_not_stored",
+      "sha_fetched": 24,
+      "sha_skipped": 0
     }
   ]
 }
