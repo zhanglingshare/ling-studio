@@ -45,6 +45,7 @@
         { "id": "huicheng-simulator", "slot": "惠城区", "role": "区级产业风洞" },
         { "id": "boluo-simulator", "slot": "博罗县", "role": "县级产业风洞" },
         { "id": "boluo-internal", "slot": "博罗县", "role": "内部版" },
+        { "id": "boluo-lab", "slot": "博罗县", "role": "实验版" },
         { "id": "huizhou-simulator", "slot": "惠州市", "role": "市级产业风洞" },
         { "id": "huidong-simulator", "slot": "惠东县", "role": "县级沙盘" },
         { "id": "huiyang-simulator", "slot": "惠阳区", "role": "区级沙盘" },
@@ -89,6 +90,16 @@
         { "id": "life-simulator", "slot": "人生预演", "role": "人生选择模拟" },
         { "id": "parent-vent-observatory", "slot": "亲子辅导", "role": "家长语录大屏" },
         { "id": "nosurvey-lab", "slot": "科研方法", "role": "研究生科研助手" }
+      ]
+    },
+    {
+      "id": "town-workshops",
+      "title": "镇域工作坊",
+      "axis": "按镇分册",
+      "climate": "works",
+      "note": "观音阁课件是镇域工作坊的公开入口。课件讲的是推演方法，不是镇域真实数据结论。",
+      "members": [
+        { "id": "guanyinge-deck", "slot": "观音阁镇", "role": "105 页课件 + 11 页模拟器" }
       ]
     },
     {
@@ -173,7 +184,9 @@
     "newzk-simulator",
     "dayawan-industrial-sandbox",
     "lilin-decision-simulator",
-    "hainan-simulator"
+    "hainan-simulator",
+    "guanyinge-deck",
+    "boluo-lab"
   ],
   "name_only_shelf": [
     {
@@ -193,6 +206,8 @@
     "huicheng-simulator": "惠城产业风洞",
     "boluo-simulator": "博罗县风洞",
     "boluo-internal": "博罗 · 内部版",
+    "boluo-lab": "博罗 · 实验版",
+    "guanyinge-deck": "观音阁工作坊",
     "huizhou-simulator": "惠州市风洞",
     "huizhou-radar": "八区情报雷达",
     "huidong-simulator": "惠东沙盘",

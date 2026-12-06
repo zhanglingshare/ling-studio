@@ -1,5 +1,112 @@
 {
   "schema": "possibility-studio.changes.v1",
   "note": "只有前后快照的可比较字段不同时才追加。没有事件时，曲线保持没有点。空白不是 0。",
-  "events": []
+  "events": [
+    {
+      "at": "2026-12-04T06:45:58+00:00",
+      "repo": "guanyinge-deck",
+      "kind": "appeared",
+      "method": "name",
+      "before": null,
+      "after": {
+        "pushed_at": "2026-12-04T01:03:49Z",
+        "branch_sha": "a8e2ad015be03fe199ef01de4f9bc734dd2f5623"
+      },
+      "grade": "A",
+      "note": "上一份快照没有这个公开仓库。这只说明它进入了本次公开列表。"
+    },
+    {
+      "at": "2026-12-04T06:45:58+00:00",
+      "repo": "huizhou-radar",
+      "kind": "pushed_at_changed",
+      "method": "pushed_at",
+      "before": "2026-12-01T10:08:48Z",
+      "after": "2026-12-03T21:09:00Z",
+      "grade": "A",
+      "note": "本次没有可比的分支 SHA，改用 pushed_at。一次 push 可以包含多次 commit。"
+    },
+    {
+      "at": "2026-12-04T06:45:58+00:00",
+      "repo": "ling-studio",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "9bdd5dbddae65c288ae15df085242079c1f99fe1",
+      "after": "bf6498729764987e2d53f0f98f5a9a2416601f25",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-04T15:44:24+00:00",
+      "repo": "grade7-math-visualized",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "ec9f686265a736e04f0f1aae049bccd59a8d88cb",
+      "after": "aef198c2772f8c7f89e16c073741b0406275cf45",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-04T15:44:24+00:00",
+      "repo": "huizhou-radar",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "dd9d0322b0dfe86dc19f11cd176bf1809bc6fc10",
+      "after": "d2cf785c196701ade43d3f9784438af0d48d32c3",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-04T15:44:24+00:00",
+      "repo": "ling-studio",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "bf6498729764987e2d53f0f98f5a9a2416601f25",
+      "after": "36c8ce0c8af26270dcdef98b81968394c54436cb",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-05T16:10:13+00:00",
+      "repo": "boluo-lab",
+      "kind": "appeared",
+      "method": "name",
+      "before": null,
+      "after": {
+        "pushed_at": "2026-12-05T12:23:50Z",
+        "branch_sha": "9ec454f5538847356a0b8e3d65b8104d61e9d193"
+      },
+      "grade": "A",
+      "note": "上一份快照没有这个公开仓库。这只说明它进入了本次公开列表。"
+    },
+    {
+      "at": "2026-12-05T16:10:13+00:00",
+      "repo": "boluo-simulator",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "6d991e5e241315f9c5c21a549bf82925bd03ed2f",
+      "after": "f0814a94647cc3141d729e76d78fe5cc59dfd655",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-05T16:10:13+00:00",
+      "repo": "huizhou-radar",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "d2cf785c196701ade43d3f9784438af0d48d32c3",
+      "after": "3066a3ada5fdd2db24dbea8967b68eeb53f6028a",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-05T16:10:13+00:00",
+      "repo": "ling-studio",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "36c8ce0c8af26270dcdef98b81968394c54436cb",
+      "after": "05b4b953ebacc5f03ebc9a3f7943efd65fee34f4",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    }
+  ]
 }

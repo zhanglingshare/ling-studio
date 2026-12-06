@@ -1,4 +1,4 @@
-# Draft workflow. It has not run in this repository yet.
+# Runs daily at 15:00 Asia/Shanghai. Observed successful runs on 2026-12-04 and 2026-12-05.
 # 15:00 Asia/Shanghai is 07:00 UTC. China has no daylight-saving time.
 # GitHub change detection does not call a model. The model step cannot fail the job.
 
@@ -28,6 +28,17 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/collect_github.py
 
+      - name: Refresh the public push window
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/collect_activity.py
+
+      - name: Normalize changes into the town event contract
+        run: python3 scripts/normalize_events.py
+
+      - name: Mirror public/data into the directories Pages serves
+        run: python3 scripts/sync_data.py
+
       - name: Model pass does not block the scan
         continue-on-error: true
         env:
@@ -36,9 +47,10 @@ jobs:
 
       - name: Commit data files if the scan changed them
         run: |
-          git diff --quiet -- public/data/github-snapshot.json public/data/changes.json public/data/scans.json && exit 0
+          paths="public/data data docs/data"
+          if [ -z "$(git status --porcelain -- $paths)" ]; then exit 0; fi
           git config user.name "possibility-studio-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/github-snapshot.json public/data/changes.json public/data/scans.json
+          git add public/data data docs/data
           git commit -m "chore: record public GitHub scan"
           git push

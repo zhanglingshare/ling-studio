@@ -1,8 +1,10 @@
 name: deploy-pages
 
+# Pages serves the repository root in legacy mode. Publishing is done by
+# `npm run pages:publish` and the commit to main; GitHub then rebuilds Pages.
+# This workflow is kept for an explicit artifact deploy only. It must not run
+# on every push, otherwise two publishing paths race and overwrite each other.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

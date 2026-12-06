@@ -32,7 +32,19 @@ npm run build
 npm run preview
 ```
 
-同样打开 http://127.0.0.1:43123 。`dist/` 是静态文件，也可以放到任意静态托管。本仓库的 GitHub Actions 草稿只负责更新 JSON，不负责替你部署页面。
+同样打开 http://127.0.0.1:43123 。`dist/` 是静态文件，也可以放到任意静态托管。构建会把根目录的 `v3.2/` 一并复制进 `dist/`，所以产物里同时有主站和小镇。
+
+## 数据怎么到页面
+
+页面读的是仓库根目录的 `data/*.json`，不是 `public/data`。每天 15:00（北京时间）的 `collect-public-facts` 会：
+
+1. 采 GitHub 公开事实，写 `public/data/github-snapshot.json`、`changes.json`、`scans.json`；
+2. 刷新公开 PushEvent 窗口，写 `public/data/github-activity.json`；
+3. 把变化标准化成 `public/data/town-events.json`（`ling-town.events/v1`，全部 `simulated:false`，每条带 GitHub 证据）；
+4. 用 `scripts/sync_data.py` 把 `public/data` 原样镜像到 `data/` 与 `docs/data/`；
+5. 只提交这些数据文件。Pages 从 `main` 根目录直接提供，所以刷新后页面拿到的是当次事实。
+
+代码改动不会自动上 Pages。改完前端后运行 `npm run pages:publish`，再把根目录的 `index.html`、`assets/`、`data/`、`docs/` 一起提交。`deploy-pages` 工作流已改为手动，避免和根目录发布互相覆盖。
 
 ## 演示测试
 

@@ -1,0 +1,128 @@
+{
+  "schema": "ling-town.events/v1",
+  "generated_at": "2026-12-06T08:50:38+00:00",
+  "source": "public/data/changes.json + github-snapshot.json",
+  "note": "只包含已有角色的公开仓库变动。simulated 全为 false。SHA 变化不是部署成功，也不是功能验收。未映射仓库列在 unmapped，不生成人物。",
+  "unmapped": [],
+  "events": [
+    {
+      "id": "gh-guanyinge-deck-appeared-2026-12-04T06:45:58_00:00",
+      "project_id": "gyg",
+      "kind": "github_change",
+      "change_kind": "appeared",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-04T06:45:58+00:00",
+      "title": "新公开仓库：观音阁工作坊",
+      "summary": "guanyinge-deck 首次出现在公开仓库列表。这只说明它进入了本次公开列表，不代表已经部署、已经有用户，也不代表功能通过验收。",
+      "evidence": [
+        {
+          "label": "GitHub 仓库",
+          "ref": "https://github.com/zhanglingshare/guanyinge-deck"
+        }
+      ]
+    },
+    {
+      "id": "gh-huizhou-radar-push-2026-12-04T06:45:58_00:00",
+      "project_id": "hz",
+      "kind": "github_change",
+      "change_kind": "pushed_at_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-04T06:45:58+00:00",
+      "title": "有新的推送：八区情报雷达",
+      "summary": "pushed_at 由 2026-12-01T10:08:48Z 变为 2026-12-03T21:09:00Z。一次 push 可以包含多次提交；本次没有可比的分支 SHA，所以用推送时间作证据。",
+      "evidence": [
+        {
+          "label": "仓库提交历史",
+          "ref": "https://github.com/zhanglingshare/huizhou-radar/commits"
+        }
+      ]
+    },
+    {
+      "id": "gh-grade7-math-visualized-aef198c2772f8c7f89e16c073741b0406275cf45",
+      "project_id": "math",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-04T15:44:24+00:00",
+      "title": "代码更新：看得见的初一数学",
+      "summary": "默认分支 SHA 由 ec9f686 变为 aef198c。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/grade7-math-visualized/commit/aef198c2772f8c7f89e16c073741b0406275cf45"
+        }
+      ]
+    },
+    {
+      "id": "gh-huizhou-radar-d2cf785c196701ade43d3f9784438af0d48d32c3",
+      "project_id": "hz",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-04T15:44:24+00:00",
+      "title": "代码更新：八区情报雷达",
+      "summary": "默认分支 SHA 由 dd9d032 变为 d2cf785。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/d2cf785c196701ade43d3f9784438af0d48d32c3"
+        }
+      ]
+    },
+    {
+      "id": "gh-boluo-lab-appeared-2026-12-05T16:10:13_00:00",
+      "project_id": "bl",
+      "kind": "github_change",
+      "change_kind": "appeared",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-05T16:10:13+00:00",
+      "title": "新公开仓库：博罗 · 实验版",
+      "summary": "boluo-lab 首次出现在公开仓库列表。这只说明它进入了本次公开列表，不代表已经部署、已经有用户，也不代表功能通过验收。",
+      "evidence": [
+        {
+          "label": "GitHub 仓库",
+          "ref": "https://github.com/zhanglingshare/boluo-lab"
+        }
+      ]
+    },
+    {
+      "id": "gh-boluo-simulator-f0814a94647cc3141d729e76d78fe5cc59dfd655",
+      "project_id": "bl",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-05T16:10:13+00:00",
+      "title": "代码更新：博罗县风洞",
+      "summary": "默认分支 SHA 由 6d991e5 变为 f0814a9。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/boluo-simulator/commit/f0814a94647cc3141d729e76d78fe5cc59dfd655"
+        }
+      ]
+    },
+    {
+      "id": "gh-huizhou-radar-3066a3ada5fdd2db24dbea8967b68eeb53f6028a",
+      "project_id": "hz",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-05T16:10:13+00:00",
+      "title": "代码更新：八区情报雷达",
+      "summary": "默认分支 SHA 由 d2cf785 变为 3066a3a。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/3066a3ada5fdd2db24dbea8967b68eeb53f6028a"
+        }
+      ]
+    }
+  ]
+}

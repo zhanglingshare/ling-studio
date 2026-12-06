@@ -5,6 +5,7 @@ export const familyColor: Record<string, string> = {
   "math-versions": "#a33b2b",
   "enterprise-ai": "#5c4d78",
   "life-companions": "#8d5a32",
+  "town-workshops": "#7a6a3f",
   workbench: "#3e5c4a",
 };
 

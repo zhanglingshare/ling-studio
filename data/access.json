@@ -26,10 +26,11 @@
     },
     {
       "id": "actions",
-      "name": "每天 15:00（北京时间）采集",
-      "state": "工作流已写入，尚未观察到本仓库的定时运行",
-      "group": "尚未发生",
-      "detail": ".github/workflows/collect.yml 使用 cron「0 7 * * *」，即北京时间 15:00，中国无夏令时。另有 workflow_dispatch 可手动触发。文件存在不等于已经跑成功。"
+      "name": "每日公开事实采集",
+      "state": "已接入 · 已观察到定时成功运行",
+      "group": "事实",
+      "detail": "collect-public-facts 由 .github/workflows/collect.yml 定义，cron 为 0 7 * * *（UTC），即北京时间 15:00。已观察到 3 次 schedule 成功：2026-12-04 06:45Z、2026-12-04 15:44Z、2026-12-05 16:10Z；GitHub 定时任务会延迟，实际执行时间不等于 cron 名义时间。采集输出写入 public/data，随后由 sync_data.py 镜像到 data/ 与 docs/data/，提交后由 Pages 根目录直接提供。",
+      "if_model_down": "模型步骤失败不阻塞采集；采集脚本本身不调用模型。"
     },
     {
       "id": "model",

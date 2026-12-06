@@ -196,6 +196,9 @@ export function App() {
             <button type="button" aria-pressed={state.view === "access"} onClick={() => patch({ view: "access" })}>
               接入
             </button>
+            <a className="town-entry" href={`${import.meta.env.BASE_URL}v3.2/`} title="人物与事件演出：读同一份事件包">
+              小镇演出
+            </a>
           </nav>
           <p className="retrieved">GitHub 检索于 {formatBeijing(data.snapshot.retrieved_at)}</p>
         </header>

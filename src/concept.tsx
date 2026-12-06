@@ -16,6 +16,7 @@ const places: { id: string; x: number; y: number }[] = [
   { id: "huicheng-simulator", x: 16, y: 34 },
   { id: "boluo-simulator", x: 46, y: 24 },
   { id: "boluo-internal", x: 58, y: 36 },
+  { id: "boluo-lab", x: 64, y: 26 },
   { id: "lilin-decision-simulator", x: 50, y: 50 },
   { id: "zhongkai-simulator", x: 24, y: 54 },
   { id: "newzk-simulator", x: 36, y: 64 },
@@ -30,9 +31,15 @@ const places: { id: string; x: number; y: number }[] = [
 ];
 
 const spanMin = Date.parse("2026-10-01T00:00:00Z");
-const spanMax = Date.parse("2026-12-03T00:00:00Z");
+const SPAN_FLOOR = Date.parse("2026-12-03T00:00:00Z");
 
-function pct(iso: string): number {
+// The right edge follows the newest recorded push, so a new push never
+// overflows the plate. The floor keeps the chart from stretching on quiet days.
+function spanEnd(repos: { pushed_at: string }[]): number {
+  return Math.max(SPAN_FLOOR, ...repos.map((repo) => Date.parse(repo.pushed_at)).filter(Number.isFinite));
+}
+
+function pct(iso: string, spanMax: number): number {
   return ((Date.parse(iso) - spanMin) / (spanMax - spanMin)) * 100;
 }
 
@@ -117,8 +124,9 @@ export function StaffGlance({
   const meta = familyMeta(data, name);
   if (!repo || !meta) return null;
   const label = plateLabel(repo, data.world.display_labels, data.world.display_label_basis).text;
-  const left = pct(repo.created_at);
-  const width = Math.max(pct(repo.pushed_at) - left, 1.4);
+  const spanMax = spanEnd(data.snapshot.repos);
+  const left = pct(repo.created_at, spanMax);
+  const width = Math.max(pct(repo.pushed_at, spanMax) - left, 1.4);
   return (
     <figure className="viz staff-glance">
       <figcaption>
@@ -147,6 +155,7 @@ function SpanChart({
   onSelect: (name: string) => void;
 }) {
   const byName = new Map(data.snapshot.repos.map((repo) => [repo.name, repo]));
+  const spanMax = spanEnd(data.snapshot.repos);
   const ticks = [
     { iso: "2026-10-01T00:00:00Z", label: "10月" },
     { iso: "2026-11-01T00:00:00Z", label: "11月" },
@@ -159,7 +168,7 @@ function SpanChart({
         <div className="span-plot">
           <div className="span-ticks" aria-hidden="true">
             {ticks.map((tick) => (
-              <span key={tick.label} style={{ left: `${pct(tick.iso)}%` }}>
+              <span key={tick.label} style={{ left: `${pct(tick.iso, spanMax)}%` }}>
                 {tick.label}
               </span>
             ))}
@@ -170,8 +179,8 @@ function SpanChart({
               {family.members.map((member) => {
                 const repo = byName.get(member.id);
                 if (!repo) return null;
-                const left = pct(repo.created_at);
-                const width = Math.max(pct(repo.pushed_at) - left, 1.2);
+                const left = pct(repo.created_at, spanMax);
+                const width = Math.max(pct(repo.pushed_at, spanMax) - left, 1.2);
                 const label = plateLabel(repo, data.world.display_labels, data.world.display_label_basis).text;
                 return (
                   <button
