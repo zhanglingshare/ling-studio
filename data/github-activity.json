@@ -2,7 +2,7 @@
   "schema": "possibility-studio.github-activity.v1",
   "source": "GitHub REST users/{owner}/events/public",
   "owner": "zhanglingshare",
-  "retrieved_at": "2026-12-06T08:38:42+00:00",
+  "retrieved_at": "2026-12-06T16:13:27+00:00",
   "note": "这是 GitHub 自己公开的 PushEvent。不是演示年轮。窗口受公开事件 API 保留期限制（最多 90 天、最近 300 条事件、本文件取最近 100 条），不等于仓库全部历史。",
   "grade": "A",
   "push_events": [
@@ -49,17 +49,6 @@
       "head": "738792da0e9a65f758482fbc87dc1bd86dfe0a6a",
       "commit_messages": [],
       "event_id": "28739662935"
-    },
-    {
-      "at": "2026-11-28T05:57:24Z",
-      "day": "2026-11-28",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "887bd6fcbe2a9e451bf8f336c5edc73238bf3998",
-      "commit_messages": [],
-      "event_id": "28724682345"
     },
     {
       "at": "2026-11-28T06:10:09Z",
@@ -159,17 +148,6 @@
       "head": "db66feb634698fa7f8ebab992ecc4b4c4ff54058",
       "commit_messages": [],
       "event_id": "28817600646"
-    },
-    {
-      "at": "2026-11-29T10:28:47Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "725a2cc237f1c0a3fac60d4cbc6eed79402f2cc0",
-      "commit_messages": [],
-      "event_id": "28725688981"
     },
     {
       "at": "2026-11-29T17:25:31Z",
@@ -997,6 +975,17 @@
       "event_id": "29255838333"
     },
     {
+      "at": "2026-12-04T12:05:13Z",
+      "day": "2026-12-04",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "36c8ce0c8af26270dcdef98b81968394c54436cb",
+      "commit_messages": [],
+      "event_id": "29327754006"
+    },
+    {
       "at": "2026-12-05T08:58:43Z",
       "day": "2026-12-05",
       "repo": "boluo-simulator",
@@ -1039,6 +1028,17 @@
       "head": "bd151a59a5d5438038c068d742d4f19eeffcd4de",
       "commit_messages": [],
       "event_id": "29230732168"
+    },
+    {
+      "at": "2026-12-05T10:41:48Z",
+      "day": "2026-12-05",
+      "repo": "boluo-lab",
+      "full_repo": "zhanglingshare/boluo-lab",
+      "size": 0,
+      "ref": "refs/heads/master",
+      "head": "274a1ce014d9f793bc06807a2ac2e70453561c47",
+      "commit_messages": [],
+      "event_id": "29318436132"
     },
     {
       "at": "2026-12-05T18:26:21Z",
@@ -1088,7 +1088,7 @@
   "push_by_day": [
     {
       "day": "2026-11-28",
-      "count": 10,
+      "count": 9,
       "works": [
         "grade7-math-visualized",
         "boluo-simulator"
@@ -1096,7 +1096,7 @@
     },
     {
       "day": "2026-11-29",
-      "count": 28,
+      "count": 27,
       "works": [
         "grade7-math-visualized",
         "huidong-simulator",
@@ -1141,14 +1141,15 @@
     },
     {
       "day": "2026-12-04",
-      "count": 1,
+      "count": 2,
       "works": [
-        "guanyinge-deck"
+        "guanyinge-deck",
+        "ling-studio"
       ]
     },
     {
       "day": "2026-12-05",
-      "count": 8,
+      "count": 9,
       "works": [
         "boluo-simulator",
         "boluo-lab"
@@ -1157,8 +1158,20 @@
   ],
   "repo_pushed_at": [
     {
+      "repo": "ling-studio",
+      "pushed_at": "2026-12-06T13:54:12Z",
+      "updated_at": "2026-12-02T23:55:53Z",
+      "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知"
+    },
+    {
+      "repo": "huizhou-radar",
+      "pushed_at": "2026-12-06T02:36:37Z",
+      "updated_at": "2026-11-29T09:48:18Z",
+      "description": "惠州八区情报雷达：10 个决策模拟器的数据新鲜度总控台"
+    },
+    {
       "repo": "boluo-lab",
-      "pushed_at": "2026-12-05T12:23:50Z",
+      "pushed_at": "2026-12-05T22:16:25Z",
       "updated_at": "2026-12-05T10:09:31Z",
       "description": ""
     },
@@ -1167,18 +1180,6 @@
       "pushed_at": "2026-12-05T08:58:43Z",
       "updated_at": "2026-11-12T01:00:47Z",
       "description": "博罗县产业决策风洞：广东首个千亿县在大湾区网络里的位置"
-    },
-    {
-      "repo": "huizhou-radar",
-      "pushed_at": "2026-12-05T03:01:33Z",
-      "updated_at": "2026-11-29T09:48:18Z",
-      "description": "惠州八区情报雷达：10 个决策模拟器的数据新鲜度总控台"
-    },
-    {
-      "repo": "ling-studio",
-      "pushed_at": "2026-12-04T15:44:38Z",
-      "updated_at": "2026-12-02T23:55:53Z",
-      "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知"
     },
     {
       "repo": "grade7-math-visualized",

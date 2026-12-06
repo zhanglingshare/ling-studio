@@ -1,6 +1,6 @@
 {
   "schema": "ling-town.events/v1",
-  "generated_at": "2026-12-06T08:50:38+00:00",
+  "generated_at": "2026-12-06T16:13:27+00:00",
   "source": "public/data/changes.json + github-snapshot.json",
   "note": "只包含已有角色的公开仓库变动。simulated 全为 false。SHA 变化不是部署成功，也不是功能验收。未映射仓库列在 unmapped，不生成人物。",
   "unmapped": [],
@@ -121,6 +121,40 @@
         {
           "label": "原始提交（不等于功能验收）",
           "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/3066a3ada5fdd2db24dbea8967b68eeb53f6028a"
+        }
+      ]
+    },
+    {
+      "id": "gh-boluo-lab-8d1238510e68d432e824e7a8b8b19f5af2a712e2",
+      "project_id": "bl",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-06T16:13:10+00:00",
+      "title": "代码更新：博罗 · 实验版",
+      "summary": "默认分支 SHA 由 9ec454f 变为 8d12385。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/boluo-lab/commit/8d1238510e68d432e824e7a8b8b19f5af2a712e2"
+        }
+      ]
+    },
+    {
+      "id": "gh-huizhou-radar-4f1d3bbb195275c3a2cfa438621da1d341f6b0b7",
+      "project_id": "hz",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-06T16:13:10+00:00",
+      "title": "代码更新：八区情报雷达",
+      "summary": "默认分支 SHA 由 3066a3a 变为 4f1d3bb。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/4f1d3bbb195275c3a2cfa438621da1d341f6b0b7"
         }
       ]
     }
