@@ -1,0 +1,158 @@
+/* 价值尺：跟全息创作城同一套夜色、金线、面板。页面自己滚动，句子保持可点。 */
+.vr-stage.t3stage{
+  height:auto;
+  min-height:70svh;
+  overflow:visible;
+  display:flex;
+  flex-direction:column;
+}
+.vr-stage.t3stage:before{content:none}
+.vr-top{
+  position:sticky;
+  top:0;
+  z-index:3;
+  background:linear-gradient(#10283f 78%, #10283fcc 92%, #10283f00);
+  padding-bottom:10px;
+}
+.vr-detail,.vr-status{
+  margin:4px 0 0;
+  color:#9bb7c8;
+  font-size:12.5px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.vr-status{color:#c5d7e4}
+.vr-live{min-height:1.15em;margin:6px 0 0;font-size:12.5px;color:#edc98a}
+.vr-bench{
+  display:grid;
+  grid-template-columns:minmax(0,300px) minmax(0,1fr);
+  gap:14px;
+  align-items:start;
+  padding:0 14px 16px;
+}
+.vr-subjects{min-width:0;max-width:100%}
+.vr-scroll{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vr-glabel{
+  margin:8px 0 0;
+  font-size:11px;
+  letter-spacing:.08em;
+  color:#edc98a;
+}
+.vr-glabel:first-child{margin-top:0}
+.vr-sub{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  width:100%;
+  text-align:left;
+  background:#12283c;
+  border:1px solid #34546b;
+  color:#e7f2ff;
+  border-radius:10px;
+  padding:8px 10px;
+  white-space:normal;
+}
+.vr-sub .vr-k{font-size:10px;letter-spacing:.12em;color:#edc98a}
+.vr-sub b{font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.vr-sub small{font-size:11px;color:#9bb7c8;line-height:1.35}
+.vr-sub[aria-pressed="true"],
+.vr-sub[aria-pressed="true"]:hover{
+  background:#ead19a;
+  color:#223e38;
+  border-color:#ead19a;
+}
+.vr-sub[aria-pressed="true"] .vr-k,
+.vr-sub[aria-pressed="true"] small{color:#5e4a28}
+.vr-empty-list,.vr-empty{margin:0;color:#9bb7c8;font-size:12.5px;line-height:1.5}
+.vr-note{display:flex;gap:8px;margin-top:10px}
+.vr-note input{
+  flex:1;
+  min-width:0;
+  background:#0c2033;
+  color:#e7f2ff;
+  border:1px solid #34546b;
+  border-radius:9px;
+  padding:8px 10px;
+  font:inherit;
+  font-size:16px;
+}
+.vr-note input::placeholder{color:#7f97a8}
+.vr-card{
+  background:#10283d;
+  border:1px solid #2d4a61;
+  border-radius:12px;
+  padding:11px 12px 10px;
+  margin:0 0 10px;
+}
+.vr-card.is-marked{box-shadow:inset 3px 0 0 #edc98a}
+.vr-sentence{margin:0;font-size:16px;line-height:1.45;color:#f4ead6;overflow-wrap:anywhere}
+.vr-ask{margin:6px 0 8px;font-size:13.5px;line-height:1.45;color:#edc98a;overflow-wrap:anywhere}
+.vr-poles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vr-poles button{
+  min-height:44px;
+  white-space:normal;
+  text-align:center;
+  line-height:1.35;
+  background:#12283c;
+  border-color:#456c83;
+  color:#e7f2ff;
+}
+.vr-poles button[aria-pressed="true"],
+.vr-poles button[aria-pressed="true"]:hover{
+  background:#ead19a;
+  color:#223e38;
+  border-color:#ead19a;
+  font-weight:700;
+}
+.vr-poles button:disabled{opacity:.4;cursor:not-allowed}
+.vr-clear{
+  margin-top:8px;
+  background:transparent;
+  border:0;
+  color:#9bb7c8;
+  padding:2px 0;
+  font-size:12px;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.vr-clear:hover{color:#f4ead6;background:transparent}
+.vr-log{margin-top:6px;padding-top:8px;border-top:1px solid #2d4a61}
+.vr-log h3{margin:0 0 8px;font-size:13px;font-weight:650;color:#d5e6f2}
+.vr-log button{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:0 0 6px;
+  background:#12283c;
+  white-space:normal;
+  line-height:1.4;
+}
+#rulerBtn[aria-pressed="true"]{
+  background:#ead19a;
+  color:#223e38;
+  border-color:#ead19a;
+  font-weight:700;
+}
+@media(min-width:900px){
+  .vr-subjects{position:sticky;top:8px;max-height:calc(100svh - 16px);overflow:auto}
+  .vr-note input{font-size:14px}
+}
+@media(max-width:899px){
+  .vr-bench{display:block;padding:0 10px 18px}
+  .vr-subjects{display:grid;grid-template-columns:minmax(0,1fr)}
+  .vr-scroll{
+    flex-direction:row;
+    gap:8px;
+    width:100%;
+    max-width:100%;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    padding-bottom:4px;
+    scroll-snap-type:x mandatory;
+  }
+  .vr-glabel{display:none}
+  .vr-sub{flex:0 0 220px;scroll-snap-align:start;width:220px}
+  .vr-poles{grid-template-columns:1fr}
+  .vr-top{padding-left:10px;padding-right:10px}
+}
