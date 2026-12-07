@@ -1,0 +1,3 @@
+const scope=self.registration.scope,root=new URL('local/',scope).href,meta='ceo002-meta-v1',pointer=new URL('__pointer__',scope).href;
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(root))return;e.respondWith((async()=>{const p=await(await caches.open(meta)).match(pointer);if(p){const u=new URL(e.request.url);u.search='';const r=await(await caches.open(await p.text())).match(u.href);if(r)return r;}return e.request.mode==='navigate'?Response.redirect(scope,302):new Response('Local file unavailable',{status:404});})());});
