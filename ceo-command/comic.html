@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEO决策辅助系统 · 每日一集</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#fbf4e2; --paper2:#f0e4c9; --ink:#1b2333; --ink2:#465264; --ink3:#7c8798;
+  --orange:#e2612c; --orange2:#f08a48; --blue:#1b3a6b; --green:#3f7a5c; --red:#b93b32;
+}
+html,body{height:100%}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 520px at 18% -8%, rgba(226,97,44,.10), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, rgba(27,58,107,.20), transparent 55%),
+    linear-gradient(#1e222a,#15181e 60%,#111419);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(circle at 50% 18%,#000 38%,transparent 82%);
+}
+.serif{font-family:"Noto Serif SC","Songti SC",serif}
+
+/* ===== 布局 ===== */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:228px minmax(0,1fr);gap:20px;max-width:1560px;margin:0 auto;padding:20px 20px 34px}
+
+/* ===== 左栏 ===== */
+.rail{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:15px;padding:16px 14px;border:1px solid rgba(251,244,226,.13);border-radius:14px;background:linear-gradient(180deg,rgba(251,244,226,.055),rgba(251,244,226,.015));backdrop-filter:blur(6px)}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand-mark{font-family:"Noto Serif SC",serif;font-weight:900;font-size:23px;letter-spacing:.05em;color:#fbf4e2}
+.brand-sub{font-size:10.5px;letter-spacing:.2em;color:rgba(251,244,226,.45)}
+.me{display:flex;align-items:center;gap:9px}
+.me-photo{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:0 0 auto;border:2px solid rgba(251,244,226,.7);box-shadow:0 0 0 3px rgba(226,97,44,.22)}
+.me-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.me-meta{display:flex;flex-direction:column;gap:1px;min-width:0}
+.me-meta b{font-size:12.5px;color:#fbf4e2;font-weight:600}
+.me-meta span{font-size:10px;color:rgba(251,244,226,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-label{display:flex;align-items:center;gap:8px;font-size:9.5px;letter-spacing:.2em;color:rgba(251,244,226,.4)}
+.rail-label::after{content:"";flex:1;height:1px;background:rgba(251,244,226,.14)}
+.src-list{display:flex;flex-direction:column;gap:5px}
+.src{display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:7px;padding:7px 8px;border-radius:9px;cursor:pointer;border:1px solid transparent;background:rgba(251,244,226,.04);transition:.18s;text-align:left;font-family:inherit}
+.src:hover{background:rgba(251,244,226,.09);border-color:rgba(251,244,226,.15)}
+.src.on{border-color:rgba(226,97,44,.6);background:rgba(226,97,44,.13)}
+.src-i{font-size:13px;line-height:1;text-align:center;color:rgba(251,244,226,.7)}
+.src-n{font-size:11.5px;color:rgba(251,244,226,.85)}
+.src-n small{display:block;font-size:9px;color:rgba(251,244,226,.4)}
+.dot{width:7px;height:7px;border-radius:50%}
+.dot.ok{background:#5fae86;box-shadow:0 0 8px rgba(95,174,134,.6)}
+.dot.warn{background:var(--orange2);box-shadow:0 0 8px rgba(240,138,72,.65)}
+.dot.idle{background:rgba(251,244,226,.26)}
+.privacy{display:flex;flex-direction:column;gap:6px}
+.privacy-track{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:10px;background:rgba(0,0,0,.28);border:1px solid rgba(251,244,226,.1)}
+.privacy-track button{border:0;background:transparent;color:rgba(251,244,226,.55);font-size:10.5px;padding:6px 0;border-radius:8px;cursor:pointer;font-family:inherit;transition:.18s}
+.privacy-track button.on{background:linear-gradient(180deg,#f3ead6,#e6d8bb);color:#20293a;font-weight:700}
+.privacy-note{font-size:9.5px;line-height:1.55;color:rgba(251,244,226,.42)}
+.rail-foot{margin-top:2px;padding-top:10px;border-top:1px dashed rgba(251,244,226,.16);display:flex;justify-content:space-between;font-size:9.5px;color:rgba(251,244,226,.4)}
+.rail-foot b{color:rgba(251,244,226,.72);font-weight:500}
+
+/* ===== 顶栏 ===== */
+.main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.topbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:11px 14px;border-radius:12px;background:linear-gradient(180deg,rgba(22,26,33,.96),rgba(22,26,33,.8));border:1px solid rgba(251,244,226,.13);backdrop-filter:blur(10px)}
+.epno{display:flex;align-items:baseline;gap:8px}
+.epno b{font-family:"Noto Serif SC",serif;font-size:18px;color:#fbf4e2}
+.epno span{font-size:10.5px;color:rgba(251,244,226,.45)}
+.navday{display:flex;align-items:center;gap:3px;padding:3px;border-radius:9px;background:rgba(0,0,0,.3);border:1px solid rgba(251,244,226,.1);flex:0 0 auto}
+.navday button{width:24px;height:24px;border-radius:7px;border:0;cursor:pointer;background:transparent;color:rgba(251,244,226,.6);font-size:12px;font-family:inherit}
+.navday button:hover{background:rgba(251,244,226,.12);color:#fbf4e2}
+.navday button:disabled{opacity:.25;cursor:not-allowed}
+.daylist{display:flex;gap:2px;flex:0 0 auto}
+.daylist button{padding:4px 8px;border-radius:7px;border:0;cursor:pointer;font-family:inherit;background:transparent;color:rgba(251,244,226,.55);font-size:10.5px;white-space:nowrap;min-width:44px;text-align:center}
+.daylist button.on{background:linear-gradient(180deg,#f3ead6,#e6d8bb);color:#1b2333;font-weight:700}
+.playgrp{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:nowrap}
+.pbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:11px;border:1px solid rgba(251,244,226,.2);background:transparent;color:rgba(251,244,226,.65);transition:.18s}
+.pbtn:hover{border-color:rgba(251,244,226,.45);color:#fbf4e2}
+.pbtn.hot{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:600}
+.pbtn.hot:hover{background:#d2541f}
+.pbtn.on{background:rgba(226,97,44,.16);border-color:rgba(226,97,44,.6);color:#f6c9ae}
+.filters{display:flex;gap:4px;flex-wrap:wrap;flex:1 0 100%;order:9}
+.chip{padding:4px 9px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:10px;border:1px solid rgba(251,244,226,.16);background:transparent;color:rgba(251,244,226,.55);transition:.16s;white-space:nowrap}
+.chip:hover{color:#fbf4e2;border-color:rgba(251,244,226,.35)}
+.chip.on{background:rgba(226,97,44,.9);border-color:rgba(226,97,44,.9);color:#fff;font-weight:600}
+
+/* ===== 漫画页 ===== */
+.book{position:relative;padding:26px 26px 22px;border-radius:5px;
+  background:
+    radial-gradient(1200px 320px at 8% -10%,rgba(255,255,255,.55),transparent 60%),
+    linear-gradient(155deg,#fdf8ec 0%,#f7edd6 52%,#eee0c0 100%);
+  border:1.5px solid rgba(27,35,51,.9);
+  box-shadow:4px 5px 0 rgba(27,35,51,.3), 0 20px 46px -14px rgba(0,0,0,.75);
+  overflow:hidden;
+}
+.book::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(27,35,51,.22) .7px,transparent .8px);background-size:4.5px 4.5px;opacity:.14;mix-blend-mode:multiply}
+.book-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;position:relative;z-index:2}
+.book-title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:15px;letter-spacing:.03em;color:#1b2333}
+.book-meta{font-size:10px;letter-spacing:.14em;color:var(--ink3);margin-right:6px}
+.book-line{flex:1;height:1.5px;background:repeating-linear-gradient(90deg,rgba(27,35,51,.34) 0 7px,transparent 7px 13px)}
+.book-no{font-family:"Noto Serif SC",serif;font-size:10px;letter-spacing:.2em;color:var(--ink3)}
+
+.grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,1fr);gap:9px;
+  grid-template-areas:
+   "think think think think think think think act act act act act"
+   "tool tool tool tool deliver deliver deliver deliver deliver deliver deliver deliver"
+   "rev rev rev rev rev rev rev rev rev rev rev rev"
+   "pub pub pub pub pub pub pub ev ev ev ev ev";
+}
+.cell{position:relative;display:flex;flex-direction:column;background:#fffdf5;border:1.4px solid rgba(27,35,51,.92);overflow:hidden;
+  box-shadow:2px 2px 0 rgba(27,35,51,.16);min-height:0}
+.cell.p-think{grid-area:think}.cell.p-act{grid-area:act}.cell.p-tool{grid-area:tool}
+.cell.p-deliver{grid-area:deliver}.cell.p-rev{grid-area:rev}.cell.p-pub{grid-area:pub}.cell.p-ev{grid-area:ev}
+.cell.p-rev{display:grid;grid-template-columns:minmax(300px,38%) minmax(0,1fr);grid-template-rows:1fr}
+.cell.p-rev .art{height:100%;min-height:216px}
+.cell.p-rev .body{justify-content:center;padding-left:2px}
+@media(max-width:1000px){.p-tool .say{display:none}}
+.cell.p-rev .h{margin-bottom:8px}
+.cell.in{animation:cellIn .55s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cellIn{0%{clip-path:inset(0 100% 0 0);opacity:.4}100%{clip-path:inset(0 0 0 0);opacity:1}}
+.cell.focus{z-index:6;transform:scale(1.028);box-shadow:3px 4px 0 rgba(27,35,51,.22),0 18px 40px -10px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.3,1),box-shadow .45s}
+.cell.blur{filter:brightness(.95) saturate(.85)}
+
+.art{position:relative;width:100%;overflow:hidden;background:#f3e9d4;flex:0 0 auto}
+.art svg{display:block;width:100%;height:100%}
+.art.he-think{height:186px}.art.he-act{height:186px}.art.he-tool{height:150px}
+.art.he-deliver{height:214px}.art.he-rev{height:200px}.art.he-pub{height:150px}.art.he-ev{height:150px}
+
+.cap{position:absolute;left:9px;top:9px;z-index:7;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;background:var(--ink);color:#f7eed8;font-size:9.5px;font-weight:700;letter-spacing:.12em;border-radius:2px;box-shadow:2px 2px 0 rgba(226,97,44,.85)}
+.idx{position:absolute;right:8px;top:8px;z-index:4;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-size:10.5px;font-weight:900;color:var(--orange);border:1.4px solid rgba(226,97,44,.55);background:rgba(255,255,255,.65);transform:rotate(6deg)}
+.say{position:absolute;z-index:5;top:38px;left:10px;max-width:64%;padding:8px 11px;background:#fff;border:1.5px solid rgba(27,35,51,.85);border-radius:11px;
+  font-family:"Noto Serif SC",serif;font-weight:600;font-size:11.5px;line-height:1.5;color:#1b2333;
+  box-shadow:2px 2px 0 rgba(27,35,51,.14);opacity:0}
+.say.on{opacity:1;animation:sayIn .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes sayIn{0%{opacity:0;transform:translateY(8px) scale(.9)}60%{opacity:1;transform:translateY(0) scale(1.02)}100%{transform:scale(1)}}
+.say::after{content:"";position:absolute;bottom:-9px;left:18px;width:0;height:0;border-left:8px solid transparent;border-right:1px solid transparent;border-top:10px solid #fff}
+.say::before{content:"";position:absolute;bottom:-12px;left:16px;width:0;height:0;border-left:10px solid transparent;border-right:1px solid transparent;border-top:12px solid rgba(27,35,51,.85)}
+.say.r{left:auto;right:10px;top:38px}
+.say.b{top:auto;bottom:12px;left:10px}
+.say.b::after{bottom:auto;top:-9px;border-top:0;border-bottom:10px solid #fff;border-left:8px solid transparent;border-right:1px solid transparent}
+.say.b::before{bottom:auto;top:-12px;border-top:0;border-bottom:12px solid rgba(27,35,51,.85);border-left:10px solid transparent;border-right:1px solid transparent}
+.say.r::after{left:auto;right:18px}.say.r::before{left:auto;right:16px}
+
+/* 格下文字 */
+.body{padding:9px 11px 10px;display:flex;flex-direction:column;gap:5px;position:relative;z-index:3;flex:1}
+.h{font-family:"Noto Serif SC",serif;font-weight:900;font-size:13.5px;line-height:1.32;color:#151c29}
+.h em{font-style:normal;color:var(--orange)}
+.f{font-size:10px;line-height:1.55;color:var(--ink2)}
+.f b{color:#151c29}
+.kv{display:flex;align-items:baseline;gap:6px;margin-top:auto}
+.kv b{font-family:"Noto Serif SC",serif;font-weight:900;font-size:27px;line-height:1;color:var(--orange);text-shadow:1.5px 1.5px 0 rgba(27,35,51,.1)}
+.kv span{font-size:9px;color:var(--ink3);line-height:1.3}
+.hot{position:absolute;right:8px;bottom:8px;z-index:6;padding:3px 8px;border-radius:99px;cursor:pointer;border:1px solid rgba(27,35,51,.22);background:rgba(255,255,255,.7);font-size:9px;color:var(--ink2);font-family:inherit}
+.hot:hover{background:var(--ink);color:#f7eed8}
+
+/* 推翻格 */
+.revline{display:grid;grid-template-columns:1fr 22px 1fr;gap:6px;align-items:center;position:relative;z-index:3}
+.ro{padding:6px 9px;border:1px solid rgba(27,35,51,.4);border-radius:2px;font-size:10px;color:#5f6a7a;text-decoration:line-through;text-decoration-color:rgba(185,59,50,.5);text-decoration-thickness:1.5px;background:rgba(255,255,255,.5);position:relative}
+.ro .x{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg);font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;color:rgba(226,97,44,.9);opacity:0;font-style:normal}
+.ro .x.on{animation:stampIn .4s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stampIn{0%{opacity:0;transform:translate(-50%,-50%) rotate(-10deg) scale(1.8)}70%{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(.96)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(1)}}
+.rn{padding:6px 9px;border:1.4px solid rgba(226,97,44,.7);border-radius:2px;font-size:10.5px;font-weight:700;color:#1b2333;background:linear-gradient(140deg,#fffdf6,#ffe9d2)}
+.rw{grid-column:1/-1;font-size:9px;color:var(--ink3);line-height:1.45}
+.rw b{color:#a8431c}
+
+/* ===== AI 员工走廊 ===== */
+.bay{position:relative;padding:11px 14px 13px;border-radius:12px;border:1px solid rgba(251,244,226,.13);
+  background:linear-gradient(180deg,rgba(251,244,226,.05),rgba(251,244,226,.02));overflow:hidden}
+.bay-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.bay-head b{font-size:11px;color:#e8dcc4;letter-spacing:.08em}
+.bay-head span{font-size:9.5px;color:rgba(251,244,226,.42)}
+.bay-line{flex:1;height:1px;background:rgba(251,244,226,.12);min-width:20px}
+.floor{position:relative;height:66px;border-radius:8px;background:linear-gradient(180deg,rgba(251,244,226,.06),rgba(251,244,226,.02));border:1px solid rgba(251,244,226,.08);overflow:hidden}
+.floor::before{content:"";position:absolute;left:0;right:0;bottom:14px;height:1px;background:repeating-linear-gradient(90deg,rgba(251,244,226,.16) 0 10px,transparent 10px 18px)}
+.worker{position:absolute;bottom:8px;display:flex;flex-direction:column;align-items:center;cursor:pointer;animation:walk var(--sp) linear infinite alternate;will-change:transform}
+@keyframes walk{0%{transform:translateX(0)}100%{transform:translateX(var(--dist))}}
+.worker .mini{position:relative;width:26px;height:40px}
+.worker .mini svg{width:100%;height:100%;display:block}
+.worker .lb{font-size:8px;letter-spacing:.05em;color:rgba(251,244,226,.6);margin-top:2px;white-space:nowrap}
+.worker .ct{position:absolute;top:-7px;right:-9px;font-size:8px;line-height:1;padding:2px 4px;border-radius:99px;background:var(--orange);color:#fff;font-weight:700}
+.worker:hover .lb{color:#fbf4e2}
+.worker.busy .mini{animation:bob .9s ease-in-out infinite}
+.worker:not(.busy){animation:none}
+.worker:not(.busy) .wleg{animation:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.wleg{transform-origin:50% 0;animation:legs .55s linear infinite alternate}
+.wleg2{animation-delay:-.27s}
+@keyframes legs{0%{transform:rotate(-9deg)}100%{transform:rotate(9deg)}}
+.bay-foot{display:flex;justify-content:space-between;margin-top:7px;font-size:9px;color:rgba(251,244,226,.36);gap:10px;flex-wrap:wrap}
+.bay-foot b{color:rgba(251,244,226,.6);font-weight:500}
+
+/* ===== 关系演变 ===== */
+.rel{position:relative;border-radius:12px;border:1px solid rgba(251,244,226,.13);background:linear-gradient(180deg,rgba(27,58,107,.16),rgba(27,58,107,.05));padding:12px 14px 10px;overflow:hidden}
+.rel-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.rel-head b{font-size:11px;color:#e8dcc4;letter-spacing:.08em}
+.rel-head span{font-size:9.5px;color:rgba(251,244,226,.42)}
+.rel-tabs{display:flex;gap:3px;margin-left:auto;background:rgba(0,0,0,.3);padding:3px;border-radius:8px;border:1px solid rgba(251,244,226,.1)}
+.rel-tabs button{border:0;background:transparent;color:rgba(251,244,226,.55);font-size:9.5px;padding:3px 8px;border-radius:6px;cursor:pointer;font-family:inherit}
+.rel-tabs button.on{background:linear-gradient(180deg,#f3ead6,#e6d8bb);color:#1b2333;font-weight:700}
+.rel-svg{width:100%;height:290px;display:block}
+.re-node{transition:opacity .4s,transform .4s}
+.re-node.pop{animation:pop .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+.re-edge{stroke-dashoffset:1200;transition:opacity .4s}
+.re-edge.draw{animation:draw .8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.swipehint{display:none}
+.rel-foot{display:flex;gap:14px;flex-wrap:wrap;font-size:9px;color:rgba(251,244,226,.4);margin-top:4px}
+.rel-foot span{display:inline-flex;align-items:center;gap:4px}
+.sw{width:9px;height:2px;border-radius:2px;display:inline-block}
+
+/* ===== 抽屉 ===== */
+.dw{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end;background:rgba(8,10,14,0);pointer-events:none;transition:background .25s}
+.dw.open{pointer-events:auto;background:rgba(8,10,14,.55)}
+.dw-panel{width:min(440px,92vw);height:100%;overflow-y:auto;background:linear-gradient(160deg,#fdf8ec,#f2e7cf);border-left:2px solid rgba(27,35,51,.8);padding:20px 18px 34px;transform:translateX(102%);transition:transform .3s cubic-bezier(.2,.8,.3,1);box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+.dw.open .dw-panel{transform:none}
+.dw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.dw-kicker{font-size:9.5px;letter-spacing:.2em;color:var(--ink3)}
+.dw-h{font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px;line-height:1.35;margin-top:4px}
+.dw-x{width:28px;height:28px;border-radius:50%;border:1.4px solid rgba(27,35,51,.5);background:transparent;color:var(--ink);cursor:pointer;font-size:13px;flex:0 0 auto;font-family:inherit}
+.dw-x:hover{background:var(--ink);color:#f7eed8}
+.dw-sec{margin-top:16px}
+.dw-sec h4{font-size:9.5px;letter-spacing:.18em;color:var(--ink3);font-weight:500;padding-bottom:5px;border-bottom:1px solid rgba(27,35,51,.16);margin-bottom:8px}
+.dw-item{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px dashed rgba(27,35,51,.13)}
+.dw-item .ih{font-size:11.5px;color:var(--ink);font-weight:600}
+.dw-item .im{font-size:9.5px;letter-spacing:.05em;color:var(--ink3)}
+.dw-item .it{font-size:11px;line-height:1.6;color:var(--ink2);margin-top:1px}
+.lockbar{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border-radius:4px;background:rgba(27,35,51,.06);font-size:10px;color:#5b6676;line-height:1.5}
+.lockbar b{color:#96322a}
+.dw-tagrow{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.dw-tag{font-size:9px;padding:2px 7px;border-radius:99px;background:rgba(226,97,44,.13);color:#a8431c}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);padding:8px 15px;border-radius:99px;z-index:50;background:rgba(27,35,51,.96);color:#f7eed8;font-size:11px;border:1px solid rgba(251,244,226,.2);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.runbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:center;pointer-events:none}
+.runpill{margin-bottom:14px;padding:7px 14px;border-radius:99px;background:rgba(15,18,24,.92);border:1px solid rgba(251,244,226,.2);color:#e8dcc4;font-size:11px;letter-spacing:.04em;display:flex;gap:9px;align-items:center;opacity:0;transform:translateY(10px);transition:.25s}
+.runpill.on{opacity:1;transform:none}
+.runpill i{font-style:normal;color:var(--orange2);font-size:9px;letter-spacing:.18em}
+
+@media(prefers-reduced-motion:reduce){body.motion *{animation:none !important}}
+@media(max-width:1200px){
+  .grid{grid-template-areas:
+   "think think think think think think think think act act act act"
+   "tool tool tool tool tool tool deliver deliver deliver deliver deliver deliver"
+   "rev rev rev rev rev rev rev rev rev rev rev rev"
+   "pub pub pub pub pub pub pub pub ev ev ev ev"}
+}
+@media(max-width:1000px){
+  .swipehint{display:inline;color:rgba(251,244,226,.5);font-size:9px}
+  .app{grid-template-columns:1fr;padding:12px 11px 26px}
+  .cell.p-rev{display:flex;flex-direction:column}
+  .cell.p-rev .art{height:176px;min-height:0}
+  .rel{overflow-x:auto}
+  .rel-svg{min-width:900px;height:300px}
+  .fan{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+  .art.he-deliver{height:290px}
+  .rail{position:static}
+  .grid{grid-template-columns:1fr;grid-template-areas:"think" "act" "tool" "deliver" "rev" "pub" "ev"}
+  .playgrp{margin-left:0;flex-wrap:wrap}
+  .art.he-think,.art.he-act,.art.he-rev{height:176px}
+  .rel-svg{height:340px}
+  .book{padding:16px 14px 14px}
+}
+</style>
+</head>
+<body class="motion">
+
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-mark serif">CEO决策辅助系统</span>
+      <span class="brand-sub">每日一集 · 动起来的漫画</span>
+    </div>
+    <div class="me">
+      <div class="me-photo"><img id="avatarImg" src="" alt="CEO"></div>
+      <div class="me-meta"><b>企业经营者</b><span>客户专属世界 · 模拟</span></div>
+    </div>
+    <div class="rail-label">参谋阵容</div>
+    <div class="src-list" id="srcList"></div>
+    <div class="rail-label">案例与决策</div><div class="privacy" hidden><div id="privacyTrack"></div><div id="privacyNote"></div></div><button class="pbtn" onclick="document.getElementById('wisdom').scrollIntoView({behavior:'smooth'})">战略智慧引擎</button><div class="rail-foot"><span>种子 <b id="seedTxt">20261206</b></span><span>可复算 <b>✓</b></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="epno"><b id="epNo" class="serif">第 3 集</b><span id="epDate">2026.12.06 周日</span></div>
+      <div class="navday"><button id="prevDay">‹</button><div class="daylist" id="dayList"></div><button id="nextDay">›</button></div>
+      <div class="playgrp">
+        <button class="pbtn hot" id="playBtn">▶ 播本集</button>
+        <button class="pbtn" id="motionBtn">动效开</button>
+        <button class="pbtn" id="zoomBtn">推镜</button>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip on" data-f="all">全部</button>
+        <button class="chip" data-f="推翻">推翻</button>
+        <button class="chip" data-f="交付">交付</button>
+        <button class="chip" data-f="发布">发布</button>
+        <button class="chip" data-f="未完成">未完成</button>
+      </div>
+    </header>
+
+    <section class="book">
+      <div class="book-head">
+        <span class="book-title serif" id="bookTitle">本集：把工作台画成漫画</span>
+        <span class="book-line"></span>
+        <span class="book-meta" id="bookMeta">6 问 · 一天一格</span>
+        <span class="book-no" id="bookNo">P.03</span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="bay">
+      <div class="bay-head">
+        <b>数字员工走廊</b>
+        <span>模拟任务驱动走动 · 非实时后台</span>
+        <span class="bay-line"></span>
+        <span id="bayStat">今日上岗 6 人</span>
+      </div>
+      <div class="floor" id="floor"></div>
+      <div class="bay-foot"><span>点一个员工＝只看他那条线</span><span id="bayTip">脚步停下的，是今天没动的来源</span></div>
+    </section>
+
+    <section class="rel">
+      <div class="rel-head">
+        <b>关系演变</b><span>今天谁和谁接上了，谁断了</span><span class="swipehint">左右拖动看全图 →</span>
+        <div class="rel-tabs" id="relTabs"></div>
+      </div>
+      <svg class="rel-svg" id="relSvg" viewBox="0 0 1180 290" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="rel-foot">
+        <span><i class="sw" style="background:#e2612c"></i>今天新接上的</span>
+        <span><i class="sw" style="background:#8fb4e0"></i>早就有的</span>
+        <span><i class="sw" style="background:#b93b32"></i>断掉的</span>
+        <span><i class="sw" style="background:#f0c34a"></i>今天在跑</span>
+      </div>
+    </section>
+  <section class="book" id="wisdom"><div class="book-head"><b class="book-title">战略智慧引擎 · 经典案例与能力调用</b></div><p class="f">选择历史方法卡，执行对应工具。所有金额为可调整的模拟参数，无需客户私人数据。人物未参与咨询。</p><div id="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0"></div><div class="cell" style="padding:16px"><div id="toolName" class="h"></div><div id="toolNote" class="f"></div><div id="params"></div><div id="output" class="h" aria-live="polite"></div><div id="plot"></div><button class="hot" style="position:static" id="record">登记模拟决策</button></div><p class="f" id="records"></p></section><section class="book"><div class="book-head"><b class="book-title">能力演变 · 已配置分析任务</b></div><div id="capabilities"></div><p class="f">按本集任务配置计算覆盖，不代表老板能力评分或真实履职成绩。</p></section></main>
+</div>
+
+<div class="dw" id="dw"><div class="dw-panel" id="dwPanel"></div></div>
+<div class="toast" id="toast"></div>
+<div class="runbar"><div class="runpill" id="runpill"><i>EP</i><span id="runTxt"></span></div></div>
+
+<script>
+const IMG={avatar:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><rect width="50" height="50" fill="#f3ead6"/><circle cx="25" cy="17" r="10" fill="#d9b59b"/><path d="M8 50V40Q25 20 42 40V50" fill="#1b3a6b"/></svg>')};
+const INK='#1b2333', SKIN='#efe3cd', OR='#e2612c', BL='#1b3a6b';
+
+function fig(pose,x,y,s){
+  s=s||1;
+  const arm={
+    think:`<path d="M44 30 Q58 18 40 -14" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+           <circle cx="38" cy="-18" r="6" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>`,
+    write:`<path d="M44 28 Q56 52 40 66" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+           <circle cx="39" cy="68" r="5.6" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>
+           <path d="M39 68 l14 6" stroke="${OR}" stroke-width="2.4" stroke-linecap="round"/>`,
+    type:`<path d="M42 30 Q52 56 30 66" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+           <circle cx="27" cy="67" r="5.4" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>
+           <path d="M-42 30 Q-52 56 -30 66" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+           <circle cx="-27" cy="67" r="5.4" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>`,
+    present:`<path d="M44 30 Q66 22 74 4" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+             <circle cx="76" cy="0" r="6" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>`,
+    cross:`<path d="M44 28 Q64 6 52 -22" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+           <circle cx="51" cy="-25" r="5.6" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>
+           <path d="M36 -30 l26 22 M62 -30 l-26 22" stroke="${OR}" stroke-width="3" stroke-linecap="round"/>`,
+    stare:`<path d="M45 30 Q54 50 34 58" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+           <path d="M-45 30 Q-54 50 -34 58" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+           <circle cx="32" cy="59" r="5.2" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>
+           <circle cx="-32" cy="59" r="5.2" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>`,
+    hold:`<path d="M44 30 Q62 40 66 18" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <circle cx="67" cy="14" r="6" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/>`
+  }[pose]||'';
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M-52 78 Q-50 34 -26 26 L-8 20 L8 20 L26 26 Q50 34 52 78 Z" fill="${BL}"/>
+    <path d="M-8 22 L0 40 L8 22 L6 18 L-6 18 Z" fill="${SKIN}"/>
+    <path d="M-2 40 L6 40 L10 74 L-6 74 Z" fill="${OR}"/>
+    <path d="M-24 26 L-6 20 L-2 40 Z" fill="#22304a"/>
+    <path d="M24 26 L6 20 L2 40 Z" fill="#22304a"/>
+    <path d="M-9 12 L9 12 L8 24 L-8 24 Z" fill="${SKIN}"/>
+    <ellipse cx="0" cy="-8" rx="25" ry="28" fill="${SKIN}"/>
+    <path d="M-26 -14 Q-27 -42 -2 -44 Q22 -45 25 -24 Q20 -34 4 -32 Q-14 -30 -22 -16 Z" fill="${INK}"/>
+    <path d="M-24 -10 Q-30 -6 -29 2" stroke="${INK}" stroke-width="2" fill="none"/>
+    <rect x="-21" y="-11" width="17" height="12" rx="3" fill="none" stroke="${INK}" stroke-width="1.8"/>
+    <rect x="3" y="-11" width="17" height="12" rx="3" fill="none" stroke="${INK}" stroke-width="1.8"/>
+    <path d="M-4 -6 L3 -6" stroke="${INK}" stroke-width="1.6"/>
+    <path d="M-17 -5 L-14 -5 M8 -5 L11 -5" stroke="${INK}" stroke-width="1.6"/>
+    <path d="M-5 9 Q0 11 5 9" stroke="${INK}" stroke-width="1.4" fill="none"/>
+    ${arm}
+  </g>`;
+}
+function speed(){
+  return `<g opacity=".45" stroke="${INK}" stroke-width="1.2">
+    <path d="M0 34 h44"/><path d="M6 50 h36"/><path d="M-4 66 h52"/><path d="M10 82 h40"/></g>`;
+}
+function tone(x,y,w,h,gap){
+  gap=gap||6; let d='';
+  for(let i=0;i<w;i+=gap) for(let j=0;j<h;j+=gap) d+=`<circle cx="${x+i}" cy="${y+j}" r="1.1" fill="${INK}" opacity=".2"/>`;
+  return `<g>${d}</g>`;
+}
+function art(key){
+  const V='viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"';
+  if(key==='think') return `<svg ${V}>
+    <rect width="400" height="220" fill="#f3e9d4"/>${tone(0,0,400,220,7)}
+    <path d="M0 168 H400" stroke="${INK}" stroke-width="1.2" opacity=".28"/>
+    <rect x="196" y="34" width="168" height="112" fill="#fffdf6" stroke="${INK}" stroke-width="1.6"/>
+    <rect x="188" y="146" width="184" height="6" fill="${BL}"/>
+    <path d="M214 60 h132 M214 78 h108 M214 96 h120" stroke="${INK}" stroke-width="1.4" opacity=".5"/>
+    <path d="M214 120 h86" stroke="${OR}" stroke-width="2"/>
+    ${fig('present',96,132,0.92)}${speed()}</svg>`;
+  if(key==='act') return `<svg ${V}>
+    <rect width="400" height="220" fill="#f5ecd8"/>${tone(0,0,400,220,7)}
+    <rect x="150" y="120" width="196" height="10" fill="${BL}"/>
+    <rect x="244" y="60" width="96" height="62" fill="#fffdf6" stroke="${INK}" stroke-width="1.5"/>
+    <path d="M254 74 h64 M254 88 h76 M254 102 h52" stroke="${INK}" stroke-width="1.2" opacity=".45"/>
+    <path d="M254 112 h30" stroke="${OR}" stroke-width="2"/>
+    <rect x="282" y="130" width="20" height="10" fill="${BL}"/>
+    ${fig('type',96,128,0.94)}
+    <path d="M300 150 l28 22" stroke="${OR}" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></svg>`;
+  if(key==='tool') return `<svg ${V}>
+    <rect width="400" height="220" fill="#f2e8d2"/>${tone(0,0,400,220,7)}
+    <rect x="176" y="26" width="196" height="164" fill="#fffdf6" stroke="${INK}" stroke-width="1.6"/>
+    <text x="192" y="46" font-size="11" fill="${INK}" font-family="serif" font-weight="700">战略工具 · 方法库</text>
+    ${['技术资产复用','资本配置','产业分工','经营核算'].map((t,i)=>{
+      const on=i===0;
+      return `<circle cx="196" cy="${70+i*28}" r="4.5" fill="${on?'#4f9a72':'#c05a4f'}"/>
+      <text x="210" y="${74+i*28}" font-size="9.5" fill="#465264">${t}</text>
+      <rect x="316" y="${60+i*28}" width="40" height="13" rx="2" fill="${on?'rgba(79,154,114,.18)':'rgba(192,90,79,.14)'}"/>
+      <text x="336" y="${70+i*28}" font-size="8" text-anchor="middle" fill="${on?'#356b4d':'#8f3a31'}">${on?'可用':'未开通'}</text>`;
+    }).join('')}
+    ${fig('stare',88,126,0.9)}</svg>`;
+  if(key==='deliver') return `<svg ${V}>
+    <rect width="400" height="220" fill="#f5ecd8"/>${tone(0,0,400,220,7)}
+    <rect x="120" y="128" width="252" height="9" fill="${BL}"/>
+    ${[0,1,2,3].map(i=>`<g transform="translate(${136+i*54},${68+i%2*4}) rotate(${i%2?2:-2})">
+      <rect width="46" height="58" fill="#fffdf6" stroke="${INK}" stroke-width="1.3"/>
+      <path d="M6 10 h34 M6 20 h30 M6 30 h34" stroke="${INK}" stroke-width="1" opacity=".4"/>
+      <circle cx="23" cy="44" r="8" fill="none" stroke="${OR}" stroke-width="1.6"/></g>`).join('')}
+    ${fig('hold',88,124,0.92)}</svg>`;
+  if(key==='rev') return `<svg ${V}>
+    <rect width="400" height="220" fill="#f4ead5"/>${speed()}${tone(0,0,400,220,8)}
+    <g transform="translate(152,50) rotate(-6)">
+      <rect width="92" height="104" fill="#fffdf6" stroke="${INK}" stroke-width="1.6"/>
+      <path d="M10 18 h66 M10 32 h54 M10 46 h62 M10 60 h40" stroke="${INK}" stroke-width="1.2" opacity=".45"/>
+      <text x="46" y="86" font-size="9" text-anchor="middle" fill="#7c8798">原有假设</text>
+      <path d="M8 10 L84 96 M84 10 L8 96" stroke="${OR}" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(276,64) rotate(4)">
+      <rect width="86" height="96" fill="#fff8e9" stroke="${OR}" stroke-width="2"/>
+      <path d="M10 16 h62 M10 30 h50 M10 44 h58" stroke="${INK}" stroke-width="1.2" opacity=".45"/>
+      <rect x="10" y="54" width="26" height="30" fill="${BL}"/><rect x="42" y="54" width="26" height="30" fill="${OR}" opacity=".8"/>
+      <text x="43" y="92" font-size="9" text-anchor="middle" fill="#a8431c" font-weight="700">修正假设</text>
+    </g>
+    <path d="M248 108 h24" stroke="${OR}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M264 100 l10 8 l-10 8" fill="none" stroke="${OR}" stroke-width="3"/>
+    ${fig('cross',80,140,0.98)}</svg>`;
+  if(key==='pub') return `<svg ${V}>
+    <rect width="400" height="220" fill="#f2e7d0"/>${tone(0,0,400,220,7)}
+    <rect x="158" y="118" width="212" height="9" fill="${BL}"/>
+    <rect x="196" y="40" width="150" height="76" fill="#fffdf6" stroke="${INK}" stroke-width="1.5"/>
+    <rect x="204" y="48" width="134" height="48" fill="#e9dfc8"/>
+    <text x="271" y="78" font-size="11" text-anchor="middle" fill="#8a7c68">验证条件</text>
+    <rect x="238" y="116" width="20" height="10" fill="${BL}"/>
+    ${fig('stare',92,126,0.9)}
+</svg>`;
+  if(key==='ev') return `<svg ${V}>
+    <rect width="400" height="220" fill="#f5ecd8"/>${tone(0,0,400,220,7)}
+    <rect x="44" y="26" width="150" height="170" fill="#fffdf6" stroke="${INK}" stroke-width="1.5"/>
+    ${[0,1,2,3,4].map(i=>`<path d="M58 ${52+i*28} h${110-i*10}" stroke="${INK}" stroke-width="1.2" opacity=".4"/>
+      <circle cx="52" cy="${48+i*28}" r="2.6" fill="${OR}"/>`).join('')}
+    <path d="M214 150 h96" stroke="${OR}" stroke-width="2.6"/>
+    <path d="M304 142 l12 8 l-12 8" fill="none" stroke="${OR}" stroke-width="2.6"/>
+    <text x="216" y="136" font-size="9" fill="#a8431c" letter-spacing="2">NEXT</text>
+    ${fig('write',318,66,0.72)}</svg>`;
+  return '';
+}
+
+/* ===== 数据 ===== */
+const SRC_META={gh:{name:'技术球探',icon:'⌥',sub:'模拟任务'},media:{name:'市场球探',icon:'◎',sub:'模拟任务'},wx:{name:'竞争球探',icon:'✎',sub:'模拟任务'},ai:{name:'战略军师',icon:'✦',sub:'模拟任务'},doc:{name:'证据官',icon:'▤',sub:'模拟任务'},link:{name:'反方参谋',icon:'∞',sub:'模拟任务'}};const SRC_HINT={'模拟证据':'doc'};
+const DAYS=[{"date":"2026-12-01","ep":1,"week":"模拟","seed":1,"pno":"P.01","title":"市场信号出现","meta":"虚构企业 · 情报流程演示","sources":{"gh":{"n":1,"s":"ok"},"media":{"n":0,"s":"idle"},"wx":{"n":0,"s":"idle"},"ai":{"n":0,"s":"idle"},"doc":{"n":0,"s":"idle"},"link":{"n":0,"s":"idle"}},"loop":[1,0,0,0,0,0],"panels":{"think":{"tag":"情报议题","head":"设备服务化：值得观察的假设","say":"这个变化和我们的企业有关吗？","sayPos":"r","fact":"模拟经营场景 · 设备服务化：值得观察的假设","kv":{"v":"1","l":"分析步骤"},"tags":["研判"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"act":{"tag":"情报调查","head":"球探发现三类线索","say":"公开信息只能提示方向。","sayPos":"r","fact":"模拟经营场景 · 球探发现三类线索","kv":{"v":"2","l":"分析步骤"},"tags":["研判"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"tool":{"tag":"能力调度","head":"初步筛选：来源尚待核验","say":"不能把宣传当成订单。","sayPos":"r","fact":"模拟经营场景 · 初步筛选：来源尚待核验","kv":{"v":"3","l":"分析步骤"},"tags":["研判"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"deliver":{"tag":"分析结果","head":"建立客户需求调查任务","say":"先看看客户为什么付钱。","sayPos":"r","fact":"模拟经营场景 · 建立客户需求调查任务","kv":{"v":"4","l":"分析步骤"},"tags":["交付"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"rev":{"tag":"假设修正","head":"从确定机会转为待验证机会","say":"机会不是事实。","sayPos":"r","fact":"模拟经营场景 · 从确定机会转为待验证机会","kv":{"v":"5","l":"分析步骤"},"tags":["推翻"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}],"pairs":[{"from":"存在市场信号＝机会成立","to":"先核验付费需求","why":"保留反证与未观测条件"}]},"pub":{"tag":"验证计划","head":"下一步：先验证付费需求","say":"暂不需要投入资金。","sayPos":"r","fact":"模拟经营场景 · 下一步：先验证付费需求","kv":{"v":"6","l":"分析步骤"},"tags":["未完成"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}],"items":[{"s":"wait","n":"真实客户证据","x":"未取得"},{"s":"ok","n":"演示计算工具","x":"可操作"},{"s":"wait","n":"现实验证","x":"未发生"}]},"ev":{"tag":"证据与验证","head":"待核验的条件","list":[{"t":1,"src":"模拟证据","h":"客户愿意付费","x":"缺少真实合同或访谈"},{"t":1,"src":"模拟证据","h":"成本与技术条件","x":"缺少内部数据"}],"next":"下一步：以公开案例方法检验假设，不要求老板录入资料。","tags":["未完成"]}},"rel":{"nodes":[{"id":"n0","n":"企业","x":590,"y":140,"r":32,"born":0,"core":1,"run":0},{"id":"n1","n":"客户","x":300,"y":50,"r":22,"born":0,"core":0,"run":0},{"id":"n2","n":"同行","x":300,"y":140,"r":22,"born":0,"core":0,"run":0},{"id":"n3","n":"供应商","x":300,"y":230,"r":22,"born":0,"core":0,"run":0}],"edges":[{"a":"n0","b":"n1","born":0},{"a":"n0","b":"n2","born":0},{"a":"n0","b":"n3","born":0}]}},{"date":"2026-12-02","ep":2,"week":"模拟","seed":2,"pno":"P.02","title":"战略军师登场","meta":"虚构企业 · 情报流程演示","sources":{"gh":{"n":1,"s":"ok"},"media":{"n":1,"s":"ok"},"wx":{"n":1,"s":"ok"},"ai":{"n":1,"s":"ok"},"doc":{"n":0,"s":"idle"},"link":{"n":0,"s":"idle"}},"loop":[1,1,1,1,0,0],"panels":{"think":{"tag":"情报议题","head":"技术、资本与组织三种视角","say":"我需要不同的判断依据。","sayPos":"r","fact":"模拟经营场景 · 技术、资本与组织三种视角","kv":{"v":"1","l":"分析步骤"},"tags":["研判"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"act":{"tag":"情报调查","head":"识别自建与合作的差异","say":"自建不一定比合作好。","sayPos":"r","fact":"模拟经营场景 · 识别自建与合作的差异","kv":{"v":"2","l":"分析步骤"},"tags":["研判"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"tool":{"tag":"能力调度","head":"召唤案例能力组合","say":"调动技术、资本和经营方法。","sayPos":"r","fact":"模拟经营场景 · 召唤案例能力组合","kv":{"v":"3","l":"分析步骤"},"tags":["研判"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"deliver":{"tag":"分析结果","head":"启动三项确定性计算","say":"让数字检验假设。","sayPos":"r","fact":"模拟经营场景 · 启动三项确定性计算","kv":{"v":"4","l":"分析步骤"},"tags":["交付"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"rev":{"tag":"假设修正","head":"从单一路线转为三个方案","say":"先比较，再决定。","sayPos":"r","fact":"模拟经营场景 · 从单一路线转为三个方案","kv":{"v":"5","l":"分析步骤"},"tags":["推翻"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}],"pairs":[{"from":"只考虑自行建设","to":"比较自建、采购与合作","why":"保留反证与未观测条件"}]},"pub":{"tag":"验证计划","head":"等待独立验证","say":"没有客户数据，不能给确定结论。","sayPos":"r","fact":"模拟经营场景 · 等待独立验证","kv":{"v":"6","l":"分析步骤"},"tags":["未完成"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}],"items":[{"s":"wait","n":"真实客户证据","x":"未取得"},{"s":"ok","n":"演示计算工具","x":"可操作"},{"s":"wait","n":"现实验证","x":"未发生"}]},"ev":{"tag":"证据与验证","head":"待核验的条件","list":[{"t":1,"src":"模拟证据","h":"客户愿意付费","x":"缺少真实合同或访谈"},{"t":1,"src":"模拟证据","h":"成本与技术条件","x":"缺少内部数据"}],"next":"下一步：以公开案例方法检验假设，不要求老板录入资料。","tags":["未完成"]}},"rel":{"nodes":[{"id":"n0","n":"企业","x":590,"y":140,"r":32,"born":0,"core":1,"run":0},{"id":"n1","n":"客户","x":300,"y":50,"r":22,"born":0,"core":0,"run":0},{"id":"n2","n":"同行","x":300,"y":140,"r":22,"born":0,"core":0,"run":0},{"id":"n3","n":"供应商","x":300,"y":230,"r":22,"born":0,"core":0,"run":0},{"id":"n4","n":"技术军师","x":850,"y":48,"r":22,"born":1,"core":0,"run":1},{"id":"n5","n":"资本军师","x":850,"y":140,"r":22,"born":1,"core":0,"run":1},{"id":"n6","n":"经营军师","x":850,"y":230,"r":22,"born":1,"core":0,"run":1}],"edges":[{"a":"n0","b":"n1","born":0},{"a":"n0","b":"n2","born":0},{"a":"n0","b":"n3","born":0},{"a":"n0","b":"n4","born":1},{"a":"n0","b":"n5","born":1},{"a":"n0","b":"n6","born":1},{"a":"n4","b":"n5","born":1},{"a":"n5","b":"n6","born":1}]}},{"date":"2026-12-03","ep":3,"week":"模拟","seed":3,"pno":"P.03","title":"决策风洞与反证","meta":"虚构企业 · 情报流程演示","sources":{"gh":{"n":1,"s":"ok"},"media":{"n":1,"s":"ok"},"wx":{"n":1,"s":"ok"},"ai":{"n":1,"s":"ok"},"doc":{"n":1,"s":"ok"},"link":{"n":1,"s":"ok"}},"loop":[1,1,1,1,1,1],"panels":{"think":{"tag":"情报议题","head":"战略假设：先试点还是全面投入","say":"我不需要一份肯定我的报告。","sayPos":"r","fact":"模拟经营场景 · 战略假设：先试点还是全面投入","kv":{"v":"1","l":"分析步骤"},"tags":["研判"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"act":{"tag":"情报调查","head":"检验三种收入情景","say":"收入变化会改变结论。","sayPos":"r","fact":"模拟经营场景 · 检验三种收入情景","kv":{"v":"2","l":"分析步骤"},"tags":["研判"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"tool":{"tag":"能力调度","head":"反方要求补充成本证据","say":"维护、培训和机会成本呢？","sayPos":"r","fact":"模拟经营场景 · 反方要求补充成本证据","kv":{"v":"3","l":"分析步骤"},"tags":["研判"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"deliver":{"tag":"分析结果","head":"记录判断反转的条件","say":"计算条件，而不是猜测结果。","sayPos":"r","fact":"模拟经营场景 · 记录判断反转的条件","kv":{"v":"4","l":"分析步骤"},"tags":["交付"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}]},"rev":{"tag":"假设修正","head":"放弃无条件全面投入的假设","say":"证据不足，保持未决。","sayPos":"r","fact":"模拟经营场景 · 放弃无条件全面投入的假设","kv":{"v":"5","l":"分析步骤"},"tags":["推翻"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}],"pairs":[{"from":"直接全面投资","to":"比较试点及不投资","why":"保留反证与未观测条件"}]},"pub":{"tag":"验证计划","head":"登记验证计划，尚无实际结果","say":"实际结果才能裁决。","sayPos":"r","fact":"模拟经营场景 · 登记验证计划，尚无实际结果","kv":{"v":"6","l":"分析步骤"},"tags":["未完成"],"ev":[{"t":1,"src":"模拟证据","h":"场景假设","x":"此处没有真实客户数据；不可视为已采集情报。"}],"items":[{"s":"wait","n":"真实客户证据","x":"未取得"},{"s":"ok","n":"演示计算工具","x":"可操作"},{"s":"wait","n":"现实验证","x":"未发生"}]},"ev":{"tag":"证据与验证","head":"待核验的条件","list":[{"t":1,"src":"模拟证据","h":"客户愿意付费","x":"缺少真实合同或访谈"},{"t":1,"src":"模拟证据","h":"成本与技术条件","x":"缺少内部数据"}],"next":"下一步：以公开案例方法检验假设，不要求老板录入资料。","tags":["未完成"]}},"rel":{"nodes":[{"id":"n0","n":"企业","x":590,"y":140,"r":32,"born":0,"core":1,"run":0},{"id":"n1","n":"客户","x":300,"y":50,"r":22,"born":0,"core":0,"run":0},{"id":"n2","n":"同行","x":300,"y":140,"r":22,"born":0,"core":0,"run":0},{"id":"n3","n":"供应商","x":300,"y":230,"r":22,"born":0,"core":0,"run":0},{"id":"n4","n":"技术军师","x":850,"y":48,"r":22,"born":1,"core":0,"run":1},{"id":"n5","n":"资本军师","x":850,"y":140,"r":22,"born":1,"core":0,"run":1},{"id":"n6","n":"经营军师","x":850,"y":230,"r":22,"born":1,"core":0,"run":1},{"id":"n7","n":"反方","x":1090,"y":65,"r":22,"born":2,"core":0,"run":1},{"id":"n8","n":"验证任务","x":1090,"y":220,"r":22,"born":2,"core":0,"run":1}],"edges":[{"a":"n0","b":"n1","born":0},{"a":"n0","b":"n2","born":0},{"a":"n0","b":"n3","born":0},{"a":"n0","b":"n4","born":1},{"a":"n0","b":"n5","born":1},{"a":"n0","b":"n6","born":1},{"a":"n4","b":"n5","born":1},{"a":"n5","b":"n6","born":1},{"a":"n0","b":"n7","born":2},{"a":"n7","b":"n5","born":1},{"a":"n0","b":"n8","born":2}]}}];
+/* ===== 状态 ===== */
+const state={day:2,filter:'all',tier:3,motion:true,zoom:true,src:null,relDay:2};
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function renderSources(){
+  const d=DAYS[state.day],box=$('srcList');box.innerHTML='';
+  Object.keys(SRC_META).forEach(k=>{
+    const m=SRC_META[k],s=d.sources[k],b=document.createElement('button');
+    b.className='src'+(state.src===k?' on':'');
+    b.innerHTML=`<span class="src-i">${m.icon}</span><span class="src-n">${m.name}<small>${m.sub}</small></span><span class="dot ${s.s}"></span>`;
+    b.onclick=()=>{state.src=state.src===k?null:k;renderSources();renderComic();};
+    box.appendChild(b);
+  });
+}
+const PN={'1':'公开：只出结论 + 一句话事实 + 来源名称；原文与未发布产物收起。','2':'授权：证据条目、关键数字、已发布产物可见；未发布产品仍锁。','3':'私密：给自己看。未发布产物可见；AI 对话与未公开文档仍只出结论、不露原文。'};
+function renderPrivacy(){
+  $('privacyTrack').querySelectorAll('button').forEach(b=>{
+    b.classList.toggle('on',Number(b.dataset.tier)===state.tier);
+    b.onclick=()=>{state.tier=Number(b.dataset.tier);renderPrivacy();renderComic();toast(['公开','授权','私密'][state.tier-1]+'视角');};
+  });
+  $('privacyNote').textContent=PN[state.tier];
+}
+function renderTop(){
+  const d=DAYS[state.day];
+  $('epNo').textContent='第 '+d.ep+' 集';
+  $('epDate').textContent=d.date.replace(/-/g,'.')+' '+d.week;
+  $('seedTxt').textContent=d.seed;
+  $('bookTitle').textContent='本集：'+d.title;
+  $('bookMeta').textContent=d.meta;
+  $('bookNo').textContent=d.pno;
+  const dl=$('dayList');dl.innerHTML='';
+  DAYS.forEach((x,i)=>{
+    const b=document.createElement('button');b.className=i===state.day?'on':'';b.textContent=x.date.slice(5).replace('-','/');
+    b.onclick=()=>{if(i!==state.day){state.day=i;state.relDay=i;rerender();}};
+    dl.appendChild(b);
+  });
+  $('prevDay').disabled=state.day===0;$('nextDay').disabled=state.day===DAYS.length-1;
+  $('prevDay').onclick=()=>{if(state.day>0){state.day--;state.relDay=state.day;rerender();}};
+  $('nextDay').onclick=()=>{if(state.day<DAYS.length-1){state.day++;state.relDay=state.day;rerender();}};
+  $('filters').querySelectorAll('.chip').forEach(c=>{
+    c.classList.toggle('on',c.dataset.f===state.filter);
+    c.onclick=()=>{state.filter=c.dataset.f;renderTop();renderComic();};
+  });
+  $('motionBtn').classList.toggle('on',state.motion);
+  $('motionBtn').textContent=state.motion?'动效开':'定格';
+  $('zoomBtn').classList.toggle('on',state.zoom);
+  $('zoomBtn').textContent=state.zoom?'推镜':'不推镜';
+}
+
+const ORDER=['think','act','tool','deliver','rev','pub','ev'];
+const HK={think:'think',act:'act',tool:'tool',deliver:'deliver',rev:'rev',pub:'pub',ev:'ev'};
+const ART={think:'he-think',act:'he-act',tool:'he-tool',deliver:'he-deliver',rev:'he-rev',pub:'he-pub',ev:'he-ev'};
+function srcKeys(p){
+  const a=[];(p.ev||[]).concat(p.list||[]).forEach(e=>{if(e&&e.src)a.push(e.src)});
+  return a.flatMap(s=>s.split('/').map(x=>x.trim())).map(x=>SRC_HINT[x]).filter(Boolean);
+}
+function visible(p){
+  if(state.filter!=='all'&&!(p.tags||[]).includes(state.filter))return false;
+  if(state.src&&!srcKeys(p).includes(state.src))return false;
+  return true;
+}
+function bodyOf(k,p){
+  if(k==='rev') return `<h3 class="h serif">${p.head}</h3>
+    <div class="revline">${p.pairs.map((x,i)=>`
+      <div class="ro"><span>${x.from}</span><em class="x" data-x="${i}">✕</em></div>
+      <div style="text-align:center;color:#e2612c;font-weight:900">→</div>
+      <div class="rn"><span>${x.to}</span></div>
+      <div class="rw">${x.why}</div>`).join('')}</div>
+    <div class="kv" style="margin-top:6px"><b>${p.kv.v}</b><span>${p.kv.l}</span></div>`;
+  if(k==='pub') return `<h3 class="h serif">${p.head}</h3>
+    <div class="pubs">${p.items.map(x=>`<div class="pr ${x.s}"><span class="ps">${{ok:'发了',fail:'失败',wait:'欠着',none:'没动'}[x.s]}</span><span class="pt">${x.n}：${x.x}</span></div>`).join('')}</div>
+    <div class="kv"><b>${p.kv.v}</b><span>${p.kv.l}</span></div>`;
+  if(k==='ev') return `<h3 class="h serif">${p.head}</h3>
+    <div class="evs">${p.list.map((x,i)=>`<div class="evi ${x.t>state.tier?'lk':''}" data-e="${i}"><span class="et">${x.src}</span><span class="eh">${x.t>state.tier?'🔒 '+x.h:x.h}</span></div>`).join('')}</div>
+    <div class="next">${p.next}</div>`;
+  return `<h3 class="h serif">${p.head}</h3><p class="f">${p.fact}</p>
+    ${p.kv?`<div class="kv"><b>${p.kv.v}</b><span>${p.kv.l}</span></div>`:''}`;
+}
+function renderComic(){
+  const d=DAYS[state.day],g=$('grid');g.innerHTML='';let n=0;
+  ORDER.forEach(k=>{
+    const p=d.panels[k];if(!visible(p))return;n++;
+    const c=document.createElement('div');
+    c.className='cell p-'+k+' in';c.dataset.k=k;
+    c.innerHTML=`
+      <div class="art ${ART[k]}">
+        ${(k==='deliver'&&p.imgs)?'':art(k)}
+        ${(k==='deliver'&&p.imgs)?`<div class="fan">${[IMG.c1,IMG.c2,IMG.c3,IMG.c4].map((u,i)=>`<div class="fitem${state.tier<3?' lkd':''}"><img src="${u}" alt="概念图${i+1}"><i>概念图 ${i+1}</i></div>`).join('')}</div>`:''}
+        <span class="cap">${p.tag}</span><span class="idx">${String(n).padStart(2,'0')}</span>
+        ${p.say?`<div class="say${p.sayPos==='r'?' r':''}${p.sayPos==='b'?' b':''}">${p.say}</div>`:''}
+      </div>
+      <div class="body">${bodyOf(k,p)}</div>
+      <button class="hot" data-open="${k}">证据 ↗</button>`;
+    g.appendChild(c);
+    const say=c.querySelector('.say');
+    if(say&&state.motion) setTimeout(()=>say.classList.add('on'),200+n*30);
+    if(k==='rev') c.querySelectorAll('.x').forEach((x,i)=>{if(state.motion)setTimeout(()=>x.classList.add('on'),320+i*220);});
+    c.querySelector('.hot').onclick=e=>{e.stopPropagation();openDrawer(k);};
+    if(k==='ev') c.querySelectorAll('.evi').forEach(el=>{if(!el.classList.contains('lk'))el.onclick=()=>openDrawer('ev',Number(el.dataset.e));});
+  });
+  if(n===0)g.innerHTML=`<div class="cell" style="grid-column:1/-1"><div class="body"><h3 class="h serif">今天这条线没有动静</h3><p class="f">空白也是事实，不补不凑。</p></div></div>`;
+  g.querySelectorAll('.kv b').forEach(b=>{
+    const raw=b.textContent.trim(),num=Number(raw),dec=(raw.split('.')[1]||'').length;
+    if(!state.motion||isNaN(num)||raw.length>7)return;
+    let t0=null;
+    const step=ts=>{if(!t0)t0=ts;const k=Math.min(1,(ts-t0)/620);const v=num*(1-Math.pow(1-k,3));
+      b.textContent=dec?v.toFixed(dec):Math.round(v);if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+
+/* Motion Comic 播放 */
+let playing=false;
+async function playEpisode(){
+  if(playing)return;playing=true;
+  const cells=[...$('grid').children];
+  $('playBtn').textContent='■ 停';
+  cells.forEach(c=>{c.classList.remove('in');c.style.opacity='0'});
+  $('runpill').classList.add('on');
+  await sleep(80);
+  for(let i=0;i<cells.length;i++){
+    const c=cells[i];c.style.opacity='';c.classList.add('in');
+    $('runTxt').textContent=`第 ${i+1}/${cells.length} 格 · ${DAYS[state.day].panels[c.dataset.k].tag}`;
+    await sleep(140);
+    if(state.zoom){
+      c.classList.add('focus');
+      cells.forEach(x=>{if(x!==c)x.classList.add('blur')});
+      await sleep(600);
+      c.classList.remove('focus');
+      cells.forEach(x=>x.classList.remove('blur'));
+    }
+    await sleep(340);
+  }
+  $('runTxt').textContent='本集完 · 明天继续';
+  await sleep(800);
+  $('runpill').classList.remove('on');
+  $('playBtn').textContent='▶ 播本集';playing=false;
+}
+
+/* AI 员工 */
+function miniWorker(color){
+  return `<svg viewBox="0 0 26 40">
+    <rect x="3" y="4" width="20" height="16" rx="4" fill="${color}"/>
+    <rect x="7" y="9" width="5" height="4" rx="1" fill="#fbf4e2"/>
+    <rect x="14" y="9" width="5" height="4" rx="1" fill="#fbf4e2"/>
+    <rect x="9" y="20" width="8" height="9" rx="2" fill="${color}" opacity=".85"/>
+    <g class="wleg"><rect x="8" y="29" width="3.4" height="9" rx="1.6" fill="${color}"/></g>
+    <g class="wleg wleg2"><rect x="14.6" y="29" width="3.4" height="9" rx="1.6" fill="${color}"/></g>
+  </svg>`;
+}
+function renderBay(){
+  const d=DAYS[state.day],f=$('floor');f.innerHTML='';
+  Object.keys(SRC_META).forEach((k,i)=>{
+    const m=SRC_META[k],s=d.sources[k],busy=s.n>0;
+    const col=busy?(s.s==='warn'?'#f08a48':'#5fae86'):'#5b6676';
+    const w=document.createElement('div');
+    w.className='worker'+(busy?' busy':'');
+    w.style.left=(6+i*15.6)+'%';
+    w.style.setProperty('--sp',busy?(7-Math.min(4,s.n*0.4))+'s':'18s');
+    w.style.setProperty('--dist',busy?'26px':'8px');
+    w.innerHTML=`<div class="mini">${miniWorker(col)}${s.n?`<span class="ct">${s.n}</span>`:''}</div><div class="lb">${m.name}</div>`;
+    w.title=m.name+' · 今日 '+s.n+' 条';
+    w.onclick=()=>{state.src=state.src===k?null:k;renderSources();renderComic();toast(state.src?('只看「'+m.name+'」'):'取消来源筛选');};
+    f.appendChild(w);
+  });
+  const on=Object.keys(SRC_META).filter(k=>d.sources[k].n>0).length;
+  $('bayStat').textContent='今日上岗 '+on+' / 6 人';
+  $('bayTip').textContent=on<6?'脚步停下的，是今天没动的来源':'六个都在跑';
+}
+
+/* 关系演变 */
+function renderRel(){
+  const d=DAYS[state.relDay],svg=$('relSvg'),tabs=$('relTabs');
+  tabs.innerHTML='';
+  DAYS.forEach((x,i)=>{
+    const b=document.createElement('button');b.textContent=x.date.slice(5).replace('-','/');
+    b.className=i===state.relDay?'on':'';
+    b.onclick=()=>{state.relDay=i;renderRel();};
+    tabs.appendChild(b);
+  });
+  const nodes=d.rel.nodes,edges=d.rel.edges;
+  const find=id=>nodes.find(n=>n.id===id);
+  let s=`<defs><radialGradient id="glow"><stop offset="0%" stop-color="#f0c34a" stop-opacity=".32"/><stop offset="100%" stop-color="#f0c34a" stop-opacity="0"/></radialGradient></defs>`;
+  edges.forEach(e=>{
+    const a=find(e.a),b=find(e.b);if(!a||!b)return;
+    const isNew=e.born===state.relDay,isBroken=e.t==='broken';
+    const col=isBroken?'#b93b32':(isNew?'#e2612c':'#5f86b8');
+    s+=`<line class="re-edge ${isNew?'draw':''}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"
+      stroke="${col}" stroke-width="${isBroken?2:(isNew?2.4:1.6)}"
+      stroke-dasharray="${isBroken?'7 6':'1200'}" opacity="${isBroken?.9:.75}"/>`;
+    if(isBroken){
+      const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      s+=`<text x="${mx}" y="${my-6}" font-size="10" fill="#b93b32" text-anchor="middle" font-weight="700">✕ 断</text>`;
+    }
+  });
+  nodes.forEach(n=>{
+    const isNew=n.born===state.relDay,isCore=n.core;
+    const col=isCore?'#f3ead6':(n.broken?'#c9705f':(isNew?'#e8a97e':'#8fb4e0'));
+    s+=`<g transform="translate(${n.x},${n.y})"><g class="re-node ${isNew?'pop':''}">
+      ${n.run?`<circle r="${n.r+10}" fill="url(#glow)"/>`:''}
+      <circle r="${n.r}" fill="${n.broken?'rgba(185,59,50,.22)':'rgba(27,58,107,.35)'}" stroke="${col}" stroke-width="${isCore?2.4:1.6}"/>
+      <circle r="${n.r-5}" fill="none" stroke="${col}" stroke-width=".7" opacity=".45"/>
+      <text y="${n.r+15}" font-size="${isCore?13:10.5}" text-anchor="middle" fill="${isCore?'#fbf4e2':'rgba(251,244,226,.86)'}" font-weight="700">${n.n}</text></g></g>`;
+  });
+  const nn=nodes.filter(n=>n.born===state.relDay).length,ne=edges.filter(e=>e.born===state.relDay).length;
+  s+=`<text x="1158" y="20" font-size="10" text-anchor="end" fill="rgba(251,244,226,.42)">${d.date} · 新增 ${nn} 节点 / ${ne} 条关系</text>`;
+  svg.innerHTML=s;
+}
+
+/* 抽屉 */
+function openDrawer(k,ei){
+  const d=DAYS[state.day],p=d.panels[k];
+  const tierName=['','公开','授权','私密'][state.tier];
+  let b=`<div class="dw-top"><div><div class="dw-kicker">证据 · 第 ${d.ep} 集 · ${d.date}</div>
+    <div class="dw-h serif">${p.head}</div></div><button class="dw-x" id="dwX">✕</button></div>
+    <div class="dw-tagrow">${(p.tags||[]).map(t=>`<span class="dw-tag">${t}</span>`).join('')}<span class="dw-tag">${p.tag}</span></div>`;
+  if(k==='rev')b+=`<div class="dw-sec"><h4>前后对照</h4>${p.pairs.map(x=>`<div class="dw-item"><span class="ih">${x.from} → ${x.to}</span><span class="it">${x.why}</span></div>`).join('')}</div>`;
+  if(k==='pub')b+=`<div class="dw-sec"><h4>发布状态</h4>${p.items.map(x=>`<div class="dw-item"><span class="ih">${x.n}</span><span class="im">${x.s}</span><span class="it">${x.x}</span></div>`).join('')}</div>`;
+  if(k==='ev'&&ei!=null){
+    const it=p.list[ei];
+    b+=`<div class="dw-sec"><h4>这条证据</h4><div class="dw-item"><span class="ih">${it.h}</span><span class="im">${it.src} · 层级 ${it.t}</span><span class="it">${it.t>state.tier?'当前视角（'+tierName+'）看不到，请切更高层级。':it.x}</span></div></div>`;
+  }
+  b+=`<div class="dw-sec"><h4>本格证据</h4>
+    ${(p.ev||[]).map(x=>`<div class="dw-item"><span class="ih">${x.t>state.tier?'🔒 '+x.h:x.h}</span>
+      <span class="im">${x.src} · 层级 ${x.t}</span>
+      <span class="it" ${x.t>state.tier?'style="color:#8a7a6a"':''}>${x.t>state.tier?'授权到这一层才展开':x.x}</span></div>`).join('')}
+    ${(p.list||[]).map(x=>`<div class="dw-item"><span class="ih">${x.t>state.tier?'🔒 '+x.h:x.h}</span><span class="im">${x.src} · 层级 ${x.t}</span></div>`).join('')}
+    </div>
+    <div class="lockbar"><span>🔒</span><span>AI 对话与未公开文档：<b>只出结论，不露原文</b>。三档视角都生效。</span></div>
+    <div class="dw-sec"><h4>可复算</h4><p class="f">种子 <b>${d.seed}</b> · 本格 ${p.tag} · 六步闭环 ${d.loop.filter(Boolean).length}/6</p></div>`;
+  $('dwPanel').innerHTML=b;$('dw').classList.add('open');$('dwX').onclick=closeDrawer;
+}
+function closeDrawer(){$('dw').classList.remove('open')}
+$('dw').onclick=e=>{if(e.target.id==='dw')closeDrawer()};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeDrawer();
+  if(e.key==='ArrowLeft'&&state.day>0){state.day--;state.relDay=state.day;rerender();}
+  if(e.key==='ArrowRight'&&state.day<DAYS.length-1){state.day++;state.relDay=state.day;rerender();}
+});
+
+let tt=null;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
+function rerender(){renderSources();renderTop();renderComic();renderBay();renderRel();renderPrivacy()}
+
+$('playBtn').onclick=()=>{if(playing){location.reload();return;}playEpisode();};
+$('motionBtn').onclick=()=>{state.motion=!state.motion;document.body.classList.toggle('motion',state.motion);renderTop();renderComic();toast(state.motion?'动效开':'定格');};
+$('zoomBtn').onclick=()=>{state.zoom=!state.zoom;renderTop();toast(state.zoom?'推镜随格推近':'不推镜，只看全页');};
+
+/* 交付概念图 & 发布条样式 */
+const st=document.createElement('style');
+st.textContent=`
+.fan{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;gap:5px;padding:33px 9px 9px;overflow:hidden}
+.fitem{position:relative;border:1.2px solid rgba(27,35,51,.7);background:#fff;padding:3px 3px 12px;box-shadow:2px 2px 0 rgba(27,35,51,.14);min-height:0;overflow:hidden;display:flex}
+.fitem img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 16%;display:block}
+.fitem i{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:7px;letter-spacing:.06em;color:#7c8798;font-style:normal}
+.fitem.lkd img{filter:blur(5px) saturate(.5);opacity:.5}
+.fitem.lkd::after{content:"未公开";position:absolute;inset:3px 3px 12px;display:grid;place-items:center;font-size:9px;color:#fff;background:rgba(27,35,51,.6);letter-spacing:.06em}
+.pubs{display:flex;flex-direction:column;gap:3px}
+.pr{display:grid;grid-template-columns:32px 1fr;gap:5px;align-items:flex-start;padding:4px 6px;border-radius:2px;background:rgba(255,255,255,.5)}
+.pr .ps{font-size:8px;padding:1px 4px;border-radius:2px;white-space:nowrap;font-weight:700;text-align:center}
+.pr.ok .ps{background:rgba(79,154,114,.18);color:#2f6647}
+.pr.fail .ps{background:rgba(185,59,50,.16);color:#96322a}
+.pr.wait .ps{background:rgba(240,138,72,.18);color:#9c4a1c}
+.pr.none .ps{background:rgba(27,35,51,.1);color:#5b6676}
+.pr .pt{font-size:9.5px;line-height:1.5;color:#465264}
+.evs{display:flex;flex-direction:column;gap:3px}
+.evi{display:grid;grid-template-columns:auto 1fr;gap:5px;align-items:center;padding:4px 6px;background:rgba(255,255,255,.45);border:1px solid rgba(27,35,51,.1);border-radius:2px;cursor:pointer}
+.evi:hover{background:#fff}
+.evi .et{font-size:8px;padding:1px 4px;border-radius:2px;background:rgba(27,35,51,.07);color:#5b6676;white-space:nowrap}
+.evi .eh{font-size:9.5px;color:#1b2333}
+.evi.lk{opacity:.6;cursor:default}
+.evi.lk .eh{filter:blur(3px)}
+.next{margin-top:5px;padding:6px 8px;border-radius:8px;background:linear-gradient(140deg,#ffe3cc,#ffd0ad);border:1px solid rgba(226,97,44,.5);font-family:"Noto Serif SC",serif;font-weight:600;font-size:9.5px;line-height:1.45;color:#5a2a10}
+`;
+document.head.appendChild(st);
+
+$('avatarImg').src=IMG.avatar;
+renderSources();renderTop();renderComic();renderBay();renderRel();renderPrivacy();
+
+// executable strategy tools, simulation only
+const skills=[
+['黄仁勋 · CUDA案例','技术复用','比较独立开发与平台复用成本',['应用数量','独立开发每项成本','平台初始成本','复用每项成本'],[5,20,50,5],a=>[a[0]*a[1],a[2]+a[0]*a[3]],'https://www.nvidia.com/en-us/about-nvidia/company-history/'],
+['苏姿丰 · AMD转型','资源聚焦','比较两项业务单位资源贡献',['业务A收益','业务A资源','业务B收益','业务B资源'],[80,50,60,20],a=>[a[0]/Math.max(1,a[1]),a[2]/Math.max(1,a[3])],'https://ir.amd.com/'],
+['张忠谋 · 专业代工','产业分工','比较自建与外包总成本',['数量','自建固定成本','自建单位成本','外包单位成本'],[100,60,1,2],a=>[a[1]+a[0]*a[2],a[0]*a[3]],'https://www.tsmc.com/english/aboutTSMC'],
+['巴菲特 · 资本纪律','资本回报','五年净现值：基准与收入下降30%',['投入','年净现金流','折现率%'],[100,30,10],a=>[1,.7].map(m=>Array.from({length:5},(_,i)=>a[1]*m/(1+a[2]/100)**(i+1)).reduce((x,y)=>x+y,0)-a[0]),'https://www.berkshirehathaway.com/letters/letters.html'],
+['稻盛和夫 · 经营核算','单位经济','比较收入与变动及固定成本',['销量','单价','单位成本','固定成本'],[100,5,3,120],a=>[a[0]*a[1],a[0]*a[2]+a[3]],'https://www.kyocera.com/inamori/'],
+['马斯克 · 工程改造','成本改进','比较现状与改造后年度成本',['年度成本','可节省比例%','年新增维护成本','改造投入'],[100,30,10,60],a=>[a[0],a[0]*(1-a[1]/100)+a[2]],'https://www.tesla.com/impact']
+];let selected=0;
+function choose(i){selected=i;const t=skills[i];$('toolName').textContent=t[0]+' / '+t[1];$('toolNote').innerHTML=t[2]+' · <a href="'+t[5]+'" target="_blank" rel="noopener">公开案例资料入口</a>（方法为系统提炼，非本人建议）';$('params').innerHTML=t[3].map((n,j)=>'<label style="display:block;margin:10px 0">'+n+' <output id="o'+j+'">'+t[4][j]+'</output><input aria-label="'+n+'" style="width:100%;accent-color:#e2612c" type="range" min="0" max="'+(n.includes('%')?100:Math.max(100,t[4][j]*3))+'" value="'+t[4][j]+'"></label>').join('');$('params').querySelectorAll('input').forEach(x=>x.oninput=calc);calc();document.querySelectorAll('#cards button').forEach((x,j)=>x.style.borderColor=j===i?'#e2612c':'#1b2333');}
+function calc(){const a=[...$('params').querySelectorAll('input')].map(x=>+x.value);a.forEach((v,j)=>$('o'+j).value=v);let r=skills[selected][5](a);const labels=[['独立开发','平台复用'],['业务A','业务B'],['自建','外包'],['基准净现值','下行情景净现值'],['收入','总成本'],['原成本','改造后成本']][selected];$('output').textContent=labels[0]+' '+r[0].toFixed(2)+' / '+labels[1]+' '+r[1].toFixed(2);const mx=Math.max(1,...r.map(Math.abs));$('plot').innerHTML=r.map((v,j)=>'<div class="f" style="margin:10px 0">'+labels[j]+'<div style="height:14px;background:#e5d6b9"><div style="height:14px;background:'+(v<0?'#b93b32':j?'#3f7a5c':'#1b3a6b')+';width:'+Math.abs(v)/mx*100+'%"></div></div></div>').join('')+'<p class="f">反证：真实需求、实际成本和组织能力未知；结果仅在当前假设下成立。</p>';return {skill:skills[selected][0],params:a,result:r};}
+$('cards').innerHTML=skills.map((t,i)=>'<button class="cell" style="cursor:pointer;padding:8px;text-align:left;font:inherit;border-width:2px" onclick="choose('+i+')"><div class="art" style="height:100px">'+art(['think','act','deliver','ev','pub','rev'][i])+'</div><b class="h">'+t[0]+'</b><span class="f">'+t[1]+'</span></button>').join('');
+choose(0);let logs=[];$('record').onclick=()=>{logs.push({...calc(),episode:state.day+1});$('records').textContent='已在本次会话登记 '+logs.length+' 项模拟计算；真实结果均未验证。';};
+const oldRerender=rerender;rerender=function(){oldRerender();renderCapabilities();};function renderCapabilities(){$('capabilities').innerHTML=['技术情报','市场情报','竞争研判','战略方法','证据检查','反方检验'].map((n,i)=>'<div class="f" style="margin:9px 0">'+n+' · '+(DAYS[state.day].loop[i]?'已配置':'未配置')+'<div style="height:8px;background:#e5d6b9"><div style="height:8px;background:#3f7a5c;width:'+(DAYS[state.day].loop[i]*100)+'%"></div></div></div>').join('');}renderCapabilities();
+</script>
+</body>
+</html>
