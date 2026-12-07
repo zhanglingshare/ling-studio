@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "凌哥工作台真实事件数据",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mode",
+    "generated_at",
+    "status",
+    "events",
+    "assessments",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "const": "observed"
+    },
+    "generated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "not_connected",
+        "ok",
+        "partial",
+        "error"
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "platform",
+          "occurred_at",
+          "observed_at",
+          "title",
+          "kind",
+          "source_url",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "project_id": {
+            "enum": [
+              "region",
+              "math",
+              "factory",
+              "studio",
+              "game",
+              "media",
+              "other"
+            ]
+          },
+          "platform": {
+            "enum": [
+              "github",
+              "douyin",
+              "wechat_channels",
+              "youtube",
+              "wechat_official",
+              "document",
+              "other"
+            ]
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "new_capability",
+              "fix",
+              "rework",
+              "publication",
+              "feedback",
+              "test",
+              "other"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "commit_sha": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content_group_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "dimension",
+          "judgment",
+          "evidence_ids",
+          "confidence",
+          "counterexample",
+          "next_test"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "dimension": {
+            "enum": [
+              "novelty",
+              "highlight",
+              "overload",
+              "ai_replacement",
+              "capability",
+              "potential",
+              "self_indulgence",
+              "problem_solved",
+              "target_user"
+            ]
+          },
+          "judgment": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "enum": [
+              "observed",
+              "inferred",
+              "unknown"
+            ]
+          },
+          "counterexample": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_test": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "platform",
+          "status",
+          "last_success_at"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "unavailable",
+              "not_connected"
+            ]
+          },
+          "last_success_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
