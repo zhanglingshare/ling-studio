@@ -1,6 +1,6 @@
 {
   "schema": "ling-town.events/v1",
-  "generated_at": "2026-12-08T19:23:33+00:00",
+  "generated_at": "2026-12-09T22:11:47+00:00",
   "source": "public/data/changes.json + github-snapshot.json",
   "note": "只包含已有角色的公开仓库变动。simulated 全为 false。SHA 变化不是部署成功，也不是功能验收。未映射仓库列在 unmapped，不生成人物。",
   "unmapped": [],
@@ -189,6 +189,108 @@
         {
           "label": "原始提交（不等于功能验收）",
           "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/731bdc0f02b32e29e974d161b5fc8bb47c64735b"
+        }
+      ]
+    },
+    {
+      "id": "gh-boluo-simulator-47b04791799005f24ed32ad5a39685af26fde153",
+      "project_id": "bl",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-09T22:11:34+00:00",
+      "title": "代码更新：博罗县风洞",
+      "summary": "默认分支 SHA 由 f0814a9 变为 47b0479。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/boluo-simulator/commit/47b04791799005f24ed32ad5a39685af26fde153"
+        }
+      ]
+    },
+    {
+      "id": "gh-huicheng-simulator-a5a93615d20c82dc3b5f9da50e44d9c162c37350",
+      "project_id": "hc",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-09T22:11:34+00:00",
+      "title": "代码更新：惠城产业风洞",
+      "summary": "默认分支 SHA 由 8daef0e 变为 a5a9361。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huicheng-simulator/commit/a5a93615d20c82dc3b5f9da50e44d9c162c37350"
+        }
+      ]
+    },
+    {
+      "id": "gh-huizhou-radar-f6e6420315bd36620cd5978bb04ba79a80642396",
+      "project_id": "hz",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-09T22:11:34+00:00",
+      "title": "代码更新：八区情报雷达",
+      "summary": "默认分支 SHA 由 731bdc0 变为 f6e6420。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/f6e6420315bd36620cd5978bb04ba79a80642396"
+        }
+      ]
+    },
+    {
+      "id": "gh-longmen-simulator-e60725ae34b8644ffe9739d729ab2b4397fec6c6",
+      "project_id": "lm",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-09T22:11:34+00:00",
+      "title": "代码更新：龙门沙盘",
+      "summary": "默认分支 SHA 由 69a60e6 变为 e60725a。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/longmen-simulator/commit/e60725ae34b8644ffe9739d729ab2b4397fec6c6"
+        }
+      ]
+    },
+    {
+      "id": "gh-newzk-simulator-077f03b942e205f9a2f7dc4c48d1ca224a07fbc7",
+      "project_id": "zk",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-09T22:11:34+00:00",
+      "title": "代码更新：仲恺云实验室",
+      "summary": "默认分支 SHA 由 eb4367b 变为 077f03b。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/newzk-simulator/commit/077f03b942e205f9a2f7dc4c48d1ca224a07fbc7"
+        }
+      ]
+    },
+    {
+      "id": "gh-zhongkai-simulator-ab05838ee49a61401c25f0f498e78b0d8823d864",
+      "project_id": "zk",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-09T22:11:34+00:00",
+      "title": "代码更新：仲恺沙盘",
+      "summary": "默认分支 SHA 由 87c43e1 变为 ab05838。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/zhongkai-simulator/commit/ab05838ee49a61401c25f0f498e78b0d8823d864"
         }
       ]
     }

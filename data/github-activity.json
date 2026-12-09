@@ -2,7 +2,7 @@
   "schema": "possibility-studio.github-activity.v1",
   "source": "GitHub REST users/{owner}/events/public",
   "owner": "zhanglingshare",
-  "retrieved_at": "2026-12-08T19:23:33+00:00",
+  "retrieved_at": "2026-12-09T22:11:47+00:00",
   "note": "这是 GitHub 自己公开的 PushEvent。不是演示年轮。窗口受公开事件 API 保留期限制（最多 90 天、最近 300 条事件、本文件取最近 100 条），不等于仓库全部历史。",
   "grade": "A",
   "push_events": [
@@ -62,17 +62,6 @@
       "event_id": "28764110576"
     },
     {
-      "at": "2026-11-29T17:31:05Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/feat/runtime-engine-v1",
-      "head": "b7b5728bd8469a40ecf219e5da0e9f97332fc93b",
-      "commit_messages": [],
-      "event_id": "28757894174"
-    },
-    {
       "at": "2026-11-29T17:56:15Z",
       "day": "2026-11-29",
       "repo": "ling-studio",
@@ -84,17 +73,6 @@
       "event_id": "28766680420"
     },
     {
-      "at": "2026-11-29T17:56:27Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/feat/runtime-engine-v1",
-      "head": "f6ae4eb5bf617af87ebc462a1a81bfd1a2e845b6",
-      "commit_messages": [],
-      "event_id": "28760125003"
-    },
-    {
       "at": "2026-11-29T17:56:48Z",
       "day": "2026-11-29",
       "repo": "ling-studio",
@@ -104,17 +82,6 @@
       "head": "0375549ce76a7fa50ddf52edb1f38379a17a27f2",
       "commit_messages": [],
       "event_id": "28766729128"
-    },
-    {
-      "at": "2026-11-29T17:56:58Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/feat/runtime-engine-v1",
-      "head": "e85394dd7feba317e1bf2616e0b788e559a8c112",
-      "commit_messages": [],
-      "event_id": "28760167902"
     },
     {
       "at": "2026-11-29T18:52:57Z",
@@ -1072,12 +1039,45 @@
       "head": "df6ecc9cf608cefd3aaac7c1e6861b73b4921936",
       "commit_messages": [],
       "event_id": "29487525066"
+    },
+    {
+      "at": "2026-12-09T05:49:06Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "c74f610924986725e9fb9f6a79029ef3a0d0e4ce",
+      "commit_messages": [],
+      "event_id": "29586658074"
+    },
+    {
+      "at": "2026-12-09T09:59:15Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "6de97439b1496b8c3a698e58259247d69cf71478",
+      "commit_messages": [],
+      "event_id": "29617251209"
+    },
+    {
+      "at": "2026-12-09T10:50:34Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "05dae0f1a0a77fd21cc85b27ee8befec822c01dd",
+      "commit_messages": [],
+      "event_id": "29624123816"
     }
   ],
   "push_by_day": [
     {
       "day": "2026-11-29",
-      "count": 23,
+      "count": 20,
       "works": [
         "grade7-math-visualized",
         "huidong-simulator",
@@ -1148,32 +1148,63 @@
       "works": [
         "ling-studio"
       ]
+    },
+    {
+      "day": "2026-12-09",
+      "count": 3,
+      "works": [
+        "ling-studio"
+      ]
     }
   ],
   "repo_pushed_at": [
     {
+      "repo": "ling-studio",
+      "pushed_at": "2026-12-09T21:13:06Z",
+      "updated_at": "2026-12-02T23:55:53Z",
+      "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知"
+    },
+    {
       "repo": "huizhou-radar",
-      "pushed_at": "2026-12-08T07:15:26Z",
+      "pushed_at": "2026-12-09T06:02:23Z",
       "updated_at": "2026-11-29T09:48:18Z",
       "description": "惠州八区情报雷达：10 个决策模拟器的数据新鲜度总控台"
     },
     {
-      "repo": "ling-studio",
-      "pushed_at": "2026-12-07T20:36:31Z",
-      "updated_at": "2026-12-02T23:55:53Z",
-      "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知"
+      "repo": "boluo-simulator",
+      "pushed_at": "2026-12-08T23:47:20Z",
+      "updated_at": "2026-11-12T01:00:47Z",
+      "description": "博罗县产业决策风洞：广东首个千亿县在大湾区网络里的位置"
+    },
+    {
+      "repo": "huicheng-simulator",
+      "pushed_at": "2026-12-08T23:26:20Z",
+      "updated_at": "2026-11-12T14:23:07Z",
+      "description": "惠城产业风洞：26主体三层网络，压测通勤走廊这根被低估的轴"
+    },
+    {
+      "repo": "newzk-simulator",
+      "pushed_at": "2026-12-08T23:21:36Z",
+      "updated_at": "2026-11-10T14:28:01Z",
+      "description": "仲恺高新区产业沙盘 · 云实验室版：换条件、改路径、看结果。"
+    },
+    {
+      "repo": "zhongkai-simulator",
+      "pushed_at": "2026-12-08T23:21:27Z",
+      "updated_at": "2026-11-10T14:28:01Z",
+      "description": "仲恺区域经济沙盘：单文件离线，双击即开。"
+    },
+    {
+      "repo": "longmen-simulator",
+      "pushed_at": "2026-12-08T23:21:24Z",
+      "updated_at": "2026-11-10T14:15:50Z",
+      "description": "龙门产业沙盘：单文件离线，双击即开。"
     },
     {
       "repo": "boluo-lab",
       "pushed_at": "2026-12-05T22:16:25Z",
       "updated_at": "2026-12-05T10:09:31Z",
       "description": ""
-    },
-    {
-      "repo": "boluo-simulator",
-      "pushed_at": "2026-12-05T08:58:43Z",
-      "updated_at": "2026-11-12T01:00:47Z",
-      "description": "博罗县产业决策风洞：广东首个千亿县在大湾区网络里的位置"
     },
     {
       "repo": "grade7-math-visualized",
@@ -1186,30 +1217,6 @@
       "pushed_at": "2026-12-04T01:03:49Z",
       "updated_at": "2026-12-02T21:52:28Z",
       "description": "观音阁镇 1镇1案例 105 分钟工作坊动态课件：一张网・五条路（单文件 HTML，电脑/手机自适应）"
-    },
-    {
-      "repo": "huicheng-simulator",
-      "pushed_at": "2026-12-01T23:29:14Z",
-      "updated_at": "2026-11-12T14:23:07Z",
-      "description": "惠城产业风洞：26主体三层网络，压测通勤走廊这根被低估的轴"
-    },
-    {
-      "repo": "newzk-simulator",
-      "pushed_at": "2026-12-01T23:22:06Z",
-      "updated_at": "2026-11-10T14:28:01Z",
-      "description": "仲恺高新区产业沙盘 · 云实验室版：换条件、改路径、看结果。"
-    },
-    {
-      "repo": "zhongkai-simulator",
-      "pushed_at": "2026-12-01T23:21:55Z",
-      "updated_at": "2026-11-10T14:28:01Z",
-      "description": "仲恺区域经济沙盘：单文件离线，双击即开。"
-    },
-    {
-      "repo": "longmen-simulator",
-      "pushed_at": "2026-12-01T23:21:52Z",
-      "updated_at": "2026-11-10T14:15:50Z",
-      "description": "龙门产业沙盘：单文件离线，双击即开。"
     },
     {
       "repo": "yutai-demo",
