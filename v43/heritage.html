@@ -102,6 +102,6 @@ if(scene==='works'){document.getElementById('hlTrace').onclick=()=>{const panel=
 if(scene==='identity'){document.querySelectorAll('#focus a[href="#report"]').forEach(a=>a.href='#history')}
 if(scene==='history'){document.getElementById('devSource').hidden=false;document.getElementById('devNote').hidden=false}
 requestAnimationFrame(()=>{animateBars();tree();syncTreeMotion()});
-const send=()=>parent.postMessage({type:'ling-v42-size',scene,height:Math.ceil(document.body.scrollHeight+12)},location.origin);new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);send();
+const send=()=>parent.postMessage({type:'ling-v42-size',scene,height:Math.ceil(document.querySelector('main').getBoundingClientRect().height+4)},location.origin);new ResizeObserver(send).observe(document.body);window.addEventListener('load',send);send();
 })();
 </script></html>
