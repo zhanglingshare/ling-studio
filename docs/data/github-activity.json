@@ -2,7 +2,7 @@
   "schema": "possibility-studio.github-activity.v1",
   "source": "GitHub REST users/{owner}/events/public",
   "owner": "zhanglingshare",
-  "retrieved_at": "2026-12-09T22:11:47+00:00",
+  "retrieved_at": "2026-12-10T23:50:42+00:00",
   "note": "这是 GitHub 自己公开的 PushEvent。不是演示年轮。窗口受公开事件 API 保留期限制（最多 90 天、最近 300 条事件、本文件取最近 100 条），不等于仓库全部历史。",
   "grade": "A",
   "push_events": [
@@ -51,116 +51,6 @@
       "event_id": "28817600646"
     },
     {
-      "at": "2026-11-29T17:30:42Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/feat/runtime-engine-v1",
-      "head": "d6efa91d419e053f0e4944ee6ba783a944bc3aff",
-      "commit_messages": [],
-      "event_id": "28764110576"
-    },
-    {
-      "at": "2026-11-29T17:56:15Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/feat/runtime-engine-v1",
-      "head": "4983ccc942940d1885619782bf691c403679cd97",
-      "commit_messages": [],
-      "event_id": "28766680420"
-    },
-    {
-      "at": "2026-11-29T17:56:48Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/feat/runtime-engine-v1",
-      "head": "0375549ce76a7fa50ddf52edb1f38379a17a27f2",
-      "commit_messages": [],
-      "event_id": "28766729128"
-    },
-    {
-      "at": "2026-11-29T18:52:57Z",
-      "day": "2026-11-29",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "52428e342dc3fce88b69483cf77617f648e07c16",
-      "commit_messages": [],
-      "event_id": "28765336837"
-    },
-    {
-      "at": "2026-11-29T18:53:58Z",
-      "day": "2026-11-29",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "f328126034dcb1cb9e6d06e19f2381a944d89c1a",
-      "commit_messages": [],
-      "event_id": "28772401054"
-    },
-    {
-      "at": "2026-11-29T19:45:25Z",
-      "day": "2026-11-29",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "27b88ad0c9e7012ed6ec25352dcee5bf2024d636",
-      "commit_messages": [],
-      "event_id": "28770049640"
-    },
-    {
-      "at": "2026-11-29T20:34:34Z",
-      "day": "2026-11-29",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "e0fce1a98dc90ed4497a4f2778976e97dab75f6a",
-      "commit_messages": [],
-      "event_id": "28774148089"
-    },
-    {
-      "at": "2026-11-29T21:01:21Z",
-      "day": "2026-11-29",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "b125ec76adbf8aa6eacc0d9b21b92acf0babaf14",
-      "commit_messages": [],
-      "event_id": "28776730665"
-    },
-    {
-      "at": "2026-11-29T21:08:52Z",
-      "day": "2026-11-29",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "fa7bc237c72a3a2c2a7d137a9e56dc0ff76ba335",
-      "commit_messages": [],
-      "event_id": "28777390102"
-    },
-    {
-      "at": "2026-11-29T21:23:53Z",
-      "day": "2026-11-29",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "a1a77a0748f07c2e6d23f3da499e6ef2ae07bda3",
-      "commit_messages": [],
-      "event_id": "28778709120"
-    },
-    {
       "at": "2026-11-29T21:28:39Z",
       "day": "2026-11-29",
       "repo": "ling-studio",
@@ -181,17 +71,6 @@
       "head": "f9d043ff1680291860b4e8de5ccd3c6f903c03d7",
       "commit_messages": [],
       "event_id": "28787812975"
-    },
-    {
-      "at": "2026-11-29T21:31:31Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "b575033cbe4bf5785d15ed1f62388999d8ac6632",
-      "commit_messages": [],
-      "event_id": "28779475392"
     },
     {
       "at": "2026-11-29T21:31:40Z",
@@ -403,17 +282,6 @@
       "event_id": "28924294507"
     },
     {
-      "at": "2026-11-30T17:48:02Z",
-      "day": "2026-11-30",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "e018acbf8d4b1b77300a911186b8271ac714608b",
-      "commit_messages": [],
-      "event_id": "28775569698"
-    },
-    {
       "at": "2026-11-30T17:48:43Z",
       "day": "2026-11-30",
       "repo": "grade7-math-visualized",
@@ -423,17 +291,6 @@
       "head": "ad7acba53d8d02c706afbcbb5de815cd76607ef3",
       "commit_messages": [],
       "event_id": "28862705691"
-    },
-    {
-      "at": "2026-11-30T19:27:21Z",
-      "day": "2026-11-30",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/chapter4-rebuild-20261201",
-      "head": "50d1e68a7c4ef53e22ad63f18145ac5ed1fd5399",
-      "commit_messages": [],
-      "event_id": "28766231404"
     },
     {
       "at": "2026-11-30T21:53:07Z",
@@ -1041,6 +898,50 @@
       "event_id": "29487525066"
     },
     {
+      "at": "2026-12-08T23:21:27Z",
+      "day": "2026-12-08",
+      "repo": "zhongkai-simulator",
+      "full_repo": "zhanglingshare/zhongkai-simulator",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "ab05838ee49a61401c25f0f498e78b0d8823d864",
+      "commit_messages": [],
+      "event_id": "29686287739"
+    },
+    {
+      "at": "2026-12-08T23:21:36Z",
+      "day": "2026-12-08",
+      "repo": "newzk-simulator",
+      "full_repo": "zhanglingshare/newzk-simulator",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "077f03b942e205f9a2f7dc4c48d1ca224a07fbc7",
+      "commit_messages": [],
+      "event_id": "29713908912"
+    },
+    {
+      "at": "2026-12-08T23:26:20Z",
+      "day": "2026-12-08",
+      "repo": "huicheng-simulator",
+      "full_repo": "zhanglingshare/huicheng-simulator",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "a5a93615d20c82dc3b5f9da50e44d9c162c37350",
+      "commit_messages": [],
+      "event_id": "29694210896"
+    },
+    {
+      "at": "2026-12-08T23:47:21Z",
+      "day": "2026-12-08",
+      "repo": "boluo-simulator",
+      "full_repo": "zhanglingshare/boluo-simulator",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "47b04791799005f24ed32ad5a39685af26fde153",
+      "commit_messages": [],
+      "event_id": "29696016670"
+    },
+    {
       "at": "2026-12-09T05:49:06Z",
       "day": "2026-12-09",
       "repo": "ling-studio",
@@ -1050,6 +951,28 @@
       "head": "c74f610924986725e9fb9f6a79029ef3a0d0e4ce",
       "commit_messages": [],
       "event_id": "29586658074"
+    },
+    {
+      "at": "2026-12-09T05:49:20Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "a7f84904afb1a6545945a68b57bd3582a8511af7",
+      "commit_messages": [],
+      "event_id": "29729265221"
+    },
+    {
+      "at": "2026-12-09T07:18:21Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "b0254fb8d3291522f230d89ad7c7a3303df07e53",
+      "commit_messages": [],
+      "event_id": "29734104669"
     },
     {
       "at": "2026-12-09T09:59:15Z",
@@ -1063,6 +986,17 @@
       "event_id": "29617251209"
     },
     {
+      "at": "2026-12-09T10:27:31Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "92b8a577177b6568bd50042e337ad7624a5edb5b",
+      "commit_messages": [],
+      "event_id": "29676407305"
+    },
+    {
       "at": "2026-12-09T10:50:34Z",
       "day": "2026-12-09",
       "repo": "ling-studio",
@@ -1072,12 +1006,78 @@
       "head": "05dae0f1a0a77fd21cc85b27ee8befec822c01dd",
       "commit_messages": [],
       "event_id": "29624123816"
+    },
+    {
+      "at": "2026-12-09T20:10:18Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "a3d3f197e7aedabf6b032322ba43495d0fd32569",
+      "commit_messages": [],
+      "event_id": "29745862298"
+    },
+    {
+      "at": "2026-12-09T20:22:50Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "c273bbc305bc39b8bd120a72c7747ea39b572586",
+      "commit_messages": [],
+      "event_id": "29747374255"
+    },
+    {
+      "at": "2026-12-09T20:26:25Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "01fcd93a75c4bd9899fd412d4017ab59f8fcead4",
+      "commit_messages": [],
+      "event_id": "29747787826"
+    },
+    {
+      "at": "2026-12-09T20:32:54Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "30f911722cdeddf0d5fa25943065895e15ca5b40",
+      "commit_messages": [],
+      "event_id": "29707100550"
+    },
+    {
+      "at": "2026-12-09T20:53:07Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "d50b07c8a84a97c096ee741cf0a6e082c4c8e7cf",
+      "commit_messages": [],
+      "event_id": "29709858285"
+    },
+    {
+      "at": "2026-12-10T12:21:51Z",
+      "day": "2026-12-10",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "2fcf369a4538b970c60ade2e0436f9d4dc33eba8",
+      "commit_messages": [],
+      "event_id": "29723999424"
     }
   ],
   "push_by_day": [
     {
       "day": "2026-11-29",
-      "count": 20,
+      "count": 9,
       "works": [
         "grade7-math-visualized",
         "huidong-simulator",
@@ -1087,7 +1087,7 @@
     },
     {
       "day": "2026-11-30",
-      "count": 23,
+      "count": 21,
       "works": [
         "grade7-math-visualized"
       ]
@@ -1150,8 +1150,25 @@
       ]
     },
     {
+      "day": "2026-12-08",
+      "count": 4,
+      "works": [
+        "zhongkai-simulator",
+        "newzk-simulator",
+        "huicheng-simulator",
+        "boluo-simulator"
+      ]
+    },
+    {
       "day": "2026-12-09",
-      "count": 3,
+      "count": 11,
+      "works": [
+        "ling-studio"
+      ]
+    },
+    {
+      "day": "2026-12-10",
+      "count": 1,
       "works": [
         "ling-studio"
       ]
@@ -1160,13 +1177,13 @@
   "repo_pushed_at": [
     {
       "repo": "ling-studio",
-      "pushed_at": "2026-12-09T21:13:06Z",
+      "pushed_at": "2026-12-10T13:03:55Z",
       "updated_at": "2026-12-02T23:55:53Z",
       "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知"
     },
     {
       "repo": "huizhou-radar",
-      "pushed_at": "2026-12-09T06:02:23Z",
+      "pushed_at": "2026-12-10T09:54:35Z",
       "updated_at": "2026-11-29T09:48:18Z",
       "description": "惠州八区情报雷达：10 个决策模拟器的数据新鲜度总控台"
     },
