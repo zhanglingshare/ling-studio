@@ -35,11 +35,25 @@ def recommend(items,n=8,exclude=None):
         title=str(x.get("title","")).strip()[:150]
         ids=[v for v in x.get("ids",[]) if type(v) is int and v in byid]
         if not title or title in titles or not ids:continue
-        titles.add(title)
         x["title"]=title;x["ids"]=ids;x["evidence"]=[byid[v] for v in ids]
         try:x["category"]=max(0,min(5,int(x.get("category",2))))
         except:x["category"]=2
         x["analysis"]=[{"stage":MODELS[i][0],"method":MODELS[i][1],**t} for i,t in enumerate([t1,t2,t3])]
-        x["signal_count"]=len(rows);x["status"]="候选机会";result.append(x)
+        # Match structured outputs from the actual prior calls, not imaginary dialogue.
+        related=[z for z in stage1.get("signals",[]) if isinstance(z,dict) and isinstance(z.get("ids"),list) and any(v in ids for v in z["ids"])]
+        original=next((z for z in stage2.get("items",[]) if isinstance(z,dict) and z.get("title")==title),None)
+        if original is None:
+            continue
+        original_ids=original.get("ids",[])
+        if not isinstance(original_ids,list) or any(v not in original_ids for v in ids):
+            continue
+        x["handoffs"]=[
+            {"role":"线索侦察","method":"采集去重","output":{"count":len(rows),"matched":len(ids)}},
+            {"role":"需求分析","method":MODELS[0][1],"output":{"signals":related[:5]},"trace":t1},
+            {"role":"技术组合","method":MODELS[1][1],"output":{k:original.get(k) for k in ["audience","obstacle","components","application","reach","payment","alternative","framework","test"]},"trace":t2},
+            {"role":"反向审查","method":MODELS[2][1],"output":{k:x.get(k) for k in ["counterpoint","review","decision"]},"trace":t3},
+            {"role":"推荐台","method":"编号及去重校验","output":{"decision":x.get("decision"),"test":x.get("test"),"matched":len(ids)}}
+        ]
+        titles.add(title);x["signal_count"]=len(rows);x["status"]="候选机会";result.append(x)
         if len(result)>=n:break
     return {"generated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"items":result,"stats":{"input":len(items),"deduplicated":len(rows),"regions":dict(Counter(x["region"] for x in rows)),"candidates":len(stage2.get("items",[])),"selected":len(result)},"trace":[t1,t2,t3]}
