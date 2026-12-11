@@ -513,6 +513,7 @@ def publish_static(day=None):
     imgdir.mkdir(parents=True, exist_ok=True)
     used = set()
     out = dict(pack)
+    out["theories_map"] = THEORIES
     out["items"] = []
     for it in pack.get("items") or []:
         it = dict(it)
@@ -531,7 +532,9 @@ def publish_static(day=None):
     try:
         subprocess.run(["git", "-C", str(PUBLISH), "add", "-A", "v42/data"], check=True,
                        capture_output=True, text=True, timeout=120)
-        r = subprocess.run(["git", "-C", str(PUBLISH), "commit", "-m",
+        r = subprocess.run(["git", "-C", str(PUBLISH), "-c", "user.name=zhanglingshare",
+                            "-c", "user.email=zhanglingshare@users.noreply.github.com",
+                            "commit", "-m",
                             f"灵感包 {pack.get('date')}：{len(out['items'])} 条 + 配图"],
                            capture_output=True, text=True, timeout=120)
         if r.returncode != 0:

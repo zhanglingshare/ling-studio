@@ -2032,7 +2032,7 @@ async function loadDaily(){
       const st=await fetch('data/daily.json',{cache:'no-store'});
       if(!st.ok)throw new Error('no static');
       const d=await st.json();
-      pack=d;THEO=(window.__INSP_THEORIES__)||THEO;
+      pack=d;THEO=d.theories_map||window.__INSP_THEORIES__||THEO;
       items=(pack.items||[]).map((it,i)=>Object.assign({},it,{id:it.id||('s'+i)}));
       const ranked=[...items].sort((a,b)=>(b.composite||0)-(a.composite||0));
       shown=ranked.slice(0,3).map(i=>i.id);
