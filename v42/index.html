@@ -1378,6 +1378,7 @@ body.studio-scenes42 #explore .territory-map,body.studio-scenes42 #explore .ex-s
 .insp-meta .mt-date{color:var(--gold);font-weight:800;letter-spacing:.14em}
 .insp-meta .mt-sep{opacity:.35}
 .insp-meta .mt-warn{color:var(--red)}
+.insp-meta .mt-net{color:#B58CFF;border:1px solid rgba(181,140,255,.35);border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:.3px}
 
 /* 卡片：理论标签 + 打分条 */
 .plaque-foot{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
@@ -1603,6 +1604,20 @@ saved=saved.map(s=>typeof s==='string'?{id:s,title:s}:s);
 let pack=null, THEO={}, items=[], cat='all', mode='pick', shown=[], current=null;
 let token=sessionStorage.getItem('ling.insp.token')||'';
 let busy=false, pending=null, offline=false, needCfg=false, arkReady=true, dayUsage=null, staticMode=false;
+const CLOUD='https://sfir2oa8ec2fm384btlll.apigateway-cn-beijing.volceapi.com';
+function imgSrc(u){return (u&&u.startsWith('/api/'))?API+u:u}
+let API='';
+async function pickApi(){
+  try{
+    const r=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(2500)});
+    if(r.ok&&(await r.json()).ark!==undefined){API='';return}
+  }catch(e){}
+  try{
+    const r=await fetch(CLOUD+'/api/status',{cache:'no-store',signal:AbortSignal.timeout(6000)});
+    if(r.ok){API=CLOUD;cloudMode=true}
+  }catch(e){}
+}
+let cloudMode=false;
 
 const KID_COLOR={mix:'#B58CFF',reuse:'#EAC98F',new:'#22D3EE',stop:'#FF8E7A'};
 
@@ -1621,7 +1636,7 @@ function theoryChips(it){
 
 /* ---------- 卡片 ---------- */
 function cardHTML(it,idx){
-  const img=it.img?`<img src="${it.img}" alt="${esc(it.title)} 概念预览" loading="lazy">`:'';
+  const img=it.img?`<img src="${imgSrc(it.img)}" alt="${esc(it.title)} 概念预览" loading="lazy">`:'';
   return `<article class="insp-piece" data-id="${it.id}" tabindex="0" role="button"
       aria-label="打开压力测试：${esc(it.title)}">
       <div class="insp-frame ${it.img?'':'gen'}" style="--h:${(idx*71+18)%360};--kc:${KID_COLOR[it.kid]||'#B58CFF'}">
@@ -1681,6 +1696,7 @@ function renderMeta(){
     <span class="mt-date">${esc(pack.date)}</span>
     <span class="mt-sep">·</span><span>今日 ${(pack.daily_n||n-(pack.extra||0))} 条</span>${(n-(pack.daily_n||n-(pack.extra||0)))>0?`<span class="mt-sep">·</span><span>已追加 ${n-(pack.daily_n||n-(pack.extra||0))} 条</span>`:''}
     <span class="mt-sep">·</span><span>${esc(pack.generated_at||'—')} 自动生成</span>
+    <span class="mt-sep">·</span><span class="mt-net">${cloudMode?'云端方舟实时生成':(staticMode?'离线静态包':'本机服务')}</span>
     <span class="mt-sep">·</span><span>${sig} 条外部信号</span>
     <span class="mt-sep">·</span><span>${u.search?u.search+' 次联网检索':'本地推演'}</span>
     ${u.in?`<span class="mt-sep">·</span><span>${((u.in+u.out)/1000).toFixed(1)}k tokens</span>`:''}
@@ -1688,10 +1704,19 @@ function renderMeta(){
 }
 async function refreshUsage(){
   try{
-    dayUsage=await fetch('/api/usage',{cache:'no-store'}).then(r=>r.json());
+    dayUsage=await fetch(API+'/api/usage',{cache:'no-store'}).then(r=>r.json());
     renderMeta();
-    if(dayUsage&&dayUsage.reserve<6)fetch('/api/topup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});
+    if(dayUsage&&dayUsage.reserve<6)fetch(API+'/api/topup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{if(d&&d.reserve!=null){dayUsage.reserve=d.reserve;renderMeta()}}).catch(()=>{});
   }catch{}
+}
+let kaTimer=0;
+function keepWarm(){
+  clearInterval(kaTimer);
+  kaTimer=setInterval(()=>{
+    if(document.hidden)return;
+    fetch(API+'/api/topup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+      .then(r=>r.json()).then(d=>{if(d&&d.reserve!=null&&dayUsage){dayUsage.reserve=d.reserve;renderMeta()}}).catch(()=>{});
+  },120000);
 }
 
 /* ---------- 推理链 ---------- */
@@ -1908,7 +1933,7 @@ async function doUnlock(){
     let d={};
     if(!staticMode){
       try{
-        const r=await fetch('/api/unlock',{method:'POST',headers:{'Content-Type':'application/json'},
+        const r=await fetch(API+'/api/unlock',{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({password:pw})});
         d=await r.json().catch(()=>({}));
       }catch(e){}
@@ -1923,7 +1948,7 @@ async function doUnlock(){
     if(needCfg&&!staticMode&&token!=='static-ok'){
       const key=($('cfgKey').value||'').trim();
       if(key){
-        await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},
+        await fetch(API+'/api/config',{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({password:pw,api_key:key,
             model:($('cfgModel').value||'').trim(),
             image_model:($('cfgImg').value||'').trim(),search:true})});
@@ -1967,7 +1992,7 @@ async function moreIdeas(){
   $('inspLiveBar').hidden=false;
   $('inspLiveMeta').textContent='今日包已看完 · 正在向火山方舟追加一批…';
   try{
-    const r=await fetch('/api/inspire',{method:'POST',
+    const r=await fetch(API+'/api/inspire',{method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
       body:JSON.stringify({n:3,t:Date.now()})});
     if(r.status===401){token='';sessionStorage.removeItem('ling.insp.token');setStatus();throw new Error('未解锁')}
@@ -2006,16 +2031,17 @@ function requestIdeas(){
 
 /* ---------- 加载 ---------- */
 async function loadDaily(){
+  await pickApi();
   try{
-    const st=await fetch('/api/status',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
+    const st=await fetch(API+'/api/status',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
     if(st){arkReady=!!st.ark;needCfg=!st.has_key;cfgModel=st.model||''}
   }catch{}
   try{
-    const r=await fetch('/api/daily',{cache:'no-store'});
+    const r=await fetch(API+'/api/daily',{cache:'no-store'});
     const d=await r.json();
     if(d.pending){
       paintSkeleton();
-      $('inspMeta').innerHTML='<span class="mt-warn">今日灵感包正在生成 · 大约 1 分钟</span>';
+      $('inspMeta').innerHTML='<span class="mt-warn">今日灵感包正在生成 · 约 2–3 分钟</span>';
       pollDaily(0);
       return;
     }
@@ -2027,6 +2053,7 @@ async function loadDaily(){
     renderMeta();render();renderTrace();refreshUsage();
     if((pack.observer||{}).found)paintObs(pack.observer);
     adaptLock();
+    if(cloudMode)keepWarm();
     if(items.some(i=>!i.img))pollImages();
   }catch(e){
     /* 线上静态版：直接读随仓库发布的今日灵感包（含配图与推理链） */
@@ -2056,7 +2083,7 @@ function pollDaily(n){
   if(n>18)return;
   setTimeout(async()=>{
     try{
-      const d=await fetch('/api/daily',{cache:'no-store'}).then(r=>r.json());
+      const d=await fetch(API+'/api/daily',{cache:'no-store'}).then(r=>r.json());
       if(d.ok&&d.pack&&(d.pack.items||[]).length>0){
         pack=d.pack;THEO=d.theories||THEO;
         items=(pack.items||[]).map((it,i)=>Object.assign({},it,{id:it.id||('d'+i)}));
@@ -2076,7 +2103,7 @@ function pollImages(){
   if(pollN++>14)return;
   pollTimer=setTimeout(async()=>{
     try{
-      const r=await fetch('/api/daily',{cache:'no-store'});
+      const r=await fetch(API+'/api/daily',{cache:'no-store'});
       const d=await r.json();
       if(d.ok){
         const m=new Map((d.pack.items||[]).map(it=>[it.title,it.img]));
