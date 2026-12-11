@@ -481,6 +481,7 @@ def build_daily(force=False):
             "signals": [s for s in (obj.get("signals") or []) if isinstance(s, dict)][:10],
             "items": items,
             "reserve": reserve,
+            "daily_n": len(items),
             "extra": 0,
             "observer": obj.get("observer") or {},
             "theories": sorted({t for it in all_items for t in it["theory"]}),

@@ -1679,7 +1679,7 @@ function renderMeta(){
   const n=items.length, sig=(pack.signals||[]).length, u=pack.usage||{};
   m.innerHTML=`
     <span class="mt-date">${esc(pack.date)}</span>
-    <span class="mt-sep">·</span><span>今日 ${n-(pack.extra||0)} 条</span>${(pack.extra||0)?`<span class="mt-sep">·</span><span>已追加 ${pack.extra} 条</span>`:''}
+    <span class="mt-sep">·</span><span>今日 ${(pack.daily_n||n-(pack.extra||0))} 条</span>${(n-(pack.daily_n||n-(pack.extra||0)))>0?`<span class="mt-sep">·</span><span>已追加 ${n-(pack.daily_n||n-(pack.extra||0))} 条</span>`:''}
     <span class="mt-sep">·</span><span>${esc(pack.generated_at||'—')} 自动生成</span>
     <span class="mt-sep">·</span><span>${sig} 条外部信号</span>
     <span class="mt-sep">·</span><span>${u.search?u.search+' 次联网检索':'本地推演'}</span>
