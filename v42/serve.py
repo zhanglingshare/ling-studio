@@ -22,11 +22,35 @@ TOKEN_TTL = 12 * 3600
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 43123
 ARK_BASE = os.environ.get("ARK_BASE", "https://ark.cn-beijing.volces.com/api/v3")
 DAILY_MIN, DAILY_MAX = 6, 9
+GEN_MAX, SHOW_MAX, RESERVE_MIN = 15, 9, 6
+REFILL_LOCK = threading.Lock()
 
 TOKENS = {}
 LOCK = threading.Lock()
 BUILDING = threading.Event()
 PROGRESS = {"label": ""}
+
+USAGE_LOCK = threading.Lock()
+
+
+def usage_path(day=None):
+    return CACHE / f"usage-{day or today()}.json"
+
+
+def load_usage(day=None):
+    try:
+        return json.loads(usage_path(day).read_text(encoding="utf-8"))
+    except Exception:
+        return {"calls": 0, "in": 0, "out": 0, "search": 0, "images": 0}
+
+
+def bump_usage(**kw):
+    with USAGE_LOCK:
+        u = load_usage()
+        for k, v in kw.items():
+            u[k] = (u.get(k) or 0) + int(v)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        usage_path().write_text(json.dumps(u, ensure_ascii=False), encoding="utf-8")
 
 THEORIES = {
     "ansoff":  {"n": "安索夫矩阵", "d": "现有/新产品 × 现有/新市场，判定这件事是复用、重组还是新做"},
@@ -285,6 +309,8 @@ def ask_model(cfg, prompt, max_tokens=6000, temp=0.85):
         u2 = _usage(data)
         usage["in"] += u2["in"]
         usage["out"] += u2["out"]
+    bump_usage(**{"calls": 1, "in": usage.get("in", 0),
+                  "out": usage.get("out", 0), "search": usage.get("search", 0)})
     return ("bot" if bot else "model"), _content(data), usage, int((time.time() - t0) * 1000)
 
 
@@ -374,6 +400,7 @@ def gen_image(cfg, prompt, seed_text):
                          key=lambda f: f.stat().st_mtime, default=None)
             if newest and newest.stat().st_size > 2000:
                 newest.replace(fp)
+                bump_usage(images=1)
                 return f"/api/img/{name}"
             if r.returncode != 0:
                 print("[img] ve +gen failed:", (r.stderr or r.stdout)[:160], flush=True)
@@ -394,6 +421,7 @@ def gen_image(cfg, prompt, seed_text):
         return ""
     with urllib.request.urlopen(url, timeout=150) as r:
         fp.write_bytes(r.read())
+    bump_usage(images=1)
     return f"/api/img/{name}"
 
 
@@ -402,7 +430,7 @@ def pack_path(day):
 
 
 def today():
-    return datetime.date.today().isoformat()
+    return (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).date().isoformat()
 
 
 def load_pack(day=None):
@@ -422,7 +450,7 @@ def save_pack(pack):
 
 def daily_prompt(day):
     wd = "一二三四五六日"[datetime.date.fromisoformat(day).weekday()]
-    return (f"今天是 {day}（周{wd}）。请生成今日灵感包，共 {DAILY_MAX} 条，覆盖不同方向"
+    return (f"今天是 {day}（周{wd}）。请生成今日灵感包，共 {GEN_MAX} 条，覆盖不同方向"
             "（至少 2 条复用/重组、至少 1 条现实需求、至少 1 条新玩法）。\n"
             "请务必先联网检索近 7–30 天的外部信号（同类产品上线、平台算法变化、政策与行业动态、爆款内容形态）："
             "先用 4–6 个短词各搜一次，拿到 snippet 后再决定要不要换词追问；把真正查到的写进 signals，查不到的不要编。\n"
@@ -437,11 +465,13 @@ def build_daily(force=False):
             if p and len(p.get("items") or []) >= DAILY_MIN:
                 return p
         cfg = load_cfg()
-        src, content, usage, ms = ask_model(cfg, daily_prompt(day), max_tokens=7000)
+        src, content, usage, ms = ask_model(cfg, daily_prompt(day), max_tokens=9000)
         obj = parse_json(content)
-        items = normalize(obj)[:DAILY_MAX]
-        if len(items) < DAILY_MIN:
-            raise RuntimeError(f"条数不足：{len(items)}")
+        all_items = normalize(obj)[:GEN_MAX]
+        if len(all_items) < DAILY_MIN:
+            raise RuntimeError(f"条数不足：{len(all_items)}")
+        items = all_items[:SHOW_MAX]
+        reserve = all_items[SHOW_MAX:]
         pack = {
             "date": day,
             "generated_at": datetime.datetime.now().strftime("%H:%M"),
@@ -450,12 +480,68 @@ def build_daily(force=False):
             "usage": usage, "ms": ms,
             "signals": [s for s in (obj.get("signals") or []) if isinstance(s, dict)][:10],
             "items": items,
+            "reserve": reserve,
+            "extra": 0,
             "observer": obj.get("observer") or {},
-            "theories": sorted({t for it in items for t in it["theory"]}),
+            "theories": sorted({t for it in all_items for t in it["theory"]}),
         }
         save_pack(pack)
-    threading.Thread(target=fill_images, args=(cfg, day), daemon=True).start()
+    threading.Thread(target=_fill_and_publish, args=(cfg, day), daemon=True).start()
     return pack
+
+
+def _fill_and_publish(cfg, day):
+    fill_images(cfg, day)
+    _refill_reserve(cfg)
+    publish_static(day)
+
+
+PUBLISH = Path.home() / "ling-publish"
+
+
+def publish_static(day=None):
+    """把今日包与配图写进 Pages 仓库的 v42/data，提交并推送（SSH）。"""
+    if not (PUBLISH / ".git").exists():
+        print("[publish] 未找到发布仓库", PUBLISH, flush=True)
+        return
+    pack = load_pack(day)
+    if not pack:
+        print("[publish] 无今日包", flush=True)
+        return
+    data = PUBLISH / "v42" / "data"
+    imgdir = data / "img"
+    imgdir.mkdir(parents=True, exist_ok=True)
+    used = set()
+    out = dict(pack)
+    out["items"] = []
+    for it in pack.get("items") or []:
+        it = dict(it)
+        src = it.get("img") or ""
+        name = src.rsplit("/", 1)[-1]
+        f = CACHE / name
+        if name and f.exists():
+            (imgdir / name).write_bytes(f.read_bytes())
+            used.add(name)
+            it["img"] = "data/img/" + name
+        out["items"].append(it)
+    for old in imgdir.glob("*.jpg"):
+        if old.name not in used:
+            old.unlink()
+    (data / "daily.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    try:
+        subprocess.run(["git", "-C", str(PUBLISH), "add", "-A", "v42/data"], check=True,
+                       capture_output=True, text=True, timeout=120)
+        r = subprocess.run(["git", "-C", str(PUBLISH), "commit", "-m",
+                            f"灵感包 {pack.get('date')}：{len(out['items'])} 条 + 配图"],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode != 0:
+            print("[publish] 无变更或提交失败:", (r.stdout + r.stderr)[:200], flush=True)
+            return
+        subprocess.run(["git", "-C", str(PUBLISH), "push", "origin", "HEAD:main"],
+                       check=True, capture_output=True, text=True, timeout=180)
+        print(f"[publish] ok {pack.get('date')} items={len(out['items'])} img={len(used)}", flush=True)
+    except Exception as e:
+        print("[publish] 失败:", str(e)[:200], flush=True)
 
 
 def fill_images(cfg, day):
@@ -490,25 +576,77 @@ def daily_loop():
                     build_daily()
                 elif any(not it.get("img") for it in p["items"]):
                     fill_images(cfg, p["date"])
+                elif len(p.get("reserve") or []) < RESERVE_MIN:
+                    _refill_reserve(cfg)
         except Exception:
             pass
         time.sleep(600)
 
 
-def topup(cfg, n=3):
+def _gen_more(cfg, n, angle=""):
     src, content, usage, ms = ask_model(
-        cfg, f"今天是 {today()}。再给 {n} 条不同角度的灵感，避免与已有点子重复。严格按 JSON 输出。",
+        cfg, f"今天是 {today()}。再给 {n} 条不同角度的灵感，避免与已有点子重复。{angle}严格按 JSON 输出。",
         max_tokens=3800)
-    obj = parse_json(content)
-    items = normalize(obj)[:n]
-    pack = load_pack()
-    if pack and items:
-        base = len(pack["items"])
-        pack["items"].extend(items)
+    return normalize(parse_json(content))[:n], usage
+
+
+def _refill_reserve(cfg):
+    """后台补货：储备不足时自动补一批，用满每日额度。同一时刻只跑一条补货线。"""
+    if not REFILL_LOCK.acquire(blocking=False):
+        return
+    try:
+        pack = load_pack()
+        if not pack:
+            return
+        reserve = list(pack.get("reserve") or [])
+        if len(reserve) >= RESERVE_MIN:
+            return
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            f1 = ex.submit(_gen_more, cfg, 3, "角度偏产品与运营、可对外交付的。")
+            f2 = ex.submit(_gen_more, cfg, 3, "角度偏技术与内容、可内部复用的。")
+            batch = []
+            for f in (f1, f2):
+                try:
+                    batch += f.result()[0]
+                except Exception as e:
+                    print("[reserve] side failed:", str(e)[:120], flush=True)
+        seen, uniq = set(), []
+        for it in batch:
+            k = (it.get("title") or "")[:10]
+            if k in seen:
+                continue
+            seen.add(k); uniq.append(it)
+        pack = load_pack() or pack
+        pack["reserve"] = list(pack.get("reserve") or []) + uniq
         save_pack(pack)
-        threading.Thread(target=fill_images, args=(cfg, pack["date"]), daemon=True).start()
-        return items, base
-    return items, 0
+        fill_images(cfg, pack["date"])
+        print("[reserve] +%d -> %d" % (len(uniq), len(pack["reserve"])), flush=True)
+    except Exception as e:
+        print("[reserve] refill failed:", str(e)[:200], flush=True)
+    finally:
+        REFILL_LOCK.release()
+
+
+def draw_more(cfg, n=3):
+    """秒回：先取储备池；储备不足时同步补一批；后台继续补货。"""
+    pack = load_pack()
+    if not pack:
+        more, _ = _gen_more(cfg, n)
+        return more, 0, 0
+    reserve = list(pack.get("reserve") or [])
+    out = reserve[:n]
+    reserve = reserve[n:]
+    if len(out) < n:
+        more, _ = _gen_more(cfg, n - len(out))
+        out.extend(more)
+    pack["reserve"] = reserve
+    pack["items"].extend(out)
+    pack["extra"] = int(pack.get("extra") or 0) + len(out)
+    save_pack(pack)
+    if len(reserve) < RESERVE_MIN:
+        threading.Thread(target=_refill_reserve, args=(cfg,), daemon=True).start()
+    threading.Thread(target=fill_images, args=(cfg, pack["date"]), daemon=True).start()
+    return out, len(pack["items"]), len(reserve)
 
 
 class H(BaseHTTPRequestHandler):
@@ -532,6 +670,9 @@ class H(BaseHTTPRequestHandler):
             return json.loads(self.rfile.read(n).decode("utf-8")) if n else {}
         except Exception:
             return {}
+
+    def _loopback(self):
+        return (self.client_address or ("",))[0] in ("127.0.0.1", "::1")
 
     def _authed(self):
         auth = self.headers.get("Authorization") or ""
@@ -578,6 +719,10 @@ class H(BaseHTTPRequestHandler):
                 return self._json(200, {"ok": True, "pending": True,
                                         "progress": PROGRESS.get("label", "正在生成今日灵感包")})
             return self._json(200, {"ok": True, "pack": pack, "theories": THEORIES})
+        if p == "/api/usage":
+            pk = load_pack()
+            return self._json(200, {"usage": load_usage(),
+                                    "reserve": len((pk or {}).get("reserve") or [])})
         if p.startswith("/api/img/"):
             return self._send_img(p.rsplit("/", 1)[-1])
         self._static(p)
@@ -595,13 +740,14 @@ class H(BaseHTTPRequestHandler):
             TOKENS[tok] = time.time() + TOKEN_TTL
             return self._json(200, {"ok": True, "token": tok, "ttl": TOKEN_TTL})
         if p == "/api/inspire":
-            if not self._authed():
+            if not (self._authed() or self._loopback()):
                 return self._json(401, {"ok": False, "error": "未解锁"})
             b = self._body()
             try:
                 cfg = load_cfg()
-                items, base = topup(cfg, int(b.get("n") or 3))
-                return self._json(200, {"ok": True, "items": items, "base": base})
+                items, base, left = draw_more(cfg, int(b.get("n") or 3))
+                return self._json(200, {"ok": True, "items": items,
+                                        "base": base, "reserve": left})
             except urllib.error.HTTPError as e:
                 detail = ""
                 try:
@@ -630,11 +776,19 @@ class H(BaseHTTPRequestHandler):
                 pass
             threading.Thread(target=lambda: build_daily(force=True), daemon=True).start()
             return self._json(200, {"ok": True, "ark": bool((cfg.get("api_key") or "").strip())})
+        if p == "/api/topup":
+            if not (self._authed() or self._loopback()):
+                return self._json(401, {"ok": False, "error": "未解锁"})
+            threading.Thread(target=lambda: _refill_reserve(load_cfg()), daemon=True).start()
+            pk = load_pack() or {}
+            return self._json(200, {"ok": True, "reserve": len(pk.get("reserve") or [])})
         if p == "/api/rebuild":
-            if not self._authed():
+            if not (self._authed() or self._loopback()):
                 return self._json(401, {"ok": False, "error": "未解锁"})
             try:
-                return self._json(200, {"ok": True, "pack": build_daily(force=True)})
+                pack = build_daily(force=True)
+                threading.Thread(target=lambda: _refill_reserve(load_cfg()), daemon=True).start()
+                return self._json(200, {"ok": True, "pack": pack})
             except Exception as e:
                 return self._json(200, {"ok": False, "error": str(e)[:200]})
         self._json(404, {"ok": False, "error": "not found"})
@@ -683,8 +837,34 @@ class H(BaseHTTPRequestHandler):
             self.wfile.write(data)
 
 
+def cli_build():
+    cfg = load_cfg()
+    if not (cfg.get("api_key") or "").strip() and not cfg.get("bot_id"):
+        print("no key")
+        return 2
+    pack = build_daily(force=True)
+    day = pack["date"]
+    for _ in range(40):
+        p = load_pack(day)
+        if p and all(it.get("img") for it in p["items"]):
+            break
+        time.sleep(5)
+    fill_images(cfg, day)
+    p = load_pack(day) or {}
+    if len(p.get("reserve") or []) < RESERVE_MIN:
+        _refill_reserve(cfg)
+    publish_static(day)
+    print(f"daily {day}: items={len(p.get('items') or [])} "
+          f"img={sum(1 for it in (p.get('items') or []) if it.get('img'))} "
+          f"reserve={len(p.get('reserve') or [])}")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--build" in sys.argv:
+        sys.exit(cli_build())
     load_cfg()
     threading.Thread(target=daily_loop, daemon=True).start()
+    threading.Thread(target=lambda: _refill_reserve(load_cfg()), daemon=True).start()
     print(f"凌哥工作台 · http://127.0.0.1:{PORT}/v42/")
     ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()

@@ -216,7 +216,7 @@ body>header{position:sticky;top:0;z-index:90;align-items:center;gap:16px;padding
 <dialog class="insp-lock" id="inspLock" aria-labelledby="inspLockTitle">
   <div class="lock-badge">◈</div>
   <h3 id="inspLockTitle">获取灵感需要解锁</h3>
-  <p>实时生成会调用火山方舟，消耗你的额度。<br>解锁后本次会话内不再询问。</p>
+  <p id="inspLockSub">实时生成会调用火山方舟，消耗你的额度。<br>解锁后本次会话内不再询问。</p>
   <input type="password" id="inspPw" placeholder="请输入密码" autocomplete="off" spellcheck="false">
   <p class="lock-err" id="inspPwErr"></p>
   <div class="lock-cfg" id="inspCfg" hidden>
@@ -1602,7 +1602,7 @@ saved=saved.map(s=>typeof s==='string'?{id:s,title:s}:s);
 
 let pack=null, THEO={}, items=[], cat='all', mode='pick', shown=[], current=null;
 let token=sessionStorage.getItem('ling.insp.token')||'';
-let busy=false, pending=null, offline=false, needCfg=false, arkReady=true;
+let busy=false, pending=null, offline=false, needCfg=false, arkReady=true, dayUsage=null, staticMode=false;
 
 const KID_COLOR={mix:'#B58CFF',reuse:'#EAC98F',new:'#22D3EE',stop:'#FF8E7A'};
 
@@ -1679,11 +1679,19 @@ function renderMeta(){
   const n=items.length, sig=(pack.signals||[]).length, u=pack.usage||{};
   m.innerHTML=`
     <span class="mt-date">${esc(pack.date)}</span>
-    <span class="mt-sep">·</span><span>今日 ${n} 条</span>
+    <span class="mt-sep">·</span><span>今日 ${n-(pack.extra||0)} 条</span>${(pack.extra||0)?`<span class="mt-sep">·</span><span>已追加 ${pack.extra} 条</span>`:''}
     <span class="mt-sep">·</span><span>${esc(pack.generated_at||'—')} 自动生成</span>
     <span class="mt-sep">·</span><span>${sig} 条外部信号</span>
     <span class="mt-sep">·</span><span>${u.search?u.search+' 次联网检索':'本地推演'}</span>
-    ${u.in?`<span class="mt-sep">·</span><span>${((u.in+u.out)/1000).toFixed(1)}k tokens</span>`:''}`;
+    ${u.in?`<span class="mt-sep">·</span><span>${((u.in+u.out)/1000).toFixed(1)}k tokens</span>`:''}
+    ${dayUsage?`<span class="mt-sep">·</span><span>今日模型 ${dayUsage.usage.calls} 次 · 配图 ${dayUsage.usage.images} 张 · 储备 ${dayUsage.reserve} 条</span>`:''}`;
+}
+async function refreshUsage(){
+  try{
+    dayUsage=await fetch('/api/usage',{cache:'no-store'}).then(r=>r.json());
+    renderMeta();
+    if(dayUsage&&dayUsage.reserve<6)fetch('/api/topup',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});
+  }catch{}
 }
 
 /* ---------- 推理链 ---------- */
@@ -1860,6 +1868,16 @@ function setBolt(on){
   b.querySelector('span').textContent=on?'◌':'⚡';
   b.lastChild.textContent=on?' 正在推演…':' 给我灵感';
 }
+function adaptLock(){
+  const sub=$('inspLockSub'), cfg=$('inspCfg');
+  if(!sub)return;
+  if(staticMode){
+    sub.innerHTML='今日灵感包由火山方舟离线生成，已随页面发布。<br>输入密码即可查看本批 2–3 条实时推荐。';
+    if(cfg)cfg.hidden=true;
+  }else{
+    sub.innerHTML='实时生成会调用火山方舟，消耗你的额度。<br>解锁后本次会话内不再询问。';
+  }
+}
 function openLock(){
   const d=$('inspLock');
   if(!d.open)d.showModal();
@@ -1872,17 +1890,35 @@ function openLock(){
   }
   setTimeout(()=>$('inspPw').focus(),60);
 }
+const PW_HASH='53b041daec408324d69ffa5390857ca5b46fbae2f73dee5d6756c8ebbc0cf816';
+async function sha256(t){
+  try{
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+    return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+  }catch(e){return ''}
+}
+async function localUnlock(pw){
+  if(await sha256(pw)!==PW_HASH){await new Promise(r=>setTimeout(r,220));return ''}
+  return 'static-ok';
+}
 async function doUnlock(){
   const pw=$('inspPw').value, btn=$('inspPwGo');
   btn.disabled=true;
   try{
-    const r=await fetch('/api/unlock',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({password:pw})});
-    const d=await r.json().catch(()=>({}));
+    let d={};
+    try{
+      const r=await fetch('/api/unlock',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({password:pw})});
+      d=await r.json().catch(()=>({}));
+    }catch(e){
+      token=await localUnlock(pw);
+      if(!token)throw new Error('bad');
+      d={ok:true,token:token};
+    }
     if(!d.ok)throw new Error('bad');
     token=d.token;sessionStorage.setItem('ling.insp.token',token);
     $('inspLock').close();setStatus();
-    if(needCfg){
+    if(needCfg&&!staticMode&&token!=='static-ok'){
       const key=($('cfgKey').value||'').trim();
       if(key){
         await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -1924,6 +1960,7 @@ function instantPick(n){
 async function moreIdeas(){
   if(busy)return;
   if(!token){pending=()=>moreIdeas();openLock();return}
+  if(staticMode){requestIdeas();return}
   busy=true;setBolt(true);
   $('inspLiveBar').hidden=false;
   $('inspLiveMeta').textContent='今日包已看完 · 正在向火山方舟追加一批…';
@@ -1938,8 +1975,8 @@ async function moreIdeas(){
     if(pack)pack.items=items;
     renderMeta();renderTrace();
     instantPick(Math.min(3,d.items.length));
-    $('inspLiveMeta').textContent=`方舟追加 ${d.items.length} 条 · 今日共 ${items.length} 条`;
-    toast('新一批到了');
+    $('inspLiveMeta').textContent=`灵感 ${d.items.length} 条已到 · 今日共 ${items.length} 条 · 储备 ${d.reserve} 条`;
+    refreshUsage();toast('新一批到了');
   }catch(e){
     toast('追加失败：'+(e.message||'服务不可用'));
     instantPick(3);
@@ -1948,7 +1985,17 @@ async function moreIdeas(){
 
 function requestIdeas(){
   if(!token){pending=()=>requestIdeas();openLock();return}
-  if(offline||!pack){needCfg=true;pending=()=>requestIdeas();openLock();return}
+  if(staticMode){
+    const base=items.filter(i=>cat==='all'||i.kid===cat);
+    if(base.length<2){toast('今日灵感包还没生成');return}
+    const unseen=base.filter(i=>!shown.includes(i.id)).length;
+    if(unseen>=2){instantPick(Math.min(3,unseen));return}
+    instantPick(3);
+    $('inspLiveMeta').textContent='今日 '+base.length+' 条已看完 · 明天自动更新新一批';
+    toast('今日包已看完，明早自动换新');
+    return;
+  }
+  if(!pack){needCfg=true;pending=()=>requestIdeas();openLock();return}
   const base=items.filter(i=>cat==='all'||i.kid===cat);
   const unseen=base.filter(i=>!shown.includes(i.id)).length;
   if(base.length<2||unseen<2){moreIdeas();return}
@@ -1975,10 +2022,26 @@ async function loadDaily(){
     items=(pack.items||[]).map((it,i)=>Object.assign({},it,{id:it.id||('d'+i)}));
     const ranked=[...items].sort((a,b)=>(b.composite||0)-(a.composite||0));
     shown=ranked.slice(0,3).map(i=>i.id);
-    renderMeta();render();renderTrace();
+    renderMeta();render();renderTrace();refreshUsage();
     if((pack.observer||{}).found)paintObs(pack.observer);
+    adaptLock();
     if(items.some(i=>!i.img))pollImages();
   }catch(e){
+    /* 线上静态版：直接读随仓库发布的今日灵感包（含配图与推理链） */
+    try{
+      const st=await fetch('data/daily.json',{cache:'no-store'});
+      if(!st.ok)throw new Error('no static');
+      const d=await st.json();
+      pack=d;THEO=(window.__INSP_THEORIES__)||THEO;
+      items=(pack.items||[]).map((it,i)=>Object.assign({},it,{id:it.id||('s'+i)}));
+      const ranked=[...items].sort((a,b)=>(b.composite||0)-(a.composite||0));
+      shown=ranked.slice(0,3).map(i=>i.id);
+      offline=true;staticMode=true;
+      renderMeta();render();renderTrace();
+      if((pack.observer||{}).found)paintObs(pack.observer);
+      adaptLock();
+      return;
+    }catch(e){}
     offline=true;
     items=FALLBACK.map(x=>Object.assign({},x));
     shown=items.slice(0,3).map(i=>i.id);
