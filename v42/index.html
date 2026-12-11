@@ -1906,16 +1906,18 @@ async function doUnlock(){
   btn.disabled=true;
   try{
     let d={};
-    try{
-      const r=await fetch('/api/unlock',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({password:pw})});
-      d=await r.json().catch(()=>({}));
-    }catch(e){
-      token=await localUnlock(pw);
-      if(!token)throw new Error('bad');
-      d={ok:true,token:token};
+    if(!staticMode){
+      try{
+        const r=await fetch('/api/unlock',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({password:pw})});
+        d=await r.json().catch(()=>({}));
+      }catch(e){}
     }
-    if(!d.ok)throw new Error('bad');
+    if(!d.ok){
+      const tk=await localUnlock(pw);
+      if(!tk)throw new Error('bad');
+      d={ok:true,token:tk};
+    }
     token=d.token;sessionStorage.setItem('ling.insp.token',token);
     $('inspLock').close();setStatus();
     if(needCfg&&!staticMode&&token!=='static-ok'){
