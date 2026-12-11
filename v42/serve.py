@@ -54,11 +54,12 @@ SYSTEM = """你是「凌哥工作台」的灵感引擎，服务对象是张凌�
 【硬性纪律】
 1. 只输出一个 JSON 对象，不要解释文字，不要 Markdown 代码块。
 2. 每条必须是能直接执行的动作，不要主题词、不要口号。
-3. 必须调用联网搜索核实「别人做过吗」。查不到就写「未找到公开案例」，绝不编造链接、数字、机构名。
+3. 必须调用联网搜索核实「别人做过吗」：搜索词用 3–6 个实词（如「乡村振兴 数字化 广东」「知识区 UP 主 完播率」），不要带「2026年11-12月」这类时间区间；工具返回里 snippet 才算证据，没有 snippet 或明显跑题就当没查到。查不到就写「近 30 天公开检索无新增」，绝不编造链接、数字、机构名。
 4. 允许结论是「不值得做」，但要写清理由。
 5. 理论模型只能从给定目录里选 id，不许自创名称。
 6. 成本、证伪方式、止损线必须具体到可执行、可计时。
 7. image_prompt 描述一张无文字的概念画面。
+8. signals 的 hit 必须是 40 字内、带来源站点或日期的事实；禁止多条重复同一句套话（如「仅查到节假日安排」）。若整体无新信号，只允许一条写「近 30 天公开检索无新增」，其余写你已确知的存量事实并标注「存量」。
 
 【可用理论模型 id】
 ansoff(安索夫矩阵) vrio(VRIO资源观) jtbd(待办任务) bayes(贝叶斯更新) ice(ICE打分)
@@ -148,36 +149,88 @@ _UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 
 
+def _parse_bing(txt):
+    out = []
+    for blk in txt.split('<li class="b_algo"')[1:]:
+        h = re.search(r'<h2[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', blk, re.S)
+        if not h:
+            continue
+        u = _html_unescape(h.group(1))
+        t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h.group(2))).strip()
+        sn = ""
+        m = re.search(r'<p[^>]*class="[^"]*b_lineclamp[^"]*"[^>]*>(.*?)</p>', blk, re.S) \
+            or re.search(r"<p[^>]*>(.*?)</p>", blk, re.S)
+        if m:
+            sn = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _html_unescape(m.group(1)))).strip()
+        if not u.startswith("http") or not t:
+            continue
+        out.append({"title": t[:120], "url": u[:300], "snippet": sn[:240]})
+        if len(out) >= 6:
+            break
+    return out
+
+
+def _parse_sogou(txt):
+    out = []
+    for m in re.finditer(r'<h3[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', txt, re.S):
+        u = _html_unescape(m.group(1))
+        t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        if not u.startswith("http") or not t:
+            continue
+        out.append({"title": t[:120], "url": u[:300], "snippet": ""})
+        if len(out) >= 5:
+            break
+    return out
+
+
+def _parse_so(txt):
+    out = []
+    for blk in txt.split('<li class="res-list"')[1:]:
+        h = re.search(r'<h3[^>]*class="res-title"[^>]*>\s*<a[^>]+href="([^"]+)"([^>]*)>(.*?)</a>', blk, re.S) \
+            or re.search(r'<h3[^>]*>\s*<a[^>]+href="([^"]+)"([^>]*)>(.*?)</a>', blk, re.S)
+        if not h:
+            continue
+        href = _html_unescape(h.group(1))
+        md = re.search(r'data-mdurl="([^"]+)"', h.group(2) or "")
+        url = _html_unescape(md.group(1)) if md else href
+        t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _html_unescape(h.group(3)))).strip()
+        sn = ""
+        m = re.search(r'<span[^>]*class="res-list-summary"[^>]*>(.*?)</span>', blk, re.S) \
+            or re.search(r'<p[^>]*class="res-desc"[^>]*>(.*?)</p>', blk, re.S) \
+            or re.search(r'<p[^>]*>(.*?)</p>', blk, re.S)
+        if m:
+            sn = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _html_unescape(m.group(1)))).strip()
+        if not t or not url.startswith("http"):
+            continue
+        out.append({"title": t[:120], "url": url[:300], "snippet": sn[:240]})
+        if len(out) >= 6:
+            break
+    return out
+
+
 def web_search_http(q):
-    """真实执行一次搜索，返回给模型当工具结果。Bing 为主，搜狗兜底。"""
+    """真实执行一次搜索，返回给模型当工具结果。360 为主（中文时效最好），Bing / 搜狗兜底。"""
     q = (q or "").strip()[:120]
     if not q:
         return {"query": "", "results": []}
+    qq = urllib.parse.quote(q)
     tries = [
-        ("https://cn.bing.com/search?q=" + urllib.parse.quote(q),
-         r'<li class="b_algo".*?<h2[^>]*><a[^>]+href="([^"]+)"[^>]*>(.*?)</a>'),
-        ("https://www.sogou.com/web?query=" + urllib.parse.quote(q),
-         r'<h3[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>'),
+        ("https://www.so.com/s?q=" + qq, _parse_so),
+        ("https://cn.bing.com/search?q=" + qq, _parse_bing),
+        ("https://www.sogou.com/web?query=" + qq, _parse_sogou),
     ]
-    for url, pat in tries:
+    for url, parser in tries:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": _UA,
                                                        "Accept-Language": "zh-CN,zh;q=0.9"})
             txt = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "ignore")
-            out = []
-            for m in re.finditer(pat, txt, re.S):
-                u = _html_unescape(m.group(1))
-                t = re.sub(r"<[^>]+>", "", m.group(2)).strip()
-                if not u.startswith("http") or not t:
-                    continue
-                out.append({"title": t[:120], "url": u[:300]})
-                if len(out) >= 5:
-                    break
+            out = parser(txt)
             if out:
-                return {"query": q, "results": out}
+                return {"query": q, "results": out[:5]}
         except Exception:
             continue
-    return {"query": q, "results": []}
+    return {"query": q, "results": [],
+            "note": "该词无有效结果，换更短的关键词或换角度再查一次"}
 
 
 def ask_model(cfg, prompt, max_tokens=6000, temp=0.85):
@@ -371,8 +424,8 @@ def daily_prompt(day):
     wd = "一二三四五六日"[datetime.date.fromisoformat(day).weekday()]
     return (f"今天是 {day}（周{wd}）。请生成今日灵感包，共 {DAILY_MAX} 条，覆盖不同方向"
             "（至少 2 条复用/重组、至少 1 条现实需求、至少 1 条新玩法）。\n"
-            "请务必先联网检索近 7–30 天的外部信号（同类产品上线、平台算法变化、政策与行业动态、爆款内容形态），"
-            "把真正查到的写进 signals，查不到的不要编。\n"
+            "请务必先联网检索近 7–30 天的外部信号（同类产品上线、平台算法变化、政策与行业动态、爆款内容形态）："
+            "先用 4–6 个短词各搜一次，拿到 snippet 后再决定要不要换词追问；把真正查到的写进 signals，查不到的不要编。\n"
             "严格按 JSON 结构输出。")
 
 
