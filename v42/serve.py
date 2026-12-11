@@ -1,0 +1,637 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""凌哥工作台 · 本地服务层 v2
+   每日灵感包（6–9 条，一天一次，自动生成）
+   即时灵感到手（点击秒回 2–3 条）
+   推理链数据（信号 → 理论 → 验证 → 打分 → 定档）
+   仅标准库；绑定 127.0.0.1；密钥与密码不进前端。
+"""
+import json, hashlib, hmac, secrets, time, re, sys, os, threading, datetime, shutil, subprocess
+import urllib.request, urllib.error, urllib.parse
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from html import unescape as _html_unescape
+
+ROOT = Path(__file__).resolve().parent
+SITE = ROOT / "站点"
+CFG = Path.home() / ".ling" / "ark.json"
+CACHE = Path.home() / ".ling" / "cache"
+DEFAULT_PASSWORD = "zl888888"
+TOKEN_TTL = 12 * 3600
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 43123
+ARK_BASE = os.environ.get("ARK_BASE", "https://ark.cn-beijing.volces.com/api/v3")
+DAILY_MIN, DAILY_MAX = 6, 9
+
+TOKENS = {}
+LOCK = threading.Lock()
+BUILDING = threading.Event()
+PROGRESS = {"label": ""}
+
+THEORIES = {
+    "ansoff":  {"n": "安索夫矩阵", "d": "现有/新产品 × 现有/新市场，判定这件事是复用、重组还是新做"},
+    "vrio":    {"n": "VRIO 资源观", "d": "价值 / 稀缺 / 难模仿 / 组织支撑，判断凭什么别人做不了"},
+    "jtbd":    {"n": "待办任务 JTBD", "d": "用户真正雇它去完成什么，而不是它是什么功能"},
+    "bayes":   {"n": "贝叶斯更新", "d": "先验判断 + 新证据 → 后验概率，决定该更信还是更不信"},
+    "ice":     {"n": "ICE 打分", "d": "Impact 影响 × Confidence 信心 × Ease 容易度"},
+    "triz":    {"n": "TRIZ 矛盾矩阵", "d": "把两难矛盾转成可组合的发明方向"},
+    "kano":    {"n": "Kano 模型", "d": "基本型 / 期望型 / 兴奋型需求，判断满足哪一层"},
+    "scurve":  {"n": "S 曲线", "d": "技术或品类的成熟阶段，决定现在进场还是等"},
+    "grade":   {"n": "证据分级", "d": "A 已核实 / B 单一来源 / C 未找到，标清结论强度"},
+    "sem":     {"n": "结构方程路径", "d": "潜变量之间的路径假设，用于设计可测量的验证"},
+}
+
+SYSTEM = """你是「凌哥工作台」的灵感引擎，服务对象是张凌博士（惠州城市职业学院副教授、驻博罗县观音阁镇帮镇扶村工作队队员、砂岭村第一书记；数学系出身；做区域决策风洞模拟器、工业互联网可视化、自媒体矩阵）。
+
+他的资产：
+- 机制：区域风洞推演、结构方程建模、数据可视化、3D 智能领航员、词元资产地图、人机协同
+- 作品：YouTube 1.7 万粉、视频号 7400、抖音 2950、惠城/博罗/柏塘风洞、宇泰工业数据中心、林老师数学教室
+- 身份场景：基层驻村、高职教学、政务授课、企业交付
+
+任务：基于这些资产与**当下正在发生的外部信号**，给出「可下注的灵感」。
+灵感不一定是新增项目，也可以是复用、重组、简化，甚至建议停止某件事。
+
+【硬性纪律】
+1. 只输出一个 JSON 对象，不要解释文字，不要 Markdown 代码块。
+2. 每条必须是能直接执行的动作，不要主题词、不要口号。
+3. 必须调用联网搜索核实「别人做过吗」。查不到就写「未找到公开案例」，绝不编造链接、数字、机构名。
+4. 允许结论是「不值得做」，但要写清理由。
+5. 理论模型只能从给定目录里选 id，不许自创名称。
+6. 成本、证伪方式、止损线必须具体到可执行、可计时。
+7. image_prompt 描述一张无文字的概念画面。
+
+【可用理论模型 id】
+ansoff(安索夫矩阵) vrio(VRIO资源观) jtbd(待办任务) bayes(贝叶斯更新) ice(ICE打分)
+triz(TRIZ矛盾) kano(Kano模型) scurve(S曲线) grade(证据分级) sem(结构方程路径)
+
+【打分口径】0-100 整数
+evidence 证据强度：有多少公开证据支撑「这件事值得做」
+fit 资产契合：能复用他已有资产的程度
+ease 易启动：越小成本、越快能试，分越高
+falsify 可证伪：多久能知道错了，越快越高
+
+【输出结构】
+{"signals":[{"q":"搜索词","hit":"查到的关键事实（一句话，可含来源名）"}],
+ "items":[{"kind":"新做|复用|重组|停止","title":"...","desc":"...","basis":"...","verify":"...",
+   "refs":"...","refsChecked":true,"cost":"...","test":"...","stop":"...","image_prompt":"...",
+   "theory":["ansoff","vrio"],
+   "theory_why":"这两个模型为什么适用于这条灵感（一句话）",
+   "reasoning":"信号A + 资产B → 所以C；若D不成立则整条不成立",
+   "prior":0.35,"posterior":0.7,
+   "scores":{"evidence":70,"fit":85,"ease":40,"falsify":75}}],
+ "observer":{"found":"...","adv":"...","gain":"...","risk":"..."}}"""
+
+
+def _sha(s):
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def load_cfg():
+    CFG.parent.mkdir(parents=True, exist_ok=True)
+    if not CFG.exists():
+        CFG.write_text(json.dumps({
+            "password_hash": _sha(DEFAULT_PASSWORD),
+            "api_key": "", "bot_id": "", "model": "",
+            "image_model": "doubao-seedream-5-0-flash", "search": True
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        CFG.chmod(0o600)
+    except Exception:
+        pass
+    try:
+        return json.loads(CFG.read_text(encoding="utf-8"))
+    except Exception:
+        return {"password_hash": _sha(DEFAULT_PASSWORD), "api_key": "", "bot_id": "",
+                "model": "", "image_model": "doubao-seedream-5-0-flash", "search": True}
+
+
+def verify_password(pw):
+    return hmac.compare_digest(_sha(pw or ""), load_cfg().get("password_hash", ""))
+
+
+def _post(url, body, key, timeout=180):
+    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"),
+                                 headers={"Content-Type": "application/json",
+                                          "Authorization": f"Bearer {key}"}, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def _content(data):
+    c = data["choices"][0]["message"]["content"]
+    if isinstance(c, list):
+        c = "".join(x.get("text", "") for x in c if isinstance(x, dict))
+    return c
+
+
+def _usage(data):
+    u = data.get("usage") or {}
+    tu = u.get("tool_usage") or {}
+    return {"in": u.get("prompt_tokens") or u.get("input_tokens") or 0,
+            "out": u.get("completion_tokens") or u.get("output_tokens") or 0,
+            "search": tu.get("web_search") or 0}
+
+
+WEBSEARCH_TOOL = {
+    "type": "web_search",
+    "function": {
+        "name": "web_search",
+        "description": "当需要了解近期公开信息（产品上线、平台动态、政策、爆款内容形态、别人是否做过）时调用",
+        "parameters": {"type": "object",
+                       "properties": {"query": {"type": "string", "description": "搜索关键词"}},
+                       "required": ["query"]},
+    },
+    "limit": 10, "max_keyword": 3,
+}
+
+_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+
+
+def web_search_http(q):
+    """真实执行一次搜索，返回给模型当工具结果。Bing 为主，搜狗兜底。"""
+    q = (q or "").strip()[:120]
+    if not q:
+        return {"query": "", "results": []}
+    tries = [
+        ("https://cn.bing.com/search?q=" + urllib.parse.quote(q),
+         r'<li class="b_algo".*?<h2[^>]*><a[^>]+href="([^"]+)"[^>]*>(.*?)</a>'),
+        ("https://www.sogou.com/web?query=" + urllib.parse.quote(q),
+         r'<h3[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>'),
+    ]
+    for url, pat in tries:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": _UA,
+                                                       "Accept-Language": "zh-CN,zh;q=0.9"})
+            txt = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "ignore")
+            out = []
+            for m in re.finditer(pat, txt, re.S):
+                u = _html_unescape(m.group(1))
+                t = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+                if not u.startswith("http") or not t:
+                    continue
+                out.append({"title": t[:120], "url": u[:300]})
+                if len(out) >= 5:
+                    break
+            if out:
+                return {"query": q, "results": out}
+        except Exception:
+            continue
+    return {"query": q, "results": []}
+
+
+def ask_model(cfg, prompt, max_tokens=6000, temp=0.85):
+    key = (cfg.get("api_key") or "").strip()
+    bot = (cfg.get("bot_id") or "").strip()
+    model = (cfg.get("model") or "").strip()
+    if not key:
+        raise RuntimeError("未配置方舟 API Key")
+    msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
+    if bot:
+        url = f"{ARK_BASE}/bots/chat/completions"
+        body = {"bot_id": bot, "messages": msgs, "stream": False}
+    else:
+        if not model:
+            raise RuntimeError("未配置 model 或 bot_id")
+        url = f"{ARK_BASE}/chat/completions"
+        body = {"model": model, "messages": msgs, "stream": False,
+                "temperature": temp, "max_tokens": max_tokens}
+        if cfg.get("search", True):
+            body["tools"] = [WEBSEARCH_TOOL]
+            body["max_tool_calls"] = 4
+    t0 = time.time()
+    data = _post(url, body, key, timeout=240)
+    usage = _usage(data)
+    # 工具循环：模型要求联网搜索时，这里真实执行并回填，最多三轮
+    for _round in range(3):
+        msg = data["choices"][0]["message"]
+        tcs = msg.get("tool_calls") or []
+        if not tcs or usage.get("search"):
+            break
+        used = 0
+        msgs.append({"role": "assistant", "content": None, "tool_calls": tcs})
+        for tc in tcs:
+            fn = (tc.get("function") or {}).get("name", "")
+            try:
+                args = json.loads((tc.get("function") or {}).get("arguments") or "{}")
+            except Exception:
+                args = {}
+            q = args.get("query") or args.get("q") or ""
+            if fn != "web_search" or not q:
+                msgs.append({"role": "tool", "tool_call_id": tc.get("id", f"call_x"),
+                             "content": '{"query":"","results":[]}'})
+                continue
+            used += 1
+            res = web_search_http(q)
+            msgs.append({"role": "tool", "tool_call_id": tc.get("id", f"call_{used}"),
+                         "content": json.dumps(res, ensure_ascii=False)[:2000]})
+        if not used:
+            break
+        usage["search"] = usage.get("search", 0) + used
+        data = _post(url, body, key, timeout=240)
+        u2 = _usage(data)
+        usage["in"] += u2["in"]
+        usage["out"] += u2["out"]
+    return ("bot" if bot else "model"), _content(data), usage, int((time.time() - t0) * 1000)
+
+
+KIND_MAP = {"新做": ("new", "新做 · 从零验证"), "复用": ("reuse", "复用 · 已有资产"),
+            "重组": ("mix", "重组 · 跨线组合"), "停止": ("stop", "停止 · 建议放弃")}
+
+
+def normalize(obj):
+    out = []
+    for it in (obj.get("items") or []):
+        if not isinstance(it, dict) or not it.get("title"):
+            continue
+        k = str(it.get("kind") or "新做")
+        kid, lab = KIND_MAP.get(k, KIND_MAP["新做"])
+        th = [t for t in (it.get("theory") or []) if t in THEORIES][:2]
+        if not th:
+            th = ["ice"]
+        sc = it.get("scores") or {}
+        try:
+            sc = {k2: max(0, min(100, int(sc.get(k2, 50)))) for k2 in ("evidence", "fit", "ease", "falsify")}
+        except Exception:
+            sc = {"evidence": 50, "fit": 50, "ease": 50, "falsify": 50}
+        comp = round(sc["evidence"] * .34 + sc["fit"] * .30 + sc["ease"] * .20 + sc["falsify"] * .16)
+        try:
+            prior = float(it.get("prior", .35))
+        except Exception:
+            prior = .35
+        try:
+            post = float(it.get("posterior", comp / 100))
+        except Exception:
+            post = comp / 100
+        out.append({
+            "kind": k, "kid": kid, "catLabel": lab,
+            "title": str(it.get("title")).strip(),
+            "desc": str(it.get("desc") or "").strip(),
+            "basis": str(it.get("basis") or "").strip(),
+            "verify": str(it.get("verify") or "").strip(),
+            "refs": str(it.get("refs") or "").strip(),
+            "refsChecked": bool(it.get("refsChecked")),
+            "cost": str(it.get("cost") or "").strip(),
+            "test": str(it.get("test") or "").strip(),
+            "stop": str(it.get("stop") or "").strip(),
+            "image_prompt": str(it.get("image_prompt") or "").strip(),
+            "theory": th,
+            "theory_why": str(it.get("theory_why") or "").strip(),
+            "reasoning": str(it.get("reasoning") or "").strip(),
+            "prior": round(max(0, min(1, prior)), 2),
+            "posterior": round(max(0, min(1, post)), 2),
+            "scores": sc, "composite": comp,
+            "img": "",
+        })
+    return out
+
+
+def parse_json(content):
+    txt = re.sub(r"```(?:json)?", "", content).strip()
+    m = re.search(r"\{.*\}", txt, re.S)
+    if not m:
+        raise RuntimeError("模型未返回 JSON")
+    return json.loads(m.group(0))
+
+
+def gen_image(cfg, prompt, seed_text):
+    key = (cfg.get("api_key") or "").strip()
+    model = (cfg.get("image_model") or "").strip()
+    if not model:
+        return ""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    name = hashlib.md5((model + seed_text).encode("utf-8")).hexdigest()[:16] + ".jpg"
+    fp = CACHE / name
+    if fp.exists() and fp.stat().st_size > 2000:
+        return f"/api/img/{name}"
+    p = ("电影级概念艺术，深色氛围，紫金光线，细节丰富，留白构图；"
+         "画面中不要出现任何文字、字幕、水印、logo、英文。" + (prompt or seed_text))[:600]
+    # 1) 优先走已登录的火山 CLI（Agent Plan 套餐内的 seedream 模型）
+    ve = shutil.which("ve")
+    if ve:
+        tmp = CACHE / "_tmp"
+        tmp.mkdir(parents=True, exist_ok=True)
+        try:
+            r = subprocess.run(
+                [ve, "arkcli", "+gen", "--model", model, "--size", "1024x1024",
+                 "--output-format", "jpeg", "--response-format", "url",
+                 "--save-to", str(tmp), "--no-open", p],
+                capture_output=True, text=True, timeout=420)
+            newest = max(list(tmp.glob("*.jpeg")) + list(tmp.glob("*.jpg")),
+                         key=lambda f: f.stat().st_mtime, default=None)
+            if newest and newest.stat().st_size > 2000:
+                newest.replace(fp)
+                return f"/api/img/{name}"
+            if r.returncode != 0:
+                print("[img] ve +gen failed:", (r.stderr or r.stdout)[:160], flush=True)
+        except Exception as e:
+            print("[img] ve +gen error:", str(e)[:160], flush=True)
+    # 2) 兜底：标准 v3 直连（对已开通标准数据面 seedream 的账号有效）
+    if not key:
+        return ""
+    body = {"model": model, "prompt": p, "size": "1024x1024",
+            "response_format": "url", "watermark": False}
+    try:
+        data = _post(f"{ARK_BASE}/images/generations", body, key, timeout=200)
+    except urllib.error.HTTPError:
+        body["size"] = "1K"
+        data = _post(f"{ARK_BASE}/images/generations", body, key, timeout=200)
+    url = ((data.get("data") or [{}])[0] or {}).get("url")
+    if not url:
+        return ""
+    with urllib.request.urlopen(url, timeout=150) as r:
+        fp.write_bytes(r.read())
+    return f"/api/img/{name}"
+
+
+def pack_path(day):
+    return CACHE / f"daily-{day}.json"
+
+
+def today():
+    return datetime.date.today().isoformat()
+
+
+def load_pack(day=None):
+    fp = pack_path(day or today())
+    if fp.exists():
+        try:
+            return json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+    return None
+
+
+def save_pack(pack):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    pack_path(pack["date"]).write_text(json.dumps(pack, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def daily_prompt(day):
+    wd = "一二三四五六日"[datetime.date.fromisoformat(day).weekday()]
+    return (f"今天是 {day}（周{wd}）。请生成今日灵感包，共 {DAILY_MAX} 条，覆盖不同方向"
+            "（至少 2 条复用/重组、至少 1 条现实需求、至少 1 条新玩法）。\n"
+            "请务必先联网检索近 7–30 天的外部信号（同类产品上线、平台算法变化、政策与行业动态、爆款内容形态），"
+            "把真正查到的写进 signals，查不到的不要编。\n"
+            "严格按 JSON 结构输出。")
+
+
+def build_daily(force=False):
+    day = today()
+    with LOCK:
+        if not force:
+            p = load_pack(day)
+            if p and len(p.get("items") or []) >= DAILY_MIN:
+                return p
+        cfg = load_cfg()
+        src, content, usage, ms = ask_model(cfg, daily_prompt(day), max_tokens=7000)
+        obj = parse_json(content)
+        items = normalize(obj)[:DAILY_MAX]
+        if len(items) < DAILY_MIN:
+            raise RuntimeError(f"条数不足：{len(items)}")
+        pack = {
+            "date": day,
+            "generated_at": datetime.datetime.now().strftime("%H:%M"),
+            "engine": "火山方舟 · " + ("智能体" if src == "bot" else (cfg.get("model") or "model")),
+            "search": bool(cfg.get("search", True)),
+            "usage": usage, "ms": ms,
+            "signals": [s for s in (obj.get("signals") or []) if isinstance(s, dict)][:10],
+            "items": items,
+            "observer": obj.get("observer") or {},
+            "theories": sorted({t for it in items for t in it["theory"]}),
+        }
+        save_pack(pack)
+    threading.Thread(target=fill_images, args=(cfg, day), daemon=True).start()
+    return pack
+
+
+def fill_images(cfg, day):
+    pack = load_pack(day)
+    if not pack:
+        return
+    todo = [i for i, it in enumerate(pack["items"]) if not it.get("img")]
+    if not todo:
+        return
+
+    def one(i):
+        it = pack["items"][i]
+        try:
+            u = gen_image(cfg, it.get("image_prompt"), it["title"])
+            if u:
+                pack["items"][i]["img"] = u
+                save_pack(pack)
+        except Exception:
+            pass
+
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        list(ex.map(one, todo))
+
+
+def daily_loop():
+    while True:
+        try:
+            cfg = load_cfg()
+            if (cfg.get("api_key") or "").strip():
+                p = load_pack()
+                if not p or len(p.get("items") or []) < DAILY_MIN:
+                    build_daily()
+                elif any(not it.get("img") for it in p["items"]):
+                    fill_images(cfg, p["date"])
+        except Exception:
+            pass
+        time.sleep(600)
+
+
+def topup(cfg, n=3):
+    src, content, usage, ms = ask_model(
+        cfg, f"今天是 {today()}。再给 {n} 条不同角度的灵感，避免与已有点子重复。严格按 JSON 输出。",
+        max_tokens=3800)
+    obj = parse_json(content)
+    items = normalize(obj)[:n]
+    pack = load_pack()
+    if pack and items:
+        base = len(pack["items"])
+        pack["items"].extend(items)
+        save_pack(pack)
+        threading.Thread(target=fill_images, args=(cfg, pack["date"]), daemon=True).start()
+        return items, base
+    return items, 0
+
+
+class H(BaseHTTPRequestHandler):
+    server_version = "LingWorkbench/2.0"
+
+    def log_message(self, *a):
+        pass
+
+    def _json(self, code, obj):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _body(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        try:
+            return json.loads(self.rfile.read(n).decode("utf-8")) if n else {}
+        except Exception:
+            return {}
+
+    def _authed(self):
+        auth = self.headers.get("Authorization") or ""
+        tok = auth[7:] if auth.startswith("Bearer ") else ""
+        exp = TOKENS.get(tok)
+        if not exp:
+            return False
+        if exp < time.time():
+            TOKENS.pop(tok, None)
+            return False
+        return True
+
+    def do_GET(self):
+        p = self.path.split("?")[0]
+        if p == "/api/status":
+            cfg = load_cfg()
+            return self._json(200, {
+                "locked": not self._authed(),
+                "ark": bool((cfg.get("api_key") or "").strip() and
+                            ((cfg.get("bot_id") or "").strip() or (cfg.get("model") or "").strip())),
+                "image": bool((cfg.get("image_model") or "").strip()),
+                "model": (cfg.get("model") or cfg.get("bot_id") or ""),
+                "has_key": bool((cfg.get("api_key") or "").strip())})
+        if p == "/api/daily":
+            pack = load_pack()
+            if not pack:
+                cfg = load_cfg()
+                if not (cfg.get("api_key") or "").strip():
+                    return self._json(200, {"ok": False, "error": "未配置方舟 API Key", "need_cfg": True})
+                if not BUILDING.is_set():
+                    BUILDING.set()
+
+                    def bg():
+                        try:
+                            build_daily()
+                        except Exception as e:
+                            print("[daily] build failed:", str(e)[:300], flush=True)
+                            import traceback
+                            traceback.print_exc()
+                        finally:
+                            BUILDING.clear()
+
+                    threading.Thread(target=bg, daemon=True).start()
+                return self._json(200, {"ok": True, "pending": True,
+                                        "progress": PROGRESS.get("label", "正在生成今日灵感包")})
+            return self._json(200, {"ok": True, "pack": pack, "theories": THEORIES})
+        if p.startswith("/api/img/"):
+            return self._send_img(p.rsplit("/", 1)[-1])
+        self._static(p)
+
+    def do_HEAD(self):
+        self._static(self.path.split("?")[0], head=True)
+
+    def do_POST(self):
+        p = self.path.split("?")[0]
+        if p == "/api/unlock":
+            b = self._body()
+            if not verify_password(b.get("password")):
+                return self._json(401, {"ok": False, "error": "密码不正确"})
+            tok = secrets.token_urlsafe(24)
+            TOKENS[tok] = time.time() + TOKEN_TTL
+            return self._json(200, {"ok": True, "token": tok, "ttl": TOKEN_TTL})
+        if p == "/api/inspire":
+            if not self._authed():
+                return self._json(401, {"ok": False, "error": "未解锁"})
+            b = self._body()
+            try:
+                cfg = load_cfg()
+                items, base = topup(cfg, int(b.get("n") or 3))
+                return self._json(200, {"ok": True, "items": items, "base": base})
+            except urllib.error.HTTPError as e:
+                detail = ""
+                try:
+                    detail = e.read().decode("utf-8", "ignore")[:200]
+                except Exception:
+                    pass
+                return self._json(200, {"ok": False, "error": f"方舟返回 {e.code}：{detail}"})
+            except Exception as e:
+                return self._json(200, {"ok": False, "error": str(e)[:200]})
+        if p == "/api/config":
+            b = self._body()
+            if not verify_password(b.get("password")):
+                return self._json(401, {"ok": False, "error": "密码不正确"})
+            cfg = load_cfg()
+            for k in ("api_key", "bot_id", "model", "image_model"):
+                if k in b and b[k] is not None:
+                    v = str(b[k]).strip()
+                    if k == "image_model" and not v:
+                        v = cfg.get("image_model") or "doubao-seedream-5-0-flash"
+                    cfg[k] = v
+            cfg["search"] = bool(b.get("search", True))
+            CFG.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+            try:
+                CFG.chmod(0o600)
+            except Exception:
+                pass
+            threading.Thread(target=lambda: build_daily(force=True), daemon=True).start()
+            return self._json(200, {"ok": True, "ark": bool((cfg.get("api_key") or "").strip())})
+        if p == "/api/rebuild":
+            if not self._authed():
+                return self._json(401, {"ok": False, "error": "未解锁"})
+            try:
+                return self._json(200, {"ok": True, "pack": build_daily(force=True)})
+            except Exception as e:
+                return self._json(200, {"ok": False, "error": str(e)[:200]})
+        self._json(404, {"ok": False, "error": "not found"})
+
+    def _send_img(self, name):
+        if not re.fullmatch(r"[0-9a-f]{16}\.jpg", name):
+            self.send_response(404)
+            self.end_headers()
+            return
+        fp = CACHE / name
+        if not fp.is_file():
+            self.send_response(404)
+            self.end_headers()
+            return
+        data = fp.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", "image/jpeg")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "max-age=86400")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _static(self, p, head=False):
+        if p in ("/", ""):
+            p = "/v42/index.html"
+        if p.endswith("/"):
+            p += "index.html"
+        f = (SITE / p.lstrip("/")).resolve()
+        if not str(f).startswith(str(SITE.resolve())) or not f.is_file():
+            self.send_response(404)
+            self.end_headers()
+            if not head:
+                self.wfile.write(b"not found")
+            return
+        ctype = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+                 ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
+                 ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml",
+                 ".woff2": "font/woff2"}.get(f.suffix.lower(), "application/octet-stream")
+        data = f.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        if not head:
+            self.wfile.write(data)
+
+
+if __name__ == "__main__":
+    load_cfg()
+    threading.Thread(target=daily_loop, daemon=True).start()
+    print(f"凌哥工作台 · http://127.0.0.1:{PORT}/v42/")
+    ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
