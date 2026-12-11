@@ -8,7 +8,7 @@
     "build": "cp index.vite.html index.html && tsc --noEmit && vite build && cp -r v3.2 dist/v3.2",
     "preview": "vite preview --host 127.0.0.1 --port 43123",
     "collect": "python3 scripts/collect_github.py",
-    "test": "python3 scripts/test_collect.py && node scripts/check-data.mjs",
+    "test": "python3 scripts/test_collect.py && node scripts/check-data.mjs && node scripts/check-ruler.mjs",
     "pages:publish": "cp index.vite.html index.html && GITHUB_PAGES=1 npm run build && rm -rf assets data docs && cp -r dist/assets assets && cp -r dist/data data && cp -r dist docs && rm -rf docs/v3.2 && python3 scripts/root_entry.py"
   },
   "dependencies": {

@@ -347,8 +347,8 @@ window.__town.visual20=()=>({labels:lastLabels20,fit:fitStage20,enabled:bubbleEn
 
 // V2.2: viewer only. Administrative routes and controls are absent from navigation and rendered scene DOM.
 tabs14.splice(0,tabs14.length,['home','全息创作城'],['room','创作部门'],['ai','AI协作工坊'],['audit','审核中心'],['idea','灵感实验室']);
-const oldGo22=go14;go14=function(p,d){if(p==='money'){p='room';d=map.get(focus14)?.g==='hq'?'biz':map.get(focus14)?.g||'biz'}if(!['home','room','ai','audit','idea','profile','plaza'].includes(p))p='home';return oldGo22(p,d)};
-const oldHash22=hash14;hash14=function(){let p=location.hash.slice(1).split('/')[0];if(p&&!['home','room','ai','audit','idea','profile','plaza'].includes(p)){history.replaceState(null,'','#home')}oldHash22()};
+const oldGo22=go14;go14=function(p,d){if(p==='money'){p='room';d=map.get(focus14)?.g==='hq'?'biz':map.get(focus14)?.g||'biz'}if(!['home','room','ai','audit','idea','profile','plaza','ruler'].includes(p))p='home';return oldGo22(p,d)};
+const oldHash22=hash14;hash14=function(){let p=location.hash.slice(1).split('/')[0];if(p&&!['home','room','ai','audit','idea','profile','plaza','ruler'].includes(p)){history.replaceState(null,'','#home')}oldHash22()};
 const prevRender22=render14,prevPanel22=updatePanel14;
 let drawerType22='';
 function fold22(body,label,els,open=false){if(!els.filter(Boolean).length)return;let d=document.createElement('details');d.className='fold21';d.open=open;let h=document.createElement('summary');h.textContent=label;let b=document.createElement('div');els.filter(Boolean).forEach(x=>b.append(x));d.append(h,b);body.append(d);return d}
@@ -512,4 +512,4 @@ importAI19({"schema":"ling-town.collaboration/v1","events":[{"work_id":"gyg","si
 
 hash14();
 
-</script></body></html>
+</script><link rel="stylesheet" href="ruler.css"><script src="ruler.js"></script></body></html>
