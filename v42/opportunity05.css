@@ -58,3 +58,32 @@
 #decompose .op-dialog input{width:100%;padding:9px;background:#0a1524;border:1px solid #779dc2;border-radius:5px}
 #decompose .op-shell button:disabled{opacity:.55;cursor:wait}
 @media(max-width:520px){#decompose .op-combo{min-height:180px;padding:13px 10px}#decompose .op-facts{grid-template-columns:1fr}#decompose .op-run span:not(:last-child):after{margin:0 6px}}
+
+#decompose .op-office{border:1px solid #6388a94d;background:linear-gradient(125deg,#182c40,#0e1927);padding:12px 14px;border-radius:12px;margin:12px 0}
+#decompose .op-officehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#e2effb}
+#decompose .op-officehead b{font-size:15px}#decompose .op-officehead small{margin-left:auto;color:#94b0c5;font-size:10px}
+#decompose .op-officehead button{font-size:11px;padding:4px 9px}
+#decompose .op-desks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative;margin:9px 0 4px}
+#decompose .op-shell .op-desk{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:4px 3px 7px;border:1px solid #627e9833;background:#101d2b;border-radius:9px;opacity:.6}
+#decompose .op-desk.finished{opacity:1;border-color:color-mix(in srgb,var(--role) 30%,#152438)}
+#decompose .op-desk.current{border-color:var(--role);box-shadow:0 0 16px color-mix(in srgb,var(--role) 22%,transparent);background:#25374a}
+#decompose .op-desk svg{width:min(92px,100%);height:64px}
+#decompose .op-desk b{font-size:12px;color:var(--role)}
+#decompose .op-desk small{font-size:9px;color:#a1bbcf}
+#decompose .op-desk:not(:last-child):after{content:'›';position:absolute;right:-14px;top:42%;font-size:22px;color:#56778e}
+#decompose .op-desk.current:not(:last-child):after{color:var(--role);animation:opTransfer 1.4s infinite}
+@keyframes opTransfer{0%,100%{transform:translateX(-2px);opacity:.45}50%{transform:translateX(4px);opacity:1}}
+#decompose .op-officefoot{color:#8daac0;font-size:10px;text-align:center}
+#decompose .op-stageout{border-left:3px solid var(--role);padding:12px 14px;background:#192b3c;border-radius:6px;margin:12px 0 16px}
+#decompose .op-stageout small{color:var(--role)}
+#decompose .op-stageout p b{display:inline-block;color:#deebf7;margin-right:5px}
+#decompose .op-stageout footer{font-size:11px;color:#98b9ce;background:none;padding:6px 0}
+#decompose .op-mini{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+#decompose .op-mini span{display:grid;place-items:center;width:29px;height:29px;flex:none;border:1px solid var(--accent);border-radius:8px;color:var(--accent);background:#152c40;font-size:18px}
+#decompose .op-mini b{font-size:11px;color:#c5d7e7;font-weight:500}
+#decompose .op-tilecopy h3,#decompose .op-tilecopy p{min-height:0}
+#decompose .op-tilecopy h3{font-size:15px}
+#decompose .op-dialog{width:min(860px,94vw)}
+#decompose .op-dialog details{margin-bottom:14px;color:#a4c0d5;font-size:12px}
+@media(max-width:600px){#decompose .op-office{padding:9px 7px}#decompose .op-desks{gap:5px}#decompose .op-desk:not(:last-child):after{right:-5px;font-size:12px}#decompose .op-desk svg{height:40px}#decompose .op-desk b{font-size:9px}#decompose .op-desk small{font-size:8px}#decompose .op-officefoot{font-size:9px}#decompose .op-officehead small{margin-left:0}}
+@media(prefers-reduced-motion:reduce){#decompose .op-desk.current:not(:last-child):after{animation:none}}
