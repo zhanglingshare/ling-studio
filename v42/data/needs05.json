@@ -1,0 +1,861 @@
+{
+ "date": "2026-12-12",
+ "generated_at": "2026-12-12T20:40+08:00",
+ "build": "v1 · 真实语料 + 人工归因（模型归因下一版接入）",
+ "window": "近 10 天",
+ "corpus": {
+  "raw": 154,
+  "unique": 143,
+  "review": 102,
+  "comment": 30,
+  "question": 12,
+  "issue": 10
+ },
+ "kpi": {
+  "new_needs": 12,
+  "structural": 3,
+  "reactivated": 8,
+  "overturned": 2,
+  "to_interview": 3
+ },
+ "honesty": {
+  "assumptions": 9,
+  "verified": 0,
+  "overturned": 2,
+  "days_since_verified": null
+ },
+ "axes": [
+  {
+   "id": "lose",
+   "name": "失去",
+   "hint": "职业优势、知识壁垒、身份、旧设备与旧习惯"
+  },
+  {
+   "id": "gain",
+   "name": "获得",
+   "hint": "创造能力、跨领域行动、低成本试错"
+  },
+  {
+   "id": "block",
+   "name": "阻碍",
+   "hint": "注意力、判断、认知负担、信任"
+  },
+  {
+   "id": "want",
+   "name": "渴望",
+   "hint": "自由、收入、成长、被认可、掌控"
+  },
+  {
+   "id": "pay",
+   "name": "付费",
+   "hint": "谁掏钱、预算从哪来、现在付给谁"
+  }
+ ],
+ "needs": [
+  {
+   "id": "N-01",
+   "name": "AI 被硬塞进来的失控感",
+   "axis": "block",
+   "stage": "evidence",
+   "size": 88,
+   "trend": "up",
+   "who": "长期使用一款主力工具的老用户（5 年以上、付费、把工作流安放在里面）",
+   "layer": {
+    "surface": "想要一个能关掉新功能、回到熟悉的按钮",
+    "middle": "每次更新都要重新学一遍，原本肌肉记忆的操作被打断",
+    "deep": "对熟悉环境的掌控感：工具应该听我的，而不是替我决定该怎么工作"
+   },
+   "pay": {
+    "who": "已经在付年费的个人与小团队",
+    "budget": "Notion Plus $119.99/年 → 被要求升 Business $239.99/年",
+    "current": "钱已经付了，流失不是因为贵，是因为被强行改造"
+   },
+   "counter": [
+    "1 星评论天然偏负，沉默的多数可能确实喜欢新 AI 功能",
+    "厂商的留存与收入数据可能证明加 AI 是赚的，抱怨只是噪音",
+    "「可关闭」也可能只是少数极客诉求，普通用户根本不去设置里关"
+   ],
+   "kill": "若同类产品上线「一键关闭 AI / 回到旧版」后差评率不降，则此需求不成立",
+   "confidence": "中高",
+   "indep": 3,
+   "first": "3 天前",
+   "assets": [
+    {
+     "n": "有组织的无意识",
+     "href": "#observe"
+    },
+    {
+     "n": "一屏一核心",
+     "href": "#explore"
+    },
+    {
+     "n": "小宇·智能领航员",
+     "href": "#products"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "was a decent app until they added ai…. BOO",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    },
+    {
+     "q": "it’s been putting ai into literally every corner of the app",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    },
+    {
+     "q": "All the extra model is just too much. To the point where it’s confusing. Go back to normal.",
+     "src": "App Store · ChatGPT · 1★",
+     "url": "https://itunes.apple.com/us/review?id=6448311069&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "你最近一次因为它自动改了东西而重新做一遍，是什么时候？",
+    "如果明天可以一键回到「没有任何 AI」的版本，你会点吗？会为它多付钱吗？",
+    "你身边不用 AI 功能的同事，是怎么绕过这些按钮的？"
+   ]
+  },
+  {
+   "id": "N-02",
+   "name": "老设备用户被版本抛弃",
+   "axis": "lose",
+   "stage": "evidence",
+   "size": 74,
+   "trend": "flat",
+   "who": "用旧 iPad / 旧手机承载多年笔记与家庭资料的普通用户，不是极客",
+   "layer": {
+    "surface": "希望旧设备还能登录、还能打开自己的东西",
+    "middle": "更新被强制、老版本被断供，等于被赶出自己付过钱的地方",
+    "deep": "不被时代落下的归属感，以及多年积累的沉没成本带来的恐惧"
+   },
+   "pay": {
+    "who": "家庭里的「数字管理员」——常常是替长辈和孩子买东西的那个人",
+    "budget": "已经为长辈买过 $119.99/年；真正想要的是买断或长期可用",
+    "current": "现在付给「不断升级的订阅」，但换来的是设备被淘汰"
+   },
+   "counter": [
+    "维护旧版本有真实成本，厂商放弃老设备可能是理性选择",
+    "抱怨者可能只是极少数，统计上老设备用户 ARPU 很低",
+    "真正愿意付费的也许是「数据导出」，而不是「继续用旧版」"
+   ],
+   "kill": "若提供「离线导出 + 只读查看」后老设备用户并不付费，则需求应缩为免费的数据尊严",
+   "confidence": "中",
+   "indep": 3,
+   "first": "6 天前",
+   "assets": [
+    {
+     "n": "本地优先",
+     "href": "#products"
+    },
+    {
+     "n": "林老师数学教室",
+     "href": "#products"
+    },
+    {
+     "n": "驻村场景的常驻看板",
+     "href": "#explore"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "Useless if you have an older Apple device … put the user into an infinite sign in flow",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    },
+    {
+     "q": "This app updates so frequently and it will completely block you out if you don’t",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    },
+    {
+     "q": "App does not open on my phone without crashing.",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "那台旧 iPad 上现在最舍不得丢的是什么？",
+    "你为它付过多少钱？如果只能选「导出」或「继续用」，你选哪个？",
+    "你会为家里长辈的设备单独买一份「不会再变」的软件吗？"
+   ]
+  },
+  {
+   "id": "N-03",
+   "name": "学习激励异化成惩罚",
+   "axis": "block",
+   "stage": "evidence",
+   "size": 81,
+   "trend": "up",
+   "who": "陪孩子用学习 App 的家长，以及被 streak 绑住的重度学习者",
+   "layer": {
+    "surface": "想要关掉连续打卡、徽章和推送",
+    "middle": "学习被改造成一场不能输的游戏，输一次就前功尽弃",
+    "deep": "孩子需要成就感而不是羞辱感；家长需要「我孩子没被落下」的确定感"
+   },
+   "pay": {
+    "who": "家长（为孩子付费），以及自费的重度学习者",
+    "budget": "月付订阅制，已有明确付费习惯（单价未核实）",
+    "current": "付给「用焦虑换留存」的产品，付完更焦虑"
+   },
+   "counter": [
+    "streak 是最有效的留存机制，去掉会直接掉收入",
+    "喊疼的是重度用户，轻度用户根本不在意徽章",
+    "家长嘴上反对压力，行动上仍在为「排名/考级」付费"
+   ],
+   "kill": "若关掉惩罚机制后 7 日留存下降超过 15%，说明惩罚仍是商业最优，只能做「减法产品」而不是改良现有产品",
+   "confidence": "中",
+   "indep": 3,
+   "first": "2 天前",
+   "assets": [
+    {
+     "n": "林老师数学教室",
+     "href": "#products"
+    },
+    {
+     "n": "心流与成就感设计",
+     "href": "#explore"
+    },
+    {
+     "n": "错题 → 学习路径",
+     "href": "#knowledge"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "She can never keep her streak and do all the badges because of your unfair system!（标题：You made my daughter cry!）",
+     "src": "App Store · Duolingo · 1★",
+     "url": "https://itunes.apple.com/us/review?id=570060128&type=Purple%20Software",
+     "date": "2026-12"
+    },
+    {
+     "q": "I have an 800-day streak in French. I don’t like the new feature that moves automatically to the next page.",
+     "src": "App Store · Duolingo · 2★",
+     "url": "https://itunes.apple.com/us/review?id=570060128&type=Purple%20Software",
+     "date": "2026-12"
+    },
+    {
+     "q": "There is so many notifications I hate it",
+     "src": "App Store · Duolingo · 1★",
+     "url": "https://itunes.apple.com/us/review?id=570060128&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "孩子上次因为打卡断了哭，是什么情形？你当时怎么处理？",
+    "如果有一个「不打卡、只记录理解」的版本，你会换吗？愿意付多少？",
+    "你更在意成绩，还是在意他愿意自己坐下来学？这两件事冲突时你选哪个？"
+   ]
+  },
+  {
+   "id": "N-04",
+   "name": "付费之后被二次收费",
+   "axis": "pay",
+   "stage": "hypothesis",
+   "size": 62,
+   "trend": "flat",
+   "who": "替家人买年费订阅的人",
+   "layer": {
+    "surface": "想要说清楚「我买的到底含什么」",
+    "middle": "年费期内被要求升级，等于合同失效",
+    "deep": "公平感：被当成可反复收割的账户，而不是被当人对待"
+   },
+   "pay": {
+    "who": "已付费用户",
+    "budget": "$119.99 → $239.99 的跳跃",
+    "current": "客服失联三天，AI 客服绕圈"
+   },
+   "counter": [
+    "条款里可能写明了功能调整权",
+    "升级推送可能只针对重度 AI 使用者",
+    "真正该做的是比价工具，而不是情绪产品"
+   ],
+   "kill": "若抽样 20 位用户无人能说清自己订阅包含什么，则「说明白」本身就是产品",
+   "confidence": "中低",
+   "indep": 1,
+   "first": "5 天前",
+   "assets": [
+    {
+     "n": "审计员",
+     "href": "#value"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "I purchased a yearly Notion Plus subscription for my grandfather for $119.99 … Less than two months later, Notion is demanding that we upgrade to Business for $239.99",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "你现在付着几个订阅？能立刻说出每个包含什么吗？",
+    "上次涨价/改条款时你做了什么？"
+   ]
+  },
+  {
+   "id": "N-05",
+   "name": "职业身份与技能绑死",
+   "axis": "lose",
+   "stage": "hypothesis",
+   "size": 70,
+   "trend": "flat",
+   "who": "把「会写代码」当成自我价值核心的开发者",
+   "layer": {
+    "surface": "想知道自己还剩下什么不可替代",
+    "middle": "AI 把产出拉平，努力与回报脱钩",
+    "deep": "身份认同：如果不再靠这门手艺，我是谁"
+   },
+   "pay": {
+    "who": "个人开发者 / 转型中的工程师",
+    "budget": "愿意为「转型路径」付费，而不是再买一个工具",
+    "current": "付给课程与焦虑内容"
+   },
+   "counter": [
+    "幸存者叙事，真实失业率未必支持",
+    "身份焦虑不是可交付的产品",
+    "可能只是短期情绪，半年后消退"
+   ],
+   "kill": "若访谈 15 人中少于 5 人能说出具体付费意愿，则降级为内容选题",
+   "confidence": "低",
+   "indep": 1,
+   "first": "8 天前",
+   "assets": [
+    {
+     "n": "人类能力工程",
+     "href": "#explore"
+    },
+    {
+     "n": "能力画像",
+     "href": "#home"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "their work and their ability to code are dangerously intertwined with how they see themselves as successful human beings",
+     "src": "Hacker News · Ask HN: I'm burned out",
+     "url": "https://news.ycombinator.com/item?id=50850255",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "如果不写代码，你会怎么介绍自己？",
+    "你最近一次因为 AI 感到被威胁，具体发生了什么？"
+   ]
+  },
+  {
+   "id": "N-06",
+   "name": "工具栈过载",
+   "axis": "block",
+   "stage": "hypothesis",
+   "size": 66,
+   "trend": "flat",
+   "who": "一人公司 / 独立开发者 / 小团队负责人",
+   "layer": {
+    "surface": "想要更少的工具，而不是更强的工具",
+    "middle": "每加一个工具，就多一处要维护的上下文",
+    "deep": "对「我到底在经营什么」的清晰感"
+   },
+   "pay": {
+    "who": "已经在为 5 个以上 SaaS 付费的人",
+    "budget": "每月固定支出，愿意为「合并」付一次钱",
+    "current": "付给彼此不连通的工具"
+   },
+   "counter": [
+    "工具多不等于痛，切换成本才是",
+    "「少即是多」是老话题，很难收费",
+    "真正付费的可能是「迁移服务」而非产品"
+   ],
+   "kill": "若无人能说出上月为工具花的确切金额，说明痛感不足以付费",
+   "confidence": "低",
+   "indep": 1,
+   "first": "7 天前",
+   "assets": [
+    {
+     "n": "一屏一核心",
+     "href": "#explore"
+    },
+    {
+     "n": "组件与工具库",
+     "href": "#tools"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "It’s one of the rare tools where there is zero reason to stick to any given specific product. My context is transportable…",
+     "src": "Hacker News · 评论",
+     "url": "https://news.ycombinator.com/item?id=50800000",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "你上个月为工具花了多少钱？能列出来吗？",
+    "哪个工具你其实早想停用，但不敢停？"
+   ]
+  },
+  {
+   "id": "N-07",
+   "name": "AI 输出不可预期",
+   "axis": "block",
+   "stage": "hypothesis",
+   "size": 58,
+   "trend": "flat",
+   "who": "用 AI 做图的普通用户与设计协作方",
+   "layer": {
+    "surface": "只想改一个颜色，别重画",
+    "middle": "每次结果都不一样，无法交付",
+    "deep": "可预期性：能不能对结果负责"
+   },
+   "pay": {
+    "who": "接单的设计与内容从业者",
+    "budget": "按项目收费，返工吃掉利润",
+    "current": "付给「更贵的模型」而不是「更稳的流程」"
+   },
+   "counter": [
+    "模型能力提升会自动解决一部分",
+    "真正的问题是提示词能力，不是产品",
+    "愿意付费的是「可复现」，不是「更好看」"
+   ],
+   "kill": "若同一提示 10 次结果差异不影响交付，则需求不成立",
+   "confidence": "低",
+   "indep": 1,
+   "first": "4 天前",
+   "assets": [
+    {
+     "n": "可审计的 agent 记忆",
+     "href": "#observe"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "después de crear una imagen pido crear la misma imagen solo cambiando un color y obtengo una negativa",
+     "src": "App Store · ChatGPT · 1★",
+     "url": "https://itunes.apple.com/us/review?id=6448311069&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "上次交付因为 AI 不稳定返工了多久？",
+    "你愿意为「同结果可复现」多付多少？"
+   ]
+  },
+  {
+   "id": "N-08",
+   "name": "家长想让孩子用 AI 又不敢",
+   "axis": "want",
+   "stage": "hypothesis",
+   "size": 72,
+   "trend": "up",
+   "who": "城市中产家长，孩子初中",
+   "layer": {
+    "surface": "想要一个「不会直接给答案」的 AI",
+    "middle": "怕孩子抄答案，又怕不学落后",
+    "deep": "既要安全感（不学坏），又要确定感（没落下）"
+   },
+   "pay": {
+    "who": "家长本人",
+    "budget": "已在课外班上投入，单价敏感度低",
+    "current": "付给补习班与题库 App"
+   },
+   "counter": [
+    "家长嘴上要「启发」，买单时仍看分数",
+    "学校政策会直接杀死这类产品",
+    "孩子自己不会主动用「不省事」的工具"
+   ],
+   "kill": "若试用两周后孩子主动打开率 <20%，则「不给答案」的设计不成立",
+   "confidence": "中低",
+   "indep": 1,
+   "first": "9 天前",
+   "assets": [
+    {
+     "n": "林老师数学教室",
+     "href": "#products"
+    },
+    {
+     "n": "动态关系讲解",
+     "href": "#knowledge"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "She can never keep her streak … unfair system!（家长替孩子发声）",
+     "src": "App Store · Duolingo · 1★",
+     "url": "https://itunes.apple.com/us/review?id=570060128&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "你会让孩子单独用 AI 吗？什么情况下你不放心？",
+    "如果它坚持不直接给答案，你能接受吗？"
+   ]
+  },
+  {
+   "id": "N-09",
+   "name": "长辈的数字服务无人管",
+   "axis": "gain",
+   "stage": "hypothesis",
+   "size": 60,
+   "trend": "flat",
+   "who": "替父母处理账号、订阅、验证码的中年子女",
+   "layer": {
+    "surface": "想要一个能代管、能看懂账单的地方",
+    "middle": "长辈的账号在自己手机上，出事才被发现",
+    "deep": "责任感与无力感：我该照顾好他们，但我看不懂这些系统"
+   },
+   "pay": {
+    "who": "子女",
+    "budget": "家庭数字支出，愿为「省心」付费（未核价）",
+    "current": "付给各种订阅，且常常重复付费"
+   },
+   "counter": [
+    "隐私与授权极难处理",
+    "长辈数量大但付费决策链长",
+    "银行与运营商可能自己解决"
+   ],
+   "kill": "若 10 个家庭里无人能说清父母在付什么订阅，则需求真实但产品难成立",
+   "confidence": "低",
+   "indep": 1,
+   "first": "10 天前",
+   "assets": [
+    {
+     "n": "审计员",
+     "href": "#value"
+    },
+    {
+     "n": "驻村看板",
+     "href": "#explore"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "I purchased … for my grandfather … he is being asked to upgrade",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "你父母手机上现在有哪些订阅？你知道吗？",
+    "上次他们被骗/误付费是什么时候？"
+   ]
+  },
+  {
+   "id": "N-10",
+   "name": "创作者被算法惩罚",
+   "axis": "lose",
+   "stage": "hypothesis",
+   "size": 55,
+   "trend": "flat",
+   "who": "靠平台分发的独立创作者",
+   "layer": {
+    "surface": "想要稳定的触达",
+    "middle": "同样质量的内容，播放忽高忽低",
+    "deep": "劳动与回报的可解释性：我到底做错了什么"
+   },
+   "pay": {
+    "who": "创作者本人",
+    "budget": "愿为「诊断」付费，不愿为「代运营」付费",
+    "current": "付给投流与课程"
+   },
+   "counter": [
+    "平台永远不会给确定性",
+    "诊断类产品复购差",
+    "创作者更信自己的直觉"
+   ],
+   "kill": "若 10 位创作者中无人愿意为「单条诊断」付 100 元以上，则不成立",
+   "confidence": "低",
+   "indep": 1,
+   "first": "11 天前",
+   "assets": [
+    {
+     "n": "传播与注意力",
+     "href": "#attention"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "There is so many notifications I hate it（平台推送与分发噪音）",
+     "src": "App Store · Duolingo · 1★",
+     "url": "https://itunes.apple.com/us/review?id=570060128&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "你上一次播放腰斩，自己给出的解释是什么？",
+    "如果有人告诉你原因，你愿意付多少？"
+   ]
+  },
+  {
+   "id": "N-11",
+   "name": "决策者要可核对的依据",
+   "axis": "want",
+   "stage": "hypothesis",
+   "size": 68,
+   "trend": "flat",
+   "who": "地方产业与企业的实际决策者",
+   "layer": {
+    "surface": "想要一张能拿去开会的图",
+    "middle": "咨询报告结论漂亮，但经不起追问",
+    "deep": "责任：签字的人需要一个能承担的解释"
+   },
+   "pay": {
+    "who": "机构预算",
+    "budget": "项目制，单价高但周期长",
+    "current": "付给咨询公司"
+   },
+   "counter": [
+    "决策者要的是背书，不是证据",
+    "长周期、强关系，个人难切入",
+    "已有模拟器但没人用，说明问题不在工具"
+   ],
+   "kill": "若访谈 5 位决策者，无人能说出「上次因为一份报告改变决定」，则需求存疑",
+   "confidence": "中低",
+   "indep": 1,
+   "first": "长期",
+   "assets": [
+    {
+     "n": "区域决策模拟器",
+     "href": "#products"
+    },
+    {
+     "n": "压测而非预测",
+     "href": "#explore"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "已交付 16 个公开区域沙盘，真实决策使用反馈尚未采集",
+     "src": "工作台内部记录",
+     "url": "#products",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "上次因为一份报告改变决定，是什么事？",
+    "你需要看到什么才敢签字？"
+   ]
+  },
+  {
+   "id": "N-12",
+   "name": "被 AI 客服绕圈",
+   "axis": "pay",
+   "stage": "hypothesis",
+   "size": 52,
+   "trend": "flat",
+   "who": "遇到账单问题、需要人回复的付费用户",
+   "layer": {
+    "surface": "想找到一个人",
+    "middle": "AI 客服答非所问，工单循环",
+    "deep": "被当作人对待的尊严"
+   },
+   "pay": {
+    "who": "已付费用户",
+    "budget": "退订是唯一杠杆",
+    "current": "付钱买不到服务"
+   },
+   "counter": [
+    "人工客服成本高，AI 是必然",
+    "多数问题确实能被 AI 解决",
+    "这是运营问题，不是产品机会"
+   ],
+   "kill": "若 3 次转人工都能在 10 分钟内解决，则痛感来自个别公司而非结构",
+   "confidence": "低",
+   "indep": 1,
+   "first": "5 天前",
+   "assets": [
+    {
+     "n": "小宇·只做低风险指令",
+     "href": "#products"
+    }
+   ],
+   "evidence": [
+    {
+     "q": "The customer service is even worse. I have spent three days sending emails and making phone calls",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": [
+    "上次找客服是为了什么？最后解决了吗？",
+    "如果有个「替你投诉」的服务，你会用吗？"
+   ]
+  },
+  {
+   "id": "X-01",
+   "name": "把 AI 塞进每个角落能提升留存",
+   "axis": "block",
+   "stage": "overturned",
+   "size": 46,
+   "trend": "down",
+   "who": "（原假设：所有用户都想要更多 AI）",
+   "layer": {
+    "surface": "多加 AI 功能",
+    "middle": "认为 AI 等于价值",
+    "deep": "把技术能力误当成用户需求"
+   },
+   "pay": {
+    "who": "—",
+    "budget": "—",
+    "current": "—"
+   },
+   "counter": [
+    "证据：主力用户因 AI 侵入而给出 1 星并考虑离开",
+    "厂商留存数据未公开，无法证明有效"
+   ],
+   "kill": "已被推翻：至少对长期付费的老用户，AI 侵入是负资产",
+   "confidence": "已推翻",
+   "indep": 1,
+   "first": "3 天前",
+   "assets": [],
+   "evidence": [
+    {
+     "q": "was a decent app until they added ai",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": []
+  },
+  {
+   "id": "X-02",
+   "name": "老设备用户不值得服务",
+   "axis": "lose",
+   "stage": "overturned",
+   "size": 44,
+   "trend": "down",
+   "who": "（原假设：低 ARPU，可以放弃）",
+   "layer": {
+    "surface": "只支持最新系统",
+    "middle": "认为维护旧版不划算",
+    "deep": "用 ARPU 代替了信任成本"
+   },
+   "pay": {
+    "who": "—",
+    "budget": "—",
+    "current": "—"
+   },
+   "counter": [
+    "证据：这些用户恰恰是家庭里的付费决策者",
+    "他们不吵，但会一次性流失并劝退全家"
+   ],
+   "kill": "已被推翻：放弃老设备省下的成本，可能小于口碑与家庭付费的损失",
+   "confidence": "已推翻",
+   "indep": 1,
+   "first": "6 天前",
+   "assets": [],
+   "evidence": [
+    {
+     "q": "Useless if you have an older Apple device",
+     "src": "App Store · Notion · 1★",
+     "url": "https://itunes.apple.com/us/review?id=1232780281&type=Purple%20Software",
+     "date": "2026-12"
+    }
+   ],
+   "interview": []
+  }
+ ],
+ "links": [
+  [
+   "N-01",
+   "N-02",
+   "同一批老用户"
+  ],
+  [
+   "N-01",
+   "N-12",
+   "付费后失联"
+  ],
+  [
+   "N-03",
+   "N-08",
+   "都是家长在替孩子做决定"
+  ],
+  [
+   "N-05",
+   "N-06",
+   "身份焦虑 → 工具堆叠"
+  ],
+  [
+   "N-02",
+   "N-09",
+   "家庭里的数字管理员"
+  ],
+  [
+   "N-07",
+   "N-01",
+   "不可预期 = 失控"
+  ]
+ ],
+ "blind": [
+  {
+   "against": "你相信「可视化让人理解」",
+   "question": "复杂关系图，是不是只让作者显得专业？",
+   "why": "找 10 位第一次用模拟器的人，记录他们在哪一步放弃，而不是问他们「好不好看」。",
+   "axis": "block"
+  },
+  {
+   "against": "你相信「能力可以被工程化」",
+   "question": "大多数人真的有动力组织自己的思考吗？",
+   "why": "Duolingo 的差评显示：人更愿意被外部机制推着走。若真如此，「思考工程」只能服务少数人。",
+   "axis": "want"
+  },
+  {
+   "against": "你相信「快速做作品是优势」",
+   "question": "作品越多，信任成本是不是越高？",
+   "why": "老设备用户被抛弃，正是快速迭代的代价。数一数你有多少作品已经 6 个月没维护。",
+   "axis": "lose"
+  }
+ ],
+ "pipeline": [
+  {
+   "id": "collect",
+   "n": "采集",
+   "in": "HN / App Store / StackExchange / GitHub",
+   "out": "154 条原始语料",
+   "meta": "近 10 天 · 4 个源"
+  },
+  {
+   "id": "clean",
+   "n": "清洗去重",
+   "in": "154 条",
+   "out": "143 条独立信号",
+   "meta": "去重 11 条 · 保留来源"
+  },
+  {
+   "id": "axis",
+   "n": "归轴",
+   "in": "143 条信号",
+   "out": "聚成 14 个需求簇 · 5 轴（阻碍 5 / 失去 4 / 付费 2 / 渴望 2 / 获得 1）",
+   "meta": "本版人工归轴，下一版接模型"
+  },
+  {
+   "id": "motive",
+   "n": "底层动机",
+   "in": "3 组高复现信号",
+   "out": "掌控感 / 归属感 / 意义感",
+   "meta": "只在详情抽屉里写，不折算分数"
+  },
+  {
+   "id": "counter",
+   "n": "反方",
+   "in": "每个需求簇",
+   "out": "40 条质疑 · 2 条推翻",
+   "meta": "每条必须有淘汰条件"
+  },
+  {
+   "id": "value",
+   "n": "付费与综合",
+   "in": "候选 + 反方",
+   "out": "14 颗星（3 实心 / 9 假设 / 2 已消散）",
+   "meta": "本版人工归因"
+  }
+ ]
+}
