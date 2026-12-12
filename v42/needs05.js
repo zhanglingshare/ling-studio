@@ -10,11 +10,11 @@
 
   var D2R = Math.PI / 180;
   var AX = {
-    gain:  { c: '#4fd1a5', name: '获得', a: -90 * D2R, spread: 0.56 },
-    want:  { c: '#9d8bf0', name: '渴望', a: -18 * D2R, spread: 0.56 },
-    block: { c: '#e2705e', name: '阻碍', a: 54 * D2R, spread: 0.62 },
-    lose:  { c: '#e2a05a', name: '失去', a: 126 * D2R, spread: 0.62 },
-    pay:   { c: '#63b4f4', name: '付费', a: 198 * D2R, spread: 0.56 }
+    gain:  { c: '#5BE0D0', name: '获得', a: -90 * D2R, spread: 0.56 },
+    want:  { c: '#B983FF', name: '渴望', a: -18 * D2R, spread: 0.56 },
+    block: { c: '#FF8E7A', name: '阻碍', a: 54 * D2R, spread: 0.62 },
+    lose:  { c: '#EAC98F', name: '失去', a: 126 * D2R, spread: 0.62 },
+    pay:   { c: '#7FA6D9', name: '付费', a: 198 * D2R, spread: 0.56 }
   };
   var AX_ORDER = ['gain', 'want', 'block', 'lose', 'pay'];
   var STAGE_TEXT = { evidence: '有证据', hypothesis: '假设', overturned: '已推翻' };
@@ -146,10 +146,9 @@
   /* ---------------- layout ---------------- */
   function computeLayout() {
     var rb = S.stageEl.getBoundingClientRect();
-    var ro = S.root.getBoundingClientRect();
-    var cx = rb.left - ro.left + rb.width / 2;
-    var cy = rb.top - ro.top + rb.height / 2;
-    S.sx = rb.left - ro.left; S.sy = rb.top - ro.top; S.sw = rb.width; S.sh = rb.height;
+    var cx = rb.width / 2;
+    var cy = rb.height / 2;
+    S.sx = 0; S.sy = 0; S.sw = rb.width; S.sh = rb.height;
     var rx = Math.min(rb.width * 0.46, rb.height * 0.98);
     var ry = Math.min(rb.height * 0.41, rx * 0.80);
     var byAx = {};
@@ -222,13 +221,13 @@
   /* ---------------- canvas ---------------- */
   function rebuildSky() {
     S.bg = [];
-    var n = Math.round(Math.min(380, (S.w * S.h) / 4200));
+    var n = Math.round(Math.min(170, (S.w * S.h) / 7600));
     for (var i = 0; i < n; i++) {
       S.bg.push({
         x: Math.random() * S.w, y: Math.random() * S.h,
         r: Math.random() * 1.1 + 0.25,
         p: Math.random() * 6.28, s: 0.4 + Math.random() * 1.2,
-        c: Math.random() > 0.86 ? 'rgba(150,200,255,' : 'rgba(210,225,255,'
+        c: Math.random() > 0.86 ? 'rgba(190,150,255,' : 'rgba(240,222,190,'
       });
     }
   }
@@ -244,19 +243,19 @@
 
     ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#04060b';
+    ctx.fillStyle = '#0B0712';
     ctx.fillRect(0, 0, w, h);
 
     var g1 = ctx.createRadialGradient(S.cx, S.cy * 0.9, 0, S.cx, S.cy, Math.max(w, h) * 0.62);
-    g1.addColorStop(0, 'rgba(40,80,140,.20)');
-    g1.addColorStop(.35, 'rgba(26,44,84,.10)');
-    g1.addColorStop(1, 'rgba(4,6,11,0)');
+    g1.addColorStop(0, 'rgba(108,60,150,.22)');
+    g1.addColorStop(.35, 'rgba(70,38,104,.12)');
+    g1.addColorStop(1, 'rgba(11,7,18,0)');
     ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
     var g2 = ctx.createRadialGradient(w * 0.12, h * 0.85, 0, w * 0.12, h * 0.85, w * 0.45);
-    g2.addColorStop(0, 'rgba(40,120,120,.08)'); g2.addColorStop(1, 'rgba(4,6,11,0)');
+    g2.addColorStop(0, 'rgba(190,150,95,.09)'); g2.addColorStop(1, 'rgba(11,7,18,0)');
     ctx.fillStyle = g2; ctx.fillRect(0, 0, w, h);
     var g3 = ctx.createRadialGradient(w * 0.9, h * 0.2, 0, w * 0.9, h * 0.2, w * 0.4);
-    g3.addColorStop(0, 'rgba(110,70,160,.07)'); g3.addColorStop(1, 'rgba(4,6,11,0)');
+    g3.addColorStop(0, 'rgba(150,70,120,.08)'); g3.addColorStop(1, 'rgba(11,7,18,0)');
     ctx.fillStyle = g3; ctx.fillRect(0, 0, w, h);
 
     for (var i = 0; i < S.bg.length; i++) {
@@ -273,7 +272,7 @@
     for (var ri = 1; ri <= 4; ri++) {
       ctx.beginPath();
       ctx.ellipse(S.cx, S.cy, S.rx * (ri / 4), S.ry * (ri / 4), 0, 0, 6.2832);
-      ctx.strokeStyle = 'rgba(120,155,210,' + (0.075 - ri * 0.011) + ')';
+      ctx.strokeStyle = 'rgba(214,188,148,' + (0.085 - ri * 0.012) + ')';
       ctx.lineWidth = 1; ctx.stroke();
     }
 
@@ -286,7 +285,7 @@
       ctx.beginPath();
       ctx.moveTo(tx, ty);
       ctx.lineTo(S.cx + Math.cos(ta) * (S.rx * 1.035 + tl), S.cy + Math.sin(ta) * (S.ry * 1.035 + tl));
-      ctx.strokeStyle = 'rgba(130,170,220,' + (ti % 6 === 0 ? .16 : .07) + ')';
+      ctx.strokeStyle = 'rgba(214,188,148,' + (ti % 6 === 0 ? .18 : .07) + ')';
       ctx.lineWidth = 1; ctx.stroke();
     }
     ctx.restore();
@@ -311,30 +310,22 @@
       ctx.ellipse(S.cx, S.cy, S.rx * 1.02, S.ry * 1.02, 0, a0, a1);
       ctx.strokeStyle = hexA(cfg.c, on ? (.45 + cnt * .03) : .18);
       ctx.lineWidth = on ? (1.6 + cnt * .12) : 1;
-      ctx.shadowColor = hexA(cfg.c, on ? .5 : 0);
-      ctx.shadowBlur = on ? 14 : 0;
+      ctx.shadowColor = hexA(cfg.c, on ? .32 : 0);
+      ctx.shadowBlur = on ? 9 : 0;
       ctx.stroke();
       ctx.shadowBlur = 0;
     });
 
     var pulse = 1 + Math.sin(t * 0.0018) * 0.08;
     var cg = ctx.createRadialGradient(S.cx, S.cy, 0, S.cx, S.cy, 60 * pulse);
-    cg.addColorStop(0, 'rgba(200,235,255,.55)');
-    cg.addColorStop(.18, 'rgba(120,200,255,.22)');
-    cg.addColorStop(1, 'rgba(60,120,200,0)');
+    cg.addColorStop(0, 'rgba(255,240,205,.55)');
+    cg.addColorStop(.18, 'rgba(234,201,143,.22)');
+    cg.addColorStop(1, 'rgba(160,110,60,0)');
     ctx.fillStyle = cg;
     ctx.beginPath(); ctx.arc(S.cx, S.cy, 60 * pulse, 0, 6.2832); ctx.fill();
     ctx.beginPath(); ctx.arc(S.cx, S.cy, 2.6, 0, 6.2832);
-    ctx.fillStyle = 'rgba(235,248,255,.9)'; ctx.fill();
+    ctx.fillStyle = 'rgba(255,246,225,.95)'; ctx.fill();
     ctx.save();
-    ctx.font = '500 8.5px Inter,"PingFang SC",sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(140,170,205,.38)';
-    ctx.fillText('EVIDENCE GRAVITY', S.cx, S.cy + 24);
-    var evN = S.data.needs.filter(function (n) { return n.stage === 'evidence'; }).length;
-    ctx.font = '500 8px Inter,"PingFang SC",sans-serif';
-    ctx.fillStyle = 'rgba(150,180,215,.55)';
-    ctx.fillText((S.data.corpus.unique || 0) + ' 信号 → ' + S.data.needs.length + ' 候选 → ' + evN + ' 可访谈', S.cx, S.cy + 39);
     ctx.restore();
 
     ctx.save();
@@ -356,7 +347,7 @@
       ctx.beginPath();
       ctx.moveTo(l.a.x, l.a.y);
       ctx.quadraticCurveTo(cxp, cyp, l.b.x, l.b.y);
-      ctx.strokeStyle = active ? 'rgba(170,215,255,.55)' : 'rgba(120,160,215,' + (dim ? .04 : (S.view === 'field' ? .11 : .06)) + ')';
+      ctx.strokeStyle = active ? 'rgba(234,201,143,.60)' : 'rgba(170,140,200,' + (dim ? .04 : (S.view === 'field' ? .12 : .06)) + ')';
       ctx.lineWidth = active ? 1.3 : .8;
       ctx.setLineDash(active ? [] : [3, 5]);
       ctx.stroke();
@@ -463,21 +454,22 @@
       var cnt = (S.byAxis[ax] || []).length;
       var txt = cfg.name, num = ('0' + cnt).slice(-2);
       ctx.save();
-      ctx.font = '600 11px Inter,"PingFang SC","Noto Sans CJK SC",sans-serif';
+      ctx.font = '600 11.5px "PingFang SC","Microsoft YaHei",sans-serif';
       var tw = ctx.measureText(txt).width;
       var bw = tw + 46, bh = 24;
       var bx = Math.max(S.sx + 8, Math.min(S.sx + S.sw - bw - 8, lx - bw / 2));
-      var by = Math.max(S.sy + 8, Math.min(S.sy + S.sh - bh - 8, ly - bh / 2));
+      var minY = S.sh < 500 ? 50 : 8;
+      var by = Math.max(S.sy + minY, Math.min(S.sy + S.sh - bh - 8, ly - bh / 2));
       ctx.globalAlpha = on ? 1 : .45;
       rr(ctx, bx, by, bw, bh, 12);
-      ctx.fillStyle = 'rgba(8,13,22,.78)';
+      ctx.fillStyle = 'rgba(16,11,24,.86)';
       ctx.fill();
       ctx.strokeStyle = hexA(cfg.c, on ? .42 : .16);
       ctx.lineWidth = 1; ctx.stroke();
       ctx.beginPath(); ctx.arc(bx + 11, by + 12, 2.6, 0, 6.2832);
       ctx.fillStyle = cfg.c; ctx.fill();
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = on ? '#e9f4ff' : 'rgba(180,195,215,.7)';
+      ctx.fillStyle = on ? '#F7E4C3' : 'rgba(185,174,201,.7)';
       ctx.fillText(txt, bx + 19, by + 12.5);
       ctx.fillStyle = on ? hexA(cfg.c, .9) : 'rgba(150,165,190,.5)';
       ctx.font = '500 9.5px Inter,sans-serif';
@@ -487,14 +479,14 @@
 
     labels.sort(function (a, b) { return (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || (a.s.y - b.s.y); });
     var taken = [];
-    var FONT = '500 11px Inter,"PingFang SC","Noto Sans CJK SC",sans-serif';
+    var FONT = '500 12.5px "PingFang SC","Microsoft YaHei",sans-serif';
     labels.forEach(function (L) {
       var s = L.s;
       if (!L.hot && S.view !== 'field') return;
       if (!L.hot && !L.ev && S.q === '') return;
       if (S.w < 640 && !L.hot) return;
       ctx.save();
-      ctx.font = L.hot ? '600 11.5px Inter,"PingFang SC","Noto Sans CJK SC",sans-serif' : FONT;
+      ctx.font = L.hot ? '600 13px "PingFang SC","Microsoft YaHei",sans-serif' : FONT;
       var tw = ctx.measureText(s.d.name).width;
       ctx.restore();
       var cands = [
@@ -519,9 +511,9 @@
       if (!pick) { if (!L.hot) return; pick = { c: cands[0], box: null }; }
       if (pick.box) taken.push(pick.box);
       ctx.save();
-      ctx.font = L.hot ? '600 11.5px Inter,"PingFang SC","Noto Sans CJK SC",sans-serif' : FONT;
+      ctx.font = L.hot ? '600 13px "PingFang SC","Microsoft YaHei",sans-serif' : FONT;
       ctx.textAlign = pick.c.al;
-      ctx.fillStyle = L.hot ? '#ffffff' : 'rgba(202,218,238,' + (L.ev ? .82 : .5) + ')';
+      ctx.fillStyle = L.hot ? '#FFF6E3' : 'rgba(233,220,200,' + (L.ev ? .90 : .55) + ')';
       ctx.fillText(s.d.name, pick.c.x, pick.c.y);
       ctx.restore();
     });
@@ -539,21 +531,21 @@
     var d = S.data;
 
     var canvas = el('canvas', 'sky');
-    wrap.appendChild(canvas);
 
     var deck = el('div', 'deck');
     var hd = el('header', 'hd');
     hd.innerHTML =
-      '<div class="brand"><span class="no">05</span><div>' +
+      '<div class="brand"><div>' +
+        '<div class="crumb">05 / HUMAN NEED</div>' +
         '<h1>人类需求与机会场</h1>' +
         '<p class="sub"><b>现实检验机</b> · 04 产生思想，这里让思想碰壁 · 无原话者，只能是灰点</p>' +
       '</div></div>' +
       '<div class="inst">' +
-        kpi('total', d.needs.length, '今日需求') +
+        kpi('total', d.needs.length, '条需求') +
         kpi('structural', d.kpi.structural, '结构性变化') +
-        kpi('reactivated', d.kpi.reactivated, '旧思想被激活') +
-        kpi('overturned', d.kpi.overturned, '被证据推翻', 'warn') +
-        kpi('to_interview', d.kpi.to_interview, '值得接触真人', 'ok') +
+        kpi('reactivated', d.kpi.reactivated, '旧思想激活') +
+        kpi('overturned', d.kpi.overturned, '被推翻', 'warn') +
+        kpi('to_interview', d.kpi.to_interview, '值得访谈', 'ok') +
       '</div>' +
       '<div class="acts">' +
         '<input class="search" id="op05Search" placeholder="搜索需求 / 原话 / 人群" autocomplete="off">' +
@@ -564,6 +556,12 @@
         iconBtn('export', '导出') +
         '<button class="cta" id="op05Refresh"><i></i>更新灵感</button>' +
       '</div>';
+
+    var status = el('div', 'status');
+    var stamp = String(d.generated_at || '').slice(5, 16).replace('T', ' ');
+    status.innerHTML = '<span class="st-date">' + esc(d.date || '') + '</span>' +
+      '<span class="st-note">' + (d.corpus.unique || 0) + ' 条独立信号 · 六步工序 · 快照 ' + esc(stamp) + '</span>';
+    status.insertBefore(hd.querySelector('.inst'), status.querySelector('.st-note'));
 
     var rail = el('aside', 'rail panel');
     var evCount = d.needs.filter(function (n) { return n.stage === 'evidence'; }).length;
@@ -625,6 +623,7 @@
       '<div class="alt" id="op05Alt"><div class="ah" id="op05AltH"><span>列表</span><em></em></div><div class="ab" id="op05AltB"></div></div>' +
       '<div class="tray" id="op05Tray"><span class="tl">对比</span><div class="tc" id="op05Tc"></div><button class="go" id="op05Go" disabled>并排看</button></div>' +
       '<div class="hcard" id="op05Hover"><div class="hc1"><i></i><span></span></div><div class="hc2"></div><div class="hc3"></div><div class="hc4"></div></div>';
+    stage.insertBefore(canvas, stage.firstChild);
 
     var right = el('aside', 'right panel');
     var rHtml = '<div class="ph"><span>盲区 · 反问</span><em>你相信的东西</em></div><div class="blind">';
@@ -645,10 +644,10 @@
         '<div class="arw">↗</div>' +
         '<div class="c1"><i style="background:' + AX[n.axis].c + '"></i>' + esc(n.name) + '</div>' +
         '<div class="c2">“' + esc(qs) + '”</div>' +
-        '<div class="c3"><b>' + n.indep + '</b> 个独立来源<span>·</span>置信 ' + esc(n.confidence) + '<span>·</span>' + AX[n.axis].name + '</div></div>';
+        '<div class="c3"><em class="kid">' + esc(n.id) + '</em><b>' + n.indep + '</b> 个独立来源<span>·</span>置信 ' + esc(n.confidence) + '<span>·</span>' + AX[n.axis].name + '</div></div>';
     });
 
-    deck.appendChild(hd); deck.appendChild(rail); deck.appendChild(stage); deck.appendChild(right); deck.appendChild(strip);
+    deck.appendChild(hd); deck.appendChild(status); deck.appendChild(rail); deck.appendChild(stage); deck.appendChild(right); deck.appendChild(strip);
     wrap.appendChild(deck);
 
     var scrim = el('div', 'scrim');
@@ -715,7 +714,8 @@
       mech: '<circle cx="7" cy="7" r="2"/><path d="M7 1v2M7 11v2M1 7h2M11 7h2M3 3l1.4 1.4M9.6 9.6L11 11M11 3L9.6 4.4M4.4 9.6L3 11"/>',
       export: '<path d="M7 1v8M4 6l3 3 3-3"/><path d="M2 11v2h10v-2"/>'
     };
-    return '<button class="ic" data-act="' + kind + '" title="' + title + '"><svg viewBox="0 0 14 14">' + p[kind] + '</svg></button>';
+    var label = { search: '搜索', compare: '对比', blind: '盲区', mech: '机制', export: '导出' };
+    return '<button class="ic" data-act="' + kind + '" title="' + title + '"><svg viewBox="0 0 14 14">' + p[kind] + '</svg><span>' + (label[kind] || '') + '</span></button>';
   }
 
   /* ---------------- bind ---------------- */
@@ -734,7 +734,10 @@
       if (v) { setView(v.getAttribute('data-v')); return; }
 
       var open = e.target.closest('[data-open]');
-      if (open) { openNeed(open.getAttribute('data-open')); return; }
+      if (open) {
+        if (S.compareMode) { toggleCompare(open.getAttribute('data-open')); return; }
+        openNeed(open.getAttribute('data-open')); return;
+      }
 
       var act = e.target.closest('[data-act]');
       if (act) { doAct(act.getAttribute('data-act')); return; }
@@ -747,7 +750,7 @@
 
       if (e.target.id === 'op05X' || e.target.classList.contains('scrim')) { closeDrawer(); return; }
       if (e.target.id === 'op05Refresh') { openDlg(); return; }
-      if (e.target.id === 'op05Cancel') { S.dlg.classList.remove('on'); return; }
+      if (e.target.id === 'op05Cancel') { S.dlg.classList.remove('on'); S.scrimEl.classList.remove('on'); return; }
       if (e.target.id === 'op05Ok') { tryPw(); return; }
       if (e.target.id === 'op05Interview') { genOutline(); return; }
       if (e.target.id === 'op05Copy') { copyOutline(); return; }
@@ -934,11 +937,11 @@
     h.querySelector('.hc3').textContent = q;
     h.querySelector('.hc4').innerHTML = '<span>' + (d.indep || 0) + ' 独立来源 · 置信 ' + esc(d.confidence || '—') + '</span><b>' + (S.compareMode ? '点击加入对比' : '点击看证据链 →') + '</b>';
     h.classList.add('on');
-    var r = S.root.getBoundingClientRect();
+    var r = S.stageEl.getBoundingClientRect();
     var x = e.clientX - r.left + 14, y = e.clientY - r.top + 10;
     var hw = 236;
-    if (x + hw > S.w - 8) x = e.clientX - r.left - hw - 14;
-    if (y + 150 > S.h - 8) y = e.clientY - r.top - 150;
+    if (x + hw > S.sw - 8) x = e.clientX - r.left - hw - 14;
+    if (y + 150 > S.sh - 8) y = e.clientY - r.top - 150;
     h.style.left = Math.max(6, x) + 'px';
     h.style.top = Math.max(6, y) + 'px';
   }
@@ -1087,7 +1090,7 @@
     S.sheetCard.innerHTML = h;
     S.sheet.classList.add('on');
   }
-  function closeSheet() { S.sheet.classList.remove('on'); }
+  function closeSheet() { S.sheet.classList.remove('on'); if (!S.drawer.classList.contains('on')) S.scrimEl.classList.remove('on'); }
 
   function exportJson() {
     var list = S.data.needs.filter(visible);
@@ -1262,11 +1265,11 @@
 
   /* ---------------- resize ---------------- */
   function resize() {
-    if (!S.canvas || !S.root) return;
-    var r = S.root.getBoundingClientRect();
+    if (!S.canvas || !S.root || !S.stageEl) return;
+    var r = S.stageEl.getBoundingClientRect();
     S.dpr = Math.min(2, window.devicePixelRatio || 1);
-    S.w = Math.max(320, Math.round(r.width));
-    S.h = Math.max(320, Math.round(r.height));
+    S.w = Math.max(300, Math.round(r.width));
+    S.h = Math.max(260, Math.round(r.height));
     S.canvas.width = Math.round(S.w * S.dpr);
     S.canvas.height = Math.round(S.h * S.dpr);
     S.canvas.style.width = S.w + 'px';
