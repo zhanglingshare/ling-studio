@@ -2106,6 +2106,17 @@ function applyIntel(p){
   $('inspAll').textContent='收起';
 }
 
+/* ---------- 秒开后升级：先给现有包，实时需求洞察到了再换上 ---------- */
+async function upgradeIntel(){
+  try{
+    const ir=await fetch(API+'/api/intel',{cache:'no-store',signal:AbortSignal.timeout(120000)});
+    const d=await ir.json();
+    if(!d||!d.ok||!d.pack||(d.pack.items||[]).length<1)return;
+    if(pack&&pack.intel&&pack.generated_at===d.pack.generated_at)return;
+    applyIntel(d.pack);
+  }catch(e){}
+}
+
 /* ---------- 加载 ---------- */
 async function loadDaily(){
   await pickApi();
@@ -2114,12 +2125,7 @@ async function loadDaily(){
     if(st){arkReady=!!st.ark;needCfg=!st.has_key;cfgModel=st.model||''}
   }catch{}
   try{
-    const ir=await fetch(API+'/api/intel',{cache:'no-store'});
-    const id=await ir.json();
-    if(id.ok&&id.pack&&(id.pack.items||[]).length>0){applyIntel(id.pack);return}
-  }catch(e){}
-  try{
-    const r=await fetch(API+'/api/daily',{cache:'no-store'});
+    const r=await fetch(API+'/api/daily',{cache:'no-store',signal:AbortSignal.timeout(12000)});
     const d=await r.json();
     if(d.pending){
       paintSkeleton();
@@ -2133,6 +2139,7 @@ async function loadDaily(){
     const ranked=[...items].sort((a,b)=>(b.signal||0)-(a.signal||0));
     shown=ranked.slice(0,3).map(i=>i.id);
     renderMeta();render();renderIntel();refreshUsage();
+    upgradeIntel();
     if(d.stale){
       const st=document.createElement('span');st.className='mt-warn';
       st.textContent='今日正在生成 · 先看 '+(d.staleDate||'上一份')+' 的包';
@@ -2157,6 +2164,7 @@ async function loadDaily(){
       renderMeta();render();renderIntel();
       if((pack.observer||{}).found)paintObs(pack.observer);
       adaptLock();
+      upgradeIntel();
       return;
     }catch(e){}
     offline=true;
