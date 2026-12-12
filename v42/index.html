@@ -1816,7 +1816,7 @@ function renderMeta(){
     <span class="mt-sep">·</span><span>${n} 条灵感</span>
     <span class="mt-sep">·</span><span>${esc(pack.engine||'')}</span>
     <span class="mt-sep">·</span><span class="mt-net">${pack.quota==='free'?'免费额度':'付费兜底'}</span>
-    <span class="mt-sep">·</span><span>${pack.ms?((pack.ms/1000).toFixed(1)+'s'):'—'}</span>`;
+    <span class="mt-sep">·</span><span>${pack.ms?((pack.ms/1000).toFixed(1)+'s'):'—'}</span>${snapMode?'<span class="mt-sep">·</span><span class="mt-warn">快照 · 正在换实时</span>':''}`;
 }
 async function refreshUsage(){
   try{
@@ -2094,8 +2094,9 @@ function requestIdeas(){
     .catch(e=>toast('更新失败：'+(e.message||'服务不可用')))
     .finally(()=>{busy=false;setBolt(false);$('inspLiveBar').hidden=true});
 }
-function applyIntel(p){
-  pack=p;
+var snapMode=false;
+function applyIntel(p,isSnap){
+  pack=p;snapMode=!!isSnap;
   items=(p.items||[]).map((it,i)=>Object.assign({},it,{id:it.id||('j'+i)}));
   const ranked=[...items].sort((a,b)=>(b.signal||0)-(a.signal||0));
   shown=ranked.slice(0,3).map(i=>i.id);
@@ -2112,8 +2113,8 @@ async function upgradeIntel(){
     const ir=await fetch(API+'/api/intel',{cache:'no-store',signal:AbortSignal.timeout(120000)});
     const d=await ir.json();
     if(!d||!d.ok||!d.pack||(d.pack.items||[]).length<1)return;
-    if(pack&&pack.intel&&pack.generated_at===d.pack.generated_at)return;
-    applyIntel(d.pack);
+    if(pack&&pack.intel&&pack.generated_at===d.pack.generated_at){if(snapMode){snapMode=false;renderMeta()}return;}
+    applyIntel(d.pack,false);
   }catch(e){}
 }
 
@@ -2131,7 +2132,7 @@ async function loadDaily(){
       const sd=await s.json();
       const sp=sd.pack||sd;
       if((sp.items||[]).length>0){
-        applyIntel(sp);
+        applyIntel(sp,true);
         upgradeIntel();          /* ② 后台换成云端实时洞察，到了自动替换 */
         return;
       }
