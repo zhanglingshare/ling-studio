@@ -1602,6 +1602,8 @@ if(!Array.isArray(saved))saved=[];
 saved=saved.map(s=>typeof s==='string'?{id:s,title:s}:s);
 
 let pack=null, THEO={}, items=[], cat='all', mode='pick', shown=[], current=null;
+const BAN41=/带货|直播卖|电商|选品|挂车|橱窗|佣金|惠州城市职业学院|城市职业学院|惠城职院|职业学院|高职|职院|学院|院系|教务处/;
+function clean41(list){const ok=(list||[]).filter(it=>!BAN41.test((it.title||'')+(it.desc||'')+(it.basis||'')));return ok.length>=3?ok:(list||[])}
 let token=sessionStorage.getItem('ling.insp.token')||'';
 let busy=false, pending=null, offline=false, needCfg=false, arkReady=true, dayUsage=null, staticMode=false;
 const CLOUD='https://sfir2oa8ec2fm384btlll.apigateway-cn-beijing.volceapi.com';
@@ -2047,7 +2049,7 @@ async function loadDaily(){
     }
     if(!d.ok)throw new Error(d.error||'no pack');
     pack=d.pack;THEO=d.theories||{};
-    items=(pack.items||[]).map((it,i)=>Object.assign({},it,{id:it.id||('d'+i)}));
+    items=clean41(pack.items).map((it,i)=>Object.assign({},it,{id:it.id||('d'+i)}));
     const ranked=[...items].sort((a,b)=>(b.composite||0)-(a.composite||0));
     shown=ranked.slice(0,3).map(i=>i.id);
     renderMeta();render();renderTrace();refreshUsage();
@@ -2062,7 +2064,7 @@ async function loadDaily(){
       if(!st.ok)throw new Error('no static');
       const d=await st.json();
       pack=d;THEO=d.theories_map||window.__INSP_THEORIES__||THEO;
-      items=(pack.items||[]).map((it,i)=>Object.assign({},it,{id:it.id||('s'+i)}));
+      items=clean41(pack.items).map((it,i)=>Object.assign({},it,{id:it.id||('s'+i)}));
       const ranked=[...items].sort((a,b)=>(b.composite||0)-(a.composite||0));
       shown=ranked.slice(0,3).map(i=>i.id);
       offline=true;staticMode=true;
