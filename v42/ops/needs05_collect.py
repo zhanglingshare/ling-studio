@@ -69,9 +69,10 @@ def appstore(app_id, name, pages=2):
                         "ts": 0, "points": 4 - star, "stars": star})
 
 
-def se(site, tagged, limit=6):
-    url = ("https://api.stackexchange.com/2.3/questions?site=%s&sort=votes&order=desc&pagesize=%d%s"
-           % (site, limit, "&tagged=" + tagged if tagged else ""))
+def se(site, tagged, limit=6, days=10):
+    fromdate = int(time.time()) - days * 86400
+    url = ("https://api.stackexchange.com/2.3/questions?site=%s&sort=votes&order=desc&pagesize=%d&fromdate=%d%s"
+           % (site, limit, fromdate, "&tagged=" + tagged if tagged else ""))
     try:
         d = json.loads(get(url))
     except Exception as e:
@@ -82,8 +83,10 @@ def se(site, tagged, limit=6):
                     "url": q.get("link"), "ts": q.get("creation_date") or 0, "points": q.get("score") or 0})
 
 
-def gh(q, limit=5):
-    url = ("https://api.github.com/search/issues?q=" + urllib.parse.quote(q) +
+def gh(q, limit=5, days=10):
+    since = time.strftime("%Y-%m-%d", time.gmtime(time.time() - days * 86400))
+    q2 = q + " created:>=" + since
+    url = ("https://api.github.com/search/issues?q=" + urllib.parse.quote(q2) +
            "&sort=reactions&order=desc&per_page=" + str(limit))
     r = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/vnd.github+json"})
     try:

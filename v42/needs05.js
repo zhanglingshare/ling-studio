@@ -614,7 +614,7 @@
         '<button data-v="matrix">矩阵</button>' +
       '</div><span class="hint">滚轮缩放 · 拖拽平移 · 双击复位</span></div>' +
       '<div class="pipebar" id="op05Pipe">' + (d.pipeline || []).map(function (p, i) {
-        var short = { collect: '154 条', clean: '143 条', axis: '14 簇', motive: '3 组', counter: '40 条', value: '3 / 14' };
+        var short = { collect: (d.corpus.raw || 0) + ' 条', clean: (d.corpus.unique || 0) + ' 条', axis: '14 簇', motive: '3 组', counter: '40 条', value: d.needs.filter(function (n) { return n.stage === 'evidence'; }).length + ' / ' + d.needs.length };
         return '<button data-mech="1" title="' + esc(p.in + ' → ' + p.out) + '"><b>0' + (i + 1) + '</b><span>' + esc(p.n) + '</span><em>' + (short[p.id] || '') + '</em></button>';
       }).join('') + '</div>' +
       '<div class="count" id="op05Count"></div>' +
