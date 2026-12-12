@@ -664,10 +664,10 @@
     sheets.innerHTML =
       '<div class="sheet" id="op05Sheet"><div class="bg"></div><div class="card05" id="op05SheetCard"></div></div>' +
       '<div class="dlg" id="op05Dlg"><div class="bg"></div><div class="dc">' +
-        '<h3>更新灵感</h3><p>重建需求场需要口令。只做本地校验，口令不会上传。</p>' +
+        '<h3>更新灵感</h3><p>输入口令，拉取已构建的最新快照。口令只做本地校验，不会上传。</p>' +
         '<input id="op05Pw" type="password" placeholder="输入口令" autocomplete="off">' +
         '<div class="msg" id="op05Msg"></div>' +
-        '<div class="ft"><button class="btn05" id="op05Cancel">取消</button><button class="btn05 primary" id="op05Ok">确认重建</button></div>' +
+        '<div class="ft"><button class="btn05" id="op05Cancel">取消</button><button class="btn05 primary" id="op05Ok">拉取快照</button></div>' +
       '</div></div>' +
       '<div class="toast" id="op05Toast"></div>';
     var portal = el('div', 'op05 p05portal');
@@ -1252,12 +1252,13 @@
   }
 
   function rebuild() {
-    toast('口令通过 · 正在重读今日快照…');
+    toast('口令通过 · 正在拉取最新快照…');
     loadData().then(function (d) {
       S.data = normalize(d);
       S.axis = 'all'; S.stage = 'all'; S.sel = null; S.hover = null; S.q = ''; S.compare = [];
       shell(S.mountRoot);
-      toast('已重读今日快照 · ' + S.data.needs.length + ' 条 · 采集 ' + (S.data.date || '') + ' · 下次 04:00');
+      var stamp = (S.data.generated_at || '').slice(5, 16).replace('T', ' ');
+      toast('已拉取最新快照 · ' + S.data.needs.length + ' 条 · ' + stamp);
     }).catch(function (e) {
       toast('快照读取失败：' + e.message + ' · 继续用当前数据');
     });
