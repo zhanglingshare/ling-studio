@@ -539,6 +539,7 @@
         '<div class="crumb">05 / HUMAN NEED</div>' +
         '<h1>人类需求与机会场</h1>' +
         '<p class="sub"><b>现实检验机</b> · 04 产生思想，这里让思想碰壁 · 无原话者，只能是灰点</p>' +
+        '<div class="mstamp">' + esc(d.date || '') + ' · ' + (d.corpus.unique || 0) + ' 条独立信号</div>' +
       '</div></div>' +
       '<div class="inst">' +
         kpi('total', d.needs.length, '条需求') +

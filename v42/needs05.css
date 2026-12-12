@@ -51,6 +51,7 @@
   -webkit-text-fill-color:transparent !important;color:transparent !important;
   text-shadow:none !important;border:0 !important;padding:0 !important;
 }
+.op05 .mstamp{display:none}
 .op05 .sub{margin:5px 0 0;font-size:11px;color:var(--ink3);letter-spacing:.02em;white-space:nowrap}
 .op05 .sub b{color:#b9d6f2;font-weight:600}
 
@@ -404,6 +405,7 @@
   .op05 .deck{grid-template-rows:78px minmax(0,1fr) 112px}
   .op05 h1{font-size:21px !important}
   .op05 .sub{display:none}
+  .op05 .mstamp{display:block;margin-top:5px;font-size:9.5px;letter-spacing:.1em;color:var(--gold-dim);white-space:nowrap}
   .op05 .k{min-width:52px;padding:2px 9px}
   .op05 .k b{font-size:17px}
   .op05 .k span{font-size:7.5px;letter-spacing:.06em}
