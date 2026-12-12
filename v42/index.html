@@ -2124,6 +2124,19 @@ async function loadDaily(){
     const st=await fetch(API+'/api/status',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
     if(st){arkReady=!!st.ark;needCfg=!st.has_key;cfgModel=st.model||''}
   }catch{}
+  /* ① 秒开：先读随仓库发布的实时洞察快照（同源、KB 级、几乎 0 延迟） */
+  try{
+    const s=await fetch('data/insight.json',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+    if(s.ok){
+      const sd=await s.json();
+      const sp=sd.pack||sd;
+      if((sp.items||[]).length>0){
+        applyIntel(sp);
+        upgradeIntel();          /* ② 后台换成云端实时洞察，到了自动替换 */
+        return;
+      }
+    }
+  }catch(e){}
   try{
     const r=await fetch(API+'/api/daily',{cache:'no-store',signal:AbortSignal.timeout(12000)});
     const d=await r.json();
