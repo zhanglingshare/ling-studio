@@ -1665,7 +1665,9 @@ const CLOUD='https://sfir2oa8ec2fm384btlll.apigateway-cn-beijing.volceapi.com';
 function imgSrc(u){return (u&&u.startsWith('/api/'))?API+u:u}
 let API='';
 async function pickApi(){
-  try{
+  /* 公网 Pages 上没有本机后端，跳过同源探测，避免控制台 404 红字 */
+  const isPub=/github\.io$|pages\.dev$/.test(location.hostname);
+  if(!isPub)try{
     const r=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(2500)});
     if(r.ok&&(await r.json()).ark!==undefined){API='';return}
   }catch(e){}
