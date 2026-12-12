@@ -2,7 +2,7 @@
   "schema": "possibility-studio.github-activity.v1",
   "source": "GitHub REST users/{owner}/events/public",
   "owner": "zhanglingshare",
-  "retrieved_at": "2026-12-10T23:50:42+00:00",
+  "retrieved_at": "2026-12-12T00:16:53+00:00",
   "note": "这是 GitHub 自己公开的 PushEvent。不是演示年轮。窗口受公开事件 API 保留期限制（最多 90 天、最近 300 条事件、本文件取最近 100 条），不等于仓库全部历史。",
   "grade": "A",
   "push_events": [
@@ -51,72 +51,6 @@
       "event_id": "28817600646"
     },
     {
-      "at": "2026-11-29T21:28:39Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "c3fd7ea14db3c3573cf877cc2a92f677d8eb7ea6",
-      "commit_messages": [],
-      "event_id": "28787739261"
-    },
-    {
-      "at": "2026-11-29T21:29:37Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "f9d043ff1680291860b4e8de5ccd3c6f903c03d7",
-      "commit_messages": [],
-      "event_id": "28787812975"
-    },
-    {
-      "at": "2026-11-29T21:31:40Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "99c45a165e61cc89b0498c4512d261783f1bce97",
-      "commit_messages": [],
-      "event_id": "28779487810"
-    },
-    {
-      "at": "2026-11-29T21:32:11Z",
-      "day": "2026-11-29",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "1e141645bb3ae7bb6b1f56059b0fd43e46c5a50e",
-      "commit_messages": [],
-      "event_id": "28779525039"
-    },
-    {
-      "at": "2026-11-29T21:32:24Z",
-      "day": "2026-11-29",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "ea465ad56aaa6a3370bcb4e398746b3f2a34b5cf",
-      "commit_messages": [],
-      "event_id": "28779540547"
-    },
-    {
-      "at": "2026-11-30T08:33:08Z",
-      "day": "2026-11-30",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "76cd3832110685c8c611a83aee3d7a93dfb92a31",
-      "commit_messages": [],
-      "event_id": "28784888889"
-    },
-    {
       "at": "2026-11-30T08:44:19Z",
       "day": "2026-11-30",
       "repo": "grade7-math-visualized",
@@ -128,28 +62,6 @@
       "event_id": "28855239878"
     },
     {
-      "at": "2026-11-30T08:59:42Z",
-      "day": "2026-11-30",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "54d449c56f00323ccb1f246fc8bc9eb5d441e015",
-      "commit_messages": [],
-      "event_id": "28787979006"
-    },
-    {
-      "at": "2026-11-30T09:04:04Z",
-      "day": "2026-11-30",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "fb7794793b8ef06114bbcd5bfc4085424c55ac7c",
-      "commit_messages": [],
-      "event_id": "28788583055"
-    },
-    {
       "at": "2026-11-30T09:04:34Z",
       "day": "2026-11-30",
       "repo": "grade7-math-visualized",
@@ -159,17 +71,6 @@
       "head": "55882cbd9bdbb04d76317d8641255dab0c57299a",
       "commit_messages": [],
       "event_id": "28857687528"
-    },
-    {
-      "at": "2026-11-30T09:05:53Z",
-      "day": "2026-11-30",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "c412ceec8c3a906cfbc9587eec430276877bd51f",
-      "commit_messages": [],
-      "event_id": "28788829434"
     },
     {
       "at": "2026-11-30T09:07:09Z",
@@ -291,17 +192,6 @@
       "head": "ad7acba53d8d02c706afbcbb5de815cd76607ef3",
       "commit_messages": [],
       "event_id": "28862705691"
-    },
-    {
-      "at": "2026-11-30T21:53:07Z",
-      "day": "2026-11-30",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/chapter4-rebuild-20261201",
-      "head": "3aa674efb068987ef87daaeb23c7de3ffa6d46bf",
-      "commit_messages": [],
-      "event_id": "28783741656"
     },
     {
       "at": "2026-11-30T22:17:56Z",
@@ -1008,6 +898,17 @@
       "event_id": "29624123816"
     },
     {
+      "at": "2026-12-09T19:47:57Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "1b64f15a1af20689b24e3e1f75afe006ebe525e2",
+      "commit_messages": [],
+      "event_id": "29754654071"
+    },
+    {
       "at": "2026-12-09T20:10:18Z",
       "day": "2026-12-09",
       "repo": "ling-studio",
@@ -1052,6 +953,17 @@
       "event_id": "29707100550"
     },
     {
+      "at": "2026-12-09T20:43:31Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "e35d970da1b2092a5f4b16f1442236cadfcf4e97",
+      "commit_messages": [],
+      "event_id": "29762742946"
+    },
+    {
       "at": "2026-12-09T20:53:07Z",
       "day": "2026-12-09",
       "repo": "ling-studio",
@@ -1063,6 +975,39 @@
       "event_id": "29709858285"
     },
     {
+      "at": "2026-12-09T21:10:31Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "4ae56065270940dcd27a69a65efdef85c04de544",
+      "commit_messages": [],
+      "event_id": "29766127811"
+    },
+    {
+      "at": "2026-12-09T22:24:36Z",
+      "day": "2026-12-09",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "f4c7c44e7910f9bc7d8c0f3abdc84312b85648d7",
+      "commit_messages": [],
+      "event_id": "29762652827"
+    },
+    {
+      "at": "2026-12-10T11:20:06Z",
+      "day": "2026-12-10",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "1ed39cc521d8a397539526adca5f0288cf70cb7d",
+      "commit_messages": [],
+      "event_id": "29848500903"
+    },
+    {
       "at": "2026-12-10T12:21:51Z",
       "day": "2026-12-10",
       "repo": "ling-studio",
@@ -1072,12 +1017,67 @@
       "head": "2fcf369a4538b970c60ade2e0436f9d4dc33eba8",
       "commit_messages": [],
       "event_id": "29723999424"
+    },
+    {
+      "at": "2026-12-10T12:22:39Z",
+      "day": "2026-12-10",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "995005c49eade53017996911f85017c77703b2a0",
+      "commit_messages": [],
+      "event_id": "29818460249"
+    },
+    {
+      "at": "2026-12-10T12:56:39Z",
+      "day": "2026-12-10",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "3b6ebda9555e054dd7d7914fdd5b42ed5c9ce82b",
+      "commit_messages": [],
+      "event_id": "29822827757"
+    },
+    {
+      "at": "2026-12-11T10:23:53Z",
+      "day": "2026-12-11",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "77925c57208ba1f856f6b9d1bd4835e9b33f1b44",
+      "commit_messages": [],
+      "event_id": "29827588974"
+    },
+    {
+      "at": "2026-12-11T12:46:11Z",
+      "day": "2026-12-11",
+      "repo": "huicheng-simulator",
+      "full_repo": "zhanglingshare/huicheng-simulator",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "66da1bb3806aa3569880bcca3b81e86bcfa605e2",
+      "commit_messages": [],
+      "event_id": "29844615922"
+    },
+    {
+      "at": "2026-12-11T12:49:15Z",
+      "day": "2026-12-11",
+      "repo": "huicheng-simulator",
+      "full_repo": "zhanglingshare/huicheng-simulator",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "6fdb277e7f470abddef79c3d2ff3551a77dbb1c5",
+      "commit_messages": [],
+      "event_id": "29844959063"
     }
   ],
   "push_by_day": [
     {
       "day": "2026-11-29",
-      "count": 9,
+      "count": 4,
       "works": [
         "grade7-math-visualized",
         "huidong-simulator",
@@ -1087,7 +1087,7 @@
     },
     {
       "day": "2026-11-30",
-      "count": 21,
+      "count": 16,
       "works": [
         "grade7-math-visualized"
       ]
@@ -1161,29 +1161,49 @@
     },
     {
       "day": "2026-12-09",
-      "count": 11,
+      "count": 15,
       "works": [
         "ling-studio"
       ]
     },
     {
       "day": "2026-12-10",
-      "count": 1,
+      "count": 4,
       "works": [
         "ling-studio"
+      ]
+    },
+    {
+      "day": "2026-12-11",
+      "count": 3,
+      "works": [
+        "ling-studio",
+        "huicheng-simulator"
       ]
     }
   ],
   "repo_pushed_at": [
     {
       "repo": "ling-studio",
-      "pushed_at": "2026-12-10T13:03:55Z",
+      "pushed_at": "2026-12-11T22:55:14Z",
       "updated_at": "2026-12-02T23:55:53Z",
       "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知"
     },
     {
+      "repo": "grade7-math-visualized",
+      "pushed_at": "2026-12-11T22:41:06Z",
+      "updated_at": "2026-12-01T03:54:03Z",
+      "description": "看得见的初一数学：人教版七年级上册交互式数学可视化（16节动画 · 预测验证 · 3D模型）"
+    },
+    {
+      "repo": "huicheng-simulator",
+      "pushed_at": "2026-12-11T12:49:15Z",
+      "updated_at": "2026-11-12T14:23:07Z",
+      "description": "惠城产业风洞：26主体三层网络，压测通勤走廊这根被低估的轴"
+    },
+    {
       "repo": "huizhou-radar",
-      "pushed_at": "2026-12-10T09:54:35Z",
+      "pushed_at": "2026-12-11T11:04:42Z",
       "updated_at": "2026-11-29T09:48:18Z",
       "description": "惠州八区情报雷达：10 个决策模拟器的数据新鲜度总控台"
     },
@@ -1192,12 +1212,6 @@
       "pushed_at": "2026-12-08T23:47:20Z",
       "updated_at": "2026-11-12T01:00:47Z",
       "description": "博罗县产业决策风洞：广东首个千亿县在大湾区网络里的位置"
-    },
-    {
-      "repo": "huicheng-simulator",
-      "pushed_at": "2026-12-08T23:26:20Z",
-      "updated_at": "2026-11-12T14:23:07Z",
-      "description": "惠城产业风洞：26主体三层网络，压测通勤走廊这根被低估的轴"
     },
     {
       "repo": "newzk-simulator",
@@ -1222,12 +1236,6 @@
       "pushed_at": "2026-12-05T22:16:25Z",
       "updated_at": "2026-12-05T10:09:31Z",
       "description": ""
-    },
-    {
-      "repo": "grade7-math-visualized",
-      "pushed_at": "2026-12-04T06:50:38Z",
-      "updated_at": "2026-12-01T03:54:03Z",
-      "description": "看得见的初一数学：人教版七年级上册交互式数学可视化（16节动画 · 预测验证 · 3D模型）"
     },
     {
       "repo": "guanyinge-deck",
