@@ -1,88 +1,210 @@
 {
   "date": "2026-12-14",
   "timezone": "Asia/Shanghai",
-  "duration": 120,
-  "coverage": "当前已确认的当日事件，不代表全天",
+  "duration": 170,
+  "coverage": "2026-12-14已知事件；三平台发布及首次使用GPT-6.3来自凌哥自述；人物行动和微缩世界为艺术演绎。射击游戏开发在12月13日已有提交，今天纳入项目演变的回顾，不冒称今天首发。",
   "chapters": [
     {
       "start": 0,
-      "end": 30,
-      "scene": "pit",
-      "title": "机械工坊",
-      "keyword": "精确协同",
-      "detail": "F1 动画：进站、顶升、换胎与撤离",
-      "formula": "s = ∫ v(t) dt",
+      "end": 8,
+      "scene": "story",
+      "title": "入场",
+      "keyword": "创造与抵达",
+      "detail": "凌哥走进自己的微缩世界",
+      "narration": "今天，凌哥的世界增加了新作品、新游戏和一个智能伙伴。",
       "relation": [
-        "运动轨迹",
-        "动作同步",
-        "物体接触"
+        "真实事件",
+        "游戏化演绎"
       ],
-      "narration": "今天，凌哥从赛车维修区出发。赛车、千斤顶、轮胎和维修人员，共用一条时间轴。真正值得借鉴的不是赛车的外观，而是每个动作之间准确的配合。",
-      "source": "https://github.com/zhanglingshare/ling-studio/commit/e280faf076ae1049e6ffae618478b33745a70cc3"
+      "source": null,
+      "formula": ""
+    },
+    {
+      "start": 8,
+      "end": 13,
+      "scene": "story",
+      "title": "赛车工坊",
+      "keyword": "F1",
+      "detail": "凌哥观察三维赛车作品",
+      "narration": "先来到赛车工坊。",
+      "relation": [
+        "观察",
+        "精细动作"
+      ],
+      "source": null,
+      "formula": ""
+    },
+    {
+      "start": 13,
+      "end": 23,
+      "scene": "pit",
+      "title": "F1原版",
+      "keyword": "进站换胎",
+      "detail": "原版三维作品精彩片段",
+      "narration": "减速、顶升、换胎、出站，动作精确配合。",
+      "relation": [
+        "赛车",
+        "维修人员",
+        "协同"
+      ],
+      "source": null,
+      "formula": ""
+    },
+    {
+      "start": 23,
+      "end": 30,
+      "scene": "story",
+      "title": "首页集成",
+      "keyword": "作品进入工作台",
+      "detail": "F1成为凌哥工作台首页内容",
+      "narration": "凌哥把F1作品放进自己的工作台首页。",
+      "relation": [
+        "作品",
+        "首页"
+      ],
+      "source": null,
+      "formula": ""
     },
     {
       "start": 30,
-      "end": 57,
-      "scene": "air",
-      "title": "航空基地",
-      "keyword": "空间与运动",
-      "detail": "数学项目加入歼20三维门户",
-      "formula": "p(t) = (x(t), y(t), z(t))",
+      "end": 60,
+      "scene": "story",
+      "title": "视频制作与传播",
+      "keyword": "一部作品 · 三个平台",
+      "detail": "导出视频并发布油管、抖音、微信视频号（凌哥自述）",
+      "narration": "作品不止停留在工作台。凌哥导出视频，分别发布到油管、抖音和微信视频号。",
       "relation": [
-        "三维坐标",
-        "运动变化",
-        "视觉体验"
+        "视频导出",
+        "YouTube",
+        "抖音",
+        "微信视频号"
       ],
-      "narration": "接着，世界打开了航空基地。今天的数学项目加入歼二十的三维场景。这是一种新的门户表达方式。空间、方向和运动可以成为数学学习的视觉入口，但教学效果仍然需要检验。",
-      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548"
+      "source": null,
+      "formula": ""
     },
     {
-      "start": 57,
-      "end": 81,
+      "start": 60,
+      "end": 70,
+      "scene": "story",
+      "title": "数学门户改造",
+      "keyword": "航空游戏进入数学项目",
+      "detail": "凌哥把歼20与航空游戏引入数学项目",
+      "narration": "另一个变化发生在数学教室。凌哥把歼二十与航空游戏引入原来的数学项目。",
+      "relation": [
+        "初中数学",
+        "航空游戏"
+      ],
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548",
+      "formula": ""
+    },
+    {
+      "start": 70,
+      "end": 78,
+      "scene": "air",
+      "title": "歼20起飞",
+      "keyword": "原版三维场景",
+      "detail": "数学门户的歼20夜间起飞",
+      "narration": "这是数学门户里的歼二十起飞场景。",
+      "relation": [
+        "空间",
+        "运动"
+      ],
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548",
+      "formula": ""
+    },
+    {
+      "start": 78,
+      "end": 85,
       "scene": "ref",
-      "title": "云端",
-      "keyword": "相对运动",
-      "detail": "空中加油动画进入作品库",
-      "formula": "Δp = p₂ − p₁",
+      "title": "空中加油",
+      "keyword": "原版三维场景",
+      "detail": "歼20空中加油",
+      "narration": "再到云端，观察两架飞机的相对运动。",
       "relation": [
         "相对位置",
-        "同步变化",
-        "动画叙事"
+        "同步变化"
       ],
-      "narration": "镜头进入云层。新的空中加油动画也进入作品库。在这个虚拟场景里，我们关注的是相对位置如何随时间变化，以及多个三维对象如何保持协调。",
-      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/01e4034a1897d8ed9c613759298f1e02d65af922"
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/01e4034a1897d8ed9c613759298f1e02d65af922",
+      "formula": ""
     },
     {
-      "start": 81,
+      "start": 85,
       "end": 102,
-      "scene": "lab",
-      "title": "新伙伴",
-      "keyword": "GPT-6.3",
-      "detail": "凌哥自述今日首次使用 GPT-6.3",
-      "formula": "",
+      "scene": "game",
+      "title": "苍穹破阵",
+      "keyword": "第五章 · 一元一次方程",
+      "detail": "实际游戏引擎演示：飞行、方程题、答对火力升级",
+      "narration": "真正的新玩法，是把方程练习放进射击游戏。答对题目，火力升级，再继续闯关。",
       "relation": [
-        "新工具",
-        "探索",
-        "贡献待观察"
+        "30题",
+        "五波关卡",
+        "答题反馈"
       ],
-      "narration": "回到创造工坊，凌哥迎来一个新的智能伙伴。根据他的记录，今天开始使用GPT六点三。新工具不代表能力自动提升，它的价值要由未来真正解决的问题来证明。",
-      "source": null
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/b784744ad093abeed578e35982f142f0024ffdb6",
+      "formula": ""
     },
     {
       "start": 102,
-      "end": 120,
-      "scene": "lab",
-      "title": "世界开始生长",
-      "keyword": "从仪表盘到世界",
-      "detail": "放弃固定仪表盘，探索事件驱动的微缩世界",
-      "formula": "",
+      "end": 110,
+      "scene": "story",
+      "title": "数学项目结果",
+      "keyword": "游戏入口",
+      "detail": "展示数学项目新增航空游戏入口",
+      "narration": "数学项目现在多了一个可操作的游戏入口，教学效果仍需要实际检验。",
       "relation": [
-        "真实事件",
-        "虚拟演绎",
-        "持续积累"
+        "数学章节",
+        "游戏入口"
       ],
-      "narration": "今天还有一个重要的改变。凌哥不再需要一个堆满数字的仪表盘。他想拥有一个能自由穿梭、不断生长的世界。今天的故事到这里，新的探索才刚刚开始。",
-      "source": null
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/31631fa07e012f785d3e915e2bb9df835f2fc651",
+      "formula": ""
+    },
+    {
+      "start": 110,
+      "end": 138,
+      "scene": "story",
+      "title": "新伙伴",
+      "keyword": "GPT-6.3",
+      "detail": "凌哥自述今日首次使用GPT-6.3",
+      "narration": "回到AI会客厅，凌哥迎来新的数字伙伴。今天，他开始使用GPT六点三。新伙伴的实际贡献，将由今后的工作来证明。",
+      "relation": [
+        "新工具",
+        "首次接触",
+        "贡献待观察"
+      ],
+      "source": null,
+      "formula": ""
+    },
+    {
+      "start": 138,
+      "end": 162,
+      "scene": "story",
+      "title": "探索空间",
+      "keyword": "改变自己的世界",
+      "detail": "从固定统计界面走向事件驱动微缩世界",
+      "narration": "凌哥和新伙伴离开旧式统计界面，走进一个随真实经历不断变化的开放世界。",
+      "relation": [
+        "观察",
+        "推翻",
+        "探索"
+      ],
+      "source": null,
+      "formula": ""
+    },
+    {
+      "start": 162,
+      "end": 170,
+      "scene": "story",
+      "title": "今日世界全景",
+      "keyword": "创造与抵达",
+      "detail": "作品、传播、数学游戏、AI伙伴",
+      "narration": "今天的世界，多了作品、传播路径、游戏和一个新伙伴。",
+      "relation": [
+        "作品",
+        "传播",
+        "新伙伴"
+      ],
+      "source": null,
+      "formula": ""
     }
   ]
 }
