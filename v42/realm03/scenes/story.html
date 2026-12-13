@@ -72,6 +72,8 @@ const keynote=sign(talk,'我讨厌仪表盘',0,3.8,-5.24,10,1.12,'#fff','#14283e
 const words=['发生了什么','为什么改变','下一步去哪'];const talkCards=words.map((w,i)=>sign(talk,w,-3+i*3,1.45,-5.18,2.75,.52,'#c4efff','#17435b'));
 const speaker=human(talk);label(speaker,'凌哥');const lectern=group(talk,2.15,.4,-.65);box(lectern,M(0x263b4e,.45),0,.5,0,.55,1,.38);box(lectern,steel,0,1.04,0,.91,.10,.54);rod(lectern,black,V(.16,1.1,-.08),V(.16,1.43,-.20),.017);ball(lectern,black,.16,1.43,-.20,.045);
 for(let i=0;i<3;i++)for(let j=0;j<7;j++){const seat=group(talk,(j-3)*1.25,0,2.8+i*1.6);box(seat,M(0x26364b),0,.4,0,.75,.75,.75);box(seat,M(0x31455a),0,.76,.29,.75,.75,.14);ell(seat,M(0x71859b),0,1.12,-.02,.16,.21,.16)}
+const monitor=group(talk,.1,.65,.8);monitor.rotation.y=Math.PI;sign(monitor,'我讨厌仪表盘',0,.22,0,2.0,.44,'#e9f9ff','#15283a');box(monitor,steel,0,-.08,.01,.12,.38,.13);
+for(let i=0;i<3;i++)for(let j=0;j<7;j++){const z=2.8+i*1.6,x=(j-3)*1.25,mat=M([0x304a66,0x466074,0x334154,0x3b5056][(i+j)%4]);ell(talk,mat,x,.76,z-.14,.25,.30,.17);ell(talk,M([0xc8a28c,0xd7b29a,0xb98e77][(i+j)%3]),x,1.14,z-.18,.15,.19,.14);ell(talk,M(0x24303d),x,1.24,z-.16,.153,.11,.143);for(const dx of [-.054,.054])ell(talk,black,x+dx,1.16,z-.305,.012,.014,.009)}
 const E=(a,b,t)=>{let u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)},mix=(a,b,u)=>a+(b-a)*u;
 function resize(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 let yaw=0,pitch=0,zoom=1,drag=null;const canvas=R.domElement;canvas.style.touchAction='none';canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.009;pitch=Math.max(-.3,Math.min(.6,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]}};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.6,Math.min(2,zoom+e.deltaY*.001))};
@@ -80,8 +82,25 @@ function walk(h,a,b,t,start,end){const u=E(start,end,t),dx=b[0]-a[0],dz=b[1]-a[1
 function face(h,other,t,reach=0){const a=h.g.position,b=other.g.position;pose(h,a.x,a.z,Math.atan2(b.x-a.x,b.z-a.z),0,reach,t)}
 function cam(target,dist,angle,phi,view){if(view==='wide'){dist*=1.35;phi=.68}if(view==='orbit'){angle+=yaw;phi+=pitch;dist*=zoom}C.position.set(target.x+Math.sin(angle)*dist*Math.cos(phi),target.y+Math.sin(phi)*dist,target.z+Math.cos(angle)*dist*Math.cos(phi));C.lookAt(target)}
 function follow(h,d,ang,phi,v){cam(h.g.position.clone().add(V(0,1.02,0)),d,ang,phi,v)}
-window.LingScene={ready:true,get assetsReady(){return lingArtReady},resize,seek(t,view,ch=0){const u=Math.max(0,Math.min(1,t/10));const tt=t;
-if(ch===0||ch===12){show('town');townAI.g.visible=ch===12;walk(townLing,ch===12?[0,4]:[-4,4],ch===12?[11,4]:[3,4],tt,0,10);walk(townAI,[-5,4.8],[2,4.8],tt,0,10);cam(V(0,.2,0),ch===0?mix(34,19,u):mix(17,35,u),mix(.58,.85,u),mix(.55,.85,u),view)}
+
+// The narrator IS the camera. Never render the owner's body, face or nameplate.
+const ownerRigs=[townLing,garageLing,studioLing,ml,mathLing,ll,tl,hl,speaker];
+ownerRigs.forEach(h=>h.g.visible=false);
+function pov(x,y,z,tx,ty,tz,t,view,moving=0){const bob=moving*.012*Math.sin(t*9);C.position.set(x,y+bob,z);C.lookAt(tx,ty+bob*.3,tz);if(view==='orbit'){C.rotateY(Math.max(-.8,Math.min(.8,yaw)));C.rotateX(Math.max(-.35,Math.min(.35,pitch)))}}
+function firstPerson(ch,t,view){
+const u=t/10,e=E(0,10,t),h=1.68;
+if(ch===0){pov(mix(-6,-2,e),h,4,-8,1.1,0,t,view,1)}
+else if(ch===1){pov(mix(3,1.75,E(0,6,t)),h,mix(3,.7,E(0,6,t)),0,.65,-1,t,view,t<6?1:0)}
+else if(ch===3){pov(mix(-2.6,0,E(0,4,t)),h,mix(2.8,1.3,E(0,4,t)),0,1.9,-1.3,t,view,t<4?1:0)}
+else if(ch===4){if(t<3){pov(mix(-3,-2,E(0,1.5,t)),h,mix(1.5,.65,E(0,1.5,t)),-2,1.8,-2.1,t,view,t<1.5?1:0)}else{const k=Math.min(2,Math.floor((t-3)/2.1)),x=-3.5+3.5*k,f=E(3+k*2.1,4+k*2.1,t);pov(mix(k===0?-2:x-3.5,x,f),h,mix(k===0?.3:4,4,f),x,1.55,2.28,t,view,f<1?1:0)}}
+else if(ch===5||ch===9){pov(mix(-2.7,0,E(0,4,t)),h,mix(1.45,.3,E(0,4,t)),0,1.9,-2.1,t,view,t<4?1:0)}
+else if(ch===10){const x=mix(-4,-1.65,E(0,3.2,t)),z=mix(2.2,.3,E(0,3.2,t)),f=E(3,5.3,t);pov(x,h,z,mix(0,ha.g.position.x,f),mix(2.6,1.52,f),mix(-3.2,ha.g.position.z,f),t,view,t<3.2?1:0)}
+else if(ch===11){const x=mix(-3.5,1.5,E(0,2.2,t)),z=-.65;const sweep=Math.sin((t-2)*.53)*1.7;const f=E(2.2,3.4,t);pov(x,h+.4,z,mix(0,sweep,f),1.20,5.3,t,view,t<2.2?1:0)}
+else{pov(mix(0,10,e),h,4,mix(7,15,e),1.1,3.2,t,view,1)}
+}
+
+window.LingScene={ready:true,get assetsReady(){return true},resize,seek(t,view,ch=0){const u=Math.max(0,Math.min(1,t/10));const tt=t;
+if(ch===0||ch===12){show('town');townAI.g.visible=false;walk(townLing,ch===12?[0,4]:[-4,4],ch===12?[11,4]:[3,4],tt,0,10);walk(townAI,[-5,4.8],[2,4.8],tt,0,10);cam(V(0,.2,0),ch===0?mix(34,19,u):mix(17,35,u),mix(.58,.85,u),mix(.55,.85,u),view)}
 else if(ch===1){show('garage');walk(garageLing,[3,3],[1.75,.4],tt,0,5);if(tt>=5){pose(garageLing,1.75,.4,-Math.PI*.7,0,E(5,7,tt),tt)}follow(garageLing,mix(6,4.7,u),.78,.22,view)}
 else if(ch===3){show('studio');walk(studioLing,[-3,2],[0,1.15],tt,0,4);if(tt>=4)pose(studioLing,0,1.15,Math.PI,0,E(4,6,tt)*(1-E(8,10,tt)),tt);item.position.set(0,mix(1.1,2.0,E(5,7,tt)),mix(.95,-1.25,E(5,7,tt)));item.visible=tt<7;oldHome.visible=tt<7;newHome.visible=tt>=7;follow(studioLing,5.3,.85,.30,view)}
 else if(ch===4){show('media');let stage=tt<3?0:Math.min(2,Math.floor((tt-3)/2.1));if(tt<3){walk(ml,[-4,.1],[-2,-.7],tt,0,1.5);if(tt>1.5)pose(ml,-2,-.7,Math.PI,0,E(1.5,2.2,tt),tt)}else{let x=-3.5+stage*3.5,start=3+stage*2.1;walk(ml,[stage===0?-2:x-3.5,.65],[x,3.7],tt,start,start+1.0);if(tt>=start+1)pose(ml,x,3.7,Math.PI,0,E(start+1,start+1.5,tt),tt)}exportFile.position.set(-2,1.36+E(1.5,2.4,tt)*.45,-1.2);exportFile.visible=tt>1.5&&tt<3;terminals.forEach((q,i)=>{const p=E(4.2+i*2.1,5+i*2.1,tt);q.lamp.material=p>.8?neon:black;const g=mediaCopies[i];g.visible=p>0;g.position.set(-3.5+i*3.5,1.45+.7*p,2.5-.5*p)});follow(ml,6.5,.80,.30,view)}
@@ -89,6 +108,6 @@ else if(ch===5||ch===9){show('classroom');const result=ch===9;walk(mathLing,[-3,
 else if(ch===10){show('holo');walk(hl,[-4,2.2],[-1.65,.3],tt,0,3.2);walk(ha,[0,-3.2],[1.65,.3],tt,2,5.3);ha.g.scale.setScalar(.35+.65*E(1.6,4.2,tt));rings.forEach((r,i)=>{r.rotation.y=.25*Math.sin(tt*.7+i);r.rotation.x=.1*Math.cos(tt*.5+i);r.scale.setScalar(1+.08*Math.sin(tt*2+i))});points.forEach((p,i)=>p.scale.setScalar(.65+.35*Math.sin(tt*1.7+i)**2));if(tt>5.3){face(hl,ha,tt,.3);face(ha,hl,tt,.55*E(5.3,6.6,tt))}cam(V(0,1.55,-.5),mix(13,7,E(0,8,tt)),mix(.40,.12,u),.23,view)}
 else if(ch===11){show('talk');walk(speaker,[-4,-.8],[0,-.65],tt,0,2.2);speaker.g.position.y=.4;if(tt>=2.2){pose(speaker,0,-.65,0,0,.35+.28*Math.sin(tt*2),tt);speaker.g.position.y=.4;if(speaker.art)speaker.art.material.rotation=.012*Math.sin(tt*2)}talkCards.forEach((c,i)=>{c.visible=tt>3+i*1.7});cam(V(0,1.9,-2.0),mix(13,7.8,E(0,8,tt)),mix(.30,.07,u),.13,view)}
 else{show('town');townAI.g.visible=true;walk(townLing,[-4,4],[7,4],tt,0,10);walk(townAI,[-5,4.8],[6,4.8],tt,0,10);cam(V(1,.5,3),mix(14,30,u),.75,mix(.32,.8,u),view)}
-R.render(scene,C);
+firstPerson(ch,tt,view);R.render(scene,C);
 }};window.LingScene.seek(0,'film',0);
 })()</script></html>
