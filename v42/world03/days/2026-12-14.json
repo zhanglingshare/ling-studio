@@ -1,0 +1,189 @@
+{
+  "schema": "ling.world.daily.v1",
+  "date": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "coverage": "当日已观察片段；不是全天完整记录",
+  "duration": 30,
+  "nodes": [
+    {
+      "id": "f1",
+      "label": "F1 动作引擎",
+      "type": "tool",
+      "pos": [
+        -9,
+        -5
+      ]
+    },
+    {
+      "id": "portal",
+      "label": "3D 作品门户",
+      "type": "work",
+      "pos": [
+        -3,
+        -6
+      ]
+    },
+    {
+      "id": "flight",
+      "label": "飞行场景",
+      "type": "work",
+      "pos": [
+        7,
+        -5
+      ]
+    },
+    {
+      "id": "motion",
+      "label": "动作调度",
+      "type": "method",
+      "pos": [
+        -8,
+        4
+      ]
+    },
+    {
+      "id": "cinema",
+      "label": "固定电影方案",
+      "type": "hypothesis",
+      "pos": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "world",
+      "label": "动态思维世界",
+      "type": "model",
+      "pos": [
+        8,
+        5
+      ]
+    },
+    {
+      "id": "daily",
+      "label": "每日30秒影片",
+      "type": "idea",
+      "pos": [
+        0,
+        0
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "at": 0,
+      "end": 5,
+      "kind": "create",
+      "target": "f1",
+      "label": "发现可复用的动作引擎",
+      "detail": "F1 三维体验接入工作台；同一运动规律支持交互和逐帧视频。",
+      "basis": "github+source",
+      "sources": [
+        "https://github.com/zhanglingshare/ling-studio/commit/e280faf076ae1049e6ffae618478b33745a70cc3"
+      ],
+      "links": [
+        [
+          "f1",
+          "portal"
+        ]
+      ]
+    },
+    {
+      "id": "e2",
+      "at": 5,
+      "end": 10,
+      "kind": "observe",
+      "target": "flight",
+      "label": "另一个三维场景发生变化",
+      "detail": "数学项目新增三维门户、起飞动画与空中加油演示。",
+      "basis": "github",
+      "sources": [
+        "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548",
+        "https://github.com/zhanglingshare/grade7-math-visualized/commit/01e4034a1897d8ed9c613759298f1e02d65af922"
+      ],
+      "links": [
+        [
+          "portal",
+          "flight"
+        ]
+      ]
+    },
+    {
+      "id": "e3",
+      "at": 10,
+      "end": 15,
+      "kind": "reflect",
+      "target": "cinema",
+      "label": "试做方案被否定",
+      "detail": "三维角色与固定电影版已提交；讨论明确其不能替代动态探索世界。",
+      "basis": "github+discussion",
+      "sources": [
+        "https://github.com/zhanglingshare/ling-studio/commit/51cac5d82890d36b8f29786de149914a9b1a9dd3",
+        "https://github.com/zhanglingshare/ling-studio/commit/f028edc040480783136d9777b29e0c4728f02038"
+      ],
+      "links": [
+        [
+          "motion",
+          "cinema"
+        ]
+      ]
+    },
+    {
+      "id": "e4",
+      "at": 15,
+      "end": 21,
+      "kind": "connect",
+      "target": "motion",
+      "label": "提取动作逻辑，而非赛车主题",
+      "detail": "抵达、停留、操作、对象联动与离开可作为思维事件的通用动作。跨项目复用仍需检验。",
+      "basis": "discussion+inference",
+      "sources": [
+        "https://github.com/zhanglingshare/ling-studio/commit/e280faf076ae1049e6ffae618478b33745a70cc3"
+      ],
+      "links": [
+        [
+          "f1",
+          "motion"
+        ],
+        [
+          "flight",
+          "motion"
+        ],
+        [
+          "motion",
+          "world"
+        ]
+      ]
+    },
+    {
+      "id": "e5",
+      "at": 21,
+      "end": 27,
+      "kind": "create",
+      "target": "daily",
+      "label": "确定每日30秒回放方向",
+      "detail": "真实事件驱动世界；小比例3D人物负责行动；每日自动编排并导出视频，后台尚待实现。",
+      "basis": "discussion",
+      "sources": [],
+      "links": [
+        [
+          "world",
+          "daily"
+        ]
+      ]
+    },
+    {
+      "id": "e6",
+      "at": 27,
+      "end": 30,
+      "kind": "review",
+      "target": "world",
+      "label": "留下新方向与待验证任务",
+      "detail": "保留可复用动作机制，搁置固定电影方案。事件自动采集与夜间渲染尚未验证。",
+      "basis": "discussion",
+      "sources": [],
+      "links": []
+    }
+  ]
+}
