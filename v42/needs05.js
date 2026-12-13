@@ -3,7 +3,7 @@
    ling-studio v42 · stage edition
    入口：window.mountNeeds05(rootEl)
    数据：./data/needs05.json（每日快照）
-   口令：zl888888（仅本地校验，SHA-256）
+   刷新：需人工复核后更新，不再内置口令
    ============================================================ */
 (function () {
   'use strict';

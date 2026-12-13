@@ -1,7 +1,7 @@
 {
  "date": "2026-12-13",
  "generated_at": "2026-12-13T01:04+08:00",
- "build": "v2 · 今日重采 + 人工归因复核（实心需求逐条核原话）",
+ "build": "v3 · 判定层校准（来源分层 / 支付未知 / 撤销无据推翻）",
  "window": "近 10 天",
  "corpus": {
   "raw": 165,
@@ -9,20 +9,27 @@
   "review": 120,
   "comment": 31,
   "question": 4,
-  "issue": 10
+  "issue": 10,
+  "note": "review 指应用商店产品评论；120 条是否全部来自 App Store 未逐条核验"
  },
  "kpi": {
   "new_needs": 12,
   "structural": 3,
   "reactivated": 8,
-  "overturned": 2,
-  "to_interview": 3
+  "overturned": 0,
+  "unverified": 2,
+  "pending": 12,
+  "to_interview": 3,
+  "dual_source": 0
  },
  "honesty": {
-  "assumptions": 9,
+  "assumptions": 14,
   "verified": 0,
-  "overturned": 2,
-  "days_since_verified": null
+  "overturned": 0,
+  "unverified": 2,
+  "pending": 12,
+  "days_since_verified": null,
+  "sample_bias": "165 条语料中 120 条（72.7%）为应用商店评论；14 条需求中 10 条来自两个产品评论页"
  },
  "axes": [
   {
@@ -56,7 +63,7 @@
    "id": "N-01",
    "name": "AI 被硬塞进来的失控感",
    "axis": "block",
-   "stage": "evidence",
+   "stage": "hypothesis",
    "size": 88,
    "trend": "up",
    "who": "长期使用一款主力工具的老用户（5 年以上、付费、把工作流安放在里面）",
@@ -77,7 +84,7 @@
    ],
    "kill": "若同类产品上线「一键关闭 AI / 回到旧版」后差评率不降，则此需求不成立",
    "confidence": "中高",
-   "indep": 3,
+   "indep": 1,
    "first": "3 天前",
    "assets": [
     {
@@ -117,13 +124,28 @@
     "你最近一次因为它自动改了东西而重新做一遍，是什么时候？",
     "如果明天可以一键回到「没有任何 AI」的版本，你会点吗？会为它多付钱吗？",
     "你身边不用 AI 功能的同事，是怎么绕过这些按钮的？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:1232780281"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 3 条，落在 1 个产品评论页（itunes:1232780281）"
+   }
   },
   {
    "id": "N-02",
    "name": "老设备用户被版本抛弃",
    "axis": "lose",
-   "stage": "evidence",
+   "stage": "hypothesis",
    "size": 74,
    "trend": "flat",
    "who": "用旧 iPad / 旧手机承载多年笔记与家庭资料的普通用户，不是极客",
@@ -144,7 +166,7 @@
    ],
    "kill": "若提供「离线导出 + 只读查看」后老设备用户并不付费，则需求应缩为免费的数据尊严",
    "confidence": "中",
-   "indep": 3,
+   "indep": 1,
    "first": "6 天前",
    "assets": [
     {
@@ -184,13 +206,28 @@
     "那台旧 iPad 上现在最舍不得丢的是什么？",
     "你为它付过多少钱？如果只能选「导出」或「继续用」，你选哪个？",
     "你会为家里长辈的设备单独买一份「不会再变」的软件吗？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:1232780281"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 3 条，落在 1 个产品评论页（itunes:1232780281）"
+   }
   },
   {
    "id": "N-03",
    "name": "学习激励异化成惩罚",
    "axis": "block",
-   "stage": "evidence",
+   "stage": "hypothesis",
    "size": 81,
    "trend": "up",
    "who": "陪孩子用学习 App 的家长，以及被 streak 绑住的重度学习者",
@@ -211,7 +248,7 @@
    ],
    "kill": "若关掉惩罚机制后 7 日留存下降超过 15%，说明惩罚仍是商业最优，只能做「减法产品」而不是改良现有产品",
    "confidence": "中",
-   "indep": 3,
+   "indep": 1,
    "first": "2 天前",
    "assets": [
     {
@@ -252,7 +289,22 @@
     "孩子上次因为打卡断了哭，是什么情形？你当时怎么处理？",
     "如果有一个「不打卡、只记录理解」的版本，你会换吗？愿意付多少？",
     "你更在意成绩，还是在意他愿意自己坐下来学？这两件事冲突时你选哪个？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:570060128"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "claimed",
+    "depth_basis": "原话「I already pay for the subscription」——自述已在订阅",
+    "verdict": "待验证",
+    "basis": "证据 3 条，落在 1 个产品评论页（itunes:570060128）"
+   }
   },
   {
    "id": "N-04",
@@ -298,7 +350,22 @@
    "interview": [
     "你现在付着几个订阅？能立刻说出每个包含什么吗？",
     "上次涨价/改条款时你做了什么？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:1232780281"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "claimed",
+    "depth_basis": "原话「I purchased a yearly Notion Plus subscription for $119.99」——自述已购年费",
+    "verdict": "待验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（itunes:1232780281）"
+   }
   },
   {
    "id": "N-05",
@@ -348,7 +415,22 @@
    "interview": [
     "如果不写代码，你会怎么介绍自己？",
     "你最近一次因为 AI 感到被威胁，具体发生了什么？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "hn"
+    ],
+    "page_ids": [
+     "hn:50850255"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（hn:50850255）"
+   }
   },
   {
    "id": "N-06",
@@ -398,7 +480,22 @@
    "interview": [
     "你上个月为工具花了多少钱？能列出来吗？",
     "哪个工具你其实早想停用，但不敢停？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "hn"
+    ],
+    "page_ids": [
+     "hn:50800000"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（hn:50800000）"
+   }
   },
   {
    "id": "N-07",
@@ -444,7 +541,22 @@
    "interview": [
     "上次交付因为 AI 不稳定返工了多久？",
     "你愿意为「同结果可复现」多付多少？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:6448311069"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（itunes:6448311069）"
+   }
   },
   {
    "id": "N-08",
@@ -494,7 +606,22 @@
    "interview": [
     "你会让孩子单独用 AI 吗？什么情况下你不放心？",
     "如果它坚持不直接给答案，你能接受吗？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:570060128"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（itunes:570060128）"
+   }
   },
   {
    "id": "N-09",
@@ -544,7 +671,22 @@
    "interview": [
     "你父母手机上现在有哪些订阅？你知道吗？",
     "上次他们被骗/误付费是什么时候？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:1232780281"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（itunes:1232780281）"
+   }
   },
   {
    "id": "N-10",
@@ -590,7 +732,22 @@
    "interview": [
     "你上一次播放腰斩，自己给出的解释是什么？",
     "如果有人告诉你原因，你愿意付多少？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:570060128"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（itunes:570060128）"
+   }
   },
   {
    "id": "N-11",
@@ -640,7 +797,22 @@
    "interview": [
     "上次因为一份报告改变决定，是什么事？",
     "你需要看到什么才敢签字？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "internal"
+    ],
+    "page_ids": [
+     "internal"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（internal）"
+   }
   },
   {
    "id": "N-12",
@@ -686,13 +858,28 @@
    "interview": [
     "上次找客服是为了什么？最后解决了吗？",
     "如果有个「替你投诉」的服务，你会用吗？"
-   ]
+   ],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:1232780281"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "待验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（itunes:1232780281）"
+   }
   },
   {
    "id": "X-01",
    "name": "把 AI 塞进每个角落能提升留存",
    "axis": "block",
-   "stage": "overturned",
+   "stage": "unverified",
    "size": 46,
    "trend": "down",
    "who": "（原假设：所有用户都想要更多 AI）",
@@ -710,7 +897,7 @@
     "证据：主力用户因 AI 侵入而给出 1 星并考虑离开",
     "厂商留存数据未公开，无法证明有效"
    ],
-   "kill": "已被推翻：至少对长期付费的老用户，AI 侵入是负资产",
+   "kill": "未验证：现有证据不足以支持或否定，需留存数据或厂商口径",
    "confidence": "已推翻",
    "indep": 1,
    "first": "3 天前",
@@ -723,13 +910,28 @@
      "date": "2026-12"
     }
    ],
-   "interview": []
+   "interview": [],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:1232780281"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "未验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（itunes:1232780281）"
+   }
   },
   {
    "id": "X-02",
    "name": "老设备用户不值得服务",
    "axis": "lose",
-   "stage": "overturned",
+   "stage": "unverified",
    "size": 44,
    "trend": "down",
    "who": "（原假设：低 ARPU，可以放弃）",
@@ -747,7 +949,7 @@
     "证据：这些用户恰恰是家庭里的付费决策者",
     "他们不吵，但会一次性流失并劝退全家"
    ],
-   "kill": "已被推翻：放弃老设备省下的成本，可能小于口碑与家庭付费的损失",
+   "kill": "未验证：现有证据不足以支持或否定，需留存数据或厂商口径",
    "confidence": "已推翻",
    "indep": 1,
    "first": "6 天前",
@@ -760,7 +962,22 @@
      "date": "2026-12"
     }
    ],
-   "interview": []
+   "interview": [],
+   "judge": {
+    "platforms": [
+     "appstore"
+    ],
+    "page_ids": [
+     "itunes:1232780281"
+    ],
+    "page_count": 1,
+    "individuals": "unknown",
+    "individuals_note": "现有语料无发布者标识，同一人多条评论无法归并",
+    "depth": "unknown",
+    "depth_basis": "语料中无支付行为证据",
+    "verdict": "未验证",
+    "basis": "证据 1 条，落在 1 个产品评论页（itunes:1232780281）"
+   }
   }
  ],
  "links": [
@@ -848,15 +1065,76 @@
    "id": "counter",
    "n": "反方",
    "in": "每个需求簇",
-   "out": "40 条质疑 · 2 条推翻",
-   "meta": "每条必须有淘汰条件"
+   "out": "40 条质疑 · 0 条推翻 · 2 条未验证",
+   "meta": "撤销无证据支撑的「已推翻」"
   },
   {
    "id": "value",
    "n": "付费与综合",
    "in": "候选 + 反方",
-   "out": "14 颗星（3 实心 / 9 假设 / 2 已消散）",
-   "meta": "本版人工归因"
+   "out": "14 条（0 通过双源 / 12 待验证 / 2 未验证）",
+   "meta": "判定层校准后重算"
+  }
+ ],
+ "judge_rules": {
+  "version": "1.0",
+  "calibrated_at": "2026-12-13",
+  "source_layers": [
+   "平台",
+   "产品评论页",
+   "独立个体"
+  ],
+  "individuals": "unknown",
+  "individuals_note": "现有语料没有发布者标识，独立个体数不可判定，不做推测",
+  "depth_scale": [
+   "unknown",
+   "claimed",
+   "verified"
+  ],
+  "depth_note": "缺支付证据一律记为 unknown，不默认用户没有付费",
+  "verdict_scale": [
+   "通过双源",
+   "待验证",
+   "未验证"
+  ],
+  "rating": "本版不做强中弱评级：尚无明确、可复核的优先级规则",
+  "dual_source_rule": "至少两个不同产品评论页（不同 itunes id / 不同帖子）"
+ },
+ "audits": [
+  {
+   "n": 1,
+   "stage": "组织机制",
+   "claim": "05 页需要增加六个智能体与认知碰撞机制",
+   "fix": "遗漏了输入数据是否可靠；在数据不成立时增加角色只会放大错误",
+   "by": "外部审查 · 2026-12-12"
+  },
+  {
+   "n": 2,
+   "stage": "现状诊断",
+   "claim": "应该推倒重来，重建 05 页",
+   "fix": "现有页面已具备四段结构与可视化，问题不在框架，在数据",
+   "by": "外部审查 · 2026-12-13"
+  },
+  {
+   "n": 3,
+   "stage": "数据输入",
+   "claim": "仅靠联网搜索与科技网站即可覆盖人类需求",
+   "fix": "采样语言与人群都存在偏差：应先用人类语言找问题，再判断 AI 是否介入",
+   "by": "外部审查 · 2026-12-13"
+  },
+  {
+   "n": 4,
+   "stage": "判定机制",
+   "claim": "先扩大采集规模，再谈判定规则",
+   "fix": "顺序反了：尺子不准时，采得越多，错得越多",
+   "by": "审查回应 · 2026-12-13"
+  },
+  {
+   "n": 5,
+   "stage": "独立性判定本身",
+   "claim": "三份 AI 审查报告可以算三个独立来源",
+   "fix": "同一观察者、同一批输入、存在观点传递；按本页规则只能算 1 个个体。审查者在这一步判错了，与本页把同一产品三条评论算成三源是同一个错",
+   "by": "本页自查 · 2026-12-13"
   }
  ]
 }

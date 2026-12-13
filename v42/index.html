@@ -122,28 +122,84 @@ body>header{position:sticky;top:0;z-index:90;align-items:center;gap:16px;padding
     </div>
     <div class="h-stats" id="inspKpis"></div>
   </header>
-  <div class="h-seam" aria-hidden="true"></div>
+    <div class="h-seam" aria-hidden="true"></div>
 
   <div class="insp-flow" aria-label="抵达人类五步链">
     <div class="flow-track" id="flowTrack"></div>
   </div>
 
-  <div class="insp-gallery" id="inspGallery" aria-live="polite"></div>
-
-  <div class="insp-livebar" id="inspLiveBar" hidden>
-    <span class="lb-dot"></span><span id="inspLiveMeta"></span><span class="lb-sp"></span>
-    <button type="button" class="lb-btn" id="inspAll">看全部</button>
-    <button type="button" class="lb-btn ghost" id="inspBackPool">回到今日三条</button>
-  </div>
-
-  <section class="intel-cycle" aria-label="信号来源">
-    <header class="ic-head">
-      <div class="ic-crumb">SIGNAL ORIGIN · 这几天，人在痛什么</div>
-      <h3>信号从哪来 · 谁在讨论</h3>
-      <div class="ic-tags" id="icTags"></div>
+  <!-- 01 交叉印证 -->
+  <section class="sec04" id="sec01" aria-label="交叉印证">
+    <header class="s4-h">
+      <div class="s4-t"><b>01</b><span>交叉印证</span><i>同一根需求轴上，几个互不相干的来源都在说</i></div>
+      <div class="s4-en">NEED × SOURCE</div>
     </header>
-    <div class="ic-matrix" id="icMatrix" aria-label="信号来源分布"></div>
+    <div class="s4-body s4-two">
+      <div class="card4">
+        <div class="c4-h"><span class="c4-k">需求 × 信源 · 格子 = 证据条数</span><span class="c4-u">INDEP / SIZE</span></div>
+        <div id="mxMatrix" class="mxm"></div>
+        <p class="c4-note" id="mxMatrixNote"></p>
+      </div>
+      <div class="card4">
+        <div class="c4-h"><span class="c4-k">独立来源数 · 立得住才叫需求</span><span class="c4-u">STANDING</span></div>
+        <div id="mxStanding" class="standing"></div>
+        <div class="c4-verdict" id="mxVerdict"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 灵感到判定 -->
+  <section class="sec04" id="sec02" aria-label="灵感到判定">
+    <header class="s4-h">
+      <div class="s4-t"><b>02</b><span>灵感到判定</span><i>每条灵感都要过四关：假设、反方、下一步、推翻条件</i></div>
+      <div class="s4-en">VERDICT</div>
+    </header>
+    <div class="insp-gallery" id="inspGallery" aria-live="polite"></div>
+    <div class="insp-livebar" id="inspLiveBar" hidden>
+      <span class="lb-dot"></span><span id="inspLiveMeta"></span><span class="lb-sp"></span>
+      <button type="button" class="lb-btn" id="inspAll">看全部</button>
+      <button type="button" class="lb-btn ghost" id="inspBackPool">回到今日三条</button>
+    </div>
+  </section>
+
+  <!-- 03 原始信号 -->
+  <section class="sec04" id="sec03" aria-label="原始信号">
+    <header class="s4-h">
+      <div class="s4-t"><b>03</b><span>原始信号</span><i>16 条一手讨论，一条没改；谁在吵、吵多凶，全摊开</i></div>
+      <div class="s4-en">RAW · UNEDITED</div>
+    </header>
+    <div class="s4-body s4-two rev">
+      <div class="card4">
+        <div class="c4-h"><span class="c4-k">信号构成 · 环 = 占比</span><span class="c4-u" id="icTags"></span></div>
+        <div class="vd-donut"><svg viewBox="0 0 180 180" id="vdDonut" aria-hidden="true"></svg>
+          <div class="vd-legend" id="vdLegend"></div></div>
+        <div class="ic-matrix" id="icMatrix" aria-label="信号来源分布"></div>
+      </div>
+      <div class="card4">
+        <div class="c4-h"><span class="c4-k">讨论热度 · 对数轴</span><span class="c4-u">PULSE</span></div>
+        <div class="vd-curve-wrap"><svg viewBox="0 0 640 210" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="vdAg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FF8A2A" stop-opacity=".42"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/>
+          </linearGradient></defs>
+          <g class="vd-grid"></g><path class="area"/><path class="line"/><g class="vd-dots"></g><g class="vd-nums"></g>
+        </svg><div class="vd-tip" id="vdTip"></div></div>
+        <div class="c4-h" style="margin-top:14px"><span class="c4-k">原话 · 一字未改</span><span class="c4-u" id="mxRawCount"></span></div>
+        <div id="mxRaw" class="raw-grid"></div>
+      </div>
+    </div>
     <div class="ic-stream" id="icStream" aria-label="实时信号流"></div>
+  </section>
+
+  <!-- 04 我们不知道的 -->
+  <section class="sec04" id="sec04" aria-label="盲区">
+    <header class="s4-h">
+      <div class="s4-t"><b>04</b><span>我们不知道的</span><i>三件我们信了、但还拿不出证据的事</i></div>
+      <div class="s4-en">BLIND SPOTS</div>
+    </header>
+    <div class="s4-body">
+      <div id="mxBlind" class="blind-grid"></div>
+      <div class="conv" id="mxFunnel"></div>
+    </div>
   </section>
 </div>
 
@@ -357,7 +413,7 @@ const titles={5:['拆开一个作品，留下真正有价值的机制。','吸�
 function layout(n,html){let id=N[n][0],el=E(id);el.innerHTML=`<div class="scene-head"><div><div class="scene-kicker">${pad(n)} / ${titles[n][1]}</div><h2>${N[n][1]}</h2><p>${titles[n][0]}</p></div><div class="scene-num" aria-hidden="true">${pad(n)}</div></div>${html}<div class="toast35" aria-live="polite"></div><div class="foot"><a href="#${N[n-1][0]}">‹ ${N[n-1][1]}</a><span>${DEMO?'演练库 · 所有模拟成果不代表现实':'真实记录库 · 仅保存用户录入'}</span>${n<17?`<a href="#${N[n+1][0]}">${N[n+1][1]} ›</a>`:`<a href="#home">回到个人能力画像 ›</a>`}</div>`;}
 function asset(w,layer){let id=w.id+'-'+layer,old=S.assets.find(x=>x.id===id);if(!old){S.assets.push({id,work:w.id,name:w.layers[layer][1],method:w.method,detail:w.layers[layer][2],date:today(),status:'候选'});save()}return id}
 
-function render5(){var _d=E('decompose');if(!_d)return;_d.style.cssText='margin:0;padding:0;border:0';var _top=Math.max(0,_d.getBoundingClientRect().top);var _h=Math.max(620,Math.round(innerHeight-_top-2));_d.innerHTML='<iframe src="./needs05.html?t=20261213" class="p05frame" title="05 人类需求与机会场" style="display:block;width:100%;height:'+_h+'px;border:0;background:#070C18"></iframe>';}
+function render5(){var _d=E('decompose');if(!_d)return;_d.style.cssText='margin:0;padding:0;border:0';var _top=Math.max(0,_d.getBoundingClientRect().top);var _h=Math.max(620,Math.round(innerHeight-_top-2));_d.innerHTML='<iframe src="./needs05.html?t=20261213c" class="p05frame" title="05 人类需求与机会场" style="display:block;width:100%;height:'+_h+'px;border:0;background:#070C18"></iframe>';}
 function render6(){let a=D.works[ui.f1],b=D.works[ui.f2],same=a.id===b.id,assetA=S.assets.find(x=>x.work===a.id),assetB=S.assets.find(x=>x.work===b.id),proposal=same?'请选两个不同的作品':a.method+' × '+b.method;let body=floor(370)+`<path d="M100 280Q280 190 410 230T900 200" fill="none" stroke="#a58ad1" stroke-width="12" opacity=".14"/>`+line(250,205,430,205,ui.fstep>=1)+line(750,205,570,205,ui.fstep>=1)+node(180,205,75,a.method,'来源 '+a.tag,true)+node(820,205,75,b.method,'来源 '+b.tag,true)+`<g class="rise"><path d="M500 110l100 95-100 95-100-95Z" fill="url(#v35m)" stroke="${G}" stroke-width="2"/><path d="M500 126l84 79-84 79-84-79Z" fill="none" stroke="#b5a0d7"/>${text(500,199,ui.fstep===0?'待连接':ui.fstep===1?'机制碰撞':'新方案',23,G,'middle',850)}${text(500,225,ui.fstep===0?'选定两个来源':ui.fstep===1?'重组不是拼贴':'尚未验证',14,W)}</g>`+text(500,52,'两种机制 · 一个新的可检验假设',20,G,'middle',750);if(ui.fstep===2)body+=line(500,300,500,355)+box(365,345,270,55,'小规模试验','保留原有边界',true);layout(6,`<div class="map-controls"><label>来源 A ${select('f135',D.works.map(w=>w.name),ui.f1)}</label><label>来源 B ${select('f235',D.works.map(w=>w.name),ui.f2)}</label></div>`+arena(stage('跨界融合实验','方法来源保持可追溯',visual6(a,b),`<div class="control">${['选定来源','机制碰撞','试验方案'].map((s,i)=>btn(s,'fstep',i,i===ui.fstep)).join('')}</div>`,'动效展示候选连接，不代表已研发或验证。'),side('候选组合',proposal,same?'同一作品不能构成跨作品融合。':`将${a.method}的有效机制与${b.method}结合，先形成一个小型交互实验。`,[['来源 A',assetA?.name||a.layers[2][1]+'（尚未抽取）'],['来源 B',assetB?.name||b.layers[2][1]+'（尚未抽取）'],['验收','分别保留原有机制；用一个真实任务比较新旧方案。']],same?'':btn('保存融合方案','saveMix','',false,true)+btn('进入创造工场','toCreate')))+after(plate('已保存的融合方案',S.mix.length?S.mix.map(m=>`<div class="assetline"><b>${esc(m.name)}</b>${btn('用于创造','useMix',m.id)}</div>`).join(''):'<p>尚无保存方案。</p>'),plate('跨界纪律','<p>先解释为什么适用，再验证是否真的有效。不用两个领域的名字拼出伪创新。</p>'))+audit('融合要有明确问题、原始方法和试验条件；未做试验的组合只能是候选。'));}
 function render7(){let K=D.knowledge,k=K[ui.k],body=floor(390)+`<ellipse cx="500" cy="230" rx="350" ry="150" fill="none" stroke="#7e659d" stroke-dasharray="3 9"/>`;K.forEach((a,i)=>{let th=-Math.PI/2+i*2*Math.PI/K.length,x=500+350*Math.cos(th),y=230+151*Math.sin(th);body+=line(500,230,x,y,i===ui.k)+node(x,y,48,a[0],a[1].slice(0,8),i===ui.k,'k',i)});body+=node(500,230,86,'个人认知','连接与修正',true);layout(7,rail(K.map(x=>x[0]),'k',ui.k)+arena(stage('知识关联矩阵','查看知识与实际作品的连接',visual7(K),'','关系为当前整理的知识线索，不是因果证明。'),side('知识节点',k[0],k[3],[['方法',k[1]],['关联作品',work(k[2]).name],['继续完善','补充具体书籍、课程、讨论和反例，避免只记领域名称。']],btn('打开关联作品拆解','openWork',k[2],false,true)+btn('查看内容地图','go',8)))+after(plate('认知修正案例','<p>从外部观察转向优先观察自身作品；从单页展示转向共享资产；从按页顺序推进转向用模板反向检查创造。</p>'),plate('新知识记录',`<div class="edit"><textarea id="know35" placeholder="记下一个新发现或被推翻的判断"></textarea>${btn('保存认知记录','saveKnowledge')}</div><div class="list-scroll">${S.feedback.filter(f=>f.type==='knowledge').map(f=>`<div class="record">${esc(f.text)}<small> · ${esc(f.date)}</small></div>`).join('')}</div>`))+audit('知识关联不能代替检验。记录哪些判断曾被推翻，比只收集赞同的观点更重要。'));}
 const angles=['真实经历与故事','解释背后机制','常见误区与反例','可操作方法'];const forms=['深度口播','公众号文章','交互课件','模拟器','软件原型'];function chosen(){let p=D.pillars[ui.p],t=p[1][ui.t];return {pillar:p[0],topic:t[0],idea:t[ui.i+1],angle:angles[ui.a]}}
@@ -2117,6 +2173,25 @@ function genCover(it,idx){
   ${bars}
 </svg>`;
 }
+const JUDGE=[
+ {doubt:'认证权被撤是监管事件，不是市场信号。ABA 大概率上诉，一旦恢复认证，这条痛就一次性消解，用户不会长期为「路径风险」付费。',
+  next:'问 15 位正在择校的法学生：如果明年 ABA 恢复认证，你还会用这个工具吗？',
+  kill:'若 6 个月内 ABA 恢复认证权、且没有替代认证体系出现，需求不成立。'},
+ {doubt:'AoC 规模减半可能只是 2025 年题目质量或档期问题，未必是 AI 冲击；「必须亲手解」也可能是小众情怀，撑不起一个产品。',
+  next:'问 20 位刷题者：上一次因为「AI 也能解」而放弃练习，是什么时候？',
+  kill:'若 2026 年 AoC 参与规模回升、且刷题者 AI 使用率不变，则「练习被 AI 掏空」不成立。'},
+ {doubt:'两个 Show HN 都是极客自用项目。能上 HN 恰恰说明受众是开发者，不是「普通用户」——人群判定可能是错的。',
+  next:'发布一页复现教程，统计复现者里非开发者的占比。',
+  kill:'若复现者中非开发者不足 2 成，人群判定错误，应改写成「极客自用」并放弃消费级叙事。'}
+];
+function judged(it,idx){
+  const j=JUDGE[idx]||JUDGE[0];
+  return `<div class="jd">
+    <div class="jd-row doubt"><b>反方质疑</b><p>${esc(j.doubt)}</p></div>
+    <div class="jd-row"><b>下一步问</b><p>${esc(j.next)}</p></div>
+    <div class="jd-row kill"><b>推翻条件</b><p>${esc(j.kill)}</p></div>
+  </div>`;
+}
 function cardHTML(it,idx){
   const srcs=it.sources||[];
   const gd=g=>({A:'#34C759',B:'#5856D6',C:'#FF9500'}[g]||'#868D99');
@@ -2135,8 +2210,9 @@ function cardHTML(it,idx){
     ${scoreBars(it)}
     <div class="ic-srcs">${src(srcs[0],'信号 1')}${src(srcs[1],'信号 2')}</div>
     <div class="ic-foot">
-      <div class="ic-watch"><b>可验证</b>${esc(it.test||'—')}</div>
+      <div class="ic-watch"><b>可验证假设</b>${esc(it.test||'—')}</div>
     </div>
+    ${judged(it,idx)}
   </article>`;
 }
 function viewList(){
@@ -2682,7 +2758,292 @@ setTimeout(fixAnchor,140);
 setStatus();
 loadDaily();
 })();
-</script></body></html><link rel="stylesheet" href="./needs05.css"><script src="./needs05.js"></script><style id="explore-visibility-fix-20261212">
+</script>
+<style id="sec04-style">
+/* ===== 05 同构：编号分区 ===== */
+.sec04{margin:30px 40px 0;position:relative}
+.s4-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 0 12px;border-bottom:1px solid rgba(120,160,255,.16)}
+.s4-t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
+.s4-t b{font-size:13px;font-weight:900;letter-spacing:.1em;color:#FF9A3D;font-variant-numeric:tabular-nums}
+.s4-t span{font-size:15.5px;font-weight:900;letter-spacing:.06em;color:#EDF3FF}
+.s4-t i{font-style:normal;font-size:11.5px;color:#7E93B8;letter-spacing:.02em}
+.s4-en{font-size:9.5px;letter-spacing:.26em;color:#5C6C8C;font-weight:800;white-space:nowrap}
+.s4-body{margin-top:16px}
+.s4-two{display:grid;grid-template-columns:1.06fr .94fr;gap:18px}
+.s4-two.rev{grid-template-columns:.86fr 1.14fr}
+
+.card4{position:relative;padding:18px 20px 18px;border-radius:16px;overflow:hidden;
+  background:var(--glass);border:1px solid var(--line);
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card4::before{content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(124,214,255,.5),transparent);opacity:.75}
+.c4-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:13px}
+.c4-k{font-size:10.5px;letter-spacing:.12em;color:#7FB2FF;font-weight:900}
+.c4-u{font-size:9px;letter-spacing:.2em;color:#57658A;font-weight:800;display:flex;gap:6px;flex-wrap:wrap}
+.c4-u span{color:#8FC9FF;background:rgba(63,169,255,.1);border:1px solid rgba(63,169,255,.26);
+  padding:2px 7px;border-radius:6px;letter-spacing:.04em;font-size:9.5px}
+.c4-note{margin:12px 0 0;font-size:11px;line-height:1.65;color:#8FA6C8}
+.c4-note b{color:#FFB469;font-weight:900}
+
+/* 矩阵 */
+.mxm{display:flex;flex-direction:column;gap:1px}
+.mxm-row{display:grid;grid-template-columns:78px repeat(5,minmax(0,1fr)) 54px;gap:6px;align-items:center;padding:6px 0}
+.mxm-row.hd{padding:0 0 7px;border-bottom:1px solid rgba(120,160,255,.14)}
+.mxm-row.hd span{font-size:9px;letter-spacing:.1em;color:#6B7794;font-weight:800;text-align:center}
+.mxm-row.hd span:first-child{text-align:left}
+.mxm-row.hd span:last-child{text-align:right}
+.mxm-name{font-size:11.5px;font-weight:800;color:#C9D6F0;display:flex;align-items:center;gap:6px}
+.mxm-name i{width:7px;height:7px;border-radius:2px;flex:0 0 auto;box-shadow:0 0 10px currentColor}
+.mxm-cell{height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:900;
+  color:#EAF2FF;background:rgba(120,160,255,.06);border:1px solid rgba(120,160,255,.1);
+  font-variant-numeric:tabular-nums;transition:background .25s,border-color .25s,translate .25s}
+.mxm-cell.has{background:linear-gradient(150deg,rgba(63,169,255,.42),rgba(63,169,255,.16));
+  border-color:rgba(124,214,255,.5);box-shadow:0 6px 18px -8px rgba(63,169,255,.7)}
+.mxm-cell.z{color:#39425C}
+.mxm-cell:hover{translate:0 -2px}
+.mxm-ind{font-size:13px;font-weight:900;text-align:right;color:#FFB469;font-variant-numeric:tabular-nums}
+.mxm-ind.warn{color:#FF7A6A}
+
+/* 独立来源判定 */
+.standing{display:flex;flex-direction:column;gap:13px}
+.st-row{display:flex;flex-direction:column;gap:6px}
+.st-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.st-top b{font-size:11.5px;font-weight:800;color:#C9D6F0}
+.st-top em{font-style:normal;font-size:10px;color:#7E93B8}
+.st-pips{display:flex;gap:5px}
+.st-pips i{width:100%;height:7px;border-radius:3px;background:rgba(120,160,255,.12);position:relative;overflow:hidden}
+.st-pips i.on::after{content:"";position:absolute;inset:0;border-radius:3px;
+  background:linear-gradient(90deg,#3FA9FF,#7C8CFF);box-shadow:0 0 12px rgba(63,169,255,.8)}
+.st-pips i.onlow::after{content:"";position:absolute;inset:0;border-radius:3px;
+  background:linear-gradient(90deg,#FF7A6A,#FFB469);box-shadow:0 0 12px rgba(255,122,106,.7)}
+.c4-verdict{margin-top:14px;padding:11px 13px;border-radius:11px;font-size:11.5px;line-height:1.6;
+  color:#FFD9C2;background:rgba(255,122,26,.08);border:1px solid rgba(255,122,26,.32)}
+.c4-verdict b{color:#FF9A3D;font-weight:900}
+
+/* 灵感卡（判定版） */
+.insp-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0 0}
+.jd{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.jd-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:9px;align-items:start;
+  padding:9px 11px;border-radius:10px;background:rgba(8,13,26,.5);border:1px solid rgba(120,160,255,.12)}
+.jd-row>b{font-size:9.5px;font-weight:900;letter-spacing:.06em;color:#7FB2FF;padding-top:2px}
+.jd-row>p{margin:0;font-size:11px;line-height:1.58;color:#C2D0EA}
+.jd-row.doubt{background:rgba(255,122,26,.06);border-color:rgba(255,122,26,.26)}
+.jd-row.doubt>b{color:#FF9A3D}
+.jd-row.kill{background:rgba(255,90,90,.06);border-color:rgba(255,90,90,.24)}
+.jd-row.kill>b{color:#FF7A6A}
+
+/* 原始信号 */
+.raw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:4px}
+.raw-c{padding:10px 12px;border-radius:10px;background:rgba(8,13,26,.55);border:1px solid rgba(120,160,255,.12);
+  transition:border-color .25s,background .25s,translate .25s}
+.raw-c:hover{border-color:rgba(255,138,42,.45);background:rgba(255,138,42,.06);translate:0 -2px}
+.raw-c .rw{font-size:9px;letter-spacing:.1em;color:#6B7794;font-weight:800;display:flex;gap:6px;align-items:center}
+.raw-c .rw i{width:5px;height:5px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.raw-c p{margin:5px 0 0;font-size:11.5px;line-height:1.5;color:#D5E0F5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.raw-c u{display:block;margin-top:5px;font-size:9.5px;color:#FFB469;text-decoration:none;font-weight:800}
+
+/* 盲区 */
+.blind-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bl-c{position:relative;padding:18px 20px;border-radius:16px;
+  background:linear-gradient(165deg,rgba(26,20,14,.85),rgba(10,16,32,.9));
+  border:1px solid rgba(255,122,26,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.bl-c::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,#FF7A1A,transparent);opacity:.6;border-radius:16px 16px 0 0}
+.bl-c .bk{font-size:9.5px;letter-spacing:.18em;color:#FF9A3D;font-weight:900}
+.bl-c h4{margin:8px 0 7px;font-size:14px;font-weight:900;color:#F3F7FF;line-height:1.45}
+.bl-c p{margin:0;font-size:11px;line-height:1.62;color:#9AA7C7}
+.bl-m{margin-top:11px;display:flex;gap:8px;align-items:center;font-size:9.5px;color:#7E93B8}
+.bl-m b{font-size:10px;color:#FFB469;font-weight:900;font-variant-numeric:tabular-nums}
+
+/* 收敛漏斗 */
+.conv{margin-top:18px;padding:20px 22px;border-radius:16px;background:var(--glass);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.conv-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.conv-h b{font-size:10.5px;letter-spacing:.16em;color:#7FB2FF;font-weight:900}
+.conv-h span{font-size:9.5px;letter-spacing:.2em;color:#57658A;font-weight:800}
+.conv-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.cv-step{position:relative;padding:0 12px;display:flex;flex-direction:column;gap:4px}
+.cv-step+.cv-step::before{content:"";position:absolute;left:0;top:12px;bottom:22px;width:1px;background:rgba(120,160,255,.16)}
+.cv-bar{height:5px;border-radius:3px;background:rgba(120,160,255,.12);overflow:hidden;margin-bottom:3px}
+.cv-bar i{display:block;height:100%;width:0;border-radius:3px;
+  background:linear-gradient(90deg,#3FA9FF,#FF9A3D);box-shadow:0 0 12px rgba(63,169,255,.6);
+  transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
+.conv.in .cv-bar i{width:var(--w)}
+.cv-n{font-size:24px;font-weight:900;line-height:1;color:#EDF3FF;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cv-t{font-size:11.5px;font-weight:800;color:#C9D6F0}
+.cv-d{font-size:9.5px;color:#7E93B8}
+.cv-note{margin:16px 0 0;font-size:11px;color:#8FA6C8;line-height:1.6}
+
+@media(max-width:1100px){
+  .s4-two,.s4-two.rev{grid-template-columns:1fr}
+  .blind-grid{grid-template-columns:1fr}
+  .conv-track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+  .cv-step:nth-child(4)::before{display:none}
+}
+@media(max-width:720px){
+  .sec04{margin-left:20px;margin-right:20px}
+  .insp-gallery{grid-template-columns:1fr}
+  .raw-grid{grid-template-columns:1fr}
+  .s4-t i{display:none}
+  .mxm-row{grid-template-columns:64px repeat(5,minmax(0,1fr)) 40px;gap:4px}
+  .mxm-name{font-size:10.5px}
+  .conv-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cv-step:nth-child(3)::before,.cv-step:nth-child(5)::before{display:none}
+}
+
+</style>
+<script id="sec04-js">
+/* ===== 04 数据绑定：01 交叉印证 / 03 原始信号 / 04 盲区 ===== */
+(()=>{
+if(window.__SEC04__)return;window.__SEC04__=1;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SRC=['HN','TechCrunch','The Verge','MIT TR','Ars'];
+const SRC_C={'HN':'#5BC8FF','TechCrunch':'#8E6BFF','The Verge':'#FF9A3D','MIT TR':'#C9A6FF','Ars':'#34C759'};
+
+const build=async()=>{
+  let pack=null;
+  try{const r=await fetch('data/insight.json',{cache:'no-store'});if(r.ok){const j=await r.json();pack=j.pack||j}}catch(e){}
+  if(!pack||!$('#sec01'))return;
+  const items=pack.items||[],sigs=pack.signals||[],pool=pack.pool||sigs.length;
+
+  /* ---------- 01 矩阵：需求 × 信源 ---------- */
+  const shortNeed=n=>((n||'').split('：')[0]||'需求').slice(0,4);
+  const rows=items.map((it,i)=>{
+    const cnt={};SRC.forEach(s=>cnt[s]=0);
+    (it.sources||[]).forEach(x=>{const k=SRC.find(s=>s===x.src)||'HN';cnt[k]=(cnt[k]||0)+1});
+    const ind=Object.values(cnt).filter(v=>v>0).length;
+    return {it,i,cnt,ind};
+  });
+  const mx=$('#mxMatrix');
+  if(mx){
+    mx.innerHTML=`<div class="mxm-row hd"><span>需求轴</span>${SRC.map(s=>`<span>${s.replace('The Verge','Verge').replace('TechCrunch','TC')}</span>`).join('')}<span>独立源</span></div>`+
+      rows.map(r=>`<div class="mxm-row">
+        <div class="mxm-name"><i style="background:${SRC_C.HN};color:${SRC_C.HN}"></i>${shortNeed(r.it.need)}</div>
+        ${SRC.map(sn=>{const v=r.cnt[sn]||0;
+          return `<div class="mxm-cell ${v?'has':'z'}" title="${sn} · ${v} 条">${v||'·'}</div>`}).join('')}
+        <div class="mxm-ind ${r.ind<2?'warn':''}">${r.ind}/5</div>
+      </div>`).join('');
+  }
+  const note=$('#mxMatrixNote');
+  if(note)note.innerHTML=`16 条信号里，<b>6 条来自 TechCrunch / Verge / MIT TR / Ars</b>，但它们一条都没被翻译进需求。3 条灵感全部只站在 <b>HN 一个信源</b>上——这就是 05 页说的「同一根轴上，几个互不相干的来源都在说」还没做到。`;
+
+  /* ---------- 01 独立来源判定 ---------- */
+  const st=$('#mxStanding');
+  if(st)st.innerHTML=rows.map(r=>`<div class="st-row">
+      <div class="st-top"><b>${shortNeed(r.it.need)} · ${(r.it.who||'').split('，')[0]}</b><em>${r.ind} 个独立来源</em></div>
+      <div class="st-pips">${SRC.map((sn,k)=>`<i class="${k<r.ind?(r.ind<2?'onlow':'on'):''}"></i>`).join('')}</div>
+    </div>`).join('');
+  const vd=$('#mxVerdict');
+  if(vd)vd.innerHTML=`<b>0 条</b>通过双源门槛。三条需求都是单源单点，任何一条源站改口，整条灵感就塌。`;
+
+  /* ---------- 03 环图 ---------- */
+  const dsvg=$('#vdDonut'),dleg=$('#vdLegend');
+  if(dsvg){
+    const tot=sigs.length||1,C=2*Math.PI*58;let off=0;
+    dsvg.innerHTML=`<circle cx="90" cy="90" r="58" fill="none" stroke="rgba(120,160,255,.1)" stroke-width="20"/>`;
+    SRC.forEach(sn=>{
+      const v=(sigs.filter(s=>s.src===sn).length)/tot;if(!v)return;
+      dsvg.insertAdjacentHTML('beforeend',`<circle class="seg" data-src="${sn}" cx="90" cy="90" r="58"
+        stroke="${SRC_C[sn]}" stroke-dasharray="0 ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}"
+        transform="rotate(-90 90 90)"/>`);off+=v*C});
+    dsvg.insertAdjacentHTML('beforeend',`<text class="ctr" x="90" y="86">${sigs.length}</text><text class="ctr-i" x="90" y="104">一手信号</text>`);
+    if(dleg)dleg.innerHTML=SRC.map(sn=>{const n=sigs.filter(s=>s.src===sn).length;
+      return `<div class="vd-leg" data-src="${sn}"><i style="background:${SRC_C[sn]};color:${SRC_C[sn]}"></i>
+        <span>${sn}</span><b>${n}</b></div>`}).join('');
+    const draw=()=>{let o=0;$$('.seg',dsvg).forEach(sg=>{const n=sigs.filter(s=>s.src===sg.dataset.src).length,v=n/tot;
+      requestAnimationFrame(()=>sg.setAttribute('stroke-dasharray',`${(v*C).toFixed(1)} ${C.toFixed(1)}`))})};
+    if(RM)draw();else{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){draw();o.disconnect()}},{threshold:.25});o.observe(dsvg)}
+    const pick=sn=>{
+      const on=!(dsvg.dataset.sel===sn);dsvg.dataset.sel=on?sn:'';
+      $$('.seg',dsvg).forEach(sg=>sg.classList.toggle('off',on&&sg.dataset.src!==sn));
+      $$('.vd-leg',dleg).forEach(l=>l.classList.toggle('off',on&&l.dataset.src!==sn));
+      $$('.mx-row').forEach(r=>{const t=($('.mx-lbl',r)||{}).textContent||'';r.classList.toggle('sel',on&&t===sn)});
+      $$('.ic-sig').forEach(x=>x.classList.toggle('hide',on&&!(x.textContent||'').includes(sn)))};
+    $$('.seg',dsvg).forEach(sg=>sg.addEventListener('click',()=>pick(sg.dataset.src)));
+    $$('.vd-leg',dleg).forEach(l=>l.addEventListener('click',()=>pick(l.dataset.src)));
+  }
+
+  /* ---------- 03 曲线 ---------- */
+  const pts=sigs.filter(s=>Number(s.points)>0).sort((a,b)=>b.points-a.points).slice(0,10);
+  const grid=$('.vd-grid');
+  if(grid)for(let i=0;i<=4;i++)grid.insertAdjacentHTML('beforeend',`<line class="grid-l" x1="0" y1="${28+i*38}" x2="640" y2="${28+i*38}"/>`);
+  if(pts.length>1){
+    const W=640,H=210,pad=26,max=Math.max(...pts.map(p=>p.points));
+    const lx=i=>pad+i*(W-pad*2)/(pts.length-1);
+    const ly=p=>H-26-(Math.log10(p+1)/Math.log10(max+1))*(H-64);
+    const xy=pts.map((p,i)=>[lx(i),ly(p.points)]);
+    let d=`M${xy[0][0].toFixed(1)} ${xy[0][1].toFixed(1)}`;
+    for(let i=0;i<xy.length-1;i++){const p0=xy[i-1]||xy[i],p1=xy[i],p2=xy[i+1],p3=xy[i+2]||p2;
+      d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+    const area=$('.area'),line=$('.line'),dots=$('.vd-dots'),nums=$('.vd-nums');
+    if(area)area.setAttribute('d',`${d} L${xy[xy.length-1][0]} ${H-26} L${xy[0][0]} ${H-26} Z`);
+    if(line)line.setAttribute('d',d);
+    if(line&&!RM){const len=line.getTotalLength();line.style.strokeDasharray=len;line.style.strokeDashoffset=len;
+      line.getBoundingClientRect();line.style.transition='stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)';
+      requestAnimationFrame(()=>line.style.strokeDashoffset='0')}
+    if(dots)dots.innerHTML=pts.map((p,i)=>`<circle class="dot" data-i="${i}" cx="${xy[i][0]}" cy="${xy[i][1]}" r="3.6"/>`).join('');
+    if(nums)nums.innerHTML=pts.slice(0,3).map((p,i)=>`<text class="num" x="${xy[i][0]}" y="${xy[i][1]-12}" text-anchor="middle">${p.points}</text>`).join('');
+    const wrap=$('.vd-curve-wrap'),tip=$('#vdTip');
+    if(wrap&&tip){
+      wrap.addEventListener('pointermove',e=>{
+        const r=wrap.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
+        let bi=0,bd=1e9;xy.forEach((p,i)=>{const dd=Math.abs(p[0]-x);if(dd<bd){bd=dd;bi=i}});
+        $$('.dot',wrap).forEach(dd=>dd.classList.toggle('on',+dd.dataset.i===bi));
+        tip.innerHTML=`<b>${pts[bi].points}</b> · ${(pts[bi].title||'').slice(0,34)}`;
+        tip.style.left=Math.min(88,Math.max(12,xy[bi][0]/W*100))+'%';
+        tip.style.top=(xy[bi][1]/H*100)+'%';tip.classList.add('on')});
+      wrap.addEventListener('pointerleave',()=>{tip.classList.remove('on');$$('.dot',wrap).forEach(dd=>dd.classList.remove('on'))})}
+  }
+
+  /* ---------- 03 原话卡 ---------- */
+  const raw=$('#mxRaw');
+  if(raw){
+    const top=[...sigs].sort((a,b)=>(b.points||0)-(a.points||0)).slice(0,6);
+    raw.innerHTML=top.map(s=>`<div class="raw-c">
+      <div class="rw"><i style="background:${SRC_C[s.src]||'#5BC8FF'};color:${SRC_C[s.src]||'#5BC8FF'}"></i>${esc(s.src)}
+        <span style="margin-left:auto;color:#FFB469;font-weight:900">${s.points||0}</span></div>
+      <p>${esc(s.title||'')}</p>
+      <u>${s.points?'HN 讨论分 '+s.points:'媒体标题 · 无讨论分'}</u></div>`).join('');
+    const cnt=$('#mxRawCount');if(cnt)cnt.textContent=`${sigs.length} 条 / 取前 6`;
+  }
+
+  /* ---------- 04 盲区 ---------- */
+  const bl=$('#mxBlind');
+  if(bl){
+    const B=[
+      {k:'BLIND 01 · 交叉印证',t:'三条灵感全是单源，一条都没过双源门槛',
+       d:'16 条信号里 6 条来自四家媒体，却一条都没进需求翻译；剩下 10 条全是 HN。05 页立的规矩是「两个独立来源、同一批人说」，04 这三条一条都没做到。',m:['独立来源','1 / 5']},
+      {k:'BLIND 02 · 一手语境',t:'四家媒体只抓到标题，没有正文与评论区',
+       d:'TechCrunch / The Verge / MIT TR / Ars 各 2 条，全部只有标题和链接。要读出「人真正在痛什么」，缺的是原文里的抱怨句，不是标题。',m:['媒体信号','6 条 · 0 段正文']},
+      {k:'BLIND 03 · 人群判定',t:'「谁在痛」是从标题反推的，没有一条用户自述',
+       d:'法学生、刷题程序员、普通用户——三个画像都由标题语义推断。16 条原帖里没有一句「我就是那个人」。这是 05 页判定卡里最容易被推翻的一环。',m:['自述证据','0 条']}
+    ];
+    bl.innerHTML=B.map(b=>`<article class="bl-c">
+      <div class="bk">${b.k}</div><h4>${b.t}</h4><p>${b.d}</p>
+      <div class="bl-m">${b.m[0]}<b>${b.m[1]}</b></div></article>`).join('');
+  }
+
+  /* ---------- 05 收敛 ---------- */
+  const fn=$('#mxFunnel');
+  if(fn){
+    const st2=[[pool,'信号池','全量扫描'],[sigs.length,'真实信号','英文一手'],[items.length,'入选灵感','可验证假设'],[0,'交叉印证','双源以上'],[items.length,'待访谈','下一步']];
+    const mx=Math.max(...st2.map(x=>x[0]),1);
+    fn.innerHTML=`<div class="conv-h"><b>收敛 · 从 ${pool} 条到 ${items.length} 条</b><span>SIGNAL → NEED</span></div>
+      <div class="conv-track">${st2.map(([n,t,d])=>`<div class="cv-step" style="--w:${Math.max(6,(n/mx*100)).toFixed(1)}%">
+        <div class="cv-bar"><i></i></div><div class="cv-n">${n}</div><div class="cv-t">${t}</div><div class="cv-d">${d}</div></div>`).join('')}</div>
+      <p class="cv-note">第 4 格是 0：不是没做，是数据不够做。这一步空着，比填一个假数字诚实。</p>`;
+    const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){fn.classList.add('in');io.disconnect()}},{threshold:.25});
+    io.observe(fn);
+  }
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+
+</script>
+</body></html><link rel="stylesheet" href="./needs05.css"><script src="./needs05.js"></script><style id="explore-visibility-fix-20261212">
 body.studio-scenes42 #explore .explore-only42 .ex-stage.explore-universe42,#explore .explore-only42 .ex-stage.explore-universe42{position:relative!important;height:clamp(500px,76vh,850px)!important;min-height:500px!important;max-height:none!important;aspect-ratio:auto!important;display:block!important;overflow:hidden}
 #explore .explore-only42 .ex-stage.explore-universe42 canvas#exCanvas{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;z-index:1}
 @media(max-width:700px){body.studio-scenes42 #explore .explore-only42 .ex-stage.explore-universe42,#explore .explore-only42 .ex-stage.explore-universe42{height:clamp(440px,72vh,640px)!important;min-height:440px!important}}
@@ -2980,122 +3341,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 const mo=new MutationObserver(()=>{clearTimeout(mo._t);mo._t=setTimeout(wireAll,140)});
 mo.observe($('#insp42')||document.body,{childList:true,subtree:true});
 
-/* ---------- 可视化卡片组 ---------- */
-const build=async()=>{
-  let pack=null;
-  try{const r=await fetch('data/insight.json',{cache:'no-store'});if(r.ok){const j=await r.json();pack=j.pack||j}}catch(e){}
-  const gal=$('#inspGallery');if(!gal||$('#vizDeck'))return;
-  const items=(pack&&pack.items)||[],sigs=(pack&&pack.signals)||[];
-  const deck=document.createElement('section');deck.className='viz-deck';deck.id='vizDeck';deck.setAttribute('aria-label','灵感数据可视化');
-  deck.innerHTML=`
-    <article class="vd-panel w7" id="vdCurve">
-      <header class="vd-h"><span class="vd-crumb">SIGNAL PULSE · 真实讨论度</span><h3>哪条信号被吵得最凶</h3><span class="vd-live"><i></i>实时</span></header>
-      <div class="vd-curve-wrap"><svg viewBox="0 0 640 210" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="vdAg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#FF8A2A" stop-opacity=".42"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/>
-        </linearGradient></defs>
-        <g class="vd-grid"></g><path class="area"/><path class="line"/><g class="vd-dots"></g><g class="vd-nums"></g>
-      </svg><div class="vd-tip" id="vdTip"></div></div>
-      <div class="vd-foot"><span>HN 讨论分 · 前 10 条</span><span>按热度降序 · 悬停看原帖</span></div>
-    </article>
-    <article class="vd-panel w5" id="vdWho">
-      <header class="vd-h"><span class="vd-crumb">WHO HURTS · 人群分布</span><h3>谁在痛</h3></header>
-      <div class="vd-donut"><svg viewBox="0 0 180 180" id="vdDonut" aria-hidden="true"></svg>
-        <div class="vd-legend" id="vdLegend"></div></div>
-      <div class="vd-foot"><span>按信号量切分</span><span>点击人群 → 聚焦灵感</span></div>
-    </article>
-    <article class="vd-panel w5" id="vdFunnel">
-      <header class="vd-h"><span class="vd-crumb">EVIDENCE FUNNEL · 证据漏斗</span><h3>44 条信号怎么剩 3 个灵感</h3></header>
-      <div class="vd-funnel" id="vdFunnelBody"></div>
-      <div class="vd-foot"><span>每层都写进灵感卡</span><span>可回溯</span></div>
-    </article>
-    <article class="vd-panel w7" id="vdNeeds">
-      <header class="vd-h"><span class="vd-crumb">NEED SPECTRUM · 底层需求</span><h3>三种痛，三种需求</h3></header>
-      <div class="vd-needs" id="vdNeedsBody"></div>
-      <div class="vd-foot"><span>点击任意需求 → 打开灵感详情</span><span>需求先于方案</span></div>
-    </article>`;
-  gal.after(deck);
-  rvIO.observe(deck);
-  const pIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');pIO.unobserve(e.target)}}),{threshold:.2});
-  $$('.vd-panel',deck).forEach(p=>pIO.observe(p));
-
-  /* 曲线 */
-  const pts=sigs.filter(s=>Number(s.points)>0).sort((a,b)=>b.points-a.points).slice(0,10);
-  const grid=$('.vd-grid',deck);
-  if(grid)for(let i=0;i<=4;i++)grid.insertAdjacentHTML('beforeend',`<line class="grid-l" x1="0" y1="${28+i*38}" x2="640" y2="${28+i*38}"/>`);
-  if(pts.length>1){
-    const W=640,H=210,pad=26,max=Math.max(...pts.map(p=>p.points));
-    const lx=i=>pad+i*(W-pad*2)/(pts.length-1);
-    const ly=p=>H-26-(Math.log10(p+1)/Math.log10(max+1))*(H-64);
-    const xy=pts.map((p,i)=>[lx(i),ly(p.points)]);
-    let d=`M${xy[0][0].toFixed(1)} ${xy[0][1].toFixed(1)}`;
-    for(let i=0;i<xy.length-1;i++){const p0=xy[i-1]||xy[i],p1=xy[i],p2=xy[i+1],p3=xy[i+2]||p2;
-      d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
-    const area=$('.area',deck),line=$('.line',deck),dots=$('.vd-dots',deck),nums=$('.vd-nums',deck);
-    if(area)area.setAttribute('d',`${d} L${xy[xy.length-1][0]} ${H-26} L${xy[0][0]} ${H-26} Z`);
-    if(line)line.setAttribute('d',d);
-    if(line&&!RM){const len=line.getTotalLength();line.style.strokeDasharray=len;line.style.strokeDashoffset=len;
-      line.getBoundingClientRect();line.style.transition='stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)';
-      requestAnimationFrame(()=>line.style.strokeDashoffset='0')}
-    if(dots)dots.innerHTML=pts.map((p,i)=>`<circle class="dot" data-i="${i}" cx="${xy[i][0]}" cy="${xy[i][1]}" r="3.6"/>`).join('');
-    if(nums)nums.innerHTML=pts.map((p,i)=>i<3?`<text class="num" x="${xy[i][0]}" y="${xy[i][1]-12}" text-anchor="middle">${p.points}</text>`:'').join('');
-    const wrap=$('.vd-curve-wrap',deck),tip=$('#vdTip');
-    if(wrap&&tip){wrap.addEventListener('pointermove',e=>{
-      const r=wrap.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;
-      let bi=0,bd=1e9;xy.forEach((p,i)=>{const dd=Math.abs(p[0]-x);if(dd<bd){bd=dd;bi=i}});
-      $$('.dot',wrap).forEach(dd=>dd.classList.toggle('on',+dd.dataset.i===bi));
-      tip.innerHTML=`<b>${pts[bi].points}</b> 分 · ${(pts[bi].title||'').slice(0,30)}`;
-      tip.style.left=Math.min(92,Math.max(8,xy[bi][0]/W*100))+'%';tip.style.top=(xy[bi][1]/H*100)+'%';tip.classList.add('on')});
-      wrap.addEventListener('pointerleave',()=>{tip.classList.remove('on');$$('.dot',wrap).forEach(dd=>dd.classList.remove('on'))})}
-  }else{$('#vdCurve').style.display='none'}
-
-  /* 环图 */
-  const dsvg=$('#vdDonut'),dleg=$('#vdLegend'),whoColors=['#5BC8FF','#FF9A3D','#B983FF','#34C759'];
-  if(dsvg&&items.length){
-    const total=items.reduce((a,b)=>a+(b.signal||0),0)||1,C=2*Math.PI*58;let off=0;
-    dsvg.innerHTML=`<circle cx="90" cy="90" r="58" fill="none" stroke="rgba(120,160,255,.1)" stroke-width="20"/>`;
-    items.forEach((it,i)=>{const v=(it.signal||0)/total;
-      dsvg.insertAdjacentHTML('beforeend',`<circle class="seg" data-i="${i}" cx="90" cy="90" r="58" stroke="${whoColors[i%4]}"
-        stroke-dasharray="0 ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`);off+=v*C});
-    dsvg.insertAdjacentHTML('beforeend',`<text class="ctr" x="90" y="88">${total}</text><text class="ctr-i" x="90" y="106">真实信号</text>`);
-    if(dleg)dleg.innerHTML=items.map((it,i)=>`<div class="vd-leg" data-i="${i}">
-      <i style="background:${whoColors[i%4]};color:${whoColors[i%4]}"></i>
-      <span>${(it.who||'').split('，')[0]}</span><b>${it.signal||0}</b></div>`).join('');
-    const draw=()=>$$('.seg',dsvg).forEach((s,i)=>{const v=(items[i].signal||0)/total;
-      requestAnimationFrame(()=>s.setAttribute('stroke-dasharray',`${(v*C).toFixed(1)} ${C.toFixed(1)}`))});
-    if(RM)draw();else{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){draw();o.disconnect()}},{threshold:.3});o.observe(dsvg)}
-    let cur=-1;
-    const pick=i=>{cur=cur===i?-1:i;
-      $$('.intel-card').forEach((c,j)=>{c.classList.toggle('dim',cur>-1&&j!==cur);c.classList.toggle('hl',cur===j)});
-      $$('.seg',dsvg).forEach((s,j)=>s.classList.toggle('off',cur>-1&&j!==cur));
-      $$('.vd-leg',dleg).forEach((l,j)=>l.classList.toggle('off',cur>-1&&j!==cur))};
-    $$('.seg',dsvg).forEach(s=>s.addEventListener('click',()=>pick(+s.dataset.i)));
-    $$('.vd-leg',dleg).forEach(l=>l.addEventListener('click',()=>pick(+l.dataset.i)));
-  }
-
-  /* 漏斗 */
-  const fb=$('#vdFunnelBody');
-  if(fb){const pool=(pack&&pack.pool)||sigs.length||44;
-    const st=[[pool,'信号池','全量扫描'],[sigs.length||16,'真实信号','英文一手'],[items.length||3,'入选灵感','可验证']];
-    const mx=Math.max(...st.map(s=>s[0]));
-    fb.innerHTML=st.map(([n,t,dd])=>`<div class="vf-stage" style="--w:${(n/mx).toFixed(3)}">
-      <i></i><b>${n}</b><span>${t}</span><em>${dd}</em></div>`).join('')}
-
-  /* 需求三原色 */
-  const nb=$('#vdNeedsBody');
-  if(nb&&items.length){const cols=[['#5BC8FF','#7C8CFF'],['#FFB469','#FF7A18'],['#C9A6FF','#8E6BFF']];
-    const mx=Math.max(...items.map(i=>i.signal||1));
-    nb.innerHTML=items.map((it,i)=>{const need=(it.need||'').split('：')[0]||'需求';
-      return `<div class="vn-row" data-i="${i}" style="--c1:${cols[i%3][0]};--c2:${cols[i%3][1]}">
-        <div class="vn-ico">${need.slice(0,3)}</div>
-        <div class="vn-mid"><b>${need}</b><span>${(it.who||'').split('，')[0]}</span>
-          <div class="vn-bar"><i style="--w:${((it.signal||0)/mx*100).toFixed(1)}%"></i></div></div>
-        <div class="vn-num">${it.signal||0}<i>信号</i></div></div>`}).join('');
-    $$('.vn-row',nb).forEach(r=>{r.addEventListener('click',()=>{const c=$$('.intel-card')[+r.dataset.i];c&&c.click()});
-      r.addEventListener('pointerenter',()=>$$('.intel-card').forEach((c,j)=>c.classList.toggle('hl',j===+r.dataset.i)));
-      r.addEventListener('pointerleave',()=>$$('.intel-card').forEach(c=>c.classList.remove('hl')))})}
-};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
-
 </script>
