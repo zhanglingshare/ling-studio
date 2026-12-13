@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "duration": 120,
+  "coverage": "当前已确认的当日事件，不代表全天",
+  "chapters": [
+    {
+      "start": 0,
+      "end": 30,
+      "scene": "pit",
+      "title": "机械工坊",
+      "keyword": "精确协同",
+      "detail": "F1 动画：进站、顶升、换胎与撤离",
+      "formula": "s = ∫ v(t) dt",
+      "relation": [
+        "运动轨迹",
+        "动作同步",
+        "物体接触"
+      ],
+      "narration": "今天，凌哥从赛车维修区出发。赛车、千斤顶、轮胎和维修人员，共用一条时间轴。真正值得借鉴的不是赛车的外观，而是每个动作之间准确的配合。",
+      "source": "https://github.com/zhanglingshare/ling-studio/commit/e280faf076ae1049e6ffae618478b33745a70cc3"
+    },
+    {
+      "start": 30,
+      "end": 57,
+      "scene": "air",
+      "title": "航空基地",
+      "keyword": "空间与运动",
+      "detail": "数学项目加入歼20三维门户",
+      "formula": "p(t) = (x(t), y(t), z(t))",
+      "relation": [
+        "三维坐标",
+        "运动变化",
+        "视觉体验"
+      ],
+      "narration": "接着，世界打开了航空基地。今天的数学项目加入歼二十的三维场景。这是一种新的门户表达方式。空间、方向和运动可以成为数学学习的视觉入口，但教学效果仍然需要检验。",
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548"
+    },
+    {
+      "start": 57,
+      "end": 81,
+      "scene": "ref",
+      "title": "云端",
+      "keyword": "相对运动",
+      "detail": "空中加油动画进入作品库",
+      "formula": "Δp = p₂ − p₁",
+      "relation": [
+        "相对位置",
+        "同步变化",
+        "动画叙事"
+      ],
+      "narration": "镜头进入云层。新的空中加油动画也进入作品库。在这个虚拟场景里，我们关注的是相对位置如何随时间变化，以及多个三维对象如何保持协调。",
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/01e4034a1897d8ed9c613759298f1e02d65af922"
+    },
+    {
+      "start": 81,
+      "end": 102,
+      "scene": "lab",
+      "title": "新伙伴",
+      "keyword": "GPT-6.3",
+      "detail": "凌哥自述今日首次使用 GPT-6.3",
+      "formula": "",
+      "relation": [
+        "新工具",
+        "探索",
+        "贡献待观察"
+      ],
+      "narration": "回到创造工坊，凌哥迎来一个新的智能伙伴。根据他的记录，今天开始使用GPT六点三。新工具不代表能力自动提升，它的价值要由未来真正解决的问题来证明。",
+      "source": null
+    },
+    {
+      "start": 102,
+      "end": 120,
+      "scene": "lab",
+      "title": "世界开始生长",
+      "keyword": "从仪表盘到世界",
+      "detail": "放弃固定仪表盘，探索事件驱动的微缩世界",
+      "formula": "",
+      "relation": [
+        "真实事件",
+        "虚拟演绎",
+        "持续积累"
+      ],
+      "narration": "今天还有一个重要的改变。凌哥不再需要一个堆满数字的仪表盘。他想拥有一个能自由穿梭、不断生长的世界。今天的故事到这里，新的探索才刚刚开始。",
+      "source": null
+    }
+  ]
+}
