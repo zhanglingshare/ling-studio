@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "duration": 170,
+  "coverage": "2026-12-14已知事件；三平台发布及首次使用GPT-6.3来自凌哥自述；人物行动和微缩世界为艺术演绎。射击游戏开发在12月13日已有提交，今天纳入项目演变的回顾，不冒称今天首发。",
+  "chapters": [
+    {
+      "start": 0,
+      "end": 8,
+      "scene": "story",
+      "title": "走进我的世界",
+      "keyword": "创造与抵达",
+      "detail": "第一人称进入工作世界",
+      "narration": "今天，我走进自己的工作世界。新作品、新游戏，还有一个新的智能伙伴。",
+      "relation": [
+        "真实事件",
+        "游戏化演绎"
+      ],
+      "source": null,
+      "formula": "",
+      "sceneIndex": 0
+    },
+    {
+      "start": 8,
+      "end": 13,
+      "scene": "story",
+      "title": "赛车工坊",
+      "keyword": "F1",
+      "detail": "凌哥观察三维赛车作品",
+      "narration": "先去我的赛车工坊，看一看刚完成的三维作品。",
+      "relation": [
+        "观察",
+        "精细动作"
+      ],
+      "source": null,
+      "formula": "",
+      "sceneIndex": 1
+    },
+    {
+      "start": 13,
+      "end": 23,
+      "scene": "pit",
+      "title": "F1原版",
+      "keyword": "进站换胎",
+      "detail": "原版三维作品精彩片段",
+      "narration": "减速、顶升、换胎、出站。我想把每一个协作动作做得更精细。",
+      "relation": [
+        "赛车",
+        "维修人员",
+        "协同"
+      ],
+      "source": null,
+      "formula": "",
+      "sceneIndex": 2
+    },
+    {
+      "start": 23,
+      "end": 30,
+      "scene": "story",
+      "title": "首页集成",
+      "keyword": "作品进入工作台",
+      "detail": "F1成为凌哥工作台首页内容",
+      "narration": "我把F1作品放进了工作台首页。",
+      "relation": [
+        "作品",
+        "首页"
+      ],
+      "source": null,
+      "formula": "",
+      "sceneIndex": 3
+    },
+    {
+      "start": 30,
+      "end": 60,
+      "scene": "story",
+      "title": "视频制作与传播",
+      "keyword": "一部作品 · 三个平台",
+      "detail": "导出视频并发布油管、抖音、微信视频号（凌哥自述）",
+      "narration": "我把作品导出成视频，分别发布到油管、抖音和微信视频号。",
+      "relation": [
+        "视频导出",
+        "YouTube",
+        "抖音",
+        "微信视频号"
+      ],
+      "source": null,
+      "formula": "",
+      "sceneIndex": 4
+    },
+    {
+      "start": 60,
+      "end": 70,
+      "scene": "story",
+      "title": "数学门户改造",
+      "keyword": "航空游戏进入数学项目",
+      "detail": "凌哥把歼20与航空游戏引入数学项目",
+      "narration": "今天我也回顾了数学教室的变化：把歼二十与航空游戏引入数学项目。",
+      "relation": [
+        "初中数学",
+        "航空游戏"
+      ],
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548",
+      "formula": "",
+      "sceneIndex": 5
+    },
+    {
+      "start": 70,
+      "end": 78,
+      "scene": "air",
+      "title": "歼20起飞",
+      "keyword": "原版三维场景",
+      "detail": "数学门户的歼20夜间起飞",
+      "narration": "这是数学门户里的歼二十起飞场景。",
+      "relation": [
+        "空间",
+        "运动"
+      ],
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548",
+      "formula": "",
+      "sceneIndex": 6
+    },
+    {
+      "start": 78,
+      "end": 102,
+      "scene": "game",
+      "title": "苍穹破阵",
+      "keyword": "第五章 · 一元一次方程",
+      "detail": "实际游戏引擎演示：飞行、方程题、答对火力升级",
+      "narration": "我更关心的是游戏能不能真正帮助孩子练习方程。答对题目，火力升级，再继续闯关。",
+      "relation": [
+        "30题",
+        "五波关卡",
+        "答题反馈"
+      ],
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/b784744ad093abeed578e35982f142f0024ffdb6",
+      "formula": "",
+      "sceneIndex": 8
+    },
+    {
+      "start": 102,
+      "end": 110,
+      "scene": "story",
+      "title": "数学项目结果",
+      "keyword": "游戏入口",
+      "detail": "展示数学项目新增航空游戏入口",
+      "narration": "数学项目多了一个可操作的游戏入口。至于教学效果，我还需要实际检验。",
+      "relation": [
+        "数学章节",
+        "游戏入口"
+      ],
+      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/31631fa07e012f785d3e915e2bb9df835f2fc651",
+      "formula": "",
+      "sceneIndex": 9
+    },
+    {
+      "start": 110,
+      "end": 138,
+      "scene": "story",
+      "title": "进入全息世界",
+      "keyword": "GPT-6.3",
+      "detail": "凌哥自述今日首次使用GPT-6.3",
+      "narration": "今天，我开始使用GPT六点三。在全息虚拟世界中，我遇见一个新的数字伙伴。它究竟能做什么，留给今后的作品回答。",
+      "relation": [
+        "全息世界",
+        "新工具",
+        "贡献待观察"
+      ],
+      "source": null,
+      "formula": "",
+      "sceneIndex": 10
+    },
+    {
+      "start": 138,
+      "end": 162,
+      "scene": "story",
+      "title": "凌哥演讲",
+      "keyword": "我讨厌仪表盘",
+      "detail": "凌哥表达自己的工作台设计观点",
+      "narration": "我讨厌仪表盘。我不想每天只看静态数字，我想看到自己做了什么，改变了什么，接下来还能抵达哪里。",
+      "relation": [
+        "真实事件",
+        "变化",
+        "下一步"
+      ],
+      "source": null,
+      "formula": "",
+      "sceneIndex": 11
+    },
+    {
+      "start": 162,
+      "end": 170,
+      "scene": "story",
+      "title": "今日工作结束",
+      "keyword": "创造与抵达",
+      "detail": "第一人称离开工作世界",
+      "narration": "今天的工作到这里。我的世界多了作品、传播路径、游戏和一个新伙伴。",
+      "relation": [
+        "作品",
+        "传播",
+        "新伙伴"
+      ],
+      "source": null,
+      "formula": "",
+      "sceneIndex": 12
+    }
+  ]
+}
