@@ -17,7 +17,8 @@
         "游戏化演绎"
       ],
       "source": null,
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 0
     },
     {
       "start": 8,
@@ -32,7 +33,8 @@
         "精细动作"
       ],
       "source": null,
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 1
     },
     {
       "start": 13,
@@ -48,7 +50,8 @@
         "协同"
       ],
       "source": null,
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 2
     },
     {
       "start": 23,
@@ -63,7 +66,8 @@
         "首页"
       ],
       "source": null,
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 3
     },
     {
       "start": 30,
@@ -80,7 +84,8 @@
         "微信视频号"
       ],
       "source": null,
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 4
     },
     {
       "start": 60,
@@ -95,7 +100,8 @@
         "航空游戏"
       ],
       "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548",
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 5
     },
     {
       "start": 70,
@@ -110,25 +116,11 @@
         "运动"
       ],
       "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548",
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 6
     },
     {
       "start": 78,
-      "end": 85,
-      "scene": "ref",
-      "title": "空中加油",
-      "keyword": "原版三维场景",
-      "detail": "歼20空中加油",
-      "narration": "再到云端，观察两架飞机的相对运动。",
-      "relation": [
-        "相对位置",
-        "同步变化"
-      ],
-      "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/01e4034a1897d8ed9c613759298f1e02d65af922",
-      "formula": ""
-    },
-    {
-      "start": 85,
       "end": 102,
       "scene": "game",
       "title": "苍穹破阵",
@@ -141,7 +133,8 @@
         "答题反馈"
       ],
       "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/b784744ad093abeed578e35982f142f0024ffdb6",
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 8
     },
     {
       "start": 102,
@@ -156,7 +149,8 @@
         "游戏入口"
       ],
       "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/31631fa07e012f785d3e915e2bb9df835f2fc651",
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 9
     },
     {
       "start": 110,
@@ -172,7 +166,8 @@
         "贡献待观察"
       ],
       "source": null,
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 10
     },
     {
       "start": 138,
@@ -188,7 +183,8 @@
         "探索"
       ],
       "source": null,
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 11
     },
     {
       "start": 162,
@@ -204,7 +200,8 @@
         "新伙伴"
       ],
       "source": null,
-      "formula": ""
+      "formula": "",
+      "sceneIndex": 12
     }
   ]
 }
