@@ -979,7 +979,7 @@ function mount(){
   const fit=()=>{if(f!==frame)return;const h=Math.ceil(main.getBoundingClientRect().height)+3;if(Math.abs(f.offsetHeight-h)>2)f.style.height=h+'px'};
   ro=new ResizeObserver(fit);ro.observe(main);fit()
  };
- f.src='./city/index.html#'+(world?'world':'people');root.append(f);
+ f.allowFullscreen=true;f.src='./city/index.html?v=motion3#'+(world?'world':'people');root.append(f);
  const reset=()=>{if(frame===f){window.scrollTo(0,0);const a=document.querySelector('body>header nav a[href="#'+key+'"]');if(a){const n=a.parentElement;n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-n.clientWidth/2+a.offsetWidth/2}}};
  requestAnimationFrame(reset);window.addEventListener('load',reset,{once:true})
 }
