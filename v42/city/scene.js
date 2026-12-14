@@ -81,7 +81,7 @@ function run(){
 function fitRoom(){
  // The outer V42 page sizes its iframe to its content, so use the real viewport.
  const h=host?parent.innerHeight:innerHeight;
- document.documentElement.style.setProperty('--room',Math.min(1540,Math.max(820,(h-(host?352:306))*2))+'px')
+ document.documentElement.style.setProperty('--room',Math.min(1540,Math.max(820,(h-(host?385:332))*2))+'px')
 }
 fitRoom();
 function wire(){
@@ -141,19 +141,20 @@ function selectPlace(i){
   b.setAttribute('aria-label',places[j].name+' · '+places[j].event+' · 播放现场')
  });
  $('onMap').textContent=lenses[lens]+'　/　'+p.views[lens].join('　→　');
- $('headline').textContent=p.title;
- $('angle').textContent='同一件事　 /　 不同的人';
- $('contrast').textContent=prompts[i][actor];
- $('other').innerHTML=p.roles.map(j=>'<button data-role="'+j+'">'+cast[j][0]+' ↗</button>').join('');
+ $('headline').innerHTML=p.title.replace(/^([^，]+，)(.+)$/,'<span>$1</span><span>$2</span>');
+ $('angle').textContent='哪件事也发生在你身上？';
+ $('other').innerHTML=p.roles.map(j=>'<button data-role="'+j+'"><small>'+cast[j][0]+'</small><span>'+stake(i,j).hook.join('')+'</span><b>↗</b></button>').join('');
  $('other').querySelectorAll('button').forEach(b=>b.onclick=()=>{actor=+b.dataset.role;pageTo(true)});
- $('fact').innerHTML=fact(i);$('into').textContent='走进'+cast[actor][0]+'的故事　→';
+ $('fact').innerHTML=fact(i);
+ $('into').textContent=cast[actor][0]+' · '+stake(i,actor).options[0][0]+'　→';
  routeArt();fit();remember()
 }
 function initWorld(){
+ if(!cast[state.a]&&district===0)actor=6;
  $('world').hidden=false;
  const enter=i=>{
   inspecting=i>=0;
-  if(inspecting){cursor=0;actor=places[i].roles[0]}
+  if(inspecting){cursor=0;actor=i===0?6:places[i].roles[0]}
   selectPlace(inspecting?i:district);if(!reduce)play()
  };
  buttons('locations',['全景','课堂','工厂','创业','办公','车站'],i=>enter(i-1));
@@ -165,7 +166,8 @@ function initWorld(){
  selectPlace(district);wire();run()
 }
 function role(i,d=district){
- const c=cast[i],v=variants[d+'-'+i];return v?[c[0],c[1],d,v.slice(0,3),...v.slice(3)]:c
+ const c=cast[i],v=variants[d+'-'+i];
+ return v?[c[0],c[1],d,v.slice(0,3),...v.slice(3)]:c
 }
 const stories=[
  [0,5,'空白的第一行','跟着写','换道题','找条件'],
@@ -191,10 +193,12 @@ function showStory(i,d=district){
  if(d!==district)time=0;
  actor=i;district=d;cursor=0;
  shot=stories.findIndex(s=>s.i===i&&s.d===d);
- const s=stories[shot], [name,,,lines,have,need]=role(i);
+ const s=stories[shot],lines=stake(d,i).lines;
  active('portraits',actor);
  $('storyNum').textContent=two(shot+1)+' / '+stories.length;
  $('episode').textContent=s.title;
+ const topic=stake(d,i);
+ $('hook').innerHTML='<span>'+topic.hook[0]+'</span><b>'+topic.hook[1]+'</b>';
  $('cutSelect').selectedIndex=shot;
  $('return').textContent='←  '+places[d].event;
  buttons('panels',s.chapters,j=>seek(j*part));
@@ -202,16 +206,33 @@ function showStory(i,d=district){
   b.className='frame';b.setAttribute('aria-label','第'+(n+1)+'幕，'+s.chapters[n]+'，'+lines[n]);
   b.innerHTML='<em>0'+(n+1)+'</em>'+s.chapters[n]
  });
- $('cut').innerHTML='<div class="paths"><span>'+have+'</span><i class="break" aria-label="与目标之间的断裂"></i><b>'+need+'</b></div><button class="primary" id="investigate">看断在哪里　↗</button>';
- $('investigate').onclick=()=>investigate(i);
+ showFit();
  turn=0;recommend();run()
+}
+async function copyLink(){
+ const outer=host?parent:window;
+ const url=new URL(outer.location.href);
+ url.search='';url.searchParams.set('story',two(shot+1));url.hash=host?'decompose':'people';
+ const label=$('storyLink');
+ try{
+  await navigator.clipboard.writeText(url.href);
+  label.classList.add('copied');
+  label.setAttribute('aria-label','链接已复制');
+  clearTimeout(label.timeout);
+  label.timeout=setTimeout(()=>{label.classList.remove('copied');label.setAttribute('aria-label','复制本集链接')},2000)
+ }catch{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  openSheet('本集链接','复制这个地址','<p>链接只打开当前故事，不包含你的选择和输入。</p><input id="shareUrl" readonly aria-label="本集链接">');
+  const input=$('shareUrl');input.value=url.href;input.focus({preventScroll:true});input.select()
+ }
 }
 function initPeople(){
  $('people').hidden=false;$('page').classList.add('compact');
  buttons('portraits',cast.map(c=>c[0]),i=>showStory(i));
  [...$('portraits').children].forEach(b=>b.className='actor');
- $('cutSelect').replaceChildren(...stories.map((s,k)=>new Option(two(k+1)+'　'+cast[s.i][0]+' · '+s.title,k)));
+ $('cutSelect').replaceChildren(...stories.map((s,k)=>new Option(two(k+1)+'　'+cast[s.i][0]+' · '+stake(s.d,s.i).hook.join(''),k)));
  $('cutSelect').onchange=e=>goEpisode(+e.target.value);
+ $('storyLink').onclick=copyLink;
  $('prev').onclick=()=>goEpisode(shot-1);
  $('next').onclick=()=>goEpisode(shot+1);
  $('return').onclick=()=>pageTo(false);
@@ -228,20 +249,120 @@ function initPeople(){
   $('expand').setAttribute('aria-label',$('expand').title);
   fit()
  });
- showStory(actor);wire()
+ const outer=host?parent:window;
+ const requested=new URLSearchParams(outer.location.search).get('story');
+ if(requested&&/^\d{1,2}$/.test(requested)&&stories[+requested-1]&&!outer.studioStoryOpened){
+  outer.studioStoryOpened=true;goEpisode(+requested-1)
+ }else showStory(actor);
+ wire()
 }
 
 function brief(key,value){return '<div class="brief"><small>'+key+'</small><p>'+value+'</p></div>'}
+// No click is evidence of a market. All choices below are local to this page.
+const passed=new Set(), chosen=new Map();
+const situationKey=()=>district+'-'+actor;
+function showFit(){
+ const key=situationKey(),s=stake(district,actor),skipped=passed.has(key);
+ const wrap=$('cut');
+ wrap.classList.toggle('dismissed',skipped);
+ if(skipped){
+  wrap.innerHTML='<strong>这件事先放下。</strong><div class="responses"><button id="chooseAnother">看看其他处境</button><button id="restoreCase">重新选择</button></div>';
+  $('restoreCase').onclick=()=>{passed.delete(key);showFit();recommend();$('cut').querySelector('button').focus({preventScroll:true})};
+  $('chooseAnother').onclick=findStory;
+  return
+ }
+ wrap.innerHTML='<div class="askline"><h3 id="which">'+s.ask+'</h3><button id="investigate">看判断依据 ↗</button></div>'+
+  '<div class="responses" role="group" aria-labelledby="which">'+s.options.map(([label],n)=>'<button data-answer="'+n+'" aria-pressed="'+(chosen.get(key)===n)+'">'+label+' <span aria-hidden="true">↗</span></button>').join('')+
+  '<button id="skip">没遇到过</button></div>';
+ $('investigate').onclick=()=>investigate(actor);
+ wrap.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+  const n=+b.dataset.answer;chosen.set(key,n);turn=0;
+  wrap.querySelectorAll('[data-answer]').forEach(o=>o.setAttribute('aria-pressed',String(b===o)));
+  recommend();giveSample(n)
+ });
+ $('skip').onclick=()=>{
+  passed.add(key);chosen.delete(key);
+  showFit();recommend();$('chooseAnother').focus({preventScroll:true});findStory()
+ }
+}
+function findStory(){
+ const rows=stories.map((s,j)=>({s,j})).filter(({s})=>!passed.has(s.d+'-'+s.i)).sort((a,b)=>Number(b.s.i===actor)-Number(a.s.i===actor)||Number(b.s.d===district)-Number(a.s.d===district));
+ openSheet('刚才这条已收起','有没有更像你的经历？',
+  '<div class="skipLine"><button id="noThanks">暂时都没有</button></div><div class="alternatives">'+
+  rows.map(({s,j})=>'<button data-alt="'+j+'"><small>'+cast[s.i][0]+'</small><span>'+stake(s.d,s.i).hook.join('')+'</span><b>›</b></button>').join('')+
+  '</div><p class="muted">只在本页暂时收起。返回对应故事，随时可以重新选择。</p>');
+ $('noThanks').onclick=closeSheet;
+ $('sheetBody').querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{
+  closeSheet();goEpisode(+b.dataset.alt);bringStory()
+ })
+}
+function bringStory(){
+ if(host&&frameElement){parent.scrollTo({top:Math.max(0,frameElement.getBoundingClientRect().top+parent.scrollY-(parent.document.querySelector('body>header')?.offsetHeight||0)),behavior:'auto'})}
+ else window.scrollTo(0,0)
+}
+function timeBlock(s){
+ if(!s.minutes)return '';
+ return '<details class="estimate"><summary>算一算，上一周花了多久？</summary><p>只算「'+s.minutes+'」。用你自己的数字估算，不会保存。</p>'+
+ '<div class="inputs"><label>上周几次<input id="times" type="number" inputmode="numeric" min="0" max="10080" step="1" placeholder="次"></label><span>×</span><label>平均每次几分钟<input id="length" type="number" inputmode="numeric" min="0" max="10080" step="1" placeholder="分钟"></label></div>'+
+ '<output id="spent" for="times length"></output><div class="hourBlocks" aria-hidden="true"></div></details>'
+}
+function cost(){
+ const a=$('times'),b=$('length'),out=$('spent'),bar=$('sheetBody').querySelector('.hourBlocks');
+ const total=a.valueAsNumber*b.valueAsNumber;
+ bar.replaceChildren();out.textContent='';
+ if(a.validity.badInput||b.validity.badInput){out.textContent='请填非负整数。';return}
+ if(!a.value||!b.value)return;
+ if(!a.checkValidity()||!b.checkValidity()||!Number.isSafeInteger(total)||total>10080){
+  out.textContent='请填非负整数，合计不能超过一周。';return
+ }
+ const h=Math.floor(total/60),m=total%60;
+ const span=total<=720?60:total<=2880?240:1440;
+ out.textContent='上周约 '+(h?h+' 小时 ':'')+(m||!h?m+' 分钟':'');
+ if(total){
+  for(let i=0;i<Math.ceil(total/span);i++){
+   const block=document.createElement('i');block.style.setProperty('--fill',Math.min(1,total/span-i)*100+'%');bar.append(block)
+  }
+  const key=document.createElement('span');key.textContent='每格 '+span/60+' 小时';bar.append(key)
+ }
+}
+function giveSample(n){
+ const s=stake(district,actor), [label,title,body,test]=s.options[n];
+ openSheet(cast[actor][0]+'　/　'+label,title,
+ '<div class="takeaway"><p id="takeText" tabindex="0">'+esc(body)+'</p><button id="copyText" class="copy">复制这段话</button></div>'+
+ brief('试过以后，看这一点',esc(test))+timeBlock(s)+
+ '<div class="actions"><button id="diff">重新选择</button><button id="done" class="primary">回到故事</button></div>');
+ if($('times'))$('times').oninput=$('length').oninput=cost;
+ $('copyText').onclick=async()=>{
+  const btn=$('copyText'),item=$('takeText');
+  try{await navigator.clipboard.writeText(body);btn.textContent='已复制'}
+  catch{
+   if(!btn.isConnected)return;
+   const r=document.createRange();r.selectNodeContents(item);
+   const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+   let ok=false;try{ok=document.execCommand('copy')}catch{}
+   btn.textContent=ok?'已复制':'文字已选中，请复制'
+  }
+ };
+ $('done').onclick=closeSheet;
+ $('diff').onclick=()=>{closeSheet();$('cut').querySelector('[data-answer="'+(1-n)+'"]').focus({preventScroll:true})}
+}
 function investigate(i){
- const [name,ep,home,lines,have,need,ask,counter]=role(i);
- openSheet('待验证的需求　/　'+name,$('episode').textContent,brief('当事人的问题',prompts[district][i])+brief('已经拥有',have)+brief('还缺什么',need)+brief('去现场怎么问',ask)+brief('什么会改变判断',counter)+'<div class="muted">人物为创作情景。谁愿意付费、愿意付多少，尚未得到确认。</div><details><summary>这件事背后的世界变化</summary>'+fact(district)+'</details><div class="actions"><button class="primary" id="draft">看一份交付草案</button></div>');
+ const [name,,,,,,ask,counter]=role(i),s=stake(district,i);
+ openSheet('情景演绎　/　'+name,s.hook.join(''),
+ '<p class="muted">角色和对白均为创作。下面是待核实的判断，不能据此认定客户愿意付费。</p>'+
+ brief('谁可能为此付出代价',s.loss)+
+ brief('到现场怎么核实',ask)+brief('什么时候可以不做',counter)+
+ '<details><summary>相关研究与适用范围</summary>'+fact(district)+'</details><div class="actions"><button class="primary" id="draft">看一份交付草案</button></div>');
  $('draft').onclick=()=>idea(keyFor(i))
 }
+
 function fitSheet(){
  if($('sheet').hidden||!host)return;
  const box=frameElement.getBoundingClientRect(),top=Math.max(0,-box.top+(parent.document.querySelector('body>header')?.offsetHeight||0)),bottom=Math.min(box.height,parent.innerHeight-box.top);
- $('sheet').style.top=top+'px';$('sheet').style.bottom=Math.max(0,box.height-bottom)+'px';
- $('sheet').querySelector('section').style.maxHeight=Math.max(180,bottom-top-24)+'px'
+ const available=Math.max(0,bottom-top);
+ $('sheet').style.top=top+'px';$('sheet').style.bottom='auto';
+ $('sheet').style.height=available+'px';
+ $('sheet').querySelector('section').style.maxHeight=Math.max(0,available-24)+'px'
 }
 function openSheet(label,title,html){
  if($('sheet').hidden){lastFocus=document.activeElement;resumeSheet=playing}
@@ -249,13 +370,13 @@ function openSheet(label,title,html){
  $('sheetBody').innerHTML='<small>'+label+'</small><h2 id="sheetTitle">'+title+'</h2>'+html;
  $('sheet').hidden=false;fitSheet();$('sheet').querySelector('section').scrollTop=0;
  $('sheet').querySelector('.close').focus({preventScroll:true});
- if(host){parent.addEventListener('scroll',fitSheet);parent.addEventListener('resize',fitSheet)}
+ if(host){parent.addEventListener('scroll',fitSheet);parent.addEventListener('resize',fitSheet);window.addEventListener('resize',fitSheet);requestAnimationFrame(fitSheet)}
 }
 function closeSheet(){
  $('sheet').hidden=true;lastFocus?.focus({preventScroll:true});
  if(resumeSheet)play();
  resumeSheet=false;
- if(host){parent.removeEventListener('scroll',fitSheet);parent.removeEventListener('resize',fitSheet)}
+ if(host){parent.removeEventListener('scroll',fitSheet);parent.removeEventListener('resize',fitSheet);window.removeEventListener('resize',fitSheet)}
 }
 $('sheet').querySelector('.close').onclick=$('sheet').querySelector('.shade').onclick=closeSheet;
 window.addEventListener('pagehide',()=>{resumeSheet=false;stop();remember();if(!$('sheet').hidden)closeSheet()});
@@ -263,7 +384,7 @@ document.addEventListener('keydown',e=>{
  if(!$('sheet').hidden){
   if(e.key==='Escape')closeSheet();
   if(e.key==='Tab'){
-   const options=[...$('sheet').querySelectorAll('button,a,summary')].filter(n=>n.getClientRects().length);
+   const options=[...$('sheet').querySelectorAll('button,a,summary,input')].filter(n=>n.getClientRects().length);
    if(e.shiftKey&&document.activeElement===options[0]){e.preventDefault();options.at(-1).focus()}
    else if(!e.shiftKey&&document.activeElement===options.at(-1)){e.preventDefault();options[0].focus()}
   }
@@ -272,37 +393,71 @@ document.addEventListener('keydown',e=>{
  }
 });
 const day=()=>Math.floor((Date.now()+28800000)/86400000);
+// Existing numeric IDs 0..20 stay valid for decisions saved by earlier versions.
 const pool=seeds.flat();
 const extraKeys=Object.keys(contextualSeeds);
 pool.push(...Object.values(contextualSeeds));
-const keyFor=i=>extraKeys.includes(district+'-'+i)?16+extraKeys.indexOf(district+'-'+i):i*2+day()%2;
-const who=k=>k<16?k>>1:+extraKeys[k-16].split('-')[1];
-const where=k=>k<16?cast[who(k)][2]:+extraKeys[k-16].split('-')[0];
-const nonempty=()=>Object.keys(picks).filter(k=>pool[k]&&picks[k]);
+const owners=pool.map((_,k)=>{
+ const i=k<16?k>>1:+extraKeys[k-16].split('-')[1],d=k<16?cast[i][2]:+extraKeys[k-16].split('-')[0];
+ return {d,i}
+});
+const templates=new Map();
+for(const {d,i} of stories){
+ const s=stake(d,i);
+ s.options.forEach(([label,title,body,test],n)=>{
+  const k=pool.length;
+  templates.set(d+'-'+i+'-'+n,k);
+  pool.push([title,body,test]);owners.push({d,i,n})
+ })
+}
+const who=k=>owners[k].i,where=k=>owners[k].d;
+const keyFor=i=>{
+ const key=district+'-'+i;
+ const picked=chosen.get(key);
+ if(picked!==undefined)return templates.get(key+'-'+picked);
+ return templates.get(key+'-'+day()%2)
+};
+const nonempty=()=>Object.keys(picks).filter(k=>Object.prototype.hasOwnProperty.call(pool,k)&&picks[k]);
 function recommend(){
- const today=day(),offset=(today*5+actor)%16;
- const ranking=Array.from({length:16},(_,i)=>(offset+i*7)%16);
- const order=[keyFor(actor),...ranking.filter(k=>who(k)!==actor),...extraKeys.map((_,j)=>j+16),...ranking];
- const ids=[...new Set(order)].filter(k=>!picks[k]);
+ const key=situationKey(),today=day(),skipped=passed.has(key);
+ $('ideas').hidden=$('daily').hidden=skipped;
+ if(skipped){
+  $('rotate').hidden=true;$('ideas').replaceChildren();$('ideaTitle').textContent='已收起本集建议';
+  return
+ }
+ $('ideaTitle').textContent='可以为'+cast[actor][0]+'做什么？';
+ const all=owners.flatMap(({d,i},k)=>d===district&&i===actor&&!picks[k]?[k]:[]);
+ const pinned=keyFor(actor),start=all.length?today%all.length:0;
+ const ids=[...all.slice(start),...all.slice(0,start)].filter(k=>k!==pinned);
+ if(all.includes(pinned))ids.unshift(pinned);
  const batch=ids.length?Array.from({length:Math.min(2,ids.length)},(_,n)=>ids[(turn*2+n)%ids.length]):[];
  $('ideas').innerHTML=batch.map((k,n)=>{
-  const i=who(k);return '<button class="idea" data-seed="'+k+'"><em>0'+(n+1)+'</em><span><small>'+cast[i][0]+'　·　交付设想</small><strong>'+pool[k][0]+'</strong><span class="muted">看怎么来的　↗</span></span></button>'
- }).join('')||'<p>这组设想都已处理。可以在「我的取舍」里恢复。</p>';
+  const v=owners[k].n,s=stake(district,actor);
+  const tag=v===undefined?'交付设想':s.options[v][0];
+  return '<button class="idea" data-seed="'+k+'"><em>0'+(n+1)+'</em><span><small>'+tag+'</small><strong>'+pool[k][0]+'</strong><span class="muted">'+(v===undefined?'看如何试用':'看样张')+'　↗</span></span></button>'
+ }).join('')||'<p>这集的建议都已处理。可以在「我的取舍」里恢复。</p>';
  $('ideas').querySelectorAll('button').forEach(b=>b.onclick=()=>idea(+b.dataset.seed));
- $('rotate').hidden=ids.length<=2;$('daily').textContent='北京时间 '+new Date(today*86400000).toISOString().slice(0,10)+'　·　按当前人物与日期从策划库轮换。取舍保存在此浏览器。'
+ $('rotate').hidden=ids.length<=2;
+ $('daily').textContent='本集建议按北京时间每日轮换。取舍只保存在此浏览器。'
 }
+
 function saveChoice(k,v){
  if(v) picks[k]=v;else delete picks[k];
  const ok=write('choices',picks,'localStorage');
  recommend();return ok
 }
 function idea(k){
- const [title,trial,outcome]=pool[k],i=who(k),c=role(i,where(k)),p=places[where(k)];
- openSheet('灵感来自哪里　 /　 '+c[0],title,brief('01　世界变化 · '+p.name,p.steps[1])+brief('02　可能的断裂',c[4]+'，仍不等于'+c[5]+'。')+brief('03　试着交付',trial+'。')+brief('04　如何验收',outcome+'。')+'<div class="actions"><button class="primary" id="keep">值得试试</button><button id="shelve">暂时放弃</button><button id="seeCase">看人物</button></div>');
+ const [title,trial,outcome]=pool[k],i=who(k),d=where(k),c=role(i,d),s=stake(d,i),n=owners[k].n;
+ openSheet('交付设想　/　'+c[0],title,brief('谁碰到了什么',s.hook.join(''))+brief('可能付出的代价',s.loss)+
+ (n===undefined?brief('先试一次',trial+'。'):'<div class="takeaway"><p>'+esc(trial)+'</p></div>')+
+ brief('怎么知道有没有帮上忙',outcome.replace(/。?$/,'。'))+
+ '<details><summary>什么情况可以不做</summary><p>'+c[7]+'</p></details>'+
+ '<div class="actions"><button class="primary" id="keep">值得试试</button><button id="shelve">暂时放弃</button><button id="seeCase">看人物</button></div>');
  const decide=v=>{const ok=saveChoice(k,v);closeSheet();$('notice').textContent=ok?'已记入「我的取舍」':'仅本次打开有效';$('notice').hidden=false;setTimeout(()=>$('notice').hidden=true,2100)};
  $('keep').onclick=()=>decide('值得试试');$('shelve').onclick=()=>decide('暂时放弃');
- $('seeCase').onclick=()=>{closeSheet();district=where(k);showStory(i);$('portraits').scrollIntoView({block:'start'})}
+ $('seeCase').onclick=()=>{closeSheet();showStory(i,d);bringStory()}
 }
+
 function library(){
  openSheet('本机记录','我的取舍',nonempty().map(k=>'<div class="line"><button data-k="'+k+'">'+pool[k][0]+'</button><small>'+esc(picks[k])+'</small><button data-undo="'+k+'">恢复</button></div>').join('')||'<p>还没有做过选择。</p>');
  $('sheetBody').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>idea(+b.dataset.k));

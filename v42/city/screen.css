@@ -247,3 +247,123 @@ main.compact{max-width:var(--room,1280px)}
 #storyNum:before{content:'情景剧　';font:12px system-ui;letter-spacing:1px}
 @media(max-width:750px){#storyNum:before{content:none}}
 @media(max-width:385px){.switcher button{min-width:31px}}
+
+
+/* Stories start with the consequence. Episode names stay in the small line. */
+:root{--heat:#ffa183;--panel2:#142438}
+.episodeName{gap:12px}
+#storyNum{font:500 12px system-ui;color:var(--gold);letter-spacing:1px}
+#storyNum:before{content:'情景剧　'}
+#episode{font-size:13px;color:var(--dim);letter-spacing:1px}
+#theater .storyHead{padding:0 2.3%;background:#101e31}
+#hook{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 2px;margin:0;padding:0 2.3% 15px;letter-spacing:1px;line-height:1.36;font-size:clamp(23px,2.25vw,34px);background:#101e31}
+#hook b{color:var(--heat);font-weight:700}
+#hook span,#hook b{display:inline-block}
+#theater:fullscreen #hook{display:none}
+#other{display:grid;gap:0;margin-top:6px}
+#other button,.alternatives button{display:grid;grid-template-columns:5em 1fr auto;justify-items:start;align-items:center;text-align:left;gap:9px;width:100%;padding:12px 2px;color:var(--white);font-size:15px;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none}
+.alternatives small,#other small{color:var(--sea);letter-spacing:1px}
+#other b,.alternatives b{color:var(--gold)}
+#other button:hover,.alternatives button:hover{color:var(--gold);background:#ffcf8807}
+#angle{display:block;margin-bottom:9px}
+#cut{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:17px 2% 22px}
+.askline,.responses,.skipLine{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.askline h3{font-size:clamp(16px,1.45vw,20px);font-weight:600;line-height:1.5}
+#investigate,#noThanks{color:#aabbd1;min-height:31px;font-size:13px;flex:none}
+#investigate:hover,#noThanks:hover{color:var(--gold)}
+.responses{justify-content:flex-start}
+.responses button{color:#f6faff;text-wrap:balance;line-height:1.35;background:#182c43;border:1px solid #36506a;border-radius:9px;padding:9px 22px;font-weight:500;font-size:15px}
+.responses button span{margin-left:6px;color:var(--gold);font-size:13px}
+.responses button[aria-pressed=true],.responses button:hover{color:#ffe1ab;background:#382d26;border-color:#ae8650}
+.responses #skip,.responses #restoreCase{font-size:14px;font-weight:400;color:var(--dim);border:0;background:none;padding:7px 8px}
+.responses #skip:hover,.responses #restoreCase:hover{color:white}
+#cut.dismissed{flex-direction:row;flex-wrap:wrap;align-items:center}
+.skipLine{justify-content:flex-end}
+#noThanks{color:var(--sea)}
+.alternatives{margin-bottom:14px}
+.alternatives button{font-size:14px}
+.alternatives b{font:23px Georgia}
+#sheet section{width:min(93%,548px)}
+#sheetBody>small{display:block;padding-right:25px}
+#sheetBody>p{font-size:13px}
+#sheetTitle{font-size:clamp(21px,2.1vw,26px);text-wrap:pretty;margin:6px 0 15px;line-height:1.4}
+.takeaway{background:linear-gradient(#fcf3df 96%,#f7ecd3);border-radius:4px 11px 11px 4px;border-left:5px solid var(--gold);box-shadow:0 7px 22px #060d1736;padding:18px 20px 13px;margin-bottom:11px;color:#192332}
+.takeaway p{font:600 17px/1.85 var(--serif);white-space:pre-line;user-select:text}
+.copy{display:block;min-height:34px;border:1px solid #19304180;border-radius:6px;padding:4px 12px;margin:13px 0 0 auto;font-size:13px;color:#213747;font-weight:600}
+.copy:hover{background:#19283b;color:#fff}
+.estimate summary{color:var(--gold)}
+.inputs{display:flex;align-items:flex-end;gap:12px;margin-top:12px;font-size:13px}
+.inputs span{padding-bottom:11px}
+.inputs label{flex:1}
+.inputs input{font-size:16px;color:white;display:block;padding:9px 10px;margin-top:6px;border:1px solid #354e68;background:#071627;border-radius:7px;width:100%}
+#spent{font-size:18px;display:block;margin-top:10px;color:var(--sea)}
+.hourBlocks{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:7px 0 12px}
+.hourBlocks i{width:min(19px,4vw);height:18px;background:linear-gradient(90deg,var(--sea) var(--fill),#2a3f57 var(--fill));border-radius:3px;animation:grow .4s;transform-origin:left}
+.hourBlocks span{margin-left:6px;font-size:11px;color:var(--dim)}
+#theater .sub{letter-spacing:.4px;font-size:clamp(17px,1.6vw,23px)}
+@media(min-width:751px){
+ #theater:not(:fullscreen) .storyHead{padding-top:1px}
+ #theater .storyHead button,#theater .choice{height:36px;min-height:36px}
+ #theater .choice{padding-inline:10px}
+ .compact .desk{padding-block:5px}
+ #hook{padding-bottom:12px}
+ .spread{grid-template-columns:1.2fr 1fr}
+}
+@media(max-width:750px){
+ #theater .storyHead{padding:1px 1% 0 4%}
+ .episodeName{gap:7px}#storyNum,#episode{font:11px system-ui;letter-spacing:0}
+ #storyNum:before{content:'情景剧 '}
+ #theater .storyHead button,#theater .choice{min-height:37px;height:37px}
+ #hook{padding:0 4% 11px;font-size:clamp(18px,5.25vw,24px);letter-spacing:.6px}
+ #hook span,#hook b{white-space:nowrap}
+ #theater .sub{font-size:16px;min-height:65px;padding:6px 4%;line-height:1.55;text-wrap:balance}
+ #cut{padding:14px 2% 17px;gap:9px}
+ .askline{gap:7px}#investigate{font-size:11px}
+ .askline h3{font-size:15px}
+ .responses{gap:6px;width:100%}
+ .responses button{flex:1;padding:8px 3px;font-size:13px;min-height:44px}
+ .responses button span{display:none}
+ .responses #skip,.responses #restoreCase{padding:6px 1px;font-size:12px;flex:0 0 6.1em}
+ #other button,.alternatives button{font-size:14px;grid-template-columns:4.3em 1fr auto;gap:5px}
+ #other small,.alternatives small{font-size:11px}
+ .ideas{padding-top:16px}.sectionLabel{gap:7px;margin-bottom:10px}.sectionLabel h3{width:auto;font-size:16px}
+ .sectionLabel button{padding:4px 8px;min-height:34px;font-size:12px}
+ #sheet section{padding:19px}
+ .takeaway{padding:13px 14px 11px}
+ .takeaway p{font-size:16px;line-height:1.7}
+ .brief{padding:6px 0 4px 12px}
+ .brief p{font-size:14px}
+}
+@media(max-width:370px){
+ #episode{display:none}.sectionLabel h3{width:100%}.responses button{font-size:12px}.responses #skip{flex-basis:5.5em}
+ #hook{font-size:17px}
+ #theater .sub{font-size:15px}
+ .askline{align-items:center;gap:2px}.askline h3{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #theater:fullscreen .sub{min-height:34px;font-size:14px;padding:1px 0}
+}
+
+#sheet{grid-template-rows:minmax(0,1fr)}
+#sheet section{min-height:0;overscroll-behavior:contain}
+#headline span{display:inline-block}
+@media(max-width:750px){
+ #headline span{display:block}
+ #headline{font-size:clamp(19px,5.7vw,24px)}
+ .inspecting #headline{font-size:clamp(17px,5.4vw,23px)}
+ #theater .storyHead{padding-right:2%}
+ .sectionLabel button{font-size:12px}
+}
+@media(max-width:425px){
+ #hook{font-size:clamp(16px,4.9vw,20px)}
+}
+@media(min-width:345px) and (max-width:370px){
+ .sectionLabel h3{width:auto;font-size:15px}
+}
+
+#storyLink{position:relative;margin-right:6px;color:#b5cae0}
+#storyLink svg{width:16px}
+#storyLink:hover{color:var(--gold)}
+#storyLink.copied:before{position:absolute;right:5%;background:#9de3d5;padding:2px 7px;color:#102133;border-radius:5px;content:'链接已复制';font-size:12px;white-space:nowrap;pointer-events:none}
+#shareUrl{font:15px system-ui;padding:11px;margin-top:1em;background:#061224;border:1px solid #42607b;border-radius:5px;width:100%}
+@media(max-width:440px){#storyLink{margin-right:0}#episode{display:none}}
