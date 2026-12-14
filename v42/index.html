@@ -458,7 +458,7 @@ function resize(){let r=cv.getBoundingClientRect();if(r.width<2||r.height<2)retu
 function project(p){let [x,y,z]=p,ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),X=x*ca-y*sa,Y=x*sa+y*ca,Z=z*cp-Y*sp,D=z*sp+Y*cp,scale=Math.min(w/9.2,h/7.1)*zoom,per=4.8/(4.8+D*.13);return[w/2+X*scale*per,h*.52-Z*scale*per,D]}
 function select(id){selected=id;let n=byId(id);if(!n){card.hidden=true;return}let rel=links.filter(l=>l[0]===id||l[1]===id);card.innerHTML='<button class="close" aria-label="关闭">×</button><div class="type">'+({scene:'场景',mechanism:'共同机制',theme:'核心母题',method:'思考方法'}[n[2]])+'</div><strong>'+n[1]+'</strong><p>'+n[4]+'</p><div class="peers-title">关联对象 · 点击继续探索</div><div class="peers">'+rel.map(l=>{let id2=l[0]===id?l[1]:l[0],o=byId(id2);return '<button data-peer="'+id2+'">'+o[1]+'</button>'}).join('')+'</div><small>演示关联：已标注有依据或待验证，正式版需逐条绑定来源。</small>';card.hidden=false;card.querySelector('.close').onclick=()=>{selected=null;card.hidden=true};card.querySelectorAll('[data-peer]').forEach(b=>b.onclick=()=>select(b.dataset.peer))}
 function reset(){yaw=-.42;pitch=.22;zoom=1;Object.keys(visible).forEach(k=>visible[k]=true);['exSceneToggle','exMechanismToggle','exThemeToggle','exMethodToggle'].forEach(id=>document.getElementById(id).classList.add('active'));selected=null;card.hidden=true}
-function draw(now){raf=requestAnimationFrame(draw);if(document.getElementById('explore').classList.contains('hidden')||document.hidden)return;if(!w||!h)resize();if(!w||!h)return;ctx.clearRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#101b2b');bg.addColorStop(.58,'#0b1422');bg.addColorStop(1,'#09111c');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+function draw(now){raf=requestAnimationFrame(draw);if(document.getElementById('explore').classList.contains('hidden')||document.hidden||!stage.offsetWidth)return;if(!w||!h)resize();if(!w||!h)return;ctx.clearRect(0,0,w,h);let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#101b2b');bg.addColorStop(.58,'#0b1422');bg.addColorStop(1,'#09111c');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
 for(let i=0;i<125;i++){let x=i*137.51%w,y=i*83.17%h;ctx.fillStyle='rgba(202,220,238,'+(.1+i%5*.045)+')';ctx.beginPath();ctx.arc(x,y,i%17===0?1.15:.55,0,Math.PI*2);ctx.fill()}
 let points=new Map(nodes.map(n=>[n[0],project(n[3])])),active=selected?new Set(links.filter(l=>l[0]===selected||l[1]===selected).flatMap(l=>[l[0],l[1]])):null;hit=[];
 links.forEach((l,i)=>{if(!visible[byId(l[0])[2]]||!visible[byId(l[1])[2]])return;let a=points.get(l[0]),b=points.get(l[1]),on=active&&active.has(l[0])&&active.has(l[1]),col=l[2]==='迁移'?'#b39af0':l[2]==='启发'?'#edc987':l[3]?'#75cfc1':'#83b8ed';ctx.save();ctx.globalAlpha=selected?(on?.95:.08):(l[3]?.48:.23);ctx.strokeStyle=col;ctx.lineWidth=on?2.3:1.1;ctx.setLineDash(l[3]?[]:[4,6]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.quadraticCurveTo((a[0]+b[0])/2+(i%3-1)*18,(a[1]+b[1])/2-12,b[0],b[1]);ctx.stroke();ctx.setLineDash([]);if(l[3]&&(!selected||on)){let t=(now/3200+i*.17)%1,x=(1-t)*(1-t)*a[0]+2*(1-t)*t*((a[0]+b[0])/2+(i%3-1)*18)+t*t*b[0],y=(1-t)*(1-t)*a[1]+2*(1-t)*t*((a[1]+b[1])/2-12)+t*t*b[1];ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill()}ctx.restore()});
@@ -3442,7 +3442,33 @@ mo.observe($('#insp42')||document.body,{childList:true,subtree:true});
 })();
 </script>
 
-<script id="explore-stage03-loader">(()=>{let loading=false;function load(){if(location.hash!=='#explore'||loading||document.getElementById('ling03Stage'))return;loading=true;const s=document.createElement('script');s.src='./explore-stage03.js?v=20261214d';s.onerror=()=>{loading=false;s.remove()};document.head.append(s)}window.addEventListener('hashchange',load);load()})();</script>
+<script id="explore-stage03-loader">(()=>{if(new URLSearchParams(location.search).get('classic03')!=='1')return;let loading=false;function load(){if(location.hash!=='#explore'||loading||document.getElementById('ling03Stage'))return;loading=true;const s=document.createElement('script');s.src='./explore-stage03.js?v=20261214d';s.onerror=()=>{loading=false;s.remove()};document.head.append(s)}window.addEventListener('hashchange',load);load()})();</script>
+<script id="weekly-works-03">
+(()=>{
+ const legacy=new URLSearchParams(location.search).get('classic03')==='1';
+ const section=document.getElementById('explore');
+ if(!section)return;
+ if(legacy){
+   const a=document.createElement('a');a.href='./#explore';a.textContent='返回每周作品';a.style.cssText='color:#ffd399;display:inline-block;padding:10px 0';section.prepend(a);
+   return;
+ }
+ const old=section.querySelector('.explore-only42');old.style.setProperty('display','none','important');
+ let frame;
+ function enter(){
+   if(location.hash!=='#explore'){if(frame){frame.remove();frame=null}return}
+   if(frame)return;
+   frame=document.createElement('iframe');frame.title='凌哥每周作品展';frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;
+   frame.style.cssText='width:100%;min-height:530px;height:calc(100svh - 105px);display:block;background:#080d15;border:0;border-radius:12px';
+   frame.addEventListener('load',()=>{try{
+    const m=frame.contentDocument.getElementById('page');if(!m)return;
+    const f=frame,fit=()=>{const h=Math.max(520,Math.ceil(m.getBoundingClientRect().height)+3,window.innerHeight-110);if(Math.abs(f.getBoundingClientRect().height-h)>4)f.style.height=h+'px'};
+    if(typeof ResizeObserver==='function'){const o=new ResizeObserver(fit);o.observe(m);f.contentWindow.addEventListener('pagehide',()=>o.disconnect(),{once:true})}fit();
+   }catch{}});
+   frame.src='./realm03/weekly.html';section.prepend(frame)
+ }
+ window.addEventListener('hashchange',enter);enter()
+})();
+</script>
 
 <style id="ling01IntegratedStyle">#home.ling01-upgraded>:not(#ling01FrameHost){display:none!important}#ling01FrameHost{display:block;width:100%;min-width:0}#ling01FrameHost iframe{display:block;width:100%;border:0;background:#080e19;border-radius:8px}</style>
 <script id="ling01IntegratedLoader">

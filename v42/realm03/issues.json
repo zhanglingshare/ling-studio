@@ -1,0 +1,13 @@
+[
+  {
+    "date":"2026-12-14",
+    "folder":"weeks/2026-12-14",
+    "master":"week.mp4",
+    "format":"720p · 60 fps",
+    "works":[
+      {"title":"F1 夜间换胎","label":"F1 赛车","id":"race","scene":"pit","seconds":10,"desc":"从赛车进站到换好轮胎出站，十秒看完整场配合。","action":"玩换胎","href":"../f1/","source":"https://github.com/zhanglingshare/ling-studio/commit/e280faf076ae1049e6ffae618478b33745a70cc3"},
+      {"title":"歼20 夜航","label":"歼20","id":"flight","scene":"air","seconds":12,"desc":"跟着镜头，从夜间机库走向跑道，再飞入夜空。","action":"打开","href":"https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/math-home/airbase3d.html","source":"https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548"},
+      {"title":"苍穹破阵","label":"游戏版初一数学","id":"math","scene":"game","seconds":18,"desc":"飞行途中，哪一个才是一元一次方程？选对了，继续闯关。","action":"玩数学","href":"https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5-delta/","source":"https://github.com/zhanglingshare/grade7-math-visualized/commit/b784744ad093abeed578e35982f142f0024ffdb6"}
+    ]
+  }
+]
