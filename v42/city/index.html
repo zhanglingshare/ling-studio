@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界变局 · 众生百态</title><link rel="stylesheet" href="screen.css">
+<main id="page">
+<section id="world" hidden>
+<header><h1><i>04</i> 世界变局</h1><nav id="views" aria-label="观察视角"></nav></header>
+<div class="atlas">
+<div class="map">
+<svg id="flow" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 500">
+<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<g id="routes"></g></svg>
+<div id="pins"></div><div id="mapLabel"></div>
+</div>
+<div class="lead"><div class="eyebrow" id="event"></div><h2 id="headline"></h2></div>
+</div>
+<div id="onMap"></div>
+<div class="console">
+<div class="transport"><button class="circle" id="play" aria-label="播放推演"></button>
+<div class="scrub"><input type="range" id="time" min="0" max="100" value="50" aria-label="推演进度"><div id="ticks"></div></div></div>
+<div id="caption" aria-live="polite"></div>
+<button class="primary" id="into"></button>
+</div>
+<section class="spread"><div class="thesis"><small id="angle"></small><div id="contrast"></div><div id="other"></div></div><div id="fact"></div></section>
+</section>
+<section id="people" hidden>
+<header><h1><i>05</i> 众生百态</h1><button id="return"></button></header>
+<div id="portraits" aria-label="人物选择"></div>
+<div class="story"><div class="storyHead"><div><small id="storyNum"></small><h2 id="episode"></h2></div><button class="circle" id="movie" aria-label="播放漫画"></button></div>
+<div id="panels"></div>
+<div id="storyProgress"></div>
+</div>
+<div id="cut"></div>
+<div class="ideas"><div class="sectionLabel"><h3>今天，能交付什么？</h3><button id="rotate">换一批</button><button id="library">我的取舍</button></div>
+<div id="ideas"></div><p id="daily"></p></div>
+</section>
+<details id="signals"><summary>观察底稿</summary><div id="notes"></div></details>
+<div id="sheet" hidden><div class="shade"></div><section role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><button class="close" aria-label="关闭">×</button><div id="sheetBody"></div></section></div>
+<div id="notice" role="status" hidden></div>
+</main>
+<script src="data.js"></script><script src="scene.js"></script>
+</html>
