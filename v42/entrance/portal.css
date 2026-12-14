@@ -1,0 +1,252 @@
+/* 00 · 凌哥工作台 */
+html.portal29,html.portal29 body{background:#050a15;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.portal29 body{padding-bottom:0}
+html.portal29 body::before{display:none}
+html.lg-locked{overflow:hidden}
+#portal29,#lgDialog{
+ --orange:#ff853b;--bg:#050a15;--gutter:clamp(32px,6.15vw,124px);
+ font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ color:#f9faff;-webkit-font-smoothing:antialiased;
+}
+#portal29{isolation:isolate;position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--bg);text-align:left}
+:is(#portal29,#lgDialog) :is(a,button){box-sizing:border-box;color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;margin:0;letter-spacing:normal;box-shadow:none;border-radius:0;font:inherit;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:is(#portal29,#lgDialog) :is(button,a):focus-visible{outline:3px solid #ffbe76;outline-offset:4px}
+:is(#portal29,#lgDialog) .lg-icon{width:1.27em;height:1.27em;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;fill:none}
+#portal29 .lg-width{width:min(1700px,100% - 2 * var(--gutter));margin-inline:auto;position:relative}
+#portal29 .lg-hero{position:relative;display:flex;flex-direction:column;justify-content:center;
+ height:clamp(500px,calc(100svh - 14vw - 120px),min(47vw,915px));min-height:min(39.2vw,875px)}
+#portal29 .lg-stage{position:absolute;overflow:hidden;inset:0 0 auto;height:100%;pointer-events:none;z-index:-1}
+#portal29 .lg-art{position:absolute;left:50%;top:clamp(16px,2.4vw,48px);width:max(100vw,1100px);aspect-ratio:1920/819;transform:translateX(-50%);max-width:2180px;mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 76%,transparent 99%)}
+#portal29 .lg-art img,#portal29 .lg-light{width:100%;height:100%;position:absolute;inset:0;max-width:none;display:block}
+#portal29 .lg-stage:after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(180deg,#050a15c9,transparent 25%,transparent 72%,var(--bg) 100%),linear-gradient(90deg,#040a17cb 0%,#04091893 24%,#0409181c 49%,transparent 71%)}
+#portal29 .lg-ray{animation:lgRay 6s linear infinite}
+#portal29 .lg-scan{animation:lgScan 4.2s ease infinite}
+#portal29 .lg-road{animation:lgRoad 2.9s ease infinite}
+#portal29 .lg-light g{animation:lgGlimmer 3.6s ease-in-out infinite}
+@keyframes lgGlimmer{0%,100%{opacity:.12}50%{opacity:.9}}
+@keyframes lgScan{0%{transform:translateY(0);opacity:0}38%{opacity:.8}80%,100%{transform:translateY(-79px);opacity:0}}
+@keyframes lgRay{from{stroke-dashoffset:56}to{stroke-dashoffset:-944}}
+@keyframes lgRoad{0%{stroke-dashoffset:60;opacity:0}40%{opacity:1}89%,100%{stroke-dashoffset:-452;opacity:0}}
+#portal29 .lg-bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:22px;height:clamp(78px,6.5vw,110px);padding-top:env(safe-area-inset-top);z-index:3}
+#portal29 .lg-brand{display:flex;align-items:center;gap:11px;white-space:nowrap;font-size:clamp(21px,1.62vw,28px);font-weight:880;letter-spacing:.025em}
+#portal29 .lg-brand svg{width:1.52em;height:auto}
+#portal29 .lg-nav,#portal29 .lg-utils{display:flex;align-items:center}
+#portal29 .lg-nav{gap:clamp(25px,3vw,56px)}
+#portal29 .lg-nav a{position:relative;color:#e4e8ef;padding-block:12px;font-size:clamp(14px,1.13vw,18px);font-weight:560;white-space:nowrap;transition:color .2s;text-shadow:0 1px 5px #050811}
+#portal29 .lg-nav a:is(:hover,[aria-current]){color:white}
+#portal29 .lg-nav a::after{content:"";position:absolute;bottom:2px;left:50%;border-radius:4px;width:22px;height:3px;background:var(--orange);transform:translateX(-50%) scaleX(0);transition:transform .2s}
+#portal29 .lg-nav a:is(:hover,[aria-current])::after{transform:translateX(-50%) scaleX(1)}
+#portal29 .lg-utils{gap:12px}
+#portal29 .lg-utils button,#lgDialog .lg-close{display:inline-flex;gap:9px;height:42px;align-items:center;justify-content:center;border-radius:24px;font-size:14px;font-weight:600;white-space:nowrap;border:1px solid #eaf1ff48;background:#071327a6;backdrop-filter:blur(12px);transition:background .2s,border-color .2s}
+#portal29 .lg-utils .lg-listen{padding:0 17px}
+#portal29 .lg-listen svg{color:#ff994d;width:21px;height:21px}
+#portal29 .lg-utils .lg-menu,#lgDialog .lg-close{width:42px;font-size:16px}
+#portal29 .lg-utils button:hover,#lgDialog .lg-close:hover{background:#21304de8;border-color:#ff9f57}
+#portal29 .lg-copy{padding-top:clamp(56px,4vw,88px);z-index:1}
+#portal29 .lg-eyebrow{display:flex;align-items:center;gap:14px;color:#ff9d58;font-family:Arial,Helvetica,sans-serif;font-size:clamp(13px,1vw,17px);font-weight:700;letter-spacing:.24em}
+#portal29 .lg-eyebrow i{width:42px;height:2px;background:var(--orange)}
+#portal29 .lg-copy h1{display:block;margin:14px 0 clamp(17px,1.5vw,26px);letter-spacing:-.041em;font-style:normal;font-weight:950;font-size:clamp(55px,5.28vw,104px);line-height:1.18;text-shadow:none;color:#fff;white-space:nowrap;-webkit-text-stroke:.014em}
+#portal29 .lg-copy h1 em{color:#ff893e;font-style:normal;display:inline-block;margin-left:.045em}
+#portal29 .lg-copy p{margin:0;color:#d5dce9;font-size:clamp(16px,1.29vw,22px);line-height:1.86;letter-spacing:.015em;font-weight:460;text-shadow:0 1px 5px #020917,0 2px 16px #020917}
+#portal29 .lg-actions{display:flex;align-items:center;gap:16px;margin-top:clamp(24px,2.5vw,46px)}
+:is(#portal29,#lgDialog) .lg-primary,#portal29 .lg-play{display:inline-flex;align-items:center;justify-content:center;gap:11px;border-radius:10px;height:clamp(52px,4vw,66px);padding:0 clamp(23px,2.2vw,40px);font-size:clamp(16px,1.21vw,21px);line-height:1;font-weight:750;transition:transform .25s,background .25s,box-shadow .25s;white-space:nowrap}
+:is(#portal29,#lgDialog) .lg-primary{background:linear-gradient(105deg,#ff9c49,#ff742f);color:#1b1008;box-shadow:0 7px 30px #ff762322,inset 0 1px 0 #ffd19d8f}
+#portal29 .lg-play{font-weight:600;color:white;background:#081328aa;border:1px solid #d6e3ff5e;backdrop-filter:blur(12px)}
+#portal29 .lg-play span{font:500 .84em/1.1 system-ui;font-variant-numeric:tabular-nums;opacity:.8;color:#e0e9fc;border-left:1px solid #d8e4f659;padding-left:12px}
+#portal29 .lg-play svg{width:1.05em}
+#portal29 .lg-play:hover{transform:translateY(-3px);background:#22334dde}
+:is(#portal29,#lgDialog) .lg-primary:hover{transform:translateY(-3px);box-shadow:0 6px 37px #ff732343;background:#ffac61}
+#portal29 .lg-showcase{padding:2px 0 max(38px,env(safe-area-inset-bottom));z-index:1}
+#portal29 .lg-shelf{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(12px,1.1vw,22px)}
+#portal29 .lg-shelf h2{display:flex;align-items:center;gap:16px;padding:0;margin:0;color:white;font-size:clamp(21px,1.6vw,28px);font-weight:820;line-height:1.3;letter-spacing:.018em;border:0;background:none}
+#portal29 .lg-shelf i{width:5px;height:21px;display:inline-block;background:#ff8135;transform:skewX(-19deg);margin-left:4px;box-shadow:7px 0 0 #ed803899}
+#portal29 .lg-all{display:flex;gap:8px;align-items:center;color:#bec9dc;font-size:14px;line-height:2.5;font-weight:500}
+#portal29 .lg-all:hover{color:#ff9d5c}
+#portal29 .lg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.45vw,28px)}
+#portal29 .lg-tile{color:white;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;aspect-ratio:1.72;min-height:144px;padding:clamp(14px,1.38vw,26px);border-radius:14px;background:#101c34;overflow:hidden;transition:transform .26s,box-shadow .26s;transform:translateZ(0)}
+#portal29 .lg-tile img,#portal29 .lg-tile:before,#portal29 .lg-tile:after{content:"";position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#portal29 .lg-tile img{object-fit:cover;z-index:-2;transition:transform .5s cubic-bezier(.2,.7,.26,1)}
+#portal29 .lg-tile:before{background:linear-gradient(0deg,#040917f5 0%,#040814b0 25%,transparent 69%),linear-gradient(29deg,#0008,transparent 54%)}
+#portal29 .lg-tile:after{border-radius:inherit;box-shadow:inset 0 0 0 1px #c7dcff30;transition:box-shadow .26s}
+#portal29 .lg-tile span{display:inline-flex;gap:6px;align-items:center;font-size:clamp(13px,.98vw,16px);line-height:1.5;color:#e4ebf8;text-shadow:0 1px 7px #000;font-weight:530}
+#portal29 .lg-tile strong{font-size:clamp(18px,1.5vw,27px);line-height:1.4;font-weight:780;text-shadow:0 2px 9px #0008}
+#portal29 .lg-tile:hover{transform:translateY(-5px);box-shadow:0 10px 24px #020609a1}
+#portal29 .lg-tile:is(:hover,:focus-visible) img{transform:scale(1.08)}
+#portal29 .lg-tile:is(:hover,:focus-visible)::after{box-shadow:inset 0 0 0 2px #ffa465}
+@keyframes lgEnter{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ #portal29 .lg-copy>*{animation:lgEnter .62s cubic-bezier(.18,.79,.37,1) backwards}
+ #portal29 .lg-copy h1{animation-delay:.06s}#portal29 .lg-copy p{animation-delay:.15s}#portal29 .lg-actions{animation-delay:.21s}
+ #portal29 .lg-showcase{animation:lgEnter .7s .27s backwards}
+}
+
+#lgDialog:not([open]),#lgDialog [hidden]{display:none!important}
+#lgDialog[open]{display:block;position:fixed;inset:0;max-width:94vw;width:620px;max-height:94vh;max-height:94dvh;margin:auto;padding:0;overflow:auto;background:#0e182a;color:#f5f8ff;border:1px solid #a7cbfa40;box-shadow:0 24px 120px #0009;border-radius:20px;overscroll-behavior:contain}
+#lgDialog::backdrop{background:#000616c9;backdrop-filter:blur(9px)}
+#lgDialog .lg-close{position:absolute;top:13px;right:14px;z-index:5;background:#0e182a}
+#lgDialog section{padding:36px 32px}
+#lgDialog h2{font-size:25px;letter-spacing:0;line-height:1.4;color:#fff;margin:0 42px 22px 0;padding:0;border:0}
+#lgDialog p{font-size:16px;line-height:1.8;color:#c9d4e5;margin:18px 0}
+#lgDialog .lg-kicker{font-size:14px;letter-spacing:.04em;color:#ffac65;margin-bottom:13px}
+#lgDialog .lg-links,#lgDialog .lg-cut,#lgDialog .lg-regions{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+#lgDialog .lg-links a,#lgDialog .lg-cut button,#lgDialog .lg-regions a{display:flex;gap:12px;align-items:center;font-weight:600;font-size:16px;line-height:1.5;border:1px solid #9ab6ed28;background:#17243a;color:#e6eeff;padding:16px;border-radius:12px;transition:background .2s}
+#lgDialog .lg-links svg,#lgDialog .lg-cut svg{color:#ffa45f}
+#lgDialog .lg-regions{grid-template-columns:repeat(3,1fr)}
+#lgDialog .lg-regions a,#lgDialog .lg-cut button{flex-direction:column;gap:5px;align-items:flex-start;font-size:14px;color:#bccae4}
+#lgDialog .lg-regions a{background:linear-gradient(#1024487a,#071426f2),url(city.webp) center/cover;justify-content:flex-end;min-height:130px}
+#lgDialog .lg-regions b{font-size:21px;color:#fff}
+#lgDialog .lg-cut b{display:flex;gap:6px;align-items:center;color:white;font-size:16px}
+#lgDialog .lg-cut button:nth-child(2) svg{color:#77dfff}
+#lgDialog :is(.lg-links a,.lg-regions a,.lg-cut button):hover{background-color:#233451;border-color:#eaa467}
+#lgDialog .lg-primary{font-size:16px;height:48px}
+#lgDialog[data-open="intro"]{width:min(90vw,1000px,132dvh)}
+#lgDialog[data-open="story"]{width:min(94vw,1200px);width:min(94vw,1200px,160dvh - 236px)}
+#lgDialog section:is([data-pane="intro"],[data-pane="story"]){padding:0}
+#lgDialog .lg-viewhead{display:flex;align-items:center;min-height:68px;gap:16px;padding:0 72px 0 22px}
+#lgDialog .lg-viewhead span,#lgDialog .lg-viewhead a{font-size:14px;font-weight:500;color:#ffb670}
+#lgScreen{aspect-ratio:16/9;width:100%;position:relative;background:#000}
+#lgScreen video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+#lgDialog .lg-chapters{display:flex;justify-content:center;gap:12px;padding:12px}
+#lgDialog .lg-chapters button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;background:#1a2940;padding:10px 18px;border-radius:9px;min-height:44px}
+#lgDialog .lg-chapters span{font-size:.88em;color:#bdc7d9}
+#lgDialog .lg-chapters button[aria-pressed=true]{background:#38291f;color:#ffb36b;box-shadow:inset 0 0 0 1px #ff934982}
+#lgDialog .lg-chapters button[aria-pressed=true] span{color:inherit}
+#lgDialog .lg-tip{font-size:15px;text-align:center;color:#dfebff;padding:16px 18px;line-height:1.75}
+#lgDialog .lg-tip :is(a,button){color:#ffb36b;overflow-wrap:anywhere;max-width:100%}
+#lgDialog .lg-cinema{position:relative;isolation:isolate;aspect-ratio:16/9;background:#060d20}
+#lgDialog .lg-cinema video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#lgDialog .lg-caption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:5%;background:linear-gradient(0deg,#040a19,transparent 70%)}
+#lgDialog .lg-caption span{font-weight:700;color:#ffae65;letter-spacing:.16em;margin-bottom:8px}
+#lgDialog .lg-caption h2{white-space:pre-line;margin:0;font-size:clamp(20px,3vw,40px);text-shadow:0 2px 10px #0008}
+#lgDialog .lg-controls,#lgMarks{display:flex;align-items:center;gap:12px}
+#lgDialog .lg-controls{padding:15px 20px;justify-content:space-between}
+#lgDialog .lg-controls button{display:grid;place-items:center;min-width:39px;min-height:40px;font-size:15px;border-radius:8px}
+#lgDialog .lg-controls button:is(:hover,[aria-pressed="true"]){color:#ff9349;background:#20314a}
+#lgMarks{flex:1;max-width:390px;gap:4px;margin-right:8px}
+#lgDialog #lgMarks button{min-width:0;flex:1}
+#lgMarks button:after{content:'';background:#455670;border-radius:5px;width:100%;height:5px}
+#lgMarks button[aria-current="step"]:after{background:var(--orange)}
+#lgDialog #lgNotice{padding:0 20px;font-size:14px}
+@media(max-width:1100px){
+ #portal29 .lg-nav{gap:19px}
+ #portal29 .lg-hero{min-height:490px;height:min(51vw,580px)}
+ #portal29 .lg-art{left:48%;top:29px}
+ #portal29 .lg-stage:after{background:linear-gradient(0deg,#050a15 0%,transparent 28%,transparent 72%,#040a17bd),linear-gradient(90deg,#020a19c9 0%,#060c20a3 36%,transparent 68%)}
+ #portal29 .lg-copy h1{font-size:5.8vw}
+ #portal29 .lg-tile{min-height:148px;aspect-ratio:auto;padding:14px}
+ #portal29 .lg-tile strong{font-size:17px}
+}
+@media(max-width:940px){
+ #portal29 .lg-nav{display:none}
+ #portal29 .lg-copy h1{font-size:54px}
+ #portal29 .lg-copy p{font-size:16px;max-width:396px}
+ #portal29 .lg-art{width:1070px;left:45%}
+ #portal29 .lg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #portal29 .lg-tile{aspect-ratio:2;min-height:0;padding:18px}
+ #portal29 .lg-tile strong{font-size:20px}
+ #portal29 .lg-stage:after{background:linear-gradient(0deg,#050a15 0%,transparent 30%,transparent 75%,#050a15de),linear-gradient(90deg,#020a19e6 0%,#050c1eb3 40%,transparent 75%)}
+}
+@media(max-width:730px){
+ #portal29{--gutter:clamp(18px,5.1vw,28px);--pic:clamp(347px,94vw,468px)}
+ #portal29 .lg-hero{height:auto;min-height:0;display:block}
+ #portal29 .lg-bar{height:calc(62px + env(safe-area-inset-top))}
+ #portal29 .lg-brand{font-size:20px;gap:7px}
+ #portal29 .lg-utils{gap:8px}
+ #portal29 .lg-utils button,#portal29 .lg-utils .lg-menu{height:37px;gap:6px;font-size:13px;background:#07132762}
+ #portal29 .lg-utils .lg-menu{width:37px}
+ #portal29 .lg-utils .lg-listen{padding:0 12px}
+ #portal29 .lg-utils .lg-icon{width:17px;height:17px}
+ #portal29 .lg-art{top:calc(26px + env(safe-area-inset-top));width:calc(var(--pic)*2.346);left:50%;transform:translateX(-60.3%);mask-image:linear-gradient(0deg,transparent,#000 30%,#000 91%,transparent)}
+ #portal29 .lg-stage{height:calc(var(--pic) + 29px + env(safe-area-inset-top))}
+ #portal29 .lg-stage:after{background:linear-gradient(0deg,var(--bg) 0%,#050a15a9 15%,#050a1511 47%,transparent 73%,#050a1580 92%,#050a15)}
+ #portal29 .lg-copy{padding-top:calc(var(--pic)*.746 + 12px + env(safe-area-inset-top))}
+ #portal29 .lg-eyebrow{gap:10px;font-size:12px;text-shadow:0 1px 6px #090807}
+ #portal29 .lg-eyebrow i{width:25px}
+ #portal29 .lg-copy h1{font-size:clamp(37px,10.8vw,56px);margin:8px 0 12px}
+ #portal29 .lg-copy p{max-width:none;font-size:16px;line-height:1.7;letter-spacing:0}
+ #portal29 .lg-actions{margin-top:21px;gap:12px}
+ #portal29 .lg-actions a{height:49px;flex:auto;padding:0 11px;gap:8px;font-size:16px}
+ #portal29 .lg-play span{font-size:13px;padding-left:9px}
+ #portal29 .lg-shelf{margin:27px 0 12px}
+ #portal29 .lg-shelf h2{font-size:20px;gap:14px}
+ #portal29 .lg-grid{gap:12px}
+ #portal29 .lg-tile{aspect-ratio:1.37;padding:12px;border-radius:11px;gap:2px}
+ #portal29 .lg-tile strong{font-size:clamp(15px,3.97vw,19px);letter-spacing:-.015em;line-height:1.45}
+ #portal29 .lg-tile span{font-size:12px;gap:5px}
+ #lgDialog section{padding:30px 19px 24px}
+ #lgDialog h2{font-size:22px;margin-bottom:16px}
+ #lgDialog .lg-links a{gap:7px;font-size:14px;padding:14px 10px}
+ #lgDialog .lg-links a svg{width:16px;height:16px}
+ #lgDialog .lg-regions{grid-template-columns:1fr}
+ #lgDialog .lg-regions a{align-items:center;justify-content:flex-start;flex-direction:row;gap:18px;min-height:72px}
+ #lgDialog .lg-regions a:nth-child(2){background-position:center 72%}
+ #lgDialog .lg-regions a:last-child{background-position:center 26%}
+ #lgDialog .lg-controls{gap:5px;flex-wrap:wrap;padding:8px 18px 13px}
+ #lgDialog #lgMarks{flex:auto;width:100%;margin-right:0;max-width:none}
+ #lgDialog #lgMarks button{min-height:27px}
+ #lgDialog[data-open="intro"]{width:94vw}
+ #lgDialog .lg-cinema{aspect-ratio:1}
+ #lgDialog .lg-cinema video{object-position:40% center}
+ #lgDialog[data-open="story"]{width:96vw;max-width:96vw;border-radius:15px}
+ #lgDialog .lg-chapters{gap:8px;padding:11px}
+ #lgDialog .lg-chapters button{flex:1;font-size:14px;gap:6px;padding:9px 5px}
+ #lgDialog .lg-tip{font-size:14px}
+ #lgDialog .lg-viewhead{padding-left:16px;gap:12px}
+ #lgDialog .lg-chapters span{font-size:12px}
+}
+@media(max-width:376px){
+ #portal29 .lg-copy p{font-size:15px}
+ #portal29 .lg-tile{padding:10px;aspect-ratio:1.36}
+ #portal29 .lg-tile strong{font-size:14px}
+ #portal29 .lg-utils .lg-listen{padding-inline:9px}
+ #portal29 .lg-actions a{font-size:15px;gap:6px}
+ #lgDialog .lg-links{grid-template-columns:1fr}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #lgDialog[data-open="intro"]{width:min(88vw,680px,124dvh)}
+ #lgDialog .lg-viewhead{min-height:48px}
+ #lgDialog .lg-close{height:35px;width:35px;top:6px;right:7px}
+ #lgDialog[data-open="story"]{width:min(91vw,168dvh - 182px)}
+ #lgDialog .lg-chapters{padding:6px}
+ #lgDialog .lg-chapters button{padding:6px 10px;min-height:32px;font-size:13px}
+ #lgDialog .lg-cinema{aspect-ratio:16/9}
+ #lgDialog .lg-controls{flex-wrap:nowrap;padding:4px 10px}
+ #lgDialog #lgMarks{width:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ #portal29 *,#lgDialog *{animation:none!important;transition:none!important}
+ #portal29 .lg-light{display:none}
+}
+
+/* The source portrait stays unaltered. Its position follows the artwork on each screen. */
+#portal29 .lg-portrait{position:absolute;inset:clamp(78px,6.9vw,150px) auto auto 78.4%;width:clamp(408px,38vw,806px);transform:translateX(-50%);filter:drop-shadow(-10px 4px 24px #07112766)}
+#portal29 .lg-portrait svg{display:block;width:100%;height:auto;transform:scaleX(-1);mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 87%,transparent 100%)}
+#lgDialog #lgShare{color:#ffb670;font-size:14px;white-space:nowrap;min-height:40px}
+@media(min-width:2170px){
+ #portal29 .lg-portrait{left:calc(50% + 605px)}
+ #portal29 .lg-art{mask-image:radial-gradient(ellipse 65% 81% at 54% 59%,#000 67%,transparent 100%)}
+}
+@media(min-width:731px) and (max-width:940px){
+ #portal29 .lg-portrait{left:80%;width:393px;top:85px}
+}
+@media(max-width:730px){
+ #portal29 .lg-portrait{top:calc(66px + env(safe-area-inset-top));left:70.4%;width:calc(var(--pic)*.862)}
+ #lgDialog #lgShare,#lgDialog .lg-viewhead a{font-size:13px}
+ #lgDialog [data-pane="story"] .lg-viewhead{gap:10px}
+}
+@media(max-width:376px){
+ #portal29{--pic:clamp(296px,87vw,325px)}
+ #portal29 .lg-portrait{top:calc(60px + env(safe-area-inset-top))}
+ #portal29 .lg-shelf{margin-top:17px}
+ #portal29 .lg-actions{margin-top:17px}
+ #lgDialog [data-pane="story"] .lg-viewhead{gap:9px;font-size:14px;padding-left:14px;padding-right:61px}
+ #lgDialog #lgShare,#lgDialog .lg-viewhead a{font-size:12px}
+}
+@media(max-width:342px){
+ #portal29 .lg-actions a{padding-inline:7px;font-size:14px}
+ #portal29 .lg-brand{font-size:17px}
+ #portal29 .lg-copy p{font-size:14px}
+ #portal29 .lg-tile strong{font-size:13px}
+ #portal29 .lg-tile{padding:8px}
+ #lgDialog .lg-chapters span{display:none}
+}
