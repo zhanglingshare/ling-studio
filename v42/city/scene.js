@@ -11,7 +11,10 @@ let inspecting=Boolean(state.close), playing=false, raf=0, stamp=0, lastDraw=0, 
 const film=$(people?'storyFilm':'worldFilm'), control=$(people?'movie':'play'), slider=$(people?'reel':'time');
 let picks=read('choices',{},'localStorage'),turn=0;
 const remember=()=>write('view',{a:actor,d:district,l:lens,t:time/180,close:inspecting});
-const pageTo=goPeople=>{remember();if(host)parent.location.hash=goPeople?'decompose':'observe';else{location.hash=goPeople?'people':'world';location.reload()}};
+const pageTo=(goPeople,role=false)=>{remember();
+ if(goPeople){try{sessionStorage.setItem('jx.arrival',JSON.stringify({a:actor,d:district,role}))}catch{}
+ if(!host){location.href='../jixia/index.html?v=ji1';return}}
+ if(host)parent.location.hash=goPeople?'decompose':'observe';else{location.hash=goPeople?'people':'world';location.reload()}};
 function link(url,label){return /^https?:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>':''}
 function buttons(id,list,fn){$(id).replaceChildren(...list.map((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(i);return b}))}
 function active(id,n){[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',j===n))}
@@ -144,9 +147,9 @@ function selectPlace(i){
  $('headline').innerHTML=p.title.replace(/^([^，]+，)(.+)$/,'<span>$1</span><span>$2</span>');
  $('angle').textContent='哪件事也发生在你身上？';
  $('other').innerHTML=p.roles.map(j=>'<button data-role="'+j+'"><small>'+cast[j][0]+'</small><span>'+stake(i,j).hook.join('')+'</span><b>↗</b></button>').join('');
- $('other').querySelectorAll('button').forEach(b=>b.onclick=()=>{actor=+b.dataset.role;pageTo(true)});
+ $('other').querySelectorAll('button').forEach(b=>b.onclick=()=>{actor=+b.dataset.role;pageTo(true,true)});
  $('fact').innerHTML=fact(i);
- $('into').textContent=cast[actor][0]+' · '+stake(i,actor).options[0][0]+'　→';
+ $('into').textContent='入临淄 · 推演'+['代作风行','新机入城','巧具降价','商客严验','商路换契'][i]+'　→';
  routeArt();fit();remember()
 }
 function initWorld(){

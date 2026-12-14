@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111919"><title>05 百家争鸣 · 临淄推演</title>
+<link rel="preload" href="linzi.webp" as="image">
+<link rel="stylesheet" href="page.css?v=ji1">
+</head><body>
+<main id="page" data-scene="city">
+<header>
+  <div class="title"><span class="seal">稷<br>下</span><h1>百家争鸣</h1><small>临淄 · 社会推演</small></div>
+  <nav aria-label="推演场景"><button data-scene="city">观城</button><button data-scene="voice">问民</button><button data-scene="hall">争鸣</button></nav>
+  <div class="tools"><button id="compare" title="同局对照" aria-label="同局对照"><i data-i="pair"></i><span>对照</span></button>
+  <button id="book" title="推演簿" aria-label="推演簿"><i data-i="book"></i><span>推演簿</span></button>
+  <button class="wide" id="sound" title="开启音效" aria-label="开启音效"><i data-i="mute"></i></button>
+  <button class="wide" id="full" title="全屏" aria-label="全屏"><i data-i="full"></i></button></div>
+</header>
+<section class="stage" id="stage">
+  <div id="vista">
+    <canvas id="city" role="img" aria-label="临淄城动态沙盘"></canvas>
+    <div id="pins"><button data-place="0"><span>百工坊</span><em></em></button><button data-place="1"><span>稷下学宫</span><em></em></button><button data-place="2"><span>东市</span><em></em></button></div>
+    <div id="signal" hidden></div>
+  </div>
+  <section id="status">
+    <div class="topLine"><button id="event" title="管理冲击"></button><button id="policy" hidden></button></div>
+    <h2 id="question"></h2>
+    <div class="deckrow"><p id="deck"></p><button id="why">看传导 <i data-i="arrow"></i></button></div>
+  </section>
+  <div id="cityFoot">
+    <button id="witness" title="追问当事人"></button>
+    <div id="dials"></div>
+  </div>
+  <section id="interview" hidden></section>
+  <section id="assembly" hidden>
+    <div class="inside"><div class="agenda"><small>稷下学宫　 /　 本回合议题</small><h2 id="motion"></h2><p id="context"></p></div>
+    <div class="debate" id="debate"></div><div id="options"></div></div>
+  </section>
+  <div id="dust"></div>
+</section>
+<footer>
+  <div class="clock"><button id="rew" title="回到本局开端" aria-label="回到本局开端"><i data-i="restart"></i></button><button id="last" aria-label="上一回合" title="上一回合"><i data-i="prev"></i></button><button id="pause" aria-label="暂停"></button><button id="next" title="下一回合" aria-label="下一回合"><i data-i="next"></i></button><button id="rate" title="切换速度">1×</button></div>
+  <div class="axis"><div class="row"><output id="turn"></output><small id="annotation"></small></div>
+    <div class="scrubber" id="scrub"><div class="line"><div id="fill"></div></div><div id="marks"></div><input type="range" id="time" max="16" min="0" value="3" step="1" aria-label="回合 · 回溯与推演"></div>
+  </div>
+  <button id="shock" class="gold"><i data-i="bolt"></i>注入冲击</button>
+  <button id="go"></button>
+</footer>
+<dialog id="modal" aria-labelledby="dlgTitle"><div class="cap"><h3 id="dlgTitle"></h3><button id="close" aria-label="关闭"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+<div id="notice" role="status" hidden></div>
+</main>
+<script src="kernel.js?v=ji1"></script><script src="words.js?v=ji1"></script><script src="stage.js?v=ji1"></script><script src="view.js?v=ji1"></script>
+</body></html>
