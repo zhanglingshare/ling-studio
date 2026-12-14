@@ -86,3 +86,5 @@ root.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>choosePeriod(b.d
 sync();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.body.classList.contains('paused'))play();else{step=filtered().length;sync()}
 }};
 })();
+// V42 02: keep the existing report entry, open the standalone editorial view.
+(()=>{const previous=window.LingEvolution;if(!previous||typeof previous.mount!=='function')return;const mount=previous.mount;previous.mount=function(...args){if(location.hash==='#report'){location.replace(new URL('./02-editorial.html',location.href).href);return;}return mount.apply(this,args)}})();
