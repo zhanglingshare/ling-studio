@@ -99,9 +99,8 @@ html.lg-locked{overflow:hidden}
 #lgDialog .lg-cut button:nth-child(2) svg{color:#77dfff}
 #lgDialog :is(.lg-links a,.lg-regions a,.lg-cut button):hover{background-color:#233451;border-color:#eaa467}
 #lgDialog .lg-primary{font-size:16px;height:48px}
-#lgDialog[data-open="intro"]{width:min(90vw,1000px,132dvh)}
 #lgDialog[data-open="story"]{width:min(94vw,1200px);width:min(94vw,1200px,160dvh - 236px)}
-#lgDialog section:is([data-pane="intro"],[data-pane="story"]){padding:0}
+#lgDialog section[data-pane="story"]{padding:0}
 #lgDialog .lg-viewhead{display:flex;align-items:center;min-height:68px;gap:16px;padding:0 72px 0 22px}
 #lgDialog .lg-viewhead span,#lgDialog .lg-viewhead a{font-size:14px;font-weight:500;color:#ffb670}
 #lgScreen{aspect-ratio:16/9;width:100%;position:relative;background:#000}
@@ -113,20 +112,6 @@ html.lg-locked{overflow:hidden}
 #lgDialog .lg-chapters button[aria-pressed=true] span{color:inherit}
 #lgDialog .lg-tip{font-size:15px;text-align:center;color:#dfebff;padding:16px 18px;line-height:1.75}
 #lgDialog .lg-tip :is(a,button){color:#ffb36b;overflow-wrap:anywhere;max-width:100%}
-#lgDialog .lg-cinema{position:relative;isolation:isolate;aspect-ratio:16/9;background:#060d20}
-#lgDialog .lg-cinema video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-#lgDialog .lg-caption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:5%;background:linear-gradient(0deg,#040a19,transparent 70%)}
-#lgDialog .lg-caption span{font-weight:700;color:#ffae65;letter-spacing:.16em;margin-bottom:8px}
-#lgDialog .lg-caption h2{white-space:pre-line;margin:0;font-size:clamp(20px,3vw,40px);text-shadow:0 2px 10px #0008}
-#lgDialog .lg-controls,#lgMarks{display:flex;align-items:center;gap:12px}
-#lgDialog .lg-controls{padding:15px 20px;justify-content:space-between}
-#lgDialog .lg-controls button{display:grid;place-items:center;min-width:39px;min-height:40px;font-size:15px;border-radius:8px}
-#lgDialog .lg-controls button:is(:hover,[aria-pressed="true"]){color:#ff9349;background:#20314a}
-#lgMarks{flex:1;max-width:390px;gap:4px;margin-right:8px}
-#lgDialog #lgMarks button{min-width:0;flex:1}
-#lgMarks button:after{content:'';background:#455670;border-radius:5px;width:100%;height:5px}
-#lgMarks button[aria-current="step"]:after{background:var(--orange)}
-#lgDialog #lgNotice{padding:0 20px;font-size:14px}
 @media(max-width:1100px){
  #portal29 .lg-nav{gap:19px}
  #portal29 .lg-hero{min-height:490px;height:min(51vw,580px)}
@@ -181,12 +166,6 @@ html.lg-locked{overflow:hidden}
  #lgDialog .lg-regions a{align-items:center;justify-content:flex-start;flex-direction:row;gap:18px;min-height:72px}
  #lgDialog .lg-regions a:nth-child(2){background-position:center 72%}
  #lgDialog .lg-regions a:last-child{background-position:center 26%}
- #lgDialog .lg-controls{gap:5px;flex-wrap:wrap;padding:8px 18px 13px}
- #lgDialog #lgMarks{flex:auto;width:100%;margin-right:0;max-width:none}
- #lgDialog #lgMarks button{min-height:27px}
- #lgDialog[data-open="intro"]{width:94vw}
- #lgDialog .lg-cinema{aspect-ratio:1}
- #lgDialog .lg-cinema video{object-position:40% center}
  #lgDialog[data-open="story"]{width:96vw;max-width:96vw;border-radius:15px}
  #lgDialog .lg-chapters{gap:8px;padding:11px}
  #lgDialog .lg-chapters button{flex:1;font-size:14px;gap:6px;padding:9px 5px}
@@ -203,15 +182,11 @@ html.lg-locked{overflow:hidden}
  #lgDialog .lg-links{grid-template-columns:1fr}
 }
 @media(max-height:550px) and (orientation:landscape){
- #lgDialog[data-open="intro"]{width:min(88vw,680px,124dvh)}
  #lgDialog .lg-viewhead{min-height:48px}
  #lgDialog .lg-close{height:35px;width:35px;top:6px;right:7px}
  #lgDialog[data-open="story"]{width:min(91vw,168dvh - 182px)}
  #lgDialog .lg-chapters{padding:6px}
  #lgDialog .lg-chapters button{padding:6px 10px;min-height:32px;font-size:13px}
- #lgDialog .lg-cinema{aspect-ratio:16/9}
- #lgDialog .lg-controls{flex-wrap:nowrap;padding:4px 10px}
- #lgDialog #lgMarks{width:auto}
 }
 @media(prefers-reduced-motion:reduce){
  #portal29 *,#lgDialog *{animation:none!important;transition:none!important}
@@ -249,4 +224,66 @@ html.lg-locked{overflow:hidden}
  #portal29 .lg-tile strong{font-size:13px}
  #portal29 .lg-tile{padding:8px}
  #lgDialog .lg-chapters span{display:none}
+}
+
+/* Inline introduction. Fallback portrait and film share the same anchor. */
+#portal29 [hidden]{display:none!important}
+#portal29 .lg-portrait{mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 86%,transparent 100%)}
+#portal29 #lgVideo{
+ pointer-events:none;position:absolute;top:0;left:0;width:208.1300813%;height:auto;max-width:none;aspect-ratio:16/9;display:block;
+ transform-origin:0 0;transform:translate(63%,0) scale(-.88,.88);opacity:0;
+ mask-image:radial-gradient(ellipse 44% 72% at 44% 47%,#000 47%,transparent 85%)
+}
+#portal29 #lgVideo.lg-isolated{clip-path:url(#lgVideoClip);mask-image:linear-gradient(0deg,transparent,#000 17%,#000 95%,#0004 100%)}
+#portal29.lg-on-camera #lgVideo{opacity:1}
+/* Keep only the crown of the original portrait behind the top crop of the source. */
+#portal29.lg-on-camera #lgPhoto{opacity:var(--crown,0)}
+#portal29.lg-on-camera .lg-portrait svg{mask-image:linear-gradient(to bottom,#000 0%,#000 3%,transparent 6.8%)}
+#portal29 .lg-portrait,#portal29 .lg-portrait svg,#portal29 #lgVideo{-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#portal29 .lg-copy{pointer-events:none}
+#portal29 .lg-copy :is(a,button){pointer-events:auto}
+#portal29 #lgPerson{position:absolute;z-index:0;inset:14% 2% 3% 63%;cursor:pointer}
+#portal29 #lgHold{
+ position:absolute;z-index:2;right:max(var(--gutter),(100vw - 1700px)/2);bottom:13%;height:40px;width:40px;
+ border-radius:50%;border:1px solid #fff4;background:#061125b0;color:white;backdrop-filter:blur(10px);
+ display:grid;place-items:center;transition:background .2s
+}
+#portal29 #lgHold span{display:grid;place-items:center}
+#portal29 #lgHold svg{width:20px;height:20px}
+#portal29 #lgHold:hover{background:#2b3e58}
+#portal29 #lgHold.is-paused .lg-pause,#portal29 #lgHold:not(.is-paused) .lg-resume{display:none}
+#portal29 #lgListen{background:#121827e0;border-color:#f9b27f82;font-variant-numeric:tabular-nums}
+#portal29 #lgListen:is(:hover,.is-voiced){background:#3c2519e6;border-color:#ff9d57;color:#fff0dc}
+#portal29 .lg-preface{position:relative;display:flex;align-items:center;min-height:22px}
+#portal29.lg-speaking .lg-eyebrow{visibility:hidden}
+#portal29 #lgTalkControls{
+ position:absolute;left:-5px;display:flex;align-items:center;gap:0;
+ height:40px;padding:0 3px 0 13px;background:#061022c9;backdrop-filter:blur(15px);
+ border-radius:25px;border:1px solid #dae6ff38;
+}
+#portal29 #lgChapter{white-space:nowrap;font-size:14px;color:#ffb57d;letter-spacing:.06em;margin-right:5px}
+#portal29 #lgTalkControls button{display:grid;place-items:center;width:35px;height:37px;color:#dae3f4}
+#portal29 #lgTalkControls button:hover{color:#ff994f}
+#portal29 #lgTalkControls svg{width:16px;height:16px}
+#portal29 #lgMarks{display:flex;align-items:center;gap:4px}
+#portal29 #lgMarks button{width:18px;display:flex;align-items:center}
+#portal29 #lgMarks button:after{content:'';display:block;width:100%;height:4px;background:#74809b;border-radius:2px}
+#portal29 #lgMarks button[aria-current=step]:after{background:linear-gradient(90deg,#ff8c42 var(--read,0%),#ffdebd var(--read,0%))}
+#portal29 #lgMarks button:hover:after{background:white}
+#portal29 #lgSpoken{color:#f8faff;font-weight:620;white-space:pre-line;font-size:clamp(18px,1.55vw,26px);line-height:1.56}
+@media(max-width:730px){
+ #portal29 #lgHold{top:calc(env(safe-area-inset-top) + var(--pic) * .63);height:36px;width:36px;right:calc(var(--gutter) - 4px)}
+ #portal29 #lgPerson{inset:calc(61px + env(safe-area-inset-top)) 0 auto 30%;height:calc(var(--pic)*.58)}
+ #portal29 #lgSpoken{font-size:17px;line-height:1.6}
+ #portal29 #lgTalkControls{left:0;height:36px;padding-left:10px}
+ #portal29 #lgTalkControls button{width:34px;height:35px}
+ #portal29 #lgMarks button{width:15px}
+ #portal29 #lgChapter{font-size:13px}
+ #portal29 #lgMarks{gap:3px}
+}
+@media(max-width:376px){
+ #portal29 #lgSpoken{font-size:16px}
+ #portal29 #lgTalkControls button{width:32px}
+ #portal29 #lgMarks button{width:13px}
+ #portal29 #lgMarks{gap:2px}
 }
