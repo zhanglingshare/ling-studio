@@ -19,7 +19,7 @@
 <aside><div class="meta" style="margin-bottom:10px">本期作品</div><div class="deck" id="deck"></div></aside>
 </div>
 <div id="error" role="status" hidden></div>
-<footer class="row"><a href="../#portal" target="_top" id="back">返回工作台</a><a id="old" href="../?classic03=1#explore" target="_top">旧版探索</a><a href="./index.html" target="_top">57 秒原版</a><a class="push" target="_blank" rel="noopener" id="source">作品记录</a></footer>
+<footer class="row"><a href="../#portal" target="_top" id="back">返回工作台</a><a class="push" target="_blank" rel="noopener" id="source">作品记录</a></footer>
 </main>
 <dialog id="box"><div class="row"><h2>导出视频</h2><button id="close" class="push">关闭</button></div>
 <p id="spec"></p><a id="all" class="cta" download>下载整期 MP4</a><a class="ghost" id="single" download></a>
@@ -82,5 +82,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause()})
 if(window.top!==window.self)$('back').hidden=true;
 fetch('./issues.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('读取失败');return r.json()}).then(d=>{
  editions=d;d.forEach((s,i)=>$('edition').add(new Option(s.date,i)));load(0)
-}).catch(()=>{statusText('本期暂未加载，请刷新，或进入 57 秒原版。')});
+}).catch(()=>{statusText('本期作品加载失败，请刷新重试。')});
 </script></body></html>
