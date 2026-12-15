@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1b25">
+<title>众生所困 · 天下大势</title>
+<script>document.documentElement.className=new URLSearchParams(location.search).get('view')==='05'?'future':'today'</script>
+<link rel="stylesheet" href="style.css?v=41">
+</head>
+<body>
+<main id="page">
+<header>
+ <div class="brand"><i id="number"></i><span id="title"></span></div>
+ <nav id="places" aria-label="换个故事"></nav>
+ <button id="atlas" class="small"><span data-icon="map"></span>全城故事</button>
+</header>
+<section id="now" aria-label="回看经过">
+ <div id="poster">
+  <div id="sceneImage" aria-hidden="true"></div>
+  <div class="shade"></div>
+  <div class="lede">
+    <div class="kicker"><i></i><span data-tag></span><span class="flag">情景示例</span></div>
+    <h1 id="title4"></h1>
+    <div class="live"><time id="clock"></time><div><span id="actor"></span><span id="doing"></span></div></div>
+    <blockquote id="speech"></blockquote>
+  </div>
+  <div id="elapsed" aria-hidden="true"></div><div id="stamp" aria-hidden="true"></div>
+ </div>
+ <div id="player">
+  <h1 id="mobileTitle"></h1>
+  <div class="railhead"><div id="start"></div><span id="hint">拖动时间，回看经过</span><div id="finish"></div></div>
+  <div class="rail" id="rail"><div id="lengths"></div><div class="needle"></div><input id="seek" aria-label="回看时间" type="range" min="0" step="1"></div>
+  <div id="moments"></div>
+  <div class="explain" id="note" aria-live="polite"></div>
+  <button id="askClue">卡在哪儿？<span data-icon="right"></span></button>
+  <div class="end"><button id="play" class="soft"></button><button id="clue" class="soft">卡在哪儿？</button><button id="jump" class="main"></button></div>
+ </div>
+</section>
+<section id="then" aria-label="改变条件比较结果">
+ <div class="testside">
+  <div class="meta"><span data-tag></span><span>假设情景 · 点开关试试</span></div>
+  <div class="context" id="recap"></div>
+  <div class="head"><h1 id="title5"></h1><div class="gain"><small id="goal"></small><div><strong id="minutes"></strong> 分钟</div></div></div>
+  <div class="key" id="key"></div>
+  <div id="original" class="barrow"></div>
+  <div id="trial" class="barrow"></div>
+  <div id="factors"><button type="button" role="switch" aria-checked="true"></button><button type="button" role="switch" aria-checked="false"></button></div>
+  <div id="finding" aria-live="polite"></div>
+  <div class="tools"><button class="text" id="math">比较四种做法</button><button id="ideas">能帮他做什么<span data-icon="right"></span></button></div>
+ </div>
+ <div class="hall">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="halltop"><span>稷下学宫</span><span>百家争鸣 · 今人拟写</span></div>
+  <div class="voices">
+    <blockquote id="remark" aria-live="polite"></blockquote>
+    <div id="schools"><button>墨家</button><button>法家</button><button>名家</button><button>问客户</button></div>
+  </div>
+ </div>
+ <div class="bottom">
+   <button id="back"><span data-icon="left"></span>回看 04</button>
+   <div id="bigq"></div>
+   <button id="openings" class="main">能帮他做什么<span data-icon="right"></span></button>
+ </div>
+</section>
+</main>
+<dialog id="window" aria-labelledby="topic">
+ <div class="cap"><h2 id="topic"></h2><button aria-label="关闭" id="close"><span data-icon="x"></span></button></div>
+ <div id="content"></div>
+</dialog>
+<script src="cases.js?v=41"></script>
+<script src="show.js?v=41"></script>
+</body></html>
