@@ -38,10 +38,13 @@ function choose(id,manual=false){
  if(!forward)setup4();else setup5();
  if(manual)window.scrollTo(0,0);
 }
-function jump(){
+function jump(practice=false){
  pause();keep('case',c.id);
  if(host){
    const url=new URL(host.location.href);
+   url.searchParams.delete('practice');
+   if(practice===true)url.searchParams.set('practice','1');
+   host.history.replaceState(host.history.state,'',url);
    if(url.searchParams.has('story')||url.searchParams.has('scene')){
     url.searchParams.delete('story');url.searchParams.set('scene',c.id);
     try{host.history.replaceState(host.history.state,'',url)}catch{}
@@ -63,7 +66,7 @@ function setup4(){
  $('lengths').innerHTML=b.parts.map((n,i)=>'<div class="m'+i+'" style="width:'+n/b.total*100+'%"></div>').join('');
  $('moments').innerHTML=c.steps.map((s,i)=>'<button class="m'+i+'"><span>'+s+'</span><strong>'+b.parts[i]+' <small>分钟</small></strong></button>').join('');
  [...$('moments').children].forEach((btn,i)=>btn.onclick=()=>seek([Math.floor(b.first/2),c.middle,b.first+b.middle+Math.floor(b.last/2)][i]));
- $('jump').innerHTML='去 05 '+c.action+icon('right');
+ $('jump').innerHTML=(host?'去 05 看战略情报':'去 05 '+c.action)+icon('right');
  step=-1;paused=false;showPlay();
  $('mobileTitle').innerHTML=$('title4').innerHTML;
  move(c.middle);
@@ -175,8 +178,8 @@ $('close').onclick=close;
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}};
 $('clue').onclick=()=>{
  const t=c.steps;
- open('卡在哪儿？','<p class="tag">'+c.name+'　/　'+c.tag+'</p><div class="chain">'+t.map((s,i)=>'<button data-index="'+i+'" class="m'+i+'"><span>'+s+'</span><b>'+b.parts[i]+' 分钟</b></button>').join('')+'</div><h3>最久的是「'+t[1]+'」</h3><p>'+c.scenes[1][2]+'</p><h3>先问当事人</h3><p>'+c.views[3][0]+'</p><button id="try" class="main">去 05 '+c.action+icon('right')+'</button>');
- $('try').onclick=()=>{close();jump()};
+ open('卡在哪儿？','<p class="tag">'+c.name+'　/　'+c.tag+'</p><div class="chain">'+t.map((s,i)=>'<button data-index="'+i+'" class="m'+i+'"><span>'+s+'</span><b>'+b.parts[i]+' 分钟</b></button>').join('')+'</div><h3>最久的是「'+t[1]+'」</h3><p>'+c.scenes[1][2]+'</p><h3>先问当事人</h3><p>'+c.views[3][0]+'</p><button id="try" class="main">'+c.action+icon('right')+'</button>');
+ $('try').onclick=()=>{close();jump(true)};
  modal.querySelectorAll('[data-index]').forEach(el=>el.onclick=()=>{close();$('moments').children[+el.dataset.index].click()})
 };
 $('math').onclick=()=>{

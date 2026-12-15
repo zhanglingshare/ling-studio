@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凌哥工作台 · 战略情报与推演</title>
+<script>document.documentElement.className=new URLSearchParams(location.search).get('view')==='06'?'sim':'brief'</script>
+<link href="style.css?v=56" rel="stylesheet">
+</head><body>
+<header><div class="wrap"><b id="name"></b><nav aria-label="选择议题" id="topics"></nav><button id="more">更多 <span>•••</span></button></div></header>
+<main class="wrap">
+<section id="brief">
+ <div class="hero">
+  <div id="art"></div>
+  <div class="heroCopy"><div class="kicker" id="where"></div><h1 id="headline"></h1><p id="lead"></p></div>
+ </div>
+ <div class="report">
+  <div class="chart"><div class="line"><h2 id="fig"></h2><small id="unit"></small></div>
+   <div id="data"></div><p class="fine" id="read"></p>
+  </div>
+  <section class="interpret"><div class="line"><b class="eyebrow">事实</b><button data-open="source" class="link">核对原文 ↗</button></div>
+   <p id="fact"></p><p id="caption"></p>
+   <div class="judgement"><b class="eyebrow">研判</b><p id="conclusion"></p></div>
+   <div class="bottom"><button class="text" data-open="matrix">其他解释</button><button class="primary" id="go">去 06 改变条件　→</button></div>
+  </section>
+ </div>
+</section>
+<section id="sim">
+ <div class="pre"><button class="text" id="back">← 回看 05</button><span id="simtopic"></span><button class="link" data-open="source">数据出处 ↗</button></div>
+ <div class="lab">
+ <div class="experiment"><div class="kicker" id="mode"></div><h1 id="question"></h1>
+  <p id="explain"></p>
+  <div id="buttons"></div>
+  <div id="knobs"></div>
+  <div class="line"><button id="reset" class="link">↺ 还原</button><button class="link" data-open="rule">怎么算的？</button></div>
+ </div>
+ <div class="result">
+  <div class="line"><div id="status"></div><span id="units"></span></div>
+  <div id="total" aria-live="polite"></div>
+  <div id="compare"></div>
+  <div class="break"><b id="limit"></b><p id="reason"></p><button id="edge">试试临界值　→</button></div>
+  <div class="bottom"><button data-open="matrix" class="text">比较不同解释</button><button class="primary" data-open="next">什么会推翻判断？　→</button></div>
+ </div>
+ </div>
+ <div class="trail"><span id="method"></span><button id="save">把方法存入 07　↗</button></div>
+</section>
+<footer><span id="stamp"></span><button data-open="next">下一步看什么　↗</button></footer>
+</main>
+<dialog id="panel" aria-labelledby="title"><div class="head"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<script src="model.js?v=56"></script><script src="issue.js?v=56"></script><script src="scene.js?v=56"></script><script src="app.js?v=56"></script></body></html>
