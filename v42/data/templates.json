@@ -1,6 +1,6 @@
 {
   "schema": "ling-studio.cases.v1",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-15",
   "flow": "凌哥发来优秀素材 → 助手解读 → 凌哥点头 → 新建案例 → push。只收真正优秀的内容，宁缺毋滥。",
   "cases": [
     {
@@ -62,6 +62,23 @@
       },
       "why": "内容地图与生产资产：支柱—话题—选题—角度；品牌文件与内容文件；作品生态（同一问题连接文章、视频、模拟器、课件和服务）。原文已通读，完整多图拆解待做。",
       "added": "2026-12-09"
+    },
+    {
+      "id": "case-007",
+      "type": "case",
+      "title": "惠州宇泰 · 从零到建成",
+      "source": {
+        "url": "./cases/huizhou-yutai/index.html",
+        "note": "依据宇泰官网公开效果图制作，展示五栋楼逐步建成的过程。",
+        "design": "https://www.szutek.com/new-11-188.html",
+        "milestone": "https://www.szutek.com/1882.html"
+      },
+      "why": "用鸟瞰图核对楼栋位置，用沿街图核对立面。交付一段 36 秒短片和可旋转、可回放的 3D 园区，方便展示和核对。",
+      "added": "2026-12-15",
+      "media": {
+        "video": "./cases/huizhou-yutai/build.mp4",
+        "poster": "./cases/huizhou-yutai/cover.webp"
+      }
     }
   ]
 }
