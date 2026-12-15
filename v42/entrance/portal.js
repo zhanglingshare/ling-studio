@@ -317,6 +317,7 @@
   }
   function stopMovie(){
     ++session;
+    stopFilm();
     const movie=screen.querySelector('video');
     if(!movie)return;
     movie.pause();
@@ -390,10 +391,76 @@
     mark(offset);
     play();
   }
-  function openPane(key,offset=0){
+  const stage=$('lgFilmStage'), startFilm=$('lgFilmStart');
+  const films=new Map([
+    ['vision',{asset:'vision-60',name:'筚路蓝缕',text:'未来真正稀缺的，\n不是谁更会做，\n而是谁更早看见。'}],
+    ['workbench',{asset:'workbench-30',name:'个人工作台',text:'AI 天天升级，你呢？\n给儿子改了一堂数学课，\n我给自己留下了一条规矩。'}]
+  ]);
+  let currentFilm='';
+  function filmLink(id){
+    const url=new URL('./',location.href);
+    url.searchParams.set('film',id);
+    url.hash='portal';
+    return url.href;
+  }
+  function filmAddress(key){
+    const url=new URL(location.href);
+    if(key)url.searchParams.set('film',key);
+    else if(films.has(url.searchParams.get('film')))url.searchParams.delete('film');
+    if(url.href!==location.href)history.replaceState(history.state,'',url);
+  }
+  function stopFilm(){
+    if(!currentFilm)return;
+    currentFilm='';
+    const v=stage.querySelector('video');
+    startFilm.onclick=null;
+    v.pause();v.removeAttribute('src');v.load();v.remove();
+  }
+  function openFilm(key,fromLink){
+    const item=films.get(key),id=session;
+    currentFilm=key;
+    filmAddress(key);
+    dialog.setAttribute('aria-label',item.name+' · 凌哥工作台');
+    $('lgFilmTitle').textContent=item.name;
+    $('lgFilmText').textContent=item.text;
+    $('lgFilmShare').textContent='复制短片链接';
+    dialog.querySelectorAll('.lg-films [data-lg]').forEach(b=>b.setAttribute('aria-pressed',String(key===b.dataset.lg)));
+    const v=document.createElement('video');
+    v.controls=true;v.playsInline=true;v.preload=fromLink?'none':'metadata';
+    v.setAttribute('aria-label',item.name);
+    v.poster='./entrance/'+item.asset+'.webp';
+    v.src='./entrance/'+item.asset+'.mp4';
+    $('lgFilmFile').href=v.src;
+    $('lgFilmError').hidden=true;
+    startFilm.setAttribute('aria-label','播放'+item.name);
+    startFilm.hidden=!fromLink;
+    function play(){
+      startFilm.hidden=true;
+      v.play().catch(()=>{if(session===id&&!v.error&&v.paused)startFilm.hidden=false});
+    }
+    startFilm.onclick=play;
+    v.onplay=()=>{if(session===id)startFilm.hidden=true};
+    v.onended=()=>{if(session===id)startFilm.hidden=false};
+    v.onerror=()=>{
+      if(session!==id)return;
+      startFilm.hidden=true;$('lgFilmError').hidden=false;
+    };
+    stage.prepend(v);
+    if(!fromLink)play();
+  }
+  $('lgFilmShare').onclick=async()=>{
+    const url=filmLink(currentFilm),id=session;
+    try{
+      await navigator.clipboard.writeText(url);
+      if(session===id)$('lgFilmShare').textContent='链接已复制';
+    }catch{window.prompt('复制短片链接',url)}
+  };
+  function openPane(key,offset=0,fromLink=false){
     suspend();
     stopMovie();
-    const race=key==='race';
+    const race=key==='race',film=films.has(key)?key:'';
+    if(film)key='film';
+    else filmAddress('');
     if(race)key='story';
     const section=panes.find(p=>p.dataset.pane===key);
     if(!section)return;
@@ -405,6 +472,7 @@
     dialog.scrollTop=0;
     dialog.querySelector('.lg-close').focus({preventScroll:true});
     if(key==='story')story(offset,race);
+    if(film)openFilm(film,fromLink);
   }
   function handle(e){
     const control=e.target.closest('[data-lg]');
@@ -421,6 +489,7 @@
   });
   dialog.addEventListener('close',()=>{
     stopMovie();
+    filmAddress('');
     document.documentElement.classList.remove('lg-locked');
     restore();
   });
@@ -442,7 +511,7 @@
     onHome=on;
   }
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){suspend();screen.querySelector('video')?.pause()}
+    if(document.hidden){suspend();dialog.querySelector('video')?.pause()}
     else restore();
   });
   addEventListener('pagehide',()=>{
@@ -452,4 +521,6 @@
   addEventListener('pageshow',e=>{if(e.persisted)restore()});
   addEventListener('hashchange',route);
   route();
+  const linkedFilm=new URLSearchParams(location.search).get('film');
+  if(home()&&films.has(linkedFilm))openPane(linkedFilm,0,true);
 })();

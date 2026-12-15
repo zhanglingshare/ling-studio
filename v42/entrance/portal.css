@@ -287,3 +287,64 @@ html.lg-locked{overflow:hidden}
  #portal29 #lgMarks button{width:13px}
  #portal29 #lgMarks{gap:2px}
 }
+
+/* Portal films. Keep the original landscape player independent. */
+#lgDialog[data-open="film"]{
+  --film-h:min(90vh,calc(167vw - 584px),1010px);
+  --film-h:min(90dvh,calc(167vw - 584px),1010px);
+  width:calc(var(--film-h)*.5625 + 348px);max-width:96vw;border-radius:18px;
+  background:radial-gradient(ellipse at 100% 0%,#14334c 0,transparent 63%),#0a1526
+}
+#lgDialog [data-pane="film"]{padding:0}
+#lgDialog .lg-cinema{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto 1fr;grid-template-areas:"screen intro" "screen choices" "screen foot";align-items:center}
+#lgFilmStage{position:relative;grid-area:screen;height:var(--film-h);aspect-ratio:9/16;background:#03070e;overflow:hidden}
+#lgFilmStage video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#lgDialog #lgFilmStart{
+  display:grid;place-items:center;position:absolute;z-index:2;left:50%;top:54%;transform:translate(-50%,-50%);
+  width:70px;height:70px;color:#fff;background:#0811219e;backdrop-filter:blur(10px);border:1px solid #fff9;
+  border-radius:50%;box-shadow:0 5px 32px #0004;font-size:26px
+}
+#lgDialog #lgFilmStart:hover{background:#cf5623e3}
+#lgFilmError{position:absolute;z-index:3;inset:0;display:grid;place-content:center;text-align:center;padding:8px;background:#0a1526da}
+#lgDialog #lgFilmFile{color:#ffb473;text-decoration:underline}
+#lgDialog .lg-film-intro{grid-area:intro;align-self:end;padding:44px 30px 25px}
+#lgDialog .lg-film-author{color:#ffb66c;font-size:14px;letter-spacing:.18em;display:flex;align-items:center;gap:10px}
+#lgDialog .lg-film-author:before{content:"";width:26px;height:2px;background:#ff9439}
+#lgDialog #lgFilmTitle{font:700 clamp(33px,4vw,42px)/1.32 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.04em;margin:13px 0}
+#lgDialog #lgFilmText{margin:0;font-size:16px;line-height:1.9;white-space:pre-line;color:#c9d5e5}
+#lgDialog .lg-films{grid-area:choices;display:grid;gap:10px;padding:0 27px}
+#lgDialog .lg-films button{display:flex;align-items:center;min-height:56px;gap:10px;font-weight:630;font-size:16px;line-height:1.3;color:#deebfc;background:#c2d9ff08;border:1px solid #c1ddff30;border-radius:10px;padding:0 16px}
+#lgDialog .lg-films button:before{content:"";border:5px solid transparent;border-right:0;border-left:8px solid currentColor}
+#lgDialog .lg-films button[aria-pressed=true],#lgDialog .lg-films button:hover{background:#ff9c3721;color:#ffbd7d;border-color:#ffa95d8a}
+#lgDialog .lg-films time{font:500 13px system-ui;font-variant-numeric:tabular-nums;margin-left:auto;opacity:.82}
+#lgDialog .lg-film-footer{grid-area:foot;display:flex;align-self:start;justify-content:space-between;padding:19px 31px 9px}
+#lgDialog .lg-film-footer button{min-height:42px;color:#b1bdd3;font-size:14px}
+#lgDialog #lgFilmShare{color:#ffb168}
+#lgDialog .lg-film-footer button:hover{color:white}
+@media(max-width:700px) and (orientation:portrait), (max-aspect-ratio:4/5){
+ #lgDialog[data-open="film"]{
+   --film-h:min(167vw,calc(96vh - 108px));--film-h:min(167vw,calc(96dvh - 108px));
+   width:min(94vw,max(304px,calc(var(--film-h)*.5625 + 2px)));max-height:97vh;max-height:97dvh;
+   border-radius:14px;background:#091426
+ }
+ #lgDialog .lg-cinema{grid-template-areas:"choices" "screen" "foot";grid-template-columns:minmax(0,1fr);grid-template-rows:57px auto 47px}
+ #lgDialog .lg-film-intro{display:none}
+ #lgDialog[data-open="film"] .lg-close{top:10px;right:9px;width:36px;height:36px}
+ #lgDialog .lg-films{display:flex;padding:0 48px 0 8px;gap:6px;justify-content:flex-start}
+ #lgDialog .lg-films button{min-height:40px;flex:1;padding:2px;gap:4px;justify-content:center;font-size:clamp(12px,3.48vw,16px);white-space:nowrap}
+ #lgDialog .lg-films button:before{display:none}
+ #lgDialog .lg-films time{font-size:clamp(10px,2.85vw,13px);margin:0}
+ #lgDialog #lgFilmStage{justify-self:center;max-width:100%}
+ #lgDialog .lg-film-footer{padding:0 18px;align-self:center}
+ #lgDialog .lg-film-footer button{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:552px){
+ #lgDialog[data-open="film"]{--film-h:92vh;--film-h:92dvh;width:min(96vw,calc(var(--film-h)*.5625 + 300px))}
+ #lgDialog .lg-film-intro{padding:6px 55px 15px 16px}
+ #lgDialog #lgFilmTitle{font-size:24px;margin:0}
+ #lgDialog .lg-film-author,#lgDialog #lgFilmText{display:none}
+ #lgDialog .lg-films{padding:0 16px;gap:6px}
+ #lgDialog .lg-films button{min-height:40px;padding:0 10px;font-size:14px}
+ #lgDialog .lg-film-footer{padding:8px 16px}
+ #lgDialog .lg-film-footer button{font-size:12px}
+}
