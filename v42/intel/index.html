@@ -1,10 +1,12 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>凌哥工作台 · 战略情报与推演</title>
-<script>document.documentElement.className=new URLSearchParams(location.search).get('view')==='06'?'sim':'brief'</script>
+<script>
+(()=>{const local=new URLSearchParams(location.search),view=local.get('view')==='06'?'06':'05';let host=window;try{if(window.frameElement?.id==='city-view'&&parent.location.origin===location.origin)host=parent}catch{}const selected=new URLSearchParams(host.location.search).get('intel')||local.get('intel');if(!selected||selected==='industrial'){location.replace('industrial.html?view='+view);return}document.documentElement.className=view==='06'?'sim':'brief'})()
+</script>
 <link href="style.css?v=56" rel="stylesheet">
 </head><body>
-<header><div class="wrap"><b id="name"></b><nav aria-label="选择议题" id="topics"></nav><button id="more">更多 <span>•••</span></button></div></header>
+<header><div class="wrap"><b id="name"></b><nav aria-label="选择议题" id="topics"></nav><button id="industrialCase" style="border:1px solid #4db99a;color:#8ce5c9;border-radius:7px;padding:7px 10px">工业AI案例</button><button id="more">更多 <span>•••</span></button></div></header>
 <main class="wrap">
 <section id="brief">
  <div class="hero">
@@ -44,4 +46,4 @@
 <footer><span id="stamp"></span><button data-open="next">下一步看什么　↗</button></footer>
 </main>
 <dialog id="panel" aria-labelledby="title"><div class="head"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
-<script src="model.js?v=56"></script><script src="issue.js?v=56"></script><script src="scene.js?v=56"></script><script src="app.js?v=56"></script></body></html>
+<script src="model.js?v=56"></script><script src="issue.js?v=56"></script><script src="scene.js?v=56"></script><script src="app.js?v=56"></script><script>document.getElementById('industrialCase').onclick=()=>{let host=window;try{if(window.frameElement?.id==='city-view'&&parent.location.origin===location.origin)host=parent}catch{}const view=new URLSearchParams(location.search).get('view')==='06'?'06':'05';if(host===window){location.href='industrial.html?view='+view}else{const u=new URL(host.location.href);u.searchParams.set('intel','industrial');u.hash=view==='06'?'fusion':'decompose';host.location.href=u.href}}</script></body></html>
