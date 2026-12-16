@@ -1,0 +1,53 @@
+# Daily "real feedback war room" for V42 page 04.
+# 08:05 Asia/Shanghai = 00:05 UTC (China has no daylight-saving time).
+name: Daily observe war room (page 04)
+
+on:
+  schedule:
+    - cron: "5 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: observe-daily
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fonts and image dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          python -m pip install --quiet pillow
+
+      - name: Fetch latest works, get Ark title advice, compose 3:4 covers
+        env:
+          ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
+          ARK_MODEL: ${{ vars.ARK_MODEL }}
+          ARK_IMAGE_MODEL: ${{ vars.ARK_IMAGE_MODEL }}
+          ARK_FREE_ONLY_CONFIRMED: ${{ vars.ARK_FREE_ONLY_CONFIRMED }}
+        run: python3 scripts/observe_daily.py
+
+      - name: Commit today's archive and page data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v42/data/observe-daily
+          if git diff --cached --quiet; then
+            echo "No page data changes today."
+            exit 0
+          fi
+          git commit -m "chore: daily observe war room $(date -u +%F)"
+          git pull --rebase
+          git push
