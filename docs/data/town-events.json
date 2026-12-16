@@ -1,6 +1,6 @@
 {
   "schema": "ling-town.events/v1",
-  "generated_at": "2026-12-15T03:19:37+00:00",
+  "generated_at": "2026-12-16T02:51:24+00:00",
   "source": "public/data/changes.json + github-snapshot.json",
   "note": "只包含已有角色的公开仓库变动。simulated 全为 false。SHA 变化不是部署成功，也不是功能验收。未映射仓库列在 unmapped，不生成人物。",
   "unmapped": [],
@@ -461,6 +461,125 @@
         {
           "label": "原始提交（不等于功能验收）",
           "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/48aecdd2c94c0f6a34b980ee876f24e91de3dd3a"
+        }
+      ]
+    },
+    {
+      "id": "gh-boluo-simulator-decaf3812b5f525d014e2097899a8f1abc6550f8",
+      "project_id": "bl",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-16T02:51:09+00:00",
+      "title": "代码更新：博罗县风洞",
+      "summary": "默认分支 SHA 由 47b0479 变为 decaf38。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/boluo-simulator/commit/decaf3812b5f525d014e2097899a8f1abc6550f8"
+        }
+      ]
+    },
+    {
+      "id": "gh-grade7-math-visualized-0b59d019fbfa3b84f9b3f477030f70d514bedccb",
+      "project_id": "math",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-16T02:51:09+00:00",
+      "title": "代码更新：看得见的初一数学",
+      "summary": "默认分支 SHA 由 651caf0 变为 0b59d01。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/grade7-math-visualized/commit/0b59d019fbfa3b84f9b3f477030f70d514bedccb"
+        }
+      ]
+    },
+    {
+      "id": "gh-huicheng-simulator-b20e005f86f1ac289a43393e08003812c624f536",
+      "project_id": "hc",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-16T02:51:09+00:00",
+      "title": "代码更新：惠城产业风洞",
+      "summary": "默认分支 SHA 由 6fdb277 变为 b20e005。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huicheng-simulator/commit/b20e005f86f1ac289a43393e08003812c624f536"
+        }
+      ]
+    },
+    {
+      "id": "gh-huizhou-radar-77014c0a9ab573fbed331cc9779af4b87bea0227",
+      "project_id": "hz",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-16T02:51:09+00:00",
+      "title": "代码更新：八区情报雷达",
+      "summary": "默认分支 SHA 由 48aecdd 变为 77014c0。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/77014c0a9ab573fbed331cc9779af4b87bea0227"
+        }
+      ]
+    },
+    {
+      "id": "gh-longmen-simulator-7cb6b0c79025619be1a8b37a2a31aa4eb100f137",
+      "project_id": "lm",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-16T02:51:09+00:00",
+      "title": "代码更新：龙门沙盘",
+      "summary": "默认分支 SHA 由 e60725a 变为 7cb6b0c。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/longmen-simulator/commit/7cb6b0c79025619be1a8b37a2a31aa4eb100f137"
+        }
+      ]
+    },
+    {
+      "id": "gh-newzk-simulator-5fb01644626f3d120ae93e7ce43571b9fe053ef6",
+      "project_id": "zk",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-16T02:51:09+00:00",
+      "title": "代码更新：仲恺云实验室",
+      "summary": "默认分支 SHA 由 077f03b 变为 5fb0164。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/newzk-simulator/commit/5fb01644626f3d120ae93e7ce43571b9fe053ef6"
+        }
+      ]
+    },
+    {
+      "id": "gh-zhongkai-simulator-8369ed641081124257431edcc14f191714dd3591",
+      "project_id": "zk",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-16T02:51:09+00:00",
+      "title": "代码更新：仲恺沙盘",
+      "summary": "默认分支 SHA 由 ab05838 变为 8369ed6。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/zhongkai-simulator/commit/8369ed641081124257431edcc14f191714dd3591"
         }
       ]
     }
