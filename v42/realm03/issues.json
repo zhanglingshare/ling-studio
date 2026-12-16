@@ -1,5 +1,47 @@
 [
   {
+    "date": "2026-12-16",
+    "folder": "weeks/2026-12-16",
+    "master": "garden.mp4",
+    "format": "1080p · 24 fps",
+    "project": "garden",
+    "works": [
+      {
+        "title": "东江明珠花园 · 十栋建起",
+        "label": "十栋建起",
+        "id": "aerial",
+        "scene": "garden",
+        "seconds": 8.5,
+        "desc": "惠州 · Blender 三维示意。先铺园路，再逐层建起十栋住宅。",
+        "action": "俯瞰全园",
+        "href": "../garden/?view=air",
+        "source": "../#content"
+      },
+      {
+        "title": "东江明珠花园 · 穿过东门",
+        "label": "从东门出发",
+        "id": "palms",
+        "scene": "garden",
+        "seconds": 12.666666666666666,
+        "desc": "穿过门楼，沿棕榈大道走到簕杜鹃花廊。",
+        "action": "从东门走进",
+        "href": "../garden/?view=gate",
+        "source": "../#content"
+      },
+      {
+        "title": "东江明珠花园 · 水院入夜",
+        "label": "水院入夜",
+        "id": "evening",
+        "scene": "garden",
+        "seconds": 8.833333333333334,
+        "desc": "绕着喷水池走一圈，看窗户和庭灯在暮色里亮起。",
+        "action": "走进黄昏",
+        "href": "../garden/?view=dusk",
+        "source": "../#content"
+      }
+    ]
+  },
+  {
     "date":"2026-12-14",
     "folder":"weeks/2026-12-14",
     "master":"week.mp4",

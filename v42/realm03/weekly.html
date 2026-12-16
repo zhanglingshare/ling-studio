@@ -7,6 +7,7 @@
 @media(max-width:900px){.shell{display:block}.deck{grid-template-columns:repeat(3,1fr);gap:9px;max-height:none;overflow:visible}.cut{height:clamp(96px,16vw,153px);min-height:0;padding:10px;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:3px}.cut small{margin:0}.cap{padding-bottom:19px}#vid{min-height:0;max-height:none}header.row{gap:10px}.meta{display:none}footer{font-size:13px}}
 @media(max-width:580px){#page{padding:0 12px 15px}header{min-height:68px}h1{font-size:19px}header.row{gap:4px}#stamp,#edition{font-size:12px;max-width:106px}header .cta{padding:8px;font-size:13px;min-height:40px}.cap{display:block;padding:12px 0 16px}.cap h2{font-size:23px}.cap p{min-height:42px}.actions{margin-top:10px}.actions>*{flex:1}#controls{padding:0 9px;gap:7px;min-height:44px}#controls button{font-size:13px;min-width:32px}time{font-size:11px}.deck{gap:6px}.cut{padding:7px;height:113px}.cut b{font-size:14px}.cut small{font-size:12px}.cut:before{background:linear-gradient(0deg,#030a15,#070f1b55 88%)}footer.row{gap:8px 15px}footer .push{margin-left:0}.screen{border-radius:9px}header>div{flex-basis:60%}#stamp{display:block;margin:3px 0 0}#edition{padding:4px}#open{margin-left:auto}}
 @media(max-height:515px) and (orientation:landscape){header{min-height:45px;padding:4px 0}.shell{display:grid;grid-template-columns:1fr 170px}.deck{grid-template-columns:1fr;gap:5px}.cut{height:75px}.cut small,.cap p,.meta{display:none}#vid{min-height:0;max-height:calc(100dvh - 156px)}.cap{padding:5px 0}.cap h2{font-size:17px}}
+@media(max-width:500px){header.row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px 0 12px}header.row h1{font-size:19px;white-space:nowrap}#open{grid-area:1/2/3/3;padding:8px 11px}#edition{grid-area:2/1;padding:3px 7px;max-width:124px}#controls{gap:5px;padding:0 6px}#controls button{min-width:28px;font-size:12px}#clock{font-size:10px}#bar{min-width:22px}#deck .cut{height:90px}#deck .cut b{font-size:13px}}
 </style></head>
 <body><main id="page">
 <header class="row"><div><h1>凌哥这周<span>搓了什么</span></h1></div><span id="stamp"></span><select id="edition" aria-label="选择往期作品" hidden></select><button id="open" class="cta push">导出视频</button></header>
@@ -38,8 +39,10 @@ function mark(t){
  selected=k;const c=chapters[k];
  rows.forEach((b,i)=>b.setAttribute('aria-current',String(i===k)));
  $('title').textContent=c.title;$('intro').textContent=c.desc;$('visit').textContent=c.action==='打开'?'打开原作':c.action;$('visit').href=c.href;$('source').href=c.source;
+ $('source').textContent=issue.project==='garden'?'08 我的世界 ↗':'作品记录';
+ $('source').target=issue.project==='garden'?'_top':'_blank';
  for(const a of [$('one'),$('single')]){a.href=issue.folder+'/'+c.id+'.mp4';a.download='Ling-'+issue.date+'-'+c.id+'.mp4'}
- $('single').textContent='下载本段 · '+c.label+' · '+c.seconds+' 秒';
+ $('single').textContent='下载本段 · '+c.label+' · '+Number(c.seconds.toFixed(1))+' 秒';
 }
 function run(){v.play().catch(()=>{$('play').textContent=v.paused?'播放':'暂停'})}
 function jump(t){v.currentTime=t;mark(t);run()}
@@ -50,9 +53,11 @@ function load(i){
  $('edition').hidden=editions.length===1;$('edition').value=String(i);
  chapters=issue.works.map((c,j)=>{const start=seconds;seconds+=c.seconds;
  const b=document.createElement('button'),img=new Image(),label=document.createElement('b'),duration=document.createElement('small'),line=document.createElement('i');
- img.alt='';img.src=issue.folder+'/'+c.id+'.webp';label.textContent=c.label;duration.textContent=fmt(c.seconds);b.className='cut';b.append(img,label,duration,line);
+ img.alt='';img.src=issue.folder+'/'+c.id+'.webp';label.textContent=c.label;duration.textContent=issue.project==='garden'?fmt(start):fmt(c.seconds);b.className='cut';b.append(img,label,duration,line);
  b.onclick=()=>jump(start);rows.push(b);$('deck').append(b);return {...c,start,end:seconds,sceneIndex:j}
  });
+ seconds=Math.round(seconds*1000)/1000;
+ document.querySelector('aside .meta').textContent=issue.project==='garden'?'短片章节 · 点击跳转':'本期作品';
  $('bar').max=seconds;$('shell').hidden=false;
  v.poster=issue.folder+'/'+chapters[0].id+'.webp';v.src=issue.folder+'/'+issue.master;
  $('all').href=v.src;$('all').download='Ling-'+issue.date+'.mp4';$('spec').textContent=issue.date+'  /  '+fmt(seconds)+'  /  '+issue.format;
@@ -81,6 +86,8 @@ $('render').onclick=async()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause()});
 if(window.top!==window.self)$('back').hidden=true;
 fetch('./issues.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('读取失败');return r.json()}).then(d=>{
- editions=d;d.forEach((s,i)=>$('edition').add(new Option(s.date,i)));load(0)
+ editions=d;d.forEach((s,i)=>$('edition').add(new Option(s.date,i)));
+ const requested=new URLSearchParams(location.search).get('issue');
+ load(Math.max(0,d.findIndex(entry=>entry.date===requested)))
 }).catch(()=>{statusText('本期作品加载失败，请刷新重试。')});
 </script></body></html>
