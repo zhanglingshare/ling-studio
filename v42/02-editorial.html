@@ -70,6 +70,100 @@
  .dgrid{grid-template-columns:1fr}.dpanel{padding:14px;border-right:0;border-bottom:1px solid #213142}.dpanel:last-child{border-bottom:0}
  .dpipe{padding:10px 14px}.darch{padding:0 14px 10px}
 }
+</style><style id="mobile02-20261216">
+/* 02 mobile-first reading and chart interaction, 2026-12-16. Desktop untouched. */
+.mobile02{display:none}.mobileChartTools[hidden]{display:none!important}
+@media(max-width:760px){
+ html,body{max-width:100%;width:100%;min-width:0}
+ main,body>main{width:100%;max-width:100%;min-width:0;padding:10px 10px 24px}
+ main>*{min-width:0;max-width:100%}
+ header{flex-wrap:wrap;justify-content:space-between}
+ header nav{margin-left:0;flex-wrap:wrap}
+ .titlebar{align-items:flex-start;flex-wrap:wrap;gap:4px;margin-bottom:9px}
+ .titlebar h1{font-size:26px;line-height:1.2}
+ .titlebar small{max-width:none;text-align:left;font-size:11px}
+ .mobile02{display:inline-flex}
+ .daily{margin:4px 0 12px;border-radius:10px;box-shadow:none}
+ .dtop{padding:8px 12px;gap:5px;font-size:11px}
+ .ddate{width:auto;margin-left:auto;font-size:10px}
+ #dKicker{order:3;width:100%;font-size:11px;overflow-wrap:anywhere}
+ .dcopy{padding:11px 12px 8px}
+ .dcopy h2{font-size:22px;line-height:1.28;margin:3px 0 7px;overflow-wrap:anywhere}
+ .dcopy p{font-size:13px;line-height:1.65;margin:0 0 8px;overflow-wrap:anywhere}
+ .daily:not(.mobile-expanded) .dcopy p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ .daily:not(.mobile-expanded) .dvis,.daily:not(.mobile-expanded) .dgrid,.daily:not(.mobile-expanded) .dpipe,.daily:not(.mobile-expanded) .darch,.daily:not(.mobile-expanded) .dstats,.daily:not(.mobile-expanded) .dtags,.daily:not(.mobile-expanded) .dk{display:none}
+ .dmore{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 10px}
+ .dmore button{min-height:42px;width:100%;justify-content:center;background:#172937;color:#a9ddf2;font-size:13px}
+ .dvis{min-height:0;aspect-ratio:16/9}.dvis img{object-fit:cover}
+ .dpanel{padding:12px}.dsub,.dvfoot,.dmove span,.dwatch span{font-size:12px}
+ .dpipe,.darch{padding:8px 12px}
+ .dpipe span{white-space:normal;overflow-wrap:anywhere}
+ .darch button{min-height:36px}
+ .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 0 8px}
+ .tabs button{font-size:12px;line-height:1.4;padding:9px 4px;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ .views{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:6px;padding:1px 1px 7px;margin:0 0 6px;scrollbar-width:thin}
+ .views button{flex:0 0 auto;white-space:nowrap;padding:8px 11px;min-height:42px;font-size:13px}
+ .projects{display:flex;flex-wrap:wrap;gap:6px}
+ .projects button{min-height:40px;max-width:100%;white-space:normal}
+ .stage{min-width:0;border-radius:9px;min-height:0}
+ .stagehead{padding:12px 12px 7px;align-items:flex-start;gap:8px;flex-wrap:wrap}
+ .stagehead>div:first-child{flex:1 1 170px;min-width:0}
+ .stagehead h2{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+ .stagehead small{font-size:11px;overflow-wrap:anywhere}
+ .stagehead .controls{flex:0 0 auto;gap:5px}
+ .stagehead button{font-size:12px;padding:7px 9px;min-height:40px}
+ .stagehead #full{min-width:44px}
+ .mobileChartTools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+ .mobileChartTools small{font-size:11px;flex:1;min-width:100px}
+ .mobileChartTools button{min-height:38px;font-size:12px;padding:6px 9px}
+ #visual{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ #visual .chart{display:block;width:100%;min-width:0;min-height:0!important;padding:8px 10px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ #visual .chart svg{display:block;width:100%;min-width:0;max-width:none;height:auto;max-height:none;overflow:visible}
+ #stage:not(.mobile-fit) #visual .chart:has(svg[viewBox^="0 0 900"]) svg{width:720px;min-width:720px}
+ #stage:not(.mobile-fit) #visual .chart:has(svg[viewBox^="0 0 900"]) svg text{font-size:17px}
+ #stage.mobile-fit #visual .chart svg text{font-size:20px}
+ #visual .numbers{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;padding:9px 12px}
+ #visual .numbers strong{font-size:clamp(31px,10vw,48px);letter-spacing:-.06em;line-height:1.1}
+ #visual .numbers span{font-size:12px;min-width:0;overflow-wrap:anywhere}
+ #visual .numbers .delta{font-size:15px;margin-left:0;width:100%}
+ #visual .states{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #visual .states>div{min-width:0;padding:10px;overflow-wrap:anywhere}
+ #visual .states b{font-size:14px;line-height:1.35}
+ #visual .states small{font-size:11px}
+ .matrixwrap{padding:10px;overflow-x:auto;overscroll-behavior-x:contain}
+ .matrix{grid-template-columns:minmax(86px,1.35fr) repeat(var(--cols),minmax(40px,1fr));min-width:calc(86px + var(--cols)*44px);gap:4px}
+ .matrix .head,.matrix .rowname{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+ .matrix button{min-height:44px;font-size:19px}
+ .matrix .head{min-width:0}.matrix .rowname{min-width:0}
+ .matrixwrap .legend{gap:8px;font-size:11px;line-height:1.4}
+ .stagefoot{padding:10px 12px;min-height:0;font-size:12px;line-height:1.55}
+ .lower{display:flex;flex-direction:column;align-items:stretch;padding:12px;gap:9px}
+ .lower h3{font-size:16px;line-height:1.4}.lower p{font-size:13px;line-height:1.6}
+ .lower button{font-size:13px;min-height:42px;width:100%}
+ .record{padding:12px 0;gap:8px;margin-top:9px}.record .controls{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .record button{font-size:12px;min-height:44px;padding:7px 3px}
+ .budgetcontrols{grid-template-columns:1fr;gap:10px;padding:8px 12px 14px}
+ .budgetcontrols label{font-size:13px}.budgetcontrols input{min-height:34px}
+ .budgetcontrols button{grid-column:auto;min-height:44px}
+ #visual>.controls{padding:10px 12px!important;gap:7px}
+ #visual>.controls select{flex:1;min-width:0;max-width:100%;font-size:14px;min-height:44px}
+ #visual>.controls button{min-height:44px}
+ .caseflow{display:grid;grid-template-columns:1fr;gap:14px;padding:10px 12px}
+ .pathcol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .pathcol h3{grid-column:1/-1;text-align:left;font-size:14px}
+ .pathcol .arrow{display:none}.pathcol .step{min-height:48px;padding:7px;font-size:12px;overflow-wrap:anywhere}
+ .scene3d{height:300px;perspective:850px}
+ .assembly{left:45%;top:59%;width:160px;height:112px}
+ .explabels{right:8px;top:10px;max-width:38%;gap:6px}
+ .explabels span{font-size:11px;padding:4px 6px;overflow-wrap:anywhere}
+ .scene3d .axis{left:12px;bottom:10px;font-size:11px}
+ dialog{position:fixed;margin:auto;width:calc(100% - 20px);max-width:500px;max-height:82dvh;padding:16px;overflow-y:auto}
+ dialog input,dialog textarea,dialog select{font-size:16px}
+ dialog button{min-height:42px}
+ .stage:fullscreen{padding:8px 5px;max-width:100vw;max-height:100dvh;overflow-y:auto}
+ .stage:fullscreen #visual .chart svg{max-height:none}
+}
+@media(max-width:370px){.titlebar h1{font-size:24px}.stagehead h2{font-size:17px}.tabs button{font-size:11px}.dtop{gap:4px}.ddate{margin-left:0}.record button{font-size:11px}}
 </style></head><body><header><b>凌哥工作台 <small>V42</small></b><nav><a href="./#portal">00 门户</a><a href="./#home">01 画像</a><span>02</span><a href="./#explore">03 探索</a></nav></header><main><div class="titlebar"><h1>02 <span style="color:var(--gold)">价值势能</span></h1><small>每日自动观测 · 能力 ≠ 竞争力 ≠ 价值</small></div>
 <section class="daily" id="daily" aria-live="polite" aria-label="每日势能观测">
  <div class="dtop"><span class="dlive"><i></i>每日观测 · LIVE</span><span id="dKicker">正在读取今日数据…</span><span class="ddate" id="dDate">—</span></div>
@@ -77,7 +171,7 @@
   <div class="dcopy"><div class="dk" id="dEngine">连接今日数据中…</div><h2 id="dHeadline" class="dloading">正在读取今天的势能变化</h2><p id="dSummary" class="dloading">正在汇总公开 GitHub 扫描、每日机会线索与火山方舟分析。</p><div class="dtags" id="dTags"></div><div class="dstats" id="dStats"></div></div>
   <figure class="dvis"><img id="dImage" alt="今日势能主视觉"><span class="dimgtag" id="dImgTag">日更主视觉 · 生成中</span></figure>
  </div>
- <div class="dgrid">
+ <div class="dmore mobile02"><button id="dMore" type="button" aria-expanded="false" aria-controls="daily">展开今日依据、图片与短片 ▾</button></div><div class="dgrid">
   <div class="dpanel"><h3><i></i>今日扫描</h3><span class="dsub" id="dScanSub">—</span><div id="dSpark"></div><div class="drepos" id="dRepos"></div></div>
   <div class="dpanel"><h3><i></i>火山方舟 · 今日解读</h3><span class="dsub" id="dArkSub">—</span><div class="dmoves" id="dMoves"></div><div class="dwatch" id="dWatch"></div></div>
   <div class="dpanel dvideo"><h3><i></i>每日短片</h3><span class="dsub" id="dVideoSub">—</span><video id="dVideo" muted loop playsinline controls preload="metadata"></video><div class="dvfoot" id="dVideoFoot"></div></div>
@@ -85,7 +179,7 @@
  <div class="dpipe" id="dPipe"></div>
  <div class="darch" id="dArch"></div>
 </section>
-<div class="tabs" id="tabs"></div><div class="views" id="views"></div><div id="projectbar" class="projects hidden" style="margin-bottom:12px"></div><section class="stage" id="stage"><div class="stagehead"><div><small id="kicker"></small><h2 id="heading"></h2></div><div class="controls"><button id="replay">▶ 回放</button><button id="full" title="全屏">⛶</button></div></div><div id="visual"></div><div class="stagefoot" id="foot"></div><div class="lower" id="insight"></div></section><div class="record"><small>本人验证记录 <b id="count">0</b> · 本地保存</small><div class="controls"><button onclick="showRecords()">查看记录</button><button onclick="openExperiment()">＋ 记录验证</button><button onclick="exportData()">导出</button></div></div></main>
+<div class="tabs" id="tabs"></div><div class="views" id="views"></div><div id="projectbar" class="projects hidden" style="margin-bottom:12px"></div><section class="stage" id="stage"><div class="stagehead"><div><small id="kicker"></small><h2 id="heading"></h2></div><div class="controls"><button id="replay">▶ 回放</button><button id="full" title="全屏">⛶</button></div></div><div class="mobileChartTools mobile02" id="mobileChartTools" hidden><small id="mobileChartHint">左右滑动查看完整图形</small><button id="mobileFit" type="button" aria-pressed="false">全览</button></div><div id="visual"></div><div class="stagefoot" id="foot"></div><div class="lower" id="insight"></div></section><div class="record"><small>本人验证记录 <b id="count">0</b> · 本地保存</small><div class="controls"><button onclick="showRecords()">查看记录</button><button onclick="openExperiment()">＋ 记录验证</button><button onclick="exportData()">导出</button></div></div></main>
 <dialog id="detail"><button class="close" onclick="this.closest('dialog').close()">关闭</button><div id="detailBody"></div></dialog><dialog id="scoreDialog"><h2>确认能力变化</h2><form id="scoreForm"><label>增减分值<input type="number" id="delta" min="-99" max="99" required></label><label>依据<textarea id="reason" required></textarea></label><p><button type="submit">确认记录</button> <button type="button" onclick="this.closest('dialog').close()">取消</button></p></form></dialog><dialog id="expDialog"><h2>记录现实验证</h2><form id="expForm"><label>项目 / 假设<input id="expName" required></label><label>真实行为与证据<textarea id="expEvidence" required></textarea></label><label>状态<select id="expState"><option>待验证</option><option>已试用</option><option>真实反馈</option><option>已交易</option><option>已否定</option></select></label><p><button type="submit">保存本人记录</button> <button type="button" onclick="this.closest('dialog').close()">取消</button></p></form></dialog><script>
 
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{alert('存储不可用，仅在本次页面保留')}};const defaults=[['数学统计',88],['技术开发',91],['科研建模',92],['教育传播',93],['项目建设',88],['资源整合',85],['组织治理',84],['AI 协同',94]];const profileKey='ling.profile.v1';function readProfile(){const p=load(profileKey,null);return p&&Array.isArray(p.base)&&p.base.length===8&&p.base.every(n=>Number.isInteger(n)&&n>=0&&n<=99)&&Array.isArray(p.events)&&Array.isArray(p.rules)?p:{base:defaults.map(x=>x[1]),events:[],rules:[]}}let attrs=[],hist=[];function syncProfile(){const p=readProfile(),meta=Array.isArray(p.editorialMeta)?p.editorialMeta:[],extra=Array.isArray(p.editorialExtra)?p.editorialExtra.slice(0,2):[];attrs=[...defaults.map(([n],i)=>({n:typeof meta[i]?.n==='string'&&meta[i].n.trim()?meta[i].n:n,base:p.base[i],v:p.base[i],hide:!!meta[i]?.hide})),...extra.filter(x=>x&&typeof x.n==='string'&&Number.isInteger(x.base)&&x.base>=0&&x.base<=99).map(x=>({n:x.n,base:x.base,v:x.base,hide:!!x.hide}))];hist=[];for(const e of [...p.events,...(Array.isArray(p.editorialExtraEvents)?p.editorialExtraEvents:[])]){if(!Number.isInteger(e.axis)||!attrs[e.axis]||!Number.isInteger(e.delta))continue;const a=attrs[e.axis],next=Math.max(0,Math.min(99,a.v+e.delta));hist.push({name:a.n,delta:next-a.v,reason:e.evidence||e.label||'确认事件',date:e.date||''});a.v=next}}syncProfile();const projects=[{n:'数学教室',parts:['数学动画','讲透流程','语音互动'],customer:'教师 / 家长',result:'实际教学帮助',test:'邀请3位教师使用一个现有动画完成一段课堂教学，记录真实使用和反馈；不开发新章节。',stop:'若教师无法直接用于课堂，或无法指出具体任务改善，暂停资源商业化假设。',why:'完整免费平台不等于教师可以直接调用的教学资源。',cases:[['中国 · 洋葱学园','动画课程与练习形成学习服务；公开应用列有会员权益。','https://apps.apple.com/cn/app/id990959871','不能由会员机制推断学习效果；服务体量、合规环境与凌哥不同。'],['美国 · Teachers Pay Teachers','教师原创资源可独立上架，平台提供卖家费用与分成机制。','https://www.teacherspayteachers.com/become-a-seller','可借鉴资源颗粒度；版权、语言、课程体系与实际需求仍需核验。']]},{n:'区域模拟器',parts:['情景推演','敏感性分析','经济解释'],customer:'经营者 / 咨询人员',result:'具体决策采用',test:'选择一个已有模拟器，用现有输出回答一位经营者真实决策问题；记录他是否要求下一步分析。',stop:'若客户无法把模型输出用于自己的决策，停止通用商业化包装。',why:'GDP情景不自动等于选址、投资或经营决策；数据粒度与客户任务可能不匹配。',cases:[['中国 · flomo','通过明确产品边界建立持续会员服务。','https://help.flomoapp.com/about-us/about-us/company-concept.html','仅作聚焦机制类比，不是区域咨询同行证据。'],['美国 · Paul Graham','早期手动获取用户、解决真实问题，再考虑规模化。','https://paulgraham.com/ds.html','方法论参照，非区域模拟器交易案例；匹配案例待补充。']]},{n:'企业AI',parts:['数字人演示','状态可视化','场景诊断'],customer:'中小企业老板',result:'经营改善 / 交易',test:'用现有演示向3位老板询问一个最贵的管理问题，比较技术介绍与结果介绍是否促成下一步。',stop:'如果无法获得具体问题、可合法访问的材料或下一步承诺，暂停实施假设。',why:'演示可行不等于经营价值，必须找到可度量的业务问题。',cases:[['中国 · flomo','公开会员制度围绕明确服务边界。','https://help.flomoapp.com/membership/pro.html','只作产品边界类比，不是工业AI直接案例。'],['美国 · Paul Graham','先手动解决客户问题，再自动化瓶颈。','https://paulgraham.com/ds.html','方法参照；直接工业商业案例待核实。']]},{n:'工作台 / F1',parts:['程序动画','交互组件','创作过程'],customer:'创作者 / 普通用户',result:'持续使用 / 购买',test:'用现有F1作品和创作过程制作一条内容，附一个具体服务入口，记录有效咨询。',stop:'只有播放而无目标客户行为，或整理成本超出预算，则否定本次传播路径。',why:'第一眼惊艳与重复使用是两个问题；开发过程可能同时成为传播资产。',cases:[['中国 · flomo','免费记录与付费会员分层，产品价值有明确购买机制。','https://help.flomoapp.com/membership/pro.html','不能证明个人工作台用户愿意购买。'],['美国 · TPT','原创数字资源可作为独立商品交易。','https://www.teacherspayteachers.com/become-a-seller','机制类比，不是F1或通用组件市场直接证据。']]}];const critiques=[{n:'Dan Koe / 个人产品化',head:'开发与传播，真的互相竞争吗？',fact:'模拟器开发曾挤压视频传播时间（用户自述）。',pos:'产品资产增加',neg:'传播时间被挤压',out:'客户触达待验证',counter:'若创作过程对目标客户无帮助，或整理成本太高，复用传播不成立。',test:'不新增功能，选择一次开发过程，制作三条不同视角内容，记录真实咨询。',source:'https://thedankoe.com/letters/the-one-person-business-model-how-to-monetize-yourself/'},{n:'一人公司 / 时间约束',head:'算力充足，人却仍然有限',fact:'用户持续迭代多个项目；实际工时与维护成本未核验。',pos:'创造速度提高',neg:'维护与注意力竞争',out:'可持续性待验证',counter:'若新增项目几乎无需维护且可以复用，则多项目未必是负担。',test:'记录一周实际工时，区分开发、维护、传播和客户验证。'},{n:'客户价值 / 精益',head:'精彩的技术，是否解决购买任务？',fact:'已有数学与企业AI演示；缺少可核实的持续采用及交易资料。',pos:'可体验作品',neg:'客户任务未验证',out:'价值兑现未知',counter:'用户也可能已经获得价值，只是记录尚未收集；不能把证据缺口认定为失败。',test:'用现有作品服务一个具体客户，观察是否继续使用或请求下一步。',source:'https://paulgraham.com/ds.html'},{n:'凌哥自己的理念',head:'视频懂得删减，产品是否也懂得？',fact:'12月14日从180秒退回57秒，原因是后续内容不匹配。',pos:'聚焦与真实性',neg:'其他产品功能膨胀？',out:'使用效果待比较',counter:'复杂产品的功能可能是任务所需，不能把短片删减规律机械移植。',test:'让真实用户对比一个完整版本和聚焦版本，记录任务完成与理解。'}];const blue='#77c9ee',green='#70d3ae',gold='#efc17e',red='#f08f83',dim='#98a7b8',line='#344353';let tab=0,view=0,project=0,crit=0,attr=0,stageTimer=0,anim=0,decision=load('ling02decisions',{}),experiments=load('ling02experiments',[]),dev=14,media=4,selection=null,angle=-28,opened=true;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,4 +210,16 @@ function openExperiment(){$('expName').value=tab===1?projects[project].n:tab===2
 window.dailyTrack=function(){setHead('正在读取今日扫描','每日自动更新');document.getElementById('visual').innerHTML='<div class="chart">正在读取今天的公开扫描与方舟分析…</div>';footer('数据来自公开 GitHub 扫描');insight('今天的变化正在汇总','稍等片刻。','查看依据','vdShowEvidence()')};
 render();
 </script>
-<script src="./data/value-daily.js?v=20261216"></script></body></html>
+<script src="./data/value-daily.js?v=20261216"></script><script>
+(function(){
+ const daily=document.getElementById('daily'),more=document.getElementById('dMore'),stage=document.getElementById('stage'),visual=document.getElementById('visual'),tools=document.getElementById('mobileChartTools'),fit=document.getElementById('mobileFit'),hint=document.getElementById('mobileChartHint'),mq=matchMedia('(max-width:760px)');
+ let overview=false,raf=0;
+ more.addEventListener('click',()=>{let open=daily.classList.toggle('mobile-expanded');more.setAttribute('aria-expanded',String(open));more.textContent=open?'收起今日详细依据 ▴':'展开今日依据、图片与短片 ▾';});
+ function adapt(){let wide=!!visual.querySelector('.chart svg[viewBox^="0 0 900"]');tools.hidden=!wide;stage.classList.toggle('mobile-fit',overview);fit.setAttribute('aria-pressed',String(overview));fit.textContent=overview?'清晰查看':'全览';hint.textContent=overview?'全图预览 · 点清晰查看放大':'左右滑动看清细节 · 可切换全览';}
+ function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;adapt()})}
+ fit.addEventListener('click',()=>{overview=!overview;adapt();if(overview)visual.querySelectorAll('.chart').forEach(c=>c.scrollLeft=0)});
+ new MutationObserver(schedule).observe(visual,{childList:true,subtree:true});
+ if(mq.addEventListener)mq.addEventListener('change',schedule);
+ adapt();
+})();
+</script></body></html>
