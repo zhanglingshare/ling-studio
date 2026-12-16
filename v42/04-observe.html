@@ -346,12 +346,18 @@ footer b{color:var(--muted);font-weight:650}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="./data/observe-daily/latest.js?v=20261216-observe1"></script>
 <script>
-(() => {
+(function bootObserve(){
   'use strict';
   const D = window.OBSERVE_DAILY;
-  if (!D) { document.body.innerHTML = '<p style="padding:40px;color:#fff">数据未加载：请检查 data/observe-daily/latest.js</p>'; return; }
+  if (!D) {
+    const s = document.createElement('script');
+    s.src = './data/observe-daily/latest.js?t=' + Date.now();
+    s.onload = bootObserve;
+    s.onerror = () => { const p = document.createElement('p'); p.style.cssText = 'padding:40px;color:#fff'; p.textContent = '数据未加载：请检查 data/observe-daily/latest.js'; document.body.appendChild(p); };
+    document.head.appendChild(s);
+    return;
+  }
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
