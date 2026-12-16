@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="宇泰科技·工业可信Token卡位打法：一份写给董事长的量化决策论文（凌哥工作台 V42 第10页·战略决策风洞）">
+<title>宇泰的下一步 · 量化决策论文 | 凌哥工作台 V42 第10页</title>
+<link rel="icon" href="data:,">
+<style>/*__CSS__*/</style>
+</head>
+<body data-mode="plain">
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top"><span class="logo"></span><span>凌哥工作台 V42 <small>第10页 · 战略决策风洞</small></span></a>
+    <span class="paper-tag">量化决策论文 · YT-QDP-2026-12-16</span>
+    <div class="top-actions">
+      <div class="mode-switch" id="modeSwitch" role="group" aria-label="阅读模式">
+        <button data-mode="plain" class="on">董事长 · 白话</button>
+        <button data-mode="decision">决策者</button>
+        <button data-mode="expert">专家</button>
+      </div>
+    </div>
+  </div>
+  <nav class="sec-nav" aria-label="章节导航"><div class="wrap sec-inner" id="secNav"></div></nav>
+</header>
+
+<main id="top">
+
+<!-- ===================== MASTHEAD ===================== -->
+<section class="masthead" aria-label="论文题头">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap mast-inner">
+    <div class="journal-line">
+      <span>量化决策论文</span><i></i><span>QUANTITATIVE DECISION PAPER</span><i></i><span>凌哥工作台 V42 · 第10页 · 战略决策风洞</span>
+    </div>
+    <div class="mast-grid">
+      <div>
+        <p class="paper-no">研究编号 YT-QDP-2026-12-16 · 案例：宇泰科技《工业可信 Token 卡位打法》（2026-12-11）</p>
+        <h1 class="title">宇泰的下一步：<br><em><span>先证明价值，</span><span>再争夺位置。</span></em></h1>
+        <p class="mast-sub">一份写给董事长的量化决策论文——三条路径、五种打法、10,000 种未来，回答「钱往哪投、先做谁、何时停」。</p>
+        <div class="byline"><span><b>凌哥工作台 · 战略决策实验室</b></span><span>2026 年 12 月 16 日</span><span class="chip-warn">假设风洞 · 非经营预测</span></div>
+      </div>
+      <aside class="mast-side">
+        <div class="tldr">
+          <div class="tldr-k">一句话结论</div>
+          <p id="tldrText">先花小钱买证据，再花大钱买规模：<b>B 先行、A 补位、C 伺机</b>，未过证据门不加码。</p>
+          <div class="tldr-seq"><span class="sq b">B</span><i>→</i><span class="sq a">A</span><i>→</i><span class="sq c">C</span><small>默认参数 · 100 万探索预算 · 3 年视野</small></div>
+          <div class="mini-rank" id="miniRank" aria-label="五策略平均净现值迷你排行"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABSTRACT ===================== -->
+<section class="section abstract-sec" id="s0">
+  <div class="wrap">
+    <div class="abs-head reveal"><span class="sec-no">摘要</span><h2>ABSTRACT <small>STRUCTURED</small></h2><span class="sec-rule" style="flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);margin-bottom:0"></span></div>
+    <div class="abs-grid reveal">
+      <div class="abs-item"><b>问题</b><p>宇泰要不要进入工业可信 Token？100 万探索预算怎么分、先做谁、何时停？</p></div>
+      <div class="abs-item"><b>方法</b><p>5 种执行顺序 × 10,000 组共同随机未来 × 三年折现 NPV；再做压力、敏感性与偏好反转检验。</p></div>
+      <div class="abs-item"><b>结果</b><p>默认假设下，<strong id="abs-verdict">B→A→C</strong> 条件性优先：平均 NPV <strong id="abs-mean">82.9</strong> 万，亏损概率 <strong id="abs-loss">39.5%</strong>，最差 10% 均值 <strong id="abs-tail">-61.1</strong> 万。</p></div>
+      <div class="abs-item"><b>结论</b><p>先拿 ≤55 万验证「客户愿不愿付费」；A 花小钱买入口，C 先核实适用性。G1–G3 未过门不加码。</p></div>
+    </div>
+    <div class="abs-foot reveal">
+      <div class="keywords"><b>关键词</b><span>工业可信 Token</span><span>路径排序</span><span>蒙特卡洛</span><span>共同随机数</span><span>证据门</span></div>
+      <div class="btn-row"><button class="btn gold" id="jumpResult">直达结果 →</button><button class="btn ghost" id="jumpMethod">先看方法怎么算</button></div>
+    </div>
+    <div class="kpi-row reveal" id="heroKpis"></div>
+  </div>
+</section>
+
+<!-- ===================== 1 INTRODUCTION ===================== -->
+<section class="section" id="s1">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no">01</div><div><div class="sec-en">INTRODUCTION</div><h2>董事长真正要回答的三个问题</h2></div><span class="sec-rule"></span><span class="sec-meta">图 1–2</span></div>
+    <p class="sec-lede reveal">宇泰有工业通信与可靠采集的积累；新赛道给出 A、B、C 三条路。问题只剩三个：<b>钱怎么分、先做谁、何时停。</b></p>
+
+    <h3 class="sub reveal"><i>1.1</i>一个断点，三条路径<small>价值从「连得上」移向「可采信」</small></h3>
+    <div class="path-chips reveal">
+      <span class="pchip a"><b>A 生态入口</b><em>买信息与引荐</em></span>
+      <span class="pchip b"><b>B 客户场景与产品</b><em>买付费证据</em></span>
+      <span class="pchip c"><b>C 标准与检测</b><em>买长期壁垒</em></span>
+    </div>
+
+    <figure class="fig chain-fig reveal">
+      <div class="fig-head"><div><div class="fig-k">图 1 · FIGURE 1</div><div class="fig-title">产业链五环与价值断点：工业通信可靠 ≠ 数据来源可验证</div></div><span class="badge gold">定性结构</span></div>
+      <div class="fig-body">
+        <svg viewBox="0 0 1040 268" role="img" aria-label="产业链五环：工业现场、可靠采集、来源验证、AI服务、商业流通，断点在来源验证">
+          <defs>
+            <marker id="chArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#7ea4b9"/></marker>
+            <linearGradient id="chGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a3a20"/><stop offset="1" stop-color="#1c2632"/></linearGradient>
+            <linearGradient id="chBlue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17354b"/><stop offset="1" stop-color="#0d1e2f"/></linearGradient>
+          </defs>
+          <path d="M0 214 L1040 214" stroke="rgba(128,176,208,.18)" stroke-width="1"/>
+          <g>
+            <rect x="18" y="88" width="178" height="92" rx="10" fill="url(#chBlue)" stroke="#5a93ac"/>
+            <text x="107" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#eaf2f8">工业现场</text>
+            <text x="107" y="145" text-anchor="middle" font-size="11.5" fill="#93afc2">设备 / 信号 / 传感器</text>
+            <rect x="232" y="88" width="178" height="92" rx="10" fill="url(#chBlue)" stroke="#5a93ac"/>
+            <text x="321" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#eaf2f8">可靠采集</text>
+            <text x="321" y="145" text-anchor="middle" font-size="11.5" fill="#93afc2">网关 / IO / 边缘</text>
+            <rect x="446" y="76" width="190" height="116" rx="12" fill="url(#chGold)" stroke="#f4ce83" stroke-width="1.6"/>
+            <text x="541" y="108" text-anchor="middle" font-size="18" font-weight="800" fill="#ffe6b0">来源验证</text>
+            <text x="541" y="132" text-anchor="middle" font-size="11.5" fill="#d9c49b">身份 / 时间 / 完整性 / 授权</text>
+            <text x="541" y="158" text-anchor="middle" font-size="11" fill="#f4ce83">← 价值正在移向这里</text>
+            <rect x="668" y="88" width="178" height="92" rx="10" fill="url(#chBlue)" stroke="#5a93ac"/>
+            <text x="757" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#eaf2f8">AI 服务</text>
+            <text x="757" y="145" text-anchor="middle" font-size="11.5" fill="#93afc2">模型 / Token 计量</text>
+            <rect x="880" y="88" width="146" height="92" rx="10" fill="url(#chBlue)" stroke="#5a93ac"/>
+            <text x="953" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#eaf2f8">商业流通</text>
+            <text x="953" y="145" text-anchor="middle" font-size="11.5" fill="#93afc2">付费 / 合同</text>
+          </g>
+          <g stroke="#7ea4b9" stroke-width="1.6" marker-end="url(#chArr)" fill="none">
+            <path d="M198 134H226"/><path d="M412 134H440"/><path d="M638 134H662"/><path d="M848 134H874"/>
+          </g>
+          <path d="M232 205H414" stroke="#62e6f7" stroke-width="1.2" opacity=".65"/>
+          <text x="321" y="226" text-anchor="middle" font-size="11.5" fill="#6bc7ea">宇泰今天：把数据可靠地接出来</text>
+          <path d="M452 205H632" stroke="#f4ce83" stroke-width="1.2" opacity=".8"/>
+          <text x="541" y="226" text-anchor="middle" font-size="11.5" fill="#f4ce83">关键断点：连得上 ≠ 可采信</text>
+          <path d="M650 238C700 236 780 236 836 238" stroke="#f4ce83" stroke-width="1.3" fill="none" stroke-dasharray="4 6" opacity=".75"/>
+          <text x="757" y="254" text-anchor="middle" font-size="11" fill="#b7a37a">三条路径都在争取这一段新价值</text>
+          <circle r="3.4" fill="#fff3c9" opacity=".95"><animateMotion dur="5.2s" repeatCount="indefinite" path="M18 134 H1022"/></circle><circle r="2.4" fill="#6bc7ea" opacity=".85"><animateMotion dur="5.2s" begin="-2.6s" repeatCount="indefinite" path="M18 134 H1022"/></circle>
+        </svg>
+      </div>
+      <figcaption class="fig-cap"><b>注：</b>定性结构，依据原文 §1–3 整理，非市场规模测算；原文所提会议、平台、标准与检测范围待核验。</figcaption>
+    </figure>
+
+    <h3 class="sub reveal"><i>1.2</i>三个研究问题<small>RQ1–RQ3</small></h3>
+    <div class="rq-strip reveal">
+      <div class="rq-chip"><b>RQ1 · 钱怎么分</b><span>100 万 → A / B / C / 预留？</span></div>
+      <div class="rq-chip"><b>RQ2 · 先做谁</b><span>五种顺序：谁赚得多、摔得轻？</span></div>
+      <div class="rq-chip"><b>RQ3 · 何时反转</b><span>哪个临界值把结论翻盘？</span></div>
+    </div>
+
+    <h3 class="sub reveal"><i>1.3</i>产业演变四幕<small>不照搬星级：让结果说话</small></h3>
+    <figure class="fig film-card reveal" id="filmCard">
+      <div class="fig-head"><div><div class="fig-k">图 2 · FIGURE 2 · 动态</div><div class="fig-title">价值为什么从「连得上」移向「可采信」</div></div><span class="badge gold">四幕循环动画</span></div>
+      <div class="film-wrap"><svg id="filmSvg" viewBox="0 0 900 230" role="img" aria-label="产业演变四幕动画"></svg></div>
+      <div class="film-bar">
+        <button class="film-btn" id="filmPlay" aria-label="播放或暂停产业演变动画">Ⅱ</button>
+        <div class="film-steps" id="filmSteps"></div>
+        <span class="film-time" id="filmTime">1 / 4</span>
+      </div>
+      <div class="film-cap" id="filmCap"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 2 DESIGN ===================== -->
+<section class="section" id="s2">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no">02</div><div><div class="sec-en">RESEARCH DESIGN &amp; DATA</div><h2>研究设计：一张桌子，五种打法</h2></div><span class="sec-rule"></span><span class="sec-meta">表 1 · 图 3</span></div>
+    <p class="sec-lede reveal">所有假设都摆在桌面上：<b>可调、可查、可导出</b>——没有一个数字来自宇泰内部报表。</p>
+
+    <div class="design-strip reveal">
+      <span><b>100</b> 万元<em>探索预算 · 名义</em></span>
+      <span><b>3</b> 年<em>决策视野</em></span>
+      <span><b>10</b> %<em>折现率</em></span>
+      <span><b>45</b> %<em>可容忍亏损上限</em></span>
+    </div>
+
+    <h3 class="sub reveal"><i>2.1</i>五种候选策略<small>点卡片切换「当前策略」</small></h3>
+    <div class="policy-grid reveal" id="policyCards"></div>
+
+    <h3 class="sub reveal"><i>2.2</i>表 1 · 输入假设<small>全部可调 · 改一下，全页重算</small></h3>
+    <div class="scenario-row reveal" id="scenarioRow"><span>一键切换外部情景</span><div id="scenarioBtns" style="display:flex;flex-wrap:wrap;gap:7px"></div></div>
+    <div class="param-grid reveal" id="paramControls"></div>
+    <p class="footnote reveal" style="margin-top:8px">注：参数为桌面先验假设，非宇泰财务数据；情景按钮只替换需求指数、竞争冲击、标准适用三项。</p>
+
+    <h3 class="sub reveal"><i>2.3</i>探索预算怎么分<small>只调比例，自动归一化到 100%</small></h3>
+    <div class="allocation-layout reveal">
+      <div class="card pad" style="border-radius:14px">
+        <div class="alloc-bar" id="allocBar" aria-label="A/B/C/预留比例条"></div>
+        <div class="alloc-legend" id="allocLegend"></div>
+        <p class="footnote" style="margin-top:10px">由董事长单独决定的「注意力与钱」的相对配置。</p>
+      </div>
+      <div class="card pad" style="border-radius:14px">
+        <div class="alloc-controls" id="allocSliders"></div>
+        <div class="btn-row" style="margin-top:10px"><button class="btn sm ghost" id="allocReset">恢复 20 / 55 / 15 / 10</button></div>
+      </div>
+    </div>
+
+    <h3 class="sub reveal"><i>2.4</i>研究情景<small>AI 示意图 · 非实拍</small></h3>
+    <figure class="fig reveal">
+      <div class="fig-head"><div><div class="fig-k">图 3 · FIGURE 3</div><div class="fig-title">工业可信采集的现场情景：网关、机柜与数据流</div></div><span class="badge">AI 生成 · 非实拍</span></div>
+      <div class="fig-body" style="padding:6px 12px 10px"><img class="img-fig" src="__TIMELINE_IMAGE__" alt="工业现场中的网关、机械臂、机柜与数据网络示意（AI 生成，非实景）" loading="lazy"></div>
+      <figcaption class="fig-cap"><b>注：</b>火山方舟 Seedream 5.0 Pro 生成（1920×1080，无文字无水印）；仅帮助理解场景，不代表宇泰实际厂房、产品或客户。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 3 METHODS ===================== -->
+<section class="section" id="s3">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no">03</div><div><div class="sec-en">METHODS</div><h2>方法：彩排 10,000 个未来</h2></div><span class="sec-rule"></span><span class="sec-meta">图 4 · 公式可展开</span></div>
+    <p class="sec-lede reveal">不是算命，而是让五种打法在<b>同一批随机未来</b>里同场跑一遍——同一赛道、同一天气，成绩才可比。</p>
+
+    <div class="method-strip reveal">
+      <div class="method-step"><div class="ms-no">STEP 1</div><h4>生成 10,000 个未来</h4><p>市场、成交、成本、验证、竞争 → 一组随机数</p></div>
+      <div class="method-step"><div class="ms-no">STEP 2</div><h4>五策略同场运行</h4><p>同一组随机数喂给 5 种策略（共同随机数）</p></div>
+      <div class="method-step"><div class="ms-no">STEP 3</div><h4>排队 · 统计 · 排名</h4><p>均值、分位、亏损概率、尾部均值、后悔值</p></div>
+    </div>
+
+    <h3 class="sub reveal"><i>3.1</i>10,000 个未来长什么样<small>当前策略的三年净现值分布 · 点标签换策略</small></h3>
+    <div class="seg-tabs reveal" id="histTabs" role="tablist" aria-label="选择策略"></div>
+    <figure class="fig reveal">
+      <div class="fig-head"><div><div class="fig-k">图 4 · FIGURE 4</div><div class="fig-title">把 10,000 个结果排成一座山：亏多少、赚多少，一眼看到</div></div><span class="badge gold" id="histTag">当前策略</span></div>
+      <div class="fig-body"><svg id="histSvg" viewBox="0 0 1040 330" role="img" aria-label="当前策略净现值分布直方图"></svg></div>
+      <figcaption class="fig-cap"><b>注：</b>每根柱子＝落在该结果区间的未来次数；红＝亏钱、蓝＝赚钱，虚线 P10 / P50 / P90，金线＝平均值。左侧尖峰≈「关闸止损」后的最坏结果封顶。</figcaption>
+    </figure>
+
+    <div class="metric-chips reveal">
+      <span><b>平均 NPV</b>平均能赚多少</span>
+      <span><b>P10 / P50 / P90</b>运气差 / 中位 / 运气好</span>
+      <span><b>亏损概率</b>多少个未来在亏钱</span>
+      <span><b>最差 10%</b>极端情况有多痛</span>
+      <span><b>后悔值</b>比最优少赚多少</span>
+      <span><b>停手比例</b>止损被触发了几次</span>
+    </div>
+
+    <details class="fold reveal">
+      <summary>计算口径与完整公式（供想深挖的人）</summary>
+      <div class="fold-body">
+        <div class="formula">初始探索支出 = −(A 支出 + B 支出 + C 支出)，含 0.85–1.15 成本扰动
+通过概率：A = 0.90 × (1 − e^(−B_A / 12))
+          B = 技术验证先验 × (1 − e^(−B_B / 25)) × 技术扰动
+          C = 标准适用先验 × (1 − e^(−B_C / 13))
+年净现金流_t = 留存客户 × 单客户贡献 × (1 − 竞争冲击) − 年维护固定成本
+NPV = −探索支出 + Σ(t=1..3) 年净现金流_t / (1 + r)^t</div>
+        <p>顺序策略在 B 验证失败后停止后续投入；并行策略不设顺序止损；暂缓进入的增量 NPV 记为 0。首年启动系数：B 先行 0.83，A/C 先行 0.50，并行 0.66。随机数种子 20261216，全部在浏览器本地计算、可复现。</p>
+        <p><b style="color:var(--muted)">模型不包含：</b>税收、营运资金、产能约束、A/C 与 B 的互补或替代效应、真实合同与回款；也不含主业原有增长。模拟的「盈利概率」不是现实成功概率。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== 4 RESULTS ===================== -->
+<section class="section" id="s4">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no">04</div><div><div class="sec-en">RESULTS</div><h2>结果：五种打法，谁更值得下注</h2></div><span class="sec-rule"></span><span class="sec-meta">表 2 · 图 5–8</span></div>
+    <p class="sec-lede reveal">点表格行、圆点或图例，都能切换「当前策略」；全页图表跟着联动。</p>
+
+    <div class="result-top reveal">
+      <div class="table-wrap">
+        <table class="data" aria-label="五种策略主结果">
+          <thead><tr><th>策略</th><th>平均 NPV（万）</th><th>P10</th><th>P50</th><th>P90</th><th>亏损概率</th><th>最差 10% 均值</th><th>后悔值</th><th>停手比例</th></tr></thead>
+          <tbody id="policyTable"></tbody>
+        </table>
+        <div class="legend-row" style="padding:8px 14px 10px">表 2 · 10,000 组共同随机情景 × 5 策略 · 种子 20261216 · 单位：万元</div>
+      </div>
+      <aside class="verdict-card" aria-live="polite">
+        <div class="vc-kick">DECISION · 初步研究判断</div>
+        <h3 id="verdictTitle">B→A→C · 条件性优先</h3>
+        <p class="vr" id="verdictReason"></p>
+        <div class="action-item"><b>第一笔投入</b><p id="firstMove"></p></div>
+        <div class="action-item"><b>联合下行会怎样</b><p id="downside"></p></div>
+        <div class="action-item"><b>下一项证据</b><p id="nextEvidence"></p></div>
+      </aside>
+    </div>
+
+    <div class="chart-grid reveal">
+      <figure class="fig">
+        <div class="fig-head"><div><div class="fig-k">图 5 · FIGURE 5</div><div class="fig-title">收益—风险前沿：越靠右上，越「赚得多、摔得轻」</div></div><div class="fig-tools"><span class="badge gold" id="frontierTag">当前：B→A→C</span></div></div>
+        <div class="fig-body"><svg id="frontierSvg" viewBox="0 0 620 380" role="img" aria-label="五策略风险收益前沿图"></svg></div>
+        <figcaption class="fig-cap"><b>注：</b>横轴＝平均三年增量 NPV；纵轴＝最差 10% 情景均值（万元）。虚线交点为 0；点击圆点切换策略。</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-head"><div><div class="fig-k">图 6 · FIGURE 6</div><div class="fig-title">累计现金流扇形：<span id="fanPolicy">B→A→C</span> 三年能回本吗</div></div><span class="badge">未折现 · 万元</span></div>
+        <div class="fig-body"><svg id="fanSvg" viewBox="0 0 620 340" role="img" aria-label="当前策略的累计现金流扇形图"></svg></div>
+        <figcaption class="fig-cap"><b>注：</b>阴影＝P10–P90 区间，金线＝中位数 P50，红线＝0（不赚不亏）。第 0 年为探索投入，起点为负。</figcaption>
+      </figure>
+    </div>
+
+    <div class="chart-grid reveal">
+      <figure class="fig">
+        <div class="fig-head"><div><div class="fig-k">图 7 · FIGURE 7</div><div class="fig-title">六维能力雷达：谁更均衡，谁只在某一项强？</div></div><span class="badge">归一化 0–100</span></div>
+        <div class="fig-body"><svg id="radarSvg" viewBox="0 0 620 400" role="img" aria-label="五策略六维雷达图"></svg></div>
+        <div class="radar-legend" id="radarLegend"></div>
+        <figcaption class="fig-cap"><b>注：</b>六个维度在五种策略间做 min–max 归一化；亏损概率、最差 10% 均值、后悔值已反向（越高越好）。点击图例切换策略。</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig-head"><div><div class="fig-k">图 8 · FIGURE 8</div><div class="fig-title">三道验证关，五套打法各能过几道？</div></div><span class="badge">通过概率 %</span></div>
+        <div class="fig-body"><svg id="gateStackSvg" viewBox="0 0 620 320" role="img" aria-label="各策略三道验证关的通过概率"></svg></div>
+        <figcaption class="fig-cap"><b>注：</b>A 入口验证 / B 产品验证 / C 标准适用，来自 10,000 次共同抽样中对应门槛被通过的比例；没走到的关卡记为 0。</figcaption>
+      </figure>
+    </div>
+
+    <div class="readout-strip reveal">
+      <span><b>① 顺序 &gt; 并行</b>三线同时铺开更贵，最差 10% 更痛</span>
+      <span><b>② C 先行最险</b>需求没验证，先买「认证」</span>
+      <span><b>③ 暂缓是尺子</b>后悔值最高，量的是「错过多少」</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5 ROBUSTNESS ===================== -->
+<section class="section" id="s5">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no">05</div><div><div class="sec-en">ROBUSTNESS</div><h2>稳健性：换天气、拧旋钮、换偏好</h2></div><span class="sec-rule"></span><span class="sec-meta">图 9–11 · 表 3</span></div>
+    <p class="sec-lede reveal">四道压力测试：<b>外部天气、单变量敏感、临界值、偏好权重</b>——结论经得起哪一个？</p>
+
+    <h3 class="sub reveal"><i>5.1</i>外部冲击下的稳健性矩阵<small>5 情景 × 5 策略 · 每格 1,500 次</small></h3>
+    <figure class="fig reveal">
+      <div class="fig-head"><div><div class="fig-k">图 9 · FIGURE 9</div><div class="fig-title">换一种外部天气，谁的平均 NPV 还能打？</div></div><span class="badge">格值：平均 NPV（万元）</span></div>
+      <div class="fig-body"><svg id="heatSvg" viewBox="0 0 780 350" role="img" aria-label="外部情景与策略的稳健性矩阵"></svg></div>
+      <div class="heat-legend"><span>颜色：</span><span class="heat-scale"><i style="background:#e8817b"></i>亏</span><span class="heat-scale"><i style="background:#2b3b4b"></i>0</span><span class="heat-scale"><i style="background:#6ed6b4"></i>赚</span><span style="margin-left:auto">金框 = 当前策略 · 点击任意格切换</span></div>
+      <figcaption class="fig-cap"><b>注：</b>只替换需求指数、竞争冲击上限、标准适用先验三项；每格 1,500 次共同抽样。<span id="heatWinners" style="color:var(--body)"></span></figcaption>
+    </figure>
+
+    <h3 class="sub reveal"><i>5.2</i>敏感性：哪个假设最「要命」<small>龙卷风图 · 单变量 ±20%（竞争 ±30%）</small></h3>
+    <div class="tornado-wrap reveal">
+      <figure class="fig">
+        <div class="fig-head"><div><div class="fig-k">图 10 · FIGURE 10</div><div class="fig-title">当前策略（<span id="tornadoPolicy">B→A→C</span>）对 7 个假设的敏感度</div></div></div>
+        <div class="fig-body"><svg id="tornadoSvg" viewBox="0 0 620 330" role="img" aria-label="敏感性龙卷风图"></svg></div>
+        <div class="legend-row"><span><em style="background:#f4ce83"></em>调低 20%</span><span><em style="background:#6bc7ea"></em>调高 20%</span><span>单位：万元</span></div>
+      </figure>
+      <div class="scan-box">
+        <h4>战略反转点：哪些临界值会把结论翻过来？</h4>
+        <p>逐个扫描成交率、竞争冲击与预算：找当前策略（<b id="scanPolicy" style="color:var(--gold)">B→A→C</b>）<b>平均 NPV 由正转负</b>的临界点，以及<b>亏损概率降到上限以内</b>的最低预算。</p>
+        <div class="btn-row"><button class="btn gold" id="scanBtn">扫描临界条件 →</button><span class="small muted" id="scanNote">未扫描 · 600 次共同抽样</span></div>
+        <div class="scan-out" id="scanOut">
+          <div class="scan-item"><b>—</b><span>成交率临界值</span></div>
+          <div class="scan-item"><b>—</b><span>竞争冲击临界值</span></div>
+          <div class="scan-item"><b>—</b><span>预算临界值</span></div>
+        </div>
+        <p class="footnote" style="margin-top:9px">注：结果为一阶近似，随参数实时重算。</p>
+      </div>
+    </div>
+
+    <h3 class="sub reveal"><i>5.3</i>如果董事长的偏好不同<small>表 3 · 图 11 · 评分矩阵与权重反转</small></h3>
+    <div class="score-layout reveal">
+      <figure class="fig">
+        <div class="fig-head"><div><div class="fig-k">表 3 · TABLE 3</div><div class="fig-title">路径评价矩阵（1–5 分）与权重</div></div><div class="fig-tools"><button class="btn sm ghost" id="resetS">恢复评分</button><button class="btn sm ghost" id="resetW">恢复权重</button></div></div>
+        <div style="padding:0 10px 8px"><div class="table-wrap" style="border:0;background:transparent"><table class="data" style="min-width:520px"><thead><tr><th>评价维度</th><th>权重</th><th style="text-align:center">A 生态</th><th style="text-align:center">B 场景</th><th style="text-align:center">C 标准</th></tr></thead><tbody id="scoreTable"></tbody></table></div></div>
+        <figcaption class="fig-cap"><b>注：</b>主观先验评分，可改；权重自动归一化到 100%；不是 PLS 路径系数。</figcaption>
+      </figure>
+      <div class="card pad">
+        <div class="weight-list" id="weightSliders"></div>
+        <div class="rank-bars" id="scoreBars" style="margin-top:14px"></div>
+        <div class="reversal" id="reversalText">—</div>
+      </div>
+    </div>
+
+    <figure class="fig reveal" style="margin-top:16px">
+      <div class="fig-head"><div><div class="fig-k">图 11 · FIGURE 11</div><div class="fig-title">偏好反转地图：把两项权重拧到哪儿，第一名会换人？</div></div><span class="badge">点格子 = 改权重</span></div>
+      <div class="flip-wrap">
+        <div class="fig-body" style="padding:0"><svg id="flipSvg" viewBox="0 0 380 330" role="img" aria-label="商业兑现与短期可行权重组合下的第一名策略地图"></svg></div>
+        <div class="flip-side">
+          <div class="flip-legend" id="flipLegend"></div>
+          <p class="small muted" style="line-height:1.65">每格 = 一组权重下 A / B / C 谁排第一。纵轴「商业兑现」0→60、横轴「短期可行」0→30；其余四项固定为当前值。点任意格，权重滑块跟着跳。</p>
+          <div class="reversal" id="flipNote">—</div>
+        </div>
+      </div>
+      <figcaption class="fig-cap"><b>注：</b>基于表 3 的主观评分做确定性排序，不含抽样误差；色块边界越直，说明该偏好下排序越稳定。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 6 MECHANISM (EXPERT) ===================== -->
+<section class="section" id="s6">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no">06</div><div><div class="sec-en">MECHANISM &amp; EMPIRICAL DESIGN</div><h2>机制检验：用什么数据决定相信哪种解释</h2></div><span class="sec-rule"></span><span class="sec-meta">专家模式可见</span></div>
+    <p class="sec-lede reveal">三种互相竞争的解释写成可检验模型，等真实数据裁决；当前无样本，<b>只展示设计、不编系数</b>。</p>
+
+    <h3 class="sub reveal"><i>6.1</i>三种竞争性理论<small>让数据决定，而不是预先认定原文件正确</small></h3>
+    <div class="theory-grid reveal">
+      <figure class="fig">
+        <div class="fig-head"><div><div class="fig-k">图 12 · FIGURE 12</div><div class="fig-title">战略价值如何形成？三条互相竞争的解释路径</div></div><div class="theory-tabs" id="semTabs" style="margin:0"></div></div>
+        <div class="fig-body"><svg id="semSvg" viewBox="0 0 740 440" role="img" aria-label="竞争性理论模型图"></svg></div>
+        <figcaption class="fig-cap"><b>注：</b>箭头只表示理论假设，不是已证实的因果关系；当前不显示系数。</figcaption>
+      </figure>
+      <div class="theory-note" id="semNote"></div>
+    </div>
+
+    <h3 class="sub reveal"><i>6.2</i>PLS-SEM 实证实验台<small>18 列数据 · 6 个构念 · 浏览器本地估计</small></h3>
+    <div class="pls-layout reveal">
+      <div class="pls-panel">
+        <div class="fig-k" style="margin-bottom:6px">图 13 · FIGURE 13 · PLS-SEM 路径图</div>
+        <div class="pls-head"><h4>PLS-SEM · 实际迭代估计</h4><span class="badge" id="plsStatus">无样本 · 待实证</span></div>
+        <div class="fig-body" style="padding-top:0"><svg id="plsSvg" viewBox="0 0 740 360" role="img" aria-label="PLS-SEM 路径图"></svg></div>
+        <p class="fig-cap" style="border-top:1px dashed var(--line)"><b>白话一句</b>β＝路径关联强度；α、CR、AVE＝几道题是不是在测同一块积木；R²＝前面几块解释了它多少。</p>
+      </div>
+      <aside class="pls-side">
+        <h4>选择实证数据</h4>
+        <p>导入 18 列数字 CSV（每行一个企业 / 项目）。列名：<span class="mono">P1–P3, E1–E3, T1–T3, M1–M3, V1–V3, Y1–Y3</span>。</p>
+        <div class="btn-row">
+          <label class="btn gold sm" for="plsFile">选择 CSV 文件</label><input class="file-input" type="file" id="plsFile" accept=".csv,text/csv">
+          <button class="btn sm" id="plsTemplate">下载 18 列模板</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn sm" id="plsDemo">运行合成数据验证</button>
+          <button class="btn sm ghost" id="plsExport">导出估计</button>
+          <button class="btn sm ghost" id="semSpec">导出 lavaan 语法</button>
+        </div>
+        <div class="pls-msg" id="plsMsg">默认没有数据，不自动生成企业结论。合成数据仅用于验证算法，不代表宇泰。</div>
+        <p class="footnote" style="margin-top:8px">Mode A、centroid 内模型加权；结构路径 OLS；bootstrap 200 次；至少 30 行。数据只在浏览器本地计算，不上传。</p>
+      </aside>
+    </div>
+
+    <figure class="fig reveal" style="margin-top:16px">
+      <div class="fig-head"><div><div class="fig-k">图 14 · FIGURE 14</div><div class="fig-title">路径系数与 95% 区间：哪条关联最强？</div></div><span class="badge" id="plsBarsTag">等待样本</span></div>
+      <div class="fig-body"><svg id="plsBars" viewBox="0 0 740 320" role="img" aria-label="PLS路径系数条形图"></svg></div>
+      <figcaption class="fig-cap"><b>注：</b>点估计为标准化系数 β，横线为 200 次 bootstrap 95% 区间；统计关联，不是因果效应。</figcaption>
+    </figure>
+
+    <div class="pls-tables reveal">
+      <div><div class="pls-table-title">表 4 · 测量模型<small>信度、收敛效度与解释度</small></div><div class="table-wrap"><table class="data" style="min-width:420px"><thead><tr><th>构念</th><th>α</th><th>CR</th><th>AVE</th><th>R²</th></tr></thead><tbody id="plsQuality"><tr><td colspan="5" style="text-align:left;color:var(--muted);padding:12px 14px">等待样本：导入 CSV 或点「运行合成数据验证」后显示。</td></tr></tbody></table></div></div>
+      <div><div class="pls-table-title">表 5 · 结构路径<small>标准化系数与 Bootstrap 95% 区间</small></div><div class="table-wrap"><table class="data" style="min-width:380px"><thead><tr><th>路径</th><th>标准化系数 β</th><th>95% 区间</th></tr></thead><tbody id="plsPaths"><tr><td colspan="3" style="text-align:left;color:var(--muted);padding:12px 14px">等待估计：当前无真实样本，不显示假系数。</td></tr></tbody></table></div></div>
+    </div>
+    <p class="footnote reveal" id="plsIndirect" style="margin-top:8px"></p>
+    <details class="fold reveal"><summary>描述性统计（导入样本后显示）</summary><div class="fold-body" style="padding:0 10px 10px"><div class="table-wrap"><table class="data" style="min-width:560px"><thead><tr><th>指标</th><th>均值</th><th>SD</th><th>最小</th><th>中位</th><th>最大</th></tr></thead><tbody id="plsDesc"><tr><td colspan="6" style="text-align:left;color:var(--muted);padding:10px 14px">待导入样本</td></tr></tbody></table></div></div></details>
+
+    <h3 class="sub reveal"><i>6.3</i>产业关系网络<small>谁掌握渠道？宇泰离客户隔了几层？</small></h3>
+    <div class="sna-layout reveal">
+      <figure class="fig">
+        <div class="fig-head"><div><div class="fig-k">图 15 · FIGURE 15</div><div class="fig-title">候选关系拓扑：点击切换三条假设连线</div></div><div class="net-toggles" style="margin:0"><button class="net-toggle" id="netA">+ 论坛连接</button><button class="net-toggle" id="netB">+ 枢纽连接</button><button class="net-toggle" id="netC">+ 客户直连</button></div></div>
+        <div class="fig-body"><svg id="netSvg" viewBox="0 0 740 470" role="img" aria-label="产业关系网络假设图"></svg></div>
+        <figcaption class="fig-cap"><b>注：</b>候选关系假设，非已核实合作图。指标为无向图直接连接数与归一化中介中心性。</figcaption>
+      </figure>
+      <div class="card pad">
+        <h4 style="margin:0 0 6px;font-size:15.5px">现在的位置，与三种可能</h4>
+        <p class="small muted" style="line-height:1.7">打开「客户直连」或「枢纽连接」，看宇泰的网络位置怎么变。</p>
+        <div class="metric-row" id="netMetrics"></div>
+        <div class="reversal" style="margin-top:12px">位置变好，只是「更容易被找到」；能不能接到订单，还要用合同与回款证明。</div>
+        <p class="footnote" style="margin-top:10px">核验优先级：合同 / 共同建设 → 官方披露 → 活动接触 → 潜在对接。</p>
+      </div>
+    </div>
+
+    <h3 class="sub reveal"><i>6.4</i>证据裁决：最值得挑战的 6 项主张<small>不是否定，而是列出「下一条证据」</small></h3>
+    <div class="claim-grid reveal" id="claimGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== 7 DISCUSSION & ACTION ===================== -->
+<section class="section" id="s7">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no">07</div><div><div class="sec-en">DISCUSSION &amp; ACTION</div><h2>给董事长的一张作战图</h2></div><span class="sec-rule"></span><span class="sec-meta">图 16 · G1–G5</span></div>
+    <p class="sec-lede reveal">四笔钱的用法，和 90 天内能检查的动作。</p>
+
+    <div class="money-strip reveal">
+      <div class="money-chip" style="--c:var(--gold)"><b>55<small>万</small></b><span>B 先行 · 买「客户愿不愿付费」的证据</span></div>
+      <div class="money-chip" style="--c:var(--cyan)"><b>20<small>万</small></b><span>A 补位 · 买准入、伙伴与引荐</span></div>
+      <div class="money-chip" style="--c:var(--green)"><b>15<small>万</small></b><span>C 伺机 · 只核实标准是否真适用</span></div>
+      <div class="money-chip" style="--c:#93a5b6"><b>10<small>万</small></b><span>预留机动 · 新场景与新合作</span></div>
+    </div>
+
+    <h3 class="sub reveal"><i>7.1</i>90 天作战图<small>三道门 → 三层证据 → 三次拨款</small></h3>
+    <figure class="fig reveal">
+      <div class="fig-head"><div><div class="fig-k">图 16 · FIGURE 16</div><div class="fig-title">90 天冲刺：每个阶段只买一样东西——下一条证据</div></div><span class="badge gold">与下方证据门联动</span></div>
+      <div class="fig-body"><svg id="roadSvg" viewBox="0 0 1040 230" role="img" aria-label="90天三阶段作战时间线"></svg></div>
+      <figcaption class="fig-cap"><b>注：</b>颜色随 §7.2 证据门状态实时变化：灰＝待证据，金＝验证中，绿＝已通过，红＝未通过。不是日历自动开闸。</figcaption>
+    </figure>
+
+    <h3 class="sub reveal"><i>7.2</i>五道证据门<small>点击卡片切换：待证据 → 验证中 → 已通过 → 未通过</small></h3>
+    <div class="gate-progress reveal" id="gateProgress"></div>
+    <div class="gate-grid reveal" id="gateGrid"></div>
+    <p class="footnote reveal" style="margin-top:8px">注：状态只保存在当前浏览器；任一门槛未满足：暂停、修改或放弃。</p>
+
+    <h3 class="sub reveal"><i>7.3</i>停止清单<small>明确不做什么</small></h3>
+    <ul class="stop-list reveal">
+      <li>论坛资格、成员身份、活动合影 ≠ 订单。</li>
+      <li>没拿到书面试点意向，不扩大 B 投入。</li>
+      <li>标准适用范围与检测成本未确认，不投认证。</li>
+      <li>「工业数据流量」≠「Token 授信资产」。</li>
+      <li>不用模拟盈利概率对外承诺收益。</li>
+      <li>不三线同时铺开，又不设顺序止损。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 8 CONCLUSION ===================== -->
+<section class="section" id="s8">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no">08</div><div><div class="sec-en">CONCLUSION &amp; LIMITATIONS</div><h2>结论、局限与下一步</h2></div><span class="sec-rule"></span><span class="sec-meta">参考文献</span></div>
+    <div class="concl-grid reveal">
+      <div>
+        <p class="lead-p" id="conclText">在假设条件下，宇泰的最优探索不是「三选一」，而是「有顺序的组合」……</p>
+        <div class="callout"><b>一句话</b>真正作数的不是这 10,000 次模拟，而是未来 90 天能否拿到 G1–G3 的真实证据。</div>
+        <h3 class="sub" style="margin-top:22px"><i>8.1</i>下一步：补三类数据<small>投入小，信息量大</small></h3>
+        <div class="next-chips">
+          <div class="next-chip"><b>客户证据</b><span>访谈 · 试点意向 · 报价 → 校准 leads / conv</span></div>
+          <div class="next-chip"><b>经济数据</b><span>贡献 · 交付 · 维护 · 回款 → 校准 margin / maint</span></div>
+          <div class="next-chip"><b>实证样本</b><span>18 列问卷 + 合同关系 → PLS-SEM / SNA</span></div>
+        </div>
+      </div>
+      <aside>
+        <div class="card pad">
+          <div class="gname" style="margin-bottom:8px">局限 · 六件事</div>
+          <div class="limit-grid">
+            <span><b>无真实财务样本</b>参数全为桌面先验</span>
+            <span><b>模型是简化</b>不含税、营运资金、产能</span>
+            <span><b>只算增量</b>不代表宇泰整体估值</span>
+            <span><b>实证无样本</b>PLS / SNA 只是设计</span>
+            <span><b>偏好可换人</b>换权重可能换结论</span>
+            <span><b>外部事实待核</b>会议、平台、标准未核验</span>
+          </div>
+        </div>
+        <details class="fold" style="margin-top:12px"><summary>参考文献（6 条）</summary><div class="fold-body" style="padding:0 12px 10px">
+          <ul class="refs">
+            <li>宇泰科技：《工业可信 Token 卡位打法》，2026-12-11（内部材料，原文标注商密，不公开上传）。</li>
+            <li>Metropolis, N., &amp; Ulam, S. (1949). The Monte Carlo Method. <i>JASA</i>, 44(247), 335–341.</li>
+            <li>Markowitz, H. (1952). Portfolio Selection. <i>The Journal of Finance</i>, 7(1), 77–91.</li>
+            <li>Rosseel, Y. (2012). lavaan: An R Package for Structural Equation Modeling. <i>JSS</i>, 48(2), 1–36.</li>
+            <li>Hair, J. F., Hult, G. T. M., Ringle, C. M., &amp; Sarstedt, M. (2022). <i>A Primer on PLS-SEM</i> (3rd ed.). Sage.</li>
+            <li>用户提供的《宇泰战略决策风洞 V2 智库原型》：五策略共同随机模拟、PLS-SEM 与 SNA 实验台的计算内核来源。</li>
+          </ul>
+        </div></details>
+        <p class="footnote" style="margin-top:10px">数据与口径：浏览器本地计算，不上传；种子 20261216；10,000 组共同随机情景；压力每格 1,500 次；敏感性 ±20%。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APPENDIX ===================== -->
+<section class="section" id="s9">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="sec-no">附</div><div><div class="sec-en">APPENDIX</div><h2>附录：公式、口径与生成台账</h2></div><span class="sec-rule"></span><span class="sec-meta">A–C</span></div>
+
+    <div class="grid2 reveal">
+      <div class="card pad">
+        <div class="gname" style="margin-bottom:8px">附录 A · 公式与参数口径</div>
+        <div class="formula">via_prob_A = 0.90 × (1 − exp(−B_A / 12))
+via_prob_B = tech_prior × (1 − exp(−B_B / 25)) × U(0.8, 1.2)
+via_prob_C = standard_prior × (1 − exp(−B_C / 13))
+
+CF_t = customers_t × margin × (0.8 + 0.4·U) × (1 − comp) × (1 + 0.15·I_C) − maint × cost_noise
+customers_t = customers_{t−1} × retention + acquired_t
+NPV = −spent + Σ_{t=1..3} CF_t / (1 + discount)^t</div>
+        <p class="footnote" style="margin:0">全部参数可在第 2 章调整，图表实时重算；结果可导出 JSON。</p>
+      </div>
+      <div class="card pad">
+        <div class="gname" style="margin-bottom:8px">附录 B · 生成台账（诚实记账）</div>
+        <table class="ledger">
+          <thead><tr><th>环节</th><th>方式 / 模型</th><th>额度来源</th></tr></thead>
+          <tbody>
+            <tr><td>产业情景图</td><td>doubao-seedream-5.0-pro · 1920×1080 · 无水印无文字</td><td>火山方舟 Agent Plan 套餐（CLI 未返回 AFP / 费用数值）</td></tr>
+            <tr><td>文本初稿（上一版）</td><td>doubao-seed-evolving · 流式调用</td><td>火山方舟 Agent Plan 套餐（流式未返回 usage）</td></tr>
+            <tr><td>计算内核</td><td>五策略共同随机模拟、PLS-SEM、SNA 实验台</td><td>沿用用户提供的 V2 智库原型内核，本页重构并本地复算</td></tr>
+            <tr><td>本版页面与图表</td><td>手写单页 HTML/CSS/SVG/JS，无外部依赖</td><td>浏览器本地计算，无网络请求、无后端调用</td></tr>
+          </tbody>
+        </table>
+        <p class="footnote" style="margin:8px 0 0">本轮重构未新增方舟、视频或付费调用；所有金额、概率均为假设情景下的模拟值，不是经营预测或收益承诺。</p>
+      </div>
+    </div>
+
+    <div class="card pad reveal" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div><div class="gname" style="margin-bottom:3px">附录 C · 导出与复现</div><p class="small muted" style="margin:0">导出当前假设、五策略结果、压力矩阵与敏感性；或恢复全部默认值。</p></div>
+      <div class="btn-row"><button class="btn gold" id="exportJson">导出当前假设与结果 JSON</button><button class="btn ghost" id="resetAll">恢复全部默认值</button></div>
+    </div>
+
+    <footer class="footer">
+      <p><b>研究边界声明：</b>本页是针对《宇泰科技·工业可信 Token 卡位打法》（2026-12-11）的候选研究设计，不是外部事实核验，也不构成投资建议；全部数值模型为演示假设，无真实企业样本；PLS 实验仅在导入样本或明确合成数据时估计。原始材料标注商密，本页不包含原文全文，也不应公开上传。</p>
+      <p style="margin-top:8px">凌哥工作台 V42 · 第10页 战略决策风洞 · 宇泰 CEO 战略决策子页（量化论文版） · 2026-12-16 · 本地计算，无网络请求。</p>
+    </footer>
+  </div>
+</section>
+
+</main>
+<div class="toast" id="toast"></div>
+<script>/*__JS__*/</script>
+</body>
+</html>

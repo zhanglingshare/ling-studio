@@ -19,3 +19,7 @@ __pycache__
 # 本地veFaaS部署打包产物（含依赖，不入库）
 v42/tunnel/deploy-pkg/
 v42/tunnel/ling-tunnel-deploy.zip
+
+# CEO子页 V4 构建目录 QA 截图与临时抽取
+.ceo-build/paper/*.png
+.ceo-build/paper/extracted.js
