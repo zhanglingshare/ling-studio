@@ -63,6 +63,17 @@ window.vdPick=async function(file,date){
  try{const r=await fetch('./data/value-daily/'+file+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok)throw 0; const d=await r.json(); vd.archDate=date||d.date; vdRenderBoard(d); vdRenderTrack(); render(); }catch(e){}
 };
 
+
+function vdPhoneHist(hist){
+ if(!hist||!hist.length)return '<text x="180" y="100" fill="#98a7b8" text-anchor="middle" font-size="13">暂无历史扫描记录</text>';
+ const a=hist.slice(-7),base=155,plotH=104,x0=20,x1=340,step=(x1-x0)/a.length,bw=Math.min(34,step*.64),max=Math.max(1,...a.map(h=>Number(h.changes)||0));
+ let out='<line x1="20" y1="155" x2="340" y2="155" stroke="#344353"/>';
+ a.forEach((h,i)=>{let v=Number(h.changes)||0,x=x0+i*step+(step-bw)/2,hh=v/max*plotH,last=i===a.length-1,col=last?'#efc17e':'#34728b';
+  out+='<rect x="'+x+'" y="'+(base-hh)+'" width="'+bw+'" height="'+hh+'" rx="3" fill="'+col+'"/><text x="'+(x+bw/2)+'" y="'+(base-hh-7)+'" fill="'+col+'" font-size="13" text-anchor="middle">'+v+'</text><text x="'+(x+bw/2)+'" y="174" fill="#a7b5c4" font-size="11" text-anchor="middle">'+E(h.label)+'</text>';
+ });
+ return '<text x="20" y="18" fill="#a7b5c4" font-size="12">最近 '+a.length+' 次扫描 · 有变化的项目</text>'+out+'<text x="340" y="196" fill="#efc17e" text-anchor="end" font-size="11">金色：选中日期的最新扫描</text>';
+}
+
 function vdHistSvg(hist){
  if(!hist||!hist.length)return '';
  const x0=60,x1=860,base=226,hmax=152,n=hist.length,max=Math.max(...hist.map(h=>h.changes),1),step=(x1-x0)/n,bw=Math.min(46,step-10);
@@ -92,7 +103,7 @@ window.dailyTrack=function(){
    <div><small>外部线索</small><b style="color:var(--green)">${d.signals.total} 条</b><small>${Object.keys(d.signals.sources||{}).join(' / ')}</small></div>
    <div><small>方舟判断</small><b style="color:#b6a4ef">${E(a.verdict||'待观察')}</b><small>${a.source==='fallback'?'本地规则':'火山方舟'}${tokens(a)?' · '+tokens(a)+' tokens':''}</small></div>
   </div>`;
- const sv=q('vdHist'); if(sv)sv.innerHTML=vdHistSvg(hist);
+ const sv=q('vdHist'); if(sv){const phone=matchMedia('(max-width:760px)').matches;sv.setAttribute('viewBox',phone?'0 0 360 205':'0 0 900 268');if(phone)sv.classList.add('phoneHist02');sv.innerHTML=phone?vdPhoneHist(hist):vdHistSvg(hist);}
  footer(`公开 GitHub 扫描：${s.repos_seen} 个仓库 · ${s.changes_today} 个项目有新提交 · 代码更新 ≠ 成果已兑现`);
  insight(a.headline||'今日变化',a.summary||'','查看今日依据','vdShowEvidence()');
  q('replay').onclick=()=>{const el=q('vdBig');if(!el){window.dailyTrack();return}const target=s.changes_today,t0=performance.now(),dur=650;
@@ -124,5 +135,6 @@ async function vdLoad(){
  try{window.dailyTrack&&window.dailyTrack()}catch(e){console.warn('dailyTrack',e)}
  try{render()}catch(e){console.warn('render after daily',e)}
 }
+const phoneQuery=matchMedia('(max-width:760px)');if(phoneQuery.addEventListener)phoneQuery.addEventListener('change',()=>{if(typeof tab!=='undefined'&&tab===0&&view===0&&vd.data)window.dailyTrack()});
 vdLoad();
 })();
