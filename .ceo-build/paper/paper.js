@@ -8,6 +8,8 @@ const $$=s=>Array.from(document.querySelectorAll(s));
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMBED=/[?&]embed=1(?:&|$)/.test(location.search);
+if(EMBED)document.body.classList.add('embed');
 const fmt=(x,d=1)=>Number(x).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const tone=x=>x<0?'#e8817b':'#6ed6b4';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}

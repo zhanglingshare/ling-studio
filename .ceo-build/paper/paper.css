@@ -595,3 +595,14 @@ section[id]{scroll-margin-top:112px}
 @media(max-width:860px){
   .swipe-hint{display:block;text-align:center;font-size:10.5px;color:var(--faint);letter-spacing:.08em;padding:5px 0 2px}
 }
+
+/* ============ 嵌入凌哥工作台（iframe embed=1） ============ */
+body.embed .brand,body.embed .paper-tag{display:none}
+body.embed .top-inner{min-height:44px;justify-content:flex-end;padding-top:4px;padding-bottom:4px}
+body.embed .sec-nav{top:44px}
+body.embed .progress{display:none}
+body.embed section[id]{scroll-margin-top:64px}
+@media(max-width:860px){
+  body.embed .sec-nav{top:44px!important}
+  body.embed section[id]{scroll-margin-top:56px}
+}
