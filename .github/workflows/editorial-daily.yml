@@ -1,0 +1,53 @@
+# 凌哥创作编辑部 · 每日出刊（V42 第04页）
+# 每天北京时间 08:12 = 00:12 UTC（中国无夏令时）。
+# 先由 observe-daily 在 08:05 更新旧作档案，本任务随后扫描最新旧作并出刊。
+name: Daily editorial edition (page 04)
+
+on:
+  schedule:
+    - cron: "12 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editorial-daily
+  cancel-in-progress: false
+
+jobs:
+  editorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CJK fonts (Black/Bold/Medium/Regular) and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra
+          python -m pip install --quiet pillow
+
+      - name: Generate today's edition (AI newsroom pipeline)
+        env:
+          ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
+          ARK_FREE_ONLY_CONFIRMED: ${{ vars.ARK_FREE_ONLY_CONFIRMED }}
+        run: python3 scripts/editorial_daily.py --date today
+
+      - name: Commit today's edition, covers and audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v42/data/editorial-daily
+          if git diff --cached --quiet; then
+            echo "No editorial changes today."
+            exit 0
+          fi
+          DAY=$(TZ=Asia/Shanghai date +%F)
+          git commit -m "chore: editorial edition ${DAY}"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -1,10 +1,8 @@
-# Daily "real feedback war room" for V42 page 04.
-# 08:05 Asia/Shanghai = 00:05 UTC (China has no daylight-saving time).
-name: Daily observe war room (page 04)
+# 旧版「抖音作品作战室」：已由 editorial-daily.yml + 04 创作编辑部接管每日出刊。
+# 保留 workflow_dispatch 仅作手动备用，不再定时运行，避免重复消耗额度。
+name: Legacy observe war room (manual only)
 
 on:
-  schedule:
-    - cron: "5 0 * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,1211 @@
+{
+  "date": "2026-12-16",
+  "source_scan": {
+    "platform": "抖音",
+    "works_scanned": 32,
+    "purpose": "避重、标出可深化或可推翻的旧观点",
+    "works_file": "source/existing-works.txt"
+  },
+  "candidates36": [
+    {
+      "line": "人生",
+      "title": "为什么选错的人反而过得不差",
+      "mind_break": "人生选择的质量，往往不取决于选对那一刻，而取决于选完之后的调整空间。",
+      "mechanism": "大多数人生决策不是一次性锁定，而是可以在执行中微调。选错但保留了退出和修正能力的人，比选对却把路走死的人更有优势。决策的关键变量是可逆性，不是眼光。",
+      "ordinary_hook": "换了个不满意的工作，却在里面找到了新方向的人比比皆是。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-1"
+    },
+    {
+      "line": "人生",
+      "title": "提前规划为什么常常帮倒忙",
+      "mind_break": "规划的价值不在预测未来，而在逼你想清楚自己愿意为什么付出代价。",
+      "mechanism": "人容易把规划当成对未来的承诺，一旦现实偏离就焦虑放弃。但规划真正的作用是暴露你的优先级排序：当两个目标冲突时你选哪个。把它当探针而不是地图，规划才有用。",
+      "ordinary_hook": "年初立的计划全泡汤了，但写计划时发现的事仍让你少走了弯路。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-2"
+    },
+    {
+      "line": "人生",
+      "title": "留后路的人为什么反而走得更远",
+      "mind_break": "人们以为破釜沉舟才能成事，但长期看，保留退路的人敢做更多次尝试。",
+      "mechanism": "孤注一掷提高单次强度，但降低了尝试次数。人生是多次博弈，能承受失败的人会做更多实验，累积的成功概率反而更高。真正的问题不是决心的强度，而是失败后还剩多少筹码。",
+      "ordinary_hook": "辞职创业前先攒够一年生活费的人，往往比裸辞的人撑得更久。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-3"
+    },
+    {
+      "line": "产业",
+      "title": "行业越标准，为什么头部越难被推翻",
+      "mind_break": "大家以为标准化带来公平竞争，实际上标准化往往是头部企业修的护城河。",
+      "mechanism": "标准一旦确立，整个行业的设备、流程、人才都围绕它配置。后来者要换一套做法，不只是换产品，而是要撬动整条配套体系。标准越成熟，切换成本越高，创新反而被锁死。",
+      "ordinary_hook": "小厂做出的新产品更好用，却因为行业都按老接口干活而卖不动。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-4"
+    },
+    {
+      "line": "产业",
+      "title": "为什么降价救不了一个走下坡的行业",
+      "mind_break": "行业衰退时大家第一反应是降价求生，但降价恰恰加速了衰退循环。",
+      "mechanism": "降价压缩利润，利润减少就没钱改进产品和留住人才，产品变差导致客户进一步流失，只能再降价。这是典型的正反馈下滑。走出循环的办法不是降价，而是换一批愿意为差异付钱的客户。",
+      "ordinary_hook": "街边老店越打折越冷清，而改做精品小馆的店反而活了下来。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-5"
+    },
+    {
+      "line": "历史",
+      "title": "发明为什么总是提前出现又迟到落地",
+      "mind_break": "很多重大技术被发明出来后闲置几十年，缺的不是智慧而是配套条件。",
+      "mechanism": "一项技术要普及，需要能源、材料、运输、市场多个系统同时到位。任何一环缺失，发明就只能躺在图纸上。技术史的关键不是谁先想到，而是谁的环境先凑齐了所有条件。这对判断今天的趋势同样适用。",
+      "ordinary_hook": "电动车早在一百多年前就有了，直到电池和充电网络成熟才真正普及。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-6"
+    },
+    {
+      "line": "历史",
+      "title": "为什么 canal 修通反而让一些城市衰落",
+      "mind_break": "新的交通线不是让沿线城市都受益，而是重新洗牌，让某些枢纽失去存在理由。",
+      "ordinary_hook": "高铁开通后，有的小城更繁华，有的小城反而被大城市吸走了生意。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-7",
+      "mechanism": "城市的兴衰取决于它在网络中的位置，而不是自身的努力。旧路线上的枢纽靠中转吃饭，新路线一通，人流物流直接绕过它。位置红利来得快也走得快，理解这一点才能理解城市和行业的命运。"
+    },
+    {
+      "line": "成长",
+      "title": "为什么感觉退步的时候其实正在进步",
+      "mind_break": "学习曲线不是平滑上升的，中间的停滞和下滑往往是升级前的重组期。",
+      "mechanism": "掌握新方法时，你会暂时丢掉旧的熟练感，表现反而下降。这是系统从旧模式切换到新模式的过渡成本。多数人在这个低谷放弃，退回旧习惯，于是永远停在中层。识别出这是过渡期，是坚持下来的关键。",
+      "ordinary_hook": "换了新姿势学球，成绩先变差，多数人在这一周放弃了。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-8"
+    },
+    {
+      "line": "成长",
+      "title": "高手为什么不急着补短板",
+      "mind_break": "普通人力求均衡，高手却故意保留短板，把资源全押在长板上。",
+      "mechanism": "在协作社会里，短板可以靠分工弥补，长板却决定你的不可替代性。把时间平均分给所有能力，等于哪儿都不突出。当你的长板足够长，别人会主动带着他们的长板来找你交换。",
+      "ordinary_hook": "团队里最吃香的人，往往是某个单一能力特别强、其他方面平平的人。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-9"
+    },
+    {
+      "line": "成长",
+      "title": "为什么重复一百次不如认真复盘三次",
+      "mind_break": "练习的进步不来自重复本身，而来自每次重复之间的修正质量。",
+      "mechanism": "单纯重复只是把当前水平固化，甚至固化错误。进步发生在行动和下一次行动之间的间隙：你观察结果、找到偏差、调整方法。没有反馈环节的重复，本质是在原地打转。",
+      "ordinary_hook": "开了十年车的人技术未必比开三年但认真琢磨的人好。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-10"
+    },
+    {
+      "line": "思考",
+      "title": "为什么想清楚一件事反而更难行动",
+      "mind_break": "思考过度不是追求正确，而是用分析来推迟承担选择的责任。",
+      "mechanism": "每多一层分析，就多一个不确定因素，永远凑不齐完美信息。分析的价值有边际递减，超过某个点，继续思考只是在消耗行动的窗口期。好的思考以明确决策条件为终点，而不是以消除所有疑虑为终点。",
+      "ordinary_hook": "研究了三个月要不要换城市的人，往往比想一周就决定的人更后悔。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-11"
+    },
+    {
+      "line": "思考",
+      "title": "为什么聪明人更容易被坏主意说服",
+      "mind_break": "论证的复杂性本身就有说服力，聪明人恰好更擅长欣赏复杂论证。",
+      "mechanism": "普通人靠直觉和常识筛掉离谱的说法，聪明人却因为能理解一套自洽的复杂逻辑而放下警惕。自洽不等于正确，一套体系可以在内部毫无矛盾却与事实脱节。防身的办法是回到最朴素的验证：它预测对了吗。",
+      "ordinary_hook": "身边最容易陷入玄妙理论和高明骗局的，常常是学历最高的人。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-12"
+    },
+    {
+      "line": "产业",
+      "title": "为什么公司最先卡在「说不」上",
+      "mind_break": "公司最贵的不是做错决定，而是没人敢在第一分钟指出问题。",
+      "mechanism": "组织里，信息从底层到决策层每过一层就被磨平一次。当「异议」的成本高于「沉默」，坏消息就会迟到，等到它终于被听见时，已经失去了被修正的窗口。",
+      "ordinary_hook": "开会时你明明觉得方案有问题，但看着大家都在点头，最后也默默举了手。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-1"
+    },
+    {
+      "line": "产业",
+      "title": "行业衰退的早期信号，藏在决策变慢里",
+      "mind_break": "比价格战更早的衰退信号，是整个行业都开始做最安全的选择。",
+      "mechanism": "当市场不确定性升高，组织会本能地收缩到最熟悉的动作：延迟投资、延长审批、减少试错。个体的理性避险叠加为行业的集体僵化，把技术停滞误认成周期低谷。",
+      "ordinary_hook": "你发现身边同行都不再聊新项目，只聊怎么「稳一点」和「别出错」。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-2"
+    },
+    {
+      "line": "历史",
+      "title": "大组织，往往是被自己看懂的信息拖垮的",
+      "mind_break": "衰落的组织不缺信息，缺的是让信息保持原样的通道。",
+      "mechanism": "层级越多，上报路径越长，每级都会按自身利益对信息做一次筛选和美化。真实的风险在层层转述中失真，最终决策层看到的是一个经过修饰的、看起来更可控的世界。",
+      "ordinary_hook": "你做的汇报PPT，每一页都在说「进展顺利」，但你自己清楚有几个坑没填。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-3"
+    },
+    {
+      "line": "历史",
+      "title": "为什么小系统反而更容易僵死",
+      "mind_break": "系统越小，容错空间越小，内部越倾向用规矩代替判断。",
+      "mechanism": "大组织靠冗余吸收错误，小系统资源紧张，一次失败可能致命。于是它会更早建立严格流程来降低个体不确定性，但这也让系统失去应对意外所需的灵活性，慢慢被自己的规矩锁死。",
+      "ordinary_hook": "一个只有二十人的小团队，开会却要填表、走流程，比大公司还繁琐。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-4"
+    },
+    {
+      "line": "思考",
+      "title": "正确结论，可能来自错误前提的完美推演",
+      "mind_break": "逻辑严密的决策，与其说是在解决问题，不如说是在把问题固定下来。",
+      "mechanism": "当推理链条太长、验证反馈太慢，人们会用「逻辑自洽」代替「事实正确」。一个错误的前提经过层层合理推断，会生成一套看起来无懈可击的方案，堵死了中途发现问题的可能。",
+      "ordinary_hook": "你精心做了一份数据模型，结论完美得出奇，但没人问过当初那个假设对不对。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-5"
+    },
+    {
+      "line": "思考",
+      "title": "把结论当终点的人，最容易被结论困住",
+      "mind_break": "真正危险的不是错误结论，而是你把结论当成了思考的终点。",
+      "mechanism": "结论是特定条件下的压缩结果。一旦把它从过程里剥离、固化成原则，它就失去了随环境更新的能力。好的决策者保存的不是结论，而是产生结论的条件和边界。",
+      "ordinary_hook": "你当年靠「先做再说」成功过一次，后来每次都这么干，却越来越不灵。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-6"
+    },
+    {
+      "line": "成长",
+      "title": "每年学新技能，为什么反而没长进",
+      "mind_break": "不停学新东西，可能是在用「输入量」掩盖「路径没打通」的焦虑。",
+      "mechanism": "能力增长依赖的是「挑战—反馈—修正」的闭环，不是知识存量。频繁切换新技能会不断打断闭环，让你停留在每个领域的入门水平，用广度换掉了深度积累。",
+      "ordinary_hook": "你书架上摆着十来门课，每门都听了前几节，没有一门真正用到工作上。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-7"
+    },
+    {
+      "line": "成长",
+      "title": "升职后，你个人的能力可能反在退步",
+      "mind_break": "管理岗给的是位置，不是能力；很多人用「身份」遮住了「能力」的短板。",
+      "mechanism": "从做事到带人，能力模型发生切换。但岗位带来的权威感会让人误以为自己变强了，于是停止练习原来的硬能力，又没建立新的管理能力，卡在中间层。",
+      "ordinary_hook": "你带了三个人后，发现自己动手写代码的速度和判断力确实不如从前了。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-8"
+    },
+    {
+      "line": "成长",
+      "title": "计划越精密，放弃得越干脆",
+      "mind_break": "把计划做到完美，往往是在给放弃准备一个体面的理由。",
+      "mechanism": "精密计划依赖一套理想化的执行条件。现实中一次偏离就会触发「全部推倒」的心理，因为修改复杂计划的心理成本太高。简单粗糙但可调整的计划，反而更容易被坚持。",
+      "ordinary_hook": "你做了张精确到小时的复习表，第三天被打乱，然后就再没翻开过。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-9"
+    },
+    {
+      "line": "人生",
+      "title": "越「有用」的人，为什么越难脱身",
+      "mind_break": "「有用」是一种依赖，不是一种自由；它让你被需要，同时也让你被占满。",
+      "mechanism": "别人依赖你的能力，会不断把任务推向你，让你在短期内获得安全感和价值感。但这种依赖会挤掉你试错和转型的时间，最终把你固定在当前的角色里，能力越强，沉没成本越高。",
+      "ordinary_hook": "公司里没人比你更清楚这个流程，所以你连请假都要先安排好所有人怎么找你。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-10"
+    },
+    {
+      "line": "人生",
+      "title": "把判断交给别人，你会在关键时刻失去坐标",
+      "mind_break": "长期依赖别人做判断，丢掉的不是答案，而是自己做判断的基础。",
+      "mechanism": "决策是一种肌肉，要长期使用才不会萎缩。当你在小事上习惯听从他人，边界感会逐渐模糊，直到面对真正的重大选择时，你已经不知道什么样的结果才是自己真正想要的。",
+      "ordinary_hook": "你连周末吃什么、去哪玩，都要先问一圈身边人的意见才敢定。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-11"
+    },
+    {
+      "line": "人生",
+      "title": "你的「原则」，其实是还没被验证的假设",
+      "mind_break": "很多人把「不妥协」当成熟，但它可能只是没在新条件下重新做过的决定。",
+      "mechanism": "原则通常来自过去的成功经验或强烈的价值观，它们帮助人快速决策，但也屏蔽了环境变化。当条件不同时，仍按原原则行事，它就从导航工具变成了锁死选择的执念。",
+      "ordinary_hook": "你一直坚持「绝不做B或C」，但每次因此错过的机会，你都没认真复盘过。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-12"
+    },
+    {
+      "line": "人生",
+      "title": "努力未必缩小差距，先找适配阈值",
+      "mind_break": "很多人拼命努力却没改善处境，核心不是努力不够，是没踩中自己能力的适配阈值",
+      "mechanism": "人生的资源分配像正态分布，低于阈值的努力无效，超过阈值的边际效益骤降，选适配领域才是核心",
+      "ordinary_hook": "刚毕业选工作埋头卷不喜欢的岗，还不如找自己擅长的入门",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-1"
+    },
+    {
+      "line": "人生",
+      "title": "断舍离不是扔东西，是拆决策惯性",
+      "mind_break": "多数人焦虑源于被长期决策惯性绑架，断舍离的本质是打破自动循环重启决策链路",
+      "mechanism": "决策依赖既有路径的路径依赖，断舍离是主动引入随机扰动，重置决策的试错成本阈值",
+      "ordinary_hook": "每天重复同样生活觉得没劲，试着换掉一个日常习惯试试",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-2"
+    },
+    {
+      "line": "人生",
+      "title": "后悔药的真正价值是反向校准选择",
+      "mind_break": "别怕做错误选择，后悔的核心功能是反向校准决策模型，而非否定过去",
+      "mechanism": "每一次错误选择会形成数据样本，修正决策模型的参数，比完美选择更能提升长期决策效率",
+      "ordinary_hook": "选了不喜欢的专业或工作，别陷后悔里列清坑调整方向",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-3"
+    },
+    {
+      "line": "产业",
+      "title": "传统产业升级不是换技术，重算分配公式",
+      "mind_break": "很多传统企业升级失败，不是技术不行，是没重新算清产业链的价值分配逻辑",
+      "mechanism": "产业价值的底层是分配规则，升级核心是调整规则让各环节收益匹配能力，而非单纯引新技术",
+      "ordinary_hook": "工厂老板想加自动化却亏了，原来没算清谁赚走了加工的钱",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-4"
+    },
+    {
+      "line": "产业",
+      "title": "爆款产品死得快，没搭生态锁死",
+      "mind_break": "多数爆款生命周期短，核心是只做产品没构建生态，导致被竞品快速替代",
+      "mechanism": "产业竞争的终极是生态竞争，产品只是生态入口，没有生态的产品极易被替代",
+      "ordinary_hook": "身边网红店火半年就关，原来没把流量变成复购的生态",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-5"
+    },
+    {
+      "line": "历史",
+      "title": "城市兴衰靠信息转发效率，非资源",
+      "mind_break": "古代城市和现代都市的核心兴衰逻辑，从来不是资源多，是信息转发效率高低",
+      "mechanism": "城市的本质是信息交换节点，信息转发效率决定资源集聚速度，进而影响兴衰周期",
+      "ordinary_hook": "同一资源的两个城市，一个发展快一个慢，看信息流通速度",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-6"
+    },
+    {
+      "line": "历史",
+      "title": "技术革命慢，旧组织代偿成本太高",
+      "mind_break": "每一次技术革命推进慢，不是技术难，是旧组织为自保设置的代偿成本过高",
+      "mechanism": "技术变革会冲击旧组织利益，旧组织通过规则调整抬高变革成本，延长技术落地周期",
+      "ordinary_hook": "为什么自动化取代人工慢，原来工厂老板怕丢利润故意拖慢升级",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-7"
+    },
+    {
+      "line": "成长",
+      "title": "进步感非做新事，是做同件事微重构",
+      "mind_break": "多数人觉得成长慢，不是没做新事，是没对同一件事做微重构，形成进步正反馈",
+      "mechanism": "成长核心是迭代现有行为的边际效率，微重构微小动作比全盘改变更易形成稳定进步",
+      "ordinary_hook": "每天学英语背10个单词，不如改记忆方法提升效率",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-8"
+    },
+    {
+      "line": "成长",
+      "title": "人脉不是加好友，是信息交换对称性",
+      "mind_break": "很多人攒人脉没用，核心是信息交换不对称，只有对等信息才会形成有效连接",
+      "mechanism": "人脉本质是双向信息供给，单向索取的连接无效，对等交换的信息才会产生价值",
+      "ordinary_hook": "加了很多大佬微信，平时没互动关键时刻没人理",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-9"
+    },
+    {
+      "line": "成长",
+      "title": "挫折是边界测试，非自我否定",
+      "mind_break": "遇到挫折别觉得自己不行，它是测试能力边界的信号，不是判断水平的依据",
+      "mechanism": "挫折核心是暴露能力边界找到待补短板，而非证明自身不足，修正成长方向",
+      "ordinary_hook": "做项目失败了，别全怪自己，列清是能力哪部分没覆盖",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-10"
+    },
+    {
+      "line": "思考",
+      "title": "独立思考是可证伪假设，非盲目否定",
+      "mind_break": "很多人把独立思考当否定别人，其实是形成可证伪的假设，才能避免认知闭环",
+      "mechanism": "独立思考核心是构建可证伪的假设而非盲目否定，这是突破认知的唯一路径",
+      "ordinary_hook": "和别人吵架别忙着反驳，先问自己的观点能不能被推翻",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-11"
+    },
+    {
+      "line": "思考",
+      "title": "认知升级是重组旧知识，非学新东西",
+      "mind_break": "多数人认知没升级，不是没学新知识，是没把旧知识重组形成新的逻辑体系",
+      "mechanism": "认知升级的本质是知识模块化重组，而非增加知识数量，模块化组合才会产生新认知",
+      "ordinary_hook": "看了很多书还不会用，原来没把旧知识重新串成逻辑链",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-12"
+    }
+  ],
+  "shortlist20": [
+    {
+      "line": "人生",
+      "title": "为什么选错的人反而过得不差",
+      "mind_break": "人生选择的质量，往往不取决于选对那一刻，而取决于选完之后的调整空间。",
+      "mechanism": "大多数人生决策不是一次性锁定，而是可以在执行中微调。选错但保留了退出和修正能力的人，比选对却把路走死的人更有优势。决策的关键变量是可逆性，不是眼光。",
+      "ordinary_hook": "换了个不满意的工作，却在里面找到了新方向的人比比皆是。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-1"
+    },
+    {
+      "line": "人生",
+      "title": "留后路的人为什么反而走得更远",
+      "mind_break": "人们以为破釜沉舟才能成事，但长期看，保留退路的人敢做更多次尝试。",
+      "mechanism": "孤注一掷提高单次强度，但降低了尝试次数。人生是多次博弈，能承受失败的人会做更多实验，累积的成功概率反而更高。真正的问题不是决心的强度，而是失败后还剩多少筹码。",
+      "ordinary_hook": "辞职创业前先攒够一年生活费的人，往往比裸辞的人撑得更久。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-3"
+    },
+    {
+      "line": "人生",
+      "title": "越「有用」的人，为什么越难脱身",
+      "mind_break": "「有用」是一种依赖，不是一种自由；它让你被需要，同时也让你被占满。",
+      "mechanism": "别人依赖你的能力，会不断把任务推向你，让你在短期内获得安全感和价值感。但这种依赖会挤掉你试错和转型的时间，最终把你固定在当前的角色里，能力越强，沉没成本越高。",
+      "ordinary_hook": "公司里没人比你更清楚这个流程，所以你连请假都要先安排好所有人怎么找你。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-10"
+    },
+    {
+      "line": "人生",
+      "title": "努力未必缩小差距，先找适配阈值",
+      "mind_break": "很多人拼命努力却没改善处境，核心不是努力不够，是没踩中自己能力的适配阈值",
+      "mechanism": "人生的资源分配像正态分布，低于阈值的努力无效，超过阈值的边际效益骤降，选适配领域才是核心",
+      "ordinary_hook": "刚毕业选工作埋头卷不喜欢的岗，还不如找自己擅长的入门",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-1"
+    },
+    {
+      "line": "人生",
+      "title": "断舍离不是扔东西，是拆决策惯性",
+      "mind_break": "多数人焦虑源于被长期决策惯性绑架，断舍离的本质是打破自动循环重启决策链路",
+      "mechanism": "决策依赖既有路径的路径依赖，断舍离是主动引入随机扰动，重置决策的试错成本阈值",
+      "ordinary_hook": "每天重复同样生活觉得没劲，试着换掉一个日常习惯试试",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-2"
+    },
+    {
+      "line": "产业",
+      "title": "行业越标准，为什么头部越难被推翻",
+      "mind_break": "大家以为标准化带来公平竞争，实际上标准化往往是头部企业修的护城河。",
+      "mechanism": "标准一旦确立，整个行业的设备、流程、人才都围绕它配置。后来者要换一套做法，不只是换产品，而是要撬动整条配套体系。标准越成熟，切换成本越高，创新反而被锁死。",
+      "ordinary_hook": "小厂做出的新产品更好用，却因为行业都按老接口干活而卖不动。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-4"
+    },
+    {
+      "line": "产业",
+      "title": "为什么降价救不了一个走下坡的行业",
+      "mind_break": "行业衰退时大家第一反应是降价求生，但降价恰恰加速了衰退循环。",
+      "mechanism": "降价压缩利润，利润减少就没钱改进产品和留住人才，产品变差导致客户进一步流失，只能再降价。这是典型的正反馈下滑。走出循环的办法不是降价，而是换一批愿意为差异付钱的客户。",
+      "ordinary_hook": "街边老店越打折越冷清，而改做精品小馆的店反而活了下来。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-5"
+    },
+    {
+      "line": "产业",
+      "title": "为什么公司最先卡在「说不」上",
+      "mind_break": "公司最贵的不是做错决定，而是没人敢在第一分钟指出问题。",
+      "mechanism": "组织里，信息从底层到决策层每过一层就被磨平一次。当「异议」的成本高于「沉默」，坏消息就会迟到，等到它终于被听见时，已经失去了被修正的窗口。",
+      "ordinary_hook": "开会时你明明觉得方案有问题，但看着大家都在点头，最后也默默举了手。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-1"
+    },
+    {
+      "line": "产业",
+      "title": "传统产业升级不是换技术，重算分配公式",
+      "mind_break": "很多传统企业升级失败，不是技术不行，是没重新算清产业链的价值分配逻辑",
+      "mechanism": "产业价值的底层是分配规则，升级核心是调整规则让各环节收益匹配能力，而非单纯引新技术",
+      "ordinary_hook": "工厂老板想加自动化却亏了，原来没算清谁赚走了加工的钱",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "doubao-4"
+    },
+    {
+      "line": "历史",
+      "title": "发明为什么总是提前出现又迟到落地",
+      "mind_break": "很多重大技术被发明出来后闲置几十年，缺的不是智慧而是配套条件。",
+      "mechanism": "一项技术要普及，需要能源、材料、运输、市场多个系统同时到位。任何一环缺失，发明就只能躺在图纸上。技术史的关键不是谁先想到，而是谁的环境先凑齐了所有条件。这对判断今天的趋势同样适用。",
+      "ordinary_hook": "电动车早在一百多年前就有了，直到电池和充电网络成熟才真正普及。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-6"
+    },
+    {
+      "line": "历史",
+      "title": "为什么 canal 修通反而让一些城市衰落",
+      "mind_break": "新的交通线不是让沿线城市都受益，而是重新洗牌，让某些枢纽失去存在理由。",
+      "ordinary_hook": "高铁开通后，有的小城更繁华，有的小城反而被大城市吸走了生意。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-7",
+      "mechanism": "城市的兴衰取决于它在网络中的位置，而不是自身的努力。旧路线上的枢纽靠中转吃饭，新路线一通，人流物流直接绕过它。位置红利来得快也走得快，理解这一点才能理解城市和行业的命运。"
+    },
+    {
+      "line": "历史",
+      "title": "大组织，往往是被自己看懂的信息拖垮的",
+      "mind_break": "衰落的组织不缺信息，缺的是让信息保持原样的通道。",
+      "mechanism": "层级越多，上报路径越长，每级都会按自身利益对信息做一次筛选和美化。真实的风险在层层转述中失真，最终决策层看到的是一个经过修饰的、看起来更可控的世界。",
+      "ordinary_hook": "你做的汇报PPT，每一页都在说「进展顺利」，但你自己清楚有几个坑没填。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-3"
+    },
+    {
+      "line": "成长",
+      "title": "为什么感觉退步的时候其实正在进步",
+      "mind_break": "学习曲线不是平滑上升的，中间的停滞和下滑往往是升级前的重组期。",
+      "mechanism": "掌握新方法时，你会暂时丢掉旧的熟练感，表现反而下降。这是系统从旧模式切换到新模式的过渡成本。多数人在这个低谷放弃，退回旧习惯，于是永远停在中层。识别出这是过渡期，是坚持下来的关键。",
+      "ordinary_hook": "换了新姿势学球，成绩先变差，多数人在这一周放弃了。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-8"
+    },
+    {
+      "line": "成长",
+      "title": "为什么重复一百次不如认真复盘三次",
+      "mind_break": "练习的进步不来自重复本身，而来自每次重复之间的修正质量。",
+      "mechanism": "单纯重复只是把当前水平固化，甚至固化错误。进步发生在行动和下一次行动之间的间隙：你观察结果、找到偏差、调整方法。没有反馈环节的重复，本质是在原地打转。",
+      "ordinary_hook": "开了十年车的人技术未必比开三年但认真琢磨的人好。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-10"
+    },
+    {
+      "line": "成长",
+      "title": "每年学新技能，为什么反而没长进",
+      "mind_break": "不停学新东西，可能是在用「输入量」掩盖「路径没打通」的焦虑。",
+      "mechanism": "能力增长依赖的是「挑战—反馈—修正」的闭环，不是知识存量。频繁切换新技能会不断打断闭环，让你停留在每个领域的入门水平，用广度换掉了深度积累。",
+      "ordinary_hook": "你书架上摆着十来门课，每门都听了前几节，没有一门真正用到工作上。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-7"
+    },
+    {
+      "line": "成长",
+      "title": "升职后，你个人的能力可能反在退步",
+      "mind_break": "管理岗给的是位置，不是能力；很多人用「身份」遮住了「能力」的短板。",
+      "mechanism": "从做事到带人，能力模型发生切换。但岗位带来的权威感会让人误以为自己变强了，于是停止练习原来的硬能力，又没建立新的管理能力，卡在中间层。",
+      "ordinary_hook": "你带了三个人后，发现自己动手写代码的速度和判断力确实不如从前了。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-8"
+    },
+    {
+      "line": "思考",
+      "title": "为什么想清楚一件事反而更难行动",
+      "mind_break": "思考过度不是追求正确，而是用分析来推迟承担选择的责任。",
+      "mechanism": "每多一层分析，就多一个不确定因素，永远凑不齐完美信息。分析的价值有边际递减，超过某个点，继续思考只是在消耗行动的窗口期。好的思考以明确决策条件为终点，而不是以消除所有疑虑为终点。",
+      "ordinary_hook": "研究了三个月要不要换城市的人，往往比想一周就决定的人更后悔。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-11"
+    },
+    {
+      "line": "思考",
+      "title": "为什么聪明人更容易被坏主意说服",
+      "mind_break": "论证的复杂性本身就有说服力，聪明人恰好更擅长欣赏复杂论证。",
+      "mechanism": "普通人靠直觉和常识筛掉离谱的说法，聪明人却因为能理解一套自洽的复杂逻辑而放下警惕。自洽不等于正确，一套体系可以在内部毫无矛盾却与事实脱节。防身的办法是回到最朴素的验证：它预测对了吗。",
+      "ordinary_hook": "身边最容易陷入玄妙理论和高明骗局的，常常是学历最高的人。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-12"
+    },
+    {
+      "line": "思考",
+      "title": "正确结论，可能来自错误前提的完美推演",
+      "mind_break": "逻辑严密的决策，与其说是在解决问题，不如说是在把问题固定下来。",
+      "mechanism": "当推理链条太长、验证反馈太慢，人们会用「逻辑自洽」代替「事实正确」。一个错误的前提经过层层合理推断，会生成一套看起来无懈可击的方案，堵死了中途发现问题的可能。",
+      "ordinary_hook": "你精心做了一份数据模型，结论完美得出奇，但没人问过当初那个假设对不对。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-5"
+    },
+    {
+      "line": "思考",
+      "title": "把结论当终点的人，最容易被结论困住",
+      "mind_break": "真正危险的不是错误结论，而是你把结论当成了思考的终点。",
+      "mechanism": "结论是特定条件下的压缩结果。一旦把它从过程里剥离、固化成原则，它就失去了随环境更新的能力。好的决策者保存的不是结论，而是产生结论的条件和边界。",
+      "ordinary_hook": "你当年靠「先做再说」成功过一次，后来每次都这么干，却越来越不灵。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-6"
+    }
+  ],
+  "redteam": {
+    "systemic_risks": [
+      "本批选题高度集中在'留退路/可逆性'一类保守决策观，多篇叠加会显得说教且同质化，缺乏对立观点制衡。",
+      "多数机制为单向叙事，只挑支持案例，未处理明显反例（如破釜沉舟成功者），易被观众一条弹幕击穿。"
+    ],
+    "reviews": [
+      {
+        "seed_id": "glm-1",
+        "title": "选错的人为何过得不差",
+        "challenge": "可逆性本身是选择时就判断不了的属性，很多人自以为留了退路，实际退路早已失效，可逆只是事后幻觉。",
+        "logical_gap": "把'过得不差'全归因于可逆性，忽略运气与个人资源等混杂变量。",
+        "counterexample": "留退路的人常因退路存在而浅尝辄止，反而两头落空；背水一战者也有大量成功案例未处理。",
+        "verdict": "需修改",
+        "fix": "与glm-3合并：保留本条，加入'退路何时反而削弱执行力'的边界讨论，避免单向吹捧可逆性。"
+      },
+      {
+        "seed_id": "glm-3",
+        "title": "留后路的人为何走得更远",
+        "challenge": "与glm-1内核完全重复，都是'留退路比孤注一掷好'，仅换了可逆性/多次博弈的包装词。",
+        "logical_gap": "'多次尝试提高成功概率'是数学正确但前提是每次尝试独立且质量不降。",
+        "counterexample": "项羽破釜沉舟、企业all in新技术成功等案例说明无退路有时反而激发超常投入。",
+        "verdict": "建议替换",
+        "fix": "与glm-1重复，建议替换为新选题；若保留，须改写为'退路与承诺的取舍条件'才有增量。"
+      },
+      {
+        "seed_id": "glm-4",
+        "title": "标准化为何成头部护城河",
+        "challenge": "标准化同样大幅降低后来者进入成本，互联网TCP/IP等开放标准恰恰催生了海量创新者。",
+        "logical_gap": "把部分行业的路径依赖现象说成标准化的普遍本质，以偏概全。",
+        "counterexample": "USB-C统一标准反而让小厂配件更容易进入市场，与'锁死后来者'直接矛盾。",
+        "verdict": "需修改",
+        "fix": "收窄范围为'封闭性/专利密集型标准'，明确区分开放标准与锁定型标准的差异。"
+      },
+      {
+        "seed_id": "glm-5",
+        "title": "降价为何救不了走下坡的行业",
+        "challenge": "降价是成熟行业正常的竞争手段，丰田、小米都靠性价比崛起，衰退主因往往是需求变化而非降价。",
+        "logical_gap": "把'衰退行业降价失效'倒推成'降价导致衰退'，存在因果倒置风险。",
+        "counterexample": "航空公司长期低价仍存活；真正杀死企业的是成本结构失衡，而非降价本身。",
+        "verdict": "需修改",
+        "fix": "把论点改为'没有成本优势支撑的降价是自杀'，区分有效降价与消耗性降价。"
+      },
+      {
+        "seed_id": "glm-6",
+        "title": "发明为何先出现后落地",
+        "challenge": "观点接近常识（'站在时代配套之上'），1881年电动车案例流传广，认知突破感偏弱。",
+        "logical_gap": "'和发明者无关'表述过强，发明者的持续改进往往是配套成熟的前提之一。",
+        "counterexample": "莱特兄弟的发明同期有多人尝试，个人工程能力差异直接决定谁先成功。",
+        "verdict": "需修改",
+        "fix": "删掉'和发明者无关'的绝对化表述，改为主张'落地时间由配套决定，发明时间由人决定'。"
+      },
+      {
+        "seed_id": "glm-8",
+        "title": "感觉退步时其实正在进步",
+        "challenge": "'退步其实是进步'无法证伪：任何退步都可被解释为'过渡期'，这为拒绝纠错提供了借口。",
+        "logical_gap": "缺乏区分'过渡性下滑'与'真学错了'的判断标准，机制不可操作。",
+        "counterexample": "有人用错误姿势练琴三年，持续退步并不是过渡期而是方法错误，需要及时放弃。",
+        "verdict": "需修改",
+        "fix": "补充判断标准：过渡期下滑应有时间上限和阶段性小指标回升，否则就该纠偏。"
+      },
+      {
+        "seed_id": "glm-10",
+        "title": "重复百次为何不如复盘三次",
+        "challenge": "'刻意练习'理论已普及多年，观点接近常识，'复盘优于重复'很难制造认知刷新。",
+        "logical_gap": "复盘三次若没有高质量反馈来源，只是重复错误认知，比较前提不对称。",
+        "counterexample": "封闭技能如驾驶通勤路，复盘再多也提升有限，技能类型决定复盘价值。",
+        "verdict": "需修改",
+        "fix": "深挖增量：区分哪些技能复盘有效、哪些必须外部反馈，避免停留在刻意练习复述。"
+      },
+      {
+        "seed_id": "glm-11",
+        "title": "想清楚为何反而更难行动",
+        "challenge": "'想1周就决定更不后悔'缺乏依据，重大决策审慎期长的人后悔率未必更高，可能正好相反。",
+        "logical_gap": "把'过度分析'与'想清楚'混为一谈，标题偷换概念：想清楚的人恰恰容易行动。",
+        "counterexample": "买房、择偶等低频重大决策，深思数月的人明显比冲动者后悔更少。",
+        "verdict": "需修改",
+        "fix": "改标题为'想不完为何更难行动'，并按决策可逆性区分深思与速决的适用场景。"
+      },
+      {
+        "seed_id": "glm-12",
+        "title": "聪明人为何易被坏主意说服",
+        "challenge": "该说法主要来自轶事和选择性报道，聪明人整体受骗率是否更高缺乏证据，可能相反。",
+        "logical_gap": "'学历高者更易陷入骗局'是把显著个案当统计规律，相关性也未证实。",
+        "counterexample": "金融高学历者识别庞氏骗局的比例实际更高，被骗的高学历者多为动机性推理。",
+        "verdict": "需修改",
+        "fix": "收窄为'聪明人在自身有动机相信的领域易被复杂论证说服'，聚焦自洽与事实的区分。"
+      }
+    ]
+  },
+  "qc": {
+    "overall": "整体扎实，个别表述绝对化、年份不实、标题与正文口径不一，需微调。",
+    "items": [
+      {
+        "id": "glm-1",
+        "verdict": "建议微调",
+        "issues": [
+          "“真正拉开差距的根本，从来不是选对那一刻”把可逆性说成唯一变量，过于绝对。",
+          "标题“为什么反而过得不差”预设结论，正文未给比例或证据，有标题党风险。"
+        ],
+        "fix": "口播改“真正拉开差距的，往往不是选对那一刻，而是选完之后还能不能调整”；标题改“选错之后，凭什么还能走远”。"
+      },
+      {
+        "id": "deepseek-10",
+        "verdict": "建议微调",
+        "issues": [
+          "“所有零散的、救火的任务，都会慢慢向你集中”过于绝对，现实中会被制度、分工截断。",
+          "“别人就没必要花时间练自己的能力”把相关当因果，个体选择不等于普遍规律。"
+        ],
+        "fix": "口播改“零散和救火任务更容易向你集中，因为别人练能力需要时间成本”；“别人可能更少练自己能力，但并非必然。”"
+      },
+      {
+        "id": "glm-4",
+        "verdict": "通过",
+        "issues": [],
+        "fix": ""
+      },
+      {
+        "id": "glm-5",
+        "verdict": "通过",
+        "issues": [],
+        "fix": ""
+      },
+      {
+        "id": "glm-6",
+        "verdict": "建议微调",
+        "issues": [
+          "“早年电动车比燃油车还早问世”表述含混，且只举电动车一个案例支撑普遍规律。",
+          "“不是发明不行，是时代没准备好”把配套说成唯一解释，漏掉成本、竞争等反例。"
+        ],
+        "fix": "口播改“电动车在十九世纪就出现过，但电池、充电和道路配套没成熟”；并补“也不只是配套，成本与竞争同样影响落地”。"
+      },
+      {
+        "id": "glm-8",
+        "verdict": "通过",
+        "issues": [],
+        "fix": ""
+      },
+      {
+        "id": "glm-10",
+        "verdict": "通过",
+        "issues": [],
+        "fix": ""
+      },
+      {
+        "id": "glm-11",
+        "verdict": "通过",
+        "issues": [],
+        "fix": ""
+      },
+      {
+        "id": "glm-12",
+        "verdict": "建议微调",
+        "issues": [
+          "标题“聪明人为何更易信坏主意”暗示整体更易受骗，与正文“不是整体”自相矛盾。",
+          "“普通人用常识筛掉离谱说法，聪明人却可能把复杂当高深”把群体对立化，容易滑向标签。"
+        ],
+        "fix": "标题改“为什么越会论证的人，越可能被坏主意说服”；口播改“不是聪明人整体更易受骗，而是在特别想相信的领域，复杂论证更易绕过验证。”"
+      }
+    ]
+  },
+  "call_log": [
+    {
+      "role": "选题策划师 A",
+      "model": "glm-5.4",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797413497779a5f7f353bde1da5db62ca0b3bf37282ef98806",
+      "usage": {
+        "prompt_tokens": 530,
+        "completion_tokens": 1486,
+        "total_tokens": 2016
+      },
+      "content_chars": 2983
+    },
+    {
+      "role": "选题策划师 B",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797413527980d2dce40f454d7265773595afb833776348d055",
+      "usage": {
+        "prompt_tokens": 550,
+        "completion_tokens": 2301,
+        "total_tokens": 2851
+      },
+      "content_chars": 3635
+    },
+    {
+      "role": "选题策划师 C",
+      "model": "doubao-seed-2.0-mini",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_03AaJ-NWX-rBgJGAAAAAB_BUZHAQHrE--U3KdrVACLawr4qwiRUKM",
+      "usage": {
+        "prompt_tokens": 597,
+        "completion_tokens": 3037,
+        "total_tokens": 3634
+      },
+      "content_chars": 3141
+    },
+    {
+      "role": "内容总编·初选",
+      "model": "doubao-seed-2.0-mini",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_03AaJ-PWTErBgYpgAAAAB_BUZHAQILlKAFcwKCdwCLawr4qwiRUKM",
+      "usage": {
+        "prompt_tokens": 3303,
+        "completion_tokens": 2088,
+        "total_tokens": 5391
+      },
+      "content_chars": 4551
+    },
+    {
+      "role": "红队专家",
+      "model": "glm-5.4",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797414323300817b06a784e756ea4b86a97afa590e06b7ceee",
+      "usage": {
+        "prompt_tokens": 1642,
+        "completion_tokens": 1302,
+        "total_tokens": 2944
+      },
+      "content_chars": 2575
+    },
+    {
+      "role": "内容总编·修订",
+      "model": "doubao-seed-2.0-mini",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797414468175311f6c611c45765838f98addceea9dd8454109",
+      "usage": {
+        "prompt_tokens": 4747,
+        "completion_tokens": 2296,
+        "total_tokens": 7043
+      },
+      "content_chars": 4728
+    },
+    {
+      "role": "表达组·glm-1",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_0217974145679945bd48b85bf91977229be01b0f043f8c3470a5c",
+      "usage": {
+        "prompt_tokens": 1051,
+        "completion_tokens": 1110,
+        "total_tokens": 2161
+      },
+      "content_chars": 1896
+    },
+    {
+      "role": "表达组·deepseek-10",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_0217974145989619147904061828da2e34644a32f13ef27e3e70b",
+      "usage": {
+        "prompt_tokens": 1065,
+        "completion_tokens": 1154,
+        "total_tokens": 2219
+      },
+      "content_chars": 2040
+    },
+    {
+      "role": "表达组·glm-4",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797414618967dceccb6eac83fbed179ddd9eacafd80eee7936",
+      "usage": {
+        "prompt_tokens": 1056,
+        "completion_tokens": 1155,
+        "total_tokens": 2211
+      },
+      "content_chars": 2098
+    },
+    {
+      "role": "表达组·glm-5",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797414629251cd226039e9cdd284b6568180b30f64bf73808e",
+      "usage": {
+        "prompt_tokens": 1038,
+        "completion_tokens": 1141,
+        "total_tokens": 2179
+      },
+      "content_chars": 1987
+    },
+    {
+      "role": "表达组·glm-6",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797414638991af90e435925abe7654511814c3e70abe62d254",
+      "usage": {
+        "prompt_tokens": 1047,
+        "completion_tokens": 1134,
+        "total_tokens": 2181
+      },
+      "content_chars": 2075
+    },
+    {
+      "role": "表达组·glm-8",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797414660008c7a72a88d43dfac05486ec15ae720432560263",
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 1220,
+        "total_tokens": 2287
+      },
+      "content_chars": 2191
+    },
+    {
+      "role": "表达组·glm-10",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_0217974146718721f1c2502e2c4024a5d577df8bf366bf3bb6f92",
+      "usage": {
+        "prompt_tokens": 1044,
+        "completion_tokens": 1258,
+        "total_tokens": 2302
+      },
+      "content_chars": 2298
+    },
+    {
+      "role": "表达组·glm-11",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_02179741468299979d2e7c3cf49a9962db0730ac2d5dd1323dd4e",
+      "usage": {
+        "prompt_tokens": 1072,
+        "completion_tokens": 1261,
+        "total_tokens": 2333
+      },
+      "content_chars": 2220
+    },
+    {
+      "role": "表达组·glm-12",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797414694995cb7351d9044201d9f0a73472d4e357ae6080ae",
+      "usage": {
+        "prompt_tokens": 1058,
+        "completion_tokens": 1156,
+        "total_tokens": 2214
+      },
+      "content_chars": 2153
+    },
+    {
+      "role": "视觉导演·批次1",
+      "model": "glm-5.4",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_0217974147208903906a72ab000b5ec26f7911656631d35c429ed",
+      "usage": {
+        "prompt_tokens": 1344,
+        "completion_tokens": 1263,
+        "total_tokens": 2607
+      },
+      "content_chars": 2291
+    },
+    {
+      "role": "视觉导演·批次2",
+      "model": "glm-5.4",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_02179741474099441609daff26ab0794397d3d17654db7fe6ff19",
+      "usage": {
+        "prompt_tokens": 1314,
+        "completion_tokens": 1387,
+        "total_tokens": 2701
+      },
+      "content_chars": 2529
+    },
+    {
+      "role": "视觉导演·批次3",
+      "model": "glm-5.4",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_02179741479500640d42680ebe1d66ebf48a14f17e8d4c73d78ae",
+      "usage": {
+        "prompt_tokens": 1356,
+        "completion_tokens": 1509,
+        "total_tokens": 2865,
+        "cached_tokens": 1344
+      },
+      "content_chars": 2582
+    },
+    {
+      "role": "配音导演·批次1",
+      "model": "doubao-seed-2.0-mini",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_0217974151951471023f1f6cf081335b7e69d5fdf9a93684956a5",
+      "usage": {
+        "prompt_tokens": 2663,
+        "completion_tokens": 2462,
+        "total_tokens": 5125
+      },
+      "content_chars": 3724
+    },
+    {
+      "role": "配音导演·批次2",
+      "model": "doubao-seed-2.0-mini",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797415221848e2072246f9b346463aacd406787833573d67cb",
+      "usage": {
+        "prompt_tokens": 2653,
+        "completion_tokens": 1683,
+        "total_tokens": 4336
+      },
+      "content_chars": 2549
+    },
+    {
+      "role": "配音导演·批次3",
+      "model": "doubao-seed-2.0-mini",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_0217974152396253e1d45c2e42a445361f900407e7e03eabf221f",
+      "usage": {
+        "prompt_tokens": 2925,
+        "completion_tokens": 1753,
+        "total_tokens": 4678
+      },
+      "content_chars": 2645
+    },
+    {
+      "role": "质量审查员",
+      "model": "deepseek-v4.1-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "response_id": "resp_021797415316105f3532ba38fee9d5928656c2c92d4e52a600a64",
+      "usage": {
+        "prompt_tokens": 2948,
+        "completion_tokens": 569,
+        "total_tokens": 3517
+      },
+      "content_chars": 1082
+    }
+  ],
+  "image_log": [
+    {
+      "role": "封面底图·glm-1",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "size": "1536x2048",
+      "kind": "image"
+    },
+    {
+      "role": "封面底图·deepseek-10",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "size": "1536x2048",
+      "kind": "image"
+    },
+    {
+      "role": "封面底图·glm-4",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "size": "1536x2048",
+      "kind": "image"
+    },
+    {
+      "role": "封面底图·glm-5",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "size": "1536x2048",
+      "kind": "image"
+    },
+    {
+      "role": "封面底图·glm-6",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "size": "1536x2048",
+      "kind": "image"
+    },
+    {
+      "role": "封面底图·glm-8",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "size": "1536x2048",
+      "kind": "image"
+    },
+    {
+      "role": "封面底图·glm-10",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "size": "1536x2048",
+      "kind": "image"
+    },
+    {
+      "role": "封面底图·glm-11",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "size": "1536x2048",
+      "kind": "image"
+    },
+    {
+      "role": "封面底图·glm-12",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "succeeded",
+      "lane": "Agent Plan",
+      "size": "1536x2048",
+      "kind": "image"
+    }
+  ],
+  "failed_or_replaced_attempts": [
+    {
+      "role": "选题策划师 A",
+      "model": "doubao-seed-evolving",
+      "status": "failed",
+      "reason": "503 upstream timeout"
+    },
+    {
+      "role": "选题策划师 B",
+      "model": "deepseek-v4-pro",
+      "status": "failed",
+      "reason": "503 upstream timeout"
+    },
+    {
+      "role": "选题策划师 C",
+      "model": "kimi-k3.1-pro",
+      "status": "failed",
+      "reason": "503 upstream timeout"
+    },
+    {
+      "role": "选题策划师 C",
+      "model": "glm-5.3-flash",
+      "status": "failed",
+      "reason": "503 upstream timeout"
+    },
+    {
+      "role": "选题策划师 C",
+      "model": "doubao-seed-2.0-pro",
+      "status": "failed",
+      "reason": "当前套餐数据面不支持"
+    },
+    {
+      "role": "选题策划师 C",
+      "model": "minimax-m4",
+      "status": "failed",
+      "reason": "503 upstream timeout"
+    },
+    {
+      "role": "内容总编",
+      "model": "glm-5.4",
+      "status": "failed",
+      "reason": "长输出请求触发 upstream timeout/503"
+    },
+    {
+      "role": "内容总编",
+      "model": "deepseek-v4.1-flash",
+      "status": "failed",
+      "reason": "身份临界时 plan_agreement_status_unavailable / 长输出 503"
+    },
+    {
+      "role": "内容总编·修订",
+      "model": "glm-5.4",
+      "status": "failed",
+      "reason": "长输出请求触发 upstream timeout/503"
+    },
+    {
+      "role": "封面底图·glm-1",
+      "model": "doubao-seedream-5.0-flash",
+      "status": "replaced",
+      "reason": "参数写法导致默认水印，已按 --watermark=false 重出；前稿未交付"
+    },
+    {
+      "role": "配音导演·示范音频",
+      "model": "doubao-seed-tts-2.0",
+      "status": "unavailable",
+      "reason": "当前 arkcli 2.0.8 的 +gen 不支持 --modality audio / --speaker；未生成音频，未伪造"
+    }
+  ],
+  "quota_snapshots": {
+    "before": {
+      "5h": {
+        "used": 7.7277,
+        "total": 2000
+      },
+      "weekly": {
+        "used": 40.164,
+        "total": 7000
+      },
+      "monthly": {
+        "used": 3423.6785,
+        "total": 20000
+      }
+    },
+    "after": [
+      {
+        "label": "5h",
+        "used": 40.0365,
+        "total": 2000,
+        "percent": 2.0018249999999997,
+        "reset_at": "2026-12-16T19:57:18+08:00"
+      },
+      {
+        "label": "weekly",
+        "used": 72.4728,
+        "total": 7000,
+        "percent": 1.0353257142857144,
+        "reset_at": "2026-12-21T00:00:00+08:00"
+      },
+      {
+        "label": "monthly",
+        "used": 4055.9873,
+        "total": 20000,
+        "percent": 20.279936499999998,
+        "reset_at": "2027-01-06T23:59:59+08:00"
+      }
+    ],
+    "free_quota_unchanged_sample": {
+      "glm-5-4": 394893,
+      "kimi-k3-1-pro": 499966,
+      "deepseek-v4-1-flash": 482956,
+      "doubao-seed-evolving": 492368,
+      "doubao-seed-2-0-mini": 500000
+    }
+  },
+  "total_text_tokens": 69795
+}
