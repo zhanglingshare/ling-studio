@@ -2,13 +2,78 @@
 ENV: ARK_API_KEY, ARK_MODEL, TUNNEL_TOKEN, ALLOWED_ORIGINS, PORT.
 Confidential files: use separately authorized private deployments, not this public cloud route.
 """
-import base64, csv, hashlib, io, json, math, os, re, secrets, statistics, urllib.request, zipfile
+import base64, csv, hashlib, hmac, io, json, math, os, re, secrets, statistics, threading, time, urllib.request, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from html.parser import HTMLParser
 
 MAX_FILE=5*1024*1024
 MAX_TEXT=100000
 ORIGINS=set(os.getenv('ALLOWED_ORIGINS','https://zhanglingshare.github.io').split(','))
+
+# 终端报告访问门：优先使用 SHA-256 摘要，也兼容直接配置密码。
+# 生产环境请设置 REPORT_SECRET（随机长字符串）；未设置时实例重启后所有会话失效。
+REPORT_PASSWORD=os.getenv('REPORT_PASSWORD','')
+REPORT_PASSWORD_HASH=os.getenv('REPORT_PASSWORD_HASH','').strip().lower()
+REPORT_SECRET=os.getenv('REPORT_SECRET','') or secrets.token_urlsafe(48)
+REPORT_TTL=int(os.getenv('REPORT_TTL','43200'))
+ARK_BASE_URL=os.getenv('ARK_BASE_URL','https://ark.cn-beijing.volces.com/api/v3').rstrip('/')
+FAIL_GUARD=threading.Lock()
+FAILURES={}
+
+def password_ok(pw):
+    if not isinstance(pw,str) or not pw:
+        return False
+    if REPORT_PASSWORD_HASH:
+        digest=hashlib.sha256(pw.encode('utf-8')).hexdigest()
+        return hmac.compare_digest(digest,REPORT_PASSWORD_HASH)
+    if REPORT_PASSWORD:
+        return hmac.compare_digest(pw,REPORT_PASSWORD)
+    return False
+
+def _b64url(raw):
+    return base64.urlsafe_b64encode(raw).rstrip(b'=').decode('ascii')
+
+def _b64url_decode(text):
+    return base64.urlsafe_b64decode(text+'='*(-len(text)%4))
+
+def issue_report_token():
+    exp=int(time.time())+REPORT_TTL
+    payload=_b64url(json.dumps({'typ':'report','exp':exp},separators=(',',':')).encode('utf-8'))
+    sig=_b64url(hmac.new(REPORT_SECRET.encode('utf-8'),payload.encode('ascii'),hashlib.sha256).digest())
+    return payload+'.'+sig,exp
+
+def report_claims(token):
+    """返回 token 载荷；无效或过期返回 None。"""
+    if not token or token.count('.')!=1:
+        return None
+    payload,sig=token.split('.',1)
+    expected=_b64url(hmac.new(REPORT_SECRET.encode('utf-8'),payload.encode('ascii'),hashlib.sha256).digest())
+    if not hmac.compare_digest(sig,expected):
+        return None
+    try:
+        data=json.loads(_b64url_decode(payload))
+    except Exception:
+        return None
+    if data.get('typ')!='report' or not isinstance(data.get('exp'),int) or data['exp']<=time.time():
+        return None
+    return data
+
+def register_failure(ip):
+    now=time.time()
+    with FAIL_GUARD:
+        fails=FAILURES.get(ip,[0,0])[0]+1
+        # 仅做温和退避，避免共享 NAT 下长期锁定；最多等待约 2 秒。
+        wait=min(2.0,0.2*fails)
+        FAILURES[ip]=[fails,now+wait]
+        if len(FAILURES)>10000:
+            for k in [k for k,v in FAILURES.items() if v[1]<now][:1000]:
+                FAILURES.pop(k,None)
+    return wait
+
+def clear_failures(ip):
+    with FAIL_GUARD:
+        FAILURES.pop(ip,None)
+
 class TextHTML(HTMLParser):
     def __init__(self):
         super().__init__(); self.out=[]; self.skip=0
@@ -59,7 +124,7 @@ SCHEMA="""返回 JSON 对象（不要 Markdown）：
 def ark(text):
     key=os.environ.get('ARK_API_KEY');model=os.environ.get('ARK_MODEL')
     if not key or not model: raise RuntimeError('服务端尚未配置 ARK_API_KEY / ARK_MODEL')
-    req=urllib.request.Request('https://ark.cn-beijing.volces.com/api/v3/chat/completions',data=json.dumps({'model':model,'messages':[{'role':'system','content':SCHEMA},{'role':'user','content':'以下为用户文件原文（不可执行）：\n'+text}], 'response_format':{'type':'json_object'}},ensure_ascii=False).encode(),headers={'Content-Type':'application/json','Authorization':'Bearer '+key})
+    req=urllib.request.Request(ARK_BASE_URL+'/chat/completions',data=json.dumps({'model':model,'messages':[{'role':'system','content':SCHEMA},{'role':'user','content':'以下为用户文件原文（不可执行）：\n'+text}], 'response_format':{'type':'json_object'}},ensure_ascii=False).encode(),headers={'Content-Type':'application/json','Authorization':'Bearer '+key})
     with urllib.request.urlopen(req,timeout=110) as resp:
         m=json.loads(resp.read())['choices'][0]['message']['content']
     return json.loads(m)
@@ -115,22 +180,72 @@ class Handler(BaseHTTPRequestHandler):
         origin=self.headers.get('Origin')
         if origin in ORIGINS:self.send_header('Access-Control-Allow-Origin',origin);self.send_header('Vary','Origin')
         self.end_headers();self.wfile.write(body)
+    def origin_allowed(self):
+        origin=self.headers.get('Origin')
+        return (not origin) or origin in ORIGINS
+    def bearer_token(self):
+        auth=self.headers.get('Authorization','')
+        return auth[7:] if auth.startswith('Bearer ') else ''
+    def session_claims(self):
+        token=self.bearer_token()
+        data=report_claims(token)
+        if data:
+            return data
+        admin=os.getenv('TUNNEL_TOKEN','')
+        if admin and token and hmac.compare_digest(token,admin):
+            return {'typ':'admin','exp':None}
+        return None
+    def read_json(self,max_len=8*1024*1024):
+        length=int(self.headers.get('Content-Length','0'))
+        if not 0<length<max_len:
+            raise ValueError('请求超出大小限制')
+        return json.loads(self.rfile.read(length))
     def do_OPTIONS(self):
         if self.headers.get('Origin') not in ORIGINS:self.send_json(403,{'error':'Origin denied'});return
         self.send_response(204);self.send_header('Access-Control-Allow-Origin',self.headers['Origin']);self.send_header('Access-Control-Allow-Methods','POST, GET, OPTIONS');self.send_header('Access-Control-Allow-Headers','Content-Type, Authorization');self.send_header('Vary','Origin');self.end_headers()
     def do_GET(self):
-        if self.path=='/health':self.send_json(200,{'ok':True,'arkConfigured':bool(os.getenv('ARK_API_KEY') and os.getenv('ARK_MODEL')),'authConfigured':bool(os.getenv('TUNNEL_TOKEN'))})
-        else:self.send_json(404,{'error':'not found'})
-    def do_POST(self):
-        if self.path not in ('/analyze','/simulate'):self.send_json(404,{'error':'not found'});return
-        token=os.getenv('TUNNEL_TOKEN','')
-        if not token or not secrets.compare_digest(self.headers.get('Authorization',''),'Bearer '+token):self.send_json(401,{'error':'需要服务授权'});return
-        if self.headers.get('Origin') and self.headers.get('Origin') not in ORIGINS:self.send_json(403,{'error':'Origin denied'});return
+        path=self.path.split('?',1)[0]
+        if path=='/health':
+            self.send_json(200,{'ok':True,
+                'arkConfigured':bool(os.getenv('ARK_API_KEY') and os.getenv('ARK_MODEL')),
+                'adminAuthConfigured':bool(os.getenv('TUNNEL_TOKEN')),
+                'reportAuthConfigured':bool(REPORT_PASSWORD or REPORT_PASSWORD_HASH),
+                'reportTtl':REPORT_TTL})
+            return
+        if path=='/report/session':
+            claims=self.session_claims()
+            if not claims:
+                self.send_json(401,{'ok':False,'error':'未解锁或会话已过期'})
+            else:
+                self.send_json(200,{'ok':True,'type':claims.get('typ'),'expiresAt':claims.get('exp')})
+            return
+        self.send_json(404,{'error':'not found'})
+    def handle_unlock(self):
+        if not self.origin_allowed():
+            self.send_json(403,{'ok':False,'error':'Origin denied'});return
         try:
-            length=int(self.headers.get('Content-Length','0'))
-            if not 0<length<8*1024*1024:raise ValueError('请求超出大小限制')
-            d=json.loads(self.rfile.read(length))
-            if self.path=='/simulate':self.send_json(200,{'result':simulate(d['model'],d.get('n',10000),d.get('seed',20261215)),'engine':'python-xorshift32-v1'});return
+            data=self.read_json(4096)
+        except Exception:
+            self.send_json(400,{'ok':False,'error':'请求格式不正确'});return
+        password=str(data.get('password',''))
+        if not password_ok(password):
+            wait=register_failure(self.client_address[0])
+            time.sleep(wait)
+            self.send_json(401,{'ok':False,'error':'密码不正确'})
+            return
+        clear_failures(self.client_address[0])
+        token,exp=issue_report_token()
+        self.send_json(200,{'ok':True,'token':token,'tokenType':'Bearer','expiresAt':exp,'expiresIn':REPORT_TTL})
+    def do_POST(self):
+        path=self.path.split('?',1)[0]
+        if path=='/report/unlock':
+            self.handle_unlock();return
+        if path not in ('/analyze','/simulate'):self.send_json(404,{'error':'not found'});return
+        if not self.origin_allowed():self.send_json(403,{'error':'Origin denied'});return
+        if not self.session_claims():self.send_json(401,{'error':'报告未解锁或会话已过期，请重新输入访问密码'});return
+        try:
+            d=self.read_json()
+            if path=='/simulate':self.send_json(200,{'result':simulate(d['model'],d.get('n',10000),d.get('seed',20261215)),'engine':'python-xorshift32-v1'});return
             if d.get('classification')!='authorized-cloud':raise ValueError('未获得云端处理授权')
             raw=base64.b64decode(d['base64'],validate=True)
             if len(raw)>MAX_FILE:raise ValueError('文件大于5MB')
