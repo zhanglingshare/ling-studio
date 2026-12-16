@@ -111,6 +111,24 @@ body.modal-open{overflow:hidden}
 .stack-card{position:absolute;width:clamp(194px,18.5vw,282px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 32px 70px rgba(0,0,0,.58);background:#0b1626;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s,box-shadow .4s;padding:0}
 .stack-card img{width:100%;height:100%;object-fit:cover}
 .stack-card:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 26%,transparent 74%,rgba(0,0,0,.18));pointer-events:none}
+.text-cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px 22px 46px;overflow:hidden;background:
+  radial-gradient(circle at 78% 18%,color-mix(in srgb,var(--lc,#f2c879) 28%,transparent),transparent 38%),
+  linear-gradient(155deg,#13243a 0%,#0a1422 52%,#070d17 100%)}
+.text-cover:before{content:"";position:absolute;width:190%;height:1px;left:-45%;top:31%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lc,#f2c879) 58%,transparent),transparent);transform:rotate(-18deg);opacity:.55}
+.text-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 24%,transparent 58%,rgba(0,0,0,.42));pointer-events:none}
+.text-cover>*{position:relative;z-index:1}
+.tc-watermark{position:absolute;right:18px;top:2px;font-size:clamp(82px,8vw,132px);line-height:1;font-weight:950;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--lc,#f2c879) 24%,transparent);opacity:.72;z-index:0}
+.tc-kicker{font-size:11px;font-weight:850;letter-spacing:.14em;color:var(--lc,#f2c879);text-transform:uppercase}
+.tc-title{font-size:clamp(24px,2.1vw,38px);line-height:1.16;font-weight:950;letter-spacing:-.035em;color:#f7fafc;text-wrap:balance;text-shadow:0 10px 28px rgba(0,0,0,.45)}
+.text-cover.wide .tc-title{font-size:clamp(28px,2.7vw,48px);max-width:78%}
+.tc-sub{font-size:12.5px;line-height:1.55;color:rgba(226,235,244,.72);max-width:92%}
+.tc-mark{position:absolute;left:22px;bottom:17px;font-size:10px;font-weight:800;letter-spacing:.12em;color:rgba(226,235,244,.42)}
+.text-cover.wide{justify-content:center;padding:54px 64px}
+.text-cover.wide .tc-watermark{right:54px;top:18px;font-size:150px}
+.text-cover.wide .tc-mark{left:64px;bottom:28px}
+.stack-card .text-cover{padding:20px 18px 42px}
+.stack-card .tc-title{font-size:clamp(20px,1.55vw,28px)}
+.stack-card .tc-sub{display:none}
 .stack-card.left{z-index:1;transform:translateX(-52%) translateY(17px) rotate(-10deg) scale(.855);filter:saturate(.75) brightness(.68)}
 .stack-card.right{z-index:2;transform:translateX(52%) translateY(18px) rotate(8deg) scale(.855);filter:saturate(.75) brightness(.68)}
 .stack-card.main{z-index:3;transform:rotate(-1.5deg);box-shadow:0 38px 86px rgba(0,0,0,.68),0 0 0 1px rgba(242,200,121,.25)}
@@ -272,6 +290,7 @@ body.modal-open{overflow:hidden}
 .detail-visual{overflow-y:auto;padding:22px 20px 18px;background:radial-gradient(ellipse 80% 55% at 50% 0%,var(--stage-glow,rgba(242,200,121,.12)),transparent 68%),#07101c;border-right:1px solid var(--line);scrollbar-width:thin}
 .detail-stage{height:min(49vh,470px);min-height:270px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(3,8,15,.42);position:relative;overflow:hidden}
 .detail-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:11px;box-shadow:0 24px 50px rgba(0,0,0,.55);transition:opacity .22s,transform .3s;animation:coverIn .35s both}
+.detail-stage .text-cover{width:100%;height:100%;min-height:inherit;border-radius:11px;box-shadow:0 24px 50px rgba(0,0,0,.42);animation:coverIn .35s both}
 @keyframes coverIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 .cover-tabs{display:flex;gap:4px;padding:4px;border-radius:10px;background:rgba(9,18,31,.9);border:1px solid var(--line);margin-top:12px}
 .cover-tabs button{flex:1;height:29px;border-radius:7px;font-size:11.5px;font-weight:700;color:var(--muted);transition:all .2s;white-space:nowrap}
@@ -695,9 +714,40 @@ function showBootError(){
 function lineCounts(topics){
   const c={}; topics.forEach(t=>{ c[t.line]=(c[t.line]||0)+1; }); return c;
 }
-function coverSrc(t, idx){ const arr=(t.covers && t.covers['3x4'])||[]; return arr[idx]||arr[0]||''; }
+function coverSet(t, ratio){ return (t && t.covers && t.covers[ratio]) || []; }
+function coverSrc(t, ratioOrIdx, maybeIdx){
+  const ratio = typeof ratioOrIdx==='string' ? ratioOrIdx : '3x4';
+  const idx = typeof ratioOrIdx==='string' ? (maybeIdx||0) : (ratioOrIdx||0);
+  const arr=coverSet(t, ratio);
+  return arr[idx]||arr[0]||'';
+}
+function coverTotal(t){ return ['3x4','9x16','16x9'].reduce((n,r)=>n+coverSet(t,r).length,0); }
+function coverChip(t){ const n=coverTotal(t); return n ? `${n} 张封面` : '封面文案已备'; }
+function coverCopy(t){ return esc((t.cover_copies&&t.cover_copies[0]) || t.title || '').replace(/\n/g,'<br>'); }
+function textCoverHtml(t, ratio='3x4'){
+  const lc=LINE_COLORS[t.line]||'#f2c879';
+  return `<div class="text-cover ${ratio==='16x9'?'wide':''}" style="--lc:${lc}">
+    <div class="tc-watermark" aria-hidden="true">${esc(t.no||'')}</div>
+    <div class="tc-kicker">${esc(t.line||'凌哥创作编辑部')} · ${esc(t.no||'')}</div>
+    <div class="tc-title">${coverCopy(t)}</div>
+    <div class="tc-sub">${esc((t.subtitles&&t.subtitles[0])||t.core_thesis||'')}</div>
+    <div class="tc-mark">凌哥创作编辑部 · 封面文案预览</div>
+  </div>`;
+}
+function coverVisual(t, ratio='3x4', idx=0){
+  const src=coverSrc(t,ratio,idx);
+  const alt=`${String(t.title||'').replace(/"/g,'')} 封面`;
+  return src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : textCoverHtml(t,ratio);
+}
 function fmtDateDot(d){ const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/); return m?(m[1]+'.'+m[2]+'.'+m[3]):esc(d); }
 function editionNum(p){ const m=String(p.edition||'').match(/\d+/); return m?pad2(m[0]):'01'; }
+function recentEditions(list, keep=3){
+  return (Array.isArray(list)?list:[])
+    .filter(e=>e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.date||'')))
+    .slice()
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+    .slice(0,keep);
+}
 function isDeepening(t){ return !!(t && t.prior_link && !/^全新/.test(String(t.prior_link).trim())); }
 function priorText(t){ return isDeepening(t)?t.prior_link:'全新命题，不复用旧作结论。'; }
 
@@ -713,11 +763,17 @@ function mount(payload){
   const sum=payload.summary||{};
   const lc=lineCounts(state.topics);
   const lines=['人生','产业','历史','成长','思考'].filter(l=>lc[l]);
+  const coverFiles=state.topics.reduce((n,t)=>n+coverTotal(t),0);
+  const coveredTopics=state.topics.filter(t=>coverTotal(t)>0).length;
+  const coverStat=Number.isFinite(Number(sum.covers)) ? Number(sum.covers) : coverFiles;
+  const coverPolicyText=sum.cover_policy || (coveredTopics===state.topics.length
+    ? `${coveredTopics} 题均有封面成图`
+    : `${coveredTopics} 题精选成图，其余备封面文案`);
   const lineChips=[`<button class="line-chip" data-line-filter="全部" style="--dot:#f2c879"><i></i>全部 <b>${state.topics.length}</b></button>`].concat(lines.map(l=>`<button class="line-chip" data-line-filter="${esc(l)}" style="--dot:${LINE_COLORS[l]}"><i></i>${esc(l)} <b>${lc[l]}</b></button>`)).join('');
   const tMain=state.topics[0];
   const tLeft=state.topics[3]||state.topics[1]||tMain;
   const tRight=state.topics[state.topics.length-1]||state.topics[2]||tMain;
-  const stackHtml=`<button class="stack-card left" data-hero-topic="${esc(tLeft.id)}" aria-label="打开选题：${esc(tLeft.title)}"><img src="${esc(coverSrc(tLeft,0))}" alt="${esc(tLeft.title)} 封面"></button><button class="stack-card main" data-hero-topic="${esc(tMain.id)}" aria-label="打开选题：${esc(tMain.title)}"><img src="${esc(coverSrc(tMain,0))}" alt="${esc(tMain.title)} 封面"></button><button class="stack-card right" data-hero-topic="${esc(tRight.id)}" aria-label="打开选题：${esc(tRight.title)}"><img src="${esc(coverSrc(tRight,0))}" alt="${esc(tRight.title)} 封面"></button>`;
+  const stackHtml=`<button class="stack-card left" data-hero-topic="${esc(tLeft.id)}" aria-label="打开选题：${esc(tLeft.title)}">${coverVisual(tLeft,'3x4',0)}</button><button class="stack-card main" data-hero-topic="${esc(tMain.id)}" aria-label="打开选题：${esc(tMain.title)}">${coverVisual(tMain,'3x4',0)}</button><button class="stack-card right" data-hero-topic="${esc(tRight.id)}" aria-label="打开选题：${esc(tRight.title)}">${coverVisual(tRight,'3x4',0)}</button>`;
   const p=payload;
   const dm=String(p.date||'').match(/(\d{4})-(\d{2})-(\d{2})/);
   const shortDate=dm?(dm[2]+'.'+dm[3]):fmtDateDot(p.date);
@@ -743,7 +799,7 @@ function mount(payload){
         <div class="hero-meta">
           <div><b data-count="${sum.candidates||36}">${sum.candidates||36}</b><span>个独立候选</span></div><i class="sep"></i>
           <div><b data-count="${sum.final||state.topics.length}">${sum.final||state.topics.length}</b><span>个入选选题</span></div><i class="sep"></i>
-          <div><b data-count="${sum.covers||45}">${sum.covers||45}</b><span>张封面成图</span></div><i class="sep"></i>
+          <div><b data-count="${coverStat}">${coverStat}</b><span>张封面成图</span></div><i class="sep"></i>
           <div><b data-count="${sum.roles||12}">${sum.roles||12}</b><span>个岗位协作</span></div>
         </div>
       </div>
@@ -762,14 +818,14 @@ function mount(payload){
         <div class="pipe-step" style="--i:1"><div class="pix">02 · SHORTLIST</div><div class="pv">${sum.shortlisted||20}<em>条</em></div><div class="pl">合并同内核候选<br>保留五线最强</div></div>
         <div class="pipe-step" style="--i:2"><div class="pix">03 · EDIT</div><div class="pv">${sum.final||state.topics.length}<em>题</em></div><div class="pl">总编定稿<br>《选择的代价》系列</div></div>
         <div class="pipe-step" style="--i:3"><div class="pix">04 · RED TEAM</div><div class="pv">${sum.redteam_replaced??1}<em>换题</em> · ${sum.redteam_modified??8}<em>收窄</em></div><div class="pl">红队找反例、查逻辑<br>终审 ${sum.qc_adjusted??4} 处微调回改</div></div>
-        <div class="pipe-step" style="--i:4"><div class="pix">05 · PACKAGE</div><div class="pv">${sum.covers||45}<em>张封面</em></div><div class="pl">9 套制作包 · 4 档口播<br>4 镜分镜 · 三平台简介</div></div>
+        <div class="pipe-step" style="--i:4"><div class="pix">05 · PACKAGE</div><div class="pv">${coverStat}<em>张封面</em></div><div class="pl">9 套制作包 · 4 档口播<br>${esc(coverPolicyText)}</div></div>
       </div></div>
     </section>
 
     <section id="slate" aria-labelledby="slateTitle">
       <div class="section-head">
-        <div><span class="kicker">今日选题 · Today’s Slate</span><h2 class="section-title" id="slateTitle">选一个，<em>直接进制作</em></h2><p class="section-desc">每张封面都已经是成图。点开可看思想骨架、四档口播、标题、SEO、分镜与红队审查。</p></div>
-        <div class="section-side">默认展示 6 个，可换一批或展开全部 9 个。<br>每个选题：5 张封面 · 4 档口播 · 5 个主标题。</div>
+        <div><span class="kicker">今日选题 · Today’s Slate</span><h2 class="section-title" id="slateTitle">选一个，<em>直接进制作</em></h2><p class="section-desc">优先题直接看成图，其余题提供可排版的封面文案与视觉意象；点开可看思想骨架、四档口播、标题、SEO、分镜与红队审查。</p></div>
+        <div class="section-side">默认展示 6 个，可换一批或展开全部 9 个。<br>${esc(coverPolicyText)}；每题 4 档口播 · 5 个主标题。</div>
       </div>
       <div class="toolbar">
         <div class="chips" id="filterChips"></div>
@@ -922,7 +978,7 @@ function updateToolbarControls(){
 }
 function switchCardVariant(id, idx){
   const t=state.topics.find(x=>x.id===id); if(!t) return;
-  const arr=t.covers['3x4']||[]; if(!arr.length) return;
+  const arr=coverSet(t,'3x4'); if(!arr.length) return;
   idx=Math.max(0,Math.min(idx,arr.length-1));
   state.cardVariant[id]=idx;
   const card=$('.topic-card[data-topic="'+CSS.escape(id)+'"]'); if(!card) return;
@@ -943,13 +999,11 @@ function renderTopics(animate){
   const html=visible.map((t,i)=>{
     const lc=LINE_COLORS[t.line]||'#f2c879';
     const vIdx=state.cardVariant[t.id]||0;
-    const covers=(t.covers&&t.covers['3x4'])||[];
-    const img=covers[vIdx]||covers[0]||'';
+    const covers=coverSet(t,'3x4');
     const ad=!!state.adopted[t.id];
-    const alt=(t.cover_copies&&t.cover_copies[vIdx]?t.cover_copies[vIdx].replace(/\n/g,' '):t.title)+' 封面';
     return `<article class="topic-card" data-topic="${esc(t.id)}" style="--i:${i};--lc:${lc}" tabindex="0" role="button" aria-label="打开制作包：${esc(t.title)}">
       <div class="topic-cover">
-        <img src="${esc(img)}" alt="${esc(alt)}" loading="lazy">
+        ${coverVisual(t,'3x4',vIdx)}
         <div class="cover-shade"></div>
         <div class="topic-top">
           <span class="line-pill"><i></i>${esc(t.no)} · ${esc(t.line)}</span>
@@ -963,7 +1017,7 @@ function renderTopics(animate){
       <div class="topic-body">
         <h3>${esc(t.title)}</h3>
         <p>${esc(t.core_thesis)}</p>
-        <div class="topic-meta"><span>4 镜分镜</span><span>4 档口播</span><span>5 张封面</span><span class="go">查看制作包 →</span></div>
+        <div class="topic-meta"><span>4 镜分镜</span><span>4 档口播</span><span>${esc(coverChip(t))}</span><span class="go">查看制作包 →</span></div>
       </div>
     </article>`;
   }).join('');
@@ -1050,14 +1104,18 @@ function renderRoles(){
 async function toggleEditionMenu(){
   const menu=$('#editionMenu'); if(!menu) return;
   if(!menu.hidden){ menu.hidden=true; const b=$('#editionBtn'); if(b) b.setAttribute('aria-expanded','false'); return; }
-  let editions=state.index && state.index.editions;
-  if(!editions){
+  let editions=recentEditions(state.index && state.index.editions, 3);
+  if(!editions.length){
     try{
       const r=await fetch(DATA_BASE+'/index.json?t='+Date.now(), {cache:'no-store'});
       if(r.ok) state.index=await r.json();
     }catch(e){}
-    editions=(state.index&&state.index.editions)||[{date:state.payload.date, edition:state.payload.edition, series:state.payload.series&&state.payload.series.title, topics:state.payload.topics.length}];
+    editions=recentEditions(state.index && state.index.editions, 3);
   }
+  if(!editions.some(e=>e.date===state.payload.date)){
+    editions.unshift({date:state.payload.date, edition:state.payload.edition, series:state.payload.series&&state.payload.series.title, topics:state.payload.topics.length});
+  }
+  editions=editions.slice(0,3);
   menu.innerHTML=editions.map(e=>`<button data-edition="${esc(e.date)}" class="${e.date===state.payload.date?'active':''}"><span>${esc(e.edition||'')} · ${esc(e.series||'')}<br><small>${fmtDateDot(e.date)} · ${e.topics||9} 个选题</small></span><small>${e.date===state.payload.date?'当前':'查看'}</small></button>`).join('') || '<button disabled>暂无往期</button>';
   menu.hidden=false; const b=$('#editionBtn'); if(b) b.setAttribute('aria-expanded','true');
 }
@@ -1115,7 +1173,7 @@ function renderModal(){
         <h2 id="detailTitle">${esc(t.title)}</h2>
         <p class="detail-thesis">${esc(t.core_thesis)}</p>
         <div class="detail-quick">
-          <span class="qchip">4 镜分镜</span><span class="qchip">4 档口播</span><span class="qchip">5 张封面</span><span class="qchip">5 个主标题</span><span class="qchip cyan">红队已审</span>${QC_REVISED.includes(t.id)?'<span class="qchip gold">终审修订版</span>':''}
+          <span class="qchip">4 镜分镜</span><span class="qchip">4 档口播</span><span class="qchip">${esc(coverChip(t))}</span><span class="qchip">5 个主标题</span><span class="qchip cyan">红队已审</span>${QC_REVISED.includes(t.id)?'<span class="qchip gold">终审修订版</span>':''}
         </div>
         <div class="detail-tabs" id="detailTabs" role="tablist" aria-label="制作包栏目"></div>
         <div class="detail-body" id="detailBody"></div>
@@ -1135,26 +1193,42 @@ function coverVariantLabel(tab, idx){
 }
 function renderCoverArea(){
   const t=currentTopic(), col=$('#visualCol'); if(!t||!col) return;
-  const tab=state.coverTab; const set=(t.covers&&t.covers[tab])||[];
-  const list=set.length?set:((t.covers&&t.covers['3x4'])||[]);
-  state.coverIdx=Math.max(0,Math.min(state.coverIdx,list.length-1));
+  const ratioName={ '3x4':'3:4 竖版', '9x16':'9:16 全屏', '16x9':'16:9 横版' };
+  const available=['3x4','9x16','16x9'].filter(r=>coverSet(t,r).length);
+  const ratios=available.length ? available : ['3x4','16x9'];
+  const tab=ratios.includes(state.coverTab) ? state.coverTab : ratios[0];
+  state.coverTab=tab;
+  const list=coverSet(t,tab);
+  state.coverIdx=Math.max(0,Math.min(state.coverIdx,Math.max(list.length-1,0)));
   const src=list[state.coverIdx]||'';
   const lc=LINE_COLORS[t.line]||'#f2c879';
+  const n3=coverSet(t,'3x4').length, n9=coverSet(t,'9x16').length, n16=coverSet(t,'16x9').length;
+  const total=n3+n9+n16;
+  const platform=tab==='3x4'?'抖音 / 视频号主封面':tab==='9x16'?'竖屏全屏 / Story':'YouTube / 横版头图';
+  const infoTitle=src ? coverVariantLabel(tab,state.coverIdx) : `${ratioName[tab]}文案预览`;
+  const infoSub=src ? platform : '本题未生成图片；封面文案、副标题与视觉意象已就绪';
+  const tabs=ratios.map(r=>{
+    const n=coverSet(t,r).length;
+    return `<button class="${tab===r?'active':''}" data-cover-tab="${r}">${ratioName[r]}${n?` · ${n}`:''}</button>`;
+  }).join('');
+  const thumbs=list.length>1 ? `<div class="cover-thumbs ${tab==='16x9'?'wide':''}">${list.map((u,i)=>`<button class="cover-thumb ${i===state.coverIdx?'active':''}" data-cover-idx="${i}" aria-label="${esc(coverVariantLabel(tab,i))}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>` : '';
+  const actions=src ? `
+      ${list.length>1?'<button class="mini-btn accent" data-act="redesign">换一款设计</button>':''}
+      <a class="mini-btn" href="${esc(src)}" download="${esc(t.id+'-'+(src.split('/').pop()||'cover.jpg'))}">下载这张封面</a>`
+    : `<button class="mini-btn accent copy-btn" data-copy="${esc(t.cover_copies?.[0]||t.title)}" data-copy-label="已复制封面文案">复制封面文案</button>`;
+  const spec=total
+    ? `本期成图：3:4 ${n3} 张${n9?`、9:16 ${n9} 张`:''}、16:9 ${n16} 张。底图由 Seedream 无字生成，版式由程序化排版完成，无 AI 水印。`
+    : `按每日精选策略，本题不调用图片模型。可先使用左侧文案与“红队与来源”中的视觉意象，后续单独生成 3:4 / 16:9 成图。`;
   col.style.setProperty('--stage-glow',rgba(lc,.14));
   col.innerHTML=`
-    <div class="detail-stage"><img src="${esc(src)}" alt="${esc(t.title)} · ${esc(coverVariantLabel(tab,state.coverIdx))}"></div>
-    <div class="cover-tabs" role="tablist" aria-label="封面尺寸">
-      <button class="${tab==='3x4'?'active':''}" data-cover-tab="3x4">3:4 · 3 款</button>
-      <button class="${tab==='9x16'?'active':''}" data-cover-tab="9x16">9:16</button>
-      <button class="${tab==='16x9'?'active':''}" data-cover-tab="16x9">16:9</button>
-    </div>
-    <div class="cover-thumbs ${tab==='16x9'?'wide':''}">${list.map((u,i)=>`<button class="cover-thumb ${i===state.coverIdx?'active':''}" data-cover-idx="${i}" aria-label="${esc(coverVariantLabel(tab,i))}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>
-    <div class="cover-info"><b>${esc(coverVariantLabel(tab,state.coverIdx))}</b><span>${tab==='3x4'?'抖音 / 视频号主封面':tab==='9x16'?'竖屏全屏 / Story':'YouTube / 横版头图'}</span></div>
-    <div class="cover-actions">
-      <button class="mini-btn accent" data-act="redesign">换一款设计</button>
-      <a class="mini-btn" href="${esc(src)}" download="${esc(t.id+'-'+(src.split('/').pop()||'cover.jpg'))}">下载这张封面</a>
-    </div>
-    <p class="cover-spec">底图由 Seedream 5.0 Flash 无字生成，版式由程序化排版完成；每题 3 款 3:4 构图，A 款另出 9:16 与 16:9。均无 AI 水印。</p>`;
+    <div class="detail-stage">${src
+      ? `<img src="${esc(src)}" alt="${esc(t.title)} · ${esc(coverVariantLabel(tab,state.coverIdx))}">`
+      : textCoverHtml(t,tab)}</div>
+    <div class="cover-tabs" role="tablist" aria-label="封面尺寸">${tabs}</div>
+    ${thumbs}
+    <div class="cover-info"><b>${esc(infoTitle)}</b><span>${esc(infoSub)}</span></div>
+    <div class="cover-actions">${actions}</div>
+    <p class="cover-spec">${esc(spec)}</p>`;
 }
 function renderDetailTabs(){
   const t=currentTopic(); const root=$('#detailTabs'); if(!t||!root) return;
@@ -1514,7 +1588,7 @@ function exportDesk(){
   const out={
     exported_at: new Date().toISOString(),
     edition: state.payload.edition, date: state.payload.date,
-    items: entries.map(en=>({id:en.id, line:en.topic.line, title:en.topic.title, status:en.status, adopted_at:new Date(en.at).toISOString(), oral_60:en.topic.oral['60'], covers_3x4:en.topic.covers['3x4']}))
+    items: entries.map(en=>({id:en.id, line:en.topic.line, title:en.topic.title, status:en.status, adopted_at:new Date(en.at).toISOString(), oral_60:en.topic.oral['60'], covers_3x4:coverSet(en.topic,'3x4')}))
   };
   try{
     const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});

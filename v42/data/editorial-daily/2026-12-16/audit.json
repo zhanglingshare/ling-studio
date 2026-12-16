@@ -1207,5 +1207,17 @@
       "doubao-seed-2-0-mini": 500000
     }
   },
-  "total_text_tokens": 69795
+  "total_text_tokens": 69795,
+  "post_release_adjustments": [
+    {
+      "at": "2026-12-16T19:34:35+08:00",
+      "change": "04页封面展示口径改为每日Top3的3:4与16:9各1张；非Top3仅展示文案；历史45张文件保留。",
+      "published_covers": 6,
+      "cover_topics": [
+        "glm-4",
+        "glm-1",
+        "glm-6"
+      ]
+    }
+  ]
 }

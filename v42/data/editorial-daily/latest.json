@@ -19,7 +19,7 @@
     "shortlisted": 20,
     "final": 9,
     "roles": 12,
-    "covers": 45,
+    "covers": 6,
     "text_calls": 22,
     "image_calls": 9,
     "total_tokens": 69795,
@@ -28,7 +28,21 @@
     "redteam_modified": 8,
     "qc_adjusted": 4,
     "mode": "arkcli-plan",
-    "cash_cost": 0
+    "cash_cost": 0,
+    "cover_files": 6,
+    "cover_published_files": 6,
+    "cover_base_images": 9,
+    "cover_topics": [
+      "glm-4",
+      "glm-1",
+      "glm-6"
+    ],
+    "cover_policy": "每天仅展示优先拍摄 Top3 的 3:4 与 16:9 封面各 1 张，共 6 张；其余选题保留封面文案。",
+    "retention_days": 3,
+    "cover_note": "第01期早先批量生成的45张图片仍保留在Git日期档案中，但04页按新口径只展示精选6张。",
+    "published_covers": 6,
+    "published_base_images": 3,
+    "historical_generated_covers": 45
   },
   "quota": {
     "fetched_at": "2026-12-16T17:50:00+08:00",
@@ -127,8 +141,8 @@
     {
       "step": "06",
       "name": "表达与视觉",
-      "detail": "标题/口播/SEO/分镜/配音提示/封面排版",
-      "count": "9 套制作包",
+      "detail": "标题/口播/SEO/分镜/配音提示；Top3 精选 3:4 与 16:9",
+      "count": "9 套制作包 · 6 张精选封面",
       "models": "deepseek-v4.1-flash · glm-5.4 · doubao-seed-2.0-mini · Seedream 5.0 Flash"
     },
     {
@@ -201,7 +215,7 @@
       "name": "封面设计师",
       "duty": "底图、构图、色彩、平台适配",
       "models": "doubao-seedream-5.0-flash + Pillow",
-      "output": "9 张底图 → 45 张成图"
+      "output": "Top3 的 3:4/16:9 各 3 张，共 6 张"
     },
     {
       "no": "10",
@@ -350,13 +364,9 @@
       "voice_direction": "开场像聊天般提出疑问，'还能不能调'重读；中段语速平稳，'随时能逃'后停顿半秒，结尾提问放慢、语气上扬",
       "covers": {
         "3x4": [
-          "data/editorial-daily/2026-12-16/covers/glm-1/cover-a-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-1/cover-b-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-1/cover-c-3x4.jpg"
+          "data/editorial-daily/2026-12-16/covers/glm-1/cover-a-3x4.jpg"
         ],
-        "9x16": [
-          "data/editorial-daily/2026-12-16/covers/glm-1/cover-a-9x16.jpg"
-        ],
+        "9x16": [],
         "16x9": [
           "data/editorial-daily/2026-12-16/covers/glm-1/cover-a-16x9.jpg"
         ]
@@ -379,7 +389,10 @@
         "cover_image": "doubao-seedream-5.0-flash",
         "cover_layout": "Pillow 程序化排版",
         "quality_review": "deepseek-v4.1-flash"
-      }
+      },
+      "cover_rank": 2,
+      "cover_select_reason": "按机制解释力、可模拟性与主线多样性选出的优先拍摄题",
+      "cover_selection": "daily-top3-published"
     },
     {
       "id": "deepseek-10",
@@ -491,17 +504,9 @@
       "animation": "Canvas粒子系统模拟任务牌飞入吸附齿轮；齿轮转速用角速度变量随缠绕数递减，脱落时任务牌插值变形为方块队列，边界线描边生长动画",
       "voice_direction": "前段语气略无奈带共鸣，'越走不开'放慢；中段'不可替代'轻微上扬含反问感；结尾'别被用住'干脆有力，收尾利落",
       "covers": {
-        "3x4": [
-          "data/editorial-daily/2026-12-16/covers/deepseek-10/cover-a-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/deepseek-10/cover-b-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/deepseek-10/cover-c-3x4.jpg"
-        ],
-        "9x16": [
-          "data/editorial-daily/2026-12-16/covers/deepseek-10/cover-a-9x16.jpg"
-        ],
-        "16x9": [
-          "data/editorial-daily/2026-12-16/covers/deepseek-10/cover-a-16x9.jpg"
-        ]
+        "3x4": [],
+        "9x16": [],
+        "16x9": []
       },
       "red_team": {
         "challenge": "与01期内核重复的“留后路”题已被换掉；本题补位，重点检查“有用”是否被说成原罪。",
@@ -521,7 +526,8 @@
         "cover_image": "doubao-seedream-5.0-flash",
         "cover_layout": "Pillow 程序化排版",
         "quality_review": "deepseek-v4.1-flash"
-      }
+      },
+      "cover_selection": "copy-only-until-selected"
     },
     {
       "id": "glm-4",
@@ -634,13 +640,9 @@
       "voice_direction": "开场疑问语气带反差感，'不都一样'重读；中段列举'设备、人才、流程'逐词清晰有节奏；结尾'真门槛'一字一顿收束",
       "covers": {
         "3x4": [
-          "data/editorial-daily/2026-12-16/covers/glm-4/cover-a-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-4/cover-b-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-4/cover-c-3x4.jpg"
+          "data/editorial-daily/2026-12-16/covers/glm-4/cover-a-3x4.jpg"
         ],
-        "9x16": [
-          "data/editorial-daily/2026-12-16/covers/glm-4/cover-a-9x16.jpg"
-        ],
+        "9x16": [],
         "16x9": [
           "data/editorial-daily/2026-12-16/covers/glm-4/cover-a-16x9.jpg"
         ]
@@ -663,7 +665,10 @@
         "cover_image": "doubao-seedream-5.0-flash",
         "cover_layout": "Pillow 程序化排版",
         "quality_review": "deepseek-v4.1-flash"
-      }
+      },
+      "cover_rank": 1,
+      "cover_select_reason": "按机制解释力、可模拟性与主线多样性选出的优先拍摄题",
+      "cover_selection": "daily-top3-published"
     },
     {
       "id": "glm-5",
@@ -775,17 +780,9 @@
       "animation": "用Canvas画下行阶梯与标签下落，方块压扁用缓动scaleY递减；客户剪影沿贝塞尔曲线飘散淡出，循环箭头用stroke-dashoffset滚动；结尾平台用弹性缓动升起，三账目条依次点亮。",
       "voice_direction": "开场平实提醒，'先停一下'前明显停顿；'慢性失血'放慢加重；结尾'成本、研发、人才'三词逐个清晰有力，收尾语气坚定不煽情。",
       "covers": {
-        "3x4": [
-          "data/editorial-daily/2026-12-16/covers/glm-5/cover-a-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-5/cover-b-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-5/cover-c-3x4.jpg"
-        ],
-        "9x16": [
-          "data/editorial-daily/2026-12-16/covers/glm-5/cover-a-9x16.jpg"
-        ],
-        "16x9": [
-          "data/editorial-daily/2026-12-16/covers/glm-5/cover-a-16x9.jpg"
-        ]
+        "3x4": [],
+        "9x16": [],
+        "16x9": []
       },
       "red_team": {
         "challenge": "降价是成熟行业正常的竞争手段，丰田、小米都靠性价比崛起，衰退主因往往是需求变化而非降价。",
@@ -805,7 +802,8 @@
         "cover_image": "doubao-seedream-5.0-flash",
         "cover_layout": "Pillow 程序化排版",
         "quality_review": "deepseek-v4.1-flash"
-      }
+      },
+      "cover_selection": "copy-only-until-selected"
     },
     {
       "id": "glm-6",
@@ -918,13 +916,9 @@
       "voice_direction": "开头带一点讲故事的悬念感；'不是车不行'重读转折；四个配套词逐个清晰报出、节奏均匀；结尾两句格言式总结放慢，'先看配套'落字有力。",
       "covers": {
         "3x4": [
-          "data/editorial-daily/2026-12-16/covers/glm-6/cover-a-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-6/cover-b-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-6/cover-c-3x4.jpg"
+          "data/editorial-daily/2026-12-16/covers/glm-6/cover-a-3x4.jpg"
         ],
-        "9x16": [
-          "data/editorial-daily/2026-12-16/covers/glm-6/cover-a-9x16.jpg"
-        ],
+        "9x16": [],
         "16x9": [
           "data/editorial-daily/2026-12-16/covers/glm-6/cover-a-16x9.jpg"
         ]
@@ -947,7 +941,10 @@
         "cover_image": "doubao-seedream-5.0-flash",
         "cover_layout": "Pillow 程序化排版",
         "quality_review": "deepseek-v4.1-flash"
-      }
+      },
+      "cover_rank": 3,
+      "cover_select_reason": "按机制解释力、可模拟性与主线多样性选出的优先拍摄题",
+      "cover_selection": "daily-top3-published"
     },
     {
       "id": "glm-8",
@@ -1059,17 +1056,9 @@
       "animation": "曲线用Canvas路径实时绘制，分叉用两条插值路径对比；小指标点用弹性scale高亮；越线后线段颜色插值变红并alpha闪烁；结尾三条标准图标依次淡入，校准动作用缓动将曲线控制点拉回。",
       "voice_direction": "开头安抚语气，'先别急着否定自己'温和放缓；'两个特征'报数清晰；转折句'那就不是过渡期'加重加慢；结尾'找人校准'踏实肯定，不带说教感。",
       "covers": {
-        "3x4": [
-          "data/editorial-daily/2026-12-16/covers/glm-8/cover-a-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-8/cover-b-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-8/cover-c-3x4.jpg"
-        ],
-        "9x16": [
-          "data/editorial-daily/2026-12-16/covers/glm-8/cover-a-9x16.jpg"
-        ],
-        "16x9": [
-          "data/editorial-daily/2026-12-16/covers/glm-8/cover-a-16x9.jpg"
-        ]
+        "3x4": [],
+        "9x16": [],
+        "16x9": []
       },
       "red_team": {
         "challenge": "'退步其实是进步'无法证伪：任何退步都可被解释为'过渡期'，这为拒绝纠错提供了借口。",
@@ -1089,7 +1078,8 @@
         "cover_image": "doubao-seedream-5.0-flash",
         "cover_layout": "Pillow 程序化排版",
         "quality_review": "deepseek-v4.1-flash"
-      }
+      },
+      "cover_selection": "copy-only-until-selected"
     },
     {
       "id": "glm-10",
@@ -1201,17 +1191,9 @@
       "animation": "用Canvas绘制双齿轮SVG：左齿轮匀速空转并叠加渐隐重复计数，右齿轮每次经过校正杆时半径参数+2、齿数递增，错误帧触发红色描边闪烁，最终以半径差直观呈现成长对比。",
       "voice_direction": "开头用疑问上扬，'不负责帮你找错'放慢加重；中段平稳叙述像聊天；'错误信号''真实反馈'两处逐字重读并稍停，结尾一句放慢收住，语气笃定不教条。",
       "covers": {
-        "3x4": [
-          "data/editorial-daily/2026-12-16/covers/glm-10/cover-a-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-10/cover-b-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-10/cover-c-3x4.jpg"
-        ],
-        "9x16": [
-          "data/editorial-daily/2026-12-16/covers/glm-10/cover-a-9x16.jpg"
-        ],
-        "16x9": [
-          "data/editorial-daily/2026-12-16/covers/glm-10/cover-a-16x9.jpg"
-        ]
+        "3x4": [],
+        "9x16": [],
+        "16x9": []
       },
       "red_team": {
         "challenge": "'刻意练习'理论已普及多年，观点接近常识，'复盘优于重复'很难制造认知刷新。",
@@ -1231,7 +1213,8 @@
         "cover_image": "doubao-seedream-5.0-flash",
         "cover_layout": "Pillow 程序化排版",
         "quality_review": "deepseek-v4.1-flash"
-      }
+      },
+      "cover_selection": "copy-only-until-selected"
     },
     {
       "id": "glm-11",
@@ -1343,17 +1326,9 @@
       "animation": "用SVG实现草稿纸堆叠与决策窗口倒计时条：每新增不确定项时纸张抖动落下、窗口条按比例缩短；标尺指针用缓动函数摆动，分岔路径用stroke-dashoffset动画让小车沿路径行驶并点亮沿途信息节点。",
       "voice_direction": "开头语气带共鸣感像替观众说出困扰，'该想多久'重读；'能不能回头'一字一顿并停顿半拍；结尾略加快语速带一点提醒的力度，不指责。",
       "covers": {
-        "3x4": [
-          "data/editorial-daily/2026-12-16/covers/glm-11/cover-a-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-11/cover-b-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-11/cover-c-3x4.jpg"
-        ],
-        "9x16": [
-          "data/editorial-daily/2026-12-16/covers/glm-11/cover-a-9x16.jpg"
-        ],
-        "16x9": [
-          "data/editorial-daily/2026-12-16/covers/glm-11/cover-a-16x9.jpg"
-        ]
+        "3x4": [],
+        "9x16": [],
+        "16x9": []
       },
       "red_team": {
         "challenge": "'想1周就决定更不后悔'缺乏依据，重大决策审慎期长的人后悔率未必更高，可能正好相反。",
@@ -1373,7 +1348,8 @@
         "cover_image": "doubao-seedream-5.0-flash",
         "cover_layout": "Pillow 程序化排版",
         "quality_review": "deepseek-v4.1-flash"
-      }
+      },
+      "cover_selection": "copy-only-until-selected"
     },
     {
       "id": "glm-12",
@@ -1485,17 +1461,9 @@
       "animation": "用Canvas绘制公式节点链：节点间连线用流动光点表现'复杂感'，自洽时节点同步脉冲绿光；验证按钮用低饱和灰持续待机，结尾被点击时触发证据粒子沿链逐节点校验并由灰转亮。",
       "voice_direction": "开头语速稍快带悬念，'能听懂复杂逻辑'轻读；'把复杂当成高深'处加重带一点反讽；'自洽不等于事实成立'放慢逐字说清；结尾真诚提醒，'先找证据'重读后收住。",
       "covers": {
-        "3x4": [
-          "data/editorial-daily/2026-12-16/covers/glm-12/cover-a-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-12/cover-b-3x4.jpg",
-          "data/editorial-daily/2026-12-16/covers/glm-12/cover-c-3x4.jpg"
-        ],
-        "9x16": [
-          "data/editorial-daily/2026-12-16/covers/glm-12/cover-a-9x16.jpg"
-        ],
-        "16x9": [
-          "data/editorial-daily/2026-12-16/covers/glm-12/cover-a-16x9.jpg"
-        ]
+        "3x4": [],
+        "9x16": [],
+        "16x9": []
       },
       "red_team": {
         "challenge": "该说法主要来自轶事和选择性报道，聪明人整体受骗率是否更高缺乏证据，可能相反。",
@@ -1515,7 +1483,9 @@
         "cover_image": "doubao-seedream-5.0-flash",
         "cover_layout": "Pillow 程序化排版",
         "quality_review": "deepseek-v4.1-flash"
-      }
+      },
+      "cover_selection": "copy-only-until-selected"
     }
-  ]
+  ],
+  "updated_at": "2026-12-16T19:34:35+08:00"
 }

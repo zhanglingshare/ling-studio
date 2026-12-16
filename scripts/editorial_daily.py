@@ -9,7 +9,7 @@
   4. 9 题表达包（标题/口播四档/SEO/简介/标签）
   5. 3 批配音导演校准口播，3 批视觉导演出 4 镜分镜与动画建议
   6. 质量审查员终审，按 QC 的原句替换回改
-  7. Seedream 生成 9 张无字 3:4 底图，Pillow 排版成 45 张成图
+  7. 仅给优先拍摄的 Top3 选题各生成 3:4 与 16:9 封面各 1 张（共 6 张）；其余保留文案
   8. 写入 v42/data/editorial-daily/（latest.json / latest.js / 日期档案 / 审计）
 
 调用优先级（用户铁律）：
@@ -68,7 +68,7 @@ ROLES_TEMPLATE = [
     ("06", "标题专家", "主标题、副标题、系列命名", "deepseek-v4.1-flash", "每题 5 角度主标题 + 3 副标题"),
     ("07", "SEO 专家", "搜索词、简介、话题标签", "deepseek-v4.1-flash", "抖音/视频号/YouTube 三套简介"),
     ("08", "视觉导演", "分镜、动画、图形、场景选择", "glm-5.4", "每题 4 镜分镜 + 程序动画建议"),
-    ("09", "封面设计师", "底图、构图、色彩、平台适配", "Seedream 5.0 Flash + Pillow", "9 张底图 → 45 张成图"),
+    ("09", "封面设计师", "底图、构图、色彩、平台适配", "Seedream 5.0 Flash + Pillow", "Top3 的 3:4/16:9 共 6 张"),
     ("10", "视频制作师", "场景素材与程序动画，不滥用图生视频", "程序动画优先（SVG/Canvas）", "9 套可执行动效方案"),
     ("11", "配音导演", "普通话口播、情绪、节奏与停顿", "doubao-seed-2.0-mini", "30/60/90/深度口播校准 + 配音提示"),
     ("12", "质量审查员", "事实、逻辑、画面与话术一致性", "deepseek-v4.1-flash", "9 题终审"),
@@ -1182,6 +1182,58 @@ __PAYLOAD__""".replace("__PAYLOAD__", payload)
         return "pillow-fallback"
 
 
+COVER_SIGNAL_WORDS = (
+    "标准", "成本", "机制", "选择", "路径", "锁定", "普及", "竞争", "反馈", "迁移",
+    "可逆", "承诺", "调整", "网络", "规模", "激励", "概率", "阈值", "因果", "结构",
+    "组织", "系统", "产业", "配套", "切换", "收益", "风险", "博弈", "协同", "演化",
+)
+
+
+def select_cover_topics(topics, limit=3):
+    """选出最适合优先拍摄并生成封面的 3 题；可用 EDITORIAL_COVER_IDS 手动锁定。"""
+    forced = [x.strip() for x in os.environ.get("EDITORIAL_COVER_IDS", "").split(",") if x.strip()]
+    by_id = {t["id"]: t for t in topics}
+    if forced:
+        chosen = [by_id[x] for x in forced if x in by_id][:limit]
+        if len(chosen) == limit:
+            for i, t in enumerate(chosen, 1):
+                t["cover_rank"] = i
+                t["cover_select_reason"] = "出刊前手动锁定的优先拍摄选题"
+            return chosen
+
+    def score(t):
+        text = " ".join([
+            str(t.get("title", "")), str(t.get("core_thesis", "")),
+            " ".join(t.get("mechanism_steps") or []), str(t.get("counterexample", "")),
+            str(t.get("visual_motif", "")),
+        ])
+        val = sum(3 if w in text else 0 for w in COVER_SIGNAL_WORDS)
+        val += {"产业": 3, "历史": 2, "思考": 2}.get(t.get("line"), 1)
+        if any(w in str(t.get("title", "")) for w in ("为什么", "凭什么", "条件", "代价", "不是")):
+            val += 2
+        if t.get("prior_link") and t["prior_link"] != "全新":
+            val += 1
+        return val
+
+    ranked = sorted(topics, key=score, reverse=True)
+    chosen, used_lines = [], set()
+    # 第一轮尽量覆盖不同思想主线，避免三张封面全是同一类题。
+    for t in ranked:
+        if len(chosen) >= limit:
+            break
+        if t.get("line") not in used_lines:
+            chosen.append(t); used_lines.add(t.get("line"))
+    for t in ranked:
+        if len(chosen) >= limit:
+            break
+        if t not in chosen:
+            chosen.append(t)
+    for i, t in enumerate(chosen, 1):
+        t["cover_rank"] = i
+        t["cover_select_reason"] = "按机制解释力、可模拟性与主线多样性选出的优先拍摄题"
+    return chosen
+
+
 def build_positions():
     return {
         "name": "凌哥决策模拟 · AI创作中心",
@@ -1221,6 +1273,7 @@ def validate_final_edition(data):
     if lc != LINE_QUOTA:
         raise ValueError(f"line quota: {lc}")
     seen = set()
+    generated_covers = 0
     for t in topics:
         tid = t.get("id")
         if not tid or tid in seen:
@@ -1236,14 +1289,19 @@ def validate_final_edition(data):
                 raise ValueError(f"{tid} missing oral {k}")
         if len(t.get("storyboard") or []) < 4:
             raise ValueError(f"{tid} storyboard incomplete")
-        if len(t.get("covers", {}).get("3x4") or []) < 3:
-            raise ValueError(f"{tid} covers incomplete")
+        covers = t.get("covers") if isinstance(t.get("covers"), dict) else {}
+        if "3x4" not in covers:
+            raise ValueError(f"{tid} covers schema incomplete")
+        if covers.get("3x4"):
+            generated_covers += 1
         if len(t.get("titles") or []) < 5:
             raise ValueError(f"{tid} titles < 5")
         for s in Editor._walk_strings(t):
             for w in ("惠州城市职业学院", "直播卖货"):
                 if w in s:
                     raise ValueError(f"{tid} contains banned word {w}")
+    if generated_covers < 3:
+        raise ValueError(f"expected at least 3 generated covers, got {generated_covers}")
     return True
 
 
@@ -1428,31 +1486,47 @@ def run(date_str: str, force: bool) -> None:
     covers_root.mkdir(parents=True, exist_ok=True)
     bg_root.mkdir(parents=True, exist_ok=True)
     cover_count = 0
+    cover_topics = select_cover_topics(topics, 3)
+    cover_ids = {t["id"] for t in cover_topics}
     for i, t in enumerate(topics, 1):
+        # 非 Top3 不调用图片模型，只保留可直接排版的封面文案与视觉提示。
+        t["cover_prompt"] = ed.cover_bg_prompt(t)
+        if t["id"] not in cover_ids:
+            t["covers"] = {"3x4": [], "9x16": [], "16x9": []}
+            t["authors"]["cover_image"] = "本期未生成成图（仅保留封面文案与视觉提示）"
+            t["authors"]["cover_layout"] = "待生成 / 可由封面排版器一键出图"
+            continue
+
         cdir = covers_root / t["id"]
         cdir.mkdir(parents=True, exist_ok=True)
         bg_path = bg_root / f"{t['id']}.jpg"
-        prompt = ed.cover_bg_prompt(t)
+        prompt = t["cover_prompt"]
         if bg_path.exists() and bg_path.stat().st_size > 10000:
             src_kind = "reuse"
         else:
-            print(f"[editorial] cover bg {i}/9 {t['id']}...", flush=True)
-            src_kind = ed.generate_bg(prompt, bg_path, i)
+            print(f"[editorial] cover bg {cover_count + 1}/3 {t['id']}...", flush=True)
+            src_kind = ed.generate_bg(prompt, bg_path, cover_count + 1)
         kicker = f"凌哥创作编辑部 · {revised['series_title']} {t['no']:0>2}/09"
         badge = f"{t.get('line', '')} · {t['no']}"
         sub = (t.get("subtitles") or [""])[0]
-        files = editorial_cover.make_all(
-            str(bg_path), t["cover_copies"], sub, badge, kicker,
-            f"{t['no']} / 09", cdir)
+        ep_text = f"{t['no']} / 09"
+        vertical_name = "cover-a-3x4.jpg"
+        wide_name = "cover-a-16x9.jpg"
+        editorial_cover.compose_3x4_A(
+            str(bg_path), t["cover_copies"][0], sub, badge, kicker,
+            ep_text, cdir / vertical_name)
+        editorial_cover.compose_16x9_A(
+            str(bg_path), t["cover_copies"][0], sub, badge, kicker,
+            ep_text, cdir / wide_name)
         t["covers"] = {
-            "3x4": [f"data/editorial-daily/{date_str}/covers/{t['id']}/{f}" for f in files["3x4"]],
-            "9x16": [f"data/editorial-daily/{date_str}/covers/{t['id']}/{f}" for f in files["9x16"]],
-            "16x9": [f"data/editorial-daily/{date_str}/covers/{t['id']}/{f}" for f in files["16x9"]],
+            "3x4": [f"data/editorial-daily/{date_str}/covers/{t['id']}/{vertical_name}"],
+            "9x16": [],
+            "16x9": [f"data/editorial-daily/{date_str}/covers/{t['id']}/{wide_name}"],
         }
-        t["authors"]["cover_image"] = (f"doubao-seedream-5.0-flash" if src_kind.startswith("seedream")
+        t["authors"]["cover_image"] = ("doubao-seedream-5.0-flash" if src_kind.startswith("seedream")
                                        else ("复用已生成底图" if src_kind == "reuse" else "程序化兜底底图"))
-        t["authors"]["cover_layout"] = "Pillow 程序化排版"
-        cover_count += 3 + 1 + 1
+        t["authors"]["cover_layout"] = "Pillow 程序化排版（精选 3:4 + 16:9）"
+        cover_count += 2
     # 清理临时目录，不提交底图
     shutil.rmtree(bg_root, ignore_errors=True)
     for tmp in covers_root.glob("*/_ark_tmp"):
@@ -1493,6 +1567,11 @@ def run(date_str: str, force: bool) -> None:
         "final": len(topics),
         "roles": 12,
         "covers": cover_count,
+        "cover_files": cover_count,
+        "cover_base_images": len(cover_topics),
+        "cover_topics": [t["id"] for t in cover_topics],
+        "cover_policy": "每天仅为优先拍摄 Top3 各生成 3:4 与 16:9 封面 1 张，共 6 张",
+        "retention_days": 3,
         "text_calls": text_calls,
         "image_calls": image_calls,
         "total_tokens": ed.audit["total_text_tokens"],
@@ -1516,6 +1595,7 @@ def run(date_str: str, force: bool) -> None:
     replacements = {
         "03": f"9 条挑战；换掉 {redteam_replaced} 条重复题",
         "04": f"9 题《{revised['series_title']}》系列",
+        "09": f"Top3 的 3:4/16:9 各 3 张，共 {cover_count} 张",
         "12": f"9 题终审；{qc_adjusted} 项微调已落实",
     }
     role_models = {
@@ -1550,7 +1630,7 @@ def run(date_str: str, force: bool) -> None:
          "models": ed.models_used.get("redteam", "glm-5.4")},
         {"step": "05", "name": "总编修订", "detail": "删重复、换新题、去掉绝对化与无依据数据", "count": "9 题定稿",
          "models": ed.models_used.get("revise", "doubao-seed-2.0-mini")},
-        {"step": "06", "name": "表达与视觉", "detail": "标题/口播/SEO/分镜/配音提示/封面排版", "count": "9 套制作包",
+        {"step": "06", "name": "表达与视觉", "detail": "标题/口播/SEO/分镜/配音提示；Top3 精选封面", "count": f"9 套制作包 · {cover_count} 张精选封面",
          "models": "deepseek-v4.1-flash · glm-5.4 · doubao-seed-2.0-mini · Seedream 5.0 Flash"},
         {"step": "07", "name": "质量终审", "detail": "事实、绝对化、口径一致性复核并回改",
          "count": f"{qc_adjusted} 项微调已落实", "models": ed.models_used.get("qc", "deepseek-v4.1-flash")},
@@ -1589,7 +1669,13 @@ def run(date_str: str, force: bool) -> None:
         "lead": topics[0]["title"], "topics": 9, "covers": cover_count, "candidates": len(candidates),
     })
     entries.sort(key=lambda x: x.get("date", ""), reverse=True)
-    write_json(OUT / "index.json", {"editions": entries})
+    # 04 页往期菜单只保留近 3 天；更早的日期档案暂不物理删除，便于回溯。
+    try:
+        cutoff = (dt.date.fromisoformat(date_str) - dt.timedelta(days=2)).isoformat()
+        entries = [e for e in entries if str(e.get("date", "")) >= cutoff]
+    except ValueError:
+        entries = entries[:3]
+    write_json(OUT / "index.json", {"editions": entries, "retention_days": 3})
     print(f"[editorial] DONE {edition_label} {date_str}: {summary}", flush=True)
 
 
