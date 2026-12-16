@@ -1,0 +1,105 @@
+你是顶级产业战略智库的首席研究总监，也是量化决策建模专家。请基于两个附件：①《第10页交付标准》Markdown；②宇泰科技工业可信Token卡位打法 HTML，为凌哥工作台第10页“CEO战略决策风洞”生成可直接渲染的中文结构化内容底稿。
+
+【最高要求】
+1. 服务对象是宇泰董事长，普通人能看懂；少用术语，必须出现的术语要用一句大白话解释。
+2. 必须有独立判断，不能照搬原文五星排序。核心候选路径是：A 获取信息/生态入口，B 验证业务/客户场景与可信采集原型，C 构筑壁垒/标准适配与检测准备，D 可作为预留探索或资本/合作期权。
+3. 严格区分四类内容：公开事实、原文主张、演示假设、待实证模型结果。没有宇泰真实CRM、合同、财务、样本数据时，不得声称SEM/PLS/SNA/因果效应已经估计，不得把模拟概率说成真实成功概率。
+4. 初始演示权重：商业兑现能力30、现有资源匹配20、产业生态价值15、短期实施可行性15、长期竞争壁垒10、风险可控性10；演示评分 B=3.75、A=3.20、C=2.75（5分制）。初始100资源单位：A=20、B=55、C=15、预留=10。
+5. 蒙特卡洛演示参数：可接触客户40家、基准转化率25%、单客户年净贡献8万元、年度固定投入70万元、竞争冲击上限20%；固定种子10000次抽样的参考输出为盈利占比39.0%、P10=-42.0万、P50=-8.8万、P90=37.3万。请用“怎么算”的大白话解释，但不要暴露复杂算法公式。
+6. 行动体系使用G1-G5五道决策门，而不是只规定90天拿论坛身份。90天动作必须服务于过门证据。
+7. 输出必须是一个合法JSON对象，不要Markdown代码块，不要输出JSON以外的解释。所有字符串内不要出现未转义换行；可用短句和数组。
+
+【JSON结构】
+{
+  "meta": {
+    "caseName": "宇泰科技·工业可信Token卡位打法",
+    "chairmanTitle": "宇泰下一步，怎么走？",
+    "chairmanSubtitle": "A 获取信息 · B 验证业务 · C 构筑壁垒",
+    "oneSentence": "不平均押注：先用小成本占住产业入口，把主要资源压到客户付费验证，标准与检测按门加码。",
+    "initialRanking": ["B","A","C"],
+    "resourceNote": "100个资源单位是注意力、人员、预算和合作机会的相对配比，不是实际财务预算。",
+    "notFullyAgree": "说明为什么不完全赞同原文五星/四星/三星排序，尤其论坛身份容易争取但未必商业价值最大。",
+    "stopRules": ["..."]
+  },
+  "kpis": [{"label":"...","value":"...","hint":"...","tone":"gold|cyan|green|red"}],
+  "weightDimensions": [{"key":"commercial","label":"客户付费验证","value":30,"reason":"..."}],
+  "paths": [{
+    "id":"A","name":"生态入口与产业信息","short":"获取信息","score":3.20,"resource":20,
+    "oneLine":"...","whyNow":"...","payoff":"...","cost":"...","risk":"...",
+    "actions":["..."],"evidenceNeeded":["..."],"killSignal":"..."
+  }],
+  "timeline": [{"start":0,"end":15,"era":"传统工业通信时代","title":"设备产生信号，宇泰把数据接出来","scene":"用可视化元素描述画面，不依赖生成视频","narration":"...","risk":"..."}],
+  "competition": {
+    "positioningNote":"...",
+    "players":[{"name":"...","type":"论坛/联盟/标准/云厂/集成商/客户/资本","claim":"...","power":"高|中|低","relation":"合作|竞争|中介|客户"}],
+    "ecosystemZones":[{"name":"身份层","value":"...","risk":"..."}]
+  },
+  "capabilities": {
+    "summary":"...",
+    "radar":[{"dimension":"设备连接","current":4,"required":4},{"dimension":"可信数据验证","current":2,"required":5}],
+    "gaps":[{"name":"...","status":"已具备|需增强|缺口","action":"...","priority":"高|中|低"}]
+  },
+  "sem": {
+    "plainQuestion":"...",
+    "theories":[
+      {"id":"eco","name":"生态驱动模型","claim":"生态身份→资源接触→商业化","status":"待真实样本检验","paths":[{"from":"生态位置","to":"客户接触","direction":"+","note":"演示假设，不是估计系数"}]},
+      {"id":"tech","name":"技术驱动模型","claim":"可信采集能力→产品溢价/复用","status":"待检验","paths":[]},
+      {"id":"customer","name":"客户驱动模型","claim":"真实场景适配→付费与复购","status":"待检验","paths":[]}
+    ],
+    "sampleNeeds":["至少需要哪些客户/项目字段，如接触数、试点数、付费、交付成本、续购等"],
+    "outputsWhenDataReady":["路径系数","中介效应","调节效应","Bootstrap区间","解释度","预测表现","竞争模型比较"]
+  },
+  "sna": {
+    "plainQuestion":"...",
+    "nodes":[{"id":"yutai","label":"宇泰","type":"企业","x":500,"y":260,"size":26}],
+    "edges":[{"source":"yutai","target":"forum","strength":3,"type":"身份"}],
+    "metrics":[{"label":"谁更靠近入口","value":"...","note":"演示网络"}],
+    "counterfactuals":[
+      {"id":"hub","name":"增加枢纽伙伴","change":"...","businessMeaning":"..."},
+      {"id":"lose","name":"失去关键渠道","change":"...","businessMeaning":"..."},
+      {"id":"direct","name":"直连真实客户","change":"...","businessMeaning":"..."}
+    ],
+    "warning":"网络中心性上升不等于收入增加，必须用客户接触、试点和付费数据验证传导。"
+  },
+  "windTunnel": {
+    "plainFormula":["第一步...","第二步...","第三步..."],
+    "baseline":{"profitRate":39.0,"p10":-42.0,"p50":-8.8,"p90":37.3},
+    "reversalPoints":[
+      {"metric":"客户转化率","condition":"需要在交互模型中自动求解；内容先给出管理含义：低于什么信号时B应收缩为试点而非规模投入。","action":"..."},
+      {"metric":"认证与检测成本","condition":"...","action":"..."},
+      {"metric":"A相对B优先级","condition":"...","action":"..."}
+    ],
+    "charts":["收益分布","累计概率","龙卷风敏感性","现金流与回收周期","路径组合机会成本"]
+  },
+  "gates": [
+    {"id":"G1","name":"产业机会真实存在","question":"是否有明确需求、接口和准入通道？","evidence":["..."],"pass":"...","fail":"暂停叙事投入，转为低成本情报验证。"},
+    {"id":"G2","name":"宇泰能力能够匹配","question":"测试能否证明可信采集能力？","evidence":[],"pass":"...","fail":"不做规模销售，先补产品/交付伙伴。"},
+    {"id":"G3","name":"客户愿意采用","question":"是否有真实试点、付费或可验证采购意向？","evidence":[],"pass":"...","fail":"继续访谈和原型，不扩产能。"},
+    {"id":"G4","name":"业务具备经济性","question":"成本、贡献、交付周期是否可接受？","evidence":[],"pass":"...","fail":"改报价、改交付边界或退出。"},
+    {"id":"G5","name":"优势能够持续","question":"能否规模复制并形成标准/数据/客户壁垒？","evidence":[],"pass":"...","fail":"按项目制赚钱，不按战略新业务估值。"}
+  ],
+  "playbook": [
+    {"period":"D0-D30","goal":"信息与方案验证","actions":["..."],"gate":"G1/G2","metric":"..."},
+    {"period":"D31-D60","goal":"客户付费试点","actions":["..."],"gate":"G3","metric":"..."},
+    {"period":"D61-D90","goal":"评估与路径裁决","actions":["..."],"gate":"G4/G5","metric":"..."}
+  ],
+  "evidence": [
+    {"grade":"A","label":"客户合同/回款/实测数据","items":["当前附件未提供，需补"]},
+    {"grade":"B","label":"公开政策、联盟与标准信息","items":["仅用于证明事件存在，不证明商业规模"]},
+    {"grade":"C","label":"原文判断与专家访谈","items":["属于主张，需客户验证"]},
+    {"grade":"D","label":"演示模拟","items":["参数人为设定，只用于比较条件变化"]},
+    {"grade":"E","label":"模型结构假设","items":["SEM/PLS/SNA待真实样本估计"]}
+  ],
+  "expert": {
+    "methods":["PLS-SEM","竞争模型比较","SNA/PLS-SNA","蒙特卡洛与敏感性分析","贝叶斯证据更新/因果检验力设计"],
+    "dataGovernance":["商密文件不进入未授权云端调用","公开情报与授权脱敏材料分开","每次模型调用记录来源、时间、模型、tokens/AFP"],
+    "limitations":["未计算多年期NPV","未使用真实财务数据","未完成统计估计","网络结构为演示拓扑"]
+  },
+  "generationLedger": {
+    "sourceFiles":["宇泰科技_工业可信Token卡位打法_20261211.html","第10页交付标准.md"],
+    "modelRole":"战略推理与结构化内容生成",
+    "status":"AI生成底稿，需结合真实数据与董事长判断校准"
+  }
+}
+
+请确保数组内容充实但每条简短，适合数据可视化卡片；不要编造具体客户名称、合同金额、政府关系或已完成认证。

@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEO战略决策风洞 · 宇泰科技 | 凌哥工作台 V42</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:dark; --bg:#06101b; --bg2:#0a1826; --panel:rgba(13,27,41,.88); --panel2:rgba(18,36,53,.92);
+  --line:rgba(132,178,205,.18); --line2:rgba(242,198,109,.34); --ink:#eef7ff; --muted:#9db4c7; --faint:#6f879b;
+  --cyan:#62e6f7; --blue:#6aa8ff; --gold:#f2c66d; --green:#55e0b4; --red:#fb7b86; --purple:#b79cff; --orange:#ffad66;
+  --shadow:0 24px 70px rgba(0,0,0,.38); --r:18px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:
+ radial-gradient(1100px 520px at 78% -8%,rgba(42,117,158,.34),transparent 62%),
+ radial-gradient(900px 480px at 8% 4%,rgba(202,154,74,.16),transparent 58%),
+ linear-gradient(180deg,#07111d 0%,#06101b 42%,#050d16 100%);
+ color:var(--ink);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(116,177,211,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(116,177,211,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 72%)}
+a{color:inherit;text-decoration:none} button,input{font:inherit} button{cursor:pointer} ::selection{background:rgba(242,198,109,.3)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(12px,3vw,34px)}
+.topbar{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(5,13,22,.82);backdrop-filter:blur(18px)}
+.top-inner{height:64px;display:flex;align-items:center;gap:18px;min-width:0}
+.brand{display:flex;align-items:center;gap:11px;white-space:nowrap;font-weight:800;letter-spacing:.02em}
+.logo{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 210deg,#f7dc91,#b9792f,#fff0b8,#d69b45,#f7dc91);box-shadow:0 0 24px rgba(242,198,109,.28);position:relative}
+.logo:after{content:"";position:absolute;inset:8px;border-radius:6px;background:#0a1622;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
+.brand small{color:var(--muted);font-weight:600;font-size:12px;border-left:1px solid var(--line);padding-left:11px}
+.case-top{min-width:0;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-top b{color:var(--ink);font-weight:650}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:9px;flex-shrink:0}
+.btn{border:1px solid var(--line);background:rgba(22,43,61,.82);color:var(--ink);border-radius:11px;padding:9px 14px;font-weight:650;font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:.2s;white-space:nowrap}
+.btn:hover{border-color:rgba(98,230,247,.55);background:rgba(31,66,88,.9);transform:translateY(-1px)}
+.btn.gold{border-color:rgba(242,198,109,.45);background:linear-gradient(180deg,rgba(242,198,109,.96),rgba(201,151,70,.96));color:#171108;box-shadow:0 10px 28px rgba(201,151,70,.2)}
+.btn.ghost{background:transparent}.btn.sm{padding:7px 10px;font-size:12px;border-radius:9px}
+.mode-switch{display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:rgba(7,17,28,.72)}
+.mode-switch button{border:0;background:transparent;color:var(--muted);padding:7px 11px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap}
+.mode-switch button.on{color:#101820;background:linear-gradient(180deg,#8deeff,#55cfe4);box-shadow:0 6px 18px rgba(85,207,228,.22)}
+.chapter-nav{position:sticky;top:64px;z-index:40;border-bottom:1px solid var(--line);background:rgba(6,15,26,.76);backdrop-filter:blur(16px)}
+.chapter-inner{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chapter-inner::-webkit-scrollbar{display:none}
+.chip{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;display:flex;gap:7px;align-items:center}
+.chip i{font-style:normal;color:var(--faint);font-size:11px}.chip:hover{color:var(--ink);background:rgba(31,55,73,.55)}
+.chip.on{color:var(--gold);border-color:rgba(242,198,109,.28);background:linear-gradient(180deg,rgba(242,198,109,.13),rgba(242,198,109,.05))}
+main{padding-bottom:90px}
+.chapter{padding:clamp(34px,5vw,64px) 0 8px;scroll-margin-top:112px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
+.sec-kicker{color:var(--cyan);font-size:12px;font-weight:850;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+.sec-title{margin:0;font-size:clamp(26px,3.2vw,42px);line-height:1.08;letter-spacing:-.04em;font-weight:900}
+.sec-desc{color:var(--muted);max-width:820px;margin:10px 0 0;font-size:14px}
+.grid{display:grid;gap:16px}.g12{grid-template-columns:1.18fr .82fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);background:linear-gradient(155deg,var(--panel2),var(--panel));border-radius:var(--r);padding:21px;box-shadow:var(--shadow);min-width:0;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(126,211,238,.38),transparent);pointer-events:none}
+.card h3{margin:0 0 12px;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.card h4{margin:14px 0 7px;font-size:14px}.muted{color:var(--muted)}.small{font-size:12.5px}.tiny{font-size:11.5px;color:var(--faint)}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:750;color:var(--muted);background:rgba(12,27,40,.7)}
+.badge.gold{color:var(--gold);border-color:rgba(242,198,109,.32);background:rgba(242,198,109,.09)} .badge.cyan{color:var(--cyan);border-color:rgba(98,230,247,.3);background:rgba(98,230,247,.08)} .badge.green{color:var(--green);border-color:rgba(85,224,180,.3);background:rgba(85,224,180,.08)} .badge.red{color:var(--red);border-color:rgba(251,123,134,.32);background:rgba(251,123,134,.08)} .badge.purple{color:var(--purple);border-color:rgba(183,156,255,.3);background:rgba(183,156,255,.08)}
+.hero{padding-top:34px}.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:18px}
+.hero-title{font-size:clamp(38px,5.2vw,72px);line-height:.98;letter-spacing:-.06em;margin:8px 0 14px;font-weight:950;background:linear-gradient(180deg,#fff 10%,#cfe9f7 58%,#7fa9bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(17px,2vw,24px);color:var(--gold);font-weight:850;letter-spacing:-.02em;margin-bottom:16px}
+.hero-answer{font-size:clamp(17px,1.7vw,22px);line-height:1.55;font-weight:750;max-width:780px}
+.disagree{margin-top:16px;border-left:3px solid var(--gold);padding:12px 15px;background:linear-gradient(90deg,rgba(242,198,109,.1),transparent);border-radius:0 12px 12px 0;color:#d8e7f1;font-size:13.5px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.kpi{border:1px solid var(--line);border-radius:15px;padding:14px;background:rgba(8,20,32,.66)}.kpi b{display:block;font-size:clamp(23px,2.5vw,34px);line-height:1.05;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.kpi span{display:block;color:var(--muted);font-size:11.5px;margin-top:6px}.kpi.gold b{color:var(--gold)}.kpi.cyan b{color:var(--cyan)}.kpi.green b{color:var(--green)}.kpi.red b{color:var(--red)}
+.flow-card{min-height:430px;display:flex;flex-direction:column;background:radial-gradient(520px 260px at 72% 42%,rgba(242,198,109,.13),transparent 65%),linear-gradient(155deg,#102538,#081420)}
+.flow-stage{position:relative;flex:1;min-height:414px;border-radius:14px;overflow:hidden;border:1px solid rgba(126,178,205,.13);background:
+ linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),radial-gradient(circle at 78% 50%,rgba(98,230,247,.13),transparent 34%);background-size:28px 28px,28px 28px,auto}
+.lane{position:absolute;left:16px;right:118px;height:66px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(12,29,44,.94),rgba(12,29,44,.58));display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:12px;padding:10px 14px;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.lane .letter{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:23px;font-weight:950}.lane.a{top:28px}.lane.b{top:132px;border-color:rgba(242,198,109,.42);box-shadow:0 0 34px rgba(242,198,109,.12),0 16px 34px rgba(0,0,0,.25)}.lane.c{top:236px}.lane.d{top:340px;opacity:.82}
+.lane.a .letter{color:var(--cyan);background:rgba(98,230,247,.1);border:1px solid rgba(98,230,247,.3)}.lane.b .letter{color:#1a1307;background:linear-gradient(180deg,#ffe3a0,#d69d45);border:1px solid #ffe3a0}.lane.c .letter{color:var(--purple);background:rgba(183,156,255,.1);border:1px solid rgba(183,156,255,.3)}.lane.d .letter{color:var(--muted);background:rgba(157,180,199,.09);border:1px solid var(--line)}
+.lane strong{display:block;font-size:14px}.lane small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:430px}
+.pct{font-size:24px;font-weight:950;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.lane.b .pct{color:var(--gold)}
+.flow-arrow{position:absolute;right:22px;top:50%;width:112px;height:150px;transform:translateY(-50%)}
+.flow-arrow .target{position:absolute;right:0;top:42px;width:104px;height:68px;border-radius:14px;border:1px solid rgba(98,230,247,.4);background:linear-gradient(160deg,rgba(20,72,88,.92),rgba(8,28,42,.95));display:grid;place-items:center;text-align:center;font-size:12px;font-weight:850;color:#dffbff;box-shadow:0 0 34px rgba(98,230,247,.16)}
+.particle{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:travel 3.2s linear infinite}.p1{top:61px;left:36%;animation-delay:0s}.p2{top:165px;left:42%;animation-delay:.8s}.p3{top:269px;left:38%;animation-delay:1.5s}.p4{top:373px;left:34%;animation-delay:2.1s}
+@keyframes travel{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{opacity:1}100%{transform:translateX(430px);opacity:0}}
+.resource-strip{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin-top:14px;background:#08131f}.resource-strip i{display:block;height:100%;transition:width .35s}.rs-a{background:linear-gradient(90deg,#2bb9d4,#76f0ff)}.rs-b{background:linear-gradient(90deg,#c98d35,#ffe09a)}.rs-c{background:linear-gradient(90deg,#7d63d8,#c1adff)}.rs-r{background:#405568}
+.strip-labels{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px;color:var(--muted);font-size:11.5px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.control h3{justify-content:space-between}.rank-line{display:flex;align-items:center;gap:9px;margin:12px 0}.rank-letter{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:950;border:1px solid var(--line);background:rgba(255,255,255,.04)}.rank-line.first .rank-letter{color:#1a1307;background:linear-gradient(180deg,#ffe3a0,#d69d45);border-color:#ffe3a0}.rank-line .bar{height:9px;border-radius:99px;background:#172b3c;flex:1;overflow:hidden}.rank-line .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3aa8c2,#80e9fa);transition:width .3s}.rank-line.first .bar i{background:linear-gradient(90deg,#c98d35,#ffe09a)}.rank-score{width:42px;text-align:right;font-weight:850;font-variant-numeric:tabular-nums}
+.slider-row{margin:13px 0}.slider-top{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-bottom:6px}.slider-top b{color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gold);height:5px;cursor:pointer}
+.reversal{margin-top:13px;border:1px solid rgba(251,123,134,.25);background:rgba(251,123,134,.07);border-radius:13px;padding:11px 12px;font-size:12.5px;color:#ffd7db}
+.timeline-stage{position:relative;min-height:330px;border-radius:16px;overflow:hidden;border:1px solid var(--line);padding:26px;background:radial-gradient(700px 300px at 70% 20%,rgba(98,230,247,.13),transparent 60%),linear-gradient(145deg,#102638,#081420)}
+.tl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.46;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.42) 46%,transparent 76%);mask-image:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.42) 46%,transparent 76%)}
+.timeline-stage>*:not(.tl-bg){position:relative;z-index:1}.timeline-stage .tl-visual{display:none}
+.tl-era{color:var(--cyan);font-weight:900;letter-spacing:.12em;font-size:12px}.tl-title{font-size:clamp(24px,3vw,38px);font-weight:950;letter-spacing:-.04em;margin:8px 0}.tl-text{max-width:760px;color:#c9dbe8}.tl-visual{height:120px;margin:22px 0;position:relative;border-radius:14px;border:1px solid rgba(98,230,247,.15);background:linear-gradient(90deg,rgba(98,230,247,.06),rgba(242,198,109,.06));overflow:hidden}.tl-node{position:absolute;top:50%;width:54px;height:54px;transform:translateY(-50%);border-radius:15px;border:1px solid rgba(98,230,247,.35);background:#0d2233;display:grid;place-items:center;font-size:24px;box-shadow:0 0 24px rgba(98,230,247,.12)}.tl-line{position:absolute;left:70px;right:70px;top:50%;height:2px;background:linear-gradient(90deg,var(--cyan),var(--gold));opacity:.55}.tl-progress{height:5px;border-radius:99px;background:#183044;overflow:hidden;margin-top:16px}.tl-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.tl-markers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:13px}.tl-markers button{text-align:left;border:1px solid var(--line);background:rgba(8,20,32,.55);color:var(--muted);border-radius:11px;padding:9px 10px;font-size:12px}.tl-markers button.on{color:var(--ink);border-color:rgba(242,198,109,.4);background:rgba(242,198,109,.09)}
+.matrix-wrap svg,.radar-wrap svg,.network-wrap svg,.mc-chart svg{width:100%;height:auto;display:block}
+.player-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.player{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:rgba(8,20,32,.55)}.player b{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.player small{display:block;color:var(--muted);margin-top:4px}.power{font-size:10.5px;padding:2px 7px;border-radius:99px;height:fit-content}.power.高{color:var(--red);background:rgba(251,123,134,.1);border:1px solid rgba(251,123,134,.25)}.power.中{color:var(--gold);background:rgba(242,198,109,.1);border:1px solid rgba(242,198,109,.25)}.power.低{color:var(--green);background:rgba(85,224,180,.09);border:1px solid rgba(85,224,180,.24)}
+.gap-list{display:grid;gap:9px}.gap{display:grid;grid-template-columns:1fr auto;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:rgba(8,20,32,.52)}.gap b{font-size:13.5px}.gap p{margin:4px 0 0;color:var(--muted);font-size:12.5px}.status{font-size:11px;font-weight:850;border-radius:99px;padding:4px 8px;height:fit-content;white-space:nowrap}.status.已具备{color:var(--green);background:rgba(85,224,180,.1);border:1px solid rgba(85,224,180,.25)}.status.需增强{color:var(--gold);background:rgba(242,198,109,.1);border:1px solid rgba(242,198,109,.25)}.status.缺口{color:var(--red);background:rgba(251,123,134,.1);border:1px solid rgba(251,123,134,.25)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:rgba(8,20,32,.6);color:var(--muted);border-radius:11px;padding:9px 12px;font-size:12.5px;font-weight:800}.tabs button.on{color:var(--gold);border-color:rgba(242,198,109,.4);background:rgba(242,198,109,.1)}
+.path-diagram{min-height:260px;border-radius:14px;border:1px solid var(--line);background:radial-gradient(420px 220px at 50% 45%,rgba(98,230,247,.09),transparent 65%),rgba(7,17,28,.55);padding:18px}
+.pnode{fill:#102638;stroke:#47758a;stroke-width:1.4}.pnode.gold{fill:#3a2d16;stroke:var(--gold)}.ptext{fill:#eaf7ff;font-size:13px;font-weight:750}.psub{fill:#8fabbF;font-size:11px}.pedge{stroke:#5fb8cf;stroke-width:2;fill:none;marker-end:url(#arrow)}.pedge.dash{stroke-dasharray:6 6;animation:dash 1.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}
+.field-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.field{border:1px dashed rgba(132,178,205,.25);border-radius:11px;padding:9px 11px;color:var(--muted);font-size:12.5px;background:rgba(255,255,255,.02)}
+.network-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.network-controls button.on{border-color:rgba(242,198,109,.45);color:var(--gold);background:rgba(242,198,109,.1)}
+.metric-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric-mini div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:rgba(8,20,32,.55)}.metric-mini b{display:block;font-size:20px;color:var(--cyan);font-variant-numeric:tabular-nums}.metric-mini span{font-size:11px;color:var(--muted)}
+#s6 .card p span{display:block;margin-top:3px;color:var(--faint)}
+.path-card{border:1px solid var(--line);border-radius:16px;padding:17px;background:linear-gradient(155deg,rgba(18,36,53,.9),rgba(8,18,29,.92));display:flex;flex-direction:column;gap:10px}.path-card.lead{border-color:rgba(242,198,109,.4);box-shadow:0 0 36px rgba(242,198,109,.08)}.path-head{display:flex;align-items:center;gap:11px}.path-letter{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;font-weight:950}.path-head b{font-size:16px}.path-head small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.path-head>div{min-width:0}.path-score{margin-left:auto;text-align:right}.path-score b{font-size:25px;color:var(--gold);font-variant-numeric:tabular-nums}.path-score small{display:block;color:var(--faint)}
+.path-card ul{margin:0;padding-left:18px;color:#c9dbe8;font-size:13px}.path-card li{margin:5px 0}.kill{border-top:1px solid var(--line);padding-top:10px;color:#ffc6cc;font-size:12.5px}.kill b{color:var(--red)}
+.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.source{border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(8,20,32,.52)}.source.active{border-color:rgba(242,198,109,.38);background:rgba(242,198,109,.08)}.source b{font-size:13px}.source p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.mc-layout{display:grid;grid-template-columns:320px 1fr;gap:16px}.param{margin:12px 0}.param .slider-top b{color:var(--cyan)}
+.refline{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:1px solid rgba(242,198,109,.24);background:rgba(242,198,109,.07);border-radius:13px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#ead9b4}.refline b{color:var(--gold);font-variant-numeric:tabular-nums}.refline span{color:var(--muted)}
+.mc-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}.mc-kpi{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(8,20,32,.6)}.mc-kpi b{font-size:clamp(21px,2.2vw,30px);font-variant-numeric:tabular-nums}.mc-kpi span{display:block;color:var(--muted);font-size:11px;margin-top:4px}.mc-kpi.red b{color:var(--red)}.mc-kpi.gold b{color:var(--gold)}.mc-kpi.green b{color:var(--green)}
+.chart-toggle{display:flex;gap:6px}.chart-toggle button{padding:6px 10px;font-size:11.5px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--muted)}.chart-toggle button.on{color:var(--gold);border-color:rgba(242,198,109,.35);background:rgba(242,198,109,.09)}
+.formula-steps{counter-reset:s;display:grid;gap:8px}.formula-step{position:relative;padding:11px 12px 11px 42px;border:1px solid var(--line);border-radius:12px;background:rgba(8,20,32,.52);color:#cfe0ec;font-size:13px}.formula-step:before{counter-increment:s;content:counter(s);position:absolute;left:11px;top:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(98,230,247,.12);border:1px solid rgba(98,230,247,.3);color:var(--cyan);font-size:11px;font-weight:900}
+.calc-box{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid rgba(98,230,247,.25);background:rgba(98,230,247,.06);border-radius:13px;padding:12px;margin-top:10px}.calc-box input{width:90px;background:#07131f;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px;text-align:right}.calc-out{font-size:22px;font-weight:950;color:var(--cyan);font-variant-numeric:tabular-nums}
+.gate-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gate{border:1px solid var(--line);border-radius:15px;padding:14px;background:linear-gradient(160deg,rgba(18,36,53,.9),rgba(8,18,29,.94));cursor:pointer;transition:.2s}.gate:hover{transform:translateY(-2px);border-color:rgba(98,230,247,.4)}.gate.pass{border-color:rgba(85,224,180,.45);background:linear-gradient(160deg,rgba(20,67,55,.72),rgba(8,25,24,.92))}.gate.doing{border-color:rgba(242,198,109,.45);background:linear-gradient(160deg,rgba(70,54,24,.7),rgba(24,20,12,.92))}.gate-id{font-size:12px;font-weight:950;color:var(--gold);letter-spacing:.1em}.gate h4{margin:7px 0;font-size:14px}.gate p{font-size:12px;color:var(--muted);margin:0}.gate-state{margin-top:10px;font-size:11px;font-weight:850;color:var(--faint)}.gate.pass .gate-state{color:var(--green)}.gate.doing .gate-state{color:var(--gold)}
+.play-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.play{border:1px solid var(--line);border-radius:15px;padding:15px;background:rgba(8,20,32,.55)}.play .period{color:var(--cyan);font-weight:900;font-size:12px;letter-spacing:.1em}.play h4{font-size:16px;margin:6px 0 10px}.play ul{margin:0;padding-left:18px;font-size:13px;color:#cfe0ec}.play .metric{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--gold);font-size:12px}
+.evidence-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.ev{border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(8,20,32,.55)}.ev b{color:var(--gold);font-size:18px}.ev h4{margin:5px 0;font-size:13px}.ev p{font-size:12px;color:var(--muted);margin:0}
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:14px}.audit ul{margin:7px 0 0;padding-left:18px;color:var(--muted);font-size:13px}.ledger{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#a9c2d4;background:#06111c;border:1px solid var(--line);border-radius:12px;padding:13px;white-space:pre-wrap}
+.footer{border-top:1px solid var(--line);padding:26px 0;color:var(--faint);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.in{opacity:1;transform:none}
+body[data-mode="chairman"] .expert-only{display:none!important}
+body[data-mode="chairman"] #s5,body[data-mode="chairman"] #s6{display:none}
+body[data-mode="chairman"] a[data-target="s5"],body[data-mode="chairman"] a[data-target="s6"]{display:none}
+body[data-mode="decision"] .chairman-only{display:none!important}
+.toast{position:fixed;right:20px;bottom:20px;z-index:99;border:1px solid rgba(98,230,247,.35);background:rgba(8,24,36,.95);color:#dffbff;border-radius:13px;padding:12px 15px;box-shadow:var(--shadow);font-size:13px;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:none}
+@media(max-width:1100px){.hero-grid,.mc-layout{grid-template-columns:1fr}.g4,.source-grid,.evidence-grid{grid-template-columns:repeat(2,1fr)}.gate-grid{grid-template-columns:repeat(2,1fr)}.g3,.play-grid{grid-template-columns:1fr}.top-inner{gap:10px}.case-top{display:none}}
+@media(max-width:720px){.top-inner{height:auto;min-height:60px;flex-wrap:wrap;padding:9px 0}.top-actions{width:100%;justify-content:space-between;margin-left:0}.mode-switch{order:2}.kpi-row,.g4,.g3,.g2,.source-grid,.evidence-grid,.gate-grid,.play-grid,.audit,.field-list,.player-grid,.metric-mini,.mc-kpis{grid-template-columns:1fr 1fr}.lane{right:74px;grid-template-columns:52px 1fr;padding:9px}.lane small{max-width:190px}.pct{font-size:18px}.flow-arrow{display:none}.hero-title{font-size:42px}.card{padding:16px}.sec-head{display:block}.sec-head .btn{margin-top:12px}.chapter{scroll-margin-top:150px}}
+@media(max-width:480px){.kpi-row,.mc-kpis{grid-template-columns:1fr}.gate-grid{grid-template-columns:1fr}.mode-switch button{padding:7px 8px}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body data-mode="chairman">
+<header class="topbar"><div class="wrap top-inner">
+  <a class="brand" href="../index.html"><span class="logo"></span><span>凌哥工作台 <b>V42</b><small>第10页 · 决策风洞</small></span></a>
+  <div class="case-top" id="caseTop"></div>
+  <div class="top-actions">
+    <div class="mode-switch" id="modeSwitch">
+      <button data-mode="chairman" class="on">董事长</button>
+      <button data-mode="decision">决策者</button>
+      <button data-mode="expert">专家</button>
+    </div>
+    <a class="btn ghost sm" href="./index.html">通用建模实验室</a>
+  </div>
+</div></header>
+<nav class="chapter-nav"><div class="wrap chapter-inner" id="chapterNav"></div></nav>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast"></div>
+<script>window.STRATEGY = __STRATEGY_DATA__;</script>
+<script>
+(()=>{'use strict';
+const D=window.STRATEGY||{};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const fmt=(x,n=1)=>Number(x).toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n});
+const chapters=[['s1','01','战略裁决'],['s2','02','产业演变'],['s3','03','竞争格局'],['s4','04','能力缺口'],['s5','05','机制模型'],['s6','06','产业网络'],['s7','07','路径竞争'],['s8','08','决策风洞'],['s9','09','行动路线']];
+const weightDefs=[
+ {key:'commercial',label:'客户付费验证',short:'付费',value:30},
+ {key:'match',label:'现有资源匹配',short:'匹配',value:20},
+ {key:'eco',label:'产业生态价值',short:'生态',value:15},
+ {key:'feasible',label:'短期实施可行',short:'可行',value:15},
+ {key:'moat',label:'长期竞争壁垒',short:'壁垒',value:10},
+ {key:'risk',label:'风险可控',short:'风险',value:10}];
+const scoreMatrix={A:[2.2,3.4,4.5,4.2,2.2,3.4],B:[4.4,4.0,3.2,3.1,4.0,2.9],C:[2.3,2.7,3.0,2.1,4.7,2.8]};
+const state={weights:weightDefs.map(x=>x.value),resources:{A:20,B:55,C:15,R:10},mc:{customers:40,conv:25,contrib:8,fixed:70,cap:20},chart:'dist',gate:{},timeline:0,timer:null,sna:'base',sem:'eco'};
+try{state.gate=JSON.parse(localStorage.getItem('yutai-gates')||'{}')}catch(e){state.gate={}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+function badgeForPower(p){return `<span class="power ${esc(p)}">${esc(p||'中')}</span>`}
+function list(arr,fn){return (arr||[]).map(fn).join('')}
+
+function renderNav(){
+ $('#caseTop').innerHTML=`研究案例：<b>${esc(D.meta?.caseName||'宇泰科技')}</b>`;
+ $('#chapterNav').innerHTML=chapters.map(([id,no,name])=>`<a class="chip" href="#${id}" data-target="${id}"><i>${no}</i>${name}</a>`).join('');
+}
+function hero(){
+ const m=D.meta||{}, kpis=(D.kpis||[]).slice(0,4);
+ return `<section id="s1" class="chapter reveal">
+  <div class="hero-grid">
+   <div>
+    <div class="sec-kicker">CEO STRATEGY VERDICT · 标杆案例</div>
+    <h1 class="hero-title">${esc(m.chairmanTitle||'宇泰下一步，怎么走？')}</h1>
+    <div class="hero-sub">${esc(m.chairmanSubtitle||'A 获取信息 · B 验证业务 · C 构筑壁垒')}</div>
+    <p class="hero-answer">${esc(m.oneSentence||'')}</p>
+    <div class="disagree"><b>不完全照搬原文排序：</b>${esc(m.notFullyAgree||'')}</div>
+    <div class="kpi-row">${kpis.map(k=>`<div class="kpi ${esc(k.tone||'')}"><b>${esc(k.value)}</b><span>${esc(k.label)}</span></div>`).join('')}</div>
+   </div>
+   <div class="card flow-card">
+    <h3>资源不是平均撒胡椒面 <span class="badge gold">100 资源单位</span></h3>
+    <div class="flow-stage">
+      <div class="lane a"><div class="letter">A</div><div><strong>生态入口 · 20%</strong><small>信息、身份、线索、准入通道</small></div><div class="pct">20</div></div>
+      <div class="lane b"><div class="letter">B</div><div><strong>客户场景与产品 · 55%</strong><small>真实试点、付费验证、可复制交付</small></div><div class="pct">55</div></div>
+      <div class="lane c"><div class="letter">C</div><div><strong>标准与检测 · 15%</strong><small>预适配、内部测试、门槛储备</small></div><div class="pct">15</div></div>
+      <div class="lane d"><div class="letter">＋</div><div><strong>预留探索 · 10%</strong><small>突发机会、红队复核、合作期权</small></div><div class="pct">10</div></div>
+      <span class="particle p1"></span><span class="particle p2"></span><span class="particle p3"></span><span class="particle p4"></span>
+      <div class="flow-arrow"><svg viewBox="0 0 112 150"><defs><marker id="arrowGold" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f2c66d"/></marker></defs><path d="M2 35 C45 35 55 75 92 75" fill="none" stroke="#f2c66d" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrowGold)"/><path d="M2 112 C45 112 58 82 92 78" fill="none" stroke="#62e6f7" stroke-width="1.5" opacity=".55"/></svg><div class="target">真实工业现场<br>与数据验证</div></div>
+    </div>
+    <div class="resource-strip"><i class="rs-a" style="width:20%"></i><i class="rs-b" style="width:55%"></i><i class="rs-c" style="width:15%"></i><i class="rs-r" style="width:10%"></i></div>
+    <div class="strip-labels"><span><i class="dot" style="background:#62e6f7"></i>A 20%</span><span><i class="dot" style="background:#f2c66d"></i>B 55%</span><span><i class="dot" style="background:#b79cff"></i>C 15%</span><span><i class="dot" style="background:#405568"></i>预留 10%</span><span>${esc(m.resourceNote||'')}</span></div>
+   </div>
+  </div>
+  <div class="grid g12" style="margin-top:16px">
+   <div class="card">
+    <h3>初步路径优先顺序 <span class="badge gold">演示评分 · 非实证</span></h3>
+    <div id="heroRanking"></div>
+    <p class="small muted">评分用于把董事长偏好摆到桌面上；拖动权重后，排名会立即重算。PLS 路径系数是“影响关系估计”，不能替代这里的战略偏好权重。</p>
+   </div>
+   <div class="card control">
+    <h3>战略权重调节 <span class="badge cyan" id="weightSum">合计 100%</span></h3>
+    <div id="heroWeights"></div>
+    <div class="reversal" id="heroReversal"></div>
+   </div>
+  </div>
+ </section>`;
+}
+function timeline(){
+ const t=D.timeline||[];
+ return `<section id="s2" class="chapter reveal"><div class="sec-head"><div><div class="sec-kicker">02 / INDUSTRY SHIFT</div><h2 class="sec-title">价值正在从“连得上”移向“数据可信”</h2><p class="sec-desc">80 秒程序化演进短片分镜。定量关系由程序控制；当前版本先交付可交互分镜，不使用随机生成视频替代产业逻辑。</p></div><button class="btn gold" id="tlPlay">▶ 播放 80 秒分镜</button></div>
+ <div class="card timeline-stage">
+  <img class="tl-bg" src="__TIMELINE_IMAGE__" alt="工业现场、网关与数据网络融合的生成视觉">
+  <div class="tl-era" id="tlEra"></div><div class="tl-title" id="tlTitle"></div><p class="tl-text" id="tlText"></p>
+  <div class="tl-visual"><div class="tl-line"></div><div class="tl-node" id="tlIcon">🏭</div></div>
+  <div class="tl-progress"><i id="tlBar"></i></div>
+  <div class="tl-markers">${t.map((x,i)=>`<button data-i="${i}"><b>${fmt(x.start,0)}–${fmt(x.end,0)}s</b><br>${esc(x.era||x.title||'')}</button>`).join('')}</div>
+ </div></section>`;
+}
+function competition(){
+ const c=D.competition||{};
+ const pts=[['论坛/联盟',165,145,'#62e6f7'],['标准/检测',350,88,'#b79cff'],['云与模型厂',640,118,'#6aa8ff'],['集成商/渠道',748,232,'#f2c66d'],['最终客户',690,337,'#55e0b4'],['宇泰当前',420,242,'#fb7b86'],['B目标位置',565,298,'#f2c66d']];
+ return `<section id="s3" class="chapter reveal"><div class="sec-head"><div><div class="sec-kicker">03 / ECOSYSTEM POSITION</div><h2 class="sec-title">谁在抢“身份、标准、场景和客户入口”</h2><p class="sec-desc">${esc(c.positioningNote||'')}</p></div></div>
+ <div class="grid g12">
+  <div class="card matrix-wrap"><h3>生态位地图 <span class="badge cyan">示意结构</span></h3>
+   <svg viewBox="0 0 900 430" role="img" aria-label="竞争生态位矩阵">
+    <defs><linearGradient id="matrixBg" x1="0" x2="1"><stop offset="0" stop-color="#62e6f7" stop-opacity=".08"/><stop offset="1" stop-color="#f2c66d" stop-opacity=".1"/></linearGradient></defs>
+    <rect x="55" y="35" width="790" height="330" rx="16" fill="url(#matrixBg)" stroke="rgba(132,178,205,.18)"/>
+    <path d="M450 35V365M55 200H845" stroke="rgba(132,178,205,.18)" stroke-dasharray="5 7"/>
+    <text x="70" y="62" fill="#8fa9bd" font-size="13">身份 / 标准壁垒高</text><text x="838" y="383" text-anchor="end" fill="#8fa9bd" font-size="13">离客户付费近 →</text>
+    ${pts.map(([n,x,y,col],i)=>`<g><circle cx="${x}" cy="${y}" r="${i>=5?10:15}" fill="${col}22" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/><text x="${x+15}" y="${y+5}" fill="#eaf7ff" font-size="13" font-weight="750">${esc(n)}</text></g>`).join('')}
+   </svg>
+  </div>
+  <div class="card"><h3>关键玩家与争夺点</h3><div class="player-grid">${(c.players||[]).map(p=>`<div class="player"><b><span>${esc(p.name)}</span>${badgeForPower(p.power)}</b><small>${esc(p.type)} · ${esc(p.relation)}</small><small>${esc(p.claim)}</small></div>`).join('')}</div>
+   <h4>三层入口</h4>${(c.ecosystemZones||[]).map(z=>`<div class="gap"><div><b>${esc(z.name)}</b><p>${esc(z.value)}</p></div><span class="status 需增强">${esc(z.risk||'观察')}</span></div>`).join('')}
+  </div>
+ </div></section>`;
+}
+function capabilities(){
+ const c=D.capabilities||{}, r=c.radar||[]; const cx=210,cy=190,R=135,n=r.length;
+ const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n,rr=R*v/5;return [cx+Math.cos(a)*rr,cy+Math.sin(a)*rr]};
+ const poly=key=>r.map((x,i)=>pt(i,x[key]||0).join(',')).join(' ');
+ return `<section id="s4" class="chapter reveal"><div class="sec-head"><div><div class="sec-kicker">04 / CAPABILITY GAP</div><h2 class="sec-title">宇泰不是从零开始，但“可信”要被测试证明</h2><p class="sec-desc">${esc(c.summary||'')}</p></div></div>
+ <div class="grid g12">
+  <div class="card radar-wrap"><h3>现有能力 vs 新机会要求 <span class="badge gold">演示评分</span></h3>
+   <svg viewBox="0 0 420 380">
+    ${[1,2,3,4,5].map(k=>`<polygon points="${r.map((_,i)=>pt(i,k).join(',')).join(' ')}" fill="none" stroke="rgba(132,178,205,.18)"/>`).join('')}
+    ${r.map((item,i)=>{const [x1,y1]=pt(i,5);return `<line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="rgba(132,178,205,.16)"/>`}).join('')}
+    <polygon points="${poly('required')}" fill="rgba(242,198,109,.13)" stroke="#f2c66d" stroke-width="2"/>
+    <polygon points="${poly('current')}" fill="rgba(98,230,247,.16)" stroke="#62e6f7" stroke-width="2"/>
+    ${r.map((item,i)=>{const [lx,ly]=pt(i,5.55);return `<text x="${lx}" y="${ly}" text-anchor="middle" fill="#b9cede" font-size="12">${esc(item.dimension)}</text>`}).join('')}
+   </svg>
+   <div class="strip-labels"><span><i class="dot" style="background:#62e6f7"></i>现有</span><span><i class="dot" style="background:#f2c66d"></i>新要求</span></div>
+  </div>
+  <div class="card"><h3>缺口与补强动作</h3><div class="gap-list">${(c.gaps||[]).map(g=>`<div class="gap"><div><b>${esc(g.name)}</b><p>${esc(g.action)}</p></div><span class="status ${esc(g.status)}">${esc(g.status)}</span></div>`).join('')}</div></div>
+ </div></section>`;
+}
+function sem(){
+ const s=D.sem||{}; const th=(s.theories||[]).find(x=>x.id===state.sem)||(s.theories||[])[0]||{};
+ return `<section id="s5" class="chapter reveal expert-only-parent"><div class="sec-head"><div><div class="sec-kicker">05 / MECHANISM MODEL</div><h2 class="sec-title">三种增长解释，让数据决定支持哪一种</h2><p class="sec-desc">${esc(s.plainQuestion||'')}</p></div><span class="badge red">当前无真实样本：只展示模型设计，不展示假系数</span></div>
+ <div class="card">
+  <div class="tabs">${(s.theories||[]).map(x=>`<button class="${x.id===state.sem?'on':''}" data-sem="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>
+  <div class="grid g12">
+   <div class="path-diagram"><svg viewBox="0 0 760 280">
+    <defs><marker id="semArrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#62e6f7"/></marker></defs>
+    <rect class="pnode" x="35" y="105" width="150" height="64" rx="14"/><text class="ptext" x="110" y="132" text-anchor="middle">投入变量</text><text class="psub" x="110" y="153" text-anchor="middle">身份/技术/场景</text>
+    <rect class="pnode gold" x="300" y="105" width="160" height="64" rx="14"/><text class="ptext" x="380" y="132" text-anchor="middle">中间机制</text><text class="psub" x="380" y="153" text-anchor="middle">资源·信任·交付</text>
+    <rect class="pnode" x="575" y="105" width="150" height="64" rx="14"/><text class="ptext" x="650" y="132" text-anchor="middle">商业结果</text><text class="psub" x="650" y="153" text-anchor="middle">付费·复购·毛利</text>
+    <path class="pedge dash" d="M185 137H298"/><path class="pedge dash" d="M460 137H573"/>
+    ${(th.paths||[]).slice(0,4).map((p,i)=>`<text x="240" y="${112+i*0}" fill="#f2c66d" font-size="11">${esc(p.note||'待估计')}</text>`).join('')}
+   </svg>
+   <h3>${esc(th.name||'')} <span class="badge gold">${esc(th.status||'待检验')}</span></h3>
+   <p class="muted">${esc(th.claim||'')}</p>
+   <ul class="small">${(th.paths||[]).map(p=>`<li><b>${esc(p.from)} → ${esc(p.to)}</b>：${esc(p.note||'方向待数据检验')}</li>`).join('')}</ul>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+   <div><h4>建模前必须补齐的样本字段</h4><div class="field-list">${(s.sampleNeeds||[]).map(x=>`<span class="field">${esc(x)}</span>`).join('')}</div></div>
+   <div><h4>数据齐备后输出</h4><div class="field-list">${(s.outputsWhenDataReady||[]).map(x=>`<span class="field">${esc(x)}</span>`).join('')}</div><p class="tiny" style="margin-top:10px">正式流程可接入 SmartPLS；后台可用 R/Python 做预计算、Bootstrap 区间和竞争模型比较。</p></div>
+  </div>
+ </div></section>`;
+}
+function sna(){
+ const n=D.sna||{};
+ return `<section id="s6" class="chapter reveal expert-only-parent"><div class="sec-head"><div><div class="sec-kicker">06 / NETWORK POWER</div><h2 class="sec-title">宇泰的位置，比“认识多少人”更重要</h2><p class="sec-desc">${esc(n.plainQuestion||'')}</p></div></div>
+ <div class="grid g12">
+  <div class="card network-wrap"><h3>产业关系网络反事实实验 <span class="badge cyan">演示拓扑</span></h3>
+   <div class="network-controls">
+    <button data-sna="base" class="on">当前网络</button><button data-sna="hub">增加枢纽伙伴</button><button data-sna="lose">失去关键渠道</button><button data-sna="direct">直连真实客户</button>
+   </div>
+   <svg id="snaSvg" viewBox="0 0 860 430"></svg>
+   <div class="metric-mini" id="snaMetrics"></div>
+   <p class="small muted" style="margin-top:10px">${esc(n.warning||'')}</p>
+  </div>
+  <div class="card"><h3>三种网络变化的商业含义</h3>
+   ${(n.counterfactuals||[]).map(x=>`<div class="gap"><div><b>${esc(x.name)}</b><p>${esc(x.businessMeaning||x.change)}</p></div><span class="badge purple">反事实</span></div>`).join('')}
+   <h4>当前观察</h4>${(n.metrics||[]).map(x=>`<p class="small"><b>${esc(x.label)}：</b>${esc(x.value)} <span class="tiny">${esc(x.note||'')}</span></p>`).join('')}
+  </div>
+ </div></section>`;
+}
+function paths(){
+ const p=D.paths||[];
+ return `<section id="s7" class="chapter reveal"><div class="sec-head"><div><div class="sec-kicker">07 / STRATEGIC PORTFOLIO</div><h2 class="sec-title">四条路径的投入、回报证据与停止信号</h2><p class="sec-desc">资源比例是注意力和预算的相对配置；评分是讨论起点，不是实证模型系数。</p></div></div>
+ <div class="card" style="margin-bottom:16px">
+  <h3>资源配置调节 <span class="badge gold" id="resTotal">合计 100%</span></h3>
+  <div class="grid g4" id="resSliders"></div>
+  <div class="resource-strip" id="resStrip"></div>
+ </div>
+ <div class="grid g2">${p.map(x=>`<article class="path-card ${x.id==='B'?'lead':''}">
+   <div class="path-head"><div class="path-letter" style="color:${x.id==='B'?'#1a1307':'var(--cyan)'};background:${x.id==='B'?'linear-gradient(180deg,#ffe3a0,#d69d45)':'rgba(98,230,247,.1)'};border:1px solid ${x.id==='B'?'#ffe3a0':'rgba(98,230,247,.3)'}">${esc(x.id)}</div><div><b>${esc(x.name)}</b><small>${esc(x.short)}</small></div><div class="path-score"><b>${x.score==null?'—':fmt(x.score,2)}</b><small>初始演示分</small></div></div>
+   <p class="small" style="margin:0">${esc(x.oneLine||'')}</p>
+   <div><b class="small">为什么现在做</b><ul>${list(x.actions,a=>`<li>${esc(a)}</li>`)}</ul></div>
+   <div class="small muted"><b>需要的证据：</b>${(x.evidenceNeeded||[]).map(e=>esc(e)).join('；')}</div>
+   <div class="kill"><b>停止/降档信号：</b>${esc(x.killSignal||'')}</div>
+ </article>`).join('')}</div>
+ <div class="card" style="margin-top:16px">
+  <h3>四套权重不能混成一个数字</h3>
+  <div class="source-grid">
+   <div class="source active"><b>董事长偏好</b><p>当前可拖动的六维权重，代表战略取舍。</p></div>
+   <div class="source"><b>专家评价</b><p>待结构化访谈与德尔菲打分，不冒充已完成。</p></div>
+   <div class="source"><b>客观数据</b><p>待客户、订单、成本、周期和渠道数据接入。</p></div>
+   <div class="source"><b>实证模型</b><p>PLS/SNA 系数回答“关系多强”，不等于“应该多重视”。</p></div>
+  </div>
+ </div>
+</section>`;
+}
+function wind(){
+ const w=D.windTunnel||{}, b=w.baseline||{};
+ return `<section id="s8" class="chapter reveal"><div class="sec-head"><div><div class="sec-kicker">08 / DECISION WIND TUNNEL</div><h2 class="sec-title">改变客户、转化率、成本和竞争，看未来分布</h2><p class="sec-desc">当前只建模“可信采集产品”的一年期简化经营贡献；不是成功概率，不是多年 NPV。</p></div><div class="chart-toggle"><button class="on" data-chart="dist">收益分布</button><button data-chart="cum">累计概率</button><button data-chart="tornado">敏感性</button></div></div>
+ <div class="mc-layout">
+  <aside class="card"><h3>战略条件</h3>
+   ${[['customers','可接触客户','家',20,80,1],['conv','基准转化率','%',5,60,1],['contrib','单客户年净贡献','万元',3,15,.5],['fixed','年度固定投入','万元',30,120,1],['cap','竞争冲击上限','%',0,40,1]].map(x=>`<div class="param"><div class="slider-top"><span>${x[1]}</span><b><span data-val="${x[0]}"></span>${x[2]}</b></div><input type="range" min="${x[3]}" max="${x[4]}" step="${x[5]}" data-param="${x[0]}"></div>`).join('')}
+   <button class="btn gold" id="mcRun" style="width:100%;margin-top:8px">重新模拟 10,000 次</button>
+   <button class="btn sm" id="mcReset" style="width:100%;margin-top:8px">恢复附件参数</button>
+   <div class="calc-box"><div><b>平均情形盈亏平衡转化率</b><div class="tiny">固定投入 ÷ 客户数 ÷ 单客贡献 ÷ 平均竞争折损</div></div><div class="calc-out" id="breakEven"></div></div>
+   <div class="calc-box"><div><b>C 路径可承受一次性认证费</b><div class="tiny">按认证后 12 个月可归因新增成交估算</div><input id="certOrders" type="number" min="0" value="3"><span class="tiny">单客 ${state.mc.contrib} 万</span></div><div class="calc-out" id="certMax"></div></div>
+  </aside>
+  <div>
+   <div class="refline"><b>附件原模型参考快照</b><span>盈利占比 ${fmt(b.profitRate,1)}%</span><span>P10 ${fmt(b.p10,1)} 万</span><span>P50 ${fmt(b.p50,1)} 万</span><span>P90 ${fmt(b.p90,1)} 万</span><span>下方滑块由浏览器透明简化模型实时复算，分布假设不同，不逐位等同。</span></div>
+   <div class="mc-kpis">
+    <div class="mc-kpi green"><b id="mcProfit">—</b><span>简化模型盈利占比</span></div>
+    <div class="mc-kpi red"><b id="mcP10">—</b><span>简化 P10</span></div>
+    <div class="mc-kpi gold"><b id="mcP50">—</b><span>简化 P50</span></div>
+    <div class="mc-kpi"><b id="mcP90">—</b><span>简化 P90</span></div>
+   </div>
+   <div class="card mc-chart"><div id="mcChart"></div><p class="tiny" id="mcNote"></p></div>
+  </div>
+ </div>
+ <div class="grid g12" style="margin-top:16px">
+  <div class="card"><h3>这组数字怎么来的</h3><div class="formula-steps">${(w.plainFormula||[]).map(x=>`<div class="formula-step">${esc(x)}</div>`).join('')}</div></div>
+  <div class="card"><h3>战略反转点</h3>${(w.reversalPoints||[]).slice(0,4).map(x=>`<div class="gap"><div><b>${esc(x.metric)}</b><p>${esc(x.condition)}</p><p style="color:var(--gold)">动作：${esc(x.action)}</p></div><span class="badge red">临界条件</span></div>`).join('')}</div>
+ </div>
+ <div class="card expert-only" style="margin-top:16px"><h3>专家审计：参考快照与复算边界</h3><p class="small muted">附件给出的参考输出为盈利占比 ${fmt(b.profitRate,1)}%、P10 ${fmt(b.p10,1)}、P50 ${fmt(b.p50,1)}、P90 ${fmt(b.p90,1)} 万元，并说明使用固定种子、客户成交抽样和共同竞争冲击；但未披露竞争冲击、客单贡献和固定成本扰动的完整分布。因此本页使用透明简化分布做交互复算，数值用于观察参数变化方向，不能声称为原模型逐位复现。正式版应导入原始模型 JSON 或 veFaaS 计算服务，并补充月度现金流、账期、多年 NPV、路径组合与机会成本。</p></div>
+</section>`;
+}
+function action(){
+ const g=D.gates||[], p=D.playbook||[];
+ return `<section id="s9" class="chapter reveal"><div class="sec-head"><div><div class="sec-kicker">09 / DECISION GATES</div><h2 class="sec-title">五道决策门：没过门，就不加码</h2><p class="sec-desc">点击卡片可切换“待证据 / 验证中 / 已过门”，状态只保存在当前浏览器。90 天计划是过门动作，不是为了赶会议节点。</p></div></div>
+ <div class="gate-grid">${g.map((x,i)=>{const st=state.gate[x.id]||'';return `<article class="gate ${st}" data-gate="${esc(x.id)}"><div class="gate-id">${esc(x.id)}</div><h4>${esc(x.name)}</h4><p>${esc(x.question)}</p><div class="gate-state">${st==='pass'?'✓ 已过门':st==='doing'?'◔ 验证中':'○ 待证据'}</div></article>`}).join('')}</div>
+ <div class="grid g12" style="margin-top:16px">
+  <div class="card"><h3>90 天作战节奏</h3><div class="play-grid">${p.map(x=>`<div class="play"><div class="period">${esc(x.period)} · ${esc(x.gate)}</div><h4>${esc(x.goal)}</h4><ul>${list(x.actions,a=>`<li>${esc(a)}</li>`)}</ul><div class="metric">验收：${esc(x.metric)}</div></div>`).join('')}</div></div>
+  <div class="card"><h3>停止清单</h3>${(D.meta?.stopRules||[]).map(x=>`<div class="gap"><p style="margin:0">${esc(x)}</p><span class="status 缺口">IF-THEN</span></div>`).join('')}</div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card"><h3>证据分级</h3><div class="evidence-grid">${(D.evidence||[]).map(x=>`<div class="ev"><b>${esc(x.grade)}</b><h4>${esc(x.label)}</h4>${list(x.items,a=>`<p>${esc(a)}</p>`)}</div>`).join('')}</div></div>
+  <div class="card audit"><div><h3>专家模式</h3><ul>${(D.expert?.methods||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>数据治理</h4><ul>${(D.expert?.dataGovernance||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>边界与生成台账</h3><ul>${(D.expert?.limitations||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ledger" style="margin-top:12px">${esc(JSON.stringify(D.generationLedger||{},null,2))}</div></div></div>
+ </div>
+</section>`;
+}
+function footer(){return `<footer class="footer"><span>凌哥工作台 V42 · 第10页 CEO战略决策子页 · 宇泰标杆案例</span><span>事实 / 主张 / 演示 / 待实证已分层；不构成投资或法律结论。</span></footer>`}
+
+function render(){
+ $('#app').innerHTML=[hero(),timeline(),competition(),capabilities(),sem(),sna(),paths(),wind(),action(),footer()].join('');
+ bind(); renderWeights(); renderRanking(); renderTimeline(0); renderRes(); renderSNA('base'); syncMcInputs(); runMc(); observeReveal();
+}
+function renderWeights(){
+ const html=weightDefs.map((w,i)=>`<div class="slider-row"><div class="slider-top"><span>${esc(w.label)}</span><b><span data-wv="${i}">${state.weights[i]}</span>%</b></div><input type="range" min="0" max="60" value="${state.weights[i]}" data-w="${i}"></div>`).join('');
+ ['#heroWeights'].forEach(id=>{const e=$(id);if(e)e.innerHTML=html});
+ $$('[data-w]').forEach(r=>r.oninput=()=>{const i=+r.dataset.w;state.weights[i]=+r.value;renderWeights();renderRanking()});
+ const sum=state.weights.reduce((a,b)=>a+b,0); $('#weightSum').textContent=`合计 ${sum}% · 自动归一`;
+}
+function scores(){
+ const sum=state.weights.reduce((a,b)=>a+b,0)||1;
+ return ['A','B','C'].map((id,ii)=>{const s=scoreMatrix[id].reduce((a,v,j)=>a+v*state.weights[j]/sum,0);return {id,s}}).sort((a,b)=>b.s-a.s);
+}
+function renderRanking(){
+ const rs=scores(), max=5;
+ const html=rs.map((x,i)=>`<div class="rank-line ${i===0?'first':''}"><div class="rank-letter">${x.id}</div><div class="bar"><i style="width:${x.s/max*100}%"></i></div><div class="rank-score">${fmt(x.s,2)}</div></div>`).join('');
+ const h=$('#heroRanking'); if(h)h.innerHTML=html;
+ const rev=$('#heroReversal'); if(rev){const first=rs[0].id; rev.innerHTML=first==='B'?`当前权重下 <b>B 客户验证</b> 领先；若“生态身份/短期可行”权重显著上升，A 可能反超。`:`当前权重下 <b>${first}</b> 领先，说明偏好已从“付费验证”转向其他目标；请确认这是董事长真实取舍。`}
+}
+function renderTimeline(i){
+ const t=D.timeline||[]; if(!t.length)return; i=clamp(i,0,t.length-1);state.timeline=i;const x=t[i];
+ $('#tlEra').textContent=`${fmt(x.start,0)}–${fmt(x.end,0)} 秒 · ${esc(x.era||'')}`;$('#tlTitle').textContent=x.title||'';$('#tlText').textContent=x.text||x.narration||'';
+ $('#tlBar').style.width=((x.end||0)/80*100)+'%';
+ $$('.tl-markers button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ const icons=['连','智','信','路'];const ic=$('#tlIcon');if(ic)ic.textContent=icons[i]||'◆';
+}
+function playTimeline(){
+ if(state.timer){clearInterval(state.timer);state.timer=null;$('#tlPlay').textContent='▶ 播放 80 秒分镜';return}
+ $('#tlPlay').textContent='⏸ 暂停';let pos=state.timeline? (D.timeline[state.timeline]?.start||0):0;
+ state.timer=setInterval(()=>{pos+=.25;let i=0;(D.timeline||[]).forEach((x,j)=>{if(pos>=x.start&&pos<x.end)i=j});if(pos>=80){pos=80;i=3;clearInterval(state.timer);state.timer=null;$('#tlPlay').textContent='▶ 重播';}renderTimeline(i);$('#tlBar').style.width=(pos/80*100)+'%'},250);
+}
+function renderRes(){
+ const defs=[['A','生态入口','#62e6f7'],['B','客户产品','#f2c66d'],['C','标准检测','#b79cff'],['R','预留探索','#405568']];
+ const total=defs.reduce((a,[k])=>a+state.resources[k],0);
+ $('#resSliders').innerHTML=defs.map(([k,n,c])=>`<div class="param"><div class="slider-top"><span>${n}</span><b><span data-rv="${k}">${state.resources[k]}</span>%</b></div><input type="range" min="0" max="80" value="${state.resources[k]}" data-r="${k}"></div>`).join('');
+ $$('[data-r]').forEach(r=>r.oninput=()=>{state.resources[r.dataset.r]=+r.value;renderRes()});
+ $('#resTotal').textContent=`合计 ${total}% · ${total===100?'配置平衡':'图表按相对比例显示'}`;
+ const strip=$('#resStrip');strip.innerHTML=defs.map(([k,n,c])=>`<i style="width:${state.resources[k]/total*100}%;background:${c}"></i>`).join('');
+}
+const net={
+ nodes:[
+  {id:'yutai',label:'宇泰',x:430,y:220,r:24,c:'#f2c66d'},
+  {id:'forum',label:'论坛/联盟',x:145,y:80,r:18,c:'#62e6f7'},
+  {id:'std',label:'标准/检测',x:360,y:65,r:18,c:'#b79cff'},
+  {id:'cloud',label:'云/模型',x:650,y:95,r:18,c:'#6aa8ff'},
+  {id:'hub',label:'枢纽集成商',x:770,y:220,r:20,c:'#f2c66d'},
+  {id:'c1',label:'客户一',x:650,y:350,r:16,c:'#55e0b4'},
+  {id:'c2',label:'客户二',x:420,y:370,r:16,c:'#55e0b4'},
+  {id:'c3',label:'客户三',x:185,y:330,r:16,c:'#55e0b4'},
+  {id:'cap',label:'资本/合作',x:110,y:210,r:16,c:'#9db4c7'}],
+ base:[['yutai','forum',3],['yutai','std',2],['yutai','cloud',2],['yutai','hub',3],['yutai','c1',2],['yutai','c2',2],['yutai','cap',1],['forum','std',2],['cloud','hub',2],['hub','c1',3],['hub','c2',2],['hub','c3',2],['std','c1',1]],
+ hub:[['forum','hub',2],['std','hub',2],['cloud','hub',3],['hub','c3',3]],
+ lose:[['yutai','hub',0]],
+ direct:[['yutai','c3',3],['yutai','c1',3]]
+};
+function renderSNA(mode){
+ state.sna=mode;$$('[data-sna]').forEach(b=>b.classList.toggle('on',b.dataset.sna===mode));
+ let edges=net.base.map(e=>[...e]);
+ if(mode==='hub')edges=edges.concat(net.hub);
+ if(mode==='lose')edges=edges.filter(e=>!(e[0]==='yutai'&&e[1]==='hub'));
+ if(mode==='direct')edges=edges.concat(net.direct);
+ const adj=Object.fromEntries(net.nodes.map(n=>[n.id,new Set()]));edges.forEach(([a,b,w])=>{if(w>0){adj[a].add(b);adj[b].add(a)}});
+ const deg=Object.fromEntries(Object.entries(adj).map(([k,v])=>[k,v.size]));
+ let bet=Object.fromEntries(net.nodes.map(n=>[n.id,0]));
+ net.nodes.forEach(s=>{net.nodes.forEach(t=>{if(s.id>=t.id)return;const q=[[s.id,[s.id]]],seen=new Set([s.id]);let path=null;while(q.length){const [u,p]=q.shift();if(u===t.id){path=p;break}for(const v of adj[u])if(!seen.has(v)){seen.add(v);q.push([v,p.concat(v)])}}if(path)path.slice(1,-1).forEach(x=>bet[x]++)})});
+ const maxBet=Math.max(1,...Object.values(bet));
+ $('#snaSvg').innerHTML=`<defs><marker id="netArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#5fb8cf"/></marker></defs>
+ ${edges.filter(e=>e[2]>0).map(([a,b,w])=>{const A=net.nodes.find(n=>n.id===a),B=net.nodes.find(n=>n.id===b);return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${w>=3?'#f2c66d':'#5fb8cf'}" stroke-width="${w*.8}" opacity="${.35+w*.15}"/>`}).join('')}
+ ${net.nodes.map(n=>`<g><circle cx="${n.x}" cy="${n.y}" r="${n.r+5}" fill="${n.c}14"/><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="#0d2233" stroke="${n.c}" stroke-width="2"/><text x="${n.x}" y="${n.y+4}" text-anchor="middle" fill="#eaf7ff" font-size="11" font-weight="800">${esc(n.label.slice(0,2))}</text><text x="${n.x}" y="${n.y+n.r+16}" text-anchor="middle" fill="#9db4c7" font-size="11">${esc(n.label)}</text></g>`).join('')}`;
+ $('#snaMetrics').innerHTML=[['连接数',deg.yutai],['中介位置',fmt(bet.yutai/maxBet*100,0)],['关系强度',edges.filter(e=>e[0]==='yutai'||e[1]==='yutai').reduce((a,e)=>a+e[2],0)]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+}
+function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function gauss(rnd){let u=0,v=0;while(u===0)u=rnd();while(v===0)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function binomial(rnd,n,p){let c=0;for(let i=0;i<n;i++)if(rnd()<p)c++;return c}
+function simulate(p,n=10000,seed=20261216){
+ const rnd=mulberry32(seed), out=[];
+ const meanComp=p.cap/100*5/7; // Beta(5,2) 的均值，仅用于解释平均折损
+ for(let i=0;i<n;i++){
+  const comp=(p.cap/100)*(rnd()*.55+rnd()*.45); // 共同竞争冲击，偏向上限
+  const latent=clamp(p.conv/100*(1-comp)+gauss(rnd)*.025,.005,.95);
+  const wins=binomial(rnd,Math.round(p.customers),latent);
+  const cm=p.contrib*(1+(rnd()+rnd()-1)*.22);
+  const fixed=p.fixed*(1+gauss(rnd)*.04);
+  out.push(wins*cm-fixed);
+ }
+ out.sort((a,b)=>a-b);
+ const q=v=>out[clamp(Math.floor(v*n),0,n-1)];
+ return {samples:out,p10:q(.1),p50:q(.5),p90:q(.9),profit:out.filter(x=>x>0).length/n*100,mean:out.reduce((a,b)=>a+b,0)/n,meanComp};
+}
+function syncMcInputs(){$$('[data-param]').forEach(r=>{r.value=state.mc[r.dataset.param];$(`[data-val="${r.dataset.param}"]`).textContent=r.value})}
+function runMc(){
+ const r=simulate(state.mc,10000);state.result=r;
+ $('#mcProfit').textContent=fmt(r.profit,1)+'%';$('#mcP10').textContent=fmt(r.p10,1);$('#mcP50').textContent=fmt(r.p50,1);$('#mcP90').textContent=fmt(r.p90,1);
+ const be=state.mc.fixed/(state.mc.customers*state.mc.contrib*(1-r.meanComp))*100;$('#breakEven').textContent=fmt(be,1)+'%';
+ const orders=+$('#certOrders')?.value||0;$('#certMax').textContent=fmt(orders*state.mc.contrib,1)+'万';
+ drawMc();
+}
+function drawMc(){
+ const r=state.result;if(!r)return;const host=$('#mcChart');
+ if(state.chart==='tornado'){drawTornado(host);return}
+ const W=900,H=330,pad={l:58,r:20,t:28,b:48};const min=r.samples[0],max=r.samples[r.samples.length-1];const bins=34, bw=(max-min)/bins;const counts=Array(bins).fill(0);r.samples.forEach(x=>counts[clamp(Math.floor((x-min)/bw),0,bins-1)]++);const cmax=Math.max(...counts);
+ const X=v=>pad.l+(v-min)/(max-min)*(W-pad.l-pad.r),Y=c=>H-pad.b-c/cmax*(H-pad.t-pad.b);
+ let svg=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ [0,.25,.5,.75,1].forEach(k=>{const y=Y(cmax*k);const label=state.chart==='cum'?`${Math.round(k*100)}%`:Math.round(cmax*k);svg+=`<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="rgba(132,178,205,.14)"/><text x="${pad.l-8}" y="${y+4}" text-anchor="end" fill="#6f879b" font-size="11">${label}</text>`});
+ if(state.chart==='dist'){
+  svg+=counts.map((c,i)=>{const x=min+i*bw,mid=x+bw/2;return `<rect x="${X(x)+1}" y="${Y(c)}" width="${Math.max(1,X(x+bw)-X(x)-2)}" height="${H-pad.b-Y(c)}" rx="2" fill="${mid<0?'rgba(251,123,134,.72)':'rgba(85,224,180,.68)'}"><title>${fmt(x,1)}~${fmt(x+bw,1)}万：${c}</title></rect>`}).join('');
+ }else{
+  let cum=0,pts=[];counts.forEach((c,i)=>{cum+=c;pts.push([X(min+(i+1)*bw),Y(cum/r.samples.length*cmax)])});svg+=`<path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="#62e6f7" stroke-width="3"/>`;
+ }
+ [[r.p10,'P10'],[r.p50,'P50'],[r.p90,'P90'],[0,'盈亏线']].forEach(([v,t],i)=>{svg+=`<line x1="${X(v)}" y1="${pad.t}" x2="${X(v)}" y2="${H-pad.b}" stroke="${t==='盈亏线'?'#fb7b86':'#f2c66d'}" stroke-dasharray="5 5"/><text x="${X(v)}" y="${i===3?H-24:18}" text-anchor="middle" fill="${t==='盈亏线'?'#fb7b86':'#f2c66d'}" font-size="12" font-weight="800">${t} ${t==='盈亏线'?'':fmt(v,1)}</text>`});
+ svg+=`<text x="${W/2}" y="${H-8}" text-anchor="middle" fill="#8fa9bd" font-size="12">一年期增量经营净贡献（万元）</text></svg>`;host.innerHTML=svg;
+ $('#mcNote').textContent=`浏览器简化模型：均值 ${fmt(r.mean,1)} 万；平均竞争折损 ${fmt(r.meanComp*100,1)}%。固定种子可复现，但分布假设不同于未公开的原模型。`;
+}
+function drawTornado(host){
+ const base=simulate(state.mc,5000).p50;const defs=[['customers','客户数',.2],['conv','转化率',.2],['contrib','单客贡献',.2],['fixed','固定投入',.2],['cap','竞争上限',1]];
+ const rows=defs.map(([k,n,d])=>{let lo={...state.mc},hi={...state.mc};if(k==='cap'){lo.cap=0;hi.cap=state.mc.cap||20}else if(k==='fixed'){lo[k]=state.mc[k]*(1-d);hi[k]=state.mc[k]*(1+d)}else{lo[k]=state.mc[k]*(1-d);hi[k]=state.mc[k]*(1+d)}return{n,lo:simulate(lo,5000).p50-base,hi:simulate(hi,5000).p50-base}});
+ const W=900,H=330,x0=330,x1=570,max=Math.max(10,...rows.flatMap(r=>[Math.abs(r.lo),Math.abs(r.hi)]));const X=v=>x0+v/max*(x1-x0);
+ host.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${rows.map((r,i)=>{const y=38+i*52;const bars=[{v:r.lo,yy:y},{v:r.hi,yy:y+15}];return `<text x="20" y="${y+15}" fill="#dcebf5" font-size="13" font-weight="750">${r.n}</text><line x1="${x0}" y1="${y-8}" x2="${x0}" y2="${y+30}" stroke="rgba(132,178,205,.2)"/>${bars.map(o=>{const col=o.v<0?'#fb7b86':'#55e0b4';const tx=o.v<0?X(o.v)-6:X(o.v)+6;const anchor=o.v<0?'end':'start';return `<rect x="${Math.min(x0,X(o.v))}" y="${o.yy}" width="${Math.max(1.5,Math.abs(X(o.v)-x0))}" height="12" rx="3" fill="${col}" opacity=".8"/><text x="${tx}" y="${o.yy+10}" text-anchor="${anchor}" fill="${col}" font-size="11">${fmt(o.v,1)}</text>`}).join('')}`}).join('')}<line x1="${x0}" y1="20" x2="${x0}" y2="${H-35}" stroke="#f2c66d" stroke-dasharray="4 5"/><text x="${x0}" y="${H-10}" text-anchor="middle" fill="#8fa9bd" font-size="12">对 P50 的影响（万元）：红=不利方向，绿=有利方向；上下两条分别为低/高输入冲击</text></svg>`;
+ $('#mcNote').textContent='单因素敏感性：每次只改变一个条件，其余保持当前值；非全局敏感性，也不是因果效应。';
+}
+function bind(){
+ $('#modeSwitch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.body.dataset.mode=b.dataset.mode;$$('#modeSwitch button').forEach(x=>x.classList.toggle('on',x===b));toast(b.dataset.mode==='chairman'?'董事长模式：只看结论与行动':b.dataset.mode==='decision'?'决策者模式：参数和权重均可调节':'专家模式：展开模型、审计与边界')});
+ $('#chapterNav').addEventListener('click',e=>{const a=e.target.closest('.chip');if(a){e.preventDefault();document.getElementById(a.dataset.target)?.scrollIntoView({behavior:'smooth'})}});
+ $('#tlPlay')?.addEventListener('click',playTimeline);$$('.tl-markers button').forEach(b=>b.onclick=()=>{clearInterval(state.timer);state.timer=null;renderTimeline(+b.dataset.i)});
+ $$('[data-sem]').forEach(b=>b.onclick=()=>{state.sem=b.dataset.sem;const sec=$('#s5');const tmp=document.createElement('div');tmp.innerHTML=sem();const fresh=tmp.firstElementChild;sec.replaceWith(fresh);observeReveal();bindSection('s5')});
+ $$('[data-sna]').forEach(b=>b.onclick=()=>renderSNA(b.dataset.sna));
+ $$('[data-gate]').forEach(g=>g.onclick=()=>{const id=g.dataset.gate;const cur=state.gate[id];state.gate[id]=cur===''?'doing':cur==='doing'?'pass':'';localStorage.setItem('yutai-gates',JSON.stringify(state.gate));const tmp=document.createElement('div');tmp.innerHTML=action();const fresh=tmp.firstElementChild;$('#s9').replaceWith(fresh);observeReveal();bindSection('s9');toast(state.gate[id]==='pass'?'已标记通过：请确保证据可追溯':state.gate[id]==='doing'?'已标记验证中':'已重置为待证据')});
+ $$('[data-param]').forEach(r=>r.oninput=()=>{state.mc[r.dataset.param]=+r.value;$(`[data-val="${r.dataset.param}"]`).textContent=r.value;runMc()});
+ $('#mcRun')?.addEventListener('click',runMc);$('#mcReset')?.addEventListener('click',()=>{state.mc={customers:40,conv:25,contrib:8,fixed:70,cap:20};syncMcInputs();runMc();toast('已恢复附件演示参数')});
+ $('#certOrders')?.addEventListener('input',runMc);
+ $$('[data-chart]').forEach(b=>b.onclick=()=>{state.chart=b.dataset.chart;$$('[data-chart]').forEach(x=>x.classList.toggle('on',x===b));drawMc()});
+}
+function bindSection(id){
+ if(id==='s5'){$$('[data-sem]').forEach(b=>b.onclick=()=>{state.sem=b.dataset.sem;const tmp=document.createElement('div');tmp.innerHTML=sem();const fresh=tmp.firstElementChild;$('#s5').replaceWith(fresh);observeReveal();bindSection('s5')})}
+ if(id==='s9'){$$('[data-gate]').forEach(g=>g.onclick=()=>{const id=g.dataset.gate;const cur=state.gate[id];state.gate[id]=cur===''?'doing':cur==='doing'?'pass':'';localStorage.setItem('yutai-gates',JSON.stringify(state.gate));const tmp=document.createElement('div');tmp.innerHTML=action();const fresh=tmp.firstElementChild;$('#s9').replaceWith(fresh);observeReveal();bindSection('s9')})}
+}
+let io;function observeReveal(){if(!io){io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08})}$$('.reveal:not(.in)').forEach(e=>io.observe(e))}
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;$$('.chip').forEach(c=>c.classList.toggle('on',c.dataset.target===id))}})},{rootMargin:'-30% 0px -60% 0px'});chapters.forEach(([id])=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+renderNav();
+render();
+})();
+</script>
+</body></html>

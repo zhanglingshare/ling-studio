@@ -1,6 +1,79 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10 决策风洞 | LING STUDIO</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10 决策风洞 | LING STUDIO</title><link rel="icon" href="data:,"><style>
 :root{color-scheme:dark;--bg:#080f18;--panel:#101c29;--line:#253c4e;--ink:#ecf3f8;--muted:#9eb0c2;--cyan:#80d3ee;--gold:#f0c47e;--green:#78d6b3;--red:#f0988b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 65% 0,#153449 0,transparent 45%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1440px;margin:auto;padding:28px clamp(14px,4vw,54px) 48px}a{color:var(--cyan)}header{display:flex;justify-content:space-between;align-items:center;gap:12px}small,.muted{color:var(--muted)}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.17em;font-weight:750}h1{font-size:clamp(34px,5vw,66px);line-height:1.05;margin:10px 0 12px;letter-spacing:-.055em}h2{font-size:19px;margin:0 0 14px}h3{margin:0;font-size:15px}p{margin:6px 0 12px}.panel{border:1px solid var(--line);background:linear-gradient(145deg,#132332,#0b1520);border-radius:14px;padding:20px;min-width:0}.upload{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin:28px 0}.drop{border:1px dashed #527e91;border-radius:12px;background:#142e3b55;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:160px;text-align:center;padding:18px;cursor:pointer}.drop:hover{border-color:var(--cyan);background:#24495855}.drop svg{width:42px;color:var(--cyan)}button,.button{border:1px solid #487084;border-radius:8px;background:#163847;color:var(--ink);font:inherit;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,.button:hover{background:#245267}button:disabled{opacity:.45;cursor:not-allowed}button.secondary{background:#10202c}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pipeline{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.step{padding:6px 10px;border:1px solid var(--line);color:var(--muted);border-radius:5px;font-size:12px}.step.on{color:var(--cyan);border-color:#5899b0;background:#123b48}.step.done{color:var(--green)}details{margin:10px 0;color:var(--muted)}summary{cursor:pointer;color:var(--cyan)}input[type=url],input[type=password],input[type=number]{color:var(--ink);background:#08121c;border:1px solid var(--line);border-radius:6px;padding:8px;width:100%;min-width:0;font:inherit}label{font-size:12px;color:var(--muted)}.config{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.status{font-size:13px;min-height:36px;color:var(--gold);overflow-wrap:anywhere}.board{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(250px,1fr);gap:16px}.metricgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.metric{border-top:1px solid #325269;padding:12px 6px}.metric b{display:block;font-size:clamp(22px,3vw,38px);font-weight:550;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.metric small{font-size:11px}.visual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chart{width:100%;height:auto;display:block;overflow:visible}.variable{border-bottom:1px solid var(--line);padding:13px 0}.variable strong{font-size:14px}.variable .bounds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.variable input[type=number]{font-size:13px;padding:5px}.variable input[type=range]{width:100%;accent-color:var(--cyan);margin:9px 0}.variable small{font-size:11px;display:block;margin-top:5px}.explain{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.claim{border-left:2px solid var(--gold);padding:4px 0 4px 12px;margin:14px 0;overflow-wrap:anywhere}.claim p{font-size:13px}.claim small{display:block}.tag{color:var(--gold);border:1px solid #6c5637;border-radius:4px;padding:3px 8px;font-size:12px}.formula{font:12px/1.8 ui-monospace,monospace;overflow-wrap:anywhere;color:var(--cyan)}#file{display:none}#bar{height:4px;background:#173349;border-radius:5px;overflow:hidden}#bar div{height:100%;width:0;background:var(--cyan);transition:width .3s}.busy #bar div{width:35%;animation:sweep 1.5s infinite alternate}@keyframes sweep{from{transform:translateX(-10%)}to{transform:translateX(185%)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:850px){.upload,.board,.explain,.visual{grid-template-columns:1fr}.metricgrid{grid-template-columns:repeat(2,1fr)}.config{grid-template-columns:1fr}.panel{padding:15px}main{padding:18px 12px}.drop{min-height:125px}}
+/* ===== report access gate & PDF ===== */
+.is-gated{filter:blur(8px) saturate(.82);pointer-events:none;user-select:none;-webkit-user-select:none;transition:filter .25s ease}
+.gate-card{max-width:820px;margin:20px auto 4px;border-color:#5a4a2c;background:linear-gradient(150deg,#172433,#0f1a25);box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.gate-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--gold);border:1px solid #6c5637;background:#2a2418;margin-bottom:12px}
+.gate-icon svg{width:24px;height:24px}
+.gate-card h2{font-size:22px;margin-bottom:6px}
+.gate-list{display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;margin:14px 0 18px;padding:0;list-style:none}
+.gate-list li{font-size:13px;color:var(--muted);padding-left:20px;position:relative;line-height:1.5}
+.gate-list li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.gate-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.gate-form input{flex:1 1 240px;font-size:14px;padding:11px 12px}
+.gate-form button{padding:11px 20px;font-weight:700;white-space:nowrap}
+.gate-api{display:block;font-size:12px;color:var(--muted);margin:4px 0 12px}
+.gate-api input{margin-top:6px;font-size:13px;padding:10px 12px}
+.gate-lock-btn{padding:7px 12px;font-size:12px;white-space:nowrap}
+.gate-err{color:var(--red);font-size:13px;min-height:18px;margin-top:9px}
+.gate-card.shake{animation:gateShake .4s}
+.gate-card.flash{box-shadow:0 0 0 2px var(--gold),0 18px 50px rgba(0,0,0,.35)}
+@keyframes gateShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.lock-pill{font-size:12px;color:var(--gold);border:1px solid #6c5637;background:#241f14;border-radius:999px;padding:6px 12px;white-space:nowrap;font-weight:650}
+.lock-pill.open{color:var(--green);border-color:#2f6b58;background:#122920}
+.pdf-btn{border-color:#7a6234;background:linear-gradient(180deg,#e3b96f,#c99a4e);color:#1a1408;font-weight:750}
+.pdf-btn:hover{filter:brightness(1.07);background:linear-gradient(180deg,#ecc57d,#d2a257)}
+.pdf-btn svg{width:15px;height:15px}
+.print-head,.print-lock-note{display:none}
+@media(max-width:850px){.gate-list{grid-template-columns:1fr!important}}
+@media print{
+ @page{margin:13mm}
+ html,body{background:#fff!important}
+ body{color:#111!important;font-size:11pt}
+ main{max-width:none!important;padding:0!important}
+ main>header,main>h1,main>p,#results>.row,section.upload,#gateCard,.gate-form,button,.lock-pill,#bar,#setup,details,.pipeline{display:none!important}
+ .print-head{display:block;border-bottom:2px solid #222;padding-bottom:10px;margin-bottom:14px}
+ .print-head .eyebrow{color:#666!important}
+ .print-head h1{font-size:23pt;margin:6px 0;color:#111!important;letter-spacing:-.02em}
+ #phQuestion{color:#222!important;font-size:11pt;margin:2px 0 6px}
+ .print-head .ph-meta{color:#555;font-size:9pt;display:flex;gap:8px 16px;flex-wrap:wrap}
+ .metricgrid{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin:8px 0!important}
+ .metric{padding:8px 4px!important}
+ .metric b{font-size:19pt!important;letter-spacing:-.03em!important}
+ .board{grid-template-columns:1fr!important;gap:10px!important}
+ .board>div:first-child{grid-column:1/-1}
+ aside.panel{display:none!important}
+ .panel{background:#fff!important;border:1px solid #bbb!important;border-radius:8px!important;padding:12px!important;break-inside:avoid;box-shadow:none!important}
+ .metric b,.metric small,h1,h2,h3,.claim h3{color:#111!important}
+ .muted,small,.claim p,.claim small,#formula{color:#333!important}
+ .metric{border-top-color:#bbb!important}
+ svg text{fill:#333!important}
+ #structure rect{fill:#eef3f7!important;stroke:#9aaab5!important}
+ #structure rect:last-of-type{fill:#f6ecd8!important;stroke:#b99a5b!important}
+ .visual,.explain{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .explain{margin-top:10px!important}
+ .claim{border-left-color:#999!important}
+ .tag{color:#333!important;border-color:#999!important}
+ body.print-blocked .print-head{display:none!important}
+ body.print-blocked .visual,body.print-blocked .explain{display:none!important}
+ body.print-blocked .print-lock-note{display:block!important;border:1px dashed #999;padding:24px;text-align:center;color:#333}
+}
+@media(max-width:760px){a[href="./ceo.html"]{grid-template-columns:1fr!important;padding:18px!important}.ceo-entry-cta{justify-self:start}}
 </style></head><body><main><header><div class="eyebrow">LING STUDIO / SCIENTIFIC DECISION LAB</div><a href="../index.html#fusion">返回工作台 ↗</a></header><h1>决策风洞<span style="color:var(--cyan)">.</span></h1><p class="muted">把文件变成可以重复计算、挑战假设和观察失效边界的实验。</p>
+<a href="./ceo.html" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin:22px 0 18px;padding:22px 24px;border:1px solid rgba(240,196,126,.42);border-radius:18px;background:radial-gradient(720px 220px at 82% 20%,rgba(240,196,126,.16),transparent 62%),linear-gradient(135deg,#172a3a,#0b1622 72%);box-shadow:0 22px 60px rgba(0,0,0,.28);text-decoration:none;color:inherit">
+  <div style="min-width:0">
+    <div style="color:var(--gold);font-size:12px;font-weight:850;letter-spacing:.16em">V42 第10页 · CEO 战略决策子页 / 首个标杆案例</div>
+    <h2 style="font-size:clamp(24px,3vw,38px);line-height:1.1;margin:9px 0 8px;letter-spacing:-.04em">宇泰科技：下一步怎么走？</h2>
+    <p class="muted" style="max-width:820px;margin:0">A 获取信息 · B 验证业务 · C 构筑壁垒。包含董事长/决策者/专家三种模式、六维权重、资源配置、10,000 次风洞、战略反转点、G1–G5 决策门与 90 天行动路线。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:13px">
+      <span style="border:1px solid #6c5637;background:#2a2418;color:var(--gold);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:750">初始排序 B &gt; A &gt; C</span>
+      <span style="border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:var(--muted)">资源 20 / 55 / 15 / 10</span>
+      <span style="border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:var(--muted)">蒙特卡洛与反转条件</span>
+      <span style="border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:var(--muted)">SEM / SNA 待实证边界</span>
+    </div>
+  </div>
+  <span class="ceo-entry-cta" style="color:#171108;background:linear-gradient(180deg,#f2cf87,#c9974c);border-radius:13px;padding:13px 18px;font-weight:900;white-space:nowrap;box-shadow:0 12px 28px rgba(201,151,76,.22)">进入 CEO 决策页 →</span>
+</a>
 <section class="upload panel"><div><label class="drop" for="file" id="drop"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 28V6m-9 9 9-9 9 9M7 25v9h26v-9"/></svg><strong style="font-size:18px;color:var(--ink)">投入一个研究对象</strong><span id="filename">PDF / DOCX / XLSX / HTML / CSV / TXT / JSON</span><small>最大 5 MB · 选择或拖入文件</small></label><input id="file" type="file" accept=".pdf,.docx,.xlsx,.html,.htm,.csv,.txt,.md,.json"></div><div><div class="row"><h3>文件 → 建模 → 科学计算</h3><button class="secondary" id="demo">载入教学示例</button></div><div class="pipeline" id="pipeline"><span class="step">01 解析</span><span class="step">02 方舟建模</span><span class="step">03 运算</span><span class="step">04 结果</span></div><details id="setup"><summary>云端接入设置（方舟 / veFaaS）</summary><div class="config"><label>服务 HTTPS 地址<input id="endpoint" type="url" placeholder="https://你的函数服务地址"></label><label>服务访问令牌（非方舟 API Key）<input id="token" type="password" autocomplete="off"></label></div><p style="font-size:12px">令牌仅在当前页面内存使用。无默认服务地址，部署后填写。</p><button id="health" class="secondary">检查服务</button></details><label style="display:block;margin:10px 0"><input id="consent" type="checkbox"> 我有权将所选文件交由配置的云端服务与模型处理；文件不含未经授权的敏感数据。</label><div class="row"><button id="analyze" disabled>生成专属风洞</button><button id="local" class="secondary" disabled>本地导入模型 JSON</button></div><div class="status" id="status" role="status">本地教学风洞可直接运算；任意文档自动建模需要先部署云端。</div><div id="bar"><div></div></div></div></section>
 <section id="results"><div class="row"><div><div class="eyebrow">MODEL / 实验对象</div><h2 id="title" style="font-size:25px;margin:5px 0"></h2><p id="question" class="muted"></p></div><span class="tag" id="mode"></span></div><div class="board"><div><section class="panel"><div class="row"><h2>10,000 个未来情景</h2><small id="engine"></small></div><div class="metricgrid" id="metrics"></div><svg id="hist" class="chart" viewBox="0 0 680 300" role="img" aria-label="蒙特卡洛直方图"></svg><small>阴影为 P10–P90；红色柱按区间中点低于阈值着色。达标占比直接由样本计算，不是现实成功概率。</small></section><div class="visual" style="margin-top:16px"><section class="panel"><h2>关键条件 · 单因素压测</h2><svg id="sensitivity" class="chart" role="img" aria-label="敏感性龙卷风图"></svg><small>其余参数固定在众数；非全局敏感性，不代表因果效应。</small></section><section class="panel"><h2>变量关系 · 候选结构</h2><svg id="structure" class="chart" role="img" aria-label="模型输入及输出结构"></svg><small>计算结构，不是已估计的 SEM 路径。</small><p class="formula" id="formula"></p></section></div></div><aside class="panel"><div class="row"><h2>改变条件</h2><button id="reset" class="secondary">还原</button></div><label>结果达标阈值<input id="threshold" type="number" step="any"></label><div id="variables"></div><div class="row" style="margin-top:14px"><button id="run">重新运算</button><button id="cloudrun" class="secondary">云端复算</button></div><small>拖动或修改上下限、众数后点击运算。随机种子固定；变量独立三角分布。</small></aside></div>
 <div class="explain"><section class="panel"><h2>洞察与证伪</h2><div id="claims"></div></section><section class="panel"><h2>证据边界与模型审计</h2><div id="notes"></div><p class="muted" id="digest"></p><button id="export" class="secondary">导出模型及运算结果 JSON</button><p><small>导出可能包含原文引文，请自行保密。系统不主动保存原文或结果。</small></p></section></div></section>
@@ -39,4 +112,217 @@ $('claims').innerHTML=m.claims.length?m.claims.map(c=>'<article class="claim"><h
 $('notes').innerHTML=['全部结果为条件假设模拟，不是实证估计。','SEM / 因果效应 / PLS 尚未自动估计；不能用本图替代。','独立三角分布；未考虑变量相关结构。',...m.notes].map(n=>'<p class="muted">· '+esc(n)+'</p>').join('');$('digest').textContent=digest?'原文件 SHA-256：'+digest:'';}
 $('export').onclick=()=>{let b=new Blob([JSON.stringify({model,result,engine,label,sha256:digest,version:'tunnel-v1'},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='decision-tunnel.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 start(C.demo,'教学示例 · 非实际企业数据');buttons();
-</script></body></html>
+</script><script>
+(function(){
+'use strict';
+/* 服务端访问门：密码只发送到已配置的 veFaaS 服务，浏览器仅保存短期会话 token。 */
+var TOKEN_KEY='tunnel-report-token-v2';
+var API_KEY='tunnel-api-base-v1';
+var DEFAULT_API=(window.TUNNEL_API_BASE||new URLSearchParams(window.location.search).get('api')||'').replace(/\/+$/,'');
+var locked=true,submitting=false;
+var gated=[],gate,pw,apiInput,err,pill,pdfBtn,lockBtn,submitBtn,phTitle,phQuestion,phMeta,printLockNote;
+function $(id){return document.getElementById(id);}
+function store(){try{return window.sessionStorage;}catch(e){return null;}}
+function localStore(){try{return window.localStorage;}catch(e){return null;}}
+function normalizeApi(u){
+  u=String(u||'').trim();
+  if(!u)throw new Error('请先填写 veFaaS 服务地址');
+  var url=new URL(u);
+  if(url.protocol!=='https:'&&!(url.protocol==='http:'&&['localhost','127.0.0.1'].indexOf(url.hostname)>=0)){
+    throw new Error('服务地址必须是 HTTPS（本机调试除外）');
+  }
+  return url.href.replace(/\/+$/,'');
+}
+function getApiBase(){
+  var fromGate=apiInput&&apiInput.value;
+  var fromSetup=$('endpoint')&&$('endpoint').value;
+  return normalizeApi(fromGate||fromSetup||DEFAULT_API);
+}
+function getToken(){var s=store();return s?(s.getItem(TOKEN_KEY)||''):'';}
+function saveToken(t){var s=store();if(s&&t){try{s.setItem(TOKEN_KEY,t);}catch(e){}}}
+function clearToken(){var s=store();if(s){try{s.removeItem(TOKEN_KEY);}catch(e){}}}
+function syncSetup(api,token){
+  if($('endpoint'))$('endpoint').value=api||'';
+  if($('token'))$('token').value=token||'';
+  var ls=localStore();if(ls&&api){try{ls.setItem(API_KEY,api);}catch(e){}}
+}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function build(){
+  var results=$('results');if(!results)return;
+  var topRow=results.querySelector(':scope > .row');
+  if(topRow){
+    var actions=el('div','row');
+    pill=el('span','lock-pill','试读模式 · 完整报告已锁定');pill.id='lockPill';
+    pdfBtn=el('button','pdf-btn','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>导出 PDF');
+    pdfBtn.id='pdfBtn';pdfBtn.type='button';pdfBtn.setAttribute('aria-label','解锁后导出 PDF');
+    lockBtn=el('button','secondary gate-lock-btn','锁定');lockBtn.id='lockBtn';lockBtn.type='button';lockBtn.style.display='none';
+    lockBtn.addEventListener('click',function(){lockAgain('已锁定完整报告。');});
+    actions.appendChild(pill);actions.appendChild(pdfBtn);actions.appendChild(lockBtn);topRow.appendChild(actions);
+  }
+  var main=document.querySelector('main');
+  var printHead=el('div','print-head');
+  printHead.innerHTML='<div class="eyebrow">LING STUDIO / DECISION TUNNEL · 完整报告</div><h1 id="phTitle"></h1><div id="phQuestion" class="ph-meta"></div><div id="phMeta" class="ph-meta" style="margin-top:6px"></div>';
+  main.insertBefore(printHead,main.firstChild);
+  phTitle=$('phTitle');phQuestion=$('phQuestion');phMeta=$('phMeta');
+
+  gated=Array.prototype.slice.call(document.querySelectorAll('.visual,.explain'));
+  gated.forEach(function(node){node.classList.add('is-gated');node.setAttribute('aria-hidden','true');try{node.inert=true;}catch(e){}});
+
+  printLockNote=el('div','print-lock-note','完整分析报告尚未解锁。请在页面中输入访问密码后再导出或打印。');
+  var explain=document.querySelector('.explain');
+  if(explain&&explain.parentNode)explain.parentNode.insertBefore(printLockNote,explain);
+
+  gate=el('section','panel gate-card');gate.id='gateCard';
+  gate.innerHTML=
+    '<div class="gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/><path d="M12 16.9v2"/></svg></div>'+
+    '<h2>完整决策报告已锁定</h2>'+
+    '<p class="muted">当前可试读核心概率、分位数与结果分布。访问密码由云端函数校验，解锁后可调用完整分析与导出能力。</p>'+
+    '<ul class="gate-list">'+
+      '<li>单因素敏感性与变量结构</li>'+
+      '<li>洞察、可证伪条件与证据审计</li>'+
+      '<li>模型与运算结果 JSON 导出</li>'+
+      '<li>云端文件建模与复算</li>'+
+      '<li>完整报告打印 / 另存为 PDF</li>'+
+      '<li>本地 What-if 调参仍可免费试算</li>'+
+    '</ul>'+
+    '<label class="gate-api">云端服务地址<input id="gateApi" type="url" autocomplete="off" placeholder="https://你的 ling-tunnel 函数地址"></label>'+
+    '<form class="gate-form" id="gateForm">'+
+      '<input id="gatePw" type="password" autocomplete="current-password" placeholder="输入访问密码" aria-label="访问密码">'+
+      '<button type="submit" id="gateSubmit">安全解锁</button>'+
+    '</form>'+
+    '<div class="gate-err" id="gateErr" role="alert"></div>';
+  if(explain&&explain.parentNode)explain.parentNode.insertBefore(gate,explain);
+  else results.appendChild(gate);
+  pw=$('gatePw');err=$('gateErr');apiInput=$('gateApi');submitBtn=$('gateSubmit');
+  $('gateForm').addEventListener('submit',onSubmit);
+  pdfBtn.addEventListener('click',onPdf);
+  if($('endpoint'))$('endpoint').addEventListener('input',function(){if(apiInput)apiInput.value=$('endpoint').value;});
+  if(apiInput)apiInput.addEventListener('input',function(){if($('endpoint'))$('endpoint').value=apiInput.value;});
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('#cloudrun,#analyze'):null;
+    if(b&&locked&&!b.disabled){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();promptUnlock();}
+  },true);
+  window.addEventListener('beforeprint',function(){
+    document.body.classList.toggle('print-blocked',locked);
+    if(!locked)fillPrintMeta();
+  });
+  window.addEventListener('afterprint',function(){document.body.classList.remove('print-blocked');});
+}
+function promptUnlock(){
+  if(!gate)return;
+  gate.scrollIntoView({behavior:'smooth',block:'center'});
+  gate.classList.remove('flash');void gate.offsetWidth;gate.classList.add('flash');
+  setTimeout(function(){if(pw)pw.focus();},350);
+  var st=$('status');if(st)st.textContent='完整云端复算与报告导出需先输入访问密码。';
+}
+function setUnlocked(){
+  locked=false;
+  gated.forEach(function(node){node.classList.remove('is-gated');node.removeAttribute('aria-hidden');try{node.inert=false;}catch(e){}});
+  if(gate)gate.style.display='none';
+  if(printLockNote)printLockNote.style.display='none';
+  if(pill){pill.textContent='云端已解锁 · 本会话有效';pill.classList.add('open');}
+  if(lockBtn)lockBtn.style.display='inline-flex';
+  if(pdfBtn)pdfBtn.setAttribute('aria-label','导出完整报告 PDF');
+  var st=$('status');if(st)st.textContent='云端报告会话已建立，可调整参数、云端复算或导出 PDF。';
+}
+function lockAgain(message){
+  locked=true;clearToken();
+  if($('token'))$('token').value='';
+  gated.forEach(function(node){node.classList.add('is-gated');node.setAttribute('aria-hidden','true');try{node.inert=true;}catch(e){}});
+  if(gate){gate.style.display='block';gate.classList.remove('shake');void gate.offsetWidth;gate.classList.add('flash');}
+  if(printLockNote)printLockNote.style.display='block';
+  if(pill){pill.textContent='试读模式 · 完整报告已锁定';pill.classList.remove('open');}
+  if(lockBtn)lockBtn.style.display='none';
+  if(err){err.textContent=message||'';}
+  setTimeout(function(){if(pw)pw.focus();},300);
+}
+async function onSubmit(e){
+  e.preventDefault();
+  if(submitting)return;
+  var password=pw.value;err.textContent='';
+  var api;
+  try{api=getApiBase();}
+  catch(ex){err.textContent=ex.message;if(apiInput)apiInput.focus();return;}
+  submitting=true;submitBtn.disabled=true;var oldText=submitBtn.textContent;submitBtn.textContent='校验中…';
+  try{
+    var resp=await fetch(api+'/report/unlock',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({password:password})
+    });
+    var data=await resp.json().catch(function(){return {};});
+    if(!resp.ok||!data.token)throw new Error(data.error||('解锁失败（HTTP '+resp.status+'）'));
+    saveToken(data.token);syncSetup(api,data.token);pw.value='';setUnlocked();
+  }catch(ex){
+    var msg=String(ex.message||ex);
+    if(/Failed to fetch|NetworkError|load failed/i.test(msg))msg='无法连接云端服务，请检查地址、函数 CORS 或服务状态。';
+    err.textContent=msg;
+    gate.classList.remove('shake');void gate.offsetWidth;gate.classList.add('shake');
+    pw.select();
+  }finally{
+    submitting=false;submitBtn.disabled=false;submitBtn.textContent=oldText;
+  }
+}
+function fillPrintMeta(){
+  var t=$('title'),q=$('question'),eng=$('engine'),mode=$('mode');
+  if(phTitle)phTitle.textContent=(t&&t.textContent.trim())||'决策风洞完整报告';
+  if(phQuestion)phQuestion.textContent=(q&&q.textContent.trim())||'';
+  if(phMeta){
+    phMeta.textContent='';
+    [['生成时间',new Date().toLocaleString('zh-CN')],['模型来源',(mode&&mode.textContent.trim())||''],['计算引擎',(eng&&eng.textContent.trim())||''],['访问状态','密码解锁 · 完整报告']].forEach(function(pair){
+      var s=el('span','',pair[0]+'：'+pair[1]);phMeta.appendChild(s);
+    });
+  }
+}
+function onPdf(){
+  if(locked){promptUnlock();return;}
+  fillPrintMeta();
+  var t=$('title');var name=(t&&t.textContent.trim())||'决策风洞报告';
+  var stamp=new Date().toISOString().slice(0,10);
+  var old=document.title;document.title='决策风洞完整报告-'+name+'-'+stamp;
+  window.print();
+  setTimeout(function(){document.title=old;},1200);
+}
+async function restore(token){
+  var api;
+  try{api=getApiBase();}
+  catch(ex){lockAgain('请填写云端服务地址后重新解锁。');return;}
+  syncSetup(api,token);
+  try{
+    var resp=await fetch(api+'/report/session',{headers:{Authorization:'Bearer '+token}});
+    if(resp.ok){setUnlocked();return;}
+    clearToken();syncSetup(api,'');
+    lockAgain(resp.status===401?'会话已过期，请重新输入密码。':'会话校验未通过，请重新解锁。');
+  }catch(ex){
+    lockAgain('暂时无法连接云端校验会话，请确认服务可用后重新解锁。');
+  }
+}
+(function install401Watcher(){
+  var originalFetch=window.fetch.bind(window);
+  window.fetch=function(input){
+    return originalFetch.apply(null,arguments).then(function(resp){
+      var url=typeof input==='string'?input:((input&&input.url)||'');
+      if(resp.status===401&&/\/(analyze|simulate)(?:\?|$)/.test(url)&&!locked){
+        lockAgain('云端会话已失效，请重新输入密码。');
+      }
+      return resp;
+    });
+  };
+})();
+function init(){
+  build();
+  var ls=localStore(),savedApi='';
+  if(ls){try{savedApi=ls.getItem(API_KEY)||'';}catch(e){}}
+  if(savedApi){
+    if(apiInput)apiInput.value=savedApi;
+    if($('endpoint'))$('endpoint').value=savedApi;
+  }
+  var token=getToken();
+  if(token)restore(token);
+  else setTimeout(function(){if(pw)pw.focus();},400);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+</body></html>

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宇泰科技 · 工业可信 Token 卡位打法</title>
+<style>
+:root{
+  --bg:#f7f9fa; --surface:#ffffff; --border:#e3e8ee;
+  --text:#1c2530; --muted:#5c6b7a;
+  --primary:#17456F; --primary-soft:rgba(23,69,111,.07);
+  --accent:#9a3412; --accent-soft:rgba(154,52,18,.08);
+  --green:#0d6e6e; --green-soft:rgba(13,110,110,.08);
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.75;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px;}
+header.hero{background:linear-gradient(180deg,#17456F 0%,#123a5e 100%);color:#fff;padding:56px 24px 44px;}
+.hero-inner{max-width:1080px;margin:0 auto;}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.72;margin:0 0 14px;}
+h1{font-size:30px;line-height:1.35;margin:0 0 14px;font-weight:700;}
+.hero .sub{font-size:16px;opacity:.86;margin:0 0 22px;max-width:780px;}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;opacity:.8;}
+.meta span{display:inline-flex;align-items:center;gap:6px;}
+.meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.7);}
+h2{font-size:22px;margin:52px 0 18px;padding-left:14px;border-left:5px solid var(--primary);line-height:1.4;}
+h3{font-size:17px;margin:30px 0 10px;color:var(--primary);}
+h4{font-size:15px;margin:20px 0 8px;}
+p{margin:0 0 14px;}
+.lead{font-size:16.5px;color:#2a3644;}
+.small{font-size:13.5px;color:var(--muted);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;margin:18px 0;}
+.verdict{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--primary);border-radius:var(--radius);padding:22px 24px;margin:26px 0;}
+.verdict h4{margin-top:0;color:var(--primary);font-size:15px;letter-spacing:.04em;}
+.verdict ol{margin:8px 0 0;padding-left:20px;}
+.verdict li{margin:8px 0;}
+.tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:20px;background:var(--primary-soft);color:var(--primary);font-weight:600;}
+.tag.green{background:var(--green-soft);color:var(--green);}
+.tag.amber{background:var(--accent-soft);color:var(--accent);}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;background:var(--surface);}
+caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding-bottom:8px;}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;}
+th{background:var(--primary);color:#fff;font-weight:600;}
+tbody tr:nth-child(even){background:#fafbfc;}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.callout{background:var(--green-soft);border:1px solid rgba(13,110,110,.2);border-radius:var(--radius);padding:16px 20px;margin:18px 0;font-size:15px;}
+.callout.warn{background:var(--accent-soft);border-color:rgba(154,52,18,.22);}
+.callout strong{color:var(--green);}
+.callout.warn strong{color:var(--accent);}
+ul.clean{margin:10px 0 14px;padding-left:20px;}
+ul.clean li{margin:8px 0;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.posbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;}
+.posbox h4{margin-top:0;}
+.posbox.do{border-top:4px solid var(--green);}
+.posbox.dont{border-top:4px solid var(--accent);}
+.posbox.path{border-top:4px solid var(--primary);}
+.svg-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:18px 0;overflow-x:auto;}
+.svg-wrap svg{display:block;max-width:100%;height:auto;margin:0 auto;}
+.anchor-nav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;}
+.anchor-nav a{font-size:13px;text-decoration:none;color:var(--primary);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;}
+.anchor-nav a:hover{background:var(--primary-soft);}
+footer{margin-top:60px;padding-top:22px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);}
+footer a{color:var(--primary);text-decoration:none;border-bottom:1px solid rgba(23,69,111,.3);}
+footer a:hover{border-bottom-color:var(--primary);}
+footer ul{padding-left:18px;}
+footer li{margin:5px 0;word-break:break-all;}
+@media (max-width:760px){
+  .wrap{padding:0 16px 60px;}
+  header.hero{padding:40px 16px 34px;}
+  h1{font-size:23px;}
+  h2{font-size:19px;margin-top:40px;}
+  .grid2,.grid3{grid-template-columns:1fr;}
+  table{font-size:13.5px;}
+  th,td{padding:8px 9px;}
+}
+@media print{
+  body{background:#fff;font-size:11.5pt;}
+  header.hero{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 14px;}
+  .hero .sub,.meta{color:#333;opacity:1;}
+  .meta span::before{background:#333;}
+  h2{border-left-color:#000;page-break-after:avoid;}
+  h3,h4{page-break-after:avoid;}
+  .card,.verdict,.posbox,.svg-wrap,table{page-break-inside:avoid;}
+  th{background:#e8e8e8 !important;color:#000 !important;}
+  a{color:#000;text-decoration:none;}
+  .anchor-nav{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">宇泰科技 · 工业可信 Token 卡位</p>
+    <h1>Token 成了生产要素<br>宇泰手里握着"电表"</h1>
+    <p class="sub">2026 年 12 月 11 日，中国工业互联网研究院在北京成立"工业可信 Token 服务中心"与 Token50 人论坛；同日，惠州仲恺开产业生态招商会。一上一下两个信号，指向同一个机会：宇泰的"工业数据链"正是 Token 可信体系的第一公里。</p>
+    <div class="meta">
+      <span>2026-12-11</span>
+      <span>商密 · 战略级</span>
+      <span>战略分析团队</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="anchor-nav">
+    <a href="#event">事件背景</a>
+    <a href="#concept">Token 要素化</a>
+    <a href="#position">卡位逻辑</a>
+    <a href="#paths">三条路径</a>
+    <a href="#capital">资本口子</a>
+    <a href="#local">仲恺平台</a>
+    <a href="#action">90 天动作</a>
+    <a href="#risk">风险边界</a>
+    <a href="#relation">战略关系</a>
+  </nav>
+
+  <div class="verdict">
+    <h4>核心判断 · 三句话</h4>
+    <ol>
+      <li><strong>Token 已从"技术参数"变成"生产要素"。</strong>国家正在为它建"央行 + 交易所 + 信用体系"——工联院成立工业可信 Token 服务中心，广东上线全国首个省级词元交易中心，建行推"词元贷"。</li>
+      <li><strong>Token 要"可信"，前提是数据来源可信；而数据来源可信的第一公里，就是宇泰干的活。</strong>工业现场的数据采集、传输、汇聚——没有这一层，后面的计量、定价、交易全是空中楼阁。</li>
+      <li><strong>宇泰不该自己造平台，应该"挂靠 + 卡位"。</strong>借工联院和 Token50 人论坛的势，在粤港澳大湾区枢纽里占住"数据链底座"的生态位，比自己办一场没人认的大会有效十倍。</li>
+    </ol>
+  </div>
+
+  <h2 id="event">一、事件：同一天的两场会</h2>
+  <div class="tbl-wrap">
+  <table>
+    <caption>表 1　2026-12-11 两场会的层级与含义</caption>
+    <thead>
+      <tr><th style="width:22%">会议</th><th style="width:39%">内容</th><th style="width:39%">信号</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>工业可信 Token 研讨会暨 Token50 人论坛第一次全体会议</strong><br><span class="small">北京 · 中国工业互联网研究院</span></td>
+        <td>启动工业可信 Token 服务中心（上海、粤港澳大湾区、汕头出海三大枢纽）；发布 TokenPerf 能力基准测试、TokenBox 算力一体舱、首批交易流通凭证、企业 Token 信用报告、国芯国模检验检测行动、伙伴连接·成长计划、产业投资基金筹建；两位院士主旨报告</td>
+        <td><strong>国家顶层在给 Token 建基础设施</strong>——计量、定价、检测、流通、信用、基金，一整套</td>
+      </tr>
+      <tr>
+        <td><strong>仲恺高新区产业生态招商会</strong><br><span class="small">惠州 · "链通全球·智汇仲恺"</span></td>
+        <td>地方政府产业生态招商，展示区域产业配套能力</td>
+        <td><strong>地方在抢 Token 产业落地</strong>——国家级的东西正在下沉到产业园</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <strong>读法：</strong>同一天，北京在"立规矩"，仲恺在"抢落地"。宇泰正好夹在中间——上有国家 Token 体系，下有仲恺产业园。这个位置，就是卡位的最佳时机。
+  </div>
+
+  <h2 id="concept">二、Token 要素化：国家在做什么</h2>
+  <p>工联院的通知里有一句关键定调：<strong>"Token 已从大模型体系内部的基础技术参数，逐步跃升为驱动智能经济发展的生产要素。"</strong> <a href="https://www.china-aii.com/jgdt/7141951.jhtml" target="_blank" rel="noopener noreferrer">来源：中国工业互联网研究院</a></p>
+  <p>围绕这个定调，一整套配套已经铺开：</p>
+  <div class="tbl-wrap">
+  <table>
+    <caption>表 2　Token 要素化的国家级布局（2026 年）</caption>
+    <thead>
+      <tr><th style="width:24%">板块</th><th style="width:44%">动作</th><th style="width:32%">时间/主体</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>服务中心</td><td>工业可信 Token 服务中心 + 上海、粤港澳大湾区、汕头出海三大枢纽 + 悟空智算 Token 工厂</td><td>12/11 工联院</td></tr>
+      <tr><td>标准与检测</td><td>TokenPerf 能力基准测试体系、国芯国模检验检测行动</td><td>12/11 工联院</td></tr>
+      <tr><td>产品形态</td><td>TokenBox 算力一体舱</td><td>12/11 工联院</td></tr>
+      <tr><td>交易流通</td><td>首批交易流通凭证、企业 Token 信用报告；广东"湾数·元启"全国首个省级词元交易中心</td><td>12/11 北京；11/11 广州</td></tr>
+      <tr><td>金融</td><td>产业投资基金筹建；建行广东"词元贷"（算力即信用）</td><td>12/11；9 月起</td></tr>
+      <tr><td>地方承接</td><td>中新广州知识城"算电协同产业生态集聚区"；深圳高交会可信 Token 云服务论坛</td><td>11-12 月</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">产业侧也在同步起势：联想万全混合词元工厂、超聚变 TokenBox、新华三超节点、浪潮、中国移动 MoMA、腾讯 TokenHub、百度 Token Factory 纷纷卡位"词元工厂"。日均词元调用量已突破 140 万亿，两年增长超千倍。</p>
+
+  <h2 id="position">三、卡位逻辑：宇泰 = Token 可信链的第一公里</h2>
+  <p>Token 要"可信"，不是喊出来的，是一条链子兜出来的：</p>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 880 210" role="img" aria-label="工业可信Token链条与宇泰卡位" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+          <path d="M0,0 L7,3.5 L0,7 Z" fill="#8a99a8"/>
+        </marker>
+      </defs>
+      <g font-family="inherit" font-size="13">
+        <rect x="10" y="66" width="150" height="76" rx="8" fill="rgba(13,110,110,.10)" stroke="#0d6e6e" stroke-width="2"/>
+        <text x="85" y="92" text-anchor="middle" fill="#0d6e6e" font-weight="700">① 现场数据</text>
+        <text x="85" y="112" text-anchor="middle" fill="#1c2530" font-size="11.5">温度/状态/信号</text>
+        <text x="85" y="129" text-anchor="middle" fill="#0d6e6e" font-size="11.5" font-weight="600">宇泰主战场</text>
+
+        <rect x="190" y="66" width="150" height="76" rx="8" fill="rgba(13,110,110,.10)" stroke="#0d6e6e" stroke-width="2"/>
+        <text x="265" y="92" text-anchor="middle" fill="#0d6e6e" font-weight="700">② 采集传输</text>
+        <text x="265" y="112" text-anchor="middle" fill="#1c2530" font-size="11.5">交换机/网关/IO</text>
+        <text x="265" y="129" text-anchor="middle" fill="#0d6e6e" font-size="11.5" font-weight="600">宇泰主战场</text>
+
+        <rect x="370" y="66" width="140" height="76" rx="8" fill="#f1f4f7" stroke="#d3dbe4"/>
+        <text x="440" y="92" text-anchor="middle" fill="#1c2530" font-weight="600">③ 上链入库</text>
+        <text x="440" y="112" text-anchor="middle" fill="#5c6b7a" font-size="11.5">数据要素平台</text>
+        <text x="440" y="129" text-anchor="middle" fill="#5c6b7a" font-size="11.5">（工联院/数据所）</text>
+
+        <rect x="540" y="66" width="140" height="76" rx="8" fill="#f1f4f7" stroke="#d3dbe4"/>
+        <text x="610" y="92" text-anchor="middle" fill="#1c2530" font-weight="600">④ 计量定价</text>
+        <text x="610" y="112" text-anchor="middle" fill="#5c6b7a" font-size="11.5">TokenPerf</text>
+        <text x="610" y="129" text-anchor="middle" fill="#5c6b7a" font-size="11.5">TokenBox</text>
+
+        <rect x="710" y="66" width="160" height="76" rx="8" fill="#f1f4f7" stroke="#d3dbe4"/>
+        <text x="790" y="92" text-anchor="middle" fill="#1c2530" font-weight="600">⑤ 交易流通</text>
+        <text x="790" y="112" text-anchor="middle" fill="#5c6b7a" font-size="11.5">湾数·元启</text>
+        <text x="790" y="129" text-anchor="middle" fill="#5c6b7a" font-size="11.5">交易中心</text>
+      </g>
+      <g stroke="#8a99a8" stroke-width="1.6" fill="none">
+        <line x1="160" y1="104" x2="186" y2="104" marker-end="url(#a3)"/>
+        <line x1="340" y1="104" x2="366" y2="104" marker-end="url(#a3)"/>
+        <line x1="510" y1="104" x2="536" y2="104" marker-end="url(#a3)"/>
+        <line x1="680" y1="104" x2="706" y2="104" marker-end="url(#a3)"/>
+      </g>
+      <text x="440" y="180" text-anchor="middle" fill="#5c6b7a" font-size="12.5">没有 ① ② 的可信采集与传输，③④⑤ 全部是空中楼阁</text>
+    </svg>
+  </div>
+  <div class="callout">
+    <strong>一句话：</strong>Token 是"新电力"，宇泰是"电表"。国家在建电厂和交易所，但没人管"电表准不准"——这正是宇泰 23 年工业通信积累的价值所在：<strong>宽温、防雷、环网冗余、断网续传，保证数据从现场"干净、可信"地流出来。</strong>
+  </div>
+
+  <h2 id="paths">四、三条路径</h2>
+  <div class="grid3">
+    <div class="posbox path">
+      <h4>A · 挂靠论坛</h4>
+      <p>申请成为 <strong>Token50 人论坛</strong> 成员或观察员，或通过"<strong>伙伴连接·成长计划</strong>"进入工业可信 Token 服务中心生态。</p>
+      <p class="small">目标：拿到国家级平台的"入场身份"，不是自己造平台。</p>
+    </div>
+    <div class="posbox path">
+      <h4>B · 卡位大湾区枢纽</h4>
+      <p>对接<strong>粤港澳大湾区枢纽</strong>（广州科学城数科集团），以"数据采集端配套"身份切入，借仲恺—惠州—大湾区的地理优势。</p>
+      <p class="small">目标：在三大枢纽之一里占住"数据链底座"的生态位。</p>
+    </div>
+    <div class="posbox path">
+      <h4>C · 蹭标准检测</h4>
+      <p>把宇泰的工业网关、边缘设备做成"<strong>Token 采集终端</strong>"，参与 TokenPerf 基准测试、国芯国模检验检测的标准与认证工作。</p>
+      <p class="small">目标：从"卖设备"升级为"标准参与者"，抬品牌与毛利。</p>
+    </div>
+  </div>
+
+  <h3>4.1 三条路径的优先级与节奏</h3>
+  <div class="tbl-wrap">
+  <table>
+    <caption>表 3　路径优先级</caption>
+    <thead>
+      <tr><th style="width:14%">路径</th><th style="width:14%">优先级</th><th style="width:34%">为什么</th><th style="width:38%">关键动作</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A 挂靠论坛</td><td><span class="stars" style="color:#9a3412">★★★★★</span></td><td>最快拿到国家级身份，成本最低，撬动最大</td><td>摸清入会门槛；准备一页"宇泰×工业可信 Token"介绍；联系工联院对接人</td></tr>
+      <tr><td>B 卡位大湾区</td><td><span class="stars" style="color:#9a3412">★★★★☆</span></td><td>地理最近、产业最熟，落地最快</td><td>对接广州科学城数科集团；借仲恺高新区经信部门牵线</td></tr>
+      <tr><td>C 蹭标准检测</td><td><span class="stars" style="color:#9a3412">★★★☆☆</span></td><td>周期长但价值高，是"卖设备→卖标准"的跳板</td><td>盯 TokenPerf、国芯国模检测的参与通道；先做 1 个试点认证</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="capital">五、两个资本口子</h2>
+  <div class="grid2">
+    <div class="posbox do">
+      <h4>① 产业投资基金（筹建中）</h4>
+      <p>工联院牵头的"工业可信 Token 产业投资基金"正在筹建。宇泰作为"数据链底座标的"，有机会进入基金视野——<strong>前提是先把"数据链底座"这个故事讲清楚</strong>，而不是继续当"交换机厂商"。</p>
+    </div>
+    <div class="posbox do">
+      <h4>② 词元贷（算力即信用）</h4>
+      <p>建行广东"词元贷"把企业的词元消耗、算力服务经营数据变成授信依据，破解轻资产科技企业缺抵押的融资难题。<strong>宇泰若承接 Token 数据链业务，其数据流量本身就能成为信用资产。</strong></p>
+    </div>
+  </div>
+  <div class="callout warn">
+    <strong>提醒：</strong>资本只认"可兑现的故事"。进基金视野的前提，是会后的订单增速、客户结构、毛利改善——大会和身份是"引子"，财务才是"底牌"。
+  </div>
+
+  <h2 id="local">六、仲恺本地平台：现成的舞台</h2>
+  <p>仲恺高新区 12/11 的产业生态招商会，是宇泰"被看见"的现成舞台。建议做三件事：</p>
+  <ul class="clean">
+    <li><strong>争取在仲恺的产业生态里被"标注"为 Token 产业配套企业</strong>——政府招商需要"本地有配套"，宇泰正好是。</li>
+    <li><strong>借仲恺经信部门牵线对接大湾区枢纽</strong>——政府出面比企业自荐有效得多。</li>
+    <li><strong>把仲恺当作"工业可信 Token 数据链"的示范场景</strong>——本地园区、本地企业、本地数据，做一个可展示的小闭环。</li>
+  </ul>
+
+  <h2 id="action">七、90 天动作</h2>
+  <div class="tbl-wrap">
+  <table>
+    <caption>表 4　分阶段落地动作</caption>
+    <thead>
+      <tr><th style="width:16%">阶段</th><th style="width:42%">动作</th><th style="width:42%">产出/衡量</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>第 1–30 天</td>
+        <td>研究 Token50 人论坛入会门槛与"伙伴连接·成长计划"；梳理宇泰产品与"数据链底座"的对应关系；做一页"宇泰×工业可信 Token"介绍</td>
+        <td>一份入会可行性判断；一页对外介绍材料</td>
+      </tr>
+      <tr>
+        <td>第 31–60 天</td>
+        <td>通过仲恺经信部门对接粤港澳大湾区枢纽（广州科学城数科集团）；提交生态伙伴申请；接触工联院对接人</td>
+        <td>完成 1–2 次正式对接；进入候选生态名单</td>
+      </tr>
+      <tr>
+        <td>第 61–90 天</td>
+        <td>争取进入 Token50 人论坛或服务中心生态；报名 1 个标准/检测工作组；向产业投资基金做一次项目推介</td>
+        <td>拿到 1 个国家级平台身份；1 个标准/检测参与资格</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 id="risk">八、风险与边界</h2>
+  <div class="grid2">
+    <div class="posbox dont">
+      <h4>四个坑</h4>
+      <ul class="clean">
+        <li><strong>别把自己说成算力商/Token 工厂</strong>——宇泰不做算力，做数据链，定位别飘</li>
+        <li><strong>别过度承诺"可信 Token"能力</strong>——宇泰在采集传输层，不在计量定价层</li>
+        <li><strong>别蹭热点式宣传</strong>——Token 计量口径还没统一，话说满了容易翻车</li>
+        <li><strong>别自建平台</strong>——国家级平台已经在了，自建等于重复造轮子还拿不到背书</li>
+      </ul>
+    </div>
+    <div class="posbox do">
+      <h4>四条纪律</h4>
+      <ul class="clean">
+        <li>对外口径统一：<strong>"工业数据链底座 / Token 可信采集层"</strong></li>
+        <li>先挂靠、后自办：<strong>先拿国家级身份，再谈自己的大会</strong></li>
+        <li>所有动作围绕"<strong>可信</strong>"二字——这是宇泰 23 年"稳"的延续</li>
+        <li>资本叙事与业务兑现同步：<strong>故事讲完，财务要跟上</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="relation">九、与既有战略的关系</h2>
+  <p>这份打法不是新开一条线，而是把之前几份东西串起来：</p>
+  <div class="tbl-wrap">
+  <table>
+    <caption>表 5　与既有战略的衔接</caption>
+    <thead>
+      <tr><th style="width:30%">既有战略</th><th style="width:70%">如何衔接</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>工业数据链愿景（2035 全球数据链提供商）</td><td>"工业可信 Token 数据链底座"是这个愿景在当前政策周期里的<strong>最佳落地叙事</strong></td></tr>
+      <tr><td>生态大会打法（自办大会）</td><td><strong>修正为"挂靠式大会"</strong>——先做 Token50 人论坛·工业数据链分论坛，再考虑自办</td></tr>
+      <tr><td>动环监测横向能力层</td><td>Token 采集层是动环监测能力的<strong>向上延伸</strong>，同一套采集—组网—运维底座</td></tr>
+      <tr><td>熔盐储热 / 桥梁监测场景</td><td>这两个场景的现场数据，正是"工业可信 Token"的<strong>首批可信数据源</strong></td></tr>
+      <tr><td>中国长城 / 李璇资源线</td><td>长城做国产算力底座，宇泰做数据链底座，<strong>两者在大连算力中心可以"算力+数据"合体</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout">
+    <strong>一句话收口：</strong>国家在把 Token 做成"新电力"，广东在抢"词元交易中心"，而宇泰手里握着"电表"。这个位置好得不能再好——关键是从"卖交换机"主动往"工业可信 Token 的数据链底座"上靠，<strong>挂靠国家级平台，卡位大湾区枢纽，蹭进标准检测</strong>。
+  </div>
+
+  <footer>
+    <p><strong>资料来源</strong></p>
+    <ul>
+      <li>中国工业互联网研究院《关于召开工业可信 Token 研讨会暨 Token50 人论坛第一次全体会议的通知》 — <a href="https://www.china-aii.com/jgdt/7141951.jhtml" target="_blank" rel="noopener noreferrer">china-aii.com</a></li>
+      <li>羊城晚报《广东词元交易和服务平台"湾数·元启"上线》 — <a href="http://news.qq.com/rain/a/20261112A038XR00" target="_blank" rel="noopener noreferrer">news.qq.com</a></li>
+      <li>新华网《2026 人工智能与产业数字化创新论坛在博鳌举办 发布可信 Token 算力平台》 — <a href="http://www.xinhuanet.com/sci-tech/20261204/80d6890ddb554abe8db4d7f2f7165c62/c.html" target="_blank" rel="noopener noreferrer">xinhuanet.com</a></li>
+      <li>界面新闻《可信筑基，标准先行｜第二十八届高交会·可信 Token 云服务论坛》 — <a href="https://www.jiemian.com/article/15337593.html" target="_blank" rel="noopener noreferrer">jiemian.com</a></li>
+      <li>21 世纪经济报道《当"token"走进直播间：中新广州知识城抢滩"AI 之城"》 — <a href="http://m.toutiao.com/group/7707280008229880346/" target="_blank" rel="noopener noreferrer">21jingji</a></li>
+      <li>宇泰科技公开经营数据 — <a href="https://www.qcc.com/crun/432ad3ac4083aeaca888b9f6bb052291.html" target="_blank" rel="noopener noreferrer">企查查</a></li>
+    </ul>
+    <p style="margin-top:14px;">说明：本文为内部战略判断，会议信息以现场资料与公开报道为准；涉及具体入会、合作、融资动作需另行尽调与授权。</p>
+  </footer>
+
+</div>
+</body>
+</html>
