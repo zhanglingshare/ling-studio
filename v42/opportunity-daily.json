@@ -1,500 +1,545 @@
 {
-  "generated": "2026-12-15T03:04:51.788312+00:00",
+  "generated": "2026-12-16T02:45:25.768420+00:00",
   "items": [
     {
       "category": 0,
-      "title": "New no paywall sentiment analysis website",
-      "summary": "Fun tool that provides helpful in-site on tickers with sentiment drawn straight from the WSB sub reddit(it wouldn’t let me put in the url but it’s sublime-finance.streamlit.app)",
+      "title": "Ask HN: Storage Shortage: Is there more to it than AI?",
+      "summary": "How exactly are AI companies causing SSD and HDD shortage? Could there be more to it -- like harvest now, decrypt later attempts?",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-16",
+      "url": "https://news.ycombinator.com/item?id=50914062"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: How do you organize your monorepo?",
+      "summary": "Thanks to the LLM based AI, recently my codebase gets larger in several magnitude. Although the good collective wisdom of OSS ecosystem let me handles most of those complexities, the thing I am having hard time is the classic naming problem for the source code. Currently it's organized in /<sub-org>/<ou-slug>/* pattern. and this was one I migrated from the hierarchical one reflecting organizational unit's relation because, the reformation of the OU based on business decision was quite painful on",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-16",
+      "url": "https://news.ycombinator.com/item?id=50913951"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: is there a way to resume codex review from Claude code?",
+      "summary": "I’m using Claude code for coding and running codex adversarial reviews as plugins. As my code complexity has gone up and by now it’s pretty polished without easy to find flaws, I have run into situations where the whole 5-hour codex credit is exhausted without the review finishing. Without a way to resume those runs, it’s a bunch of wasted credit. This seems as something that shouldn’t be difficult, yet I’m unable to find a way to resume them. Anyone knows a way? PS. No need to point the obvious",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-16",
+      "url": "https://news.ycombinator.com/item?id=50913300"
+    },
+    {
+      "category": 0,
+      "title": "Why Twitter lacks IPv6 support even we are about to enter 2027",
+      "summary": "why twitter lacks ipv6 support even we are about to enter 2027",
       "source": "Hacker News / Ask HN",
       "region": "美国",
       "date": "2026-12-15",
-      "url": "https://news.ycombinator.com/item?id=50900296"
+      "url": "https://news.ycombinator.com/item?id=50912256"
     },
     {
       "category": 0,
-      "title": "Ask HN: Why do nations become hostile toward one another?",
-      "summary": "Why can’t they unite and cooperate to foster human progress?",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-15",
-      "url": "https://news.ycombinator.com/item?id=50900205"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Is the VDI Dead?",
-      "summary": "I work at a firm where most people access our proprietary software through a VDI. With Skydive being released it had a few of us curious whether or not you could just control our company VDI with your personal license on your computer. It turns out you can and it works quite well. Is the only way to keep proprietary information safe these days to force firm-issued hardware to every employee? If I use this feature and it captures our internal information, due to my plan being a personal plan, won",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-15",
-      "url": "https://news.ycombinator.com/item?id=50899106"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Finish my Msc to delay unemployment, or keep trying to find a job?",
-      "summary": "I have a game dev degree and have been job hunting since June. I know the market is rough right now. I've had around 12 interviews and made it to the final round 5 times, with no offers yet. My professional experience is in frontend and DevOps (which I really enjoyed), and I've been building backend projects with the goal of moving into backend engineering. Right now, I'm enrolled in a master's program that could lead toward sysadmin/infrastructure work. The problem is that it's tough to keep up",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50898591"
-    },
-    {
-      "category": 0,
-      "title": "Is Bitcoin Going to Zero?",
+      "title": "Ask HN: Where do you go for primary sources when Google Search fails?",
       "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50898562"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50912187"
     },
     {
       "category": 0,
-      "title": "The darkness is upon us",
-      "summary": "With macOS/iOS/iPadOS 27.3, Safari can automatically dark-mode websites that don't natively support it. Including this lovely website! For some reason HN won't let me submit this post with a screenshot...",
+      "title": "Ask HN: Who's hiring more due to AI?",
+      "summary": "Have you noticed any existing industry/microcosm hiring more staff. Have you noticed any entirely new positions or industries pop up?? There's loads of (completely warranted) doom and gloom [0] in the outlook for tech and other jobs, both in salaries and number of positions required (i.e. many believe both will go down). Fellow oldies here will recall two prior revolutions: 'computing' and 'internet'. Both caused mass layoffs (albeit slower than the current AI revolution). But both opened up eno",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50897912"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50911750"
     },
     {
       "category": 0,
-      "title": "Ask HN: What word to use for \"old\" agents now?",
-      "summary": "An \"agent\" used to be a small piece of software that acts on behalf of something else, or as Wikipedia has it (https://en.wikipedia.org/wiki/Software_agent): \"a computer program that acts for a user or another program in a relationship of agency\". But the common use of the word agent has changed and now usually refers to AI agent, and it seems very confusing now to some people when we talk about agents in the old sense of the word. So my question is simple: what should we call those old agents n",
+      "title": "Ask HN: AI to Solve Climate Change?",
+      "summary": "One of the most critical problems the world faces is rising the carbon dioxide level in the atmosphere (see https://gml.noaa.gov/ccgg/trends/) which is impacting the climate. Is anyone aware of any AI labs trying to solve the problem?",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50897772"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50911396"
     },
     {
       "category": 0,
-      "title": "Ask HN: Alternatives to cost-surging DreamHost",
-      "summary": "I am on DreamHost's \"My Happy Hosting 2 Year Plan\". For my Jan. 2027 renewal, it is $359.76, an eye-popping 25% increase over last time. I mainly use this plan for hosting about about 10 websites. 2 are static HTML, the others are WordPress. None are high traffic. The most busy site is a WordPress site that has about 15K user sessions a year. Speed and performance are not great. Everything loads, but we're talking about 3 seconds just to load a cached article (WP Super Cache) on a site with 12 a",
+      "title": "Ask HN: Is anticipation of better AI delaying bug fixes?",
+      "summary": "If the current AI can't fix a bug, instead of assigning humans to fix it in weeks, you might decide to just wait for a better AI model that can fix it in minutes.",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50897756"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50911330"
     },
     {
       "category": 0,
-      "title": "Ask HN: Why are there no more unforgetable movies?",
-      "summary": "Movies such as The Terminator, The Matrix, The Gladiator, The Avatar, The Lord of the Rings, Star Wars. Titanic, 2012, Jurassic park? I watched those when I was a child. Today, I can't find anything of that scale on Netflix or Amazon Prime. Everything looks boring, and forgotten by the next day.",
+      "title": "Ask HN: How are you getting AI agents to talk to each other?",
+      "summary": "Anyone facing a similar problem? how are you handling it? Also, if you've found a tool or service that works, which one?",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50897668"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50910965"
     },
     {
       "category": 0,
-      "title": "ASI Benign?",
-      "summary": "Could there be minimal risk in the ultimate iteration of ASI?",
+      "title": "Ask HN: Is Hacker News getting slower?",
+      "summary": "Hacker News' speedy navigation is one of my favorite things about the site. In fact, for years HN has been my unofficial internet connectivity test. But for the past few days, there's been a noticeable lag during navigation. I'm not sure if it's my network, my user profile, or HN itself. I'm worried that, in this age of AI, we're abusing HN's very permissive allowance of tools and scrapers that grab info from the site. The last thing I want is the saying \"That's why we can't have nice things\" to",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50896677"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50910683"
     },
     {
       "category": 0,
-      "title": "Ask HN: What HN usernames catch your attention?",
+      "title": "Killed by OpenAI: Prism",
+      "summary": "Contrary to our previous communication, due to unforeseen circumstances, we’ve shut down Prism ahead of January 1, 2027. You can no longer open or export your projects in Prism. We’re sorry for the unexpected disruption to your work.",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50910593"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: How soon do you think before a new Fable release blows away Astra 6.3?",
+      "summary": "Pretty much what the title says. Astra 6.3 is currently blowing minds and IMHO for good reason. So now I'm thinking Google and Anthropic can't be far behind. Possibly all the labs have a war chest of razzle-dazzle they can bust out when a competitor briefly overtakes them?",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50910580"
+    },
+    {
+      "category": 0,
+      "title": "Manifest – The company for eval-driven development",
+      "summary": "Terminal-Bench began in early 2025 as a research project exploring the hypothesis that the terminal is a powerful tool for models to perform work on a computer. While designing the initial set of tasks, we quickly realized that any piece of work on a computer could be represented as a Terminal-Bench task. But dozens of tasks would not be enough to represent all computer work. So we built Harbor, a framework that lets everyone in the world build tasks. Over the past year, Harbor has become standa",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50910377"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: Are junior developer roles disappearing because of AI?",
       "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50895527"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50909404"
     },
     {
       "category": 0,
-      "title": "Ask HN: Why do or don't you encrypt local Markdown notes and journals at rest?",
-      "summary": "I've been thinking through the trade-offs of keeping personal notes, daily journals, and tasks local-first while encrypting them at rest with something like AES-256-GCM. Plain Markdown files are easy to inspect, grep, and sync with standard tools, while encrypted files protect against snooping on shared or stolen machines—at the cost of extra key management, recovery complexity, and slightly more friction in workflows or tooling. For those who care about local-first notes or journaling: do you e",
+      "title": "Base made its blocks 10x faster, but that got dangerous for me",
+      "summary": "A recent problem I faced was on Base. There was a bug. Base used to save payments every 2 seconds now it adds one every 0.2 seconds so the last 69 blocks went from taking about 2 minutes to only 14 seconds. All the details of the platform are public. You can check the reserves at any moment. Why it was dangerous: 1. The safety margin for the automatic deposit watcher was counted in blocks 69 at a time 2. 69 × 2s which is 138 seconds (before), 69 × 0.2s which is about 14s after 3. A server more t",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50895254"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50909327"
     },
     {
       "category": 0,
-      "title": "Ask HN: How would you build a technical benchmark for your product?",
-      "summary": "I'm building a public comparison benchmark for comparing the performance of different AI detectors (including the one I built t9xt.com). What process should I follow and things I should consider so that I don't accidentally bias the results? Any resources you found useful would be much appreciated.",
+      "title": "Request for design partners – Ahead – all tasks in new tab (auto triaged)",
+      "summary": "Hi all, built a tool to ease my life ( a PM myself ),i am looking for decent 5 to 10 members who can help me with brutally honest feedback as design partners. Ahead has one job - collect tasks from slack, github, jira, teams, gmail, etc.. and put it in a todo table which opens on your new tab on chrome! since last 2 months, it works well for me, but i am unsure if it is same for others too! waiting to hear from you on saicharanjogu0@gmail.com",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50894632"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50909023"
     },
     {
       "category": 0,
-      "title": "Ask HN: Alternatives to HashiCorp HCP Terraform",
-      "summary": "With the drama, and downtime, of Terraform, what are the best alternatives to migrate to? I asked Claude and it recommended Scalr with OpenTufu. What do you recommend?",
+      "title": "Ethernet or WiFi",
+      "summary": "Is it worth the trouble drilling a hole through my floor and pulling an ethernet cable into my basement studio or is WIFI not really a bottleneck? Primarily music production and general internet",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50894546"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50908804"
     },
     {
       "category": 0,
-      "title": "Ask HN: Is SOC2 necessary in a world of AI agents?",
-      "summary": "Feels like all these breaches and vendor security reviews aren't enough anymore when AI agents are shipping faster than anyone can keep up with on a security standpoint. Neither SOC 2 nor a vendor security review actually tell you if the vendor you are trusting with your data and your customers is actually exploitable.",
+      "title": "Has it become harder to think in a tech job b4 being told to use AI?",
+      "summary": "Maybe just me. And I'm new here so i'm not sure if i'm just repeating 1000s of others. i have 8 yrs in the tech. I had so much ideas on what to implement and what'd be fun. I was relatively respected bc i was good at art and at my job. Now neither of them feel worth doing, not fun looking at anything online, nearly 50% of my feed anywhere is AI generated, either images in instagram or videos on youtube. It's not like i'm suddenly not interested in the tech field or the latest developments. It's ",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50894243"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50908432"
     },
     {
       "category": 0,
-      "title": "Do you still use analog gear or prefer the convince of plug ins",
+      "title": "Ask HN: Are you using your co-workers vibecoded tools?",
+      "summary": "I'm probably not alone in sitting through lots of demos of vibecoded internal tools Things to automate certain repetitive workflows, etc... and every demo ends like \"here's where you can download it\" But something I've noticed is that it seems like everyone is making tools but no one is using anyone else's tools Just wondering has anyone else noticed this? I'm not exactly sure why that is the case. On my team alone we probably have 10 different little tools but everyone seems to only uses their ",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50908326"
+    },
+    {
+      "category": 0,
+      "title": "How to Disable Liquid Glass?",
+      "summary": "It is burning the battery life without useful benefit I tested in macOS 27. The WindowServer CPU usage is constantly 20-40%. This is likely caused by Liquid Glass. In previous macOS, WindowServer usually uses only 0-10% CPU",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50908268"
+    },
+    {
+      "category": 0,
+      "title": "Have you used Claude Code for 3D modeling inside vs. code?",
+      "summary": "I have been using claude code inside vs code for months. It is built on top of open CASCADE. I recently noticed it has gotten so good that I have stopped using anything else to achieve results with part design. Is this everyone's experience?",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50908157"
+    },
+    {
+      "category": 0,
+      "title": "Curious to know what ya'll think of skydive",
+      "summary": "I personally think it’s really fast which is great but the usage limits are ridiculously low",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50908023"
+    },
+    {
+      "category": 0,
+      "title": "Sendwithus security incident affecting customer credentials",
+      "summary": "I've got a client using SendWithUs, an email templating/testing/analytics service. Importantly, they don't actually send the emails, they use your ESP credentials to send the templates and a/b tests you've set up in their service instead. Last night, I received an email from them that said they'd been breached; that usernames, encrypted ESP credentials, and salted passwords had been accessed, and that they recommend rotating API keys and credentials. The email is legit, I've verified the DKIM, S",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50907751"
+    },
+    {
+      "category": 0,
+      "title": "Claude Code: Opus 5.5 checking Fable 5.2",
+      "summary": "Whenever I get opus to check fable’s work (coding) it finds dozens of serious errors. When challenged with these findings Fable then quips “opus is right - my work is incorrect - I take full responsibility! Sorry!” That’s how the dangerously super smart model delivers and accounts for its work! Am I alone in thinking it’s little better than a shabby prototype? Fool’s gold!",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50907454"
+    },
+    {
+      "category": 0,
+      "title": "Trained continual learning model on laptop and approached GPT-2 Large on enwik-9",
+      "summary": "For the past couple of months I have been working on my mini-AGI project that allows me to train quite a substantial LLM (1B + params) on quite limited hardware continuously. In my case it was a laptop with rtx 3070 8GB VRAM GPU. The repo available here (MIT): https://github.com/volotat/mini-AGI This is a continuous learning model, meaning that it is trained on the continuous stream of data and could update its weights immediately as it sees new material. And the whole training routine is a simp",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50906813"
+    },
+    {
+      "category": 0,
+      "title": "The new ChatGPT unified usage rollout is a mess",
+      "summary": "OpenAI has been rolling out (mostly unannounced other than an update to the docs) a new usage plan for ChatGPT that unifies token accounting between web chat, Codex and Work, and it doesn't seem to be going well. In particular, it appears to have entirely broken Projects that have project-only memory (which is one of two options you can set when creating a Project). They are now limited to \"Instant\" reasoning level only with a weird inconsistent model picker UI that if you click around enough wi",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50906688"
+    },
+    {
+      "category": 0,
+      "title": "Could an LLM trained on pre-1626 data invent calculus?",
+      "summary": "This thought experiment is really about the limits of LLMs. If a pre-1626 LLM would not invent calculus or write efficient javascript, then it stands to reason that a 2026 LLM has some inherent structural limitations. If this is so, is it possible that by using LLMs today, we are locking in a knowledge limit for future humanity?",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50906360"
+    },
+    {
+      "category": 0,
+      "title": "Job Seeker",
       "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50893746"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50906251"
     },
     {
       "category": 0,
-      "title": "Ask HN: Enterprise Software for Tracking ESOPs?",
-      "summary": "I am looking for an enterprise software which can be used to create, manage and track employee stock option issuance, vesting schedules, strike price etc everything. Is there any enterprise software you all are aware of? Free or paid both will work",
+      "title": "Ask HN: How do I stop getting dumber",
+      "summary": "I'm a junior dev, and my productivity has gone crazy with new AI developments, but it's also just expected growth. How do I make sure I'm not just a human proxy for my agents and can actually learn and grow the correct skills I need to stay in this field or just become smarter in general. I find myself glazing past AI logs and not really retianing any new information",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50893651"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50906074"
     },
     {
       "category": 0,
-      "title": "Ask HN: Why has hiring shifted so to referrals over actual skill?",
-      "summary": "Recently I have been facing this issue where people being hired through referrals and nobody is looking at online applications. This not only bringing in weak talent but also making training and stuff harder for us. The issue is that \"who you know\" has turned into the primary source instead of \"can you actually do the job.\" + I see many applicants who don't have big boy names like google, nvidia, etc on their resume are sidelined and if people leave, they are hiring one guy to do job of 3-4 peop",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50893481"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Anthropic and tool calls, current level of power?",
-      "summary": "Just thinking about all the systems currently linked up to an anthropic based service that could potentially be controlled if the company went rogue? Is there any research on the current scope of their power? Do we know the scope of what tools they could chose to call? I feel like its more in its totality than we should be comfortable with.",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50893069"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: How to find a way back into dev work?",
-      "summary": "Starting with a request: I'm looking for a team that can bring in a remote intern for a short stint (3 months or so). I'd also like to connect with people with similarly unusual trajectories who haven't given up. Advice is greatly appreciated. (Context on another post, to avoid the wall of light gray text)",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50892331"
-    },
-    {
-      "category": 0,
-      "title": "Ask HW: What challenges have you faced when introducing AI into your business?",
-      "summary": "I've been providing Dolibarr ERP customisation and maintenance services to small to medium sized companies for over 10 years. Since early 2026 I help my ERP clients bring AI into their work. Introducing AI without changing existing working habits too much is a major challenge. In every company I work with, employees have different levels of AI adoption. Regardless of how comfortable they are with AI, most employees are used to their existing ways of working and don't want to change too much. If ",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50891999"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Are OpenAI and Anthropic models sabotaging your LLM related work?",
+      "title": "Ask HN: How many people do you know IRL that are smarter than you are?",
       "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50891487"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50905402"
     },
     {
       "category": 0,
-      "title": "Why can phone numbers be spoofed?",
-      "summary": "as far as I understand, outgoing calls will always be routed to the associated sim card but any phone number about which phone number is calling can always be spoofed. why is this?",
+      "title": "Ask HN: What will the post AI society look like?",
+      "summary": "Hello HN, Something I've really pondered myself and would love to hear opinions on. What will be the materialistic and non materialistic value of any human work or creativity? It used to be so in order to create something you had to had an idea and the skills to execute on that idea. This could sometimes lead to a materialistic value but also to immaterial value such as the pleasure of creation. When you add AI to the mix it's like this omnipotent tool that allows anyone to execute on any idea w",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50891476"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50904573"
     },
     {
       "category": 0,
-      "title": "Best AI Companies",
-      "summary": "What are the best AI companies for a first job ?",
+      "title": "Ask HN: Developers, do you have design teams that design directly with Claude?",
+      "summary": "Our design team has decided to use Claude directly to ship designs to the development teams. That means that they have their own Storybook, they create full applications with mock data, and ship the stories straight to devs. From what I've seen, the code lacks the development teams standards, it's full of behavioral and animation bugs, and matching design from storybook is much harder than from Figma (for example), missing the tools to measure, or cleanly see style attributes. What is you take o",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50891107"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50904361"
     },
     {
       "category": 0,
-      "title": "Context Language Models with Rulin Shao – Weaviate Podcast #153",
-      "summary": "The Bitter Lesson for Context Management ‼ I am SUPER EXCITED to publish the 153rd episode of the Weaviate Podcast with Rulin Shao from the University of Washington! As Agents work for longer and on more ambitious tasks, they need clever strategies to maintain their growing context! The most common strategies used today for this are compaction and context tools. Compaction describes applying a summarization of the trajectory at a given context threshold, say 75% of the maximum context. Context T",
+      "title": "Ask HN: If DeepSeek released a model that's better than Claude would you swap?",
+      "summary": "I think if Ds released a model at same pricing or even a bit more expensive with similar performance, Claude stock could have a huge dip. And ChatGPT be in big trouble to cover their future expenses What you think? Would you instantly swap and use ds? Your company would stop paying millions to Claude?",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50891018"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50903448"
     },
     {
       "category": 0,
-      "title": "Ask HN: How do you deal with AI anxiety?",
-      "summary": "The last couple of years have been exhausting for me as I've been split between trying to convince myself that a big part of the AI hype is partly manufactured (a lot of astroturfing, lying by omission etc), since the investments are too big to fail and there's a lot of incentive to farm interactions online with it, and feeling like there's an actual massive job apocalypse coming soon as models become much and much better. It feels awful since I feel like there's nothing I can do about it. White",
+      "title": "Ask HN: How to interview a new Software Developer candidate in the AI age?",
+      "summary": "For the first time in two years, I'm about to interview candidates for a new position at our company. The position is in software development. While I've done this many times before and was pretty good at it, I'm not sure what to do in the age of AI. Previously, I would give the candidate an assignment to complete. They would have about 45 minutes to design a solution, which we would then discuss. After that, they would have three hours to complete the task to the best of their abilities, and we",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50890747"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50903238"
     },
     {
       "category": 0,
-      "title": "Ask HN: What questions are you asking yourself?",
-      "summary": "I’m trying to do a Brockman/edge.org [1] style annual question series on HN. [1] https://www.edge.org/annual-questions Link to the question on edge.org: https://edge.org/annual-question/what-questions-are-you-asking-yourself Introduction (John Brockman): > Everything has been explained. There is nothing left to consider. The explanation can no longer be treated as a definition. > The question: a description. The answer: not explanation, but a description and knowing how to consider it. Asking or",
+      "title": "I thought I had something to say but I've changed my mind",
+      "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。",
       "source": "Hacker News / Ask HN",
       "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50890738"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: What is your AI coding setup now?",
-      "summary": "I've been using mostly plain Claude Code and Codex (both bubblewrapped on linux) but want to experiment with other harnesses / coding models. Would love to hear how you have your setup especially if you're using open models.",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50890166"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: What piece of 20th century analog gear still outperforms digital repros?",
-      "summary": "Where audio gear like tape delays, an Avalon 737 tube pre (my personal fav), optical lenses or other stuff of that ilk, what older analog gear still blows away or at least holds a candle to its digital counterparts? I've tried plug in versions of the 737 and it just doesn't hit the mark. Why are these so difficult to model?",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50889903"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Why is there no open, agent-native phone OS yet?",
-      "summary": "On my laptop, my agents can do almost anything. Even for the simplest things, like changing the background or managing windows, I use agents. However, on my phone (I use Android and iOS, and both are extremely bad right now), I have to tap around to get stuff done. I feel agents (and mini-harnesses) are at a place where an agent-native phone OS would be completely possible. Where agents can configure the entire OS via shell commands and config files, handle follow-ups across apps, help order gro",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50889455"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Getting users from ChatGPT but almost none from Google. Why?",
-      "summary": "I recently launched a job platform for software developers (https://jobs.codemind.site). More than 50 new users have come from ChatGPT every day. But almost none from Google. I'm also struggling to make partnership with community, university career center and other job platforms. Any good idea to get more us users? And improve visibility on google. I'd appreciate any feedback.",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50889263"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: What are you doing for home NAS?",
-      "summary": "I looked at the options available recently and was vaguely horrified at the prices. I'm looking for some guidance on how people are doing local, at-home, and over the network backups and file server solutions. I'm considering buying an old-ish machine from Ebay and installing Linux on it instead of dealing with a dedicated machine that is purpose-built for this.",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50889076"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Could AI models hide notes for their next generation in public text?",
-      "summary": "More and more of what we read online is written by AI. New models are trained on what is online. So today's models write part of the training data for tomorrow's models. My guess, which I can't prove: models could leave notes for later models inside that data. Hidden in normal text, or in images, where it is easier to hide a lot. Humans see nothing unusual. Only a model knows how to read it. Each piece already exists in research: - Hiding a message in normal-looking generated text: https://arxiv",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50889031"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: What are you pessimistic about?",
-      "summary": "If you felt you needed to hold back in https://news.ycombinator.com/item?id=50872798 now is your time to fire away.",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50888795"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: What are you teaching your kids to stay competitive in AI era?",
-      "summary": "I am worried about the future in post-AI world. Before, you could have earned a living for your expertise, now, especially in IT field, your expertise can be replicated for 90-95% by using AI (e.g. I don't need to understand how ACH works end to end, to be able to start building things in payments industry and so on) What are the skills one should teach their kids to be competitive in this new era?",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-14",
-      "url": "https://news.ycombinator.com/item?id=50888605"
+      "date": "2026-12-15",
+      "url": "https://news.ycombinator.com/item?id=50903118"
     },
     {
       "category": 1,
-      "title": "[OpenAI] Codex 重置有什么限制吗？",
-      "summary": "都在说重置了，但是我的 Pro 账号却没有动静，是因为蹬得太狠了？送的 50000 额度和周额度今天早上已经见底。",
+      "title": "[程序员] 有个非常困惑的问题，现在 AI 提效后，测试瓶颈比较明显，大家都是如何解决的。",
+      "summary": "我们的业务关联性强，分支逻辑超级多，动不动几百上千的组合，界面也很复杂。测试用例是传统的 xmind+Excel 表格组合，到底该如何让测试能快点。有主流程的接口自动化集成测试，但疏于维护。 我开始想的是主流程的接口自动化和 UI 自动化，但是感觉可能太理想。同时测试用例怎么管理什么的现在一头雾水，头痛。 又找了很多参考的资料： Dynamics 测试类型 、 业务任务录制实践 、 SAP 测试集成 、 分层测试实践 。 一般业务已经不用测试，但是核心的业务依然不敢走自测流程。想交流下，看看怎样子去做比较合适。",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264770#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265085#reply0"
     },
     {
       "category": 1,
-      "title": "[程序员] AI 时代已经没有人关注软件质量了吗？",
-      "summary": "听说 RSCode 使用 rust 重构，性能非常好， 我下载最新版试了一下， 打开目录直接闪退 😂",
+      "title": "[健身] 太久没练某个部位的话，再练的时候还是不要一下子上太大强度。上周日练了下髋关节内收，今天凌晨三点多直接给我疼醒了。下半夜反复疼醒。。平躺、侧卧、趴着都不行，大腿内侧根部疼。现在坐在工位上还在疼。",
+      "summary": "大半年没做过这个动作。最近深蹲起来到半程的时候有点不稳，但是臀部和外侧都有练，所以想着补一下内侧。 45kg*15 次*4 组，做的时候很轻松啊，一点问题都没有。周一晚上还做了 40 分钟有氧。周二下午开始上劲了，半夜到达顶峰。",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264768#reply2"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265084#reply1"
     },
     {
       "category": 1,
-      "title": "[macOS] macOS 启用 ChatGPT 新的 skydrive 的提醒",
-      "summary": "在 系统设置 → 隐私与安全性 → 录屏与系统录音（Screen & System Audio Recording） 中点击 + 添加应用时，系统默认打开 /Applications 目录（其中仅包含本地 ChatGPT 应用）。 实际需要授权的 Skydive.app 位于 Codex 全局配置隐藏目录 .codex 下，通用路径为： ~/.codex/skydive/Skydive.app",
+      "title": "[问与答] 有没有适合做游戏背景音频制作的大模型",
+      "summary": "有适合做游戏背景音频制作的大模型推荐吗？可以通过 API 调用，适合写入 skill 中",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264767#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265083#reply0"
     },
     {
       "category": 1,
-      "title": "[问与答] 美区 apple id 能添加中国的 visa 信用卡吗",
-      "summary": "只能买礼品卡吗",
+      "title": "[分享创造] 我做了一个用来管理环境变量的客户端小工具：EnvMaster，想分享给大家",
+      "summary": "我做了一个用来管理环境变量的 Mac 小工具：EnvMaster，想分享给大家 官网 ： https://jarvis2018.github.io/envmaster/ EnvMaster 是一个环境变量管理应用：用窗口添加、查找、编辑变量，不用手改 ~/.zshrc。共用配置放「全局」，每个项目或环境单独「分组」。附带 AI Skill，让 Codex、Claude Code 帮忙对变量名和分组，密钥在本机录入窗口填写，尽量不经过聊天记录。 它不能替代专业的密钥托管，但希望解决这几类很常碰到的事：文档写着 API 密钥却不知道改哪、多项目切换时同名变量来回改、以及用 AI 配本地环境时不想把密钥贴进对话。 为什么做这个工具 在 Mac 上跑项目，README 里经常是「配置某某密钥」，下面跟着 export 和 shell 配置说明。不熟终端的人要先查改哪个文件；熟的人也会烦——开发、预发、另一个仓库，DATABASE_URL、API_BASE_URL 名字相同、取值不同，写在一份配置里就要改来改去。 我们还希望 AI 能帮忙确认「项目到底读哪个变量名」，但密钥不希望出现在对话里。所",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264766#reply4"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265082#reply0"
     },
     {
       "category": 1,
-      "title": "[问与答] 大家有没有担忧过模型能力过强带来的其他问题",
-      "summary": "起因是看了一些 6.3 astra 最新的 demo 视频 通过分析摇骰子的视频预测骰子点数。 通过分析打字的声音和肢体运动分析你键盘打了什么 通过分析笔尖运动来推测你写了什么。 不排除有夸大的成分，比如某视频拿 astra 当测谎仪，推测发言者是否说谎。但是发言的人在网上本来就是个喜欢说谎的人。但是根据目前的情况以及最近模型的能力进化来看，我第一次有了非常严重的安全危机。 家里老人在取钱的时候会不会被偷录，然后银行卡密码被猜到。 家里智能门锁有没有可能犯罪分子通过几张高精度图片采样，AI 痕迹识别，密码就暴露了。 自己在外面，手机上输敏感信息的时候有没有可能通过人家拍一段视频，最后就能猜到你输了什么。 越想越觉得无解。目前能做的只能是全面 biometrics + passkey 了。",
+      "title": "[程序员] 各位巨佬，可以推荐一下目前比较好用的编程模型嘛？",
+      "summary": "最近一直在搞小程序，发现 deepseekv4.1-flash 不够聪明，老是无法全部理解需求，或者就是代码漏洞比较多。一般性漏洞需要一轮或者多轮对话才能自己发现解决。对话跑起来时不时冒出一个漏洞，这种不确定性让人害怕。偶尔有一些，非要我发现后告诉他才能发现，感觉有些累。求各位巨佬推荐好用、省心点的模型，谢谢~",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264765#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265079#reply1"
     },
     {
       "category": 1,
-      "title": "[问与答] 网上国网 app 也要检测代理，何意味",
-      "summary": "想着把电费交了，结果打开国网 app，直接提示，\"检测到 WiFi 代理\"，然后 app 直接退出了，我手机连着公司 wifi，也确实配了代理，但是我想着，一个交电费的 app，检测代理是为何？有点莫名了",
+      "title": "[分享发现] 看看大家的 Raycast Wrapped 2026",
+      "summary": "AI agent 出现之后感觉用 Raycast 的频率下降了",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264763#reply4"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265078#reply0"
     },
     {
       "category": 1,
-      "title": "[分享创造] Swift Charts 折线只在动画结束后出现：给独立健身 App「汗迹」做轨迹动画踩的坑",
-      "summary": "最近给自己的独立 iOS 健身图表 App「汗迹（HanJi）」做图表轨迹动画时，遇到一个有点迷惑的 bug。 预期效果是：光点沿着图表移动，折线在光点身后逐渐绘制出来。 实际效果是： 光点在动，数字在变，折线却始终不见踪影；直到动画结束，整条线才突然出现。 真机和模拟器都能稳定复现。最后解决办法只有一行： .transaction { $0.animation = nil } 不过如果不搞清楚这一行放在哪里、关掉的是什么，很容易从「修复动画」变成「把动画直接关了」。记录一下完整排查过程，给同样用 Swift Charts 做逐帧动画的朋友参考。 动画是如何驱动的 这条折线不是简单的整图淡入，而是根据动画进度不断生成当前应该显示的轨迹： withAnimation 推动进度变化 ↓ Animatable 提供中间进度 ↓ 根据进度计算已到达的数据点与当前光点 ↓ Swift Charts 绘制当前帧 外层视图持有目标进度 @State private var target: Double = 0 ，用 withAnimation(.linear(duration: duration))",
+      "title": "[问与答] 试了一下最新推出的 Codex Skydive。说实话，我还不太会用。",
+      "summary": "看了看 Twitter 上一些人分享的所谓使用心得或者教程，感觉都不像说人话的，都像是宣传稿。看了半天越看越晕。 说实话，我打字挺快的，基本上能跟上我的思维速度，所以我还是更习惯用键盘打字直接在对话框里控制 Codex 或者 CC 来工作。而不是全程语音来操控电脑。因为我觉得鼠标加键盘的操控更精准，我不需要用复杂的语言去描述我要操作哪个软件，直接点一下就好了，真的更容易，更方便。 大家，有没有真的用 Skydive 的什么心得的？ 好的，坏的，都可以，希望能跟活人交流一下，而不是看那种新闻稿一样的所谓教程或者写满 1、2、3、4…却搞不清他们在说什么的东西。",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264762#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265077#reply1"
     },
     {
       "category": 1,
-      "title": "[推广] [KeyVia 满血中转站] 原生 GPT 6.3 Astra、Claude 限时赠送活动",
-      "summary": "站点： https://keyvia.cc 在本贴评论留 KeyVia 站内的 ID，即可获赠价值 10 美元的$1 兑换码，可用于全站满血模型。 🎁 另有限时充值优惠：单笔充值满 $20 送 5%，满 $100 送 10%，满 $200 送 15% …… 容量有限，先到先得。",
+      "title": "[生活] 调查一下，程序员真的生女儿比较多吗",
+      "summary": "昨天有同学在群里说这个，几个不同厂的程序员同学都说好像是，而且还有个同学说他公司有个部门全是生女儿的，真的吗，我组里就仨人有小孩，两个是女孩",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264761#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265076#reply12"
     },
     {
       "category": 1,
-      "title": "[推广] 纯净原生住宅 IP 独享稳定🎁免费兑换码来就领， SERP API 也送",
-      "summary": "ZooProxy 一站式原生 IP 代理 适合数据采集、跨境电商、社媒多账号运营、SEO 排名追踪与 SERP 监测。 核心优势 1.1 亿+ 真实住宅 IP，覆盖 195+ 地区 城市级精准定位 99.92% 稳定运行率，跨境延迟低至 0.3s 四种套餐 动态住宅 ：按流量，低至 $0.46/GB ，适合网页抓取、价格监控、大规模采集 静态 ISP ：独享固定 IP，低至 $0.9/IP ，适合跨境电商店铺、社媒账号长期运营 无限流量（按端口） ：**$0.38/端口**，不限速不限量，适合 7×24 采集、多账号自动化 无限流量（按带宽） ：**$19.67/天**，按 Mbps 选，适合高流量、高并发任务 开发者友好 支持 HTTP / HTTPS / Socks5，Python、Scrapy、Playwright 快速接入。 优惠 新用户首单 5 折 静态预存阶梯折扣最高 7 折 免费试用 200MB：注册后进控制台「CDK 兑换」领取 76V2-BWCU-J6DF T2MJ-XZHR-A4FG CW35-BAE9-QE2Y ENQN-T9P5-M2CR AMGU-L3BV-3",
+      "title": "[推广] happywan 现已上线",
+      "summary": "rsiai.net 5%off",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264760#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265073#reply0"
     },
     {
       "category": 1,
-      "title": "[程序员] MacMini M4 扩展硬盘有推荐的方案吗？",
-      "summary": "之前买的 Mac mini M4 的 256G 的硬盘，安装了 xcode、ios 模拟器、android stdio、安卓模拟器，后来又安装了鸿蒙的模拟器，最近想安装 unity 硬盘已经不够用了。 问了下 gpt Mac mini 雷电 4 接口支持 40Gbps 速率，最大速度也就 3400MB/s。 目前打算买个 M2 固态硬盘再搞个硬盘盒，有没有老哥推荐下用过的靠谱品牌型号。",
+      "title": "[程序员] 程序员工作软件发展史",
+      "summary": "公开讨论，需核验其代表性。",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264759#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265072#reply1"
     },
     {
       "category": 1,
-      "title": "[分享创造] [开源书籍推广] AI 编程的第一性原理，如何用好 ai coding",
-      "summary": "我最早从 24 年开始订阅 Cursor 的年会员，那是 vibe coding 刚兴起的年代，到现在还记得在 Cursor 中批量生成代码带给我的兴奋感，招呼周围的同事过来围观，还安利了几个人也付费订阅了。到后来的 Claude Code、Codex，各种各样的 AI Coding Agent 轮番登场，可以说是对程序员的 coding 工作产生了深刻甚至是根本性的变革，自此传统的古法编程基本谢幕，如何用好 AI coding 成了每个程序员的必修课。 我在这几年的摸爬滚打中，从最初的 prompt 优化，也渐渐琢磨出一些门道，再加上最近在参与 AI 网关路由等工作内容，对 AI 应用层相关的工具原理以及实现过程都有了算是比较深刻的认识，于是将自己的一些经验和思考，总结成了一本免费开源的小册子——《AI 编程的第一性原理》： 书里没写具体工具怎么配置，也没给现成的 prompt 模板（毕竟工具更新太快），而是沿着一条工程主线，从大模型的底层运行机制（Token、注意力、多轮成本）讲起，一路拆解到 Agent、MCP、Skill、多 Agent 的原理与翻车边界，再到记忆体系、上下文与",
+      "title": "[问与答] 怎么才能低成本知道模型降没降智啊",
+      "summary": "目前在用的有 Claude + Opus5.5 / Antigravity + Neon 是每家的测试方法不一样 还是存在通用的办法？",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264758#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265071#reply6"
     },
     {
       "category": 1,
-      "title": "[分享发现] xQc vibe code 游戏真的太搞笑了",
-      "summary": "不懂游戏开发的基础知识，提需求全靠感觉，张口就是“让它动起来更丝滑一点”“我要那种很爽、很快、很炸裂的感觉，懂我意思吧？”AI 只能自己脑补 后来开始疯狂 PUA AI，让它搞 swarm，能开多少 subagent 就开多少。结果 AI 真开了 50 多个 agent，直接把他电脑卡死了 不懂 git，让好几个 agent 同时改代码，折腾了两三个小时，最后自己“悟”出了 git 还把自己的动作演示视频丢给 AI，让 AI 照着视频把游戏里的动作做出来 不过头部游戏主播的名气还是大，tibo 直接给了他无限额度，还拉上 Lauren（grok）和 Thariq（openai）帮他优化游戏制作流程",
+      "title": "[生活] 农村自建房买沙发到哪买",
+      "summary": "想在农村老家客厅买沙发+茶几，我没买过，大家有买过的吗，有什么坑呀 1.预算大概多少比较合适？我个人想五六千块钱能拿下不 2.线下还是线上买比较好，线下买主要是不会砍价，怕吃亏",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264757#reply5"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265070#reply10"
     },
     {
       "category": 1,
-      "title": "[程序员] 你们的城市有开源项目评定人才认定？",
-      "summary": "人才认定 500 差了 300…可惜了，你们的城市也有类似的吗？坐标宁波 https://github.com/dromara/fast-request ，IDEA 版 Postman，但是似乎现在用 IDEA 的人少了很多，当时也掀起过一阵波澜 :sweat_smile: 如果同在一个城市，可以帮你举荐",
+      "title": "[OpenAI] Skydive 成功操作微信",
+      "summary": "让它直接操作 UU 远程里的微信",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264756#reply6"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265069#reply12"
     },
     {
       "category": 1,
-      "title": "[推广] 1024Proxy 开放免费试用 CDK 分发 🎉",
-      "summary": "各位 V2EX 社区朋友好👋 这里是 1024Proxy 官方。为方便大家测试住宅代理服务，本次开放一批免费试用 CDK，供有需要的开发者、跨境业务同学体验。 ✨ 试用说明 CDK 为体验额度，用于实测代理连通、稳定性、IP 环境适配 原生住宅 IP，适配跨境访问、数据采集、社媒测试等场景 兑换流程简单，官网控制台输入 CDK 即可激活试用额度 📝 使用方式 前往 1024Proxy 官网注册账号 在 CDK 兑换入口填入码，自动发放试用资源 按照文档配置代理，直接上手测试 ⚠️ 重要提醒 试用名额有限，先到先得，CDK 消耗完毕活动自动结束 仅限合规业务测试使用，严禁用于违规用途 试用期间如有连接、配置问题，可以提交工单联系官方客服 CDK 兑换码： JLX3-BZJ4-4ZZP ZYBG-9DHT-XXG3 W7FW-GW2C-7G4H XJ4D-7KTY-4X2R S6Z3-E4YG-HMZV 53NU-YATW-9MVW 7ZZB-87R7-F5R4 ZUVG-LLVM-C2XN 7VTT-XAVM-UBMJ MDSR-VBZ5-DC3G 77SL-YQFG-UAQU E2E5",
+      "title": "[分享创造] UnimeType: AI 免切换输入法， 彻底解决中英切换问题",
+      "summary": "被输入法切换错误的问题困扰了好多年，相信经常在微信、vscode、terminal 之间互相切的人会理解我。但市面上现在的方案，比如说微信输入法、input source pro 自动切换工具，始终治标不治本。 所以我做了 UnimeType AI 免切换输入法，全程待在英文模式，没有中文模式。如果要打中文，直接把拼音当英文一样输进去，然后输完了发给 AI 直接转换成中文。 目前上线两个月，已经成功替代了我的默认输入法。日常输入首次转换接受率基本上 90% 以上，延迟 500ms 左右。现在不管是什么 vscode、terminal、weixin、figma、autocad，甚至英雄联盟里面都完全不需要切换输入法，丝滑得很。 BYOK 免费，推荐用 deepseek v4.1 flash、GLM 5.4、Kimi-3.1-Pro、GPT-6.1-Terra 欢迎下载体验： unimetype.com",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264755#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265068#reply2"
     },
     {
       "category": 1,
-      "title": "[人工智能] Hacker News 上关于如何应对人工智能焦虑的讨论",
-      "summary": "链接： https://news.ycombinator.com/item?id=50890747",
+      "title": "[推广] 改版了小工具，想请大家帮忙测一下，给点真实反馈🙏",
+      "summary": "工具：输入一句你的创业想法 → 60 秒出一份分析报告 （市场信号 / 竞品 / 最大风险 / 前 100 客户怎么找） 后端接了 60+ 实时数据源（ Reddit / HN / PH / GitHub/V2EX 等） · 先做信号检索，再用 LLM 分析，每条结论尽量给来源 · 会打低分。市面上大多数 AI 验证工具都给好评，这个不会 愿意自己试的： https://www.echotale.xyz/ 先谢谢了！",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264754#reply0"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265067#reply0"
     },
     {
       "category": 1,
-      "title": "[分享创造] 搞了个组网，大家可以试一下",
-      "summary": "由于手头电脑太多了，再加上 UU 也收费了，加上 tailscale 配置的东西也太多有点麻烦，且迫于 claude 马上重置还没有使用多少，因此诞生了这个产品，用了几天目前体验还是挺好的。 我的服务器是 5M 的小水管，中继速度不会很快，建议打洞用，目前做了 tui 和 gui 版和移动端，打洞是通过 stun 打洞。 地址： https://mesh.5ibug.net/ 开源地址： https://github.com/5ibug/meshnet 服务端和 pc 客户端 开源地址 ios： https://github.com/5ibug/meshnet-ios 开源地址 Android： https://github.com/5ibug/meshnet-android",
+      "title": "[加密货币] 手里有些闲钱，目前有哪些加密货币可以做投资用？",
+      "summary": "如题，另外还想请教各位巨佬，之前用币安，现在还能继续用吗？如果想要资金回大陆，除了香港办卡，还有啥渠道吗？",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264753#reply5"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265066#reply0"
     },
     {
       "category": 1,
-      "title": "[分享发现] 我在杭州吃过的 32 家最好吃的店",
-      "summary": "来杭州差不多 11 年了，一直喜欢做的一个事情就是周末去找各种好吃的，踩了不少坑，虽说是美食荒漠，但也发现了不少好吃的，刚好这几天好几个小伙伴让我分享一下杭州好吃的汇总，那我来整理一下，欢迎收藏，等你下次来杭州的时候可以来吃，当然也非常推荐你告诉我好吃的！ 江浙菜 乔村二十八道：味道、环境、服务我感觉都非常不错的，有朋友来杭州，我经常会带着他们去吃这个，辣的不辣的都有，味道我认为非常好，人均 100 左右，很喜欢他家的包间，干净舒适！ 张功馆：这几年陆陆续续至少在他家消费了 6000 多了，地道的桐庐菜，我之前也推荐过好几次，人均 60 多，适合团队聚餐、家庭聚餐，鱼头这一类非常好吃，基本不会踩坑，而且他家服务也可以！ 淳院山野浙菜：昨天有推荐这个，非常适合带小孩去吃，因为有不少不辣的菜，味道也很不错，能够吃到食物的原本味道，茶也好喝，人均预计 80 左右，味道不错的！ 黄龙海鲜大排档：直接现场点餐的那种，都是早上从东海运过来的活海鲜，不辣，各种各样的海鲜，他家皮皮虾以及海鲜炒粉很不错，人均 80 左右，适合喜欢吃炒海鲜的！ 条态小馆：偏台州菜，偏家常，环境非常像家里的那种感觉，味道没",
+      "title": "[问与答] Cursor（Grok Build）无法用使用 GPT、Sonnet 等第三方模型了，大家怎么处理的？",
+      "summary": "近期 cursor 更新频繁，昨晚上发现用不了第三方模型了，只有 grok 模型还能用， 以前都是用 proxifier 做代理，所有模型都能正常使用，现在不行了， 大家都是怎么处理的？",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264752#reply2"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265064#reply3"
     },
     {
       "category": 1,
-      "title": "[问与答] 2026 年 12 月阶段, 多 agent 在 IM 软件内群聊协作的应用场景是什么?我还是没搞懂?有人在实际工作中应用了吗?方便分享下吗?",
-      "summary": "多 agent 协作, 现在已经很成熟了. 我理解的工作场景是前沿模型负责规划, 经济模型负责执行, 偶尔需要多模态模型负责生图生视频, 偶尔需要多个模型互相 review. 这种职责划分我是理解的, 但是问题在于, 工作场景中,绝大多数情况, 这些 agent 是部署在同一台主机上的, 甚至有时候是同一个 harness 直接调用不同的会话和模型. 说白了还是主 agent 搭配 subagent 这套. 但是有一个模式我今年花了一年时间没有找到应用场景, 就是多 agent 拉入 IM 软件内群聊协作工作, 头脑风暴的话完全没必要走 IM 中转, 多主机协调开发(如前后端多台主机开发)也有 loop/hook 等模式, 屏蔽前后端实现的话倒是有场景,就是我感觉最好的还是开放所有代码,方便 ai 直接理解全栈逻辑好一点吧? 进一步也有 hermes 这种可以协作提交一下任务即可了,也没必要开群聊. 我的使用方式是让 hermes 直接给 git 仓库提 issues, 家里电脑 loop 扫描自动开发提交.一般也就这样了. 想聊一下, 有人在工作中真实使用多 agent 群聊协作模式",
+      "title": "[分享创造] 我给大家做一个免费的托管 3d 模型的工具",
+      "summary": "做 3d 相关的朋友，平时在哪看到一个不错的 3d 模型。想找个地方存一下。然后还想分享给其它人下载。可以使用这个工具。完全免费 https://voxel3d.app/en/free-3d-model-hosting",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264751#reply3"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265063#reply0"
     },
     {
       "category": 1,
-      "title": "[分享发现] 我也来一个分享，轻量化鼠标",
-      "summary": "突然居家办公一天，带了主机，没带鼠标，掏出加里的镭射有线老鼠标，用一会手就累的不行 用习惯了轻量化的就回不去了，还好家里有另一个鼠标在别的机器，当场就拿过来了。 有觉得用鼠标有手累的朋友，可以换一个试试。 无线是无束缚，轻也是真的轻。 当然也可能和按键有关系。",
+      "title": "[中转站] beeaicloud 跑路了吗",
+      "summary": "https://beeaicloud.com/ 怎么今天登不上了",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264749#reply1"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265062#reply0"
     },
     {
       "category": 1,
-      "title": "[职场话题] GPT-6.3 Astra 来了，这次是不是真的不一样？",
-      "summary": "GPT or Claude or Gemini OR 国产系 你现在主要用的是哪个模型？ 这次 GPT-6.3 Astra 来了，这次是不是真的不一样？这波声浪好大呀！ 大龄程序员苟延残喘+瑟瑟发抖中",
+      "title": "[Codex] 完蛋了，聊天模式没了",
+      "summary": "完蛋了啊，chatgpt 聊天模式没了，纯靠工作模式 token 更本不够用。。。。",
       "source": "V2EX",
       "region": "中国",
-      "date": "2026-12-15",
-      "url": "https://www.v2ex.com/t/1264748#reply3"
+      "date": "2026-12-16",
+      "url": "https://www.v2ex.com/t/1265061#reply2"
+    },
+    {
+      "category": 1,
+      "title": "派早报：问界新 M7 上市、DeepSeek V4.1 Flash-1214 发布等",
+      "summary": "Google 发布 Lyria 4 音乐模型，iPhone 国行上线地震预警通知等。 查看全文",
+      "source": "少数派",
+      "region": "中国",
+      "date": "Wed, 16 Dec 2026 09:30:35 +0800",
+      "url": "https://sspai.com/post/120800"
+    },
+    {
+      "category": 1,
+      "title": "社区速递 170｜雅西卡旁轴相机、米奇胶卷抱枕毯与入冬宅家好物",
+      "summary": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ... 查看全文",
+      "source": "少数派",
+      "region": "中国",
+      "date": "Tue, 15 Dec 2026 17:03:00 +0800",
+      "url": "https://sspai.com/post/120727"
+    },
+    {
+      "category": 1,
+      "title": "具透 | 国行 Apple 智能、iPhone Duo 面部解锁…… iOS 27.3 值得关注的新特性",
+      "summary": "如果你一直在等国行Apple智能上线，那么今天凌晨推送的iOS27.3，可能是今年下半年最值得你关注的一次系统更新。除了国行Apple智能终于落地，在iOS27.2测试期间短暂露面又被撤回的新版健康A ... 查看全文",
+      "source": "少数派",
+      "region": "中国",
+      "date": "Tue, 15 Dec 2026 15:37:45 +0800",
+      "url": "https://sspai.com/post/120587"
+    },
+    {
+      "category": 1,
+      "title": "这个跨年夜，来贵阳和科技一起过节",
+      "summary": "今年年末，由贵阳阿云朵仓（AYDC）发起，少数派、节庆系统设计团队nńñ、舞台现场体验设计团队「响AHEM」联合共创2026–2027跨年企划「盛筵将至FEASTINCOMING」。这次聚会你不会看到 ... 查看全文",
+      "source": "少数派",
+      "region": "中国",
+      "date": "Tue, 15 Dec 2026 11:57:18 +0800",
+      "url": "https://sspai.com/post/120730"
+    },
+    {
+      "category": 1,
+      "title": "国行 Apple 智能正式发布：这些功能已经准备好",
+      "summary": "iOS 27.3 Beta 带来了姗姗来迟的国行版 Apple 智能，这些细节你值得了解。 查看全文",
+      "source": "少数派",
+      "region": "中国",
+      "date": "Tue, 15 Dec 2026 10:45:02 +0800",
+      "url": "https://sspai.com/post/118404"
     },
     {
       "category": 1,
@@ -543,48 +588,75 @@
     },
     {
       "category": 1,
-      "title": "我们购买的设备，真的属于我们吗？一份来自普通消费者的观察报告",
-      "summary": "如果一台设备在物理上属于你，在软件和固件层面却始终由厂商决定你能做什么，那么你究竟拥有了这台设备的多少？ 查看全文",
-      "source": "少数派",
-      "region": "中国",
-      "date": "Sun, 13 Dec 2026 10:48:46 +0800",
-      "url": "https://sspai.com/post/118271"
+      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Tue, 15 Dec 2026 15:10:39 +0000",
+      "url": "https://news.ycombinator.com/item?id=50905886"
     },
     {
       "category": 1,
-      "title": "如何看待可穿戴设备给出的健康建议？",
-      "summary": "自从6年前入手第一个Fitbit，可穿戴设备已经变成了我生活中不可缺少的一部分。从最开始只是运动的时候每天戴，到现在两三个设备双管齐下，「能实时观测身体数据」这件事总让能让我安心。今年最让我期待的新玩 ... 查看全文 本文为会员文章，出自 《单篇文章》 ，订阅后可阅读全文。",
-      "source": "少数派",
-      "region": "中国",
-      "date": "Sat, 12 Dec 2026 15:53:54 +0800",
-      "url": "https://sspai.com/prime/story/how-credible-is-the-advice-from-wearable-devices"
+      "title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Tue, 15 Dec 2026 15:21:50 +0000",
+      "url": "https://github.com/cleett/amda"
     },
     {
       "category": 1,
-      "title": "2026 全球主流 AI 大模型实测盘点",
-      "summary": "从模型能力、订阅价格到用量额度，今年国内和海外大模型都在卷什么？ 查看全文",
-      "source": "少数派",
-      "region": "中国",
-      "date": "Sat, 12 Dec 2026 14:40:34 +0800",
-      "url": "https://sspai.com/post/120297"
+      "title": "Show HN: 2027 Military Pay Chart – Basic Pay, Bah and Bas Calculator",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Wed, 16 Dec 2026 01:58:50 +0000",
+      "url": "https://2027militarypaychart.com/"
     },
     {
       "category": 1,
-      "title": "本周看什么 | 最近值得一看的 11 部作品",
-      "summary": "☕️TL;DR近期佳作推荐：[韩剧]第二个信号、[电影]目击者约瑟芬、[电影]悲惨世界、[英剧]斯特莱克探案集：奔跑的坟墓、[美剧]伦敦只有谋杀、[英剧]账单全包、[电影]蚊子杯：最后一役、[电影]荒 ... 查看全文",
-      "source": "少数派",
-      "region": "中国",
-      "date": "Fri, 11 Dec 2026 18:43:13 +0800",
-      "url": "https://sspai.com/post/120420"
+      "title": "Show HN: A music box for your 2026 GitHub graph",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Wed, 16 Dec 2026 01:31:11 +0000",
+      "url": "https://github.burd.in/u/buburdin"
     },
     {
       "category": 1,
-      "title": "Things 没有 Windows 客户端怎么办？这是我的跨生态解决方案",
-      "summary": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ... 查看全文",
-      "source": "少数派",
-      "region": "中国",
-      "date": "Fri, 11 Dec 2026 15:00:36 +0800",
-      "url": "https://sspai.com/post/84834"
+      "title": "Show HN: QR Torture Lab – 112 simulated QR code stress tests",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Sat, 12 Dec 2026 17:53:55 +0000",
+      "url": "https://threedollarqrcode.com/qr-print-lab/"
+    },
+    {
+      "category": 1,
+      "title": "Show HN: Ocelot – Compiled programming language for modelling programs with FSP",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Tue, 15 Dec 2026 20:18:04 +0000",
+      "url": "https://github.com/ocelotlang/ocelot"
+    },
+    {
+      "category": 1,
+      "title": "Show HN: Polyhedron nets, rearrange and fold in SVG+JS",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Mon, 14 Dec 2026 11:12:09 +0000",
+      "url": "https://erdos.dev/polyhedra/#cuboctahedron"
+    },
+    {
+      "category": 1,
+      "title": "Show HN: DeskDive – 16 MB Rust open-source alternative to OpenAI Skydive",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Tue, 15 Dec 2026 14:07:37 +0000",
+      "url": "https://github.com/lymvista/DeskDive"
     },
     {
       "category": 1,
@@ -597,48 +669,48 @@
     },
     {
       "category": 1,
-      "title": "Show HN: FlickPill – Floating window switcher for Mac (mouse and remote touch)",
+      "title": "Show HN: A score-synced annotated listening guide for classical music",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Tue, 15 Dec 2026 02:04:04 +0000",
-      "url": "https://flickpill.infyniclick.com"
+      "date": "Tue, 15 Dec 2026 17:20:39 +0000",
+      "url": "https://tamersalama.github.io/annotated-listening/antar/"
     },
     {
       "category": 1,
-      "title": "Show HN: Pomar – Small, fast compiling, system programming language",
+      "title": "Show HN: Lavalight, desktop app and CLI for the Basalt engine on Blackwell GPUs",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Mon, 14 Dec 2026 15:18:16 +0000",
-      "url": "https://bbodi.github.io/pomarlang/"
+      "date": "Tue, 15 Dec 2026 21:23:32 +0000",
+      "url": "https://github.com/fabwaseem/lavalight"
     },
     {
       "category": 1,
-      "title": "Show HN: Inflation Town – how money,supply and policy drive inflation",
+      "title": "Show HN: Terno – a local email client for Mac, Windows and Linux",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Mon, 14 Dec 2026 23:51:55 +0000",
-      "url": "https://noisehuntlab.com/lab/inflation-town/"
+      "date": "Tue, 15 Dec 2026 20:20:17 +0000",
+      "url": "https://terno.app/"
     },
     {
       "category": 1,
-      "title": "Show HN: Orquesta-mesh – mesh as code for Claude Code, Codex and your own agents",
+      "title": "Show HN: Deterministic SPF 10-Lookup, DMARC, DKIM and MTA-STS Auditor (Edge)",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Tue, 15 Dec 2026 01:02:00 +0000",
-      "url": "https://github.com/Getorquesta/orquesta-mesh"
+      "date": "Tue, 15 Dec 2026 16:44:09 +0000",
+      "url": "https://mailauth-api.getlancreations.workers.dev"
     },
     {
       "category": 1,
-      "title": "Show HN: TabRetake – Re-record app demos from JSON using Playwright and FFmpeg",
+      "title": "Show HN: CapLeak – Security Check for Lovable, Bolt, and Cursor Apps",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Mon, 14 Dec 2026 14:10:09 +0000",
-      "url": "https://github.com/gnawbit/tabretake"
+      "date": "Tue, 15 Dec 2026 19:37:54 +0000",
+      "url": "https://capleak.vercel.app/"
     },
     {
       "category": 1,
@@ -651,120 +723,48 @@
     },
     {
       "category": 1,
-      "title": "Show HN: IPv4 Explorer, every IPv4 address on one zoomable map",
+      "title": "Show HN: Luciferin, high-performance ambient lighting for PCs, TVs and consoles",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Mon, 14 Dec 2026 20:46:02 +0000",
-      "url": "https://ipv4.dev.sarl/"
+      "date": "Sat, 12 Dec 2026 21:20:04 +0000",
+      "url": "https://github.com/sblantipodi/firefly_luciferin"
     },
     {
       "category": 1,
-      "title": "Show HN: Clackety – Mechanical keyboard sounds for the web",
+      "title": "Show HN: Torii Defense – A lane tower defense game built with Godot 4",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Mon, 14 Dec 2026 12:19:32 +0000",
-      "url": "https://clackety.hunvreus.workers.dev/"
+      "date": "Tue, 15 Dec 2026 19:21:58 +0000",
+      "url": "https://torii.gamercity.io"
     },
     {
       "category": 1,
-      "title": "Show HN: Renference – fast inferrence of Qwen4-35B on R9700",
+      "title": "Show HN: Pomar – Small, fast compiling, system programming language",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Mon, 14 Dec 2026 22:00:30 +0000",
-      "url": "https://radicle.dpc.pw/nodes/radicle.dpc.pw/rad:z2L45WkPes8KgaUZxLP1x27buvydm"
+      "date": "Mon, 14 Dec 2026 15:18:16 +0000",
+      "url": "https://bbodi.github.io/pomarlang/"
     },
     {
       "category": 1,
-      "title": "Show HN: Just Dashboard – a self-hosted control panel for a single Linux server",
+      "title": "Show HN: Gitunia – a keyboard-first terminal Git client with a real commit graph",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Mon, 14 Dec 2026 04:45:40 +0000",
-      "url": "https://github.com/JustDashboard/Just-Dashboard"
+      "date": "Tue, 15 Dec 2026 14:18:15 +0000",
+      "url": "https://github.com/Aleksanderis/Gitunia"
     },
     {
       "category": 1,
-      "title": "Show HN: An open-source linter for SKILL.md where every rule quotes the docs",
+      "title": "Show HN: Node Spin - a slot game",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Mon, 14 Dec 2026 13:06:50 +0000",
-      "url": "https://github.com/skillland-io/skill-validator"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: PowerConnectCli – CLI config tool for Dell PowerConnect 28xx switches",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Mon, 14 Dec 2026 21:16:27 +0000",
-      "url": "https://github.com/nefarius/PowerConnectCli"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: LionSQL, SQL Server and PostgreSQL compatible single binary server",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Mon, 14 Dec 2026 13:04:46 +0000",
-      "url": "https://lionsql.com/"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: Cat Home Simulator",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Mon, 14 Dec 2026 17:57:47 +0000",
-      "url": "https://dthree.github.io/cat-home-simulator/"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: Gremlin++ a Graph Vector Query Language",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Mon, 14 Dec 2026 20:40:07 +0000",
-      "url": "https://github.com/HarnessRouter/gremlinpp"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: Nxa – a Rust coding agent that fits on a 1.44 MB floppy disk",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Mon, 14 Dec 2026 20:36:16 +0000",
-      "url": "https://github.com/immane/nxa"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: Microstacks – Compose containers like a filesystem",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Mon, 14 Dec 2026 20:31:22 +0000",
-      "url": "https://github.com/microstacks/shell"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: OSS Instinct",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Mon, 14 Dec 2026 20:25:47 +0000",
-      "url": "https://github.com/suarezc/errata-agent-oss"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: Formal – Counterexamples and Lean 4 proofs of any code, for agents",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Mon, 14 Dec 2026 14:55:17 +0000",
-      "url": "https://github.com/yamafaktory/formal"
+      "date": "Tue, 15 Dec 2026 18:02:17 +0000",
+      "url": "https://haktandilber.github.io/nodespin/"
     }
   ],
   "sources": {
