@@ -1,0 +1,322 @@
+{
+  "schema": "ling-studio.value-daily.v1",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T15:22:15.380943+08:00",
+  "generated_at_display": "2026-12-16 15:22",
+  "timezone": "Asia/Shanghai",
+  "scan": {
+    "scan_at": "2026-12-16T02:51:09+00:00",
+    "scan_time": "10:51",
+    "scans_total": 14,
+    "repos_seen": 24,
+    "changes_today": 8,
+    "changes_recorded": 8,
+    "unchanged": 16,
+    "active": [
+      {
+        "repo": "boluo-simulator",
+        "name": "博罗产业风洞",
+        "desc": "博罗决策模拟",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "10:51",
+        "url": "https://github.com/zhanglingshare/boluo-simulator"
+      },
+      {
+        "repo": "grade7-math-visualized",
+        "name": "林老师数学教室",
+        "desc": "初一数学可视化",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "10:51",
+        "url": "https://github.com/zhanglingshare/grade7-math-visualized"
+      },
+      {
+        "repo": "huicheng-simulator",
+        "name": "惠城产业风洞",
+        "desc": "惠城决策模拟",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "10:51",
+        "url": "https://github.com/zhanglingshare/huicheng-simulator"
+      },
+      {
+        "repo": "huizhou-radar",
+        "name": "惠州情报雷达",
+        "desc": "八区数据总控",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "10:51",
+        "url": "https://github.com/zhanglingshare/huizhou-radar"
+      },
+      {
+        "repo": "ling-studio",
+        "name": "凌哥工作台",
+        "desc": "工作台与页面系统",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "10:51",
+        "url": "https://github.com/zhanglingshare/ling-studio"
+      },
+      {
+        "repo": "longmen-simulator",
+        "name": "龙门产业沙盘",
+        "desc": "龙门决策模拟",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "10:51",
+        "url": "https://github.com/zhanglingshare/longmen-simulator"
+      },
+      {
+        "repo": "newzk-simulator",
+        "name": "仲恺云实验室",
+        "desc": "仲恺沙盘云版",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "10:51",
+        "url": "https://github.com/zhanglingshare/newzk-simulator"
+      },
+      {
+        "repo": "zhongkai-simulator",
+        "name": "仲恺区域沙盘",
+        "desc": "仲恺离线沙盘",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "10:51",
+        "url": "https://github.com/zhanglingshare/zhongkai-simulator"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-04",
+        "label": "12.04",
+        "changes": 3,
+        "repos": 23,
+        "at": "14:45"
+      },
+      {
+        "date": "2026-12-04",
+        "label": "12.04",
+        "changes": 3,
+        "repos": 23,
+        "at": "23:44"
+      },
+      {
+        "date": "2026-12-06",
+        "label": "12.06",
+        "changes": 4,
+        "repos": 24,
+        "at": "00:10"
+      },
+      {
+        "date": "2026-12-07",
+        "label": "12.07",
+        "changes": 3,
+        "repos": 24,
+        "at": "00:13"
+      },
+      {
+        "date": "2026-12-08",
+        "label": "12.08",
+        "changes": 2,
+        "repos": 24,
+        "at": "04:36"
+      },
+      {
+        "date": "2026-12-09",
+        "label": "12.09",
+        "changes": 2,
+        "repos": 24,
+        "at": "03:23"
+      },
+      {
+        "date": "2026-12-10",
+        "label": "12.10",
+        "changes": 7,
+        "repos": 24,
+        "at": "06:11"
+      },
+      {
+        "date": "2026-12-11",
+        "label": "12.11",
+        "changes": 2,
+        "repos": 24,
+        "at": "07:50"
+      },
+      {
+        "date": "2026-12-12",
+        "label": "12.12",
+        "changes": 4,
+        "repos": 24,
+        "at": "08:16"
+      },
+      {
+        "date": "2026-12-13",
+        "label": "12.13",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:57"
+      },
+      {
+        "date": "2026-12-14",
+        "label": "12.14",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:41"
+      },
+      {
+        "date": "2026-12-15",
+        "label": "12.15",
+        "changes": 3,
+        "repos": 24,
+        "at": "11:19"
+      },
+      {
+        "date": "2026-12-16",
+        "label": "12.16",
+        "changes": 8,
+        "repos": 24,
+        "at": "10:51"
+      }
+    ],
+    "pushes_today": 0
+  },
+  "signals": {
+    "total": 85,
+    "generated": "2026-12-16T02:45:25.768420+00:00",
+    "sources": {
+      "HN求助": {
+        "ok": true,
+        "count": 35
+      },
+      "V2EX": {
+        "ok": true,
+        "count": 20
+      },
+      "少数派": {
+        "ok": true,
+        "count": 10
+      },
+      "HN新项目": {
+        "ok": true,
+        "count": 20
+      }
+    },
+    "top": [
+      {
+        "title": "Ask HN: Storage Shortage: Is there more to it than AI?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50914062",
+        "summary": "How exactly are AI companies causing SSD and HDD shortage? Could there be more to it -- like harvest now, decrypt later attempts?"
+      },
+      {
+        "title": "Ask HN: How do you organize your monorepo?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50913951",
+        "summary": "Thanks to the LLM based AI, recently my codebase gets larger in several magnitude. Although the good collective wisdom of OSS ecosystem let me handles most of t"
+      },
+      {
+        "title": "Ask HN: is there a way to resume codex review from Claude code?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50913300",
+        "summary": "I’m using Claude code for coding and running codex adversarial reviews as plugins. As my code complexity has gone up and by now it’s pretty polished without eas"
+      },
+      {
+        "title": "Why Twitter lacks IPv6 support even we are about to enter 2027",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50912256",
+        "summary": "why twitter lacks ipv6 support even we are about to enter 2027"
+      },
+      {
+        "title": "Ask HN: Where do you go for primary sources when Google Search fails?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50912187",
+        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
+      },
+      {
+        "title": "Ask HN: Who's hiring more due to AI?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50911750",
+        "summary": "Have you noticed any existing industry/microcosm hiring more staff. Have you noticed any entirely new positions or industries pop up?? There's loads of (complet"
+      }
+    ]
+  },
+  "analysis": {
+    "headline": "八个项目同一天敲了新代码",
+    "summary": "12月16日扫描24个公开仓库，8个有新提交，集中在产业沙盘、区域数据和教学工具；GitHub公开推送为0。这说明多条线在继续推进，但提交只代表有人写代码，不能证明功能已跑通或已有成果。",
+    "verdict": "多点推进，待验证",
+    "moves": [
+      {
+        "repo": "惠州情报雷达",
+        "label": "默认分支有新提交",
+        "meaning": "八区数据总控继续开发，效果还不好说"
+      },
+      {
+        "repo": "博罗产业风洞",
+        "label": "默认分支有新提交",
+        "meaning": "博罗决策模拟还在改，不等于沙盘可用"
+      },
+      {
+        "repo": "林老师数学教室",
+        "label": "默认分支有新提交",
+        "meaning": "初一数学可视化继续推进，成品未见"
+      }
+    ],
+    "watch": [
+      "明天这8个项目是否继续有新提交",
+      "有没有项目放出可用页面或具体演示",
+      "GitHub公开推送能否从零变成有动作"
+    ],
+    "source": "arkcli",
+    "engine": "火山方舟 · doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-1-pro-260915",
+    "quota": "agent-plan",
+    "usage": {
+      "prompt_tokens": 949,
+      "completion_tokens": 646,
+      "total_tokens": 1595
+    },
+    "elapsed_ms": 26143
+  },
+  "image": {
+    "src": "./data/value-daily/2026-12-16.jpeg",
+    "file": "2026-12-16.jpeg",
+    "model": "doubao-seedream-5.0-flash",
+    "engine": "火山方舟 · Seedream",
+    "quota": "agent-plan",
+    "generated_at": "2026-12-16T15:21:57.860367+08:00",
+    "elapsed_ms": 21306,
+    "prompt": "深色现代数据产品主视觉，无文字，无水印，16:9横版。深蓝黑背景，左侧抽象城市与工业轮廓微光，一条青蓝色到金色的上升光流从左下延伸到右上，发光数据节点与网格，粒子轨迹，电影级景深，克制、高级、有冲击力。",
+    "source": "arkcli",
+    "watermark": false
+  },
+  "video": {
+    "src": "./data/value-daily/2026-12-16.mp4",
+    "poster": "./data/value-daily/2026-12-16-video-poster.jpg",
+    "file": "2026-12-16.mp4",
+    "duration": 7.5,
+    "engine": "程序生成数据短片",
+    "generated_at": "2026-12-16T15:22:15.375726+08:00",
+    "source": "local"
+  },
+  "function": {
+    "name": "scripts/value_daily.py",
+    "engine": "GitHub Actions · 每日 15:50",
+    "status": "ok",
+    "elapsed_ms": 162681
+  }
+}
