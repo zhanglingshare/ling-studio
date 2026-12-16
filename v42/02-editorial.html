@@ -162,12 +162,12 @@ a{color:inherit;text-decoration:none}
 <main class="wrap">
   <div class="page-head">
     <h1 class="page-title"><span>02</span><em>价值势能</em></h1>
-    <div class="page-meta">AI 生产引擎舱 · 近 3 日官方用量 + 出刊审计</div>
+    <div class="page-meta">AI 生产引擎舱 · 12.15–12.17 官方用量 + 出刊审计 · 刷新于 00:34</div>
   </div>
   <div class="title-rule"></div>
   <section class="hero">
     <div>
-      <div class="eyebrow">AI PRODUCTION TELEMETRY</div>
+      <div class="eyebrow">AI PRODUCTION TELEMETRY · 12.15—12.17</div>
       <h2 class="hero-title">近3日，方舟内 <em>38.19万 Tokens</em><br><em>19 张图像</em>进入生产舱</h2>
       <p>不再以“谁提交了代码”为主线；主界面直接呈现火山方舟、豆包、DeepSeek、GLM 等模型的消耗、套餐额度与可核验产出。平台推理统计与 Agent Plan 套餐明细分开记录，不混算费用。</p>
     </div>
@@ -178,24 +178,24 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="range" id="rangeTabs">
         <button class="active" data-day="all">3日合计</button>
-        <button data-day="2026-12-14">12.14</button>
         <button data-day="2026-12-15">12.15</button>
         <button data-day="2026-12-16">12.16</button>
+        <button data-day="2026-12-17">12.17</button>
       </div>
-      <div class="source-pill">数据：Ark CLI usage / plan-details<br>本地：editorial-daily + value-daily 审计</div>
+      <div class="source-pill">数据：Ark CLI usage / plan-details · 刷新于 2026-12-17 00:34<br>本地：editorial-daily + value-daily（12.16）</div>
     </div>
   </section>
 
   <section class="kpis">
-    <article class="kpi" style="--kc:var(--gold)"><div class="lab"><i></i>AGENT PLAN 文本</div><b><span id="kpiTokens" data-count="381909">0</span></b><span>12.15：50,960；12.16：330,949 Tokens；12.14 无套餐明细</span></article>
+    <article class="kpi" style="--kc:var(--gold)"><div class="lab"><i></i>AGENT PLAN 文本</div><b><span id="kpiTokens" data-count="381909">0</span></b><span>12.15：50,960；12.16：330,949 Tokens；12.17 暂无记录</span></article>
     <article class="kpi" style="--kc:var(--cyan)"><div class="lab"><i></i>图像生成</div><b><span id="kpiImages" data-count="19">0</span><small>张</small></b><span>Seedream Flash 18 张 · Pro 1 张，均在套餐内</span></article>
     <article class="kpi" style="--kc:var(--teal)"><div class="lab"><i></i>语音合成</div><b><span id="kpiVoice" data-count="25">0</span><small>字符</small></b><span>12.15 TTS 短文本记录；未核验是否进入成片</span></article>
     <article class="kpi" style="--kc:var(--blue)"><div class="lab"><i></i>月度套餐额度</div><b>20.28<small>%</small></b><span>4,055.99 / 20,000；2027-01-06 重置</span></article>
   </section>
 
   <div class="secondary">
-    <span>独立平台推理统计：<b>41,237 Tokens</b> / <b>12 次请求</b></span><span class="sep"></span>
-    <span>12.14：22,232 / 6 次；12.15：9,909 / 3 次；12.16：9,096 / 3 次</span><span class="sep"></span>
+    <span>独立平台推理统计：<b>19,005 Tokens</b> / <b>6 次请求</b></span><span class="sep"></span>
+    <span>12.15：9,909 / 3 次；12.16：9,096 / 3 次；12.17 截至 00:34 暂无记录</span><span class="sep"></span>
     <span>该口径不与 Agent Plan 明细直接相加，计费归属以账单为准。</span>
   </div>
 
@@ -208,7 +208,7 @@ a{color:inherit;text-decoration:none}
           <span><i style="background:var(--gold)"></i>Agent Plan Tokens</span>
           <span><i style="background:var(--blue)"></i>平台推理 Tokens</span>
           <span><i style="background:var(--coral);border-radius:50%"></i>图像生成</span>
-          <span>虚线空槽 = 官方未返回套餐明细，不等同已证明为 0</span>
+          <span>虚线空槽 = 官方未返回明细或当日暂无记录，不等同已证明为 0</span>
         </div>
       </div>
     </article>
@@ -281,6 +281,11 @@ a{color:inherit;text-decoration:none}
       <div class="body">
         <div class="timeline">
           <div class="trow">
+            <span class="date">12.17</span>
+            <div><b>今日进行中：截至 00:34 未返回新调用记录</b><small>套餐明细与平台统计均暂无 12.17 记录（平台聚合有 5–30 分钟延迟）；不等同全天无调用。</small></div>
+            <div class="tval"><span>—</span><small>暂无记录</small></div>
+          </div>
+          <div class="trow">
             <span class="date">12.16</span>
             <div><b>Agent Plan 高峰：330,949 Tokens、19 张图像</b><small>豆包语言 138,085；DeepSeek 124,033；GLM 68,831；Seedream 19 张。04/02 本地审计可对应其中 71,390 Tokens、10 张生产图。</small></div>
             <div class="tval"><span class="auto-count">330.9k</span><small>套餐 Tokens</small></div>
@@ -289,11 +294,6 @@ a{color:inherit;text-decoration:none}
             <span class="date">12.15</span>
             <div><b>Agent Plan：50,960 Tokens、25 语音字符</b><small>Seed Evolving 34,610、GLM 5.4 16,350；本仓未保存逐次产出映射，不把代码提交反推为 AI 成果。</small></div>
             <div class="tval"><span class="auto-count">51.0k</span><small>套餐 Tokens</small></div>
-          </div>
-          <div class="trow">
-            <span class="date">12.14</span>
-            <div><b>Agent Plan 未返回明细；平台推理 22,232 Tokens</b><small>DeepSeek Economy、Doubao Lite、GLM 共 6 次请求；是否属于免费额度或按量账单需另行查账。</small></div>
-            <div class="tval"><span class="auto-count">22.2k</span><small>平台 Tokens</small></div>
           </div>
         </div>
       </div>
@@ -315,15 +315,15 @@ a{color:inherit;text-decoration:none}
     </article>
   </section>
 
-  <p class="foot">口径说明：Agent Plan 数据来自 Ark CLI <code>usage plan-details</code>，单位为 Tokens / Images / 字符，全部记录为 WithinPlan；平台数据来自 <code>usage stats</code>，为独立推理聚合口径。套餐额度单位以控制台 AFP/配额字段为准。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。</p>
+  <p class="foot">口径说明：Agent Plan 数据来自 Ark CLI <code>usage plan-details</code>，单位为 Tokens / Images / 字符，全部记录为 WithinPlan；平台数据来自 <code>usage stats</code>，为独立推理聚合口径。套餐额度单位以控制台 AFP/配额字段为准。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。本次刷新 2026-12-17 00:34（窗口 12.15–12.17；12.17 截至查询时暂无记录，平台聚合有 5–30 分钟延迟）。</p>
 </main>
 
 <script>
 const D = {
   days:[
-    {key:"2026-12-14",label:"12.14",plan:null,platform:22232,req:6,images:0,chars:0},
     {key:"2026-12-15",label:"12.15",plan:50960,platform:9909,req:3,images:0,chars:25},
-    {key:"2026-12-16",label:"12.16",plan:330949,platform:9096,req:3,images:19,chars:0}
+    {key:"2026-12-16",label:"12.16",plan:330949,platform:9096,req:3,images:19,chars:0},
+    {key:"2026-12-17",label:"12.17",plan:null,platform:0,req:0,images:0,chars:0,today:true}
   ],
   records:[
     {day:"2026-12-15",family:"豆包",model:"Seed Evolving",tokens:34610,color:"var(--cyan)"},
@@ -381,18 +381,21 @@ function animateAutoCounters(root=document){
 function renderChart(active="all"){
   const max=Math.max(...D.days.map(d=>d.plan||0),...D.days.map(d=>d.platform));
   $("#chart").innerHTML=D.days.map((d,i)=>{
-    const ph=d.plan==null;
-    const hp=ph?22:Math.max(5,d.plan/max*178);
-    const hpl=Math.max(5,d.platform/max*178);
+    const noPlan=d.plan==null;
+    const noPlatform=!d.platform;
+    const hp=noPlan?22:Math.max(5,d.plan/max*178);
+    const hpl=noPlatform?22:Math.max(5,d.platform/max*178);
     const isActive=active==="all"||active===d.key;
+    const planText=noPlan?(d.today?"今日暂无":"无明细"):`<span class="chart-count" data-to="${(d.plan/1000).toFixed(1)}" data-decimals="1" data-suffix="k">0.0k</span>`;
+    const platformText=noPlatform?"—":`<span class="chart-count" data-to="${(d.platform/1000).toFixed(1)}" data-decimals="1" data-suffix="k">0.0k</span>`;
     return `<div class="day-group" data-day="${d.key}" style="opacity:${isActive?1:.42}">
       <div class="bar-wrap">
-        <span class="val ${ph?"dim":""}">${ph?"无明细":`<span class="chart-count" data-to="${(d.plan/1000).toFixed(1)}" data-decimals="1" data-suffix="k">0.0k</span>`}</span>
-        <div class="bar ${ph?"empty":""}" data-h="${hp}" style="${ph?"opacity:0":"height:0"};--bc:var(--violet);transition-delay:${i*90}ms"></div>
+        <span class="val ${noPlan?"dim":""}">${planText}</span>
+        <div class="bar ${noPlan?"empty":""}" data-h="${hp}" style="${noPlan?"opacity:0":"height:0"};--bc:var(--violet);transition-delay:${i*90}ms"></div>
       </div>
       <div class="bar-wrap">
-        <span class="val dim"><span class="chart-count" data-to="${(d.platform/1000).toFixed(1)}" data-decimals="1" data-suffix="k">0.0k</span></span>
-        <div class="bar platform" data-h="${hpl}" style="height:0;transition-delay:${i*90+70}ms"></div>
+        <span class="val dim">${platformText}</span>
+        <div class="bar platform ${noPlatform?"empty":""}" data-h="${hpl}" style="${noPlatform?"opacity:0":"height:0"};transition-delay:${i*90+70}ms"></div>
       </div>
       ${d.images?`<svg width="26" height="26" viewBox="0 0 26 26" style="position:absolute;top:0;right:12%;overflow:visible"><circle class="img-pulse" cx="13" cy="13" r="5" fill="var(--coral)"/><circle cx="13" cy="13" r="3.2" fill="var(--coral)" style="filter:drop-shadow(0 0 8px var(--coral))"/></svg>`:""}
       <span class="xday">${d.label}</span>
@@ -419,7 +422,7 @@ function renderModels(day="all"){
       <div class="model-name"><b>${x.model}</b><small>${x.family} · ${(x.tokens/total*100).toFixed(1)}%</small></div>
       <div class="track"><i data-w="${x.tokens/max*100}" style="--mc:${x.color}"></i></div>
       <div class="num"><span class="num-count" data-to="${(x.tokens/1000).toFixed(1)}" data-decimals="1" data-suffix="k">0.0k</span><small>Tokens</small></div>
-    </div>`).join(""):`<div class="trow model-empty"><div><b>该日无 Agent Plan 文本明细</b><small>平台推理统计见上方独立口径；空明细不等同已证明全部调用为 0。</small></div></div>`;
+    </div>`).join(""):`<div class="trow model-empty"><div><b>${D.days.find(d=>d.key===day)?.today?"今日截至查询时暂无 Agent Plan 明细":"该日无 Agent Plan 文本明细"}</b><small>平台推理统计见上方独立口径；空明细不等同已证明全部调用为 0。</small></div></div>`;
   const dd=day==="all"?D.days:D.days.filter(d=>d.key===day);
   count($("#imgMetric"),dd.reduce((s,d)=>s+d.images,0),650);
   count($("#voiceMetric"),dd.reduce((s,d)=>s+d.chars,0),650);
@@ -441,7 +444,7 @@ function animateStatic(){
 }
 function renderKpis(day){
   const dd=day==="all"?D.days:D.days.filter(d=>d.key===day);
-  const token=day==="all"?381909:(dd[0]?.plan ?? null);
+  const token=day==="all"?D.days.reduce((s,d)=>s+(d.plan||0),0):(dd[0]?.plan ?? null);
   const images=dd.reduce((s,d)=>s+d.images,0);
   const chars=dd.reduce((s,d)=>s+d.chars,0);
   const tokenEl=$("#kpiTokens");
