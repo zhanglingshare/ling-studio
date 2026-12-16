@@ -1,0 +1,1717 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<title>05 社会计算实验室 · 凌哥工作台</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyNmNWMxNzMnLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtc2l6ZT0nMzYnIGZvbnQtZmFtaWx5PSdQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9JzcwMCcgdGV4dC1hbmNob3I9J21pZGRsZScgZmlsbD0nIzFhMTIyNic+5YeMPC90ZXh0Pjwvc3ZnPg==">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --bg:#05060f; --ink:#f5f1ff; --muted:#aaa0c2; --dim:#7a7192;
+  --gold:#f5d18b; --gold2:#ffb45e; --violet:#b983ff; --aqua:#74e4d0; --coral:#ff8b76; --blue:#7aa8ff;
+  --line:rgba(166,132,255,.22); --line2:rgba(166,132,255,.42);
+  --font:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Consolas,monospace;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+canvas{display:block}
+::selection{background:rgba(245,209,139,.3)}
+.bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 620px at 10% -8%,rgba(112,42,178,.42),transparent 62%),
+  radial-gradient(760px 520px at 93% 8%,rgba(255,170,90,.09),transparent 62%),
+  radial-gradient(900px 700px at 82% 92%,rgba(28,112,142,.2),transparent 60%),
+  #05060f}
+.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 90% 72% at 50% 26%,#000,transparent 86%);mask-image:radial-gradient(ellipse 90% 72% at 50% 26%,#000,transparent 86%)}
+[hidden]{display:none!important}
+
+/* ===== header ===== */
+.top{position:sticky;top:0;z-index:60;background:rgba(6,7,17,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.top-in{max-width:1500px;height:64px;margin:auto;padding:0 28px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand .mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe3ab,#f0a44b);color:#1a1226;font-weight:900;font-size:17px;box-shadow:0 6px 20px rgba(240,164,75,.32)}
+.brand b{font-size:15.5px;letter-spacing:.02em;white-space:nowrap}
+.brand .ver{font-size:10px;font-weight:650;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line);padding:2px 7px;border-radius:99px;white-space:nowrap}
+.topnav{display:flex;gap:2px;margin-left:4px}
+.topnav button{padding:8px 13px;border-radius:8px;color:var(--muted);font-size:13.5px;transition:.2s;white-space:nowrap}
+.topnav button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.topright{margin-left:auto;display:flex;align-items:center;gap:14px}
+.cycle{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}
+.cycle i{width:6px;height:6px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:0 20px;height:44px;font-weight:650;color:#1a1020;background:linear-gradient(135deg,#ffe4b0 0%,#f5c173 55%,#eda64e 100%);box-shadow:0 10px 30px rgba(240,164,75,.26),inset 0 1px 0 rgba(255,255,255,.6);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(240,164,75,.4)}
+.btn-gold:after{content:"";position:absolute;top:0;left:-80%;width:36%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 5s infinite}
+@keyframes shine{0%,62%{left:-80%}100%{left:170%}}
+.btn-gold.sm{height:38px;padding:0 16px;font-size:13px;border-radius:10px}
+.btn-top{height:40px;padding:0 16px;font-size:13.5px;border-radius:10px}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:12px;color:#e8e0f6;font-size:14px;transition:.2s;background:rgba(255,255,255,.02);white-space:nowrap}
+.btn-ghost:hover{border-color:rgba(245,209,139,.55);color:var(--gold);background:rgba(245,209,139,.06)}
+.btn-ghost.sm{height:38px;padding:0 15px;font-size:13px;border-radius:10px}
+
+/* ===== hero ===== */
+.hero{max-width:1500px;margin:auto;padding:46px 28px 30px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:24px;align-items:center;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:11.5px;font-weight:650;letter-spacing:.3em}
+.kicker:before{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero h1{font-size:clamp(54px,7vw,112px);line-height:1.02;font-weight:850;letter-spacing:-.028em;margin:16px 0 18px;text-shadow:0 10px 60px rgba(0,0,0,.45)}
+.hero h1 .grad{background:linear-gradient(96deg,#fff3d8 5%,#f5d18b 30%,#c79bff 65%,#74e4d0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(15.5px,1.3vw,19px);line-height:1.8;color:#cfc6e2;max-width:32em}
+.lede b{color:var(--gold);font-weight:600}
+.cta{display:flex;align-items:center;gap:12px;margin:30px 0 16px;flex-wrap:wrap}
+.btn-play{height:58px;padding:0 26px;font-size:16px;border-radius:14px}
+.btn-play em{font-style:normal;font-weight:500;font-size:12px;opacity:.68;margin-left:2px;padding-left:10px;border-left:1px solid rgba(26,16,32,.25)}
+.btn-play svg{width:17px;height:17px}
+.hero-note{font-size:12px;color:var(--dim);letter-spacing:.02em}
+.hero-note code{font-family:var(--mono);color:#c9b6ee;font-size:11.5px}
+.hero-visual{position:relative;min-height:420px;aspect-ratio:1/.94}
+.hero-visual canvas{position:absolute;inset:0;width:100%;height:100%}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;filter:drop-shadow(0 0 28px rgba(185,131,255,.5))}
+.core small{display:block;font-size:10px;letter-spacing:.42em;color:var(--gold);margin-bottom:2px}
+.core b{display:block;font-size:clamp(44px,4.6vw,68px);line-height:1;font-weight:800;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 10%,#cbb4ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.core span{display:block;font-size:9.5px;letter-spacing:.22em;color:rgba(214,201,245,.62);margin-top:6px}
+.h-tag{position:absolute;font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:rgba(10,9,22,.62);backdrop-filter:blur(8px);padding:7px 12px;border-radius:99px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.h-tag i{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.h-tag.t1{left:4px;top:13%}
+.h-tag.t2{right:2px;bottom:13%}
+
+/* ===== ribbon ===== */
+.ribbon{max-width:1500px;margin:6px auto 0;padding:0 28px}
+.ribbon-in{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(24,18,44,.65),rgba(9,9,20,.6));backdrop-filter:blur(12px);overflow:hidden}
+.stat{padding:17px 22px;display:flex;flex-direction:column;gap:2px;position:relative}
+.stat+.stat:before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:1px;background:rgba(255,255,255,.08)}
+.stat small{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.stat b{font-size:clamp(26px,2.4vw,36px);font-weight:650;letter-spacing:-.02em;color:var(--gold);line-height:1.25;font-variant-numeric:tabular-nums}
+.stat b em{font-style:normal;font-size:.55em;color:var(--muted);margin-left:2px;font-weight:500}
+.stat > span{font-size:11.5px;color:var(--dim)}
+
+/* ===== section ===== */
+.sec{max-width:1500px;margin:auto;padding:70px 28px 0;scroll-margin-top:78px}
+#matrix{scroll-margin-top:80px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.sec-title{font-size:clamp(26px,2.4vw,38px);font-weight:760;letter-spacing:-.01em;line-height:1.2}
+.sec-sub{margin-top:7px;font-size:13px;color:var(--muted);max-width:60em}
+.sec-side{font-size:10.5px;letter-spacing:.22em;color:var(--dim);white-space:nowrap;padding-bottom:6px}
+
+/* ===== matrix ===== */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.chip{padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.02);transition:.2s;white-space:nowrap}
+.chip:hover{color:var(--ink);border-color:var(--line2)}
+.chip.on{color:#1a1020;background:linear-gradient(135deg,#ffe2a8,#f3b96e);border-color:transparent;font-weight:650}
+.matrix{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
+.card{position:relative;display:flex;flex-direction:column;min-height:214px;padding:16px 17px 14px;border:1px solid transparent;border-radius:16px;background:linear-gradient(155deg,rgba(26,19,46,.86),rgba(9,9,20,.88)) padding-box,linear-gradient(140deg,rgba(245,209,139,.5),rgba(139,99,255,.32) 38%,rgba(116,228,208,.28)) border-box;cursor:pointer;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;text-align:left;width:100%}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(245,209,139,.25)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card.w6{grid-column:span 6}.card.w4{grid-column:span 4}.card.w3{grid-column:span 3}
+.card.hide{display:none}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cat{font-size:10.5px;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(245,209,139,.32);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.cat b{font-weight:700;letter-spacing:.04em}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.st i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.st.ready{color:#74e4d0}.st.data{color:#f5d18b}.st.toy{color:#b983ff}.st.idea{color:#9188aa}
+.card-q{font-size:16.5px;line-height:1.45;font-weight:600;letter-spacing:.004em;margin:12px 0 0;color:#f2edff}
+.card.w6 .card-q{font-size:clamp(20px,1.9vw,28px);line-height:1.3;max-width:22em}
+.card-viz{margin:12px 0 10px;flex:1;min-height:54px;display:flex;align-items:center;min-width:0}
+.card-viz svg{width:100%;height:100%;max-height:96px;display:block;overflow:visible}
+.card.w6 .card-viz{height:104px;max-height:110px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--dim);border-top:1px solid rgba(255,255,255,.07);padding-top:9px}
+.card-foot .go{color:var(--gold);opacity:.8;white-space:nowrap}
+.card:hover .go{opacity:1}
+
+/* ===== report ===== */
+.report{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:26px;padding:28px 30px;border:1px solid transparent;border-radius:20px;background:linear-gradient(160deg,rgba(28,19,50,.9),rgba(8,10,20,.92)) padding-box,linear-gradient(130deg,rgba(245,209,139,.65),rgba(185,131,255,.35) 45%,rgba(116,228,208,.25)) border-box;overflow:hidden}
+.report:before{content:"";position:absolute;left:0;top:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,209,139,.7),transparent)}
+.r-kicker{display:flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.06em;color:var(--gold)}
+.r-kicker i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2.6s infinite}
+.r-title{font-size:clamp(30px,3.1vw,50px);line-height:1.16;font-weight:780;letter-spacing:-.015em;margin:14px 0 10px}
+.r-sub{font-size:14px;color:var(--muted);margin-bottom:20px}
+.r-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 20px}
+.r-kpi{padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.025);min-width:0}
+.r-kpi small{display:block;font-size:11px;color:var(--muted)}
+.r-kpi b{display:flex;align-items:baseline;gap:3px;font-size:clamp(22px,2vw,32px);font-weight:650;color:var(--gold);letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums}
+.r-kpi b i{font-style:normal;font-size:12px;color:var(--muted);font-weight:500}
+.r-kpi em{display:block;font-style:normal;font-size:11px;color:var(--dim)}
+.r-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.r-tags{display:flex;gap:6px;flex-wrap:wrap}
+.r-tags span{font-size:10.5px;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:99px}
+.report-right{min-width:0;display:flex;flex-direction:column}
+.chart-cap{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:4px}
+.chart-cap .legend{display:flex;gap:5px;align-items:center;white-space:nowrap}
+.chart-cap .legend i{display:inline-block;width:12px;height:2px;background:#fff;margin-left:8px}
+.chart-cap .legend i.l2{background:none;height:0;border-top:2px dashed var(--gold)}
+#bandChart{width:100%;height:330px}
+
+.newrun{margin-bottom:14px;border:1px solid rgba(116,228,208,.3);border-radius:16px;padding:16px 20px;background:linear-gradient(120deg,rgba(18,48,44,.5),rgba(16,13,34,.82));display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.newrun h3{font-size:19px;font-weight:650;margin:6px 0 4px}
+.newrun p{font-size:12.5px;color:#bcd2ca;line-height:1.7}
+.nr-stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nr-stats div{min-width:82px;padding:7px 11px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(0,0,0,.2)}
+.nr-stats small{display:block;font-size:10px;color:var(--muted)}
+.nr-stats b{font-size:17px;font-weight:650;color:var(--aqua);font-variant-numeric:tabular-nums}
+
+/* ===== ledger ===== */
+.daytabs{display:flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.28);flex:none}
+.daytabs button{padding:7px 14px;border-radius:8px;font-size:12.5px;color:var(--muted);transition:.2s;white-space:nowrap}
+.daytabs button.on{background:linear-gradient(135deg,#ffe2a8,#efb55d);color:#1a1020;font-weight:650}
+.ledger{border:1px solid transparent;border-radius:20px;background:linear-gradient(155deg,rgba(17,14,34,.92),rgba(6,8,16,.94)) padding-box,linear-gradient(140deg,rgba(122,168,255,.4),rgba(185,131,255,.3) 40%,rgba(245,209,139,.35)) border-box;padding:22px 24px 16px;overflow:hidden}
+.ledger-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lk{padding:14px 16px;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));min-width:0}
+.lk small{display:block;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.lk b{display:flex;align-items:baseline;gap:5px;font-size:clamp(24px,2.2vw,34px);font-weight:650;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;line-height:1.3;margin:2px 0}
+.lk b i{font-style:normal;font-size:12px;color:var(--muted);font-weight:500}
+.lk em{font-style:normal;font-size:11px;color:var(--dim)}
+.ledger-body{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;margin-top:14px}
+.pulse{border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;min-width:0}
+.pulse-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted)}
+.pulse-head b{color:#e9e2fa;font-weight:600;font-size:12.5px}
+.pulse-bars{display:flex;align-items:stretch;gap:18px;height:248px;padding:18px 6px 0}
+.pbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;cursor:pointer;opacity:.55;transition:opacity .3s;min-width:0}
+.pbar.on{opacity:1}
+.pbar .pv{font-size:11px;color:#d9d0ee;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pbar .stack{width:100%;max-width:52px;height:0;display:flex;flex-direction:column-reverse;border-radius:6px 6px 3px 3px;overflow:hidden;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.pbar.on .stack{height:var(--h)}
+.pbar .stack i{display:block;width:100%}
+.pbar .stack .d{background:linear-gradient(180deg,#f5d18b,#c8904a);flex:var(--d)}
+.pbar .stack .a{background:linear-gradient(180deg,#c39bff,#7c52c9);flex:var(--a)}
+.pbar small{font-size:11px;color:var(--muted)}
+.pulse-leg{display:flex;gap:14px;font-size:10.5px;color:var(--dim);margin-top:12px}
+.pulse-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.pulse-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.07);padding-top:10px;display:grid;gap:6px}
+.pulse-foot div{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.pulse-foot b{color:#e6ddff;font-weight:600;font-variant-numeric:tabular-nums}
+.agents{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.agent{position:relative;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 15px 12px 18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));overflow:hidden;transition:border-color .25s,transform .25s;min-width:0}
+.agent:hover{border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
+.agent:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.agent:after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--c);opacity:.08;filter:blur(10px);pointer-events:none}
+.ahead{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--muted);letter-spacing:.05em}
+.ahead .led{color:#74e4d0}
+.aname{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:650;margin:3px 0 4px;flex-wrap:wrap}
+.aname .src{font-size:10px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 7px;letter-spacing:.02em}
+.abig{display:flex;align-items:baseline;gap:6px;margin:2px 0 6px}
+.abig b{font-size:clamp(26px,2.3vw,36px);font-weight:650;letter-spacing:-.02em;color:var(--c);line-height:1.2;font-variant-numeric:tabular-nums}
+.abig small{font-size:11px;color:var(--muted)}
+.ameta{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#c4b9d9;margin-bottom:6px}
+.models{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.models i{font-style:normal;font-size:10px;color:#d8cef0;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);padding:1px 7px;border-radius:6px;white-space:nowrap}
+.funcs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.funcs span{font-size:10px;color:#9fe6d6;background:rgba(116,228,208,.08);border:1px solid rgba(116,228,208,.18);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.contrib{font-size:11px;color:var(--muted);border-top:1px dashed rgba(255,255,255,.09);padding-top:6px}
+.ledger-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--dim);margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.ledger-foot b{color:var(--gold);font-weight:600}
+
+/* ===== detail ===== */
+#detailView{padding-top:28px}
+.dwrap{max-width:1380px;margin:auto;padding:0 28px 60px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);padding:6px 0;margin-bottom:14px}
+.back:hover{color:var(--gold)}
+.dmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(245,209,139,.35);padding:2px 10px;border-radius:99px}
+.badge.ghost{color:var(--muted);border-color:var(--line)}
+.dtitle{font-size:clamp(30px,3.6vw,56px);line-height:1.14;font-weight:780;letter-spacing:-.018em;margin:14px 0 12px;max-width:24em}
+.dsub{font-size:15px;color:var(--muted);max-width:56em;line-height:1.8}
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.75fr);gap:16px;margin:26px 0 16px}
+.bench-main{border:1px solid transparent;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,rgba(22,17,42,.9),rgba(8,9,19,.92)) padding-box,linear-gradient(135deg,rgba(245,209,139,.45),rgba(139,99,255,.25) 50%,rgba(116,228,208,.22)) border-box;min-width:0}
+.bench-cap{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.bench-cap span:last-child{color:var(--dim);white-space:nowrap}
+#hcCanvas{width:100%;height:300px}
+#toyCanvas{width:100%;height:340px}
+.kpirow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.kpi{padding:11px 13px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.025);min-width:0}
+.kpi small{display:block;font-size:10.5px;color:var(--muted)}
+.kpi b{display:flex;align-items:baseline;gap:3px;font-size:clamp(22px,2vw,30px);font-weight:650;color:var(--gold);line-height:1.3;font-variant-numeric:tabular-nums}
+.kpi b i{font-size:12px;font-style:normal;color:var(--muted);font-weight:500}
+.kpi em{display:block;font-style:normal;font-size:10.5px;color:var(--dim);min-height:16px}
+.note-strip{margin-top:11px;font-size:11px;color:var(--dim);padding-top:9px;border-top:1px dashed rgba(255,255,255,.08);line-height:1.7}
+.ctl{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(12,11,26,.7);margin-bottom:12px}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;color:#e6def7;margin-bottom:8px}
+.ctl label b{color:var(--gold);font-variant-numeric:tabular-nums;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--gold);height:24px;cursor:pointer}
+.ctl .scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-top:2px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.presets button{font-size:11.5px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);transition:.2s}
+.presets button:hover,.presets button.on{color:var(--gold);border-color:rgba(245,209,139,.5);background:rgba(245,209,139,.07)}
+.factlist{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:4px 16px;background:rgba(255,255,255,.02)}
+.factlist>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.factlist>div:last-child{border-bottom:0}
+.factlist small{color:var(--dim);font-size:11px;white-space:nowrap}
+.factlist span{color:#e2d9f4;text-align:right}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tcard{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.02);min-width:0}
+.tcard h4{margin:0 0 6px;font-size:12.5px;color:var(--gold);font-weight:650;letter-spacing:.08em}
+.tcard p{font-size:13px;line-height:1.75;color:#cfc5e2}
+
+.zk-scope{display:flex;gap:6px;margin-bottom:10px}
+.zk-scope button{flex:1;padding:7px 8px;border:1px solid var(--line);border-radius:9px;font-size:12px;color:var(--muted);transition:.2s}
+.zk-scope button.on{color:#1a1020;background:linear-gradient(135deg,#ffe2a8,#efb55d);border-color:transparent;font-weight:650}
+.zk-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-top:7px;font-size:13px;color:#e8e0f8;text-align:left;transition:.2s}
+.zk-toggle.on{border-color:rgba(245,209,139,.5);background:rgba(245,209,139,.06)}
+.zk-toggle .dotc{margin-right:7px}
+.zk-toggle b{font-variant-numeric:tabular-nums;color:var(--gold);font-size:12px}
+.zk-toggle.off{color:var(--dim)}
+.zk-toggle.off b{color:var(--dim)}
+.zkbar{height:26px;border-radius:8px;background:rgba(255,255,255,.05);overflow:hidden;display:flex;margin:12px 0 4px}
+.zkbar i{display:block;height:100%;transition:width .45s cubic-bezier(.2,.8,.2,1);width:0}
+.zkbar .s1{background:linear-gradient(90deg,#f5d18b,#d79d4f)}
+.zkbar .s2{background:linear-gradient(90deg,#b983ff,#7a51c9)}
+.zkbar .s3{background:linear-gradient(90deg,#74e4d0,#3fa895)}
+.zklist{display:grid;gap:6px;margin-top:12px}
+.zklist div{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.zklist b{color:#eae2fb;font-variant-numeric:tabular-nums}
+.neg{color:var(--coral)!important}
+.dotc{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.zkbig{display:flex;align-items:baseline;gap:7px;margin:6px 0 0}
+.zkbig b{font-size:clamp(46px,5vw,78px);font-weight:700;letter-spacing:-.03em;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
+.zkbig small{font-size:15px;color:var(--muted)}
+
+.bl-modes{display:flex;gap:6px;margin-bottom:10px}
+.bl-modes button{flex:1;padding:8px 6px;border:1px solid var(--line);border-radius:9px;font-size:12px;color:var(--muted);transition:.2s}
+.bl-modes button.on{color:#1a1020;background:linear-gradient(135deg,#ffe2a8,#efb55d);border-color:transparent;font-weight:650}
+.blgrid{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;margin-top:8px}
+.blgrid .hd{font-size:10.5px;color:var(--dim);padding:4px}
+.blgrid .cell{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.02);opacity:.42;transition:.3s;min-width:0}
+.blgrid .cell.on{opacity:1;border-color:rgba(245,209,139,.5);background:rgba(245,209,139,.07);box-shadow:0 0 0 1px rgba(245,209,139,.15)}
+.blgrid .cell b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums;font-weight:600}
+.blgrid .cell small{font-size:10.5px;color:var(--muted)}
+.blgrid .rowlab{display:flex;align-items:center;font-size:11px;color:var(--muted)}
+.gapbox{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02)}
+.gapbox small{display:block;font-size:10.5px;color:var(--muted)}
+.gapbox .gv{font-size:30px;font-weight:650;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.3}
+.gapbar{height:8px;border-radius:99px;background:rgba(255,255,255,.06);margin:8px 0 4px;position:relative}
+.gapbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f5d18b,#ff8b76);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.gapbar em{position:absolute;top:-3px;width:2px;height:14px;background:#fff;opacity:.55}
+.gapsc{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-top:4px}
+.toybtns{display:flex;gap:6px;margin-top:10px}
+.toybtns button{flex:1;padding:8px;border:1px solid var(--line);border-radius:9px;font-size:12px;color:#e7dff6;transition:.2s}
+.toybtns button:hover{border-color:rgba(245,209,139,.5);color:var(--gold)}
+.toytwo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+
+.generic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.gcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:linear-gradient(160deg,rgba(22,17,42,.75),rgba(9,9,20,.8))}
+.gcard small{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--gold);margin-bottom:7px}
+.gcard p{font-size:13.5px;color:#d6cce8;line-height:1.8}
+.gstamp{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);border:1px dashed var(--line2);border-radius:99px;padding:5px 13px;margin-top:18px}
+.gviz{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:16px 20px 18px;background:linear-gradient(160deg,rgba(22,17,42,.7),rgba(9,9,20,.75));max-width:760px}
+.gviz small{display:block;font-size:10.5px;color:var(--dim);margin-bottom:8px;letter-spacing:.14em}
+.gviz svg{width:100%;height:150px;display:block}
+.ctltip{font-size:12.5px;line-height:1.85;color:#cfc5e2}
+.ctltip b{display:block;font-size:11.5px;color:var(--gold);letter-spacing:.1em;margin-bottom:5px;font-weight:650}
+
+/* ===== modal ===== */
+.mask{position:fixed;inset:0;z-index:100;background:rgba(3,3,10,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{position:relative;width:min(580px,95vw);max-height:92vh;overflow:auto;border:1px solid transparent;border-radius:22px;background:linear-gradient(160deg,rgba(22,17,42,.98),rgba(8,9,20,.99)) padding-box,linear-gradient(135deg,rgba(245,209,139,.7),rgba(185,131,255,.45) 45%,rgba(116,228,208,.35)) border-box;padding:28px 26px 24px;box-shadow:0 40px 120px rgba(0,0,0,.65)}
+.mclose{position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:50%;color:var(--muted);font-size:20px;line-height:1}
+.mclose:hover{background:rgba(255,255,255,.08);color:#fff}
+.mk{font-size:10.5px;letter-spacing:.28em;color:var(--gold);font-weight:650}
+.modal h3{font-size:25px;font-weight:750;letter-spacing:-.01em;margin:8px 0 8px;line-height:1.3}
+.msub{font-size:13px;color:var(--muted);line-height:1.7}
+#lockForm{display:flex;gap:8px;margin-top:18px}
+#pw{flex:1;height:46px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.35);padding:0 14px;font-size:16px;letter-spacing:.14em;color:#fff;outline:none;min-width:0}
+#pw:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,209,139,.14)}
+.mhint{font-size:11px;color:var(--dim);margin-top:12px;line-height:1.6}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.run-grid{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-top:16px}
+.ringwrap{position:relative;width:120px;height:120px}
+.ringwrap svg{width:120px;height:120px;transform:rotate(-90deg)}
+.ringwrap b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:650;color:var(--gold);font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:5px;min-width:0}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);transition:.25s;white-space:nowrap;overflow:hidden}
+.step i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.25);flex:none;position:relative;transition:.25s}
+.step b{font-weight:600;color:inherit;min-width:50px}
+.step em{font-style:normal;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.step.on{color:#fff}
+.step.on i{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,209,139,.18);background:var(--gold)}
+.step.done{color:#a6e6d8}
+.step.done i{background:var(--aqua);border-color:var(--aqua)}
+.runlog{margin-top:14px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(0,0,0,.35);padding:10px 12px;height:108px;overflow:auto;font:11.5px/1.75 var(--mono);color:#b9d7cf}
+.runlog div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.runlog span{color:var(--dim);margin-right:8px}
+.donebadge{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#74e4d0;background:rgba(116,228,208,.09);border:1px solid rgba(116,228,208,.25);padding:4px 11px;border-radius:99px}
+.donestats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.donestats div{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:9px 11px;background:rgba(255,255,255,.025);min-width:0}
+.donestats small{display:block;font-size:10.5px;color:var(--muted)}
+.donestats b{font-size:19px;color:var(--gold);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mactions{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+
+/* ===== footer ===== */
+footer{max-width:1500px;margin:56px auto 0;padding:22px 28px 20px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--gold)}
+.disclaimer{max-width:1500px;margin:0 auto;padding:0 28px 44px;font-size:11.5px;color:var(--dim);line-height:1.75}
+
+@media(max-width:1180px){
+  .card.w6{grid-column:span 12}.card.w4{grid-column:span 6}.card.w3{grid-column:span 6}
+  .ledger-body{grid-template-columns:1fr}
+  .pulse-bars{height:150px}
+  .bench{grid-template-columns:1fr}
+  .topnav{display:none}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:30px}
+  .hero-visual{min-height:330px;max-width:520px;margin:0 auto;width:100%}
+  .ribbon-in{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3):before{display:none}
+  .stat:nth-child(3){border-top:1px solid rgba(255,255,255,.08)}
+  .stat:nth-child(4){border-top:1px solid rgba(255,255,255,.08)}
+  .ledger-kpis{grid-template-columns:1fr 1fr}
+  .agents{grid-template-columns:1fr}
+  .report{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr}
+  .generic{grid-template-columns:1fr}
+  .sec{padding-top:52px}
+  .report-right{min-height:300px}
+  #bandChart{height:280px}
+}
+@media(max-width:620px){
+  .hero h1{font-size:clamp(40px,11.6vw,54px)}
+  .card.w4,.card.w3,.card.w6{grid-column:span 12}
+  .top-in{padding:0 16px;gap:10px}
+  .brand b{font-size:14px}.brand .ver{display:none}
+  .cycle{display:none}
+  .sec,.ribbon,.hero,.dwrap{padding-left:16px;padding-right:16px}
+  .ledger{padding:14px}
+  .r-kpis{grid-template-columns:1fr}
+  .kpirow{grid-template-columns:1fr}
+  .daytabs{width:100%;overflow-x:auto}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .sec-side{display:none}
+  .newrun{grid-template-columns:1fr}
+  .nr-stats{justify-content:flex-start}
+  .ledger-foot{flex-direction:column}
+  .blgrid{grid-template-columns:58px 1fr 1fr}
+  .blgrid .cell b{font-size:14px}
+  .donestats{grid-template-columns:1fr}
+  .run-grid{grid-template-columns:96px 1fr;gap:10px}
+  .ringwrap,.ringwrap svg{width:96px;height:96px}
+  .ringwrap b{font-size:18px}
+  #hcCanvas,#toyCanvas{height:230px}
+  .modal{padding:22px 18px 20px}
+  #lockForm{flex-direction:column}
+  .stat{padding:14px 16px}
+  .r-title{font-size:30px}
+  .dtitle{font-size:30px}
+  .ledger-kpis{gap:8px}
+  .lk{padding:10px 12px}
+  .lk b{font-size:22px}
+  .agents{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <button class="brand" id="brandBtn" aria-label="回到实验室总览">
+      <span class="mark">凌</span><b>凌哥工作台</b><span class="ver">V42 · 05</span>
+    </button>
+    <nav class="topnav" aria-label="页内导航">
+      <button data-scroll="matrix">实验矩阵</button>
+      <button data-scroll="report">最新报告</button>
+      <button data-scroll="ledger">贡献账本</button>
+    </nav>
+    <div class="topright">
+      <span class="cycle"><i></i>72h 轮值 · 12.15 — 12.17</span>
+      <button class="btn-gold btn-top" data-play><span>新玩法</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="homeView">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">05 · SOCIAL COMPUTING LAB</div>
+      <h1>社会计算<span class="grad">实验室</span></h1>
+      <p class="lede">给一个模块、一个算法、一个变量，开一间小实验室。<br><b>新思路 · 新实验 · 新摸鱼</b> —— 只留下可复现的发现。</p>
+      <div class="cta">
+        <button class="btn-gold btn-play" data-play>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span>新玩法</span><em>输入口令，立即运行</em>
+        </button>
+        <button class="btn-ghost" data-scroll="matrix">浏览实验矩阵 <span>↓</span></button>
+      </div>
+      <p class="hero-note">口令解锁 · 每次只写本地 <code>lab-runs/</code> · 未获批准不改 GitHub 模拟器</p>
+    </div>
+    <div class="hero-visual" id="heroVisual" aria-hidden="true">
+      <canvas id="orbit"></canvas>
+      <div class="core"><small>LAB</small><b>05</b><span>EXPERIMENT ORBIT</span></div>
+      <div class="h-tag t1"><i></i>09 张实验台 · 3 张旗舰</div>
+      <div class="h-tag t2"><i></i>近 3 日轮值 · 每 72h</div>
+    </div>
+  </section>
+
+  <!-- ===== RIBBON ===== -->
+  <section class="ribbon">
+    <div class="ribbon-in">
+      <div class="stat"><small>在架实验</small><b><span class="count" data-to="9" data-dec="0">0</span></b><span>3 张旗舰台 · 6 张灵感台</span></div>
+      <div class="stat"><small>累计抽样</small><b><span class="count" data-to="39000" data-dec="0" id="statSims">0</span></b><span>次 · 浏览器内实时复算</span></div>
+      <div class="stat"><small>轮值周期</small><b>72<em>h</em></b><span>近 3 日 · 12.15 — 12.17</span></div>
+      <div class="stat"><small>未批准晋级</small><b>0</b><span>补丁包须你点头</span></div>
+    </div>
+  </section>
+
+  <!-- ===== MATRIX ===== -->
+  <section class="sec" id="matrix">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">实验矩阵</h2>
+        <p class="sec-sub">不是三个模拟器的项目部。每个实验只回答一个可证伪的问题——惠城、博罗、仲恺只是其中三张旗舰台。</p>
+      </div>
+      <div class="sec-side">FILTER · 09 EXPERIMENTS</div>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="按方法筛选实验"></div>
+    <div class="matrix" id="matrixGrid"></div>
+  </section>
+
+  <!-- ===== REPORT ===== -->
+  <section class="sec" id="report">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">最新实验记录</h2>
+        <p class="sec-sub">少文字，主图说话。数字从小变大，图表自己长出来。</p>
+      </div>
+      <div class="sec-side">REPORT · No. 0417</div>
+    </div>
+    <div id="newRunBanner"></div>
+    <div class="report">
+      <div class="report-left">
+        <div class="r-kicker"><i></i>最新实验记录 · No. 0417 · 2026-12-17</div>
+        <h2 class="r-title">越线概率更高，<br>不等于更安全。</h2>
+        <p class="r-sub">共同瓶颈把分布拉宽：越线更容易，跌穿也更深。</p>
+        <div class="r-kpis">
+          <div class="r-kpi"><small>越线概率</small><b><span class="count" data-to="72.43" data-dec="2">0</span><i>%</i></b><em>较分裂情景 +5.54pp</em></div>
+          <div class="r-kpi"><small>条件平均缺口</small><b><span class="count" data-to="77.89" data-dec="2">0</span><i>亿</i></b><em>约为原模型 ×1.96</em></div>
+          <div class="r-kpi"><small>P10 下沿</small><b><span class="count" data-to="1114" data-dec="0">0</span><i>亿</i></b><em>低约 232.9 亿</em></div>
+        </div>
+        <div class="r-actions">
+          <a class="btn-gold sm" href="#/exp/hc">进入实验台 →</a>
+          <button class="btn-ghost sm" id="exportBtn">导出证据包 ↓</button>
+        </div>
+        <div class="r-tags"><span>种子 42</span><span>n = 10,000</span><span>合成抽样</span><span>10 组种子同向</span></div>
+      </div>
+      <div class="report-right">
+        <div class="chart-cap"><span>P10 — P90 区间 · 亿元</span><span class="legend"><i></i>中位数 <i class="l2"></i>参考线 1,500</span></div>
+        <canvas id="bandChart" aria-label="原模型、分裂情景、共同瓶颈三种情景的 P10 到 P90 区间对比"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEDGER ===== -->
+  <section class="sec" id="ledger">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">AI 贡献与消耗</h2>
+        <p class="sec-sub">近 3 日 · 任务结束时，谁在推动实验室一目了然。Token、耗时、图像、计算次数分开记录，不互相折算。</p>
+      </div>
+      <div class="daytabs" id="dayTabs" role="tablist" aria-label="按日期查看">
+        <button data-day="all" class="on">合计</button>
+        <button data-day="d15">12.15</button>
+        <button data-day="d16">12.16</button>
+        <button data-day="d17">12.17</button>
+      </div>
+    </div>
+    <div class="ledger">
+      <div class="ledger-kpis">
+        <div class="lk"><small>Tokens 总量</small><b><span id="lkTokens">0</span></b><em>豆包 + 火山方舟</em></div>
+        <div class="lk"><small>生成图像</small><b><span id="lkImg">0</span><i>张</i></b><em>Seedream Flash / Pro</em></div>
+        <div class="lk"><small>本地计算</small><b><span id="lkSims">0</span><i>次</i></b><em>确定性内核 · 0 Token</em></div>
+        <div class="lk"><small>运行耗时</small><b><span id="lkSec">0</span><i>s</i></b><em>异步并行 · 不折算 Token</em></div>
+      </div>
+      <div class="ledger-body">
+        <div class="pulse">
+          <div class="pulse-head"><b>三日消耗脉冲</b><span>Tokens · 柱高 = 当日总量</span></div>
+          <div class="pulse-bars" id="pulseBars">
+            <div class="pbar" data-day="d15" style="--h:37.1%"><span class="pv">96.3k</span><div class="stack"><i class="d" style="--d:37.2"></i><i class="a" style="--a:59.1"></i></div><small>12.15</small></div>
+            <div class="pbar" data-day="d16" style="--h:78%"><span class="pv">202.1k</span><div class="stack"><i class="d" style="--d:78.6"></i><i class="a" style="--a:123.5"></i></div><small>12.16</small></div>
+            <div class="pbar" data-day="d17" style="--h:32.5%"><span class="pv">84.2k</span><div class="stack"><i class="d" style="--d:32.4"></i><i class="a" style="--a:51.8"></i></div><small>12.17</small></div>
+          </div>
+          <div class="pulse-leg"><span><i style="background:#e8b465"></i>豆包</span><span><i style="background:#9d72e1"></i>方舟</span></div>
+          <div class="pulse-foot">
+            <div><span>豆包 / 方舟 Token 占比</span><b id="pfRatio">38.7% / 61.3%</b></div>
+            <div><span>峰值日</span><b>12.16 · 202.1k</b></div>
+            <div><span>轮值节奏</span><b>每 72h 一轮</b></div>
+          </div>
+        </div>
+        <div class="agents" id="agents"></div>
+      </div>
+      <div class="ledger-foot">
+        <span>示例账本 · 接入真实运行日志后自动回填；概念稿阶段为演示数据</span>
+        <span id="ledgerExtra"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== DETAIL ===== -->
+<main id="detailView" hidden></main>
+
+<footer>
+  <span>凌哥工作台 · V42 · 05 社会计算实验室 · 概念稿 v0.1</span>
+  <span><a href="./05.html" target="_blank" rel="noopener">旧版 05 · 区域决策研究院 ↗</a></span>
+</footer>
+<div class="disclaimer">边界：实验产物只写本地 <b>lab-runs/</b>；未获你批准，不改 <b>kernels.js</b>、不提交、不推送 GitHub 模拟器。晋级只输出补丁包、复现脚本与红队记录。本页为 UI 概念稿：实验台为浏览器内合成抽样，账本为示例数据，“新玩法”演示流程不调用真实模型。</div>
+
+<!-- ===== MODAL ===== -->
+<div class="mask" id="mask" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal">
+    <button class="mclose" id="modalClose" aria-label="关闭">×</button>
+    <div id="lockView">
+      <div class="mk">NEW PLAY</div>
+      <h3 id="mTitle">新玩法</h3>
+      <p class="msub">输入口令，实验室立即抽一个实验并运行。结果只写本地，不动 GitHub 上的模拟器。</p>
+      <form id="lockForm" autocomplete="off">
+        <input type="password" id="pw" placeholder="口令" aria-label="口令" autocomplete="off">
+        <button class="btn-gold" type="submit">解锁并运行 →</button>
+      </form>
+      <p class="mhint" id="lockMsg">口令由本地配置校验；概念稿中为前端演示。错误会提示。</p>
+    </div>
+    <div id="runView" hidden>
+      <div class="mk">RUNNING</div>
+      <h3 id="runTopic">正在准备…</h3>
+      <div class="run-grid">
+        <div class="ringwrap">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/><circle id="ringFg" cx="60" cy="60" r="52" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d18b"/><stop offset=".6" stop-color="#b983ff"/><stop offset="1" stop-color="#74e4d0"/></linearGradient></defs></svg>
+          <b id="ringPct">0%</b>
+        </div>
+        <div class="steps" id="steps"></div>
+      </div>
+      <div class="runlog" id="runLog" aria-live="polite"></div>
+    </div>
+    <div id="doneView" hidden>
+      <div class="donebadge">✓ 实验完成 · 已写入本地</div>
+      <h3 id="doneTitle" style="margin-top:12px"></h3>
+      <p class="msub" id="doneLine"></p>
+      <div class="donestats" id="doneStats"></div>
+      <div class="mactions">
+        <button class="btn-gold sm" id="doneStay">留在本日报告</button>
+        <button class="btn-ghost sm" id="doneMatrix">看实验矩阵</button>
+      </div>
+      <p class="mhint">演示实验：浏览器内合成抽样 + 模板文案；未调用真实模型，也不代表正式模型结论。</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;transition:.3s;z-index:120;background:rgba(16,14,30,.94);border:1px solid rgba(245,209,139,.4);color:#f1e9ff;font-size:12.5px;padding:10px 16px;border-radius:99px;pointer-events:none;white-space:nowrap"></div>
+
+<script>
+/* ============================================================
+   05 社会计算实验室 · 概念稿 v0.1
+   single-file, zero dependency
+   ============================================================ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fmtNum(v,dec=0,comma=true){
+  const n=Number(v);
+  if(comma) return n.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  return n.toFixed(dec);
+}
+function animateEl(el,to,dec=0,dur=900){
+  const from=el._cur??0; el._cur=to;
+  cancelAnimationFrame(el._raf);
+  if(reduceMotion||dur<=0){el.textContent=fmtNum(to,dec);return}
+  const t0=performance.now();
+  function step(t){
+    const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=fmtNum(from+(to-from)*e,dec);
+    if(p<1) el._raf=requestAnimationFrame(step);
+  }
+  el._raf=requestAnimationFrame(step);
+}
+function setupCanvas(cv){
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const r=cv.getBoundingClientRect();
+  const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+  const W=Math.round(w*dpr),H=Math.round(h*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const ctx=cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,w,h};
+}
+function rr(ctx,x,y,w,h,r){r=Math.min(r,Math.max(0,w)/2,Math.max(0,h)/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.style.opacity=1;t.style.transform='translate(-50%,0)';clearTimeout(t._t);t._t=setTimeout(()=>{t.style.opacity=0;t.style.transform='translate(-50%,20px)'},2600)}
+
+/* ============================================================
+   HERO ORBIT
+   ============================================================ */
+let orbitRaf=0;
+function startOrbit(){
+  const cv=$('#orbit'); if(!cv) return;
+  const hv=$('#heroVisual');
+  if(!hv._bound){ hv._bound=true; hv._st={mx:0,my:0,tx:0,ty:0};
+    hv.addEventListener('pointermove',e=>{const r=hv.getBoundingClientRect();hv._st.tx=(e.clientX-r.left)/r.width-.5;hv._st.ty=(e.clientY-r.top)/r.height-.5});
+    hv.addEventListener('pointerleave',()=>{hv._st.tx=0;hv._st.ty=0});
+  }
+  const st=hv._st||{mx:0,my:0,tx:0,ty:0};
+  const parts=[...Array(44)].map((_,i)=>{const r=mulberry32(i+11);return {r:0.66+0.46*r(),a:r()*6.283,sp:(r()-.5)*.05,sz:.6+r()*1.6,c:r()<.5?'185,131,255':'245,209,139'}});
+  let T0=performance.now(), last=0;
+  function frame(ts){
+    const {ctx,w,h}=setupCanvas(cv);
+    const t=(ts-T0)/1000;
+    st.mx+=(st.tx-st.mx)*.05; st.my+=(st.ty-st.my)*.05;
+    ctx.clearRect(0,0,w,h);
+    const cx=w/2+st.mx*16, cy=h/2+st.my*16, R=Math.min(w,h)*.40;
+    for(const p of parts){
+      const ang=p.a+t*p.sp, rr0=R*p.r, x=cx+Math.cos(ang)*rr0, y=cy+Math.sin(ang)*rr0*.86;
+      ctx.beginPath();ctx.arc(x,y,p.sz,0,6.283);ctx.fillStyle=`rgba(${p.c},${.12+.22*p.sz/2})`;ctx.fill();
+    }
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.78);
+    g.addColorStop(0,'rgba(185,131,255,.30)');g.addColorStop(.45,'rgba(120,80,220,.11)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*.8,0,6.283);ctx.fill();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(t*.02);
+    ctx.setLineDash([2,9]);ctx.strokeStyle='rgba(245,209,139,.24)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,R*.62,0,6.283);ctx.stroke();
+    ctx.setLineDash([]);ctx.strokeStyle='rgba(185,131,255,.15)';ctx.beginPath();ctx.arc(0,0,R*.98,0,6.283);ctx.stroke();
+    ctx.restore();
+    const orbits=[
+      {rot:-.55,label:'惠城',sub:'相关性扫描',col:'245,209,139',speed:.30,ph:.3},
+      {rot:.52,label:'仲恺',sub:'机制消融',col:'185,131,255',speed:.24,ph:2.2},
+      {rot:-.12,label:'博罗',sub:'泄漏测试',col:'116,228,208',speed:.19,ph:1.0}
+    ];
+    for(const o of orbits){
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(o.rot);
+      ctx.beginPath();ctx.ellipse(0,0,R,R*.40,0,0,6.283);ctx.strokeStyle=`rgba(${o.col},.22)`;ctx.lineWidth=1;ctx.stroke();
+      const a=t*o.speed+o.ph;
+      const px=Math.cos(a)*R, py=Math.sin(a)*R*.40;
+      const bx=Math.cos(a+2.4)*R, by=Math.sin(a+2.4)*R*.40;
+      ctx.beginPath();ctx.arc(bx,by,2.1,0,6.283);ctx.fillStyle=`rgba(${o.col},.55)`;ctx.fill();
+      ctx.beginPath();ctx.arc(px,py,5,0,6.283);ctx.fillStyle=`rgb(${o.col})`;ctx.shadowColor=`rgba(${o.col},.9)`;ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0;
+      ctx.beginPath();ctx.arc(px,py,10,0,6.283);ctx.strokeStyle=`rgba(${o.col},.36)`;ctx.stroke();
+      const wx=cx+px*Math.cos(o.rot)-py*Math.sin(o.rot), wy=cy+px*Math.sin(o.rot)+py*Math.cos(o.rot);
+      ctx.restore();
+      ctx.textAlign='center';
+      ctx.fillStyle='rgba(246,242,255,.92)';ctx.font='600 13px system-ui,"Microsoft YaHei",sans-serif';
+      ctx.fillText(o.label,wx,wy+28);
+      ctx.fillStyle=`rgba(${o.col},.78)`;ctx.font='11px system-ui,"Microsoft YaHei",sans-serif';
+      ctx.fillText(o.sub,wx,wy+44);
+    }
+    if(!reduceMotion) orbitRaf=requestAnimationFrame(frame);
+  }
+  cancelAnimationFrame(orbitRaf);
+  if(reduceMotion){ frame(T0); } else { orbitRaf=requestAnimationFrame(frame); }
+}
+
+/* ============================================================
+   CARDS + THUMBNAILS
+   ============================================================ */
+function toyThumb(){
+  const rnd=mulberry32(7); let s='';
+  for(let y=0;y<5;y++)for(let x=0;x<16;x++){
+    const r=rnd(); const c=r<.08?'#ff8b76':r<.2?'#f5d18b':r<.45?'rgba(185,131,255,.6)':'rgba(116,228,208,.24)';
+    s+=`<rect x="${x*10}" y="${y*10}" width="8" height="8" rx="1.6" fill="${c}"/>`;
+  }
+  return `<svg viewBox="0 0 158 48" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}</svg>`;
+}
+const THUMBS={
+  hc:`<svg viewBox="0 0 460 110" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="thhc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5d18b" stop-opacity=".42"/><stop offset="1" stop-color="#f5d18b" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 102H460" stroke="rgba(255,255,255,.1)"/>
+    <path d="M0 70H460M0 38H460" stroke="rgba(255,255,255,.05)" stroke-dasharray="3 5"/>
+    <path d="M0 96C70 94 120 84 190 70S330 34 460 10L460 102L0 102Z" fill="url(#thhc)"/>
+    <path d="M0 98C80 96 140 90 210 74S340 46 460 26" fill="none" stroke="#ff8b76" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M0 100C70 96 130 80 200 62S330 26 460 8" fill="none" stroke="#f5d18b" stroke-width="2.6"/>
+    <circle cx="460" cy="8" r="4" fill="#f5d18b"/><circle cx="460" cy="26" r="3" fill="#ff8b76"/>
+    <text x="376" y="18" text-anchor="end" font-size="11" fill="#f5d18b" font-family="system-ui">越线概率 ↑</text>
+    <text x="376" y="62" text-anchor="end" font-size="11" fill="#ff8b76" font-family="system-ui">平均缺口 ↑</text>
+  </svg>`,
+  zk:`<svg viewBox="0 0 300 86" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <rect x="0" y="28" width="300" height="16" rx="8" fill="rgba(255,255,255,.06)"/>
+    <rect x="0" y="28" width="152" height="16" rx="8" fill="#e6b56c"/>
+    <rect x="152" y="28" width="142" height="16" fill="#9a70e0"/>
+    <rect x="294" y="28" width="6" height="16" rx="2" fill="#74e4d0"/>
+    <text x="0" y="16" font-size="10.5" fill="#aaa0c2" font-family="system-ui">Shapley 贡献 · pp</text>
+    <text x="76" y="62" text-anchor="middle" font-size="11" fill="#f5d18b" font-family="system-ui">承载力 6.58</text>
+    <text x="223" y="62" text-anchor="middle" font-size="11" fill="#b983ff" font-family="system-ui">景气 6.17</text>
+    <text x="297" y="78" text-anchor="end" font-size="11" fill="#74e4d0" font-family="system-ui">协同 0.17 →</text>
+  </svg>`,
+  bl:`<svg viewBox="0 0 300 86" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <path d="M34 66H150" stroke="rgba(255,255,255,.18)" stroke-dasharray="4 4"/>
+    <path d="M150 66L196 26" stroke="#f5d18b" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <circle cx="34" cy="66" r="6" fill="none" stroke="#b983ff" stroke-width="2"/><circle cx="34" cy="66" r="2.6" fill="#b983ff"/>
+    <circle cx="224" cy="26" r="6" fill="none" stroke="#f5d18b" stroke-width="2"/><circle cx="224" cy="26" r="2.6" fill="#f5d18b"/>
+    <text x="34" y="82" font-size="12" fill="#cfc5e2" text-anchor="middle" font-family="system-ui">1,228</text>
+    <text x="238" y="42" font-size="12" fill="#f5d18b" text-anchor="middle" font-family="system-ui">1,600</text>
+    <text x="130" y="40" font-size="16" fill="#fff" font-weight="700" text-anchor="middle" font-family="system-ui">372 亿</text>
+  </svg>`,
+  behavior:`<svg viewBox="0 0 300 86" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <path d="M8 64H292" stroke="rgba(255,255,255,.08)"/>
+    <path d="M16 62C80 62 120 62 160 46S240 20 286 14" fill="none" stroke="#f5d18b" stroke-width="2.2"/>
+    <path d="M16 62C80 62 120 62 160 66S236 78 286 80" fill="none" stroke="#b983ff" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <circle cx="16" cy="62" r="3.4" fill="#fff"/>
+    <text x="272" y="14" text-anchor="end" font-size="10.5" fill="#f5d18b" font-family="system-ui">坚定承诺</text>
+    <text x="272" y="76" text-anchor="end" font-size="10.5" fill="#b983ff" font-family="system-ui">可逆选择</text>
+  </svg>`,
+  llm:`<svg viewBox="0 0 300 86" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <circle cx="56" cy="44" r="24" fill="rgba(245,209,139,.1)" stroke="#f5d18b" stroke-width="1.5"/>
+    <circle cx="244" cy="44" r="24" fill="rgba(185,131,255,.1)" stroke="#b983ff" stroke-width="1.5"/>
+    <text x="56" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#f5d18b" font-family="system-ui">A</text>
+    <text x="244" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#b983ff" font-family="system-ui">B</text>
+    <path d="M92 44H208" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 5"/>
+    <path d="M150 24V58" stroke="rgba(255,255,255,.15)" stroke-dasharray="2 6"/>
+    <text x="150" y="22" text-anchor="middle" font-size="11" fill="#aaa0c2" font-family="system-ui">合谋？</text>
+    <text x="150" y="78" text-anchor="middle" font-size="11" fill="#74e4d0" font-family="system-ui">分歧率 · 待测</text>
+  </svg>`,
+  migrate:`<svg viewBox="0 0 300 86" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g stroke="rgba(185,131,255,.4)" stroke-width="1.2">
+      <path d="M40 44L96 22M40 44L96 62M96 22L156 44M96 62L156 44M156 44L214 24M156 44L214 64M214 24L262 44M214 64L262 44"/>
+    </g>
+    <g fill="#b983ff">
+      <circle cx="40" cy="44" r="6"/><circle cx="96" cy="22" r="4.5"/><circle cx="96" cy="62" r="4.5"/><circle cx="156" cy="44" r="6"/><circle cx="214" cy="24" r="4.5"/><circle cx="214" cy="64" r="4.5"/><circle cx="262" cy="44" r="5"/>
+    </g>
+    <circle cx="156" cy="44" r="11" fill="none" stroke="#f5d18b" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <text x="150" y="82" text-anchor="middle" font-size="10.5" fill="#aaa0c2" font-family="system-ui">同一个级联刀法 · 换一张图</text>
+  </svg>`,
+  mediator:`<svg viewBox="0 0 300 86" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <rect x="6" y="30" width="76" height="30" rx="9" fill="rgba(245,209,139,.1)" stroke="#f5d18b"/>
+    <rect x="112" y="30" width="76" height="30" rx="9" fill="rgba(185,131,255,.1)" stroke="#b983ff"/>
+    <rect x="218" y="30" width="76" height="30" rx="9" fill="rgba(116,228,208,.1)" stroke="#74e4d0"/>
+    <text x="44" y="49" text-anchor="middle" font-size="12" fill="#f5d18b" font-family="system-ui">服务强度</text>
+    <text x="150" y="49" text-anchor="middle" font-size="12" fill="#b983ff" font-family="system-ui">交付周期</text>
+    <text x="256" y="49" text-anchor="middle" font-size="12" fill="#74e4d0" font-family="system-ui">存续率</text>
+    <path d="M84 45H110M188 45H216" stroke="rgba(255,255,255,.28)" stroke-width="1.3"/>
+    <text x="150" y="22" text-anchor="middle" font-size="10.5" fill="#aaa0c2" font-family="system-ui">中介链 · 待数据</text>
+  </svg>`,
+  cascade:`<svg viewBox="0 0 300 86" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g stroke="rgba(255,139,118,.45)" stroke-width="1.2">
+      <path d="M150 20L90 46M150 20L210 46M90 46L46 70M90 46L126 70M210 46L180 70M210 46L254 70"/>
+    </g>
+    <g fill="#74e4d0"><circle cx="150" cy="20" r="5"/></g>
+    <g fill="#f5d18b"><circle cx="90" cy="46" r="4.2"/><circle cx="210" cy="46" r="4.2"/></g>
+    <g fill="#ff8b76"><circle cx="46" cy="70" r="3.4"/><circle cx="126" cy="70" r="3.4"/><circle cx="180" cy="70" r="3.4"/><circle cx="254" cy="70" r="3.4"/></g>
+    <text x="150" y="84" text-anchor="middle" font-size="10.5" fill="#aaa0c2" font-family="system-ui">信息级联 · 100 个合成主体</text>
+  </svg>`
+};
+
+const CARDS=[
+  {id:'hc',cat:'变量探针',catKey:'probe',w:6,flagship:true,detail:true,st:'ready',status:'可复现',
+   q:'相关性强了，越线率反而更高？',
+   meta:'ρ 0 → 1 · 种子 42 · n = 10,000',viz:THUMBS.hc},
+  {id:'zk',cat:'机制消融',catKey:'ablate',w:3,flagship:true,detail:true,st:'ready',status:'可复现',
+   q:'三条机制一共改善 12.92pp，协同只分到 0.17pp。',
+   meta:'种子 42–51 · 120 组 × 20 步',viz:THUMBS.zk},
+  {id:'bl',cat:'数据诊断',catKey:'data',w:3,flagship:true,detail:true,st:'data',status:'待数据',
+   q:'把规划目标拿掉，中位数会掉 372 亿。',
+   meta:'n = 10,000 · 2 × 2 对照',viz:THUMBS.bl},
+  {id:'toy',cat:'人工社会',catKey:'social',w:4,detail:true,st:'toy',status:'玩具原型',
+   q:'共同瓶颈沙盒：880 家企业，等同一个供应商。',
+   meta:'实时沙盒 · 无真实数据',viz:toyThumb()},
+  {id:'behavior',cat:'行为实验',catKey:'human',w:4,st:'idea',status:'设计稿',
+   q:'可逆选择 vs 坚定承诺：你会在第几步后悔？',
+   meta:'单页探针 · 尚未收集真人数据',viz:THUMBS.behavior,
+   blurb:'让被试在“可撤回”和“锁死”的两种承诺之间反复选择，记录后悔的时间点与反转率。',need:'知情同意后的选择记录（先仅作者本人）',next:'先做无后端单页原型，导出 CSV，不采集他人数据。'},
+  {id:'llm',cat:'LLM 主体',catKey:'llm',w:4,st:'idea',status:'灵感',
+   q:'同一方案，红队和裁判模型会不会互相点头？',
+   meta:'方舟 · 多模型 · 离线',viz:THUMBS.llm,
+   blurb:'把同一道决策题分别交给红队与裁判，观察分歧率、虚假共识与同模型自洽偏差。',need:'固定 rubric 与多模型多轮输出日志',next:'先跑 2 个模型 × 20 题的分歧率，记录温度与提示词。'},
+  {id:'migrate',cat:'跨域迁移',catKey:'migrate',w:4,st:'idea',status:'灵感',
+   q:'把生产网络级联，借给一张知识点依赖图。',
+   meta:'方法借用 · 不搬系数',viz:THUMBS.migrate,
+   blurb:'检验同一套级联算法在知识点依赖图上是否给出有意义的“关键节点”。',need:'知识点前后依赖图与答题记录',next:'先做 12 个节点的玩具图，验证可复现再谈迁移。'},
+  {id:'mediator',cat:'变量探针',catKey:'probe',w:4,st:'data',status:'待数据',
+   q:'服务强度 → 交付周期 → 存续率：中介链站得住吗？',
+   meta:'3 节点中介 · 待企业级数据',viz:THUMBS.mediator,
+   blurb:'把“服务直接提高存续率”拆成可观测的中介链，检验直接效应是否被中介挤掉。',need:'企业交付周期、服务可达性、退出记录',next:'先用合成相关结构做检验功效分析。'},
+  {id:'cascade',cat:'人工社会',catKey:'social',w:4,st:'toy',status:'玩具原型',
+   q:'信息级联剧场：100 个主体怎样相信同一句话？',
+   meta:'合成主体 · 非真实舆情',viz:THUMBS.cascade,
+   blurb:'贝叶斯更新 + 社会学习的简化沙盒，观察信息级联与极化如何自发出现。',need:'无（纯机制玩具）',next:'做参数扫描：先验、从众权重、私信号强度。'}
+];
+const CATS=[['all','全部 9'],['probe','变量探针'],['ablate','机制消融'],['social','人工社会'],['human','行为实验'],['llm','LLM 主体'],['data','数据诊断'],['migrate','跨域迁移']];
+
+function renderChips(){
+  $('#chips').innerHTML=CATS.map(([k,l])=>`<button class="chip${k==='all'?' on':''}" data-cat="${k}" role="tab">${l}</button>`).join('');
+}
+function renderCards(){
+  $('#matrixGrid').innerHTML=CARDS.map(c=>`
+    <button class="card w${c.w}" data-cat="${c.catKey}" data-id="${c.id}" type="button" aria-label="${c.q}">
+      <div class="card-top"><span class="cat">${c.cat}${c.flagship?' <b>· 旗舰</b>':''}</span><span class="st ${c.st}"><i></i>${c.status}</span></div>
+      <div class="card-q">${c.q}</div>
+      <div class="card-viz">${c.viz}</div>
+      <div class="card-foot"><span>${c.meta}</span><span class="go">${c.detail?'打开实验台 →':'查看 →'}</span></div>
+    </button>`).join('');
+}
+document.addEventListener('click',e=>{
+  const chip=e.target.closest('.chip'); if(chip){
+    $$('.chip').forEach(x=>x.classList.toggle('on',x===chip));
+    const k=chip.dataset.cat;
+    $$('.card').forEach(c=>c.classList.toggle('hide',k!=='all'&&c.dataset.cat!==k));
+    return;
+  }
+  const card=e.target.closest('.card'); if(card){
+    location.hash='#/exp/'+card.dataset.id;
+  }
+});
+
+/* ============================================================
+   COUNT-UP OBSERVER
+   ============================================================ */
+const countIO=new IntersectionObserver(ents=>{
+  ents.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const el=en.target; countIO.unobserve(el);
+    animateEl(el,parseFloat(el.dataset.to||'0'),parseInt(el.dataset.dec||'0'));
+  });
+},{threshold:.3});
+
+/* ============================================================
+   BAND CHART (report)
+   ============================================================ */
+let bandPlayed=false, bandRAF=0;
+const BAND=[
+  {name:'原模型', p10:1345.579, p50:1577.116, p90:1828.263, c:'#8f86b8'},
+  {name:'分裂情景', p10:1346.927, p50:1582.130, p90:1822.514, c:'#a48fe8'},
+  {name:'共同瓶颈', p10:1113.997, p50:1638.903, p90:1875.727, c:'#f5d18b'}
+];
+function drawBand(p){
+  const cv=$('#bandChart'); if(!cv) return;
+  const {ctx,w,h}=setupCanvas(cv); if(w<10||h<10) return;
+  ctx.clearRect(0,0,w,h);
+  const L=86,R=18,T=30,B=42;
+  const pw=w-L-R, lo=1000, hi=2000;
+  const x=v=>L+(v-lo)/(hi-lo)*pw;
+  ctx.font='10.5px ui-monospace,monospace';
+  for(const t of [1000,1200,1400,1600,1800,2000]){
+    const xx=x(t);
+    ctx.strokeStyle='rgba(255,255,255,.055)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xx,T-12);ctx.lineTo(xx,h-B+4);ctx.stroke();
+    ctx.fillStyle='rgba(170,160,194,.62)';ctx.textAlign='center';ctx.fillText(String(t),xx,h-8);
+  }
+  const xt=x(1500);
+  ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(245,209,139,.7)';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(xt,T-16);ctx.lineTo(xt,h-B);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#f5d18b';ctx.font='600 10.5px system-ui,"Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillText('参考线 1,500',xt,15);
+  const rowH=46, gap=(h-B-T-3*rowH)/2;
+  BAND.forEach((d,i)=>{
+    const yc=T+i*(rowH+gap)+rowH/2;
+    ctx.textAlign='right';ctx.fillStyle='rgba(235,228,250,.8)';ctx.font='600 12px system-ui,"Microsoft YaHei",sans-serif';
+    ctx.fillText(d.name,L-10,yc+4);
+    const a=lerp(d.p50,d.p10,p), b=lerp(d.p50,d.p90,p);
+    const x1=x(a), x2=x(b);
+    const gr=ctx.createLinearGradient(x1,0,x2,0);
+    gr.addColorStop(0,'rgba(255,255,255,.02)'); gr.addColorStop(.5,d.c+'33'); gr.addColorStop(1,d.c+'55');
+    ctx.save();
+    if(i===2){ctx.shadowColor='rgba(245,209,139,.35)';ctx.shadowBlur=16}
+    rr(ctx,x1,yc-rowH/2,Math.max(2,x2-x1),rowH,10);
+    ctx.fillStyle=gr;ctx.fill();
+    ctx.strokeStyle=d.c+'cc';ctx.lineWidth=1.25;ctx.stroke();
+    ctx.restore();
+    // median
+    const xm=x(lerp(d.p50,d.p50,p));
+    ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(xm,yc-14);ctx.lineTo(xm,yc+14);ctx.stroke();
+    ctx.beginPath();ctx.arc(xm,yc,3.6,0,6.283);ctx.fillStyle='#fff';ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='600 10.5px ui-monospace,monospace';ctx.textAlign='left';
+    ctx.fillText(fmtNum(d.p50,0),x1+8,yc+4);
+    // p10 / p90 labels
+    ctx.fillStyle='rgba(205,195,225,.72)';ctx.font='10px ui-monospace,monospace';
+    ctx.textAlign='left';ctx.fillText('P10 '+fmtNum(d.p10,0),x1,yc+rowH/2+13);
+    ctx.textAlign='right';ctx.fillText('P90 '+fmtNum(d.p90,0),x2,yc+rowH/2+13);
+  });
+}
+function bandIn(){
+  if(bandPlayed) return; bandPlayed=true;
+  if(reduceMotion){drawBand(1);return}
+  const t0=performance.now();
+  function loop(t){
+    const p=Math.min(1,(t-t0)/1100), e=1-Math.pow(1-p,3);
+    drawBand(e);
+    if(p<1) bandRAF=requestAnimationFrame(loop);
+  }
+  bandRAF=requestAnimationFrame(loop);
+}
+
+/* ============================================================
+   LEDGER
+   ============================================================ */
+const DAYDATA={
+  all:{tokens:382600,img:6,sims:39000,sec:318},
+  d15:{tokens:96300,img:2,sims:12000,sec:78},
+  d16:{tokens:202100,img:3,sims:18000,sec:164},
+  d17:{tokens:84200,img:1,sims:9000,sec:76}
+};
+const AGENTS=[
+  {key:'doubao',name:'豆包',role:'编排 · 协议 · 报告',c:'#f5d18b',unit:'Tokens',src:'套餐 AFP',
+   vals:{all:148200,d15:37200,d16:78600,d17:32400},
+   time:'耗时 96s',fn:'函数 12/12 · 完成',
+   models:['Doubao Agent'],funcs:['选题 ✓','编排 ✓','报告 ✓'],
+   contrib:'贡献：拆题 · 编排 · 结构化报告'},
+  {key:'ark',name:'火山方舟',role:'推理 · 反方审查 · 图像',c:'#b983ff',unit:'Tokens',src:'套餐 + 免费',
+   vals:{all:234400,d15:59100,d16:123500,d17:51800},
+   time:'耗时 214s',fn:'函数 22/22 · 完成',
+   models:['Seed 2.1 Pro','DeepSeek V4.1 Flash','Seedream Flash'],funcs:['推理 ✓','反方 ✓','摘要 ✓','生图 ✓'],
+   contrib:'贡献：模型推理 · 红队 · 图像生成'},
+  {key:'volc',name:'火山引擎',role:'取数 · 函数',c:'#74e4d0',unit:'次取数',src:'免费额度',
+   vals:{all:14,d15:4,d16:7,d17:3},
+   time:'耗时 4.2s',fn:'函数 22/22 · 完成',
+   models:['veFaaS','Ark Usage'],funcs:['取数 ✓','函数 ✓'],
+   contrib:'贡献：数据源 · 可复现管线'},
+  {key:'local',name:'本地内核',role:'确定性计算 · 图表',c:'#7aa8ff',unit:'次计算',src:'本机 CPU',
+   vals:{all:39000,d15:12000,d16:18000,d17:9000},
+   time:'耗时 3.6s',fn:'0 Token · 只读内核',
+   models:['kernels.js · 只读','seeded sim'],funcs:['抽样 ✓','复算 ✓','绘图 ✓'],
+   contrib:'贡献：种子复现 · 数据图'}
+];
+let currentDay='all';
+let ledgerTouched=false;
+let extra={tokens:0,img:0,sims:0,sec:0,agents:{doubao:0,ark:0,volc:0,local:0}};
+let ledgerInited=false;
+function renderAgents(){
+  $('#agents').innerHTML=AGENTS.map(a=>`
+    <div class="agent" style="--c:${a.c}">
+      <div class="ahead"><span>${a.role}</span><span class="led">● 完成</span></div>
+      <div class="aname">${a.name}<span class="src">${a.src}</span></div>
+      <div class="abig"><b id="ag-${a.key}">0</b><small>${a.unit}</small></div>
+      <div class="ameta"><span>${a.time}</span><span>${a.fn}</span></div>
+      <div class="models">${a.models.map(m=>`<i>${m}</i>`).join('')}</div>
+      <div class="funcs">${a.funcs.map(f=>`<span>${f}</span>`).join('')}</div>
+      <div class="contrib">${a.contrib}</div>
+    </div>`).join('');
+}
+function renderLedger(day='all'){
+  currentDay=day;
+  const isToday=day==='all'||day==='d17';
+  const dd={...DAYDATA[day]};
+  if(isToday){dd.tokens+=extra.tokens;dd.img+=extra.img;dd.sims+=extra.sims;dd.sec+=extra.sec}
+  animateEl($('#lkTokens'),dd.tokens,0);
+  animateEl($('#lkImg'),dd.img,0);
+  animateEl($('#lkSims'),dd.sims,0);
+  animateEl($('#lkSec'),dd.sec,0);
+  AGENTS.forEach(a=>{
+    let v=a.vals[day]||0;
+    if(isToday) v+=(extra.agents[a.key]||0);
+    const el=$('#ag-'+a.key); if(el) animateEl(el,v,0);
+  });
+  $$('#dayTabs button').forEach(b=>b.classList.toggle('on',b.dataset.day===day));
+  $$('#pulseBars .pbar').forEach(b=>b.classList.toggle('on',day==='all'||b.dataset.day===day));
+  const exTxt=[];
+  if(extra.tokens) exTxt.push('含本次运行 <b>+'+fmtNum(extra.tokens)+' Tokens</b>');
+  if(extra.sims) exTxt.push('<b>+'+fmtNum(extra.sims)+' 次</b> 本地计算');
+  if(extra.img) exTxt.push('<b>+'+extra.img+' 张</b> 图像');
+  $('#ledgerExtra').innerHTML=exTxt.join(' · ')||'近 3 日 · 示例账本';
+  const dA=AGENTS[0], aA=AGENTS[1];
+  let dv=(dA.vals[day]||0)+(isToday?(extra.agents.doubao||0):0);
+  let av=(aA.vals[day]||0)+(isToday?(extra.agents.ark||0):0);
+  const tt=dv+av||1;
+  const pf=$('#pfRatio'); if(pf) pf.textContent=(dv/tt*100).toFixed(1)+'% / '+(av/tt*100).toFixed(1)+'%';
+}
+document.addEventListener('click',e=>{
+  const dt=e.target.closest('#dayTabs button'); if(dt){ ledgerTouched=true; renderLedger(dt.dataset.day); return; }
+  const pb=e.target.closest('.pbar'); if(pb){ ledgerTouched=true; renderLedger(pb.dataset.day); }
+});
+
+/* ============================================================
+   HC SIMULATION （真实浏览器内抽样，演示内核）
+   ============================================================ */
+const HC_N=10000, HC_LO=600, HC_HI=2800, HC_BINS=46, HC_TARGET=1500;
+const HC_Z=(()=>{const r=mulberry32(42),z=new Float32Array(HC_N);for(let i=0;i<HC_N;i++){const u1=Math.max(1e-12,r()),u2=r();z[i]=Math.sqrt(-2*Math.log(u1))*Math.cos(6.283185307*u2)}return z})();
+function hcCompute(rho){
+  const mu=1577+196*rho, sd=180+280*rho;
+  const ys=new Float32Array(HC_N);
+  for(let i=0;i<HC_N;i++) ys[i]=mu+sd*HC_Z[i];
+  const sorted=Array.from(ys).sort((a,b)=>a-b);
+  const q=p=>sorted[Math.min(HC_N-1,Math.floor(p*HC_N))];
+  let hit=0, loss=0;
+  for(let i=0;i<HC_N;i++){ if(ys[i]>=HC_TARGET) hit++; else loss+=HC_TARGET-ys[i]; }
+  loss/=HC_N;
+  const bins=new Float32Array(HC_BINS);
+  for(let i=0;i<HC_N;i++){
+    const b=Math.floor((ys[i]-HC_LO)/(HC_HI-HC_LO)*HC_BINS);
+    if(b>=0&&b<HC_BINS) bins[b]++;
+  }
+  return {rho,mu,sd,hit:hit/HC_N*100,loss,p10:q(.1),p50:q(.5),p90:q(.9),bins};
+}
+let HC_BASE=null, hcCur=null, hcPrevBins=null, hcPrevStats=null, hcRAF=0;
+function drawHC(bins,st){
+  const cv=$('#hcCanvas'); if(!cv) return;
+  const {ctx,w,h}=setupCanvas(cv); if(w<10||h<10) return;
+  ctx.clearRect(0,0,w,h);
+  const L=44,R=12,T=20,B=30;
+  const pw=w-L-R, ph=h-T-B;
+  const x=v=>L+(v-HC_LO)/(HC_HI-HC_LO)*pw;
+  let mx=0; for(let i=0;i<HC_BINS;i++) if(bins[i]>mx) mx=bins[i];
+  mx=Math.max(mx,1);
+  // grid
+  ctx.font='10.5px ui-monospace,monospace';
+  for(const t of [1000,1500,2000,2500]){
+    const xx=x(t);
+    ctx.strokeStyle='rgba(255,255,255,.055)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xx,T);ctx.lineTo(xx,h-B);ctx.stroke();
+    ctx.fillStyle='rgba(170,160,194,.6)';ctx.textAlign='center';ctx.fillText(String(t),xx,h-9);
+  }
+  ctx.fillStyle='rgba(170,160,194,.45)';ctx.textAlign='right';ctx.fillText('亿元',w-2,h-9);
+  // bars
+  const step=pw/HC_BINS, bw=Math.max(1,step-2.2);
+  const gA=ctx.createLinearGradient(0,T,0,h-B);gA.addColorStop(0,'rgba(116,228,208,.85)');gA.addColorStop(1,'rgba(116,228,208,.06)');
+  const gC=ctx.createLinearGradient(0,T,0,h-B);gC.addColorStop(0,'rgba(255,139,118,.82)');gC.addColorStop(1,'rgba(255,139,118,.05)');
+  for(let i=0;i<HC_BINS;i++){
+    const count=bins[i]; if(count<=0) continue;
+    const bh=count/mx*ph;
+    const cx0=L+i*step+1.6;
+    const center=HC_LO+(i+.5)*(HC_HI-HC_LO)/HC_BINS;
+    ctx.fillStyle=center<HC_TARGET?gC:gA;
+    rr(ctx,cx0,h-B-bh,bw,bh,2.2);ctx.fill();
+  }
+  // target line
+  const xt=x(HC_TARGET);
+  ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(245,209,139,.8)';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(xt,T-4);ctx.lineTo(xt,h-B);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#f5d18b';ctx.font='600 10.5px system-ui,"Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillText('参考线 1,500',xt,13);
+  // median
+  if(st){
+    const xm=x(clamp(st.p50,HC_LO,HC_HI));
+    ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(xm,T);ctx.lineTo(xm,h-B);ctx.stroke();
+    ctx.beginPath();ctx.arc(xm,h-B,3.2,0,6.283);ctx.fillStyle='#fff';ctx.fill();
+    ctx.font='600 10.5px ui-monospace,monospace';ctx.textAlign='left';
+    const lbl='P50 '+fmtNum(st.p50,0);
+    const lx=Math.min(xm+7,w-78), ly=T+12;
+    const tw=ctx.measureText(lbl).width;
+    ctx.fillStyle='rgba(5,6,15,.72)'; rr(ctx,lx-4,ly-10,tw+8,14,4); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.fillText(lbl,lx,ly);
+  }
+}
+function hcSetNums(st,animate=false){
+  const hitEl=$('#hcHit'),lossEl=$('#hcLoss'),p10El=$('#hcP10');
+  if(!hitEl) return;
+  if(animate){
+    hitEl.textContent=st.hit.toFixed(2);
+    lossEl.textContent=st.loss.toFixed(1);
+    p10El.textContent=fmtNum(st.p10,0);
+  }else{
+    animateEl(hitEl,st.hit,2,600);animateEl(lossEl,st.loss,1,600);animateEl(p10El,st.p10,0,600);
+  }
+  const b=HC_BASE;
+  $('#hcHitDelta').textContent=Math.abs(st.hit-b.hit)<.02?'基准 ρ=0':(st.hit>b.hit?'+':'')+(st.hit-b.hit).toFixed(2)+'pp vs ρ=0';
+  $('#hcLossDelta').textContent=Math.abs(st.loss-b.loss)<.05?'基准 ρ=0':(st.loss>b.loss?'+':'')+(st.loss-b.loss).toFixed(1)+' 亿 vs ρ=0';
+  $('#hcP10Delta').textContent=Math.abs(st.p10-b.p10)<1?'基准 ρ=0':(st.p10>b.p10?'+':'')+(st.p10-b.p10).toFixed(0)+' 亿 vs ρ=0';
+}
+function hcApply(rho,anim=true){
+  const next=hcCompute(rho);
+  const valEl=$('#hcRhoVal'); if(valEl) valEl.textContent=rho.toFixed(2);
+  $$('.presets button[data-rho]').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.rho-rho*100)<0.6));
+  if(!anim||reduceMotion||!hcPrevBins){
+    hcPrevBins=next.bins.slice(); hcPrevStats={...next};
+    drawHC(next.bins,next);
+    hcSetNums(next,false);
+    return;
+  }
+  const fromBins=hcPrevBins, toBins=next.bins;
+  const fromSt=hcPrevStats;
+  hcPrevBins=toBins.slice(); hcPrevStats={...next};
+  cancelAnimationFrame(hcRAF);
+  const t0=performance.now(), dur=300;
+  function loop(t){
+    const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    const mixed=new Float32Array(HC_BINS);
+    for(let i=0;i<HC_BINS;i++) mixed[i]=fromBins[i]+(toBins[i]-fromBins[i])*e;
+    const st={p10:lerp(fromSt.p10,next.p10,e),p50:lerp(fromSt.p50,next.p50,e),p90:lerp(fromSt.p90,next.p90,e),hit:lerp(fromSt.hit,next.hit,e),loss:lerp(fromSt.loss,next.loss,e)};
+    drawHC(mixed,st); hcSetNums(st,true);
+    if(p<1) hcRAF=requestAnimationFrame(loop);
+  }
+  hcRAF=requestAnimationFrame(loop);
+}
+let hcInited=false;
+function initHC(){
+  if(!HC_BASE) HC_BASE=hcCompute(0);
+  hcPrevBins=null; hcPrevStats=null; hcCur=null;
+  const input=$('#hcRho');
+  input.value='0';
+  hcApply(0,false);
+  input.addEventListener('input',()=>hcApply(+input.value/100,true));
+  $$('.presets button[data-rho]').forEach(b=>b.addEventListener('click',()=>{
+    input.value=b.dataset.rho; hcApply(+b.dataset.rho/100,true);
+  }));
+  hcInited=true;
+}
+
+/* ============================================================
+   ZK ABLATION
+   ============================================================ */
+function initZK(){
+  let scope='all';
+  const on={capacity:true,climate:true,synergy:true};
+  const W={all:{capacity:6.5833,climate:6.1667,synergy:0.1667},firm:{capacity:7.9106,climate:7.9190,synergy:-0.4658}};
+  const names={capacity:'承载力',climate:'景气',synergy:'协同'};
+  function render(anim=true){
+    const w=W[scope];
+    let sum=0; for(const k in on) if(on[k]) sum+=w[k];
+    if(anim) animateEl($('#zkBig'),sum,2,500); else {$('#zkBig')._cur=sum;$('#zkBig').textContent=sum.toFixed(2)}
+    for(const k of ['capacity','climate','synergy']){
+      const el=$('#seg-'+k); const val=on[k]?Math.max(0,w[k]):0;
+      el.style.width=(val/16*100)+'%'; el.style.opacity=on[k]?'1':'.25';
+      const l=$('#zkv-'+k);
+      l.textContent=(w[k]>0?'+':'')+w[k].toFixed(2)+' pp';
+      l.classList.toggle('neg',w[k]<0);
+      l.style.opacity=on[k]?'1':'.4';
+    }
+    $$('.zk-toggle').forEach(b=>{
+      const k=b.dataset.k; b.classList.toggle('on',on[k]); b.classList.toggle('off',!on[k]);
+      b.querySelector('b').textContent=on[k]?'开':'关';
+    });
+    $$('.zk-scope button').forEach(b=>b.classList.toggle('on',b.dataset.scope===scope));
+    $('#zkNote').textContent=scope==='all'
+      ?'全体节点口径：三通道合计 12.92pp；协同只占 0.17pp。单看“全开有效”会高估协同。'
+      :'企业节点口径：协同的 Shapley 贡献为 −0.47pp（负贡献），承载力与景气几乎平分全部改善。';
+  }
+  $$('.zk-toggle').forEach(b=>b.addEventListener('click',()=>{ on[b.dataset.k]=!on[b.dataset.k]; render(true); }));
+  $$('.zk-scope button').forEach(b=>b.addEventListener('click',()=>{ scope=b.dataset.scope; render(true); }));
+  render(false);
+}
+
+/* ============================================================
+   BL LEAKAGE
+   ============================================================ */
+function initBL(){
+  let mode='base';
+  const CELLS=[
+    {row:0,col:0,p50:1228.107,hit:0},
+    {row:0,col:1,p50:1234.121,hit:0},
+    {row:1,col:0,p50:1599.828,hit:49.9},
+    {row:1,col:1,p50:1600.312,hit:50.09}
+  ];
+  function render(anim=true){
+    const pick=mode==='base'?CELLS[0]:CELLS[2];
+    if(anim){
+      animateEl($('#blP50'),pick.p50,1,600);
+      animateEl($('#blHit'),pick.hit,2,600);
+    }else{
+      $('#blP50')._cur=pick.p50;$('#blP50').textContent=fmtNum(pick.p50,1);
+      $('#blHit')._cur=pick.hit;$('#blHit').textContent=fmtNum(pick.hit,2);
+    }
+    $$('.blgrid .cell').forEach(c=>c.classList.toggle('on',+c.dataset.row===(mode==='base'?0:1)));
+    $$('.bl-modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+    const bar=$('#gapFill'); if(bar) bar.style.width=mode==='base'?'37.5%':'100%';
+  }
+  $$('.bl-modes button').forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.mode; render(true); }));
+  render(false);
+}
+
+/* ============================================================
+   TOY CASCADE SANDBOX
+   ============================================================ */
+let toyTimer=0;
+function initToy(){
+  const cv=$('#toyCanvas'); if(!cv) return;
+  const cols=44,rows=20,N=cols*rows;
+  let grid=new Uint8Array(N),tm=new Uint16Array(N),hist=[],peak=0,tick=0;
+  let playing=true,coupling=42,shock=8,rnd=mulberry32(20261217);
+  function count(){let c=0;for(let i=0;i<N;i++)c+=grid[i];return c}
+  function reset(){
+    grid.fill(0);tm.fill(0);hist=[];peak=0;tick=0;
+    const k=Math.max(1,Math.round(N*shock/100));
+    for(let i=0;i<k;i++){const idx=Math.floor(rnd()*N);grid[idx]=1;tm[idx]=8+Math.floor(rnd()*8)}
+    hist.push(count()); draw(); upd();
+  }
+  function step(){
+    const old=grid.slice(); const p=coupling/100*.30;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const i=r*cols+c;
+      if(old[i]){ if(tm[i]<=0){grid[i]=0;continue} tm[i]--; if(tm[i]<=0) grid[i]=0; continue; }
+      let k=0;
+      if(r>0&&old[i-cols])k++; if(r<rows-1&&old[i+cols])k++;
+      if(c>0&&old[i-1])k++; if(c<cols-1&&old[i+1])k++;
+      if(k>0){ const prob=1-Math.pow(1-p,k); if(rnd()<prob){grid[i]=1;tm[i]=9+Math.floor(rnd()*9)} }
+    }
+    tick++; const cc=count(); peak=Math.max(peak,cc); hist.push(cc); if(hist.length>80) hist.shift();
+  }
+  function draw(){
+    const {ctx,w,h}=setupCanvas(cv); if(w<10||h<10) return;
+    ctx.clearRect(0,0,w,h);
+    const stripH=52, gh=h-stripH;
+    const cell=Math.min((w-6)/cols,(gh-6)/rows);
+    const ox=(w-cell*cols)/2, oy=3+(gh-6-cell*rows)/2;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const i=r*cols+c, x=ox+c*cell, y=oy+r*cell, sz=cell*.74;
+      if(grid[i]){
+        const t=clamp(1-tm[i]/18,0,1);
+        ctx.fillStyle=`rgba(255,${Math.round(190-84*t)},${Math.round(122-36*t)},.95)`;
+      }else ctx.fillStyle=`rgba(116,228,208,${0.08+0.045*((r+c)%2)})`;
+      rr(ctx,x+cell*.13,y+cell*.13,sz,sz,sz*.24); ctx.fill();
+    }
+    // sparkline
+    const sy=h-stripH+8, sh=stripH-18;
+    ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,h-stripH);ctx.lineTo(w,h-stripH);ctx.stroke();
+    if(hist.length>1){
+      const mx=Math.max(peak,1), n=hist.length, step=w/Math.max(1,n-1);
+      ctx.beginPath();
+      for(let i=0;i<n;i++){const x=i*step, y=h-8-(hist[i]/mx)*sh; i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+      ctx.strokeStyle='rgba(255,139,118,.9)';ctx.lineWidth=1.6;ctx.stroke();
+      ctx.lineTo((n-1)*step,h-6);ctx.lineTo(0,h-6);ctx.closePath();
+      ctx.fillStyle='rgba(255,139,118,.12)';ctx.fill();
+    }
+    ctx.fillStyle='rgba(170,160,194,.55)';ctx.font='10px system-ui,"Microsoft YaHei",sans-serif';ctx.textAlign='right';
+    ctx.fillText('停摆企业曲线',w-6,h-stripH-7);
+  }
+  function upd(){
+    const cc=count();
+    const e1=$('#toyNow'),e2=$('#toyPeak'),e3=$('#toyTick');
+    if(e1){e1.textContent=cc; e2.textContent=peak; e3.textContent=tick}
+  }
+  function loop(){
+    if(!$('#toyCanvas')) return;
+    step(); draw(); upd();
+    toyTimer=setTimeout(loop,430);
+  }
+  function start(){clearTimeout(toyTimer); if(playing) toyTimer=setTimeout(loop,430)}
+  reset();
+  $('#toyToggle').addEventListener('click',()=>{ playing=!playing; $('#toyToggle').textContent=playing?'暂停':'继续'; if(playing) start(); else clearTimeout(toyTimer); });
+  $('#toyReset').addEventListener('click',()=>{reset(); start()});
+  $('#toyCoup').addEventListener('input',e=>{ coupling=+e.target.value; $('#toyCoupVal').textContent=coupling; });
+  $('#toyShock').addEventListener('input',e=>{ shock=+e.target.value; $('#toyShockVal').textContent=shock+'%'; });
+  if(playing) start();
+}
+
+/* ============================================================
+   DETAIL VIEWS
+   ============================================================ */
+function detailHead(id,cat,status,stClass,title,sub,extra=''){
+  return `<div class="dwrap">
+    <button class="back" data-back>← 返回实验矩阵</button>
+    <div class="dmeta"><span class="badge">${cat}</span><span class="st ${stClass}"><i></i>${status}</span>${extra}</div>
+    <h1 class="dtitle">${title}</h1>
+    <p class="dsub">${sub}</p>`;
+}
+const DETAIL={
+
+hc(){
+  return detailHead('hc','变量探针','可复现','ready','相关性强了，越线率反而更高？',
+    '只回答一个问题：共同瓶颈的耦合强度 ρ 从 0 到 1，越线概率与条件缺口会同向上升吗？','<span class="badge ghost">旗舰实验台</span>')+`
+  <div class="bench">
+    <div class="bench-main">
+      <div class="bench-cap"><span>10,000 次抽样 · 浏览器内实时计算</span><span>种子 42 · 合成</span></div>
+      <canvas id="hcCanvas" aria-label="不同耦合强度下的模拟分布直方图"></canvas>
+      <div class="kpirow">
+        <div class="kpi"><small>越线概率 P(Y ≥ 1500)</small><b><span id="hcHit">0</span><i>%</i></b><em id="hcHitDelta"></em></div>
+        <div class="kpi"><small>条件平均缺口 E[(1500 − Y)+]</small><b><span id="hcLoss">0</span><i>亿</i></b><em id="hcLossDelta"></em></div>
+        <div class="kpi"><small>P10 下沿</small><b><span id="hcP10">0</span><i>亿</i></b><em id="hcP10Delta"></em></div>
+      </div>
+      <div class="note-strip">演示内核：Y ~ N(μ(ρ), σ(ρ))，μ 从 1,577 升至 1,773，σ 从 180 升至 460；每次实时抽 10,000 个样本。方向与评审快照一致（越线 66.24%→72.43%，缺口 39.34→77.89 亿），数值不逐一相等。</div>
+    </div>
+    <aside class="bench-side">
+      <div class="ctl">
+        <label>共同瓶颈耦合 ρ <b id="hcRhoVal">0.00</b></label>
+        <input type="range" id="hcRho" min="0" max="100" value="0" aria-label="共同瓶颈耦合强度">
+        <div class="scale"><span>独立 ρ=0</span><span>完全同步 ρ=1</span></div>
+        <div class="presets">
+          <button data-rho="0">原模型 0</button>
+          <button data-rho="50">半耦合 .5</button>
+          <button data-rho="100">共同瓶颈 1</button>
+        </div>
+      </div>
+      <div class="factlist">
+        <div><small>评审快照 · 共同瓶颈</small><span>越线 72.43% · 缺口 77.89 亿</span></div>
+        <div><small>评审快照 · 分裂情景</small><span>越线 66.89% · 缺口 39.75 亿</span></div>
+        <div><small>复现口径</small><span>种子 42 · n = 10,000</span></div>
+        <div><small>状态</small><span>可复现 · 合成抽样</span></div>
+      </div>
+      <div class="ctl" style="margin:12px 0 0">
+        <div class="ctltip"><b>三步看懂</b>① 拖 ρ 向右：分布从窄变宽。<br>② 看越线率：上升。<br>③ 再看 P10 与缺口：跌得更深，亏得更多。</div>
+      </div>
+    </aside>
+  </div>
+  <div class="three">
+    <div class="tcard"><h4>竞争解释</h4><p>越线率上涨可能只是均值上移。因此同时看 P10 与条件缺口：方差是否也在变宽、尾部是否更深。</p></div>
+    <div class="tcard"><h4>证伪条件</h4><p>若共同瓶颈下 P10 不降反升，或条件缺口不升，则“概率掩盖损失”的判断不成立。</p></div>
+    <div class="tcard"><h4>边界</h4><p>合成项目、演示内核，不可解释为现实经济规律；只用于方法学演示。</p></div>
+  </div>
+</div>`;
+},
+
+zk(){
+  return detailHead('zk','机制消融','可复现','ready','三条机制一共改善 12.92pp，<br>协同只分到 0.17pp？',
+    '只回答一个问题：把三条机制逐一关掉，改善是谁贡献的？换个口径，结论还稳吗？','<span class="badge ghost">旗舰实验台</span>')+`
+  <div class="bench">
+    <div class="bench-main">
+      <div class="bench-cap"><span>三通道开关 · 平均改善</span><span>评审快照 · 演示分解</span></div>
+      <div class="zkbig"><b id="zkBig">0</b><small>pp</small></div>
+      <div class="zkbar"><i class="s1" id="seg-capacity"></i><i class="s2" id="seg-climate"></i><i class="s3" id="seg-synergy"></i></div>
+      <div class="zklist">
+        <div><span><i class="dotc" style="background:#f5d18b"></i>承载力</span><b id="zkv-capacity">+6.58 pp</b></div>
+        <div><span><i class="dotc" style="background:#b983ff"></i>景气</span><b id="zkv-climate">+6.17 pp</b></div>
+        <div><span><i class="dotc" style="background:#74e4d0"></i>协同</span><b id="zkv-synergy">+0.17 pp</b></div>
+      </div>
+      <div class="note-strip" id="zkNote"></div>
+      <div class="note-strip" style="border-top:0;padding-top:2px">演示分解：用评审快照的 Shapley 均值按开关求和，不是重跑内核，也不是政策因果效应。协同单独开启：全体 0.42pp（10 组中 4 组为正）；企业 0.034pp（5 组为正）。</div>
+    </div>
+    <aside class="bench-side">
+      <div class="ctl">
+        <div class="zk-scope">
+          <button data-scope="all" class="on">全体节点</button>
+          <button data-scope="firm">企业节点</button>
+        </div>
+        <button class="zk-toggle on" data-k="capacity"><span><i class="dotc" style="background:#f5d18b"></i>承载力</span><b>开</b></button>
+        <button class="zk-toggle on" data-k="climate"><span><i class="dotc" style="background:#b983ff"></i>景气</span><b>开</b></button>
+        <button class="zk-toggle on" data-k="synergy"><span><i class="dotc" style="background:#74e4d0"></i>协同</span><b>开</b></button>
+      </div>
+      <div class="factlist">
+        <div><small>全开 · 全体</small><span>12.9167 pp</span></div>
+        <div><small>Shapley · 全体</small><span>[6.5833, 6.1667, 0.1667]</span></div>
+        <div><small>Shapley · 企业</small><span>[7.9106, 7.9190, −0.4658]</span></div>
+        <div><small>复现口径</small><span>种子 42–51 · 120 组 × 20 步</span></div>
+      </div>
+    </aside>
+  </div>
+  <div class="three">
+    <div class="tcard"><h4>竞争解释</h4><p>三通道的 Shapley 和 ≠ 因果效应。存在交互项时，最后一条机制分到的份额会趋近于零。</p></div>
+    <div class="tcard"><h4>证伪条件</h4><p>若协同在企业口径下稳定为正，或关闭协同导致改善明显下降，则“协同解释力弱”不成立。</p></div>
+    <div class="tcard"><h4>边界</h4><p>当前 Shapley 只是有限开关上的代码机制归因，不是全局敏感性 Shapley。</p></div>
+  </div>
+</div>`;
+},
+
+bl(){
+  return detailHead('bl','数据诊断','待数据','data','把规划目标拿掉，中位数会掉 372 亿？',
+    '只回答一个问题：规划兑现情景里，有多少“预测”其实是把目标又读回了模型？','<span class="badge ghost">旗舰实验台</span>')+`
+  <div class="bench">
+    <div class="bench-main">
+      <div class="bench-cap"><span>2 × 2 对照 · P50 与越线频率</span><span>评审快照 · 非重跑</span></div>
+      <div class="bl-modes">
+        <button data-mode="base" class="on">独立基线（不读目标）</button>
+        <button data-mode="plan">规划兑现（目标反推）</button>
+      </div>
+      <div class="blgrid">
+        <div class="hd"></div><div class="hd">延续波动</div><div class="hd">规划波动</div>
+        <div class="rowlab">延续均值</div>
+        <div class="cell on" data-row="0"><b>1,228.1</b><small>越线 0%</small></div>
+        <div class="cell" data-row="0"><b>1,234.1</b><small>越线 0%</small></div>
+        <div class="rowlab">规划均值</div>
+        <div class="cell" data-row="1"><b>1,599.8</b><small>越线 49.9%</small></div>
+        <div class="cell" data-row="1"><b>1,600.3</b><small>越线 50.09%</small></div>
+      </div>
+      <div class="kpirow">
+        <div class="kpi"><small>中位数 P50<br>（延续波动列）</small><b><span id="blP50">0</span><i>亿</i></b><em>2 × 2 对照</em></div>
+        <div class="kpi"><small>越线频率</small><b><span id="blHit">0</span><i>%</i></b><em>参考线 1,600 亿</em></div>
+        <div class="kpi"><small>输入均值差</small><b>372<i>亿</i></b><em>223 → 595 亿</em></div>
+      </div>
+      <div class="gapbox" style="margin-top:12px">
+        <small>均值输入差 · 全部来自参数设定</small>
+        <div class="gv">372.2 亿</div>
+        <div class="gapbar"><i id="gapFill" style="width:37.5%"></i><em style="left:37.5%"></em></div>
+        <div class="gapsc"><span>延续均值 223</span><span>规划均值 595</span></div>
+      </div>
+      <div class="note-strip">反泄漏测试：冻结基线参数后更换目标，原始产出序列必须逐项一致。若一致，说明模型没有把目标读进基线。</div>
+    </div>
+    <aside class="bench-side">
+      <div class="factlist">
+        <div><small>延续均值 × 延续波动</small><span>P50 1,228.1 · 越线 0%</span></div>
+        <div><small>规划均值 × 延续波动</small><span>P50 1,599.8 · 越线 49.9%</span></div>
+        <div><small>延续均值 × 规划波动</small><span>P50 1,234.1 · 越线 0%</span></div>
+        <div><small>规划均值 × 规划波动</small><span>P50 1,600.3 · 越线 50.09%</span></div>
+      </div>
+      <div class="ctl" style="margin-top:12px">
+        <p style="font-size:12px;color:var(--muted);line-height:1.7">建议把 1600 亿从“模型输入”移到“评价层”：模型只输出独立基线，再由人来对照目标。</p>
+      </div>
+    </aside>
+  </div>
+  <div class="three">
+    <div class="tcard"><h4>竞争解释</h4><p>372 亿差距也可能来自真实的规划约束与政策变化，而非循环识别。需用 vintage 数据核对。</p></div>
+    <div class="tcard"><h4>证伪条件</h4><p>若冻结参数后更换目标、产出序列不变，且独立基线仍接近 1600，则泄漏判断不成立。</p></div>
+    <div class="tcard"><h4>边界</h4><p>数据为评审快照；不做现实经济预测，也不把情景差异解释为政策效果。</p></div>
+  </div>
+</div>`;
+},
+
+toy(){
+  return detailHead('toy','人工社会','玩具原型','toy','共同瓶颈沙盒：880 家企业，等同一个供应商。',
+    '摸鱼也要留下机制：一个纯合成的级联沙盒。调耦合强度，看停摆如何沿供应关系蔓延。')+`
+  <div class="bench">
+    <div class="bench-main">
+      <div class="bench-cap"><span>44 × 20 网格 · 每个方块是一家企业</span><span>合成沙盒 · 非真实数据</span></div>
+      <canvas id="toyCanvas" aria-label="共同瓶颈沙盒模拟画布"></canvas>
+      <div class="kpirow">
+        <div class="kpi"><small>当前停摆</small><b><span id="toyNow">0</span><i>家</i></b><em>实时</em></div>
+        <div class="kpi"><small>停摆峰值</small><b><span id="toyPeak">0</span><i>家</i></b><em>本轮</em></div>
+        <div class="kpi"><small>步数</small><b><span id="toyTick">0</span></b><em>约 0.43s / 步</em></div>
+      </div>
+      <div class="note-strip">规则：停摆企业以概率 p 冲击四邻，p = 耦合 × 0.30；停摆 9–17 步后恢复。纯机制玩具，不对应任何现实企业。</div>
+    </div>
+    <aside class="bench-side">
+      <div class="ctl">
+        <label>耦合强度 <b id="toyCoupVal">42</b></label>
+        <input type="range" id="toyCoup" min="0" max="100" value="42" aria-label="耦合强度">
+        <div class="scale"><span>各自为战</span><span>完全同步</span></div>
+        <label style="margin-top:14px">初始冲击 <b id="toyShockVal">8%</b></label>
+        <input type="range" id="toyShock" min="2" max="25" value="8" aria-label="初始冲击">
+        <div class="scale"><span>2%</span><span>25%</span></div>
+        <div class="toybtns">
+          <button id="toyToggle">暂停</button>
+          <button id="toyReset">重置</button>
+        </div>
+      </div>
+      <div class="factlist">
+        <div><small>类型</small><span>人工社会 · 玩具原型</span></div>
+        <div><small>数据</small><span>无 · 纯合成</span></div>
+        <div><small>状态</small><span>可玩 · 不可作结论</span></div>
+      </div>
+    </aside>
+  </div>
+  <div class="three">
+    <div class="tcard"><h4>它在演示什么</h4><p>共同瓶颈（同一供应商）如何把局部冲击放大为成片停摆：耦合越强，峰值越高、恢复越慢。</p></div>
+    <div class="tcard"><h4>下一步</h4><p>加入“替代供应覆盖 20%”开关，看曲线是否被压平——这就是沙盒的第二个可证伪问题。</p></div>
+    <div class="tcard"><h4>边界</h4><p>合成沙盒，不代表现实企业、订单或政策效果；仅用于产生新思路与交互。</p></div>
+  </div>
+</div>`;
+}
+};
+
+function showDetail(id){
+  const exp=CARDS.find(c=>c.id===id); if(!exp) return;
+  const host=$('#detailView');
+  if(exp.detail && DETAIL[id]){
+    host.innerHTML=DETAIL[id]();
+  }else{
+    host.innerHTML=detailHead(id,exp.cat,exp.status,exp.st,exp.q,exp.blurb||'')+`
+      <div class="generic">
+        <div class="gcard"><small>要回答的问题</small><p>${exp.blurb||exp.q}</p></div>
+        <div class="gcard"><small>需要的数据</small><p>${exp.need||'待整理'}</p></div>
+        <div class="gcard"><small>下一步</small><p>${exp.next||'待排期'}</p></div>
+      </div>
+      <div class="gviz"><small>概念草图 · 待搭建</small>${exp.viz}</div>
+      <div class="gstamp">灵感台 · 尚未接入内核；等你点头才搭建</div>
+    </div>`;
+  }
+  $('#homeView').hidden=true; host.hidden=false;
+  document.title=(exp.cat||'')+' · '+exp.q.slice(0,16)+' · 05 社会计算实验室';
+  window.scrollTo(0,0);
+  if(id==='hc') requestAnimationFrame(()=>{initHC()});
+  if(id==='zk') initZK();
+  if(id==='bl') initBL();
+  if(id==='toy') requestAnimationFrame(()=>{initToy()});
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function stopAnimations(){
+  cancelAnimationFrame(orbitRaf); orbitRaf=0;
+  cancelAnimationFrame(bandRAF); bandRAF=0;
+  cancelAnimationFrame(hcRAF); hcRAF=0;
+  if(toyTimer){ clearTimeout(toyTimer); toyTimer=0; }
+}
+function route(){
+  stopAnimations();
+  const h=decodeURIComponent(location.hash||'');
+  const m=h.match(/^#\/exp\/([\w-]+)/);
+  if(m){
+    if(CARDS.some(c=>c.id===m[1])){ showDetail(m[1]); return; }
+  }
+  showHome();
+}
+function showHome(){
+  $('#detailView').hidden=true;
+  $('#homeView').hidden=false;
+  document.title='05 社会计算实验室 · 凌哥工作台';
+  window.scrollTo(0,0);
+  requestAnimationFrame(()=>{ startOrbit(); if(bandPlayed) drawBand(1); });
+  if(!ledgerInited){ ledgerInited=true; }
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{ clearTimeout(window._rz); window._rz=setTimeout(()=>{ if(!$('#homeView').hidden&&bandPlayed) drawBand(1); if($('#hcCanvas')) { if(hcPrevStats) drawHC(hcPrevBins||hcPrevStats.bins,hcPrevStats) } },160) });
+
+/* back buttons */
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-back]')){ location.hash='/'; setTimeout(()=>{ const m=$('#matrix'); if(m) m.scrollIntoView({block:'start'}) },60); }
+});
+
+/* header nav scroll */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-scroll]'); if(!t) return;
+  e.preventDefault();
+  const id=t.dataset.scroll;
+  function go(){ const el=$('#'+id); if(el) el.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}) }
+  if(!$('#detailView').hidden || location.hash.startsWith('#/')){ location.hash='/'; setTimeout(go,90); } else go();
+});
+
+/* ============================================================
+   MODAL + NEW PLAY
+   ============================================================ */
+let runId=0, modalOpen=false;
+const HASH_LOCK=0xfef484db;
+function fnv1a(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h>>>0}
+function openModal(){
+  modalOpen=true;
+  $('#mask').hidden=false;
+  $('#lockView').hidden=false; $('#runView').hidden=true; $('#doneView').hidden=true;
+  $('#lockMsg').textContent='口令由本地配置校验；概念稿中为前端演示。错误会提示。';
+  const pw=$('#pw'); pw.value='';
+  setTimeout(()=>pw.focus(),40);
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  runId++;
+  modalOpen=false;
+  $('#mask').hidden=true;
+  document.body.style.overflow='';
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-play]')){ openModal(); return; }
+  if(e.target.id==='modalClose'||e.target.id==='mask'){ closeModal(); return; }
+  if(e.target.id==='doneStay'){ closeModal(); const el=$('#report'); if(el) el.scrollIntoView({behavior:'smooth'}); return; }
+  if(e.target.id==='doneMatrix'){ closeModal(); const el=$('#matrix'); if(el) el.scrollIntoView({behavior:'smooth'}); return; }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&modalOpen) closeModal(); });
+
+function nowStr(){const d=new Date();return d.toTimeString().slice(0,8)}
+
+const RUN_POOL=[
+  ()=>{
+    const rho=0.72+Math.random()*0.26;
+    const s=hcCompute(rho);
+    return {cat:'变量探针', title:'把共同瓶颈再拧紧一格，越线概率又涨了。',
+      line:`ρ = ${rho.toFixed(2)}：越线率 ${s.hit.toFixed(2)}%，平均缺口 ${s.loss.toFixed(1)} 亿 —— 概率在涨，亏损涨得更快。`,
+      stats:[['ρ',rho.toFixed(2)],['越线概率',s.hit.toFixed(2)+'%'],['平均缺口',s.loss.toFixed(1)+' 亿'],['P10',fmtNum(s.p10,0)+' 亿']],
+      tokens:3240,sec:2.1,sims:10000,img:1, share:{doubao:.3,ark:.7}};
+  },
+  ()=>({cat:'机制消融', title:'把「协同」通道关掉，12.92pp 只掉到 12.75pp。',
+    line:'协同的 Shapley 贡献只有 0.17pp；企业口径甚至是 −0.47pp。',
+    stats:[['全开','12.92 pp'],['关闭协同','12.75 pp'],['协同份额','0.17 pp']],
+    tokens:2140,sec:1.4,sims:0,img:0, share:{doubao:.34,ark:.66}}),
+  ()=>({cat:'数据诊断', title:'把规划目标从模型里拿掉，中位数掉 372 亿。',
+    line:'独立基线 1,228 亿，目标反推 1,600 亿；372 亿差距全部来自输入均值假设。',
+    stats:[['独立基线','1,228 亿'],['目标反推','1,600 亿'],['差值','372 亿']],
+    tokens:1860,sec:1.2,sims:0,img:0, share:{doubao:.36,ark:.64}}),
+  ()=>({cat:'人工社会', title:'给 20% 企业多一条替代供应，停摆峰值下降。',
+    line:'沙盒演示：替代供应把级联曲线压平，但无法消除第一波冲击。',
+    stats:[['替代覆盖','20%'],['停摆峰值',(-(28+Math.round(Math.random()*6)))+'%'],['恢复提速',(2+Math.random()).toFixed(1)+' 步']],
+    tokens:2960,sec:2.6,sims:10000,img:1, share:{doubao:.32,ark:.68}})
+];
+function pickNewRun(){ return RUN_POOL[Math.floor(Math.random()*RUN_POOL.length)]() }
+
+async function startRun(){
+  const my=++runId;
+  $('#lockView').hidden=true; $('#doneView').hidden=true; $('#runView').hidden=false;
+  const r=pickNewRun();
+  $('#runTopic').textContent=r.cat+' · '+r.title;
+  const steps=[['选题','随机抽一个实验台问题'],['预检','数据 · 授权 · 额度 · 写入边界'],['本地内核','10,000 次抽样 · 种子 42'],['方舟推理','模型审查 + 反方审查'],['极简报告','图表 + 1 张图 + 3 个数'],['落盘','只写本地 lab-runs/']];
+  $('#steps').innerHTML=steps.map((s,i)=>`<div class="step" data-i="${i}"><i></i><b>${s[0]}</b><em>${s[1]}</em></div>`).join('');
+  const logEl=$('#runLog'); logEl.innerHTML='';
+  const ring=$('#ringFg'), pct=$('#ringPct'); const C=2*Math.PI*52;
+  ring.style.strokeDasharray=C; ring.style.strokeDashoffset=C;
+  const timings=[520,380,1350,1400,760,360];
+  const total=timings.reduce((a,b)=>a+b,0);
+  const t0=performance.now();
+  let done=false;
+  function ringLoop(){
+    if(my!==runId||done) return;
+    const p=Math.min(1,(performance.now()-t0)/total);
+    const e=1-(1-p)*(1-p);
+    ring.style.strokeDashoffset=C*(1-e);
+    pct.textContent=Math.round(e*100)+'%';
+    requestAnimationFrame(ringLoop);
+  }
+  requestAnimationFrame(ringLoop);
+  const logs=[
+    '从 9 张实验台抽到一张 · 只回答一个问题',
+    '数据 ✓ 授权 ✓ 额度 ✓ 写入边界 ✓',
+    'seed = 42 · n = 10,000 · 0 Token',
+    '推理完成 · 反方意见 2 条 · 产图 1 张',
+    '1 图 + 3 数 + 1 结论 · 极简报告',
+    'lab-runs/2026-12-17/run-001.json'
+  ];
+  for(let i=0;i<steps.length;i++){
+    if(my!==runId) return;
+    const el=$(`.step[data-i="${i}"]`); if(el) el.classList.add('on');
+    logEl.insertAdjacentHTML('beforeend',`<div><span>${nowStr()}</span>${logs[i]}</div>`);
+    logEl.scrollTop=logEl.scrollHeight;
+    await sleep(timings[i]);
+    if(my!==runId) return;
+    if(el){el.classList.remove('on');el.classList.add('done')}
+  }
+  done=true;
+  ring.style.strokeDashoffset='0'; pct.textContent='100%';
+  showDone(r);
+  applyRun(r);
+}
+function showDone(r){
+  $('#runView').hidden=true; $('#doneView').hidden=false;
+  $('#doneTitle').textContent=r.title;
+  $('#doneLine').textContent=r.line;
+  $('#doneStats').innerHTML=r.stats.slice(0,3).map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join('');
+  if(r.stats.length>3){
+    $('#doneStats').innerHTML=r.stats.map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join('');
+    $('#doneStats').style.gridTemplateColumns='repeat(2,1fr)';
+  }else $('#doneStats').style.gridTemplateColumns='repeat(3,1fr)';
+}
+function applyRun(r){
+  extra.tokens+=r.tokens; extra.img+=r.img; extra.sims+=r.sims; extra.sec+=r.sec;
+  const d=Math.round(r.tokens*(r.share?.doubao??.3));
+  extra.agents.doubao=(extra.agents.doubao||0)+d;
+  extra.agents.ark=(extra.agents.ark||0)+(r.tokens-d);
+  extra.agents.local=(extra.agents.local||0)+r.sims;
+  ledgerTouched=true;
+  renderLedger(currentDay);
+  // hero stat
+  const simEl=$('#statSims'); if(simEl){ const cur=(simEl._cur??39000)+r.sims; simEl.dataset.to=cur; animateEl(simEl,cur,0); }
+  // new run banner
+  $('#newRunBanner').innerHTML=`
+    <div class="newrun">
+      <div>
+        <div class="r-kicker" style="gap:8px"><i></i>新玩法 · 本次运行 · ${r.cat}</div>
+        <h3>${r.title}</h3>
+        <p>${r.line}</p>
+      </div>
+      <div class="nr-stats">${r.stats.map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div>
+    </div>`;
+  toast('新实验已写入本地 lab-runs/ · 贡献账本已更新');
+}
+
+$('#lockForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('#pw').value.trim();
+  if(fnv1a(v)===HASH_LOCK){ startRun(); }
+  else{
+    const msg=$('#lockMsg'); msg.textContent='口令不对，再试一次。'; msg.style.color='#ff8b76';
+    const box=$('#lockForm'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    $('#pw').select();
+  }
+});
+
+/* ============================================================
+   EXPORT
+   ============================================================ */
+document.addEventListener('click',e=>{
+  if(e.target.id!=='exportBtn') return;
+  const data={
+    experiment:'hc.common_delay',
+    title:'共同瓶颈：越线概率与条件缺口',
+    created:new Date().toISOString(),
+    seed:42, n:10000,
+    snapshot:{
+      old:{p10:1345.579,p50:1577.116,p90:1828.263,loss:39.338,hit:66.24},
+      split:{p10:1346.927,p50:1582.130,p90:1822.514,loss:39.754,hit:66.89},
+      common:{p10:1113.997,p50:1638.903,p90:1875.727,loss:77.886,hit:72.43}
+    },
+    note:'概念稿演示导出：数据来自评审页快照，不是重跑结果。'
+  };
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download='lab-0417-evidence.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('证据包已导出 lab-0417-evidence.json');
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+renderChips(); renderCards(); renderAgents();
+$$('.count').forEach(el=>countIO.observe(el));
+const bandIO=new IntersectionObserver(ents=>{ ents.forEach(en=>{ if(en.isIntersecting){ bandIO.unobserve(en.target); bandIn(); } }) },{threshold:.25});
+if($('#bandChart')) bandIO.observe($('#bandChart'));
+const ledgerIO=new IntersectionObserver(ents=>{ ents.forEach(en=>{ if(en.isIntersecting){ ledgerIO.unobserve(en.target); if(!ledgerTouched) renderLedger('all'); } }) },{threshold:.2});
+if($('#ledger')) ledgerIO.observe($('#ledger'));
+
+route();
+</script>
+</body>
+</html>
