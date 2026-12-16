@@ -332,6 +332,29 @@ body.modal-open{overflow:hidden}
 .block-label.warm:before{background:var(--coral)}
 .breakthrough{margin:0;padding:18px 20px 18px 26px;border-radius:14px;border:1px solid color-mix(in srgb,var(--lc) 32%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--lc) 12%,transparent),rgba(9,18,31,.55));font-size:18px;line-height:1.72;font-weight:750;letter-spacing:-.01em;color:#f3f6f3;position:relative}
 .breakthrough:before{content:"“";position:absolute;left:8px;top:-4px;font-size:46px;line-height:1;color:var(--lc);opacity:.35;font-family:Georgia,serif}
+.hook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hook-card{display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:13px;border:1px solid color-mix(in srgb,var(--lc) 24%,var(--line));background:linear-gradient(155deg,color-mix(in srgb,var(--lc) 9%,transparent),rgba(9,18,31,.66));min-width:0}
+.hook-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hook-type{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:850;letter-spacing:.08em;color:var(--lc)}
+.hook-type i{width:6px;height:6px;border-radius:50%;background:var(--lc);box-shadow:0 0 12px color-mix(in srgb,var(--lc) 70%,transparent)}
+.hook-line{margin:0;font-size:14.5px;line-height:1.68;font-weight:800;color:#f2f6fa}
+.hook-visual,.hook-caution{margin:0;font-size:11.5px;line-height:1.62;color:var(--muted)}
+.hook-visual b,.hook-caution b{color:var(--dim);font-weight:750;margin-right:4px}
+.hook-caution{color:rgba(244,168,141,.82)}
+.struct-list{display:grid;gap:8px}
+.struct-row{display:grid;grid-template-columns:58px 76px minmax(0,1fr) minmax(0,1.05fr);gap:10px;align-items:start;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(10,20,34,.58)}
+.struct-time{font-size:11px;font-weight:850;color:var(--gold-2);font-variant-numeric:tabular-nums;padding-top:2px}
+.struct-beat{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:6px;background:color-mix(in srgb,var(--lc) 12%,transparent);border:1px solid color-mix(in srgb,var(--lc) 26%,transparent);color:var(--lc);font-size:10.5px;font-weight:800;white-space:nowrap}
+.struct-goal{margin:0;font-size:12.5px;line-height:1.62;color:#d6e1ec;font-weight:650}
+.struct-visual{margin:0;font-size:11.5px;line-height:1.62;color:var(--dim)}
+.adapt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.adapt-card{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(9,18,31,.56)}
+.adapt-card b{display:block;font-size:11.5px;color:var(--gold-2);margin-bottom:6px}
+.adapt-card p{margin:0;font-size:12.5px;line-height:1.68;color:var(--muted)}
+.hook-empty{padding:18px 20px;border-radius:14px;border:1px dashed var(--line-strong);background:rgba(9,18,31,.42)}
+.hook-empty p{margin:8px 0 0;font-size:13px;line-height:1.75;color:var(--muted)}
+.opening-current{margin-top:12px;padding:14px 16px;border-left:2px solid var(--lc);border-radius:0 12px 12px 0;background:rgba(10,20,34,.62);font-size:14px;line-height:1.75;color:#e1eaf3}
+@media(max-width:720px){.hook-grid,.adapt-grid{grid-template-columns:1fr}.struct-row{grid-template-columns:54px 1fr;gap:7px 10px}.struct-beat{justify-self:start}.struct-goal,.struct-visual{grid-column:2}}
 .mech-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .mech-card{position:relative;padding:14px 14px 15px;border-radius:12px;background:rgba(10,20,34,.68);border:1px solid var(--line)}
 .mech-card span{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:rgba(242,200,121,.12);color:var(--gold-2);font-size:11px;font-weight:850;margin-bottom:9px}
@@ -1232,7 +1255,7 @@ function renderCoverArea(){
 }
 function renderDetailTabs(){
   const t=currentTopic(); const root=$('#detailTabs'); if(!t||!root) return;
-  const tabs=[['idea','思想'],['voice','口播与标题'],['seo','SEO 与分发'],['board','分镜与动画'],['source','红队与来源']];
+  const tabs=[['idea','思想'],['hook','开头结构'],['voice','口播与标题'],['seo','SEO 与分发'],['board','分镜与动画'],['source','红队与来源']];
   root.innerHTML=tabs.map(([k,l])=>`<button class="dtab ${state.tab===k?'active':''}" role="tab" aria-selected="${state.tab===k}" data-tab="${k}">${l}</button>`).join('');
 }
 function renderFooter(){
@@ -1245,7 +1268,7 @@ function renderFooter(){
 }
 function renderDetailBody(){
   const t=currentTopic(), el=$('#detailBody'); if(!t||!el) return;
-  const map={idea:buildIdeaTab, voice:buildVoiceTab, seo:buildSeoTab, board:buildBoardTab, source:buildSourceTab};
+  const map={idea:buildIdeaTab, hook:buildHookTab, voice:buildVoiceTab, seo:buildSeoTab, board:buildBoardTab, source:buildSourceTab};
   el.innerHTML=(map[state.tab]||buildIdeaTab)(t);
 }
 
@@ -1264,6 +1287,53 @@ function buildIdeaTab(t){
       <div class="meta-box wide"><span>与旧作的关系</span><p>${esc(priorText(t))}</p></div>
       <div class="meta-box wide"><span>本期位置</span><p>${esc(t.series_note||'')}</p></div>
     </div>`;
+}
+
+/* ---- tab: hook & structure ---- */
+function firstOralLine(t){
+  const text=(t.oral && (t.oral['60']||t.oral['30'])) || '';
+  const m=String(text).match(/^[^。！？!?\n]+[。！？!?]?/);
+  return (m&&m[0]) || text;
+}
+function buildHookTab(t){
+  const lab=t.hook_lab;
+  if(!lab || !Array.isArray(lab.hooks) || !lab.hooks.length){
+    const current=t.hook || firstOralLine(t);
+    return `
+      <div class="hook-empty">
+        <b>本题暂未单独生成开头结构卡</b>
+        <p>当前制作包保留完整口播稿；后续刊期会为每题生成 3 个黄金开头、分段结构、第一帧画面和 30/90 秒改编建议。</p>
+      </div>
+      ${current?`<div class="block-label">现有开场句</div>
+      <div class="opening-current">${esc(current)}
+        <div style="margin-top:10px"><button class="copy-btn" data-copy="${esc(current)}" data-copy-label="已复制开场句">复制开场</button></div>
+      </div>`:''}`;
+  }
+  const hooks=lab.hooks.map((h,i)=>`
+    <article class="hook-card">
+      <div class="hook-head">
+        <span class="hook-type"><i></i>${esc(h.type||('开头 '+(i+1)))}</span>
+        <button class="copy-btn" data-copy="${esc(h.line||'')}" data-copy-label="已复制黄金开头">复制</button>
+      </div>
+      <p class="hook-line">${esc(h.line||'')}</p>
+      ${h.visual?`<p class="hook-visual"><b>第一帧</b>${esc(h.visual)}</p>`:''}
+      ${h.caution?`<p class="hook-caution"><b>边界</b>${esc(h.caution)}</p>`:''}
+    </article>`).join('');
+  const rows=(lab.structure||[]).map(s=>`
+    <div class="struct-row">
+      <div class="struct-time">${esc(s.time||'')}</div>
+      <span class="struct-beat">${esc(s.beat||'')}</span>
+      <p class="struct-goal">${esc(s.goal||'')}</p>
+      <p class="struct-visual">${esc(s.visual||'')}</p>
+    </div>`).join('');
+  return `
+    <div class="block-label">黄金 3 秒 · 三种进入方式</div>
+    <div class="hook-grid">${hooks}</div>
+    ${rows?`<div class="block-label">60 秒文案结构 · 任务与画面</div><div class="struct-list">${rows}</div>`:''}
+    ${(lab.cutdown_30||lab.expand_90)?`<div class="block-label">时长改编建议</div><div class="adapt-grid">
+      ${lab.cutdown_30?`<div class="adapt-card"><b>压成 30 秒</b><p>${esc(lab.cutdown_30)}</p></div>`:''}
+      ${lab.expand_90?`<div class="adapt-card"><b>扩成 90 秒</b><p>${esc(lab.expand_90)}</p></div>`:''}
+    </div>`:''}`;
 }
 
 /* ---- tab: voice ---- */

@@ -777,6 +777,7 @@ __SKELETON__
 - 抖音/视频号/YouTube 三个简介分别写，语气适配平台，不重复抄。
 - SEO 是为了让真正需要这些思想的人找到凌哥，不堆热搜词；标签 5–7 个。
 - 置顶评论要能引发有质量的讨论，不是“你怎么看”。
+- `hook_lab` 是拍摄前的开头与结构设计：3 个黄金开头必须分别使用不同进入方式，句子短、能在前 3 秒制造冲突或具体场景；`structure` 固定按 60 秒给出 6 拍（钩子、场景、机制、边界、方法、收尾），每拍写清表达任务和可执行画面，不能写空泛套话。
 
 只输出合法 JSON，不要 markdown、不要解释：
 {
@@ -795,8 +796,93 @@ __SKELETON__
  "descriptions":{"douyin":"抖音简介（40–60字）","channels":"视频号简介（40–60字）","youtube":"YouTube简介（50–80字）"},
  "seo":{"core":["3个核心搜索词"],"longtail":["4个长尾搜索问句"],"semantic":["4个语义关联词"]},
  "hashtags":["5–7个标签"],
- "pinned_comment":"置顶评论问题（25–40字）"
+ "pinned_comment":"置顶评论问题（25–40字）",
+ "hook_lab":{
+   "hooks":[{"type":"反常识|场景|提问|判断|具象|时间差","line":"黄金开头（≤36字）","visual":"第一帧画面建议（≤45字）","caution":"表达边界或避免的误解（≤45字）"}],
+   "structure":[{"time":"0–3秒","beat":"钩子","goal":"这一拍要完成的表达任务（≤55字）","visual":"画面/字幕/动画建议（≤45字）"}],
+   "cutdown_30":"压成30秒时保留什么（≤70字）",
+   "expand_90":"扩成90秒时补什么（≤80字）"
+ }
 }""".replace("__SKELETON__", skeleton).replace("__ID__", t["id"])
+
+    @staticmethod
+    def normalize_hook_lab(raw, copy_obj, topic):
+        """容错整理黄金开头/结构；模型缺字段时用已生成文案兜底，避免日更中断。"""
+        raw = raw if isinstance(raw, dict) else {}
+        copy_obj = copy_obj if isinstance(copy_obj, dict) else {}
+        topic = topic if isinstance(topic, dict) else {}
+
+        def clean(x, n):
+            return re.sub(r"\s+", " ", str(x or "").strip())[:n]
+
+        hooks = []
+        for h in raw.get("hooks") or []:
+            if not isinstance(h, dict):
+                continue
+            line = clean(h.get("line"), 80)
+            if not line:
+                continue
+            hooks.append({
+                "type": clean(h.get("type"), 12) or "开头",
+                "line": line,
+                "visual": clean(h.get("visual"), 100),
+                "caution": clean(h.get("caution"), 100),
+            })
+        fallback_hooks = [
+            ("原开场", copy_obj.get("hook")),
+            ("提问", topic.get("title")),
+            ("反例", topic.get("counterexample")),
+        ]
+        for typ, line in fallback_hooks:
+            if len(hooks) >= 3:
+                break
+            line = clean(line, 80)
+            if line and not any(h["line"] == line for h in hooks):
+                hooks.append({"type": typ, "line": line, "visual": "", "caution": ""})
+
+        structure = []
+        for s in raw.get("structure") or []:
+            if not isinstance(s, dict):
+                continue
+            goal = clean(s.get("goal"), 140)
+            if not goal:
+                continue
+            structure.append({
+                "time": clean(s.get("time"), 16),
+                "beat": clean(s.get("beat"), 12),
+                "goal": goal,
+                "visual": clean(s.get("visual"), 120),
+            })
+        if len(structure) < 4:
+            steps = topic.get("mechanism_steps") if isinstance(topic.get("mechanism_steps"), list) else []
+            structure = [
+                {"time": "0–3秒", "beat": "钩子",
+                 "goal": clean(copy_obj.get("hook") or topic.get("core_thesis"), 140),
+                 "visual": "主标题与核心冲突同屏，关键词高亮。"},
+                {"time": "3–12秒", "beat": "场景",
+                 "goal": clean(topic.get("audience") or "给出普通人能立刻代入的具体场景。", 140),
+                 "visual": "用一个生活化动作或对比画面进入，不做空泛片头。"},
+                {"time": "12–30秒", "beat": "机制",
+                 "goal": clean("；".join(map(str, steps[:2])) or topic.get("core_thesis"), 140),
+                 "visual": "用箭头、分岔或反馈环把机制画出来。"},
+                {"time": "30–45秒", "beat": "边界",
+                 "goal": clean(topic.get("counterexample"), 140),
+                 "visual": "用反例或边界条件形成第二视觉转折。"},
+                {"time": "45–55秒", "beat": "方法",
+                 "goal": "给出可自检的判断变量或行动步骤，不喊口号。",
+                 "visual": "列出2–3张判断卡或可操作清单。"},
+                {"time": "55–60秒", "beat": "收尾",
+                 "goal": clean(copy_obj.get("closing"), 140),
+                 "visual": "回到主标题，并留下值得讨论的问题。"},
+            ]
+
+        return {
+            "hooks": hooks[:3],
+            "structure": structure[:8],
+            "cutdown_30": clean(raw.get("cutdown_30"), 180),
+            "expand_90": clean(raw.get("expand_90"), 200),
+            "source": "model" if isinstance(raw, dict) and raw.get("hooks") else "fallback-from-copy",
+        }
 
     @staticmethod
     def validator_copy(obj, topic):
@@ -845,6 +931,7 @@ __SKELETON__
             },
             "hashtags": [str(x).lstrip("#") for x in sl("hashtags", 4)[:8]],
             "pinned_comment": str(obj.get("pinned_comment") or "").strip()[:120],
+            "hook_lab": Editor.normalize_hook_lab(obj.get("hook_lab"), obj, topic),
         }
         # 主标题不能跑题到与骨架完全无关：只做长度与禁用词兜底
         bad = [w for w in BANNED if w in json_compact(out)]
@@ -1630,7 +1717,7 @@ def run(date_str: str, force: bool) -> None:
          "models": ed.models_used.get("redteam", "glm-5.4")},
         {"step": "05", "name": "总编修订", "detail": "删重复、换新题、去掉绝对化与无依据数据", "count": "9 题定稿",
          "models": ed.models_used.get("revise", "doubao-seed-2.0-mini")},
-        {"step": "06", "name": "表达与视觉", "detail": "标题/口播/SEO/分镜/配音提示；Top3 精选封面", "count": f"9 套制作包 · {cover_count} 张精选封面",
+        {"step": "06", "name": "表达与视觉", "detail": "黄金开头/结构/标题/口播/SEO/分镜；Top3 精选封面", "count": f"9 套制作包 · {cover_count} 张精选封面",
          "models": "deepseek-v4.1-flash · glm-5.4 · doubao-seed-2.0-mini · Seedream 5.0 Flash"},
         {"step": "07", "name": "质量终审", "detail": "事实、绝对化、口径一致性复核并回改",
          "count": f"{qc_adjusted} 项微调已落实", "models": ed.models_used.get("qc", "deepseek-v4.1-flash")},

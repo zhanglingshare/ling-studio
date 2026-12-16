@@ -1087,7 +1087,7 @@ function mount(){
   const fit=()=>{if(f!==frame)return;const h=Math.ceil(main.getBoundingClientRect().height)+3;if(Math.abs(f.offsetHeight-h)>2)f.style.height=h+'px'};
   ro=new ResizeObserver(fit);ro.observe(main);fit()
  };
-if(replay)f.title='往期短片';f.allowFullscreen=true;f.src=replay?'./city/index.html?v=ji1#people':world?'./04-observe.html?v=20261216-editorial3':practice?'./people/index.html?v=56&view=05':q.has('legacy')?'./intel/index.html?v=56&view='+(lab?'06':'05'):'./research/'+(lab?'06.html?v=20261216-mathQA2':'05.html?v=20261216-river3');root.append(f);
+if(replay)f.title='往期短片';f.allowFullscreen=true;f.src=replay?'./city/index.html?v=ji1#people':world?'./04-observe.html?v=20261216-editorial4':practice?'./people/index.html?v=56&view=05':q.has('legacy')?'./intel/index.html?v=56&view='+(lab?'06':'05'):'./research/'+(lab?'06.html?v=20261216-mathQA2':'05.html?v=20261216-river3');root.append(f);
  const reset=()=>{if(frame===f){window.scrollTo(0,0);const a=document.querySelector('body>header nav a[href="#'+key+'"]');if(a){const n=a.parentElement;n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-n.clientWidth/2+a.offsetWidth/2}}};
  requestAnimationFrame(reset);window.addEventListener('load',reset,{once:true})
 }
