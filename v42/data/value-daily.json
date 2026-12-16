@@ -1,28 +1,18 @@
 {
   "schema": "ling-studio.value-daily.v1",
-  "date": "2026-12-16",
-  "generated_at": "2026-12-16T15:22:15.380943+08:00",
-  "generated_at_display": "2026-12-16 15:22",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T02:27:14.821141+08:00",
+  "generated_at_display": "2026-12-17 02:27",
   "timezone": "Asia/Shanghai",
   "scan": {
-    "scan_at": "2026-12-16T02:51:09+00:00",
-    "scan_time": "10:51",
-    "scans_total": 14,
+    "scan_at": "2026-12-16T17:50:22+00:00",
+    "scan_time": "01:50",
+    "scans_total": 15,
     "repos_seen": 24,
-    "changes_today": 8,
-    "changes_recorded": 8,
-    "unchanged": 16,
+    "changes_today": 3,
+    "changes_recorded": 3,
+    "unchanged": 21,
     "active": [
-      {
-        "repo": "boluo-simulator",
-        "name": "博罗产业风洞",
-        "desc": "博罗决策模拟",
-        "kind": "sha_changed",
-        "label": "默认分支有新提交",
-        "grade": "A",
-        "time": "10:51",
-        "url": "https://github.com/zhanglingshare/boluo-simulator"
-      },
       {
         "repo": "grade7-math-visualized",
         "name": "林老师数学教室",
@@ -30,18 +20,8 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "10:51",
+        "time": "01:50",
         "url": "https://github.com/zhanglingshare/grade7-math-visualized"
-      },
-      {
-        "repo": "huicheng-simulator",
-        "name": "惠城产业风洞",
-        "desc": "惠城决策模拟",
-        "kind": "sha_changed",
-        "label": "默认分支有新提交",
-        "grade": "A",
-        "time": "10:51",
-        "url": "https://github.com/zhanglingshare/huicheng-simulator"
       },
       {
         "repo": "huizhou-radar",
@@ -50,7 +30,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "10:51",
+        "time": "01:50",
         "url": "https://github.com/zhanglingshare/huizhou-radar"
       },
       {
@@ -60,38 +40,8 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "10:51",
+        "time": "01:50",
         "url": "https://github.com/zhanglingshare/ling-studio"
-      },
-      {
-        "repo": "longmen-simulator",
-        "name": "龙门产业沙盘",
-        "desc": "龙门决策模拟",
-        "kind": "sha_changed",
-        "label": "默认分支有新提交",
-        "grade": "A",
-        "time": "10:51",
-        "url": "https://github.com/zhanglingshare/longmen-simulator"
-      },
-      {
-        "repo": "newzk-simulator",
-        "name": "仲恺云实验室",
-        "desc": "仲恺沙盘云版",
-        "kind": "sha_changed",
-        "label": "默认分支有新提交",
-        "grade": "A",
-        "time": "10:51",
-        "url": "https://github.com/zhanglingshare/newzk-simulator"
-      },
-      {
-        "repo": "zhongkai-simulator",
-        "name": "仲恺区域沙盘",
-        "desc": "仲恺离线沙盘",
-        "kind": "sha_changed",
-        "label": "默认分支有新提交",
-        "grade": "A",
-        "time": "10:51",
-        "url": "https://github.com/zhanglingshare/zhongkai-simulator"
       }
     ],
     "history": [
@@ -185,13 +135,20 @@
         "changes": 8,
         "repos": 24,
         "at": "10:51"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "12.17",
+        "changes": 3,
+        "repos": 24,
+        "at": "01:50"
       }
     ],
     "pushes_today": 0
   },
   "signals": {
     "total": 85,
-    "generated": "2026-12-16T02:45:25.768420+00:00",
+    "generated": "2026-12-16T17:44:11.034370+00:00",
     "sources": {
       "HN求助": {
         "ok": true,
@@ -212,111 +169,106 @@
     },
     "top": [
       {
-        "title": "Ask HN: Storage Shortage: Is there more to it than AI?",
+        "title": "Decapod Labs Founder",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50914062",
-        "summary": "How exactly are AI companies causing SSD and HDD shortage? Could there be more to it -- like harvest now, decrypt later attempts?"
+        "url": "https://news.ycombinator.com/item?id=50922635",
+        "summary": "https://youtu.be/1Zv8iEUgJvo?is=6rJyZ2C6AEdcjwLU"
       },
       {
-        "title": "Ask HN: How do you organize your monorepo?",
+        "title": "Why is there such glee for AI subsuming humanity?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50913951",
-        "summary": "Thanks to the LLM based AI, recently my codebase gets larger in several magnitude. Although the good collective wisdom of OSS ecosystem let me handles most of t"
+        "url": "https://news.ycombinator.com/item?id=50922488",
+        "summary": "I ask this here, because I see it here so often. HN seems to be biased in favor of AI, possibly through bots, or possibly authentically. I don't have enough inf"
       },
       {
-        "title": "Ask HN: is there a way to resume codex review from Claude code?",
+        "title": "Ask HN: How are you automating processes in your company using vibe-coded tools?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50913300",
-        "summary": "I’m using Claude code for coding and running codex adversarial reviews as plugins. As my code complexity has gone up and by now it’s pretty polished without eas"
+        "url": "https://news.ycombinator.com/item?id=50921885",
+        "summary": "I’ve been tasked to go through all the departments at our company, understand their processes and automate unnecessary manual processes. We’ve started the proce"
       },
       {
-        "title": "Why Twitter lacks IPv6 support even we are about to enter 2027",
+        "title": "Ask HN: Any trick to get AI Bots to pronounce an unusual first name correctly",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50912256",
-        "summary": "why twitter lacks ipv6 support even we are about to enter 2027"
+        "url": "https://news.ycombinator.com/item?id=50921765",
+        "summary": "Have tried the offerings from OpenAI, Muse, and Gemini with no success. Did get Alexa+ to do it correctly, but the same tricks that worked with it didn't work w"
       },
       {
-        "title": "Ask HN: Where do you go for primary sources when Google Search fails?",
+        "title": "Ask HN: How do you maintain flow state when working agents?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50912187",
-        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
+        "url": "https://news.ycombinator.com/item?id=50921260",
+        "summary": "I'm constantly switching back and forth between conversations with different agents because they take time to respond to a message. I miss when I could spend ho"
       },
       {
-        "title": "Ask HN: Who's hiring more due to AI?",
+        "title": "Ask HN: Do software patents make sense in the AI coding age?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50911750",
-        "summary": "Have you noticed any existing industry/microcosm hiring more staff. Have you noticed any entirely new positions or industries pop up?? There's loads of (complet"
+        "url": "https://news.ycombinator.com/item?id=50920665",
+        "summary": "How would the human vibe coder even know whether the AI's generated code violates any patents?"
       }
     ]
   },
   "analysis": {
-    "headline": "八个项目同一天敲了新代码",
-    "summary": "12月16日扫描24个公开仓库，8个有新提交，集中在产业沙盘、区域数据和教学工具；GitHub公开推送为0。这说明多条线在继续推进，但提交只代表有人写代码，不能证明功能已跑通或已有成果。",
-    "verdict": "多点推进，待验证",
+    "headline": "3 个项目今天都有新动作",
+    "summary": "24 个公开仓库完成扫描，3 个出现新提交：林老师数学教室、惠州情报雷达、凌哥工作台。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
     "moves": [
-      {
-        "repo": "惠州情报雷达",
-        "label": "默认分支有新提交",
-        "meaning": "八区数据总控继续开发，效果还不好说"
-      },
-      {
-        "repo": "博罗产业风洞",
-        "label": "默认分支有新提交",
-        "meaning": "博罗决策模拟还在改，不等于沙盘可用"
-      },
       {
         "repo": "林老师数学教室",
         "label": "默认分支有新提交",
-        "meaning": "初一数学可视化继续推进，成品未见"
+        "meaning": "初一数学可视化，今天往前推进了一步"
+      },
+      {
+        "repo": "惠州情报雷达",
+        "label": "默认分支有新提交",
+        "meaning": "八区数据总控，今天往前推进了一步"
+      },
+      {
+        "repo": "凌哥工作台",
+        "label": "默认分支有新提交",
+        "meaning": "工作台与页面系统，今天往前推进了一步"
       }
     ],
     "watch": [
-      "明天这8个项目是否继续有新提交",
-      "有没有项目放出可用页面或具体演示",
-      "GitHub公开推送能否从零变成有动作"
+      "新提交是否对应能打开查看的更新",
+      "同一项目明天是否继续推进",
+      "机会线索里是否有可验证的新需求"
     ],
-    "source": "arkcli",
-    "engine": "火山方舟 · doubao-seed-2-1-pro-260915",
-    "model": "doubao-seed-2-1-pro-260915",
-    "quota": "agent-plan",
-    "usage": {
-      "prompt_tokens": 949,
-      "completion_tokens": 646,
-      "total_tokens": 1595
-    },
-    "elapsed_ms": 26143
+    "verdict": "势能信号：持续推进",
+    "source": "fallback",
+    "engine": "本地规则（方舟未接入）",
+    "model": null,
+    "quota": null,
+    "usage": null,
+    "elapsed_ms": 0
   },
   "image": {
-    "src": "./data/value-daily/2026-12-16.jpeg",
-    "file": "2026-12-16.jpeg",
-    "model": "doubao-seedream-5.0-flash",
-    "engine": "火山方舟 · Seedream",
-    "quota": "agent-plan",
-    "generated_at": "2026-12-16T15:21:57.860367+08:00",
-    "elapsed_ms": 21306,
-    "prompt": "深色现代数据产品主视觉，无文字，无水印，16:9横版。深蓝黑背景，左侧抽象城市与工业轮廓微光，一条青蓝色到金色的上升光流从左下延伸到右上，发光数据节点与网格，粒子轨迹，电影级景深，克制、高级、有冲击力。",
-    "source": "arkcli",
-    "watermark": false
+    "src": "./data/value-daily/2026-12-17-poster.jpg",
+    "file": "2026-12-17-poster.jpg",
+    "model": "本地数据海报",
+    "engine": "本地渲染",
+    "quota": null,
+    "generated_at": "2026-12-17T02:27:11.494254+08:00",
+    "elapsed_ms": 0,
+    "prompt": "fallback poster",
+    "source": "fallback"
   },
   "video": {
-    "src": "./data/value-daily/2026-12-16.mp4",
-    "poster": "./data/value-daily/2026-12-16-video-poster.jpg",
-    "file": "2026-12-16.mp4",
+    "src": "./data/value-daily/2026-12-17.mp4",
+    "poster": "./data/value-daily/2026-12-17-video-poster.jpg",
+    "file": "2026-12-17.mp4",
     "duration": 7.5,
     "engine": "程序生成数据短片",
-    "generated_at": "2026-12-16T15:22:15.375726+08:00",
+    "generated_at": "2026-12-17T02:27:14.820696+08:00",
     "source": "local"
   },
   "function": {
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 162681
+    "elapsed_ms": 3369
   }
 }

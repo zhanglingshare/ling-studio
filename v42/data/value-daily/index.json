@@ -1,7 +1,18 @@
 {
   "schema": "ling-studio.value-daily.index.v1",
-  "updated_at": "2026-12-16T15:22:15.380943+08:00",
+  "updated_at": "2026-12-17T02:27:14.821141+08:00",
   "days": [
+    {
+      "date": "2026-12-17",
+      "headline": "3 个项目今天都有新动作",
+      "verdict": "势能信号：持续推进",
+      "changes": 3,
+      "repos": 24,
+      "signals": 85,
+      "image": "./data/value-daily/2026-12-17-poster.jpg",
+      "video": "./data/value-daily/2026-12-17.mp4",
+      "file": "2026-12-17.json"
+    },
     {
       "date": "2026-12-16",
       "headline": "八个项目同一天敲了新代码",
