@@ -50,46 +50,6 @@ POST_API = ("https://www.iesdouyin.com/web/api/v2/aweme/post/?"
 COMMENT_API = "https://www.iesdouyin.com/web/api/v2/comment/list/"
 
 LINE_ORDER = ["地方产业推演", "热点/历史量化", "1镇1案例/决策方法", "人生决策", "AI/产品/工作台"]
-SIM_FIXES = [
-    {
-        "product": "博罗产业风洞模拟器", "accent": "#5ce0c7",
-        "url": "https://zhanglingshare.github.io/boluo-simulator/",
-        "items": [
-            {"priority": "高", "title": "核清罗浮山收入归属",
-             "detail": "评论指出罗浮山管委会收入归惠州市直属，不能全算博罗。先把“行政归属”和“收入归属”分开写清。",
-             "source": "博罗第2集评论"},
-            {"priority": "高", "title": "补镇级下钻",
-             "detail": "石湾、园洲、龙溪、杨村单独看，不只给全县总数。",
-             "source": "博罗第1集评论"},
-            {"priority": "中", "title": "已投产 / 在建 / 待投产分账",
-             "detail": "回应“投资跌了，工业为什么还在涨”：把在建项目和已投产项目分开。",
-             "source": "博罗第1集评论"},
-            {"priority": "中", "title": "加“我回博罗能做什么”入口",
-             "detail": "把行业选择做成可点的入口，不只服务决策者。",
-             "source": "博罗第3集评论"},
-        ],
-    },
-    {
-        "product": "惠城产业风洞模拟器", "accent": "#f0c77c",
-        "url": "https://zhanglingshare.github.io/huicheng-simulator/",
-        "items": [
-            {"priority": "高", "title": "首屏放“体感三问”",
-             "detail": "上班多久、工作好不好找、楼下店生意怎么样——先让普通人看懂，再看指标。",
-             "source": "惠城“谁在迟到”评论"},
-            {"priority": "高", "title": "把“仲恺大道8年”做成可点案例",
-             "detail": "观众自己举了这个例子；做成情景按钮，比讲抽象参数更有代入感。",
-             "source": "惠城通勤视频评论"},
-            {"priority": "中", "title": "加“看整个惠州市”入口",
-             "detail": "有人问“有没有整个惠州市的”，把博罗、惠城、沥林串起来。",
-             "source": "惠城99%视频评论"},
-            {"priority": "中", "title": "一条视频只讲一个结果",
-             "detail": "“66%→31%”比一堆参数更有冲击力，封面也只放一个数字。",
-             "source": "作品数据复盘"},
-        ],
-    },
-]
-
-
 def now_tz():
     return dt.datetime.now(TZ)
 
@@ -245,13 +205,6 @@ def compute_stats(works, prev):
         x["avg_likes"] = round(x["likes"] / max(1, x["count"]), 1)
         month_rows.append(x)
     dates = [str(w.get("create_time")) for w in works if w.get("create_time")]
-    old_platforms = (prev.get("stats") or {}).get("platforms") or {}
-    platforms = {
-        "douyin": {"works": len(works), "sample": "已核实近半年样本", "note": f"已核实近半年 {len(works)} 条作品（主页总作品约 140 条，逐条接口只取到近半年样本）"},
-        "channels": old_platforms.get("channels") or {"works": 82, "followers": 7473, "reads": 110765, "avg_reads": 1351, "note": "账号汇总数据，逐条明细未接入"},
-        "youtube": old_platforms.get("youtube") or {"works": 107, "subscribers": 17000, "note": "仅首屏 15 条样本，未逐条入库"},
-    }
-    platforms["channels"]["avg_reads"] = int(round(platforms["channels"]["reads"] / max(1, platforms["channels"]["works"])))
     return {
         "verified_works": len(works),
         "total_likes": sum(int(w.get("digg") or 0) for w in works),
@@ -259,7 +212,6 @@ def compute_stats(works, prev):
         "date_range": {"from": min(dates) if dates else "", "to": max(dates) if dates else ""},
         "lines": line_rows,
         "monthly": month_rows,
-        "platforms": platforms,
         "comments_sample": prev.get("stats", {}).get("comments_sample") or {
             "works": 11, "comments": 54, "note": "含作者自己的置顶与说明，真实观众评论约十几条"},
     }
@@ -819,7 +771,6 @@ def main():
         "updated_note": "每天 08:05 抓取最新 3 条并重出封面与标题建议",
         "items": items,
         "stats": stats,
-        "simulator_fixes": prev.get("simulator_fixes") or SIM_FIXES,
         "daily": {
             "schedule": "每天 08:05（北京时间）",
             "next": (now.replace(hour=8, minute=5, second=0, microsecond=0) + dt.timedelta(days=1)).isoformat(timespec="seconds"),

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#060d18">
-<title>04 众生所困 · 作品与模拟器作战室</title>
+<title>04 众生所困 · 抖音作品作战室</title>
 <style>
 :root{
   --bg:#060d18; --panel:#0b1627; --panel2:#0f1e33; --panel3:#13243b;
@@ -187,36 +187,31 @@ section{margin-top:30px}
 .rmini span{flex:none;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
 .rmini.bad span{color:var(--red)}
 
-/* simulators */
-.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.sim{background:linear-gradient(155deg,rgba(14,29,50,.92),rgba(8,17,30,.95));border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden}
-.sim:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--sim,#5ce0c7),transparent 75%)}
-.sim-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.sim-head h3{margin:0;font-size:17px;font-weight:850}
-.sim-head small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
-.sim-head a{flex:none;text-decoration:none;font-size:11px;color:var(--sim);border:1px solid color-mix(in srgb,var(--sim) 38%,transparent);padding:5px 8px;border-radius:7px;white-space:nowrap}
-.sim-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
-.fix{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.fix .pri{font-size:10px;font-weight:800;width:28px;height:22px;display:grid;place-items:center;border-radius:5px;margin-top:1px;background:rgba(255,114,125,.14);color:var(--red);border:1px solid rgba(255,114,125,.3)}
-.fix.mid .pri{background:rgba(240,199,124,.10);color:var(--gold);border-color:rgba(240,199,124,.3)}
-.fix b{display:block;font-size:12px;color:#eef6ff;line-height:1.45;margin-bottom:3px}
-.fix p{margin:0;font-size:11px;line-height:1.6;color:var(--muted)}
-.fix small{display:block;font-size:10px;color:var(--dim);margin-top:4px}
-
-/* platforms */
-.platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.plat{background:linear-gradient(155deg,rgba(14,29,50,.88),rgba(8,17,30,.92));border:1px solid var(--line);border-radius:14px;padding:16px}
-.plat-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.plat-head h3{margin:0;font-size:14px;font-weight:800}
-.badge-s{font-size:10px;padding:3px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.badge-s.ok{color:var(--cyan);border-color:rgba(92,224,199,.3);background:rgba(92,224,199,.06)}
-.badge-s.warn{color:var(--gold);border-color:rgba(240,199,124,.31);background:rgba(240,199,124,.06)}
-.badge-s.gap{color:var(--red);border-color:rgba(255,114,125,.35);background:rgba(255,114,125,.06);border-style:dashed}
-.plat-stats{display:flex;gap:14px;align-items:flex-end;margin:13px 0 8px;flex-wrap:wrap}
-.plat-stats div b{display:block;font-size:22px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.plat-stats div small{display:block;font-size:10px;color:var(--dim);margin-top:4px}
-.plat p{margin:0;font-size:11px;line-height:1.6;color:var(--muted)}
-.plat .gapbox{margin-top:9px;border:1px dashed rgba(255,114,125,.36);border-radius:8px;padding:8px 9px;font-size:11px;line-height:1.55;color:#ffc0c5;background:rgba(255,114,125,.045)}
+/* inspiration recommendations */
+.ideas-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.idea-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.idea{background:linear-gradient(158deg,rgba(15,31,53,.92),rgba(8,17,30,.95));border:1px solid var(--line);border-radius:15px;padding:15px 15px 14px;display:flex;flex-direction:column;gap:10px;min-width:0;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.idea:hover{border-color:var(--line2);transform:translateY(-2px)}
+.idea:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(92,224,199,.7),transparent)}
+.idea-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.idea-tag{font-size:10px;color:var(--cyan);border:1px solid rgba(92,224,199,.28);background:rgba(92,224,199,.07);padding:3px 7px;border-radius:5px;white-space:nowrap}
+.idea-stars{font-size:11px;letter-spacing:1px;color:var(--gold);white-space:nowrap}
+.idea-stars small{color:var(--dim);letter-spacing:0;margin-left:4px;font-size:10px}
+.idea h3{font-size:16px;line-height:1.45;letter-spacing:-.01em;font-weight:850;color:#f5faff;margin:0;min-height:68px}
+.idea .why{font-size:11.5px;line-height:1.65;color:var(--muted);margin:0}
+.idea .why b{color:#b9cde2;font-weight:650}
+.idea .angle{font-size:11px;line-height:1.6;color:#c7d8ea;background:rgba(255,255,255,.032);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.idea .cover-line{font-size:11.5px;line-height:1.55;color:#f3dfb8;border-left:2px solid var(--gold);padding:6px 8px;background:rgba(240,199,124,.07);border-radius:0 7px 7px 0}
+.idea .cover-line span{display:block;font-size:9px;color:var(--dim);letter-spacing:.08em;margin-bottom:2px}
+.idea-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.idea-actions .btn{padding:6px 8px;font-size:10.5px}
+.idea-actions .btn.adopted{border-color:rgba(92,224,199,.45);background:rgba(92,224,199,.12);color:var(--cyan)}
+.idea-empty{grid-column:1/-1;border:1px dashed var(--line2);border-radius:13px;padding:28px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.idea-foot{margin:10px 2px 0;color:var(--dim);font-size:11px;line-height:1.6}
+.ptask .mini-actions{display:flex;gap:10px;align-items:center;margin-top:6px}
+.ptask .mini-actions button{font-size:10px}
+.ptask .mini-actions .rm{color:var(--dim)}
+.ptask .mini-actions .rm:hover{color:var(--red)}
 
 /* footer */
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:11px;line-height:1.7}
@@ -229,14 +224,13 @@ footer b{color:var(--muted);font-weight:650}
   .verdict{grid-template-columns:1fr 1fr}
   .verdict .v-main{grid-column:1/-1}
   .pipe{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .platforms{grid-template-columns:1fr 1fr}
+  .idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
   .top{flex-direction:column}
   .stamp{width:100%;min-width:0}
   .kpis{grid-template-columns:1fr 1fr}
   .verdict{grid-template-columns:1fr}
-  .sim-grid{grid-template-columns:1fr}
   .work{grid-template-columns:160px minmax(0,1fr);gap:15px;padding:13px}
   .pipe{grid-template-columns:1fr 1fr}
   .sec-head{-webkit-box-orient:vertical;flex-direction:column;align-items:flex-start}
@@ -246,8 +240,8 @@ footer b{color:var(--muted);font-weight:650}
   .kpis{grid-template-columns:1fr}
   .work{grid-template-columns:1fr}
   .work-cover{max-width:250px}
-  .platforms{grid-template-columns:1fr}
   .pipe{grid-template-columns:1fr}
+  .idea-grid{grid-template-columns:1fr}
   .voices{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -258,15 +252,15 @@ footer b{color:var(--muted);font-weight:650}
 <div class="shell">
   <header class="top">
     <div>
-      <div class="eyebrow"><span class="pulse-dot"></span>04 / 众生所困 · 真实反馈作战室</div>
-      <h1>作品有没有打中，<em>模拟器有没有帮上忙</em></h1>
-      <p class="sub">把最近 3 条作品、评论里的真问题、两个模拟器的整改单放在一页：看一眼就知道今天该改什么，不再“发完就等”。</p>
+      <div class="eyebrow"><span class="pulse-dot"></span>04 / 众生所困 · 抖音作品作战室</div>
+      <h1>抖音每发一条，<em>有没有真正打中人</em></h1>
+      <p class="sub">只盯抖音发布：改最近 3 条的标题与 3:4 封面，再把评论里的真问题捡成下一条视频的灵感。</p>
     </div>
     <div class="stamp">
       <div class="stamp-label">上次抓取 · 抖音最新 3 条</div>
       <div id="updatedAt">—</div>
       <div class="next">下次自动抓取 <b id="nextRun">—</b></div>
-      <a class="go" href="#recent3">看今天该改什么 ↓</a>
+      <a class="go" href="#recent3">看最近 3 条怎么改 ↓</a>
     </div>
   </header>
 
@@ -315,32 +309,25 @@ footer b{color:var(--muted);font-weight:650}
     <div class="recent" id="recent"></div>
   </section>
 
+  <section id="ideas" aria-label="今日灵感推荐">
+    <div class="sec-head">
+      <h2>今日灵感推荐：<span>下一条拍什么，从评论里捡</span></h2>
+      <div class="ideas-tools"><span class="badge">真实来源 · 不编题</span><button class="btn primary" id="swapIdeas" type="button">换一批 ↻</button></div>
+    </div>
+    <div class="idea-grid" id="ideaGrid"></div>
+    <p class="idea-foot">每条都挂着评论原话或作品数据。点「采纳进选题池」才会进入下面的发布管线；点「不感兴趣」今天不再推。</p>
+  </section>
+
   <section aria-label="发布管线">
     <div class="sec-head">
-      <h2>发布管线：<span>不靠脑子记，靠状态走</span></h2>
-      <p>只放真实数据；没排期的列空着，不编任务。</p>
+      <h2>发布管线：<span>采纳了才排，没做的不编</span></h2>
+      <p>选题池只放你点过「采纳」的题；制作中、待发布为空，就如实空着。</p>
     </div>
     <div class="pipe" id="pipe"></div>
   </section>
 
-  <section aria-label="模拟器整改单">
-    <div class="sec-head">
-      <h2>评论里的真问题 → <span>惠城 / 博罗模拟器整改单</span></h2>
-      <p>不是“再加功能”，是把观众已经问出来的疑问，做成下一步可改的清单。</p>
-    </div>
-    <div class="sim-grid" id="sims"></div>
-  </section>
-
-  <section aria-label="平台数据">
-    <div class="sec-head">
-      <h2>三个平台，<span>先把有的说清，缺的标红</span></h2>
-      <p>抖音有逐条样本；视频号只有汇总；YouTube 只有首屏样本。没接进来的，不假装有。</p>
-    </div>
-    <div class="platforms" id="platforms"></div>
-  </section>
-
   <footer>
-    <div><b>口径说明</b>　抖音 32 条为已核实样本（约 140 条全量中的近半年样本）；评论 54 条含作者置顶/说明；视频号为账号汇总；封面为 Ark Seedream 生成后二次排版，无水印。</div>
+    <div><b>口径说明</b>　抖音 32 条为已核实样本（约 140 条全量中的近半年样本）；评论 54 条含作者置顶/说明；封面为 Ark Seedream 生成后二次排版，无水印。</div>
     <div class="model-log" id="modelLog"></div>
   </footer>
 </div>
@@ -387,12 +374,11 @@ footer b{color:var(--muted);font-weight:650}
   const local = stats.lines.find(x => x.name.includes('地方'));
   const recentTotal = D.items.reduce((a,b) => a + (b.likes||0), 0);
   const recentComments = D.items.reduce((a,b) => a + (b.comments||0), 0);
-  const ch = stats.platforms.channels;
   const kpis = [
     {cls:'cyan', k:'最近 3 条', num:recentTotal, unit:'赞', note:`<b>${recentComments} 评</b> · 刚发布，先看 72 小时`, tag:'观察中'},
     {cls:'gold', k:'最强内容线', num:local.avg_likes, unit:'赞/条', note:`<b>${local.name}</b> · ${local.count} 条 · 占总赞 ${Math.round(local.likes / stats.total_likes * 100)}%`, tag:'发动机'},
     {cls:'danger', k:'最弱内容线', num:ai.avg_likes, unit:'赞/条', note:`<b>${ai.name}</b> · ${ai.count} 条 · 只拿 ${(ai.likes / stats.total_likes * 100).toFixed(1)}% 的赞`, tag:'先换写法'},
-    {cls:'cyan', k:'视频号', num:ch.avg_reads, unit:'阅读/条', note:`<b>${nf(ch.works)} 条</b> · 关注 ${nf(ch.followers)} · 阅读 ${nf(ch.reads)}`, tag:'只有汇总'}
+    {cls:'cyan', k:'已复盘作品', num:stats.verified_works, unit:'条', note:`<b>${nf(stats.total_likes)} 赞</b> · ${nf(stats.total_comments)} 评 · 近半年抖音样本`, tag:'抖音样本'}
   ];
   $('#kpis').innerHTML = kpis.map(k => `<div class="kpi ${k.cls}"><div class="lab"><span>${esc(k.k)}</span><span class="tag">${esc(k.tag)}</span></div><div class="num"><span class="count" data-val="${k.num}" data-dec="${Number.isInteger(k.num)?0:1}">0</span><small>${esc(k.unit)}</small></div><div class="note">${k.note}</div></div>`).join('');
 
@@ -419,10 +405,10 @@ footer b{color:var(--muted);font-weight:650}
 
   // voices
   const voices = [
-    ['“很感兴趣，但超出我的数学视野了。”', '黄仁勋那条的评论 · 连感兴趣的人都嫌难，页面更不能摆公式'],
-    ['“很好的工具，可惜我用不上。”', '镇长 3 张卡评论 · 没有入口和模板，再硬也变不成使用者'],
-    ['“有没有整个惠州市的？”', '惠城 99% 那条 · 各模拟器需要一个统一入口'],
-    ['“仲恺大道修了 8 年，错失黄金 8 年。”', '惠城通勤那条 · 本地案例就是现成的情景按钮']
+    ['“很感兴趣，但超出我的数学视野了。”', '黄仁勋那条的评论 · 连感兴趣的人都嫌难，视频里更要把门槛降下来'],
+    ['“很好的工具，可惜我用不上。”', '镇长 3 张卡那条 · 观众觉得有用，但不知道怎么用上'],
+    ['“有没有整个惠州市的？”', '惠城 99% 那条 · 下一条可以讲“整座惠州的账”'],
+    ['“仲恺大道修了 8 年，错失黄金 8 年。”', '惠城通勤那条 · 本地人自己举的例子，最有代入感']
   ];
   $('#voices').innerHTML = voices.map(v => `<div class="quote"><p>${esc(v[0])}</p><small>${esc(v[1])}</small></div>`).join('');
 
@@ -471,50 +457,101 @@ footer b{color:var(--muted);font-weight:650}
     });
   });
 
-  // pipeline
-  const ideas = [
-    {t:'博罗：石湾 / 园洲 / 龙溪，谁在接下一棒？', s:'来自博罗第1集评论 · 镇级账本'},
-    {t:'惠城：仲恺大道 8 年，这笔通勤账怎么算？', s:'来自惠城通勤评论 · 本地案例'},
-    {t:'同一件事，普通工具和个人工作台差在哪？', s:'来自个人工作台的新标题 · 前后对比'}
+  // inspiration recommendations: real comments / work diagnostics -> user adopts -> 选题池
+  const IDEAS = [
+    {id:'luofushan', tag:'评论纠错', stars:5, hook:'罗浮山的钱，到底算不算博罗的？',
+     why:'博罗第2集评论：罗浮山管委会收入归市直属，不能全算博罗。',
+     angle:'普通人能看懂：一块地盘上的钱，到底进谁的口袋。', cover:'罗浮山赚的钱 博罗能花吗'},
+    {id:'zhongkai', tag:'评论追问', stars:5, hook:'仲恺大道修了 8 年，这笔时间账谁来付？',
+     why:'惠城通勤那条评论：仲恺大道修了 8 年，错失黄金 8 年。',
+     angle:'普通人能看懂：一条每天都要走的路，怎么拖住一座城。', cover:'修了 8 年 谁在等'},
+    {id:'towns', tag:'镇级追问', stars:4, hook:'博罗下一棒，为什么不在县城？',
+     why:'博罗第1集评论：石湾、园洲、龙溪、杨村能不能单独看。',
+     angle:'普通人能看懂：四个镇各拿一张牌，谁最像下一棒。', cover:'博罗下一棒 藏在镇里'},
+    {id:'wholecity', tag:'城市之问', stars:4, hook:'能不能把整个惠州的账，一次讲清？',
+     why:'惠城 99% 那条评论：“有没有整个惠州市的？”',
+     angle:'普通人能看懂：从惠城出发，把周边县区串成一张图。', cover:'整个惠州的账 一次算清'},
+    {id:'workbench', tag:'新作改版', stars:4, hook:'普通工作台和个人工作台，差的是哪一步？',
+     why:'最近作品复盘：288 秒讲概念，观众看不到跟自己有什么关系。',
+     angle:'普通人能看懂：同一件事，前后对比演一遍就懂。', cover:'只记事？还是长本事'},
+    {id:'foundation', tag:'新作改版', stars:4, hook:'别人一句话就搞定，背后拼的是哪三层底子？',
+     why:'最近 36 秒作品：全是感叹，没说清“一句话”搞定了什么。',
+     angle:'普通人能看懂：把羡慕拆成三层能照着学的本事。', cover:'一句话的背后 拼的是硬底子'},
+    {id:'contrast', tag:'数据反差', stars:5, hook:'投资跌了 18.8%，工业为什么还涨 8.7%？',
+     why:'博罗第1集作品里最反常识的一组数字，评论区也在追问。',
+     angle:'普通人能看懂：一冷一热两张图，讲清钱去了哪。', cover:'投资跌了 工厂为什么还在涨'},
+    {id:'aibusy', tag:'系列改写', stars:3, hook:'AI 越多，为什么你反而越忙？',
+     why:'AI 系列两条平均只有 5 赞：题太大，普通人不知道跟自己有什么关系。',
+     angle:'普通人能看懂：从“你每天在替 AI 打哪份工”讲起。', cover:'AI 越多 为什么你越忙'}
   ];
-  $('#pipe').innerHTML = `
-    <div class="pcol active"><div class="pcol-head"><b>选题池</b><span>${ideas.length}</span></div>
-      ${ideas.map((x,i) => `<div class="ptask"><b>${esc(x.t)}</b><small>${esc(x.s)}</small><button data-copy="${esc(x.t)}">复制题目</button></div>`).join('')}
-      <div class="ptask" style="border-style:dashed;color:var(--dim)">建议选题 · 待你确认，不自动发布</div>
-    </div>
-    <div class="pcol"><div class="pcol-head"><b>制作中</b><span>0</span></div><div class="empty"><b>0</b>还没有排进来的<br>稿件</div></div>
-    <div class="pcol"><div class="pcol-head"><b>待发布</b><span>0</span></div><div class="empty"><b>0</b>没填发布时间<br>不编任务</div></div>
-    <div class="pcol active"><div class="pcol-head"><b>已发观察</b><span>${D.items.length}</span></div>
-      <div class="recent-mini">${D.items.map(it => `<div class="rmini ${it.likes<=4?'bad':''}"><b>${esc(it.recommended_title.slice(0,14))}…</b><span>${it.likes}赞</span></div>`).join('')}</div>
-      <div class="ptask" style="border-style:dashed;color:var(--dim)">刚发布先看 72 小时，不急着下结论</div>
-    </div>
-    <div class="pcol"><div class="pcol-head"><b>复盘</b><span>${stats.verified_works}</span></div>
-      <div class="empty" style="margin:0;text-align:left;padding:6px 2px"><b style="font-size:26px;color:var(--gold)">32 → 2</b><div style="color:var(--muted);line-height:1.7">已复盘 32 条已核实作品，得到 2 条硬结论：<br>① 具体地名 / 钱 / 人最响；<br>② 抽象 AI 感悟暂时不响。</div></div>
-    </div>`;
+  const ideaMap = Object.fromEntries(IDEAS.map(x => [x.id, x]));
+  const store = {
+    get(k, fallback) { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? fallback; } catch { return fallback; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+  let adopted = store.get('observe:adopted', []).filter(id => ideaMap[id]);
+  let dismissed = store.get('observe:dismissed', []).filter(id => ideaMap[id]);
+  let ideaBatch = 0;
+  const starStr = n => '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n));
 
-  // simulators
-  $('#sims').innerHTML = D.simulator_fixes.map(s => `<div class="sim" style="--sim:${esc(s.accent)}">
-    <div class="sim-head"><div><h3>${esc(s.product)}</h3><small>来自评论区与作品复盘 · ${s.items.length} 项待改</small></div><a href="${esc(s.url)}" target="_blank" rel="noopener">打开模拟器 ↗</a></div>
-    <div class="sim-list">${s.items.map(x => `<div class="fix ${x.priority==='高'?'':'mid'}"><span class="pri">${esc(x.priority)}</span><div><b>${esc(x.title)}</b><p>${esc(x.detail)}</p><small>依据：${esc(x.source)}</small></div></div>`).join('')}</div>
-  </div>`).join('');
+  function currentIdeas() {
+    const pool = IDEAS.filter(x => !dismissed.includes(x.id));
+    if (!pool.length) return [];
+    const start = (ideaBatch * 4) % pool.length;
+    return [...pool.slice(start), ...pool.slice(0, start)].slice(0, 4);
+  }
 
-  // platforms
-  const p = stats.platforms;
-  $('#platforms').innerHTML = `
-    <div class="plat"><div class="plat-head"><h3>抖音 · 决策推演.博士凌哥</h3><span class="badge-s ok">逐条 · 近半年样本</span></div>
-      <div class="plat-stats"><div><b>${stats.verified_works}</b><small>已核实作品</small></div><div><b>${nf(stats.total_likes)}</b><small>总赞</small></div><div><b>${nf(stats.total_comments)}</b><small>总评</small></div></div>
-      <p>${esc(p.douyin.note)}。单条点赞、评论、时长已入档；播放量接口没返回，不编。</p>
-    </div>
-    <div class="plat"><div class="plat-head"><h3>视频号</h3><span class="badge-s gap">只有汇总 · 逐条待接</span></div>
-      <div class="plat-stats"><div><b>${nf(p.channels.works)}</b><small>作品</small></div><div><b>${nf(p.channels.followers)}</b><small>关注</small></div><div><b>${nf(p.channels.reads)}</b><small>阅读</small></div><div><b>${nf(p.channels.avg_reads)}</b><small>阅读/条</small></div></div>
-      <p>平均每条约 ${nf(p.channels.avg_reads)} 次阅读，但看不到哪条在涨、哪条该重发。</p>
-      <div class="gapbox">数据缺口：逐条明细未接入 04；接入前不做“哪条视频号最好”的判断，不编数字。</div>
-    </div>
-    <div class="plat"><div class="plat-head"><h3>YouTube · @AIStrat</h3><span class="badge-s warn">首屏样本 · 样本有限</span></div>
-      <div class="plat-stats"><div><b>${nf(p.youtube.works)}</b><small>作品</small></div><div><b>约 1.7 万</b><small>订阅</small></div></div>
-      <p>${esc(p.youtube.note)}。这里只做平台规模参照，不用来做逐条诊断。</p>
-    </div>`;
+  function renderIdeas() {
+    const box = $('#ideaGrid'); if (!box) return;
+    const list = currentIdeas();
+    if (!list.length) {
+      box.innerHTML = '<div class="idea-empty">今天这批灵感都被你筛完了。<br>明天 08:05 会带新评论回来，不硬凑题目。</div>';
+      return;
+    }
+    box.innerHTML = list.map(x => {
+      const on = adopted.includes(x.id);
+      return `<article class="idea" data-id="${esc(x.id)}">
+        <div class="idea-top"><span class="idea-tag">${esc(x.tag)}</span><span class="idea-stars">${starStr(x.stars)}<small>推荐度</small></span></div>
+        <h3>${esc(x.hook)}</h3>
+        <p class="why"><b>依据：</b>${esc(x.why)}</p>
+        <div class="angle">${esc(x.angle)}</div>
+        <div class="cover-line"><span>3:4 封面一句话</span>${esc(x.cover)}</div>
+        <div class="idea-actions">
+          <button class="btn primary ${on ? 'adopted' : ''}" type="button" data-adopt="${esc(x.id)}">${on ? '已采纳 ✓' : '采纳进选题池'}</button>
+          <button class="btn" type="button" data-dismiss="${esc(x.id)}">不感兴趣</button>
+          <button class="btn" type="button" data-copy="${esc(x.hook)}">复制题目</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
 
+  function renderPipeline() {
+    const box = $('#pipe'); if (!box) return;
+    const picks = adopted.map(id => ideaMap[id]).filter(Boolean);
+    const pickHtml = picks.length
+      ? picks.map(x => `<div class="ptask"><b>${esc(x.hook)}</b><small>来自灵感推荐 · ${esc(x.tag)}</small><div class="mini-actions"><button type="button" data-copy="${esc(x.hook)}">复制题目</button><button type="button" class="rm" data-unadopt="${esc(x.id)}">移出</button></div></div>`).join('')
+      : '<div class="empty"><b>0</b>还没采纳题目<br>去上面的灵感推荐里挑一条</div>';
+    box.innerHTML = `
+      <div class="pcol active"><div class="pcol-head"><b>选题池</b><span>${picks.length}</span></div>${pickHtml}</div>
+      <div class="pcol"><div class="pcol-head"><b>制作中</b><span>0</span></div><div class="empty"><b>0</b>还没有排进来的<br>稿件</div></div>
+      <div class="pcol"><div class="pcol-head"><b>待发布</b><span>0</span></div><div class="empty"><b>0</b>没填发布时间<br>不编任务</div></div>
+      <div class="pcol active"><div class="pcol-head"><b>已发观察</b><span>${D.items.length}</span></div>
+        <div class="recent-mini">${D.items.map(it => `<div class="rmini ${it.likes<=4?'bad':''}"><b>${esc(it.recommended_title.slice(0,14))}…</b><span>${it.likes}赞</span></div>`).join('')}</div>
+        <div class="ptask" style="border-style:dashed;color:var(--dim)">刚发布先看 72 小时，不急着下结论</div>
+      </div>
+      <div class="pcol"><div class="pcol-head"><b>复盘</b><span>${stats.verified_works}</span></div>
+        <div class="empty" style="margin:0;text-align:left;padding:6px 2px"><b style="font-size:26px;color:var(--gold)">${stats.verified_works} → 2</b><div style="color:var(--muted);line-height:1.7">已复盘 ${stats.verified_works} 条抖音作品，得到 2 条硬结论：<br>① 具体地名 / 钱 / 人最响；<br>② 抽象 AI 感悟暂时不响。</div></div>
+      </div>`;
+  }
+
+  renderIdeas(); renderPipeline();
+
+  const swapBtn = $('#swapIdeas');
+  if (swapBtn) swapBtn.addEventListener('click', () => {
+    ideaBatch += 1; renderIdeas(); toast('换了一批灵感');
+  });
+
+  // model log + footer
   // model log + footer
   const dl = D.daily || {};
   $('#modelLog').innerHTML = `<b>今日生成</b>　文本 ${esc(dl.source_log?.text_model || '—')}（方舟套餐，${dl.source_log?.text_usage?.total_tokens || '—'} tokens，${dl.source_log?.text_elapsed_s || '—'} 秒；旗舰模型 503 自动降级）　·　图片 ${esc(dl.source_log?.image_model || '—')}（方舟套餐，Pro 503 降级）　·　未走现金`;
@@ -532,10 +569,27 @@ footer b{color:var(--muted);font-weight:650}
     $$('.month-col .mk').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
   });
 
-  // copy delegation
+  // actions: copy / adopt / dismiss / unadopt
   document.addEventListener('click', e => {
-    const btn = e.target.closest('[data-copy]');
-    if (btn) { copy(btn.dataset.copy, '已复制'); }
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { copy(cp.dataset.copy, '已复制'); return; }
+    const ad = e.target.closest('[data-adopt]');
+    if (ad) {
+      const id = ad.dataset.adopt;
+      if (!adopted.includes(id)) { adopted.push(id); store.set('observe:adopted', adopted); toast('已放进选题池'); }
+      renderIdeas(); renderPipeline(); return;
+    }
+    const ds = e.target.closest('[data-dismiss]');
+    if (ds) {
+      const id = ds.dataset.dismiss;
+      if (!dismissed.includes(id)) { dismissed.push(id); store.set('observe:dismissed', dismissed); toast('已移走，这类会少推'); }
+      renderIdeas(); renderPipeline(); return;
+    }
+    const un = e.target.closest('[data-unadopt]');
+    if (un) {
+      adopted = adopted.filter(id => id !== un.dataset.unadopt); store.set('observe:adopted', adopted);
+      renderIdeas(); renderPipeline(); toast('已移出选题池');
+    }
   });
 })();
 </script>
