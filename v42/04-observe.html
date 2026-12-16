@@ -354,7 +354,11 @@ footer b{color:var(--muted);font-weight:650}
     const s = document.createElement('script');
     s.src = './data/observe-daily/latest.js?t=' + Date.now();
     s.onload = bootObserve;
-    s.onerror = () => { const p = document.createElement('p'); p.style.cssText = 'padding:40px;color:#fff'; p.textContent = '数据未加载：请检查 data/observe-daily/latest.js'; document.body.appendChild(p); };
+    bootObserve.tries = (bootObserve.tries || 0) + 1;
+    s.onerror = () => {
+      if (bootObserve.tries <= 4) { setTimeout(bootObserve, 450 * bootObserve.tries); return; }
+      const p = document.createElement('p'); p.style.cssText = 'padding:40px;color:#fff'; p.textContent = '数据未加载：请检查 data/observe-daily/latest.js'; document.body.appendChild(p);
+    };
     document.head.appendChild(s);
     return;
   }
@@ -429,7 +433,7 @@ footer b{color:var(--muted);font-weight:650}
     const img = it.cover_image || '';
     return `<article class="work" data-id="${esc(it.id)}">
       <div class="work-cover">
-        <img src="${esc(img)}?v=20261216" alt="${esc(it.recommended_title)} 的 3:4 封面建议稿" loading="lazy">
+        <img data-base="${esc(img)}" src="${esc(img)}?v=20261216" alt="${esc(it.recommended_title)} 的 3:4 封面建议稿" loading="lazy">
         <span class="corner">3:4 封面建议稿</span>
         <a class="dl" href="${esc(img)}" download="${esc(it.id)}-cover-3x4.jpg">下载封面 ↓</a>
       </div>
@@ -458,6 +462,14 @@ footer b{color:var(--muted);font-weight:650}
       </div>
     </article>`;
   }).join('');
+
+  // retry covers when a static host hiccups
+  $$('#recent img').forEach(im => {
+    im.addEventListener('error', () => {
+      const n = Number(im.dataset.retry || 0) + 1;
+      if (n <= 4) { im.dataset.retry = n; setTimeout(() => { im.src = im.dataset.base + '?r=' + Date.now() + '-' + n; }, 450 * n); }
+    });
+  });
 
   // pipeline
   const ideas = [
