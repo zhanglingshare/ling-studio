@@ -158,7 +158,11 @@ const NAV=[['s0','摘要','00'],['s1','01 引言','01'],['s2','02 设计','02'],
 function buildNav(){
   $('#secNav').innerHTML=NAV.map(([id,n])=>`<a class="nav-chip${id==='s6'?' expert-only':''}" href="#${id}">${n}</a>`).join('');
   const chips=$$('#secNav .nav-chip');
-  chips.forEach(a=>a.addEventListener('click',()=>{}));
+  const gatedIds=['s3','s4','s5','s6','s7','s8','s9'];
+  chips.forEach(a=>a.addEventListener('click',e=>{
+    const id=(a.getAttribute('href')||'').slice(1);
+    if(document.body.classList.contains('locked')&&gatedIds.includes(id)){e.preventDefault();focusGate()}
+  }));
   function spy(){
     const d=document.documentElement;
     const p=d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight);
@@ -1019,6 +1023,78 @@ function setFilm(on){
    9b. 新增数据可视化：迷你排行 / 策略卡统计 / 分布直方图 / 雷达 / 关卡 / 反转地图 / PLS条形 / 90天路线
    ============================================================ */
 
+/* ============================================================
+   试读门：未解锁仅开放 摘要 / 01 引言 / 02 设计；密码本地校验哈希
+   ============================================================ */
+const PW_HASH='53b041daec408324d69ffa5390857ca5b46fbae2f73dee5d6756c8ebbc0cf816';
+const PW_FNV=4277437659;
+const UNLOCK_KEY='yutai-ceo-unlock-v1';
+const GATED_IDS=['s3','s4','s5','s6','s7','s8','s9'];
+async function verifyPw(v){
+  if(window.crypto&&window.crypto.subtle&&window.TextEncoder){
+    try{
+      const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+      const hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+      return hex===PW_HASH;
+    }catch{}
+  }
+  let h=2166136261;
+  for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+  return h===PW_FNV;
+}
+function setUnlockedUI(on,animate){
+  document.body.classList.toggle('locked',!on);
+  const pw=$('#paywall');
+  if(pw){
+    if(on){pw.classList.add('pw-out');setTimeout(()=>{pw.hidden=true;pw.classList.remove('pw-out')},animate?340:0)}
+    else{pw.hidden=false;pw.classList.remove('pw-out')}
+  }
+  const lb=$('#lockBtn');if(lb)lb.hidden=!on;
+  const pill=$('#lockPill');
+  if(pill){pill.textContent=on?'已解锁 · 全文':'试读 · 未解锁';pill.classList.toggle('ok',on)}
+  if(on){
+    $$('#s3 .reveal,#s4 .reveal,#s5 .reveal,#s6 .reveal,#s7 .reveal,#s8 .reveal,#s9 .reveal').forEach(el=>el.classList.add('in'));
+    requestAnimationFrame(()=>window.dispatchEvent(new Event('scroll')));
+  }
+}
+function focusGate(){
+  const pw=$('#paywall');if(!pw)return;
+  pw.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+  const card=$('#pwCard');
+  if(card){card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1400)}
+  setTimeout(()=>{const inp=$('#pwInput');if(inp&&document.body.classList.contains('locked'))inp.focus({preventScroll:true})},reduced?0:380);
+}
+function initPaywall(){
+  const form=$('#pwForm');if(!form)return;
+  let unlocked=false;try{unlocked=localStorage.getItem(UNLOCK_KEY)===PW_HASH}catch{}
+  setUnlockedUI(unlocked,false);
+  const inp=$('#pwInput'),err=$('#pwErr'),btn=$('#pwBtn'),card=$('#pwCard');
+  inp.addEventListener('input',()=>{if(err.textContent)err.textContent=''});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const v=inp.value.trim();
+    if(!v){err.textContent='请输入访问密码';inp.focus();return}
+    if(btn.disabled)return;
+    btn.disabled=true;const orig=btn.innerHTML;btn.innerHTML='<span>验证中…</span>';err.textContent='';
+    let ok=false;try{ok=await verifyPw(v)}catch{}
+    await new Promise(r=>setTimeout(r,reduced?0:260));
+    btn.disabled=false;
+    if(ok){
+      try{localStorage.setItem(UNLOCK_KEY,PW_HASH)}catch{}
+      btn.innerHTML='<span>已解锁</span><i>✓</i>';
+      setUnlockedUI(true,true);toast('已解锁完整报告 · 7 个章节与专家模式已开放');
+    }else{
+      btn.innerHTML=orig;err.textContent='密码不正确，请检查后重试';
+      card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+      inp.select();
+    }
+  });
+  $('#lockBtn').onclick=()=>{
+    try{localStorage.removeItem(UNLOCK_KEY)}catch{}
+    setUnlockedUI(false,false);focusGate();toast('已重新锁定 · 当前为试读模式');
+  };
+}
+
 function renderSparks(top){
   const tp=results[top.i],ch=results[chosen];if(!tp)return;
   const sr=$('#sparkRank');
@@ -1330,6 +1406,7 @@ function renderAll(){
 }
 function init(){
   buildNav();
+  initPaywall();
   initModes();
   initHeroCanvas();
   buildKpis();
@@ -1344,8 +1421,8 @@ function init(){
   buildClaims();
   renderGates();
   initFilm();
-  $('#jumpResult').onclick=()=>document.getElementById('s4').scrollIntoView({behavior:reduced?'auto':'smooth'});
-  $('#jumpMethod').onclick=()=>document.getElementById('s3').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  $('#jumpResult').onclick=()=>{if(document.body.classList.contains('locked')){focusGate();return}document.getElementById('s4').scrollIntoView({behavior:reduced?'auto':'smooth'})};
+  $('#jumpMethod').onclick=()=>{if(document.body.classList.contains('locked')){focusGate();return}document.getElementById('s3').scrollIntoView({behavior:reduced?'auto':'smooth'})};
   $('#scanBtn').onclick=scanThresholds;
   $('#exportJson').onclick=exportJson;
   $('#resetAll').onclick=resetAll;
