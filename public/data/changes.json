@@ -507,6 +507,36 @@
       "after": "97a51b982057ab791b00a8feb4063a614ad6ec2e",
       "grade": "A",
       "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-17T14:01:39+00:00",
+      "repo": "grade7-math-visualized",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "7b21a9e702f725027d23af5f083a88d6b465e0e4",
+      "after": "9eeabfb7173de940961f85a4f8ad76d496c632d4",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-17T14:01:39+00:00",
+      "repo": "huizhou-radar",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "3e60329b291cac319d91d98cd90addf61fad174d",
+      "after": "7d5771c99b2d4bbf1ac09e85fe092e2e6cc25a87",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-17T14:01:39+00:00",
+      "repo": "ling-studio",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "97a51b982057ab791b00a8feb4063a614ad6ec2e",
+      "after": "b601c86dfe0c2dbbed0754ab25b577e8beb9593f",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
     }
   ]
 }
