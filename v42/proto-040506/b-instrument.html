@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>Direction B · 仪器现场</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#060809;color:#e7edf2;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.frame{position:relative;width:1440px;height:900px;overflow:hidden;background:#080a0d}
+.scene{display:none;width:1440px;height:900px;position:absolute;inset:0;overflow:hidden}
+.scene.on{display:block}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace}
+.top{position:absolute;left:0;right:0;top:0;height:48px;border-bottom:1px solid #2a333b;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:11px;letter-spacing:.14em;color:#8b969f;background:#080a0d;z-index:20}
+.top .l{display:flex;gap:18px;align-items:center}.top .live{color:#c8f560;font-weight:700}.top .live i{display:inline-block;width:6px;height:6px;background:#c8f560;margin-right:7px;vertical-align:1px}
+.top b{color:#e7edf2;letter-spacing:.08em}
+.gridbg{position:absolute;inset:48px 0 0 0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
+/* 04 */
+.b04 .rundown{position:absolute;left:28px;top:72px;width:408px;bottom:30px;border:1px solid #27313a;display:flex;flex-direction:column}
+.b04 .rdhead{height:34px;border-bottom:1px solid #27313a;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:10px;letter-spacing:.16em;color:#7f8b95}
+.b04 .rdrow{flex:1;display:flex;align-items:center;border-bottom:1px solid #1b232b;padding:0 12px;gap:11px;position:relative}
+.b04 .rdrow:last-child{border:0}
+.b04 .rdrow .n{width:22px;font-size:11px;color:#66727c}
+.b04 .rdrow .t{flex:1;font-size:13.5px;color:#c3ccd4;line-height:1.35}
+.b04 .rdrow .tag{font-size:9px;color:#75818b;letter-spacing:.1em;white-space:nowrap}
+.b04 .rdrow .st{font-size:9px;padding:3px 5px;border:1px solid #3b4752;color:#9aa7b0;letter-spacing:.1em}
+.b04 .rdrow.hot{background:rgba(200,245,96,.09);box-shadow:inset 3px 0 0 #c8f560}
+.b04 .rdrow.hot .n,.b04 .rdrow.hot .t{color:#c8f560}.b04 .rdrow.hot .t{font-weight:700}
+.b04 .rdrow.hot .st{border-color:#c8f560;color:#c8f560}
+.b04 .monitor{position:absolute;left:464px;top:72px;right:28px;height:536px;border:1px solid #27313a;background:#000;overflow:hidden}
+.b04 .monitor img{width:100%;height:100%;object-fit:cover;object-position:center 86%;opacity:.9}
+.b04 .monitor .scrim{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,6,8,.94) 0%,rgba(4,6,8,.12) 48%,rgba(4,6,8,.35) 100%)}
+.b04 .monitor .corner{position:absolute;width:18px;height:18px;border:1px solid #c8f560}.c1{left:12px;top:12px;border-right:0;border-bottom:0}.c2{right:12px;top:12px;border-left:0;border-bottom:0}.c3{left:12px;bottom:12px;border-right:0;border-top:0}.c4{right:12px;bottom:12px;border-left:0;border-top:0}
+.b04 .monitor .rec{position:absolute;right:20px;top:16px;font-size:10px;letter-spacing:.14em;color:#c8f560}
+.b04 .monitor .mt{position:absolute;left:24px;bottom:22px;right:24px;display:flex;align-items:flex-end;justify-content:space-between}
+.b04 .monitor .mt h2{margin:0;font-size:54px;line-height:1.05;font-weight:900;color:#fff;letter-spacing:-.02em}
+.b04 .monitor .mt small{display:block;font-size:11px;letter-spacing:.16em;color:#c8f560;margin-bottom:9px}
+.b04 .monitor .mt .tc{text-align:right;font-size:11px;line-height:1.9;color:#9ba8b2;letter-spacing:.1em}
+.b04 .strip{position:absolute;left:464px;top:628px;right:28px;bottom:30px;border:1px solid #27313a;display:flex}
+.b04 .stage{flex:1;border-right:1px solid #27313a;padding:16px 14px;position:relative}.b04 .stage:last-child{border:0}
+.b04 .stage small{display:block;font-size:9px;letter-spacing:.16em;color:#6e7a84}
+.b04 .stage b{display:block;font-size:38px;letter-spacing:-.03em;margin-top:12px;font-weight:600;color:#e7edf2}
+.b04 .stage em{display:block;font-style:normal;font-size:10px;color:#7f8b95;margin-top:8px;letter-spacing:.08em}
+.b04 .stage.on b{color:#c8f560}.b04 .stage.on:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;background:#c8f560}
+.b04 .stage .bar{height:4px;background:#222b33;margin-top:16px}.b04 .stage .bar i{display:block;height:100%;background:#c8f560}
+/* 05 */
+.b05 .matrix{position:absolute;left:28px;top:72px;width:884px;height:640px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);border-left:1px solid #27313a;border-top:1px solid #27313a}
+.b05 .cell{border-right:1px solid #27313a;border-bottom:1px solid #27313a;padding:14px;position:relative;overflow:hidden}
+.b05 .cell small{display:block;font-size:9px;letter-spacing:.14em;color:#62707b}
+.b05 .cell h3{margin:12px 0 0;font-size:16px;line-height:1.45;font-weight:600;color:#c6d0d8}
+.b05 .cell .val{position:absolute;right:14px;bottom:12px;font-size:11px;color:#7b8791;letter-spacing:.06em}
+.b05 .cell svg{position:absolute;left:14px;right:14px;bottom:34px;width:calc(100% - 28px);height:56px}
+.b05 .cell.active{background:rgba(200,245,96,.07);box-shadow:inset 0 0 0 2px #c8f560}
+.b05 .cell.active small,.b05 .cell.active .val{color:#c8f560}.b05 .cell.active h3{color:#fff;font-weight:800}
+.b05 .cell .tagline{position:absolute;left:14px;top:14px;right:14px;display:flex;justify-content:space-between}
+.b05 .readout{position:absolute;left:940px;top:72px;right:28px;height:640px;border:1px solid #27313a;padding:18px}
+.b05 .readout .rh{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.16em;color:#7d8993;border-bottom:1px solid #27313a;padding-bottom:12px}
+.b05 .readout h2{margin:20px 0 6px;font-size:30px;line-height:1.3;font-weight:900;color:#fff;letter-spacing:-.01em}
+.b05 .readout p{margin:0;font-size:12px;line-height:1.75;color:#95a1ab}
+.b05 .readout .big{display:flex;gap:26px;margin-top:22px}
+.b05 .readout .big div b{display:block;font-family:ui-monospace,monospace;font-size:30px;color:#c8f560;letter-spacing:-.03em}
+.b05 .readout .big div small{font-size:9px;letter-spacing:.12em;color:#78848e}
+.b05 .chart{margin-top:16px;border:1px solid #222b33;background:#0b0e12;padding:10px}
+.b05 .metrics{position:absolute;left:28px;right:28px;bottom:30px;height:104px;border:1px solid #27313a;display:flex}
+.b05 .met{flex:1;padding:14px 18px;border-right:1px solid #27313a}.b05 .met:last-child{border:0}
+.b05 .met small{display:block;font-size:9px;letter-spacing:.16em;color:#73808a}.b05 .met b{display:block;font-family:ui-monospace,monospace;font-size:36px;font-weight:600;color:#e7edf2;margin-top:6px;letter-spacing:-.03em}
+.b05 .met b em{font-style:normal;color:#c8f560}
+/* 06 */
+.b06 .headline{position:absolute;left:28px;top:66px;display:flex;align-items:flex-end;gap:22px;z-index:3}
+.b06 .headline .num{font-family:ui-monospace,monospace;font-size:118px;line-height:.86;font-weight:800;color:#c8f560;letter-spacing:-.07em}
+.b06 .headline .txt{padding-bottom:8px}.b06 .headline .txt b{display:block;font-size:26px;font-weight:900;color:#fff;letter-spacing:.02em}.b06 .headline .txt small{display:block;font-size:10px;letter-spacing:.16em;color:#86939d;margin-top:5px}
+.b06 .headline .side{margin-left:auto;padding-bottom:12px;font-size:11px;letter-spacing:.12em;color:#7f8c96;text-align:right;line-height:1.9}
+.b06 .cab{position:absolute;top:210px;width:662px;height:636px;border:1px solid #33404a;background:#0b0f13;display:flex;flex-direction:column;overflow:hidden}
+.b06 .cab.l{left:28px}.b06 .cab.r{right:28px}
+.b06 .marquee{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #33404a;background:#0e1318}
+.b06 .marquee b{font-size:15px;letter-spacing:.08em;color:#fff}.b06 .marquee b i{font-style:normal;color:#c8f560;font-family:ui-monospace,monospace;font-size:12px;margin-right:8px}
+.b06 .marquee span{font-size:10px;letter-spacing:.12em;color:#8b98a2}
+.b06 .screen{flex:1;position:relative;overflow:hidden;background:#000}
+.b06 .screen img{width:100%;height:100%;object-fit:cover}
+.b06 .screen:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,10,.75),rgba(5,8,10,0) 46%)}
+.b06 .screen .over{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;z-index:2}
+.b06 .screen .over h3{margin:0;font-size:30px;font-weight:900;color:#fff}.b06 .screen .over small{display:block;font-size:10px;letter-spacing:.14em;color:#c8f560;margin-bottom:6px}
+.b06 .screen .over .rt{font-size:10px;letter-spacing:.1em;color:#b7c2cb;text-align:right;line-height:1.8}
+.b06 .deck{height:104px;border-top:1px solid #33404a;display:flex;align-items:center;padding:0 16px;gap:18px;background:#0a0e12}
+.b06 .deck .stat b{display:block;font-family:ui-monospace,monospace;font-size:26px;color:#e7edf2;letter-spacing:-.02em}.b06 .deck .stat small{display:block;font-size:9px;letter-spacing:.12em;color:#75828c;margin-top:2px}
+.b06 .deck .seg{flex:1;display:flex;gap:2px;height:10px;margin-left:6px}.b06 .deck .seg i{flex:1;background:#26313a}.b06 .deck .seg i.on{background:#c8f560}
+.b06 .deck .cta{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;color:#c8f560;border:1px solid #c8f560;padding:8px 10px}
+</style>
+<div class="frame">
+<section class="scene b04"><div class="top"><div class="l"><b>凌哥工作台 / 04 创作编辑部</b><span>RUNDOWN · 第01期 · 2026.12.16</span></div><div class="live"><i></i>LIVE</div><div class="mono">TC 00:09:42 / 选择室</div></div><div class="gridbg"></div>
+ <div class="rundown"><div class="rdhead"><span>RUNDOWN — 9 IDEAS</span><span>状态</span></div>
+  <div class="rdrow"><span class="n">01</span><span class="t">选错之后，还能走多远</span><span class="tag">人生</span><span class="st">READY</span></div>
+  <div class="rdrow"><span class="n">02</span><span class="t">越有用，越难走</span><span class="tag">成长</span><span class="st">READY</span></div>
+  <div class="rdrow hot"><span class="n">03</span><span class="t">标准 = 公平？看锁没锁死</span><span class="tag">产业</span><span class="st">ON AIR</span></div>
+  <div class="rdrow"><span class="n">04</span><span class="t">你越能干，为什么越走不开？</span><span class="tag">成长</span><span class="st">READY</span></div>
+  <div class="rdrow"><span class="n">05</span><span class="t">标准不是错，错的是标准才是</span><span class="tag">思考</span><span class="st">DRAFT</span></div>
+  <div class="rdrow"><span class="n">06</span><span class="t">发明早日落地晚</span><span class="tag">历史</span><span class="st">READY</span></div>
+  <div class="rdrow"><span class="n">07</span><span class="t">红队踩的雷，是安全机制？</span><span class="tag">产业</span><span class="st">READY</span></div>
+  <div class="rdrow"><span class="n">08</span><span class="t">谁在暗中替交付承担风险</span><span class="tag">思考</span><span class="st">DRAFT</span></div>
+  <div class="rdrow"><span class="n">09</span><span class="t">当容错被消除，谁先到？</span><span class="tag">人生</span><span class="st">DRAFT</span></div>
+ </div>
+ <div class="monitor"><img src="../data/observe-daily/2026-12-17/cover-01.jpg"><div class="scrim"></div><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div><div class="rec">● REC · SOURCE COVER</div><div class="mt"><div><small>03 / 产业 · 本期主推</small><h2>标准 = 公平？<br>看锁没锁死</h2></div><div class="tc">00:03:10<br>1080 × 1440</div></div></div>
+ <div class="strip"><div class="stage"><small>01 / 独立候选</small><b>36</b><em>先发散，不设流量题</em><div class="bar"><i style="width:100%"></i></div></div><div class="stage"><small>02 / 入选选题</small><b>9</b><em>经得起追问的判断</em><div class="bar"><i style="width:25%"></i></div></div><div class="stage on"><small>03 / 封面成图</small><b>6</b><em>已锁定 6 张</em><div class="bar"><i style="width:66%"></i></div></div><div class="stage"><small>04 / 岗位协作</small><b>12</b><em>立场 / 反驳 / 质检</em><div class="bar"><i style="width:100%"></i></div></div></div>
+</section>
+<section class="scene b05"><div class="top"><div class="l"><b>凌哥工作台 / 05 社会计算实验室</b><span>EXPERIMENT MATRIX · 09 BAYS</span></div><div class="live"><i></i>RUNNING</div><div class="mono">ROTATION 72H — 12.15—12.17</div></div><div class="gridbg"></div>
+ <div class="matrix">
+  <div class="cell"><div class="tagline"><small>EXP-01 / HC</small><span class="val">800 企业</span></div><h3>奥数题里的隐藏变量</h3><svg viewBox="0 0 220 56"><polyline points="0,44 30,40 60,30 90,33 120,22 150,25 180,12 220,16" fill="none" stroke="#7c8994" stroke-width="1.5"/></svg></div>
+  <div class="cell"><div class="tagline"><small>EXP-02 / HC</small><span class="val">0.37pp</span></div><h3>相关性强了，越线率反而更高？</h3><svg viewBox="0 0 220 56"><polyline points="0,20 30,24 60,22 90,32 120,30 150,42 180,44 220,50" fill="none" stroke="#7c8994" stroke-width="1.5"/></svg></div>
+  <div class="cell active"><div class="tagline"><small>EXP-03 / ACTIVE</small><span class="val">LATEST</span></div><h3>越线概率更高，不等于更安全。</h3><svg viewBox="0 0 220 56"><polyline points="0,46 30,42 60,36 90,37 120,28 150,20 180,22 220,9" fill="none" stroke="#c8f560" stroke-width="2"/></svg></div>
+  <div class="cell"><div class="tagline"><small>EXP-04 / ZK</small><span class="val">R 7.2</span></div><h3>同一条路，红队踩的雷</h3><svg viewBox="0 0 220 56"><polyline points="0,38 30,30 60,34 90,22 120,28 150,18 180,26 220,14" fill="none" stroke="#7c8994" stroke-width="1.5"/></svg></div>
+  <div class="cell"><div class="tagline"><small>EXP-05 / BL</small><span class="val">K 14</span></div><h3>把生产指标翻译成新变量</h3><svg viewBox="0 0 220 56"><polyline points="0,42 30,42 60,34 90,36 120,24 150,26 180,16 220,18" fill="none" stroke="#7c8994" stroke-width="1.5"/></svg></div>
+  <div class="cell"><div class="tagline"><small>EXP-06 / BL</small><span class="val">CYCLE 4</span></div><h3>服务重组：谁在暗中分担风险？</h3><svg viewBox="0 0 220 56"><polyline points="0,28 30,32 60,26 90,30 120,22 150,26 180,18 220,20" fill="none" stroke="#7c8994" stroke-width="1.5"/></svg></div>
+  <div class="cell"><div class="tagline"><small>EXP-07 / ZK</small><span class="val">N 100</span></div><h3>当容错被消除，谁先到？</h3><svg viewBox="0 0 220 56"><polyline points="0,44 30,38 60,32 90,24 120,20 150,14 180,18 220,8" fill="none" stroke="#7c8994" stroke-width="1.5"/></svg></div>
+  <div class="cell"><div class="tagline"><small>EXP-08 / BL</small><span class="val">Δ 0.12</span></div><h3>信息差被消除之后，谁仍然先到？</h3><svg viewBox="0 0 220 56"><polyline points="0,18 30,20 60,16 90,26 120,30 150,28 180,34 220,30" fill="none" stroke="#7c8994" stroke-width="1.5"/></svg></div>
+  <div class="cell"><div class="tagline"><small>EXP-09 / HC</small><span class="val">CITY 9</span></div><h3>一个指标如何塑造一座城的偏好</h3><svg viewBox="0 0 220 56"><polyline points="0,40 30,36 60,38 90,28 120,30 150,20 180,22 220,12" fill="none" stroke="#7c8994" stroke-width="1.5"/></svg></div>
+ </div>
+ <div class="readout"><div class="rh"><span>SELECTED / EXP-03</span><span>STATUS: REPRODUCIBLE</span></div><h2>越线概率更高，<br>不等于更安全。</h2><p>两组风险，两种视角：模型判断的“越线概率”上升，并不等于整体更安全。切换变量，观察阈值与误判如何一起移动。</p><div class="big"><div><b>72.31</b><small>A 组 / 基准</small></div><div><b>77.76</b><small>B 组 / 越线</small></div><div><b>1,112</b><small>次抽样 / 本页</small></div></div><div class="chart"><svg viewBox="0 0 380 170" width="100%" height="170"><g stroke="#1d262e" stroke-width="1"><line x1="20" y1="20" x2="370" y2="20"/><line x1="20" y1="60" x2="370" y2="60"/><line x1="20" y1="100" x2="370" y2="100"/><line x1="20" y1="140" x2="370" y2="140"/></g><path d="M24 120 C80 118 96 86 140 88 C190 90 212 58 260 52 C300 47 326 26 366 22" fill="none" stroke="#c8f560" stroke-width="2"/><path d="M24 132 C90 130 120 112 170 114 C230 116 280 92 366 86" fill="none" stroke="#67737e" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="366" cy="22" r="4" fill="#c8f560"/></svg></div></div>
+ <div class="metrics"><div class="met"><small>在架实验</small><b>9</b></div><div class="met"><small>累计抽样</small><b>39,000</b></div><div class="met"><small>轮值周期</small><b>72<em>h</em></b></div><div class="met"><small>未批准晋级</small><b>0</b></div></div>
+</section>
+<section class="scene b06"><div class="top"><div class="l"><b>凌哥工作台 / 06 双游戏制作台</b><span>TWO-GAME CABINET · BUILD 124</span></div><div class="live"><i></i>IN DEVELOPMENT</div><div class="mono">CHAPTERS 05—06 — 2026.12</div></div><div class="gridbg"></div>
+ <div class="headline"><div class="num">124</div><div class="txt"><b>两款完整游戏，124 个可玩房间。</b><small>TWO FULL GAMES · NOT A COLLECTION OF MINI-GAMES</small></div><div class="side">正式立项 — 不再局部修补旧数学教室<br>每周给两个世界添一套新系统</div></div>
+ <div class="cab l"><div class="marquee"><b><i>CH.05</i>基地指挥官</b><span>60 ROOMS · 48 MAIN + 12 SYSTEMS</span></div><div class="screen"><img src="assets/g5_main.jpg"><div class="over"><div><small>经营一座不断长大的基地</small><h3>基地指挥官</h3></div><div class="rt">第五章<br>49 已设计关卡</div></div></div><div class="deck"><div class="stat"><b>60</b><small>房间</small></div><div class="stat"><b>48</b><small>主关卡</small></div><div class="stat"><b>12</b><small>系统</small></div><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div></div>
+ <div class="cab r"><div class="marquee"><b><i>CH.06</i>空间探索者</b><span>64 ROOMS · 48 MAIN + 16 SYSTEMS</span></div><div class="screen"><img src="assets/g6_main.jpg"><div class="over"><div><small>用几何打开一个未知世界</small><h3>空间探索者</h3></div><div class="rt">第六章<br>64 已设计关卡</div></div></div><div class="deck"><div class="stat"><b>64</b><small>房间</small></div><div class="stat"><b>48</b><small>主关卡</small></div><div class="stat"><b>16</b><small>系统</small></div><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div></div>
+</section>
+</div>
+<script>const p=new URLSearchParams(location.search).get('p')||'04';document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.classList.contains('b'+p)));</script>
+</html>

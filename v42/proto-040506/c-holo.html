@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>Direction C · 全息舞台</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#03050a;color:#eef4fb;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.frame{position:relative;width:1440px;height:900px;overflow:hidden;background:#04070d}
+.scene{display:none;width:1440px;height:900px;position:absolute;inset:0;overflow:hidden}.scene.on{display:block}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace}
+.bar{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;z-index:20;background:linear-gradient(180deg,rgba(3,6,12,.78),rgba(3,6,12,0));font-size:11px;letter-spacing:.14em;color:#b9c9da}
+.bar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:15px;letter-spacing:.06em}.bar .brand i{width:22px;height:22px;display:grid;place-items:center;border-radius:5px;background:#ff8a3a;color:#150a03;font-style:normal;font-size:13px}
+.bar .mid{display:flex;gap:26px}.bar .mid span{opacity:.82}.bar .right{display:flex;gap:10px;align-items:center;opacity:.9}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 24px 60px rgba(0,0,0,.4);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.kick{font-size:12px;letter-spacing:.22em;color:#ffb06b;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:10px;font-size:13px;font-weight:800;letter-spacing:.04em}
+.btn.primary{background:#ff8a3a;color:#170b02;box-shadow:0 8px 30px rgba(255,138,58,.3)}
+.btn.ghost{color:#dbe8f5;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.05)}
+/* 04 */
+.c04 .bg{position:absolute;inset:0;background:url('../data/editorial-daily/2026-12-16/covers/glm-1/cover-a-16x9.jpg') 100% 44%/190% auto no-repeat;transform:scale(1.02)}
+.c04 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#03060c 0%,rgba(3,6,12,.94) 30%,rgba(3,6,12,.58) 48%,rgba(3,6,12,.08) 74%),linear-gradient(0deg,rgba(3,6,12,.9) 0%,rgba(3,6,12,0) 32%)}
+.c04 .copy{position:absolute;left:56px;top:132px;width:820px;z-index:5}
+.c04 .kick{margin-bottom:22px}
+.c04 h1{margin:0;font-size:102px;line-height:1.02;font-weight:900;letter-spacing:-.04em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+.c04 h1 em{font-style:normal;color:#ff9d52}
+.c04 .desc{margin-top:24px;width:560px;font-size:16px;line-height:1.85;color:#c2d0de}
+.c04 .desc b{color:#fff;font-weight:600}
+.c04 .cta{position:absolute;left:56px;top:508px;display:flex;gap:12px;z-index:5}
+.c04 .dock{position:absolute;left:56px;right:56px;bottom:38px;height:92px;border-radius:16px;display:flex;align-items:center;padding:0 26px;z-index:6}
+.c04 .dock .st{flex:1;border-left:1px solid rgba(255,255,255,.16);padding-left:22px}.c04 .dock .st:first-child{border:0;padding-left:0}
+.c04 .dock b{display:block;font-family:ui-monospace,monospace;font-size:30px;color:#fff;letter-spacing:-.03em}.c04 .dock small{display:block;font-size:10px;letter-spacing:.14em;color:#9fb1c3;margin-top:3px}
+.c04 .issue{position:absolute;right:56px;top:118px;z-index:6;width:190px;padding:18px;border-radius:14px;text-align:right}
+.c04 .issue b{display:block;font-family:ui-monospace,monospace;font-size:56px;line-height:1;color:#fff}.c04 .issue small{display:block;font-size:10px;letter-spacing:.18em;color:#ffc28c;margin-top:8px}
+/* 05 */
+.c05{background:radial-gradient(1100px 720px at 72% 42%,#0d2334 0%,#071019 44%,#04070d 78%)}
+.c05:before{content:"";position:absolute;left:760px;top:-180px;width:520px;height:760px;background:radial-gradient(ellipse at center,rgba(72,206,255,.24),rgba(72,206,255,0) 68%);transform:rotate(24deg);filter:blur(10px);pointer-events:none}
+.c05 .copy{position:absolute;left:56px;top:118px;width:640px;z-index:5}
+.c05 .kick{margin-bottom:22px;color:#71e2ff}
+.c05 h1{margin:0;font-size:88px;line-height:1.04;font-weight:900;letter-spacing:-.04em;color:#fff}
+.c05 h1 em{font-style:normal;color:#79e8ff}
+.c05 .desc{position:absolute;left:56px;top:380px;width:540px;font-size:16px;line-height:1.85;color:#b9cadb}
+.c05 .desc b{color:#fff;font-weight:600}
+.c05 .cta{position:absolute;left:56px;top:500px;display:flex;gap:12px;z-index:5}
+.c05 .note{position:absolute;left:56px;top:568px;font-size:11px;color:#7e93a7;letter-spacing:.04em}
+.c05 .chamberwrap{position:absolute;left:760px;top:104px;width:624px;height:590px;perspective:1400px;z-index:5}
+.c05 .chamber{position:absolute;inset:0;border-radius:20px;padding:26px;transform:rotateY(-11deg) rotateX(4deg);transform-style:preserve-3d}
+.c05 .chhead{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.16em;color:#a8c4d8;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.c05 .chhead b{color:#7ce9ff}
+.c05 .grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:9px;height:420px;margin-top:14px}
+.c05 .cell{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;background:rgba(6,16,26,.4);position:relative}
+.c05 .cell small{font-size:9px;letter-spacing:.12em;color:#7590a6;font-family:ui-monospace,monospace}.c05 .cell b{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#d5e4f0;font-weight:600}
+.c05 .cell.on{border-color:rgba(124,233,255,.8);background:rgba(80,200,240,.14);box-shadow:0 0 26px rgba(90,215,255,.16)}
+.c05 .cell.on b{color:#fff}.c05 .cell.on small{color:#8ceeff}
+.c05 .cell .dot{position:absolute;right:9px;bottom:9px;width:5px;height:5px;border-radius:50%;background:#7ce9ff;box-shadow:0 0 10px #7ce9ff}
+.c05 .chfoot{display:flex;gap:22px;margin-top:14px}.c05 .chfoot div b{display:block;font-family:ui-monospace,monospace;font-size:24px;color:#fff}.c05 .chfoot div small{font-size:9px;letter-spacing:.12em;color:#8ba7bd}
+.c05 .floatnum{position:absolute;left:704px;top:492px;z-index:7;padding:14px 18px;border-radius:12px;text-align:left}
+.c05 .floatnum b{display:block;font-family:ui-monospace,monospace;font-size:34px;color:#fff;letter-spacing:-.03em}.c05 .floatnum small{font-size:9px;letter-spacing:.14em;color:#8fddee}
+.c05 .dock{position:absolute;left:56px;right:56px;bottom:38px;height:92px;border-radius:16px;display:flex;align-items:center;padding:0 26px;z-index:8}
+.c05 .dock .st{flex:1;border-left:1px solid rgba(255,255,255,.16);padding-left:22px}.c05 .dock .st:first-child{border:0;padding-left:0}
+.c05 .dock b{display:block;font-family:ui-monospace,monospace;font-size:30px;color:#fff}.c05 .dock small{display:block;font-size:10px;letter-spacing:.14em;color:#9fb1c3;margin-top:3px}
+/* 06 */
+.c06 .half{position:absolute;top:0;width:740px;height:900px;overflow:hidden}.c06 .half.l{left:-20px}.c06 .half.r{right:-20px}
+.c06 .half img{width:100%;height:100%;object-fit:cover}.c06 .half.l img{object-position:center 42%}.c06 .half.r img{object-position:center 46%}
+.c06 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,12,.7) 0%,rgba(3,6,12,.05) 34%,rgba(3,6,12,.3) 66%,rgba(3,6,12,.92) 100%)}
+.c06 .seam{position:absolute;left:719px;top:56px;width:2px;height:750px;background:linear-gradient(180deg,rgba(124,233,255,0),rgba(124,233,255,.85) 28%,rgba(255,170,100,.75) 72%,rgba(255,170,100,0));z-index:6;filter:blur(.2px);box-shadow:0 0 24px rgba(110,220,255,.45)}
+.c06 .copy{position:absolute;left:56px;top:122px;z-index:8}
+.c06 .kick{margin-bottom:16px}
+.c06 h1{margin:0;font-size:82px;line-height:1.04;font-weight:900;letter-spacing:-.04em;color:#fff;text-shadow:0 8px 36px rgba(0,0,0,.6)}
+.c06 h1 em{font-style:normal;color:#7ce9ff}
+.c06 .sub{position:absolute;left:56px;top:330px;width:660px;font-size:15px;line-height:1.8;color:#d0dae6;z-index:8;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.c06 .ch{position:absolute;bottom:142px;z-index:8}.c06 .ch.l{left:56px}.c06 .ch.r{right:56px;text-align:right}
+.c06 .ch small{font-size:11px;letter-spacing:.2em;color:#8cefff;font-weight:700}.c06 .ch.r small{color:#ffb37e}
+.c06 .ch b{display:block;font-size:40px;font-weight:900;color:#fff;margin-top:5px}.c06 .ch span{display:block;margin-top:6px;font-size:12px;letter-spacing:.08em;color:#c6d3e1}
+.c06 .dock{position:absolute;left:56px;right:56px;bottom:34px;height:88px;border-radius:16px;display:flex;align-items:center;padding:0 26px;z-index:9}
+.c06 .dock .st{flex:1;border-left:1px solid rgba(255,255,255,.16);padding-left:22px}.c06 .dock .st:first-child{border:0;padding-left:0}
+.c06 .dock b{display:block;font-family:ui-monospace,monospace;font-size:30px;color:#fff}.c06 .dock small{display:block;font-size:10px;letter-spacing:.14em;color:#9fb1c3;margin-top:3px}
+</style>
+<div class="frame">
+<section class="scene c04"><div class="bg"></div>
+ <div class="bar"><div class="brand"><i>凌</i>凌哥工作台 <span style="font-weight:400;color:#a9bccf;letter-spacing:.16em;font-size:10px;margin-left:8px">EDITORIAL / 04</span></div><div class="mid"><span>本期</span><span>选题</span><span>反馈</span><span>归档</span></div><div class="right mono">VOL.01 — 2026.12.16</div></div>
+ <div class="copy"><div class="kick">第 01 期 · 2026.12.16 · 选择的代价</div><h1>今天，值得拍的<br><em>9</em> 个想法</h1><div class="desc">凌哥决定思想方向，AI 负责拓展思想、挑战观点和提高表达质量。<br><b>没有流量题，只留下经得起追问的判断。</b></div></div>
+ <div class="cta"><span class="btn primary">进入本期制作包 →</span><span class="btn ghost">查看 9 个选题</span></div>
+ <div class="issue glass"><b>01</b><small>ISSUE / 选择的代价</small></div>
+ <div class="dock glass"><div class="st"><b>36</b><small>独立候选</small></div><div class="st"><b>9</b><small>入选选题</small></div><div class="st"><b>6</b><small>封面成图</small></div><div class="st"><b>12</b><small>岗位协作</small></div></div>
+</section>
+<section class="scene c05">
+ <div class="bar"><div class="brand"><i>凌</i>凌哥工作台 <span style="font-weight:400;color:#a9bccf;letter-spacing:.16em;font-size:10px;margin-left:8px">SOCIAL COMPUTING LAB / 05</span></div><div class="mid"><span>实验矩阵</span><span>最新报告</span><span>贡献账本</span></div><div class="right mono">72H ROTATION — 12.15—12.17</div></div>
+ <div class="copy"><div class="kick">05 / SOCIAL COMPUTING LAB</div><h1>社会计算<br><em>实验室</em></h1></div>
+ <div class="desc">给一个模块、一个算法、一个变量，开一间小实验室。<br><b>新思路 · 新实验 · 新摸鱼 —— 只留下可复现的发现。</b></div>
+ <div class="cta"><span class="btn primary">新玩法 · 进入实验台</span><span class="btn ghost">浏览实验矩阵 ↓</span></div>
+ <div class="note">口令解锁 · 每次只写本地 lab-runs/ · 未获批准不改 GitHub 模拟器</div>
+ <div class="chamberwrap"><div class="chamber glass"><div class="chhead"><span>EXPERIMENT CHAMBER / 09 BAYS</span><b>● LIVE · 72H</b></div><div class="grid">
+  <div class="cell"><small>EXP-01</small><b>奥数题里的隐藏变量</b></div><div class="cell"><small>EXP-02</small><b>相关性强了，越线率更高？</b></div><div class="cell on"><small>EXP-03 · ACTIVE</small><b>越线概率更高，不等于更安全。</b><span class="dot"></span></div>
+  <div class="cell"><small>EXP-04</small><b>同一条路，红队踩的雷</b></div><div class="cell"><small>EXP-05</small><b>把生产指标翻译成新变量</b></div><div class="cell"><small>EXP-06</small><b>服务重组与交付周期</b></div>
+  <div class="cell"><small>EXP-07</small><b>当容错被消除，谁先到？</b></div><div class="cell"><small>EXP-08</small><b>信息差被消除之后</b></div><div class="cell"><small>EXP-09</small><b>一个指标塑造一座城</b></div></div>
+  <div class="chfoot"><div><b>39,000</b><small>累计抽样</small></div><div><b>9</b><small>在架实验</small></div><div><b>0</b><small>未批准晋级</small></div></div></div></div>
+ <div class="dock glass"><div class="st"><b>9</b><small>在架实验 / 3 旗舰 · 6 灵感台</small></div><div class="st"><b>39,000</b><small>累计抽样 / 浏览器内实时复算</small></div><div class="st"><b>72h</b><small>轮值周期 / 近 3 日</small></div><div class="st"><b>0</b><small>未批准晋级 / 补丁包须你点头</small></div></div>
+</section>
+<section class="scene c06"><div class="half l"><img src="assets/g5_main.jpg"></div><div class="half r"><img src="assets/g6_main.jpg"></div><div class="veil"></div><div class="seam"></div>
+ <div class="bar"><div class="brand"><i>凌</i>凌哥工作台 <span style="font-weight:400;color:#c9d6e4;letter-spacing:.16em;font-size:10px;margin-left:8px">TWO-GAME STUDIO / 06</span></div><div class="mid"><span>双主线</span><span>124关蓝图</span><span>31关样机</span><span>心流与激励</span><span>AI社会</span></div><div class="right mono">CHAPTERS 05—06</div></div>
+ <div class="copy"><div class="kick">06 · 双游戏制作台 · 正式立项</div><h1>两款完整游戏，<br><em>124</em> 个可玩房间。</h1></div>
+ <div class="sub">第五章在《基地指挥官》里经营一座不断长大的基地；第六章在《空间探索者》里用几何打开一个未知世界。每周不是加一个孤立小游戏，而是给这两个世界添一套新系统、开一块新区域。</div>
+ <div class="ch l"><small>CH.05 — 基地指挥官</small><b>经营一座不断长大的基地</b><span>48 主关卡 · 12 系统 · 60 房间</span></div>
+ <div class="ch r"><small>CH.06 — 空间探索者</small><b>用几何打开一个未知世界</b><span>48 主关卡 · 16 系统 · 64 房间</span></div>
+ <div class="dock glass"><div class="st"><b>60</b><small>第五章 · 基地指挥官</small></div><div class="st"><b>64</b><small>第六章 · 空间探索者</small></div><div class="st"><b>124</b><small>首期主线 + 压轴关卡</small></div><div class="st"><b>496</b><small>设计目标 · 基础任务实例</small></div></div>
+</section>
+</div>
+<script>const p=new URLSearchParams(location.search).get('p')||'04';document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.classList.contains('c'+p)));</script>
+</html>
