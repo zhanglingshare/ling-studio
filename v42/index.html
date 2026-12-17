@@ -280,7 +280,205 @@ let running=true;document.addEventListener('visibilitychange',()=>{running=!docu
 })();</script></html><script>
 document.documentElement.classList.toggle('portal29',!location.hash||location.hash==='#portal');
 </script><script>(()=>{const f=document.getElementById('ex32Flow'),d=document.getElementById('ex32CaseDetail');const a=['从 个人创造方法 的文章提取个人独特性、内容地图、模板化生产和角色分工。','凌哥明确提出，每次与 AI 交流都要重新交代；不同形式的作品之间也没有充分利用。','把内容地图扩展为作品生态：同一问题可以连接文章、视频、模拟器、课件和服务。','提出独立的拆解、地图、模板页面；这些是候选产品能力，尚未建成或验证。'];function show(i){f.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',String(j===i))});d.textContent=a[i]}f.addEventListener('click',e=>{let b=e.target.closest('button[data-case]');if(b)show(+b.dataset.case)});show(0)})();</script>
-<style id="lx678-nav-style">body>header nav a.lx-legacy-nav{display:none}body>header nav a.lx-legacy-nav.active{display:inline-flex}</style><script src="./frontstage678.js?v=20261216-garden1"></script><script>/* Method provenance (not displayed in UI): https://www.panewslab.com/zh/articles/01a1a443-16bb-711d-a347-c3f480a813a9 ; https://eden.so/blog/how-to-create-a-content-strategy/ ; paraphrased 28 questions, workflow adapted to local implementation. */
+<style id="lx678-nav-style">body>header nav a.lx-legacy-nav{display:none}body>header nav a.lx-legacy-nav.active{display:inline-flex}</style><script src="./frontstage678.js?v=20261216-garden1"></script><style id="potatoCss">
+#cases .potato-case{min-width:0;background:#14111e;color:#ece4f3}
+#cases .potato-case .yt-heading{background:linear-gradient(110deg,#3b2a57,#1b1528 72%);border-bottom:1px solid #5a4871}
+#cases .pt-body{padding:clamp(14px,2.2vw,24px);display:grid;gap:14px;min-width:0}
+#cases .pt-lead{font-size:14.5px;line-height:1.85;color:#d9cbe6;margin:0;max-width:88ch}
+#cases .pt-lead b{color:#f2d9a6;font-weight:700}
+#cases .pt-stats{display:flex;flex-wrap:wrap;gap:8px}
+#cases .pt-stats span{font-size:12px;color:#d9c6ea;background:#241a35;border:1px solid #59466f;padding:6px 11px;border-radius:999px;white-space:nowrap}
+#cases .pt-stats b{color:#f0cd92;font-weight:700;margin-right:3px}
+#cases .pt-cats{position:sticky;top:94px;z-index:7;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#191324f2;backdrop-filter:blur(10px);border:1px solid #5b4772;border-radius:9px;box-shadow:0 8px 24px #07050b66}
+#cases .pt-cats button{background:#241a34;color:#d9c7e8;border:1px solid #5b4772;padding:8px 14px;font-size:13px;border-radius:999px;white-space:nowrap;cursor:pointer}
+#cases .pt-cats button em{font-style:normal;font-size:11px;color:#a995bb;margin-left:2px}
+#cases .pt-cats button:hover{border-color:#b28ad8;color:#fff}
+#cases .pt-cats button.pt-on{background:linear-gradient(120deg,#e6c185,#c99a58);color:#20152b;border-color:transparent;font-weight:700}
+#cases .pt-cats button.pt-on em{color:#4a3320}
+#cases .pt-list{display:grid;gap:14px}
+#cases .pt-card{background:linear-gradient(160deg,#221a30,#171220 75%);border:1px solid #5f4b76;border-radius:8px;overflow:hidden;scroll-margin-top:150px}
+#cases .pt-card>header{display:flex;align-items:flex-start;gap:12px;padding:14px 16px 10px}
+#cases .pt-no{flex:none;font:300 27px/1 system-ui;color:#e8c48d;font-style:italic;min-width:32px}
+#cases .pt-card h3{margin:0;font-size:19px;line-height:1.35;color:#f6ecff;letter-spacing:.01em}
+#cases .pt-card header p{margin:5px 0 0;font-size:13px;line-height:1.65;color:#b9a8ca}
+#cases .pt-tag{flex:none;margin-left:auto;font-size:11px;color:#e7c794;border:1px solid #7c6390;background:#2a1f3a;padding:4px 9px;border-radius:999px;white-space:nowrap}
+#cases .pt-en,#cases .pt-zh{padding:0 16px 12px}
+#cases .pt-en small,#cases .pt-zh small{display:block;font-size:11px;letter-spacing:.08em;color:#c8a678;font-weight:700;margin-bottom:6px}
+#cases .pt-en pre{margin:0;padding:13px 15px;background:#0f0b17;border:1px solid #3d3051;border-left:3px solid #e2b877;border-radius:5px;color:#f4ece0;font:13.5px/1.72 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+#cases .pt-zh p{margin:0;padding:11px 14px;background:#1b1527;border:1px dashed #4c3c63;border-radius:5px;color:#d9cce6;font-size:14px;line-height:1.8}
+#cases .pt-card>footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px 14px;border-top:1px solid #3a2d4d}
+#cases .potato-case .pt-copy{background:linear-gradient(120deg,#e6c185,#c99a58);color:#20152b;font-size:13px;font-weight:700;border:0;padding:9px 16px;border-radius:6px;letter-spacing:.02em;cursor:pointer;box-shadow:none}
+#cases .potato-case .pt-copy:hover{filter:brightness(1.08)}
+#cases .potato-case .pt-copy.pt-ghost{background:transparent;border:1px solid #8a6fa6;color:#dcc8f0;font-weight:600}
+#cases .potato-case .pt-copy.pt-done{background:#2a7d5e;color:#eafff5;border-color:transparent}
+#cases .pt-state{font-size:12px;color:#9f8fb2;margin-left:4px}
+#cases .pt-heart{margin-top:12px;border:1px solid #6d5686;background:linear-gradient(150deg,#2a2039,#161020);border-radius:8px;padding:18px 20px}
+#cases .pt-heart h3{margin:0 0 6px;font-size:21px;color:#f4e5c4}
+#cases .pt-heart>p{margin:0 0 14px;font-size:13.5px;color:#bbaacb;line-height:1.7}
+#cases .pt-pyramid{display:grid;gap:7px}
+#cases .pt-layer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:14px;padding:11px 14px;border-radius:5px;color:#fff;position:relative;min-width:0}
+#cases .pt-layer b{font-size:15px;display:block}
+#cases .pt-layer small{font-size:11.5px;opacity:.88;display:block;margin-top:2px;color:#f4ecff}
+#cases .pt-layer p{margin:0;font-size:12.5px;color:#f3eaf9;line-height:1.55}
+#cases .pt-layer i{font-style:normal;position:absolute;right:10px;top:8px;font-size:11px;color:#2a1c10;background:#f6d79c;padding:2px 7px;border-radius:999px;font-weight:700}
+#cases .pt-motto{margin:14px 0 0;padding:12px 14px;border-left:3px solid #e2b877;background:#1c1528;border-radius:4px;font-size:14.5px;line-height:1.8;color:#f3e6d2}
+#cases .pt-src{margin:10px 0 0;font-size:11.5px;color:#9a8aac;line-height:1.6}
+@media(max-width:760px){
+ #cases .pt-cats{top:90px;padding:8px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+ #cases .pt-cats button{flex:0 0 auto}
+ #cases .pt-cats::-webkit-scrollbar{display:none}
+ #cases .pt-card>header{padding:12px 12px 8px;flex-wrap:wrap}
+ #cases .pt-tag{margin-left:0}
+ #cases .pt-en,#cases .pt-zh{padding:0 12px 10px}
+ #cases .pt-card>footer{padding:10px 12px 12px}
+ #cases .pt-no{font-size:22px}
+ #cases .pt-card h3{font-size:17px}
+ #cases .pt-en pre{font-size:12.5px;padding:10px 11px}
+ #cases .pt-zh p{font-size:13px;padding:10px 11px}
+ #cases .pt-heart{padding:14px}
+ #cases .pt-layer{grid-template-columns:1fr;gap:4px;width:100%!important;padding-bottom:16px}
+ #cases .pt-layer i{top:auto;bottom:6px;right:8px}
+}
+</style>
+<script id="potatoData">
+window.POTATO_CASE=window.POTATO={
+  id:'case-potato', title:'土豆姐 · Grok Bot 提示词',
+  lead:'土豆姐 <b>Lauren Tan（@poteto）</b>——前 Meta React Compiler 核心作者，现 SpaceX Grok Bot 团队工程师。她的提示词都不长，核心是先把目标说清、让 AI 采访你、用实证验收、删掉多余规则。下面 <b>21 条</b>英文均为可直接复制的原话，附中文对照；把 <b>Potato</b> 换成你的 Bot 名，<b>&lt;尖括号&gt;</b> 里换成自己的目标或流程。',
+  catName:{start:'01 入门四步',daily:'02 日常高频',proof:'03 实证验收',rules:'04 规则瘦身'},
+  cats:[{k:'all',n:'全部'},{k:'start',n:'01 入门四步'},{k:'daily',n:'02 日常高频'},{k:'proof',n:'03 实证验收'},{k:'rules',n:'04 规则瘦身'}],
+  items:[
+  {no:'01',cat:'start',t:'立目标，让它自己起名换头像',when:'新建 Bot 后的第一句话。没想好名字就先叫它 Potato，让它按目标自己起名、挑头像。',
+   en:`Hi Potato, I'm handing you <your goal> from now on.
+Based on this goal, give yourself a name and pick an avatar.`,
+   zh:'嗨，土豆，以后「<你的目标>」这件事就交给你了。根据这个目标，给自己起个名字，再挑一张头像吧。'},
+  {no:'02',cat:'start',t:'目标说不清，让它反过来采访你',when:'你自己也说不清想要什么时，让 Bot 追问，直到一起理出让你满意的目标。',
+   en:`Hi Potato, I'd like you to be responsible for a goal, but I'm not sure how to best describe it.
+Can you ask me some questions and interview me until we have a goal that I'm happy with?`,
+   zh:'嗨，土豆，我想让你负责一个目标，但我不太确定该怎么把它描述清楚。你能先问我一些问题、采访我一下，直到我们一起理出一个让我满意的目标吗？'},
+  {no:'03',cat:'start',t:'接管流程前：先复述，再追问优化',when:'把一整套工作流交给它之前。先让它复述确认、不急着执行；确认后，再让它对照目标挑更优做法。',
+   en:`Potato, this is how I usually do this goal myself: <process>
+I want you to think about how you can take this over completely from me.
+Before you begin, restate what you think my goal and process is in simple English so I can give you feedback and confirm it.
+I don't want you to start executing on this yet, let's focus on getting the process planned first.
+
+Review our process against my original goal, and if you see a way to make it better or more efficient, let me know.`,
+   zh:'土豆，这是我平时自己达成这个目标的做法：「<你的流程>」。我希望你想想怎么把它完全从我手里接管过去。开始之前，先用简单大白话复述你理解的目标和流程，方便我给你反馈并确认。现在先不要动手执行，我们先把手头的流程规划对齐。\n（确认之后追问）对照我最初的目标重新审视这套流程，如果你发现更好、更高效的做法，请直接告诉我。'},
+  {no:'04',cat:'start',t:'把隐性经验和求助边界全问出来',when:'很多判断你平时是下意识做的。关键一句：一次只问一个问题，别让它一口气甩十个问题。',
+   en:`Potato, help me figure out what I haven't told you about this process yet.
+Ask me questions about how I make decisions, where I get my information, how I check the work, and when you should ask me for help.
+Ask one question at a time, then walk me through a few examples so I can give you feedback before we automate this.`,
+   zh:'土豆，帮我找出关于这个流程还有哪些我没告诉你的事。围绕我怎么做决策、从哪儿获取信息、怎么验收工作，以及在什么情况下你应该转来找我求助，向我提问。每次只问一个问题，然后带我过几个具体例子，让我在正式自动化之前能给你反馈。'},
+  {no:'05',cat:'daily',t:'一句话对齐目标（她最常用）',when:'语音唠嗑 10 分钟把碎片想法倒给 AI 后，补这一句，看它复述得对不对；不对就马上纠正，省下大把返工。',
+   en:`restate in your own words what you think my goals are and what the problem i'm trying to solve is`,
+   zh:'用你自己的话复述一遍：你觉得我的目标是什么？我正在试图解决什么问题？'},
+  {no:'06',cat:'daily',t:'/bro 说人话，去专业黑话',when:'AI 甩出一堆术语和长篇大论时，让它用大白话重说一遍。',
+   en:`Restate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.`,
+   zh:'把你上一条消息重说一遍。别用专业黑话，把逻辑讲顺，说得更简单、更精炼，就像一个正常人在跟另一个人聊天那样。'},
+  {no:'07',cat:'daily',t:'/bro 同步进展（多项目切换）',when:'同时盯十几个项目，切回某个窗口时最常用：只要够拍板的背景。',
+   en:`/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call`,
+   zh:'/bro 用大白话把上次我发言之后的所有进展快速同步一遍；如果有需要我拍板的事项，只给我足够做决定的精简背景（执行摘要）。'},
+  {no:'08',cat:'daily',t:'词穷时，让 AI 先教你专业术语',when:'描述不出想要的效果时用。懂一个词少沟通十轮——比如游戏圈的「顿帧 hitstop」、前端的「乐观更新 optimistic UI」。',
+   en:`i lack the vocabulary to describe what i want
+
+learn new words. you can only ask for what you can imagine`,
+   zh:'我缺乏描述我想要的东西的词汇。\n学新词。你只能问出你想象得到的东西。'},
+  {no:'09',cat:'daily',t:'/reframe：教你 8–12 个术语，并重写你的需求',when:'词穷进阶版：从你的文件、代码和描述出发，按影响排序给术语，并指出相邻领域的同形解法。',
+   en:`Teach the operator the expert words for what they are building. Start from their own files, code and description, not a summary.
+If their description could name more than one problem, first list the two or three problems it could be, each with the one term that names it and the sign that would tell it apart from the others. Then teach the words for the most likely one and say why you picked it.
+1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each, give the word and its meaning in one plain sentence, the part of their description it names, one real project, paper or system that uses it that way, with a link, and what it lets them ask an agent for.
+2. Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.
+3. Name what they didn't mention but should care about.
+4. Rewrite their description with the new words.
+Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.`,
+   zh:'从用户自己的原始文件、代码和描述出发（不是摘要），教他这件事在行业里的专业词汇。\n如果他的描述可能对应不止一个问题，先列出两到三种可能，每种给出一个术语和一个能区分它的判别信号；然后针对最可能的那一种教他词汇，并说明你为什么选它。\n1. 给出 8 到 12 个术语，按「对最终成果的影响程度」排序。每个术语给出：用一句大白话讲清含义、它对应描述里的哪一部分、一个用它来指同一件事的真实项目/论文/系统（附链接）、学会后他能向 Agent 提什么要求。\n2. 挑 2 到 3 个相邻领域，它们用别的名字解决过同形态的问题；说明什么能迁移、类比在哪里断裂、哪些术语会重新出现。\n3. 指出他没提到但应该关心的事。\n4. 用这些新词汇重写他的需求描述。\n每一条链接都打开确认它确实是那样用这个词的；无法确认的引用一律删掉。不要灌水。'},
+  {no:'10',cat:'daily',t:'/sharpen：把任务做「深」，不把范围摊「大」',when:'想磨出让人记住的作品时：聚焦一个核心模块往深处打磨，而不是摊大范围。',
+   en:`I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
+1. Say what a top professional in this field would do here that I'm not asking for.
+2. Name the rawest material they would start from instead of what has already been digested for me.
+3. Name the specific methods and tools they would use.
+4. Say what, other than you or me, would show the result is right.
+Then rewrite my prompt to ask for exactly that. Have the rewritten prompt ask the agent to prototype any choice an experiment can settle and recommend an option based on what it observed. Leave product or preference choices that no experiment can settle for me to make.`,
+   zh:'我要的是这个任务的更深版本，而不是更大版本。重写之前，先回答四件事：\n1. 这个领域的顶级专家在这里会做什么、而我没要求他做的事。\n2. 他们会从什么最原始的材料入手，而不是别人已经替我消化好的东西。\n3. 他们会用哪些具体方法和工具。\n4. 除了你我之外，什么客观证据能证明结果是正确的。\n然后按上面这些重写我的提示词，要求 Agent 对任何能靠实验拍板的分歧直接做原型验证，并根据观察结果推荐方案；把实验无法决定的产品或偏好选择留给我来定。'},
+  {no:'11',cat:'daily',t:'敢提「痴人说梦」级的要求',when:'提 80 分只交 70 分；敢提 120 分的高标准，反而逼出 99 分的好方案。',
+   en:`your prompts should feel a little delusional
+
+make this 100x faster
+delete half the codebase without breaking anything
+turn every bug we've ever fixed into a property test
+find all implicit invariants, formally prove them or find counterexamples`,
+   zh:'你的提示词，应该带点「痴人说梦」的感觉。\n让这快 100 倍 ／ 在不破坏任何现有功能的前提下删掉一半代码库 ／ 把历史上修过的每一个 Bug 都转化成属性测试 ／ 找出所有隐含不变量，用形式化方法证明它们，或者直接找出反例。'},
+  {no:'12',cat:'proof',t:'在提示词里撒一点「实证」',when:'别听口头「搞定了」。在写代码、做调研或性能优化的提示词末尾顺手补一句。',
+   en:`be empirical
+
+prove empirically`,
+   zh:'讲实证，拿事实说话。\n用实际运行证据证明给我看。'},
+  {no:'13',cat:'proof',t:'功能开发：强制录屏截图作证',when:'改完必须给我看视频和截图。没有 /poteto-mode、/control-app 就换成 Playwright、Chrome DevTools 或你自己的验证脚本。',
+   en:`/poteto-mode build <description of feature, any useful context>.
+use /control-app to verify your changes and show me a video and screenshots as proof`,
+   zh:'/poteto-mode 实现「<功能描述 + 任何有用的上下文>」。用 /control-app 验证你的改动，并把真实操作视频和截图作为验收证据交给我。'},
+  {no:'14',cat:'proof',t:'性能优化：先测基线，再实证对比',when:'先抓现状性能追踪（Trace）找机会 → 定向修复 → 多实例确认收益。',
+   en:`spawn a cloud agent to use /poteto-mode to improve the initial loading time of our app.
+first use /control-app to take a trace of the status quo, and identify opportunities for improvement.
+then do a targeted fix and use /control-app + a /swarm to confirm the win`,
+   zh:'起一个云端 Agent，用 /poteto-mode 优化我们 App 的首屏加载时间。先用 /control-app 抓一份现状性能追踪（Trace），找出优化机会；再做定向修复，并用 /control-app + /swarm 用多个实例确认收益。'},
+  {no:'15',cat:'proof',t:'别盲信第一版：先做多原型对比',when:'用代码代替纸上谈兵：并行做几个方案，跑起来录屏让我挑。',
+   en:`/poteto-mode prototype a few options for <feature request>.
+use /control-app and take videos/screenshots for me to review and choose from`,
+   zh:'/poteto-mode 针对「<功能需求>」并行做出几个不同方案的雏形，用 /control-app 跑起来录屏/截图，交给我直接对比挑选。'},
+  {no:'16',cat:'proof',t:'状态机可视化 + 形式化查深 Bug',when:'子系统多、状态复杂时，先建模再画图，方便一眼审查。',
+   en:`use /create-formal-verification-skill to model these state machines, one skill per subsystem.
+and use /statechart to visualize my most important user flows`,
+   zh:'用 /create-formal-verification-skill 为这些状态机建模（每个子系统一个 skill），并用 /statechart 把我最重要的用户流程画成状态图，方便一眼审查。'},
+  {no:'17',cat:'rules',t:'从零开始，先观察翻车模式',when:'别一上来就堆插件、skills 和 AGENTS.md；先裸跑，看它在哪儿反复翻车。',
+   en:`start with nothing. don't download any plugins or skills. no AGENTS.md either. just prompt and observe the failure modes.`,
+   zh:'从零开始。别下载任何插件或 skill，也别写 AGENTS.md。直接提需求，观察它在哪些地方反复翻车。'},
+  {no:'18',cat:'rules',t:'三个核心判断（她的原话）',when:'为什么规则文档越写越长反而拖累表现——写规则前先看这三句。',
+   en:`increasingly feel like most if not all of the unstructured text you have in your codebase is a liability
+if you're being disciplined about it you should run evals. you may be surprised to see that it can hurt model performance
+much better to make it obvious in code so no text is needed`,
+   zh:'越来越觉得：代码库里绝大多数（甚至全部）写给 AI 看的非结构化纯文字，其实是负资产。\n如果你足够严谨，应该跑一遍评测；你会惊讶地发现这些文字反而会拖累模型表现。\n更好的做法是直接把规则写进代码结构里，做到压根不需要任何文字说明。'},
+  {no:'19',cat:'rules',t:'「规则大扫除」提示词（盲测消融评估）',when:'5.3 万收藏。把文字规则换成可执行检查，再用 A/B/C 盲测证明哪些文字真配占上下文窗口。社区实测 Token 省约 43%、提速约 30%。',
+   en:`Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.
+1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:
+- Restates what the code already enforces (delete)
+- Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)
+- Irreducible judgment call (candidate to keep, only if concise)
+2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.
+3. Run a blinded ablation eval before keeping any remaining instructions/skills:
+- Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.
+- Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).
+- Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:
+  A: full current instructions/skills | B: domain-only instructions | C: minimal root instructions only (0 skills/extra docs)
+- Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).
+- Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.
+4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.`,
+   zh:'审计本仓库中所有写给 Agent 看的非结构化文字（AGENTS.md、skills、cursor rules、架构/规范 Markdown 文档），尽可能替换成可执行代码、类型、Lint 和测试；然后用实证证明哪些文字真正配占上下文窗口。\n1. 盘点与分类：列出所有文档、规则和 skill 文件及其字节数，把每一条断言归为三类——只是复述代码已强制的（删除）／可机械强制的（改写成 Linter、编译器检查、类型化 API 或测试后删原文）／不可还原的判断类（候选保留，且只在足够精炼时保留）。\n2. 清理与强制：先把可强制的规则搬进 CI/Lint/测试，删掉失效文字，把根指令压缩到只剩自动检查拦不住的部分。\n3. 保留任何指令/skill 之前，先跑盲测消融评估：挑 1–2 个有客观评分标准和压力测试的真实任务；跑之前预注册一条裁剪规则（例如：除非较大文字集的中位数比小集高出至少 2 分，否则删掉较大集）；每种条件在干净 commit 上各跑 3 次独立重复，commit 之间只有被测文字不同（A 当前完整指令/skill ｜ B 仅领域指令 ｜ C 最小根指令：0 skill、无额外文档）；审计对话记录有无泄漏（核对哪些文件是真正被打开过的）；只评盲化后的 diff 和构建产物（去掉分支名、SHA、备注），用独立裁判模型 + 自动化探测测试打分。\n4. 出报告：给出记分卡——哪些文档/skill 从未被打开、哪里文字帮了忙、哪里帮了倒忙；凡未通过预注册裁剪规则的一律删除。反复出现的错误模式转成测试或 Lint，而不是新增文字。'},
+  {no:'20',cat:'rules',t:'从历史提交里挖坑，重构代码库',when:'让仓库架构对 Agent 更友好：翻历史提交找最常见的坑，先给高层计划，自证后再执行。',
+   en:`/poteto-mode create a new Project agent to refactor and rearchitect my repo so that our architecture is more agent friendly.
+it should use both the /correct and /architect skill to look through past commits and find the most common pitfalls that agents fall into, whether its with code quality, performance, or bugs.
+if relevant you can also use the /recall skill to find past conversations for context.
+it should make a high level plan for me to review.
+it should also answer its own open questions by prototyping rather than defer to me.
+come back to me with a plan backed by real data.
+once i approve the plan, use either the stack or full autopilot playbook (ask me which i want) to execute`,
+   zh:'/poteto-mode 新建一个 Project agent，重构并重设计我的仓库架构，让架构对 Agent 更友好。它要同时使用 /correct 和 /architect 技能翻查历史提交，找出 Agent 最常掉进去的坑（不管是代码质量、性能还是 Bug 方面）；如果相关，也可以用 /recall 技能找过往对话作为上下文。它要先给我一份高层计划供我审阅；开放式问题应该自己先用原型实测来回答，而不是推给我。带着有真实数据支撑的方案回来给我拍板；经我批准后，再用 stack 或 full autopilot 打法定稿执行（问我选哪种）。'},
+  {no:'21',cat:'rules',t:'清理废话注释与临时补丁',when:'找出可删的无用注释，分清哪些「临时绕过」该重构根治、哪些可以直接删。',
+   en:`create a project agent that uses /poteto-mode to spawn a /swarm to use /no-comments and identify useless code comments we can prune in my repo.
+come back with a high level plan of which of these workarounds would be best solved by refactoring and which we can straight up delete`,
+   zh:'新建一个 Project agent，用 /poteto-mode 起一个 /swarm，调用 /no-comments 找出仓库里可以删掉的无用代码注释；带一份高层方案回来：哪些「临时绕过」最适合通过重构根治，哪些可以直接删掉。'}
+  ],
+  layers:[
+   ['100%','linear-gradient(90deg,#2f5e7e,#3f86ad)','1 · 代码架构 Codebase','清晰的 API 设计、模块边界、主动重构——从底层让 AI 压根写不出烂代码','ROI 最高'],
+   ['88%','linear-gradient(90deg,#356b62,#4a9a86)','2 · 静态自动检查 Static Analysis','类型系统、Lint 规范、单元测试、CI——把踩过的坑写成检查，一出错自动打回',''],
+   ['76%','linear-gradient(90deg,#7a5a3a,#b9884d)','3 · 实证验收 Verification','运行实测、录屏对比、形式化验证——让 AI 自己跑起来、拿证据交差',''],
+   ['64%','linear-gradient(90deg,#6a4a86,#9670bd)','4 · 纯文字规则 Prose','AGENTS.md、Skills、Rules——软约束，越短越好，只留自动检查拦不住的',''],
+   ['52%','linear-gradient(90deg,#4c4060,#6a5c85)','5 · 人工 Review','人肉看代码——兜底用，别当主力','ROI 最低']
+  ],
+  motto:'先把目标说清（让 AI 复述、反问、采访你），再把验收标准立死（实证、跑出来给我看），最后大胆删掉多余的规则文档，放手让 AI 干。',
+  src:'素材来源：土豆姐 Lauren Tan（X @poteto）分享，开源 cursor/plugins → pstack；中文整理参考新浪财经、人人都是产品经理（程序员鱼皮）。仅作方法学习。'
+};
+</script>
+<script>/* Method provenance (not displayed in UI): https://www.panewslab.com/zh/articles/01a1a443-16bb-711d-a347-c3f480a813a9 ; https://eden.so/blog/how-to-create-a-content-strategy/ ; paraphrased 28 questions, workflow adapted to local implementation. */
 (()=>{'use strict';
 const D={"works":[{"id":"region","name":"区域决策模拟器","tag":"区域经济 · 16个沙盘","links":[["博罗","https://zhanglingshare.github.io/boluo-simulator/"],["惠城","https://zhanglingshare.github.io/huicheng-simulator/"],["仲恺","https://zhanglingshare.github.io/zhongkai-simulator/"]],"layers":[["问题","规划目标是否可行","目标不是预测；把政策目标转成可压测的问题。"],["模型","变量与情景","以新投产、主导扩能等驱动构造情景；参数需校准。"],["表达","关系与传导","把变量变化、区间和敏感性转化为可操作图形。"],["互动","决策者试验","用户修改情景，观察条件改变后的结果。"],["局限","外部检验","预测准确性、采纳情况和实际经济效果尚未核实。"]],"method":"情景压测","idea":"目标不是预测，模拟器是条件试验场","reuse":"企业经营与教育决策","forms":["区域报告","机制视频","交互课件","决策服务"]},{"id":"math","name":"林老师数学教室","tag":"未来教育 · 16节动画","links":[["数学教室","https://zhanglingshare.github.io/grade7-math-visualized/"]],"layers":[["问题","孩子看不懂抽象题意","从生活例子和图形建立题目中的量。"],["模型","数量关系","图形变化与等式、公式同步；变量语义保持一致。"],["表达","逐步动态讲解","题意→图形→数量关系→公式演变。"],["互动","停顿与反馈","关键处暂停，允许选择、打断和继续。"],["局限","真实学习效果","不能以动画漂亮代替学会；需要错题与迁移测试。"]],"method":"动态关系讲解","idea":"理解不是记住公式，而是看见关系","reuse":"经济机制解释与企业培训","forms":["教学动画","家长指南","微课","交互讲解器"]},{"id":"factory","name":"宇泰小宇","tag":"企业提效 · 概念演示","links":[["概念演示","https://yutai-device-observatory.blithemango33.chatgpt.site/"]],"layers":[["问题","复杂设备难理解","数字人承担解释和导航，不代替设备裁决。"],["模型","内外网边界","真实数据及控制指令留内网；外部AI用于研发辅助。"],["表达","状态与协作可视化","展示设备状态、角色任务交接与异常。"],["互动","确认授权与回读","请求→确认→权限→PLC裁决→回读与审计。"],["局限","实施条件","当前概念演示不等于正式上线；真实控制与收益待验证。"]],"method":"受控人机协作","idea":"企业AI价值来自进入业务而非聊天窗口","reuse":"其他企业的流程解释","forms":["演示原型","实施方案","培训课件","企业咨询"]},{"id":"media","name":"视频与文章","tag":"科学决策 · 331视频/281文章","links":[["YouTube频道","https://www.youtube.com/@AIStrat"]],"layers":[["问题","复杂观点难以进入大众","从真实问题切入，不先堆术语。"],["模型","独特视角","候选方向：因果、反事实、跨领域解释。"],["表达","叙事与镜头","需从原片和文稿逐一提炼个人表达规律。"],["互动","受众反馈","点赞、评论、留存及反馈必须来自平台记录。"],["局限","内容档案未齐","尚无完整原文及排名，不能断言哪条最成功。"]],"method":"跨媒介表达","idea":"让复杂世界被普通人理解","reuse":"模拟器与课程的内容再利用","forms":["深度口播","公众号文章","短视频","互动网页"]},{"id":"studio","name":"凌哥工作台","tag":"个人创造 · 636条记录","links":[["能力画像","#home"],["创造观测","#observe"]],"layers":[["问题","知识与作品散落","减少重复交代，把个人积累变成持续可用资产。"],["模型","共享个人资产","用同一作品、观点、方法ID关联各页面。"],["表达","多形态可视化","能力树、时间疆域、作品地图分别表达不同关系。"],["互动","从观察到再创造","挑选作品、拆解、抽取、融合、调用。"],["局限","自动化与日常验证","当前本地运行；采集、实际使用频率和商业价值未验证。"]],"method":"个人资产复用","idea":"AI时代的积累应该能被下一次创造调用","reuse":"通用个人创造系统","forms":["个人工作台","方法手册","可视化模板","通用产品候选"]}],"brand":[["帮助对象",[["你最愿意帮助哪一个具体的人？","具体对象：面对产业、经营或复杂选择，需要可核对判断依据的地方实践者、经营者与普通知识受众；家长/学生是已验证切入口，不是唯一对象。","候选"],["对方最难熬的一天是什么情形？","面对产业/经营问题，只有结论没有可核对依据；家长辅导数学时，孩子看不懂题意。","候选"],["对方会怎样向朋友抱怨？记录原话。","","待补充"],["对方试过什么但没有解决问题？","已知曾尝试低难度练习和旧版讲解；孩子反馈有的题过于简单，有的页面看不懂。","已有记录"]]],["个人故事",[["哪些自身经历与目标人群的处境相似？","长期教学、技术开发与基层实践；亲自辅导孩子数学。","已有记录"],["转折发生在什么时刻？","AI使交互产品开发成为个人可持续尝试的方向；确切转折时点待确认。","候选"],["做成、试过、失败、领悟的事情有哪些？","区域模拟器、数学教室、宇泰概念演示、工作台；多次返工纠正UI和教学流程。","已有记录"],["可以展示的自身或他人成果是什么？","现有交互项目与课件、公开渠道作品；效果数据与他人收益需另行核实。","已有记录"]]],["认知来源",[["有哪些持续阅读或观看的人物与具体作品？","小Lin说的财经表达；FIFA、NBA 2K的界面与交互。具体书单、视频单待整理。","已有记录"],["反复回想的观念是什么，为什么？","把复杂机制转化为普通人可理解、可操作的表达；跨领域复用。","候选"],["谁改变了你的思考方式，即使如今并不完全同意？","","待补充"]]],["内容支柱与视角",[["哪些话题能够长期谈论？","区域经济、未来教育、企业AI、科学决策；历史、人文与社会观察。","已有记录"],["其中最重要的两三项是什么？","目前明确四个方向；最重要的两三项仍需由凌哥排序。","待补充"],["各方向的视角有什么不同？","以跨学科建模、因果机制、交互可视化和AI协作为共同切入。","已有记录"],["他人最常请教你什么？","","待补充"],["你反复解释的是什么？","复杂系统如何建模、如何将复杂关系讲清、如何让AI进入业务。","候选"]]],["使命与信念",[["一句话，你希望帮助别人达成什么？","理解复杂世界，创造更多可能。","已有记录"],["哪些信念与同行常见看法不同？","人的潜力不由今天的能力定义；AI改变一个人能够做什么。","已有记录"],["哪些常见建议值得质疑？","仅靠增加AI工具数量、重复开发或者堆叠功能，未必能增加真实价值。","候选"]]],["反对的观念",[["什么生活方式或习惯正在伤害目标人群？","重复劳动、被动接受结论、以刷题替代理解，是待检验的观察。","候选"],["你希望帮助他们摆脱怎样的处境？","不懂复杂问题却只能接受别人的结论，或拥有积累却无法调用。","候选"],["希望消除哪个迷思或习惯，而不是针对个人？","认为技术门槛永久决定个人能够创造什么。","候选"]]],["为什么是现在",[["最近出现了什么被多数人低估的变化？","AI使个人能够以更低技术门槛组织知识并制作交互产品；现实边界仍需验证。","候选"]]],["未来去向",[["关注你五年后，对方的日常会怎样？","候选愿景：主动理解复杂问题，使用个人创造系统持续积累和实践。","候选"],["他们会怎样自豪地介绍自己？","","待补充"],["你在他们的旅程中扮演什么角色？","候选：记录实践、提供方法、展示可验证作品的引路人。","候选"]]],["规则与用语",[["理想受众每天相信并实践哪些规则？列5–12条。","独立判断；挑战假设；从真实问题出发；让复杂关系可视；复用已有积累；保留现实检验；不把热爱等同于收入；持续修正。","候选"],["哪些自创概念已经命名？解释含义。","压测而非预测：观察条件变化的结果；一屏一核心：每页聚焦一件事；灵感实验场：优先重新发现已有作品。","已有记录"]]]],"pillars":[["区域经济",[["产业增长","新投产为什么可能比口号更重要","存量企业扩能的真实约束","产业集群如何产生协同","生产性服务如何支撑制造业","用情景区间表达增长不确定性"],["县域发展","县域目标与可达路径的区别","不同县区为什么不能套同一模型","交通连接不等于产业转移","人口与就业如何形成反馈","从区域比较发现发展约束"],["城乡与农业","季节性劳动力如何限制农业","回款周期如何影响茶产业","乡村产业如何形成可持续收益","公共服务如何影响乡村吸引力","在地经验如何进入决策模型"],["区域协同","融深融湾的真实传导机制","供应链连接与行政边界","通勤改善如何改变区位","创新资源如何从城市向县域扩散","合作关系不等于实际协同"],["规划与政策","规划目标为什么需要压力测试","先找关键变量而不是堆指标","反事实怎样帮助政策比较","不同情景的机会成本","数据不足时如何诚实表达判断"]]],["未来教育",[["数学理解","让学生先看见数量关系","动点问题为什么需要动态画面","公式演变如何衔接题意","负号与符号理解的常见错误","怎样检验学生真正学会"],["家庭辅导","家长说得多不等于孩子学得多","为什么需要让孩子自己反馈","从乒乓球兴趣进入数学","错题如何变成学习路径","如何平衡难度与成就感"],["交互教学","一屏一任务如何降低认知负担","图形何时应该出现","停顿如何支持思考","语音与动画如何保持同步","高手解法何时才有价值"],["教师创造","教师能否用AI制作交互课件","从教案提炼可复用教学方法","PPT与HTML各适合什么","如何验证AI生成的数学动画","课堂作品怎样持续更新"],["学习与成长","错误反馈为何比刷题数量重要","理解与熟练的区别","兴趣如何成为学习入口","从具体情景过渡到抽象模型","迁移任务怎样检验理解"]]],["企业提效",[["AI进入业务","企业AI为什么不能停留在聊天","从设备数据到可验证行动","内网AI与外部研发如何分工","低风险试验如何逐步扩展","何时不应该引入AI"],["数字人交互","数字人应该解释而非替代裁决","哪些简单动作适合语音","主动提醒和打扰的边界","授权回读为何不可省略","从客服入口到业务导航"],["数据可视化","老板真正需要看到哪些状态","把数据异常变成可解释事件","可视化协作而不是展示模型参数","如何表达设备能耗变化","看板与真实行动之间的距离"],["组织协作","不同AI如何分工交接","如何避免多AI重复劳动","审计如何发现忽略的事情","模型调用成本如何与价值对照","人应保留哪些决策权"],["技术转化","概念演示如何迈向现场验证","如何从一个案例提取通用机制","低成本试点的边界","如何避免把技术复杂度当价值","企业服务为什么需要可交付结果"]]],["科学决策",[["系统建模","因果关系与相关性的区别","复杂模型为什么不一定准确","关键变量选择如何影响结论","不确定性如何进入决策","如何通过反事实挑战判断"],["个人创造","为什么作品不该成为孤岛","个人经验如何形成可复用方法","内容地图怎样连接多种作品","AI协作如何改变个人能力边界","工作台为何不只是知识库"],["认知修正","为什么要记录被推翻的判断","外部案例怎样成为可迁移方法","怎样发现被忽略的假设","不同领域的知识如何碰撞","什么时候应该停止继续开发"],["公众表达","怎样让复杂机制被普通人理解","一个观点如何变成视频和模拟器","叙事与模型的相互校验","传播表现不等于观点正确","如何区分关注与真实需求"],["价值与实践","热爱与收入为什么应分别衡量","为什么已有作品需要再次利用","从潜在价值到现实反馈","服务能否从真实痛点出发","怎样验证一个产品有人愿意使用"]]]],"needs":[["家长与学生","孩子理解抽象数学关系","grade7-math-visualized 16节动画、3星；旧版反馈：看不懂、部分题太简单","math","确认是否能独立解新题"],["地方产业实践者","判断增长路径、关键约束与情景","16个公开区域沙盘；博罗/惠城/仲恺等入口；真实决策使用反馈未采集","region","访谈真实决策使用场景"],["企业经营者","理解设备状态并减少重复操作","宇泰概念演示11个版本；合成数据，尚无生产收益","factory","明确一个可量化试点"],["普通知识受众","理解复杂社会与技术问题","抖音142、视频号82、YouTube107、公众号281；评论与留存未逐条分析","media","从真实评论提取原话"],["跨界创造者","将散落知识、方法、作品连接起来","24个公开仓库、636个可核对资产；重复交代问题来自本人陈述","studio","记录自己是否减少重复劳动"]],"knowledge":[["系统建模","情景压测","region","目标与条件分离"],["概率与统计","区间及敏感性","region","不确定性可视化"],["教学认知","动态关系讲解","math","图形与公式同步"],["软件工程","一屏一核心","math","减少无关操作"],["设备治理","受控人机协作","factory","确认、授权、裁决、回读"],["大众表达","跨媒介表达","media","复杂机制通俗解释"],["个人知识管理","个人资产复用","studio","记录、连接、抽取、调用"],["社会观察","从需求出发","region","真实处境与政策作用"],["界面设计","对象展示与切换","studio","视觉焦点而非装饰"]],"roles":[["品牌策略","九组模板与个人定位","检查任务是否符合个人方向","11"],["内容策略","内容档案、表现规律与选题地图","连接真实反馈和独特视角","08"],["创作与运营","草稿、改写、安排、发布反馈","保留本人最终判断","14"],["开发协作","交互原型、组件与技术实现","不把演示当正式运行","12"],["审计员","遗漏、偏离、资产浪费、价值差距","指出未验证环节，不替人决定","17"]],"products":[["区域决策模拟器","region","16个公开仓库 / 交互原型","地方产业分析与情景试验","实际采纳、数据校准、服务边界"],["林老师数学教室","math","16节动画 / 3星","初一数学理解与互动辅导","学习迁移与家长反馈"],["企业AI概念演示","factory","11个版本 / 合成数据","设备业务可视化与人机协作","内网实测、授权、收益"],["深度内容与课件","media","331视频 / 281文章","复杂问题通俗表达","逐条内容档案及受众反馈"],["个人创造工作台","studio","24仓库 / 636条记录","连接个人知识、经验与作品","连续真实使用、采集和隐私治理"]]},N=[['portal','门户'],['home','个人能力画像'],['report','价值势能'],['explore','探索空间'],['observe','众生所困'],['decompose','社会计算实验室'],['fusion','双游戏制作台'],['knowledge','知识与认知地图'],['content','内容地图'],['ecology','作品生态地图'],['audience','战略决策风洞'],['templates','模板与方法库'],['tools','组件与工具库'],['team','AI协作世界'],['create','创造工场'],['attention','传播与注意力'],['products','产品与服务世界'],['value','商业与价值兑现'],['cases','案例库'],['settings','系统设置']];
 const E=id=>document.getElementById(id),Q=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),pad=n=>String(n).padStart(2,'0'),G='#edcf94',P='#bba0ec',M='#9d8caf',W='#eee5f7',V='#5e487b',DEMO=new URLSearchParams(location.search).get('mode')!=='real',key=DEMO?'ling.v36.demo.assets':'ling.v36.real.assets';
@@ -490,20 +688,63 @@ function point42(i){let c=chapters40[i],q=c.group==null?null:C38.questions[c.gro
 function deepView39(){let k=group42(chapter39),g=groups42[k];return `<div class="c40-title"><div><small>案例 001 / 六大专题</small><h3>${g[0]}</h3><p>${g[2]}</p></div><div class="c40-count"><strong>${pad(k+1)}</strong><span>/ 6</span></div></div><nav class="c42-nav" aria-label="六大专题">${groups42.map((x,j)=>caButton(pad(j+1)+' '+x[0],'chapter39',x[1][0],j===k)).join('')}</nav><div class="c42-jumps">${g[1].map(i=>`<button type="button" data-point42="${i}">${esc(chapters40[i].t)}</button>`).join('')}</div><article class="c40-paper">${g[1].map(point42).join('')}<div class="c40-chapterfoot"><button data-case="chapter39" data-cv="${groups42[Math.max(0,k-1)][1][0]}" ${k===0?'disabled':''}>‹ 上一专题</button><span>${k+1} / 6</span><button data-case="chapter39" data-cv="${groups42[Math.min(5,k+1)][1][0]}" ${k===5?'disabled':''}>下一专题 ›</button></div><p class="c40-source">依据用户提供的 PANews 编译全文分析。概念图与模拟数据不是实际结果；引用市场数字尚未独立核实。</p></article>`}
 function extraView39(c){let a=c.analysis||{};let filled=analysisFields39.filter(([k])=>typeof a[k]==='string'&&a[k].trim()).length;return `<div class="c38-chapter"><span>深度分析档案 / ${filled} / ${analysisFields39.length} 项已填写</span><h3>${esc(c.title)}</h3><p>${filled===10?'结构已完整填写；内容仍需事实复核及本人判断。':'原始素材不等于分析完成。需逐项撰写具体分析，不以自动生成的泛泛摘要代替。'}</p></div><details class="c39-source"><summary>原始素材与来源</summary><div class="c38-reading"><p>${esc(c.source||'未补来源')}</p><pre>${esc(c.raw)}</pre></div></details><form id="caseAnalysis39" class="c39-edit"><div class="c41-focus"><div class="c41-kicker">拆解亮点</div><label><span>最重要的机制发现</span><textarea name="highlight" placeholder="写出本案最值得记住的发现，不是复述标题">${esc(c.highlight||'')}</textarea></label><label><span>对凌哥的启发</span><textarea name="application" placeholder="可以迁移的具体方法与条件">${esc(c.application||'')}</textarea></label></div>${analysisFields39.map(([k,l],i)=>`<details class="c41-detail"><summary><span><b>${pad(i+1)} / ${esc(l)}</b><small>${a[k]?'已填写 · 展开阅读或修改':'待拆解 · 展开填写'}</small></span></summary><div class="c41-detailbody"><label><textarea name="${k}" placeholder="填写针对本案例的具体分析">${esc(a[k]||'')}</textarea></label></div></details>`).join('')}<button type="submit">保存深度分析</button></form>`;}
 
+let potatoCat={k:'all'};
+function ptFallback(t){try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}}
+function mountPotato(el){
+ const art=el.querySelector('.potato-case');if(!art)return;
+ art.addEventListener('click',function(e){
+  const b=e.target.closest('[data-pcopy]');if(!b)return;
+  const it=POTATO.items[Number(b.dataset.i)];if(!it)return;
+  const both=b.dataset.pcopy==='both';
+  const txt=both?(it.en+'\n\n【中文对照】\n'+it.zh):it.en;
+  const card=b.closest('.pt-card'),st=card?card.querySelector('.pt-state'):null;
+  const done=function(ok){
+   if(!ok){if(st)st.textContent='复制失败，请手动选中文本复制';return}
+   const old=b.dataset.label||b.textContent;b.dataset.label=old;b.textContent='已复制 ✓';b.classList.add('pt-done');
+   if(st)st.textContent=(both?'已复制中英对照':'已复制英文原文')+'，直接粘贴即可';
+   clearTimeout(b._pt);b._pt=setTimeout(function(){b.textContent=old;b.classList.remove('pt-done')},1800);
+  };
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){done(true)}).catch(function(){done(ptFallback(txt))})}
+  else done(ptFallback(txt));
+ });
+}
+function potatoPanel(){
+ const D=POTATO,cur=potatoCat.k;
+ const cats=D.cats.map(function(c){return '<button type="button" class="'+(cur===c.k?'pt-on':'')+'" data-case="pcat" data-cv="'+c.k+'">'+esc(c.n)+(c.k==='all'?' <em>'+D.items.length+'</em>':'')+'</button>'}).join('');
+ const list=D.items.map(function(x,i){
+  if(cur!=='all'&&x.cat!==cur)return '';
+  return '<article class="pt-card" id="ptc-'+i+'">'
+   +'<header><span class="pt-no">'+esc(x.no)+'</span><div><h3>'+esc(x.t)+'</h3><p>'+esc(x.when)+'</p></div><span class="pt-tag">'+esc(D.catName[x.cat])+'</span></header>'
+   +'<div class="pt-en"><small>EN · 英文原文（点按钮直接复制）</small><pre>'+esc(x.en)+'</pre></div>'
+   +'<div class="pt-zh"><small>中 · 对照</small><p>'+esc(x.zh).replace(/\n/g,'<br>')+'</p></div>'
+   +'<footer><button type="button" class="pt-copy" data-pcopy="en" data-i="'+i+'">复制英文原文</button><button type="button" class="pt-copy pt-ghost" data-pcopy="both" data-i="'+i+'">复制中英对照</button><span class="pt-state" role="status" aria-live="polite"></span></footer>'
+   +'</article>';
+ }).join('');
+ const pyr=D.layers.map(function(l){return '<div class="pt-layer" style="width:'+l[0]+';background:'+l[1]+'"><div><b>'+esc(l[2])+'</b><small>'+esc(l[3])+'</small></div>'+(l[4]?'<i>'+esc(l[4])+'</i>':'')+'</div>'}).join('');
+ return '<article class="potato-case" aria-label="土豆姐 Grok Bot 提示词库">'
+  +'<div class="yt-heading"><div><small>18 案例库　/　提示词工具 · 一键复制</small><h2>'+esc(D.title)+'</h2></div></div>'
+  +'<div class="pt-body">'
+  +'<p class="pt-lead">'+D.lead+'</p>'
+  +'<div class="pt-stats"><span><b>'+D.items.length+'</b>条可复制提示词</span><span><b>4</b>大类</span><span><b>EN + 中</b>原文对照</span><span><b>0</b>外部依赖 · 离线可用</span></div>'
+  +'<nav class="pt-cats" aria-label="提示词分类">'+cats+'</nav>'
+  +'<div class="pt-list">'+list+'</div>'
+  +'<section class="pt-heart"><h3>心法 · 纠错「倒金字塔」</h3><p>AI 反复犯同一个错时，优先往上面几层加硬约束，别动不动就往规则文档里堆字（投入产出比从高到低）：</p><div class="pt-pyramid">'+pyr+'</div><p class="pt-motto">'+esc(D.motto)+'</p><p class="pt-src">'+esc(D.src)+'</p></section>'
+  +'</div></article>';
+}
 function render18(){
-const park=caseActive===parkCase.id;
+const park=caseActive===parkCase.id,potato=caseActive===POTATO_CASE.id;
 const existingRepo=E('tplRepo18');
 E('ytFilm')?.pause();
 E('cases').classList.toggle('yt-selected',park);
-let el=E('cases'),active=park?parkCase:caseActive===C38.id?C38:caseExtra.find(c=>c.id===caseActive)||C38;let first=active.id===C38.id;let saved=C38.assets.filter((a,i)=>S.assets.some(x=>x.id===C38.id+'-'+i)).length;
-let tabs=['机制速览','模板与地图','适用边界','方法资产','六大专题','拆解亮点'];let content='';if(park){content=parkPanel()}else if(!first){content=extraView39(active)}else if(caseTab===5){content=overviewView41()}else if(caseTab===4){content=deepView39()}else if(caseTab===0){let s=C38.steps[caseStep];content=`<div class="c38-chapter"><span>机制解剖 / ${pad(caseStep+1)} / 06</span><h3>${esc(s.title)}</h3><p>${esc(s.mechanism)}</p></div><div class="c38-film">${C38.steps.map((x,i)=>`<button data-case="step" data-cv="${i}" class="${i===caseStep?'case-on':''}"><em>${pad(i+1)}</em><strong>${esc(x.title)}</strong><small>${esc(x.sub)}</small></button>`).join('')}</div><div class="c38-conveyor"><div><small>输入</small><b>${esc(s.in)}</b></div><div class="c38-mach"><i></i><i></i><i></i><small>${esc(s.role)}</small><strong>${esc(s.title)}</strong></div><div><small>输出</small><b>${esc(s.out)}</b></div></div><div class="c38-roles"><div><b>品牌策略师</b><span>定位、信任、方向</span></div><div><b>内容策略师</b><span>研究、选题、结构</span></div><div><b>写手／运营</b><span>起草、规划、发布</span></div><div><b>人 · 创意总监</b><span>最终判断与独特表达</span></div></div><div class="c38-transfer"><small>对凌哥的迁移建议（非原文）</small><p>${esc(s.ling)}</p><a href="#${N[s.page][0]}">查看对应页面 ›</a></div><div class="c38-controls">${caButton('上一步','step',Math.max(0,caseStep-1))}${caButton('下一步','step',Math.min(5,caseStep+1))}</div>`}else if(caseTab===1){let g=C38.questions[caseGroup];content=`<div class="c38-chapter"><span>原始方法 · 完整问题</span><h3>品牌文件 / 九组28问</h3><p>不删题；提炼答案不等于本人确认。</p></div><div class="c38-qgrid"><div>${C38.questions.map((q,i)=>caButton(pad(i+1)+' '+q[0],'group',i,i===caseGroup)).join('')}</div><article><h4>${esc(g[0])}</h4>${g[1].map((q,i)=>`<p><em>${pad(i+1)}</em>${esc(q)}</p>`).join('')}<a href="#templates">进入凌哥的答案 ›</a></article></div><div class="c38-map"><small>内容地图原始尺度</small><div>${[['3–4','内容支柱'],['5–7','每支柱的主题'],['5–10','每主题的选题'],['4–5','每选题的角度']].map((a,i)=>`<div style="--band:${55+i*15}%"><strong>${a[0]}</strong><span>${a[1]}</span></div>`).join('')}</div><p>两份档案 + 近6–12个月实际表现 → 独特内容地图。理论组合约300–1400个选题角度，不等于全部有效或已发布。</p><a href="#content">进入凌哥内容地图 ›</a></div>`}else if(caseTab===2){content=`<div class="c38-chapter"><span>来源主张 ≠ 已验证事实</span><h3>六个假设的压力测试</h3><p>区分原文主张、我们的反例和下一步验证。</p></div><div class="c38-ledger">${C38.claims.map((a,i)=>`<article><span>${pad(i+1)} / 待验证</span><h4>${esc(a[0])}</h4><p>${esc(a[1])}</p><div><b>验证动作</b><p>${esc(a[2])}</p></div></article>`).join('')}</div>`}else{content=`<div class="c38-chapter"><span>原文方法 → 可调用资产</span><h3>六件可以带走的东西</h3><p>仅保存候选方法，尚未证明商业效果。</p></div><div class="c38-assets">${C38.assets.map((a,i)=>`<article><div><small>${pad(i+1)} / ${esc(a[1])}</small><h4>${esc(a[0])}</h4><p>${esc(a[2])}</p></div><div>${caButton(S.assets.some(x=>x.id===C38.id+'-'+i)?'已存 · 查看':'保存候选','save',i,S.assets.some(x=>x.id===C38.id+'-'+i))}<a href="#${N[a[3]][0]}">相关模块 ›</a></div></article>`).join('')}</div><div class="c38-transfer"><small>凌哥的优先实验</small>${C38.ling.map(a=>`<p>${esc(a)}</p>`).join('')}${caButton('生成创作试验草稿','draft')}${caButton('全部提取','saveall')}</div>`}
-el.innerHTML=`<div class="scene-head"><div><div class="scene-kicker">18 / 案例库</div><h2>案例研习室</h2><p>不收藏结论，拆出可复用的机制。</p></div><div class="scene-num">18</div></div><div class="c38-shell"><aside class="c38-library"><div class="c38-label">案例档案 / ${2+caseExtra.length}</div>
-<button type="button" class="c38-cover yt-cover ${park?'case-on':''}" data-case="select" data-cv="${parkCase.id}"><span>CASE 002</span><img src="${parkCase.poster}" alt=""><strong>惠州宇泰</strong><small>园区建造 / 3D 互动</small></button><button class="c38-cover ${first?'case-on':''}" data-case="select" data-cv="${C38.id}"><span>CASE 001</span><svg viewBox="0 0 180 90" aria-hidden="true"><path d="M12 72H167M25 13v59M40 65L68 37 91 52 138 12" stroke="#dbb986" fill="none" stroke-width="2"/><path d="M40 65L68 37 91 52 138 12V72H40Z" fill="#9875c4" opacity=".16"/><circle cx="138" cy="12" r="4" fill="#f1cc90"/></svg><strong>一人创意团队</strong><small>个人品牌 / 内容系统 / 经营</small></button>${caseExtra.map((c,i)=>`<button class="c38-extra ${active.id===c.id?'case-on':''}" data-case="select" data-cv="${esc(c.id)}"><small>CASE ${String(i+3).padStart(3,'0')} · ${c.status==='待复核'?'已填写待复核':'待拆解'}</small><b>${esc(c.title)}</b></button>`).join('')}${caButton('＋ 收录新案例','add')}<div class="c38-library-note">保存素材与拆解结果，保留来源。真实案例不等于已验证的规律。</div></aside>${park?content:`<div class="c38-main"><div class="c38-hero"><small>${first?'CASE 001 / 经营方法': '用户收录 / 深度分析'}</small><h3>${esc(active.title)}</h3><p>${esc(first?C38.summary:active.source||'待补来源')}</p><div>${first?'作者：Dan Koe · '+esc(C38.source):'原始素材档案'}</div></div>${first?`<div class="c38-tabs">${[5,4,3].map(i=>caButton(tabs[i],'tab',i,caseTab===i)).join('')}</div>`:''}<div class="c38-content">${content}</div><div class="c38-bottom"><span id="caseFeedback38" aria-live="polite">${first?'已提取 '+saved+' / 6 项候选资产':''}</span>${caButton('导出案例档案','export')}</div></div>`}</div><div class="foot"><a href="#decompose">‹ 社会计算实验室</a><span>原文与推论分离 · 不冒充实际验证</span><a href="#tools">组件与工具库 ›</a></div>`;
-if(park)mountParkFilm(el);else calc39();
+let el=E('cases'),active=park?parkCase:potato?POTATO_CASE:caseActive===C38.id?C38:caseExtra.find(c=>c.id===caseActive)||C38;let first=active.id===C38.id;let saved=C38.assets.filter((a,i)=>S.assets.some(x=>x.id===C38.id+'-'+i)).length;
+let tabs=['机制速览','模板与地图','适用边界','方法资产','六大专题','拆解亮点'];let content='';if(park){content=parkPanel()}else if(potato){content=potatoPanel()}else if(!first){content=extraView39(active)}else if(caseTab===5){content=overviewView41()}else if(caseTab===4){content=deepView39()}else if(caseTab===0){let s=C38.steps[caseStep];content=`<div class="c38-chapter"><span>机制解剖 / ${pad(caseStep+1)} / 06</span><h3>${esc(s.title)}</h3><p>${esc(s.mechanism)}</p></div><div class="c38-film">${C38.steps.map((x,i)=>`<button data-case="step" data-cv="${i}" class="${i===caseStep?'case-on':''}"><em>${pad(i+1)}</em><strong>${esc(x.title)}</strong><small>${esc(x.sub)}</small></button>`).join('')}</div><div class="c38-conveyor"><div><small>输入</small><b>${esc(s.in)}</b></div><div class="c38-mach"><i></i><i></i><i></i><small>${esc(s.role)}</small><strong>${esc(s.title)}</strong></div><div><small>输出</small><b>${esc(s.out)}</b></div></div><div class="c38-roles"><div><b>品牌策略师</b><span>定位、信任、方向</span></div><div><b>内容策略师</b><span>研究、选题、结构</span></div><div><b>写手／运营</b><span>起草、规划、发布</span></div><div><b>人 · 创意总监</b><span>最终判断与独特表达</span></div></div><div class="c38-transfer"><small>对凌哥的迁移建议（非原文）</small><p>${esc(s.ling)}</p><a href="#${N[s.page][0]}">查看对应页面 ›</a></div><div class="c38-controls">${caButton('上一步','step',Math.max(0,caseStep-1))}${caButton('下一步','step',Math.min(5,caseStep+1))}</div>`}else if(caseTab===1){let g=C38.questions[caseGroup];content=`<div class="c38-chapter"><span>原始方法 · 完整问题</span><h3>品牌文件 / 九组28问</h3><p>不删题；提炼答案不等于本人确认。</p></div><div class="c38-qgrid"><div>${C38.questions.map((q,i)=>caButton(pad(i+1)+' '+q[0],'group',i,i===caseGroup)).join('')}</div><article><h4>${esc(g[0])}</h4>${g[1].map((q,i)=>`<p><em>${pad(i+1)}</em>${esc(q)}</p>`).join('')}<a href="#templates">进入凌哥的答案 ›</a></article></div><div class="c38-map"><small>内容地图原始尺度</small><div>${[['3–4','内容支柱'],['5–7','每支柱的主题'],['5–10','每主题的选题'],['4–5','每选题的角度']].map((a,i)=>`<div style="--band:${55+i*15}%"><strong>${a[0]}</strong><span>${a[1]}</span></div>`).join('')}</div><p>两份档案 + 近6–12个月实际表现 → 独特内容地图。理论组合约300–1400个选题角度，不等于全部有效或已发布。</p><a href="#content">进入凌哥内容地图 ›</a></div>`}else if(caseTab===2){content=`<div class="c38-chapter"><span>来源主张 ≠ 已验证事实</span><h3>六个假设的压力测试</h3><p>区分原文主张、我们的反例和下一步验证。</p></div><div class="c38-ledger">${C38.claims.map((a,i)=>`<article><span>${pad(i+1)} / 待验证</span><h4>${esc(a[0])}</h4><p>${esc(a[1])}</p><div><b>验证动作</b><p>${esc(a[2])}</p></div></article>`).join('')}</div>`}else{content=`<div class="c38-chapter"><span>原文方法 → 可调用资产</span><h3>六件可以带走的东西</h3><p>仅保存候选方法，尚未证明商业效果。</p></div><div class="c38-assets">${C38.assets.map((a,i)=>`<article><div><small>${pad(i+1)} / ${esc(a[1])}</small><h4>${esc(a[0])}</h4><p>${esc(a[2])}</p></div><div>${caButton(S.assets.some(x=>x.id===C38.id+'-'+i)?'已存 · 查看':'保存候选','save',i,S.assets.some(x=>x.id===C38.id+'-'+i))}<a href="#${N[a[3]][0]}">相关模块 ›</a></div></article>`).join('')}</div><div class="c38-transfer"><small>凌哥的优先实验</small>${C38.ling.map(a=>`<p>${esc(a)}</p>`).join('')}${caButton('生成创作试验草稿','draft')}${caButton('全部提取','saveall')}</div>`}
+el.innerHTML=`<div class="scene-head"><div><div class="scene-kicker">18 / 案例库</div><h2>案例研习室</h2><p>不收藏结论，拆出可复用的机制。</p></div><div class="scene-num">18</div></div><div class="c38-shell"><aside class="c38-library"><div class="c38-label">案例档案 / ${3+caseExtra.length}</div>
+<button type="button" class="c38-cover yt-cover ${park?'case-on':''}" data-case="select" data-cv="${parkCase.id}"><span>CASE 002</span><img src="${parkCase.poster}" alt=""><strong>惠州宇泰</strong><small>园区建造 / 3D 互动</small></button><button class="c38-cover ${first?'case-on':''}" data-case="select" data-cv="${C38.id}"><span>CASE 001</span><svg viewBox="0 0 180 90" aria-hidden="true"><path d="M12 72H167M25 13v59M40 65L68 37 91 52 138 12" stroke="#dbb986" fill="none" stroke-width="2"/><path d="M40 65L68 37 91 52 138 12V72H40Z" fill="#9875c4" opacity=".16"/><circle cx="138" cy="12" r="4" fill="#f1cc90"/></svg><strong>一人创意团队</strong><small>个人品牌 / 内容系统 / 经营</small></button><button class="c38-cover ${potato?'case-on':''}" data-case="select" data-cv="${POTATO_CASE.id}"><span>CASE 003</span><svg viewBox="0 0 180 90" aria-hidden="true"><rect x="24" y="18" width="132" height="54" rx="7" fill="#1b1329" stroke="#dbb986" stroke-width="2"/><path d="M36 34h44M36 46h72M36 58h56" stroke="#b793d8" stroke-width="3" stroke-linecap="round"/><circle cx="146" cy="30" r="7" fill="#f1cc90"/></svg><strong>土豆姐提示词</strong><small>Grok Bot / 21 条可复制</small></button>${caseExtra.map((c,i)=>`<button class="c38-extra ${active.id===c.id?'case-on':''}" data-case="select" data-cv="${esc(c.id)}"><small>CASE ${String(i+4).padStart(3,'0')} · ${c.status==='待复核'?'已填写待复核':'待拆解'}</small><b>${esc(c.title)}</b></button>`).join('')}${caButton('＋ 收录新案例','add')}<div class="c38-library-note">保存素材与拆解结果，保留来源。真实案例不等于已验证的规律。</div></aside>${park||potato?content:`<div class="c38-main"><div class="c38-hero"><small>${first?'CASE 001 / 经营方法': '用户收录 / 深度分析'}</small><h3>${esc(active.title)}</h3><p>${esc(first?C38.summary:active.source||'待补来源')}</p><div>${first?'作者：Dan Koe · '+esc(C38.source):'原始素材档案'}</div></div>${first?`<div class="c38-tabs">${[5,4,3].map(i=>caButton(tabs[i],'tab',i,caseTab===i)).join('')}</div>`:''}<div class="c38-content">${content}</div><div class="c38-bottom"><span id="caseFeedback38" aria-live="polite">${first?'已提取 '+saved+' / 6 项候选资产':''}</span>${caButton('导出案例档案','export')}</div></div>`}</div><div class="foot"><a href="#decompose">‹ 社会计算实验室</a><span>原文与推论分离 · 不冒充实际验证</span><a href="#tools">组件与工具库 ›</a></div>`;
+if(park)mountParkFilm(el);else if(potato)mountPotato(el);else calc39();
 if(existingRepo)el.append(existingRepo);
 }
 function caseSave(i){let a=C38.assets[i],id=C38.id+'-'+i;if(!S.assets.some(x=>x.id===id))S.assets.unshift({id,work:C38.id,name:a[0],method:a[1],detail:a[2],date:today(),status:'候选',source:C38.source,caseId:C38.id});}
-E('cases').addEventListener('click',e=>{let b=e.target.closest('[data-case]');if(!b)return;let a=b.dataset.case,v=b.dataset.cv,i=Number(v);switch(a){case 'select':caseActive=v;caseTab=5;break;case 'chapter39':caseTab=4;chapter39=Math.max(0,Math.min(chapters40.length-1,i));render18();document.getElementById('point42-'+chapter39)?.scrollIntoView({block:'start',behavior:'instant'});return;case 'tab':caseTab=i;break;case 'step':caseStep=i;break;case 'group':caseGroup=i;break;case 'save':caseSave(i);let ok=save();render18();caseFeedback(ok?'候选资产已进入组件与工具库，可在创造工场调用。':'当前浏览器无法持久化，请导出。');return;case 'saveall':C38.assets.forEach((_,i)=>caseSave(i));let allok=save();render18();caseFeedback(allok?'六项候选资产已保存。':'暂存于内存，请导出。');return;case 'draft':{let d=newDraft({pillar:'科学决策',topic:'作品复用与传播',idea:'已有作品如何形成持续内容世界',angle:'实际机制与反例'},'深度口播','案例001 · 一人创意团队');d.body+='\n\n案例试验：选择一个已有作品，拆出10个可表达观点，先产出3个不同形式的小样，收集真实反馈，再决定是否扩大投入。\n检查：定位、来源、数据、作者判断、真实需求、投入时间。\n禁止将模拟播放或收入当实际成果。';d.caseId=C38.id;save();go(14);return}case 'export':download('案例档案.json',JSON.stringify(caseActive===parkCase.id?{...parkCase,...Object.fromEntries(['film','poster','model'].map(k=>[k,new URL(parkCase[k],location.href).href]))}:caseActive===C38.id?{...C38,deepAnalysis:chapters40,highlights:highlights41,questionAnalysis:questionsDetail40,analysisStandard:analysisFields39,extracted:S.assets.filter(a=>a.caseId===C38.id)}:caseExtra.find(c=>c.id===caseActive),null,2));return;case 'add':E('caseAdd38').showModal();return}render18()});
+E('cases').addEventListener('click',e=>{let b=e.target.closest('[data-case]');if(!b)return;let a=b.dataset.case,v=b.dataset.cv,i=Number(v);switch(a){case 'pcat':potatoCat.k=v;render18();document.querySelector('.pt-cats')?.scrollIntoView({block:'start',behavior:'instant'});return;case 'select':caseActive=v;caseTab=5;break;case 'chapter39':caseTab=4;chapter39=Math.max(0,Math.min(chapters40.length-1,i));render18();document.getElementById('point42-'+chapter39)?.scrollIntoView({block:'start',behavior:'instant'});return;case 'tab':caseTab=i;break;case 'step':caseStep=i;break;case 'group':caseGroup=i;break;case 'save':caseSave(i);let ok=save();render18();caseFeedback(ok?'候选资产已进入组件与工具库，可在创造工场调用。':'当前浏览器无法持久化，请导出。');return;case 'saveall':C38.assets.forEach((_,i)=>caseSave(i));let allok=save();render18();caseFeedback(allok?'六项候选资产已保存。':'暂存于内存，请导出。');return;case 'draft':{let d=newDraft({pillar:'科学决策',topic:'作品复用与传播',idea:'已有作品如何形成持续内容世界',angle:'实际机制与反例'},'深度口播','案例001 · 一人创意团队');d.body+='\n\n案例试验：选择一个已有作品，拆出10个可表达观点，先产出3个不同形式的小样，收集真实反馈，再决定是否扩大投入。\n检查：定位、来源、数据、作者判断、真实需求、投入时间。\n禁止将模拟播放或收入当实际成果。';d.caseId=C38.id;save();go(14);return}case 'export':download('案例档案.json',JSON.stringify(caseActive===parkCase.id?{...parkCase,...Object.fromEntries(['film','poster','model'].map(k=>[k,new URL(parkCase[k],location.href).href]))}:caseActive===C38.id?{...C38,deepAnalysis:chapters40,highlights:highlights41,questionAnalysis:questionsDetail40,analysisStandard:analysisFields39,extracted:S.assets.filter(a=>a.caseId===C38.id)}:caseActive===POTATO_CASE.id?{...POTATO_CASE}:caseExtra.find(c=>c.id===caseActive),null,2));return;case 'add':E('caseAdd38').showModal();return}render18()});
 E('cases').addEventListener('input',e=>{if(e.target.id.startsWith('c39'))calc39()});E('cases').addEventListener('change',e=>{if(e.target.id==='chapterSelect40'){chapter39=Number(e.target.value);render18();document.querySelector('.c40-title')?.scrollIntoView({block:'start',behavior:'instant'})}});
 E('cases').addEventListener('submit',e=>{if(e.target.id!=='caseAnalysis39')return;e.preventDefault();let c=caseExtra.find(x=>x.id===caseActive);if(!c)return;let f=new FormData(e.target);c.highlight=String(f.get('highlight')||'').trim();c.application=String(f.get('application')||'').trim();c.analysis=Object.fromEntries(analysisFields39.map(([k])=>[k,String(f.get(k)||'').trim()]));c.status=analysisFields39.every(([k])=>c.analysis[k])?'待复核':'待拆解';let ok=true;try{localStorage.setItem(caseKey,JSON.stringify(caseExtra))}catch{ok=false}render18();caseFeedback(ok?'分析已保存；填写完成不代表验证通过。':'本机存储不可用，请导出。')});
 E('caseCancel38').onclick=()=>E('caseAdd38').close();E('caseForm38').onsubmit=e=>{e.preventDefault();let t=E('caseTitle38').value.trim(),r=E('caseRaw38').value.trim();if(!t||!r)return;let c={id:'case-'+uid(),title:t,source:E('caseSource38').value.trim(),raw:r,status:'待拆解'};caseExtra.push(c);let ok=true;try{localStorage.setItem(caseKey,JSON.stringify(caseExtra))}catch{ok=false}caseActive=c.id;E('caseAdd38').close();E('caseForm38').reset();render18();caseFeedback(ok?'已收录原始素材，等待拆解。':'未能持久化，请导出案例。')};
