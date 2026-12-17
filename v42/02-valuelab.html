@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04060a">
+<title>02 · 凌哥 / 价值势能 · 个人价值实验室</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:#04060a;color:#eef3f8;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid #5fe7ff;outline-offset:3px}
+.top{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:#04060a;border-bottom:1px solid rgba(255,255,255,.08);position:relative;z-index:70}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-size:17px;font-weight:900;color:#eef3f8;white-space:nowrap}
+.brand small{font:600 9.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;color:#7d93aa;white-space:nowrap}
+.top-link{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#8fa3b8;padding-bottom:3px;border-bottom:1px solid transparent}
+.top-link:hover{color:#5fe7ff;border-color:#5fe7ff}
+html.embed .top{display:none}
+.bgfx{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(900px 600px at 68% 8%,rgba(30,86,116,.28),transparent 65%),radial-gradient(700px 520px at 8% 38%,rgba(98,62,32,.14),transparent 70%),#04060a}
+.bgfx:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:76px 76px;-webkit-mask-image:radial-gradient(ellipse at 58% 24%,#000 0%,rgba(0,0,0,.45) 42%,transparent 78%);mask-image:radial-gradient(ellipse at 58% 24%,#000 0%,rgba(0,0,0,.45) 42%,transparent 78%)}
+.bgfx:after{content:"";position:absolute;left:40%;top:0;width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(255,255,255,.06) 20%,rgba(255,255,255,.03) 70%,transparent)}
+main{position:relative;z-index:1}
+/* dock */
+.dock{position:sticky;top:0;z-index:60;background:rgba(4,6,10,.74);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.09)}
+.hud{height:60px;padding:0 40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.hud-brand{justify-self:start;display:flex;align-items:baseline;gap:10px;white-space:nowrap;visibility:hidden}
+.hud-brand b{font-size:15px;font-weight:900}
+.hud-brand small{font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#7d93aa}
+.hud-title{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#8fa3b8;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hud-title i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#5fe7ff;box-shadow:0 0 10px #5fe7ff}
+.nav{justify-self:end;display:flex;gap:17px;align-items:center;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.09em;color:#7288a0}
+.nav a{white-space:nowrap;padding-bottom:4px;border-bottom:1px solid transparent}
+.nav a.on{color:#fff;border-color:#5fe7ff}
+.nav a:hover{color:#5fe7ff}
+.labbar{height:45px;border-top:1px solid rgba(255,255,255,.07);padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.acts{display:flex;gap:3px;min-width:0;overflow:auto;scrollbar-width:none}
+.acts::-webkit-scrollbar{display:none}
+.acts a{font-size:11.5px;font-weight:700;color:#8197ae;padding:7px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
+.acts a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.acts a.on{color:#fff;border-color:rgba(95,231,255,.44);background:rgba(95,231,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.time-ctl{display:flex;align-items:center;gap:7px;white-space:nowrap;flex:none}
+.time-ctl>span{font:700 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#6f869d;margin-right:2px}
+.tbtn{font:700 10.5px/1 ui-monospace,Menlo,monospace;color:#8fa3b8;padding:6px 9px;border-radius:999px;border:1px solid transparent;transition:all .2s}
+.tbtn:hover{color:#fff}
+.tbtn.on{color:#0a0d10;background:#ffb454;border-color:#ffb454;font-weight:800;box-shadow:0 0 18px -6px rgba(255,180,84,.7)}
+.time-range{-webkit-appearance:none;appearance:none;width:92px;height:2px;background:rgba(255,255,255,.18);border-radius:2px;margin-left:4px;cursor:pointer}
+.time-range::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#ffb454;box-shadow:0 0 12px rgba(255,180,84,.8);cursor:pointer}
+.time-range::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#ffb454}
+html.embed .hud-brand{visibility:visible}
+html.embed .hud-brand small{display:inline}
+/* sections */
+.act{position:relative;max-width:1480px;margin:0 auto;padding:70px 40px 78px;scroll-margin-top:116px}
+.sec-kick{font:700 10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#5fe7ff;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-kick:before{content:"";width:18px;height:1px;background:#5fe7ff;opacity:.7}
+.sec-kick.amber{color:#ffb454}
+.sec-kick.amber:before{background:#ffb454}
+.sec-title{font-size:clamp(28px,3.1vw,42px);line-height:1.16;font-weight:900;letter-spacing:-.01em;color:#f4f8fc}
+.sec-sub{font-size:13.5px;line-height:1.85;color:#93a9bf;margin-top:16px;max-width:440px}
+.sec-sub b{color:#e7eff7;font-weight:700}
+.sec-note{font:500 10.5px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#6f869d;margin-top:16px;letter-spacing:.01em}
+.split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
+.glass-board{position:relative;border-radius:22px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 44%,rgba(5,9,14,.58));box-shadow:inset 0 1px 0 rgba(255,255,255,.27),0 34px 90px -46px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:hidden}
+.glass-board:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42) 28%,rgba(255,255,255,.06) 72%,transparent);pointer-events:none}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 22px 0;font:700 9px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#8298ae}
+.board-head b{color:#c9d8e7;font-weight:700}
+.board-head em{font-style:normal;color:#ffb454}
+.anim-in{animation:boardIn .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes boardIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.scroll-x{overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+/* hero */
+.hero{max-width:1480px;margin:0 auto;padding:16px 40px 24px;position:relative;scroll-margin-top:116px;overflow:hidden}
+.ghost{position:absolute;right:-1%;top:20px;font-size:clamp(100px,13vw,200px);font-weight:900;letter-spacing:.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.052);pointer-events:none;user-select:none;white-space:nowrap;z-index:0}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(330px,.78fr) minmax(0,1.42fr);grid-template-areas:"copy visual" "detail visual" "kpis kpis";gap:0 30px;align-items:start}
+.hero-copy{grid-area:copy;padding-top:16px}
+.h-kick{font:700 10px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#5fe7ff;display:flex;align-items:center;gap:9px}
+.h-kick i{width:5px;height:5px;border-radius:50%;background:#5fe7ff;box-shadow:0 0 12px #5fe7ff}
+.hero h1{font-size:clamp(46px,4.9vw,74px);line-height:1.02;font-weight:900;letter-spacing:-.025em;margin:18px 0 16px;color:#f5f9fd}
+.hero h1 .q{color:#5fe7ff}
+.hero .lead{font-size:14px;line-height:1.85;color:#a7bbcf;max-width:390px}
+.hero .lead b{color:#e8f0f8;font-weight:700}
+.slice-note{margin-top:16px;padding-left:11px;border-left:1px solid rgba(255,180,84,.55);font-size:10.5px;line-height:1.75;color:#8ba1b7;max-width:390px}
+.slice-note b{color:#ffb454;font-weight:700}
+.layer-detail{grid-area:detail;margin-top:16px;position:relative;border-radius:18px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.02) 55%,rgba(6,10,16,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 24px 60px -34px #000;padding:15px 17px 15px;min-height:192px;overflow:hidden}
+.layer-detail:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--ldc,#ff7a66);opacity:.9}
+.ld-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ld-num{font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#7e94ab}
+.ld-status{font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:5px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.ld-status.ok{color:#5fe7ff;background:rgba(95,231,255,.08)}
+.ld-status.fault{color:#ff7a66;background:rgba(255,122,102,.1)}
+.ld-status.weak{color:#ffb454;background:rgba(255,180,84,.09)}
+.ld-status.wait{color:#9db1c4;background:rgba(255,255,255,.035)}
+.layer-detail h3{font-size:21px;font-weight:850;margin:9px 0 7px;letter-spacing:-.01em}
+.ld-q{font-size:13px;line-height:1.65;color:#dbe6f1;font-weight:600}
+.ld-row{display:grid;grid-template-columns:56px 1fr;gap:8px;margin-top:9px;font-size:11.5px;line-height:1.68;color:#93a9bf}
+.ld-row b{font:700 8.5px/1.9 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#6f869d}
+.ld-row.gap span{color:#ffa392}
+.hero-visual{grid-area:visual;min-width:0;padding-top:2px}
+.stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px}
+.stage-head .sh-l{font:700 9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#849bb2}
+.stage-head .sh-l b{color:#e8f0f8}
+.stage-head .sh-r{font:600 9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#6f869d;text-align:right}
+.stage-legend{display:flex;flex-wrap:wrap;gap:12px;padding:8px 4px 0;font:600 9.5px/1.4 ui-monospace,Menlo,monospace;color:#7e94aa}
+.stage-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.stage-legend i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.stage-legend .ok i{background:#5fe7ff;box-shadow:0 0 8px #5fe7ff}
+.stage-legend .fault i{background:#ff7a66}
+.stage-legend .weak i{background:#ffb454}
+.stage-legend .wait i{background:#8095a8}
+#stackSvg{display:block;width:100%;height:auto;max-height:498px;margin:0 auto;user-select:none;-webkit-user-select:none}
+.plate{cursor:pointer}
+.plate text{pointer-events:none}
+.axis-row{cursor:pointer}
+.axis-row text{pointer-events:none}
+.explode-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px;padding-bottom:4px;font:600 10px/1 ui-monospace,Menlo,monospace;color:#7e94aa;letter-spacing:.06em}
+.explode-row input{-webkit-appearance:none;appearance:none;width:210px;height:2px;background:linear-gradient(90deg,rgba(95,231,255,.55),rgba(255,180,84,.55));border-radius:2px;cursor:pointer}
+.explode-row input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#f4f8fc;border:2px solid #5fe7ff;box-shadow:0 0 15px rgba(95,231,255,.8);cursor:pointer}
+.explode-row input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#f4f8fc;border:2px solid #5fe7ff}
+.explode-row output{color:#e8f0f8;min-width:34px;text-align:left}
+.kpis{grid-area:kpis;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(90deg,transparent,rgba(255,255,255,.026) 16%,rgba(255,255,255,.026) 84%,transparent)}
+.kpi{padding:15px 20px 14px;border-left:1px solid rgba(255,255,255,.09);min-width:0}
+.kpi:first-child{border-left:0}
+.kpi .k-lab{display:block;font:700 9px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#788fa5}
+.kpi .k-val{display:block;font-size:26px;line-height:1.15;font-weight:850;letter-spacing:-.02em;color:#f4f8fc;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .k-val small{font-size:11px;font-weight:600;color:#93a9bf;letter-spacing:0;margin-left:4px}
+.kpi .k-val.amber{color:#ffb454}
+.kpi .k-val.cyan{color:#5fe7ff}
+.kpi .k-note{display:block;font-size:10px;line-height:1.5;color:#738aa0;margin-top:4px}
+/* act 2 sankey */
+#sankeySvg{display:block;width:100%;height:auto;margin-top:8px}
+.unit-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.09)}
+.unit{padding:13px 20px 15px;border-left:1px solid rgba(255,255,255,.08);min-width:0}
+.unit:first-child{border-left:0}
+.unit span{display:block;font:700 8.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#758ca2}
+.unit b{display:block;font-size:15px;font-weight:800;margin-top:4px;color:#e9f1f9;font-variant-numeric:tabular-nums}
+.unit b small{font-weight:600;font-size:10px;color:#8fa3b8;margin-left:4px}
+.unit i{display:block;font-style:normal;font-size:10px;line-height:1.5;color:#71879d;margin-top:3px}
+/* act 3 matrix */
+.matrix-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:14px 22px 2px}
+.matrix-top .mchip{font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:6px 9px;border-radius:999px;border:1px solid rgba(255,180,84,.42);color:#ffb454;background:rgba(255,180,84,.08)}
+.matrix-top small{font-size:10.5px;line-height:1.5;color:#7e94aa}
+.matrix-wrap{padding:14px 20px 4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.matrix{display:grid;grid-template-columns:150px repeat(5,minmax(108px,1fr));gap:7px;min-width:820px}
+.mx-head{font:700 9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8ba1b7;padding:6px 8px 8px;text-align:left;white-space:nowrap}
+.mx-head:first-child{color:#647b92}
+.mx-rowlab{display:flex;align-items:center;font-size:11.5px;font-weight:700;color:#c8d6e4;line-height:1.4;padding:8px 8px 8px 2px}
+.mx-cell{position:relative;text-align:left;min-height:88px;padding:11px 11px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.085);background:rgba(255,255,255,.022);transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;display:flex;flex-direction:column;justify-content:space-between;gap:6px;cursor:pointer}
+.mx-cell:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.045)}
+.mx-cell .v{font-size:16px;font-weight:850;letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums}
+.mx-cell .s{font-size:10px;line-height:1.45;color:#8399af}
+.mx-cell.main{border-color:rgba(95,231,255,.32);background:linear-gradient(155deg,rgba(95,231,255,.12),rgba(8,16,24,.5))}
+.mx-cell.main .v{color:#dff8ff}
+.mx-cell.link{border-color:rgba(255,180,84,.42);background:linear-gradient(155deg,rgba(255,180,84,.12),rgba(14,12,8,.5))}
+.mx-cell.link .v{color:#ffc676}
+.mx-cell.dim{border-style:dashed;border-color:rgba(255,255,255,.1);background:transparent;cursor:default}
+.mx-cell.dim .v{font-weight:600;font-size:12px;color:#5e748a}
+.mx-cell.dim .s{color:#556b80}
+.mx-cell.sel{box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 26px -10px rgba(95,231,255,.6)}
+.matrix-note{margin:10px 20px 18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.09);display:flex;gap:12px;align-items:flex-start;min-height:64px}
+.matrix-note b{font:700 8.5px/2.1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#ffb454;white-space:nowrap}
+.matrix-note p{font-size:11.5px;line-height:1.72;color:#9db1c4}
+/* act 4 forces */
+#fishSvg{display:block;width:100%;height:auto;min-width:740px;margin-top:10px}
+#stepSvg{display:block;width:100%;height:auto;min-width:600px;margin-top:4px}
+.forces-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);margin:2px 20px 8px}
+.step-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:0 22px 18px;font-size:10.5px;line-height:1.6;color:#748ba1}
+.step-foot b{color:#ffb454;font-weight:700}
+/* act 5 demand */
+#starSvg{display:block;width:100%;height:auto;margin-top:6px;cursor:default}
+.star-node{cursor:pointer}
+.star-node text{pointer-events:none}
+.demand-detail{margin:0 20px 16px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.028);display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
+.demand-detail h4{font-size:15px;font-weight:800;color:#f1f6fb}
+.demand-detail h4 small{display:block;font:700 8.5px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#7c92a8;margin-bottom:4px}
+.demand-detail p{font-size:11.5px;line-height:1.72;color:#9eb2c5}
+.demand-detail p b{color:#ffb454;font-weight:700}
+.works-ledger{border-top:1px solid rgba(255,255,255,.09);padding:12px 22px 18px}
+.works-ledger .wl-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 9px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#7e94aa;margin-bottom:8px}
+.works-ledger .wl-h em{font-style:normal;color:#5fe7ff}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 62px repeat(4,58px) 88px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.065);font-size:11px;color:#9eb2c5}
+.wrow:first-of-type{border-top:0}
+.wrow.tit{font-size:12px;font-weight:700;color:#e6eff8;line-height:1.45;padding:0}
+.wrow .n{font-variant-numeric:tabular-nums;text-align:right;color:#cbd9e6}
+.wrow .n small{display:block;font-size:8.5px;color:#6f869d;font-weight:500}
+.wrow .h{font:700 8.5px/1.4 ui-monospace,Menlo,monospace;color:#6f869d;letter-spacing:.04em;text-align:right}
+/* footer */
+.foot{max-width:1480px;margin:0 auto;padding:26px 40px 56px;border-top:1px solid rgba(255,255,255,.09);color:#6f869d;font-size:10.5px;line-height:1.85}
+.foot h4{font:700 9px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#8ba1b7;margin-bottom:8px}
+.foot code{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#9bb0c4}
+.foot .src-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px;color:#8298ae}
+.foot .src-row span b{color:#b8c7d6;font-weight:600}
+/* responsive */
+
+.layer-pills{display:none}
+.mhint{display:none;font:700 9px/1.4 ui-monospace,Menlo,monospace;color:#ffb454;letter-spacing:.06em;white-space:nowrap}
+@media (max-width:1180px){
+  .split{grid-template-columns:250px minmax(0,1fr);gap:24px}
+  .hero{padding-left:28px;padding-right:28px}
+  .act{padding-left:28px;padding-right:28px}
+  .hud,.labbar{padding-left:28px;padding-right:28px}
+  .time-range{display:none}
+}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "visual" "detail" "kpis";gap:0}
+  .hero-copy{padding-top:8px}
+  .hero h1{font-size:clamp(44px,9vw,64px)}
+  .hero .lead,.slice-note{max-width:620px}
+  .hero-visual{margin-top:16px}
+  .layer-detail{margin-top:14px;min-height:0}
+  .split{grid-template-columns:1fr;gap:22px}
+  .sec-sub{max-width:640px}
+  #stackSvg{max-height:none}
+  #fishSvg{min-width:700px}
+}
+@media (max-width:880px){
+  .hud{height:auto;padding:10px 16px;grid-template-columns:1fr auto;grid-template-areas:"brand nav" "title title";row-gap:9px}
+  .hud-brand{grid-area:brand;display:none}
+  html.embed .hud-brand{display:flex;visibility:visible}
+  html.embed .hud-brand small{display:none}
+  .hud-title{grid-area:title;justify-self:start}
+  .nav{grid-area:nav;gap:12px;font-size:9.5px}
+  .labbar{height:auto;padding:8px 16px;flex-direction:column;align-items:stretch;gap:7px}
+  .acts{width:100%}
+  .acts a{padding:7px 10px;font-size:11px}
+  .time-ctl{justify-content:space-between;width:100%}
+  .time-ctl>span{display:none}
+  .time-ctl .tbtn{flex:1;text-align:center;padding:7px 4px}
+  .top{padding:0 18px;height:48px}
+  .brand b{font-size:15px}
+  .brand small{display:none}
+  .hero{padding:22px 16px 26px}
+  .act{padding:46px 16px 54px;scroll-margin-top:132px}
+  .hero{scroll-margin-top:132px}
+  .ghost{display:none}
+  .hero h1{font-size:46px}
+  .kpis{grid-template-columns:1fr 1fr;margin-top:16px}
+  .kpi{padding:12px 13px;border-left:1px solid rgba(255,255,255,.09)}
+  .kpi:nth-child(odd){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid rgba(255,255,255,.09)}
+  .kpi .k-val{font-size:22px}
+  .unit-row{grid-template-columns:1fr}
+  .unit{border-left:0;border-top:1px solid rgba(255,255,255,.08);padding:11px 16px 12px}
+  .unit:first-child{border-top:0}
+  .board-head{padding:13px 15px 0;flex-wrap:wrap;gap:4px 10px}
+  .matrix-wrap{padding:12px 14px 2px}
+  .matrix-note{margin:8px 14px 14px;flex-direction:column;gap:4px}
+  .matrix-note b{line-height:1.4}
+  .weights-pad{padding:0}
+  .demand-detail{grid-template-columns:1fr;margin:0 14px 14px;gap:7px}
+  .works-ledger{padding:12px 14px 15px;overflow-x:auto}
+  .works-ledger .wl-inner{min-width:600px}
+  .step-foot{padding:0 15px 15px}
+  .foot{padding:22px 16px 44px}
+  .explode-row input{width:170px}
+
+  .layer-pills{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 6px}
+  .layer-pills button{font:700 10px/1.3 ui-monospace,Menlo,monospace;padding:7px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#8fa3b8;background:rgba(255,255,255,.025);white-space:nowrap}
+  .layer-pills button i{font-style:normal;margin-right:4px;opacity:.7}
+  .layer-pills button.on{color:#fff;border-color:rgba(95,231,255,.55);background:rgba(95,231,255,.12)}
+  .layer-pills button.on[data-tone="fault"]{border-color:rgba(255,122,102,.7);background:rgba(255,122,102,.12)}
+  .layer-pills button.on[data-tone="weak"]{border-color:rgba(255,180,84,.6);background:rgba(255,180,84,.1)}
+  #stackSvg .axis-row,#stackSvg .fault-chip,#stackSvg .t-name,#stackSvg .t-stat{display:none}
+  .mhint{display:inline}
+  #sankeySvg{min-width:720px}
+  #starSvg{min-width:720px}
+}
+
+@media (max-height:820px) and (min-width:981px){
+  #stackSvg{max-height:452px}
+  .hero{padding-top:8px}
+  .hero-copy{padding-top:8px}
+  .layer-detail{margin-top:10px}
+  .kpis{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+<header class="top" role="banner">
+  <a class="brand" href="./index.html#portal" aria-label="凌哥工作台 首页"><b>凌哥工作台</b><small>LING STUDIO / 02</small></a>
+  <a class="top-link" href="./index.html#portal">← 回到 00 门户</a>
+</header>
+<main id="main">
+  <div class="dock" id="dock">
+    <header class="hud">
+      <a class="hud-brand" href="./index.html#portal" aria-label="凌哥工作台 首页"><b>凌哥工作台</b><small>02 / 价值势能 · VALUE EVOLUTION</small></a>
+      <div class="hud-title"><i></i>02 / 价值势能 · 个人价值实验室</div>
+      <nav class="nav" aria-label="工作台页面">
+        <a href="./index.html#portal" target="_top">00 门户</a>
+        <a href="./01.html" target="_top">01 画像</a>
+        <a class="on" href="./02-valuelab.html" aria-current="page">02 价值</a>
+        <a href="./realm03/weekly.html" target="_top">03 探索</a>
+      </nav>
+    </header>
+    <div class="labbar">
+      <nav class="acts" id="acts" aria-label="五幕场景">
+        <a href="#profile" data-act="profile" class="on">① 价值剖面</a>
+        <a href="#flow" data-act="flow">② 投入去向</a>
+        <a href="#matrix" data-act="matrix">③ 能力组合</a>
+        <a href="#forces" data-act="forces">④ 促进与削弱</a>
+        <a href="#demand" data-act="demand">⑤ 需求证据</a>
+      </nav>
+      <div class="time-ctl" role="group" aria-label="时间切片">
+        <span>TIME SLICE</span>
+        <button type="button" class="tbtn" data-slice="all">3日合计</button>
+        <button type="button" class="tbtn" data-slice="2026-12-15">12.15</button>
+        <button type="button" class="tbtn on" data-slice="2026-12-16">12.16</button>
+        <button type="button" class="tbtn" data-slice="2026-12-17">12.17</button>
+        <input class="time-range" id="timeRange" type="range" min="0" max="3" step="1" value="1" aria-label="拖动时间轴切换数据切片">
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ACT 1 · VALUE PROFILE ============ -->
+  <section class="hero act" id="profile" data-act="profile" aria-label="第一幕 价值剖面">
+    <div class="ghost" aria-hidden="true">EVOLVE</div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="h-kick"><i></i>02 / VALUE EVOLUTION · 个人价值实验室</div>
+        <h1>价值是怎样<br>形成的<span class="q">？</span></h1>
+        <p class="lead">投入只是起点，真正的价值需要<strong>逐层验证</strong>。看得见的成果与看不见的形成机制，在同一画面中拆解、合拢。</p>
+        <p class="slice-note">当前切片：<b id="sliceName">12.16</b> · 现有记录示例依据此前核查的 02 页内嵌数据；尚未独立核验官方账单与价值实现结果。</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="stage-head">
+          <div class="sh-l">六层价值剖面 · <b>已记录 2 / 6 层</b></div>
+          <div class="sh-r">点击玻璃层切换 · 拖动滑块拆解</div>
+        </div>
+        <svg id="stackSvg" viewBox="0 0 900 640" role="img" aria-label="六层价值剖面：AI资源投入、作品产出、能力沉淀、竞争优势、外部需求、价值兑现"></svg>
+        <div class="stage-legend" aria-hidden="true">
+          <span class="ok"><i></i>有记录</span>
+          <span class="fault"><i></i>断裂 · 待验证</span>
+          <span class="weak"><i></i>弱信号</span>
+          <span class="wait"><i></i>未验证 / 未观察</span>
+        </div>
+        <div class="layer-pills" id="layerPills" aria-label="选择价值层"></div>
+        <div class="explode-row">
+          <span>合拢</span>
+          <input type="range" id="explode" min="0" max="100" value="68" aria-label="拆解价值剖面"><output id="explodeOut">68%</output>
+          <span>拆解</span>
+        </div>
+      </div>
+
+      <div class="layer-detail" id="layerDetail" aria-live="polite"></div>
+
+      <div class="kpis" aria-label="当前切片关键指标">
+        <div class="kpi"><span class="k-lab">AGENT PLAN 文本</span><span class="k-val" id="kpiTokens">330,949<small>Tokens</small></span><span class="k-note" id="kpiTokensNote">12.16 套餐内用量</span></div>
+        <div class="kpi"><span class="k-lab">图像生成</span><span class="k-val cyan" id="kpiImages">19<small>张</small></span><span class="k-note" id="kpiImagesNote">Seedream Flash 18 · Pro 1</span></div>
+        <div class="kpi"><span class="k-lab">可归因覆盖</span><span class="k-val amber" id="kpiCov">21.6<small>%</small></span><span class="k-note" id="kpiCovNote">71,390 / 330,949 Tokens · 仅 12.16 本地审计</span></div>
+        <div class="kpi"><span class="k-lab">外部反馈</span><span class="k-val" id="kpiFeedback">—</span><span class="k-note" id="kpiFeedbackNote">12.17 11:03 才完成作品扫描核验</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 2 · WHERE INPUT GOES ============ -->
+  <section class="act" id="flow" data-act="flow" aria-label="第二幕 投入去了哪里">
+    <div class="split">
+      <div>
+        <div class="sec-kick">第二幕 · FLOW</div>
+        <h2 class="sec-title">投入去了哪里</h2>
+        <p class="sec-sub">把套餐文本、模型家族与产出通道摊开。<b>最宽的一条流，流向仍未被逐笔归因的暗区</b>——这不是费用结论，只是本仓审计覆盖的边界。</p>
+        <p class="sec-note">宽度按 Tokens 比例绘制。独立平台推理、图像与语音为独立单位，不与套餐文本混算。</p>
+      </div>
+      <div class="glass-board" id="flowBoard">
+        <div class="board-head"><span><b>投入通道</b> · <span id="flowSliceLabel">12.16</span></span><span>单位：Tokens · 宽度按用量比例 <span class="mhint">· 左右滑动 →</span></span></div>
+        <div id="flowWrap" class="scroll-x"><svg id="sankeySvg" viewBox="0 0 980 540" role="img" aria-label="投入去向桑基图"></svg></div>
+        <div class="unit-row" id="unitRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 3 · CAPABILITY COMBINATION ============ -->
+  <section class="act" id="matrix" data-act="matrix" aria-label="第三幕 能力发生了什么组合">
+    <div class="split">
+      <div>
+        <div class="sec-kick">第三幕 · COMBINATION</div>
+        <h2 class="sec-title">能力发生了什么组合</h2>
+        <p class="sec-sub">把已发生的组合按<b>证据所在领域</b>摊开。04 创作与 02 价值之间已经出现一条可归因连接；跨向 01 / 03 的迁移路径尚未被观察到。</p>
+        <p class="sec-note">空单元不代表没有能力，只代表本页尚未核验到证据。点击有记录的格子查看依据。</p>
+      </div>
+      <div class="glass-board">
+        <div class="matrix-top">
+          <span class="mchip">新连接已出现 · 04 ↔ 02 可归因 71,390 Tokens / 10 张生产图</span>
+          <small>仅覆盖 12.16 套餐文本审计范围 <span class="mhint">· 左右滑动查看矩阵 →</span></small>
+        </div>
+        <div class="matrix-wrap">
+          <div class="matrix" id="matrixGrid" role="grid" aria-label="能力组合证据矩阵"></div>
+        </div>
+        <div class="matrix-note" id="matrixNote" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 4 · FORCES ============ -->
+  <section class="act" id="forces" data-act="forces" aria-label="第四幕 促进与削弱">
+    <div class="split">
+      <div>
+        <div class="sec-kick amber">第四幕 · FORCES</div>
+        <h2 class="sec-title">促进与削弱</h2>
+        <p class="sec-sub">同一份记录里，正向力量与削弱力量同时存在。<b>断裂比增长更值得关注</b>：数据缺口、低播放占比与未兑现的付费路径，构成当前最真实的阻力。</p>
+        <p class="sec-note">鱼骨与台阶均依据本页已核查记录；12.17 为 07:04 查询时点，聚合有延迟，不等同全天最终值。</p>
+      </div>
+      <div class="glass-board" id="forcesBoard">
+        <div class="board-head"><span><b>力量剖面</b> · <span id="forceSliceLabel">12.16</span></span><span>上：促进 &nbsp; 下：削弱 &nbsp; → 末端：价值兑现待验证 <span class="mhint">· 左右滑动 →</span></span></div>
+        <div class="scroll-x"><svg id="fishSvg" viewBox="0 0 980 380" role="img" aria-label="促进与削弱鱼骨图"></svg></div>
+        <div class="forces-divider"></div>
+        <div class="board-head" style="padding-top:0"><span><b>三日台阶演化</b> · Agent Plan 文本 Tokens</span><span>点击日期列切换切片</span></div>
+        <div class="scroll-x"><svg id="stepSvg" viewBox="0 0 980 196" role="img" aria-label="三日消耗台阶图"></svg></div>
+        <div class="step-foot">
+          <span>12.15 51.0k → 12.16 330.9k → 12.17 <b>229（07:04 时点）</b>：看起来是骤降，更可能是当日聚合尚未完成。</span>
+          <span>不把查询时点值当成全天结论。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 5 · DEMAND EVIDENCE ============ -->
+  <section class="act" id="demand" data-act="demand" aria-label="第五幕 谁可能需要这些能力">
+    <div class="split">
+      <div>
+        <div class="sec-kick">第五幕 · DEMAND</div>
+        <h2 class="sec-title">谁可能需要<br>这些能力</h2>
+        <p class="sec-sub">真实应用场景与需求证据，决定价值能否抵达外部世界。目前只观测到<b>2 条作品的弱反馈与 85 条未核验线索</b>；付费、复购与合同记录仍为空白。</p>
+        <p class="sec-note">候选场景是待验证假设，不是需求结论。点击星图节点查看证据与缺口。</p>
+      </div>
+      <div class="glass-board">
+        <div class="board-head"><span><b>需求证据星图</b> · <span id="demandSliceLabel">12.16</span></span><span>真实观察 / 弱信号 / 假设 / 缺口 <span class="mhint">· 左右滑动 →</span></span></div>
+        <div class="scroll-x"><svg id="starSvg" viewBox="0 0 980 450" role="img" aria-label="需求证据星图"></svg></div>
+        <div class="demand-detail" id="demandDetail" aria-live="polite"></div>
+        <div class="works-ledger">
+          <div class="wl-h"><span><em>12.17 11:03 已核验</em> · 抖音创作者中心登录态只读扫描 + 公开分享页交叉验证</span><span>平均播放占比 · 2 条合计播放 393 / 赞评藏转 24</span></div>
+          <div class="wl-inner">
+            <div class="wrow tit" role="row"><span>作品</span><span class="h">时长</span><span class="h">播放</span><span class="h">赞</span><span class="h">评</span><span class="h">藏</span><span class="h">平均播放占比</span></div>
+            <div class="wrow"><span class="tit">《未来真正稀缺的，是谁更早看见》</span><span class="n">6:31</span><span class="n">312</span><span class="n">11</span><span class="n">3</span><span class="n">3</span><span class="n">3.39%</span></div>
+            <div class="wrow"><span class="tit">《一个普通人关于 AI 时代的长期实验》</span><span class="n">7:23</span><span class="n">81</span><span class="n">3</span><span class="n">2</span><span class="n">2</span><span class="n">1.01%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <h4>口径说明 / SOURCES &amp; CAVEATS</h4>
+    <div class="src-row">
+      <span><b>套餐用量</b> Ark CLI <code>usage plan-details</code> · 07:04 查询 · 全部 WithinPlan</span>
+      <span><b>独立平台统计</b> Ark CLI <code>usage stats</code> · 不与套餐明细相加</span>
+      <span><b>本仓审计</b> editorial audit（12.16）+ value-daily（12.17 02:27）</span>
+      <span><b>外部反馈</b> 抖音创作者中心 12.17 11:03 登录态只读扫描</span>
+    </div>
+    <p>口径：Agent Plan 数据单位为 Tokens / Images / 字符，全部记录为 WithinPlan；平台推理统计为独立聚合口径，不与套餐明细直接相加，计费归属以账单为准。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。本次刷新 2026-12-17 07:04（窗口 12.15–12.17；12.17 为查询时已有聚合记录，套餐与平台明细有 5–30 分钟延迟，不等同全天最终值）。12.16 本仓审计可对应套餐文本 71,390 Tokens、10 张生产图（04 创作编辑部单列 69,795 Tokens；04/02 合计 71,390 Tokens），其余 259,559 Tokens 未逐笔归因，覆盖率为 21.6%，仅代表本地审计范围，不证明其余 Tokens 没有产出。value-daily 12.17 为本地规则与本地渲染，未调用文本模型：24 个仓库、3 个新提交、85 条外部线索；分析与海报为本地规则/渲染，短片 7.5s。12.17 两条新作品已通过创作者中心登录态只读扫描核验并以公开分享页交叉验证作者与时长；平均播放占比 3.39%、1.01%。语音合成 25 字符为 12.15 TTS 短文本记录，未核验是否进入成片。5 小时窗口查询时未返回已用绝对值，因此显示 0%，不等同证明未使用。09:32 一次 Seed Evolving 编辑建议请求返回 503，未产生可核验 usage，未自动重试或走现金；11:03 扫描未调用新模型，封面使用真实作品封面本地增强，未生成新图像。本页为价值形成机制的研究型可视化，不构成收益、能力评分或外部价值兑现证明。</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('zh-CN');
+  const pad2 = n => String(n).padStart(2, '0');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  if (window.top !== window.self) document.documentElement.classList.add('embed');
+  const dock = $('#dock');
+  function stickyH(){ return Math.ceil(dock.getBoundingClientRect().height || 0); }
+  function refreshScrollMargins(){
+    const h = stickyH() + 10;
+    document.documentElement.style.setProperty('--dock-h', h + 'px');
+    $$('.act, .hero').forEach(el => el.style.scrollMarginTop = h + 'px');
+  }
+  window.addEventListener('resize', refreshScrollMargins);
+
+  /* ---------- data ---------- */
+  const D = {
+    days:[
+      {key:'2026-12-15',label:'12.15',plan:50960,platform:9909,req:3,images:0,chars:25},
+      {key:'2026-12-16',label:'12.16',plan:330949,platform:9096,req:3,images:19,chars:0},
+      {key:'2026-12-17',label:'12.17',plan:229,platform:135,req:1,images:0,chars:0,today:true}
+    ],
+    records:[
+      {day:'2026-12-15',family:'豆包',model:'Seed Evolving',tokens:34610},
+      {day:'2026-12-15',family:'GLM',model:'GLM 5.4',tokens:16350},
+      {day:'2026-12-16',family:'DeepSeek',model:'DeepSeek V4.1 Flash',tokens:124033},
+      {day:'2026-12-16',family:'豆包',model:'Seed Evolving',tokens:63651},
+      {day:'2026-12-16',family:'GLM',model:'GLM 5.4',tokens:68831},
+      {day:'2026-12-16',family:'豆包',model:'Seed 2.0 Mini',tokens:50647},
+      {day:'2026-12-16',family:'豆包',model:'Seed 2.1 Pro',tokens:23787},
+      {day:'2026-12-17',family:'豆包',model:'Seed Evolving',tokens:229}
+    ]
+  };
+  const SLICE_LABEL = {all:'3日合计','2026-12-15':'12.15','2026-12-16':'12.16','2026-12-17':'12.17'};
+  const SLICE_ORDER = ['2026-12-15','2026-12-16','2026-12-17','all'];
+  const state = {slice:'2026-12-16', layer:2, explode:68, matrixSel:null, starSel:'value'};
+
+  function stats(key){
+    const days = key === 'all' ? D.days.slice() : D.days.filter(d => d.key === key);
+    const sum = f => days.reduce((s, d) => s + (d[f] || 0), 0);
+    const plan = sum('plan'), platform = sum('platform'), req = sum('req'), images = sum('images'), chars = sum('chars');
+    const recs = key === 'all' ? D.records.slice() : D.records.filter(r => r.day === key);
+    const fam = {'豆包':0,'DeepSeek':0,'GLM':0};
+    recs.forEach(r => { fam[r.family] = (fam[r.family] || 0) + r.tokens; });
+    const audit = (key === 'all' || key === '2026-12-16') ? 71390 : 0;
+    const attributionAudited = (key === 'all' || key === '2026-12-16');
+    return {key, days, plan, platform, req, images, chars, fam, audit, unassigned: plan - audit,
+      coverage: plan ? (audit / plan * 100) : 0, attributionAudited,
+      works: (key === '2026-12-17' || key === 'all'),
+      ttsKnown: key === 'all' || key === '2026-12-15'};
+  }
+
+  /* ---------- layers ---------- */
+  const LAYERS = [
+    {id:'input', num:'01', name:'AI 资源投入', status:'已记录', tone:'ok', color:'#5fe7ff',
+     q:'投入了什么、多少可以被追溯？',
+     ev:'12.16：Agent Plan 文本 330,949 Tokens、独立平台 9,096 Tokens、19 张图像、月度套餐额度 20.28%。',
+     gap:'仅记录套餐内用量，未查询现金账单，不估算费用、能耗或视频消耗。'},
+    {id:'output', num:'02', name:'作品产出', status:'有记录 · 归因不全', tone:'ok', color:'#5fe7ff',
+     q:'是否留下了可以被外部核验的作品？',
+     ev:'12.17 11:03 已核验 2 条新作品；12.16 04 创作编辑部形成 9 个正式选题、6 张精选封面；value-daily 12.17 记录 3 个新提交。',
+     gap:'本仓审计仅可对应 12.16 套餐文本的 21.6%（71,390 / 330,949 Tokens），其余调用未逐笔归因。'},
+    {id:'capability', num:'03', name:'能力沉淀', status:'断裂 · 待验证', tone:'fault', color:'#ff7a66',
+     q:'一次成功创作是否形成了能够迁移到其他项目的方法、组件或 Skill？',
+     ev:'本页尚无已核验的方法、组件或 Skill 复用记录。04 编辑部留下了选题、底图与封面，但是否沉淀为可复用资产未审计。',
+     gap:'作品产出 → 能力沉淀的传导线在这里断开：有成果，不等于形成了可迁移的能力。'},
+    {id:'advantage', num:'04', name:'竞争优势', status:'待验证', tone:'wait', color:'#93a9bf',
+     q:'这些能力组合是否形成可持续、可复制的相对优势？',
+     ev:'本页没有竞品对比、能力复用率、外部评审或同规模交付记录。',
+     gap:'没有比较基准，不能把调用量或作品数量当成竞争优势。'},
+    {id:'demand', num:'05', name:'外部需求', status:'弱信号', tone:'weak', color:'#ffb454',
+     q:'是否有人持续需要、愿意反复使用或付费？',
+     ev:'12.17 两条新作品获得 393 播放、24 赞评藏转，平均播放占比 3.39% / 1.01%；value-daily 同日记录 85 条外部线索。',
+     gap:'播放与线索不等于需求验证：尚无付费、复购、合同或持续使用记录。'},
+    {id:'value', num:'06', name:'价值兑现', status:'未验证', tone:'wait', color:'#93a9bf',
+     q:'是否形成可核验的收入、预算、合同或持续使用？',
+     ev:'未查询现金账单；本页没有已核验的付费、合同或预算入账记录。',
+     gap:'外部需求 → 价值兑现的路径尚未点亮，不给未验证的峰顶补光。'}
+  ];
+
+  /* ---------- hero layer detail ---------- */
+  function renderLayerDetail(){
+    const l = LAYERS[state.layer];
+    const box = $('#layerDetail');
+    box.style.setProperty('--ldc', l.color);
+    box.innerHTML = `
+      <div class="ld-top"><span class="ld-num">${l.num} / 06 · VALUE LAYER</span><span class="ld-status ${l.tone}">${esc(l.status)}</span></div>
+      <h3>${esc(l.name)}</h3>
+      <p class="ld-q">${esc(l.q)}</p>
+      <div class="ld-row"><b>当前证据</b><span>${esc(l.ev)}</span></div>
+      <div class="ld-row gap"><b>缺口</b><span>${esc(l.gap)}</span></div>`;
+  }
+  function renderLayerPills(){
+    const box = $('#layerPills'); if (!box) return;
+    box.innerHTML = LAYERS.map((l, i) => `<button type="button" data-i="${i}" data-tone="${l.tone}" class="${i===state.layer?'on':''}" aria-pressed="${i===state.layer}"><i>${l.num}</i>${esc(l.name)}</button>`).join('');
+    box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => selectLayer(+b.dataset.i)));
+  }
+  function selectLayer(i){
+    state.layer = Math.max(0, Math.min(5, i));
+    renderLayerDetail();
+    renderStack();
+    renderLayerPills();
+  }
+
+  /* ---------- stack SVG ---------- */
+  function roundPoly(pts, r){
+    const n = pts.length;
+    let d = '';
+    for (let i = 0; i < n; i++){
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+      const v1x = p0[0]-p1[0], v1y = p0[1]-p1[1], v2x = p2[0]-p1[0], v2y = p2[1]-p1[1];
+      const l1 = Math.hypot(v1x, v1y) || 1, l2 = Math.hypot(v2x, v2y) || 1;
+      const ax = p1[0] + v1x / l1 * r, ay = p1[1] + v1y / l1 * r;
+      const bx = p1[0] + v2x / l2 * r, by = p1[1] + v2y / l2 * r;
+      d += (i === 0 ? `M ${ax.toFixed(1)} ${ay.toFixed(1)} ` : `L ${ax.toFixed(1)} ${ay.toFixed(1)} `);
+      d += `Q ${p1[0]} ${p1[1]} ${bx.toFixed(1)} ${by.toFixed(1)} `;
+    }
+    return d + 'Z';
+  }
+  const PLATE_CORNERS = [[-188,-35],[204,-11],[188,35],[-204,11]];
+  const PLATE_TOP = roundPoly(PLATE_CORNERS, 15);
+  const PLATE_SIDE = roundPoly(PLATE_CORNERS.map(p => [p[0], p[1] + 11]), 15);
+  const PLATE_SHINE = 'M -176 -28 L 188 -7';
+
+  function plateMini(i, accent, lit){
+    const o = lit ? .72 : .34;
+    const a = accent;
+    if (i === 0) return `<g transform="translate(108,0)" opacity="${o}" stroke="${a}" fill="none" stroke-width="1.4">
+      <path d="M-52 -16 V16 M-36 -22 V22 M-20 -12 V12 M-4 -19 V19 M12 -9 V9 M28 -15 V15 M44 -6 V6"/>
+      <path d="M-56 22 C-30 8 -10 26 12 12 S44 6 58 14" stroke-dasharray="2 4" opacity=".8"/></g>`;
+    if (i === 1) return `<g transform="translate(108,0)" opacity="${o}" stroke="${a}" fill="none" stroke-width="1.4">
+      <rect x="-52" y="-17" width="42" height="30" rx="4"/><rect x="-20" y="-12" width="42" height="30" rx="4"/><rect x="12" y="-17" width="42" height="30" rx="4"/>
+      <path d="M-44 -6 H-20 M-44 0 H-28 M-12 -1 H12 M20 -6 H44 M20 0 H36"/></g>`;
+    if (i === 2) return `<g transform="translate(108,0)" opacity="${o}" stroke="${a}" fill="none" stroke-width="1.4">
+      <path d="M-48 8 L-22 -12 L4 4 L30 -14 L52 6 M-48 8 L4 4 L52 6 M-22 -12 L30 -14" opacity=".7"/>
+      <circle cx="-48" cy="8" r="4" fill="${a}"/><circle cx="-22" cy="-12" r="4" fill="${a}"/><circle cx="4" cy="4" r="4" fill="${a}"/><circle cx="30" cy="-14" r="4" fill="${a}"/><circle cx="52" cy="6" r="4" fill="${a}"/></g>`;
+    if (i === 3) return `<g transform="translate(108,0)" opacity="${o}" stroke="${a}" fill="none" stroke-width="1.4">
+      <path d="M0 -24 L50 0 L0 24 L-50 0 Z"/><path d="M0 -15 L31 0 L0 15 L-31 0 Z" opacity=".72"/><path d="M0 -6 L12 0 L0 6 L-12 0 Z" opacity=".72"/></g>`;
+    if (i === 4) return `<g transform="translate(108,0)" opacity="${o}" stroke="${a}" fill="none" stroke-width="1.4">
+      <path d="M-54 10 L-26 -10 L4 8 L36 -12 L54 4 M-26 -10 L4 8 L36 -12" opacity=".65"/>
+      <circle cx="-54" cy="10" r="5"/><circle cx="-26" cy="-10" r="4"/><circle cx="4" cy="8" r="6"/><circle cx="36" cy="-12" r="4"/><circle cx="54" cy="4" r="3"/></g>`;
+    return `<g transform="translate(108,0)" opacity="${o}" stroke="${a}" fill="none" stroke-width="1.4">
+      <circle r="24"/><circle r="15" opacity=".7"/><circle r="6"/><path d="M-34 0 H34 M0 -28 V28" opacity=".55"/></g>`;
+  }
+
+  function renderStack(){
+    const svg = $('#stackSvg'); if (!svg) return;
+    const W = 900, H = 640, cx = 560, y0 = 320;
+    const gap = 76 + (state.explode / 100) * 44; // 76..120
+    const ys = LAYERS.map((l, i) => y0 + (2.5 - i) * gap);
+    const styles = {
+      ok:   {top:'url(#pgOk)',   edge:'rgba(95,231,255,.72)',  side:'rgba(18,66,84,.82)', dot:'#5fe7ff'},
+      fault:{top:'url(#pgFault)',edge:'rgba(255,122,102,.88)',side:'rgba(78,26,22,.86)', dot:'#ff7a66'},
+      weak: {top:'url(#pgWeak)', edge:'rgba(255,180,84,.67)', side:'rgba(64,45,16,.82)', dot:'#ffb454'},
+      wait: {top:'url(#pgWait)', edge:'rgba(190,208,224,.34)',side:'rgba(20,29,39,.85)', dot:'#8095a8'}
+    };
+    let defs = `<defs>
+      <linearGradient id="pgOk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(95,231,255,.28)"/><stop offset=".48" stop-color="rgba(36,94,112,.30)"/><stop offset="1" stop-color="rgba(7,19,28,.78)"/></linearGradient>
+      <linearGradient id="pgFault" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,122,102,.30)"/><stop offset=".5" stop-color="rgba(78,30,28,.34)"/><stop offset="1" stop-color="rgba(15,8,10,.8)"/></linearGradient>
+      <linearGradient id="pgWeak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,180,84,.24)"/><stop offset=".5" stop-color="rgba(72,51,19,.28)"/><stop offset="1" stop-color="rgba(14,12,9,.78)"/></linearGradient>
+      <linearGradient id="pgWait" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(220,232,244,.16)"/><stop offset=".5" stop-color="rgba(40,53,66,.26)"/><stop offset="1" stop-color="rgba(8,12,18,.78)"/></linearGradient>
+      <linearGradient id="flowOk" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="rgba(95,231,255,.18)"/><stop offset=".5" stop-color="rgba(95,231,255,.92)"/><stop offset="1" stop-color="rgba(200,250,255,.9)"/></linearGradient>
+      <linearGradient id="flowFault" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="rgba(255,122,102,.2)"/><stop offset=".5" stop-color="rgba(255,122,102,.9)"/><stop offset="1" stop-color="rgba(255,170,150,.85)"/></linearGradient>
+      <linearGradient id="flowDim" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="rgba(180,200,220,.1)"/><stop offset=".5" stop-color="rgba(180,200,220,.48)"/><stop offset="1" stop-color="rgba(180,200,220,.25)"/></linearGradient>
+      <linearGradient id="axisGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.05)"/><stop offset=".5" stop-color="rgba(255,255,255,.28)"/><stop offset="1" stop-color="rgba(255,255,255,.05)"/></linearGradient>
+      <radialGradient id="plateGlow"><stop offset="0" stop-color="rgba(255,255,255,.16)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></radialGradient>
+      <filter id="softGlow" x="-40%" y="-120%" width="180%" height="340%"><feGaussianBlur stdDeviation="12"/></filter>
+      <filter id="plateShadow" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>
+    </defs>`;
+
+    let out = defs;
+    // left measurement axis
+    out += `<g aria-hidden="true">
+      <line x1="226" y1="${(ys[5]-42).toFixed(1)}" x2="226" y2="${(ys[0]+50).toFixed(1)}" stroke="url(#axisGrad)" stroke-width="1"/>
+      ${Array.from({length: 37}, (_, k) => { const yy = ys[5]-42 + k*((ys[0]+50-(ys[5]-42))/36); return `<line x1="226" y1="${yy.toFixed(1)}" x2="${k%6===0?238:232}" y2="${yy.toFixed(1)}" stroke="rgba(255,255,255,${k%6===0?.24:.1})" stroke-width="1"/>`; }).join('')}
+    </g>`;
+
+    // vertical flow strands between adjacent layers
+    for (let i = 0; i < 5; i++){
+      const yb = ys[i] - 35;         // lower layer top edge
+      const yt = ys[i+1] + 46;       // upper layer bottom edge (incl. thickness)
+      if (yb - yt < 5) continue;
+      const isOk = i === 0;
+      const isFault = i === 1;
+      const isUpperFault = i === 4;
+      const cls = isOk ? 'ok' : isFault ? 'fault' : 'dim';
+      const stroke = isOk ? 'url(#flowOk)' : isFault ? 'url(#flowFault)' : 'url(#flowDim)';
+      const dash = isOk ? '' : 'stroke-dasharray="4 6"';
+      [-34, 0, 34].forEach((dx, k) => {
+        const x = cx + dx;
+        const op = isOk ? (.92 - k*.16) : (isFault ? (.88 - k*.16) : (.5 - k*.1));
+        out += `<line x1="${x}" y1="${yb.toFixed(1)}" x2="${x}" y2="${yt.toFixed(1)}" stroke="${stroke}" stroke-width="${isOk?2.2:1.6}" opacity="${op}" ${dash} stroke-linecap="round"/>`;
+        if (isOk && !reduced) out += `<circle r="2.4" fill="#e7fdff"><animate attributeName="cy" values="${yb.toFixed(1)};${yt.toFixed(1)}" dur="1.8s" begin="${k*.35}s" repeatCount="indefinite"/><animate attributeName="cx" values="${x};${x}" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="${k*.35}s" repeatCount="indefinite"/></circle>`;
+      });
+      if ((isFault || isUpperFault) && (yb - yt > 15)){
+        const midY = (yb + yt) / 2;
+        const col = isFault ? '#ff7a66' : '#9db1c4';
+        const txt = isFault ? '断裂 01 · 缺少可复用证据' : '未点亮 · 无付费 / 复购记录';
+        out += `<g class="fault-chip" transform="translate(${cx},${midY.toFixed(1)})" aria-hidden="true">
+          <rect x="-88" y="-10" width="176" height="20" rx="10" fill="rgba(8,10,14,.9)" stroke="${col}" stroke-opacity=".62" stroke-width="1"/>
+          <circle cx="-76" cy="0" r="2.4" fill="${col}"/>
+          <text x="0" y="3.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="${col}" letter-spacing=".03em">${txt}</text>
+        </g>`;
+      }
+    }
+
+    // plates bottom -> top (draw upper first so lower overlaps closer to camera)
+    for (let idx = LAYERS.length - 1; idx >= 0; idx--){
+      const l = LAYERS[idx], st = styles[l.tone], cy = ys[idx], active = idx === state.layer;
+      out += `<g class="plate ${l.tone}${active ? ' active' : ''}" data-i="${idx}" tabindex="0" role="button" aria-label="${esc(l.num)} ${esc(l.name)} ${esc(l.status)}" transform="translate(${cx},${cy.toFixed(1)})">
+        ${active ? `<ellipse cx="0" cy="10" rx="240" ry="58" fill="url(#plateGlow)" filter="url(#softGlow)" opacity=".9"/>` : ''}
+        <path d="${PLATE_SIDE}" fill="${st.side}" opacity=".95"/>
+        <path d="${PLATE_TOP}" fill="${st.top}" stroke="${st.edge}" stroke-width="${active ? 2.1 : 1.25}" ${l.tone==='wait'||l.tone==='fault'||l.tone==='weak' ? 'stroke-dasharray="7 5"' : ''} filter="url(#plateShadow)"/>
+        <path d="${PLATE_SHINE}" fill="none" stroke="rgba(255,255,255,${active ? .65 : .32})" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M -188 15 L 188 39" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+        ${plateMini(idx, l.color, active)}
+        <text class="t-num" x="-184" y="4" font-size="29" font-weight="900" fill="rgba(255,255,255,${active ? .82 : .34})" font-family="ui-monospace,Menlo,monospace" letter-spacing="-.04em">${l.num}</text>
+        <text class="t-name" x="-128" y="-3" font-size="15" font-weight="850" fill="${active ? '#ffffff' : 'rgba(238,243,248,.88)'}" letter-spacing=".01em">${esc(l.name)}</text>
+        <text class="t-stat" x="-127" y="13" font-size="8.4" font-weight="700" fill="${st.dot}" opacity=".95" letter-spacing=".055em">${esc(l.status)}</text>
+        <circle cx="178" cy="-21" r="3.3" fill="${st.dot}"/>
+      </g>`;
+    }
+
+    // axis tick labels (left)
+    for (let idx = 0; idx < LAYERS.length; idx++){
+      const l = LAYERS[idx], st = styles[l.tone], cy = ys[idx], active = idx === state.layer;
+      out += `<g class="axis-row" data-i="${idx}" tabindex="0" role="button" aria-label="选择 ${esc(l.name)}">
+        <rect x="38" y="${(cy-20).toFixed(1)}" width="182" height="40" rx="8" fill="transparent"/>
+        <line x1="244" y1="${cy.toFixed(1)}" x2="346" y2="${cy.toFixed(1)}" stroke="rgba(255,255,255,${active?.22:.1})" stroke-width="1" stroke-dasharray="2 5"/>
+        <circle cx="42" cy="${cy.toFixed(1)}" r="3.6" fill="${st.dot}" opacity="${active?1:.72}"/>
+        <text x="54" y="${(cy+3.4).toFixed(1)}" font-size="10.5" font-weight="700" fill="${active ? '#f4f8fc' : '#879db3'}" letter-spacing=".04em">${l.num} · ${esc(l.name)}</text>
+        <text x="212" y="${(cy+3.4).toFixed(1)}" text-anchor="end" font-size="8.6" font-weight="700" fill="${st.dot}" opacity="${active?1:.75}" font-family="ui-monospace,Menlo,monospace">${esc(l.status)}</text>
+      </g>`;
+    }
+    svg.innerHTML = out;
+    svg.querySelectorAll('.plate,.axis-row').forEach(el => {
+      el.addEventListener('click', () => selectLayer(+el.dataset.i));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectLayer(+el.dataset.i); } });
+    });
+  }
+
+  /* ---------- hero KPIs ---------- */
+  function renderHero(){
+    const s = stats(state.slice);
+    $('#sliceName').textContent = SLICE_LABEL[state.slice];
+    $('#kpiTokens').innerHTML = `${fmt(s.plan)}<small>Tokens</small>`;
+    $('#kpiTokensNote').textContent = state.slice === 'all' ? '12.15–12.17 套餐内合计 · 12.17 为 07:04 时点' : `${SLICE_LABEL[state.slice]} 套餐内用量${state.slice==='2026-12-17'?' · 07:04 查询时点':''}`;
+    $('#kpiImages').innerHTML = `${fmt(s.images)}<small>张</small>`;
+    $('#kpiImagesNote').textContent = s.images ? 'Seedream Flash 18 · Pro 1 · 均在套餐内' : '当日无图像生成记录';
+    $('#kpiCov').innerHTML = s.attributionAudited ? `${s.coverage.toFixed(1)}<small>%</small>` : `—<small>未审计</small>`;
+    $('#kpiCovNote').textContent = s.attributionAudited ? `${fmt(s.audit)} / ${fmt(s.plan)} Tokens · 仅 12.16 本地审计` : '当日未保存逐笔产出映射';
+    if (s.works){
+      $('#kpiFeedback').innerHTML = `393<small>播放</small>`;
+      $('#kpiFeedbackNote').textContent = '24 赞评藏转 · 2 条新作品（12.17 11:03 核验）';
+    } else {
+      $('#kpiFeedback').textContent = '—';
+      $('#kpiFeedbackNote').textContent = '12.17 11:03 才完成作品扫描核验';
+    }
+  }
+
+  /* ---------- ACT 2 sankey ---------- */
+  const FAM_COLORS = {'豆包':'#5fe7ff','DeepSeek':'#7aa8ff','GLM':'#ffb454'};
+  function ribbon(x0,y0a,y0b,x1,y1a,y1b){
+    const dx = Math.max(40, (x1 - x0) * .48);
+    return `M ${x0} ${y0a} C ${x0+dx} ${y0a} ${x1-dx} ${y1a} ${x1} ${y1a} L ${x1} ${y1b} C ${x1-dx} ${y1b} ${x0+dx} ${y0b} ${x0} ${y0b} Z`;
+  }
+  function renderSankey(){
+    const s = stats(state.slice);
+    const svg = $('#sankeySvg'); if (!svg) return;
+    const families = Object.entries(s.fam).filter(([,v]) => v > 0).sort((a,b) => b[1]-a[1]);
+    const total = families.reduce((a,[,v]) => a + v, 0) || 1;
+    const top = 46, bot = 246, areaH = bot - top;
+    const leftW = 160, leftX = 36;
+    const rightX = 520, rightW = 190;
+    const gap = 13;
+    let avail = areaH - gap * Math.max(0, families.length - 1);
+    let fams = families.map(([name, val]) => {
+      const rawH = Math.max(12, (val / total) * areaH);
+      return {name, val, h: rawH};
+    });
+    // normalize heights to fit available
+    const sumH = fams.reduce((a,f) => a + f.h, 0) || 1;
+    const kH = Math.min(1, (areaH - gap * Math.max(0, fams.length - 1)) / sumH);
+    fams.forEach(f => f.h = Math.max(12, f.h * kH));
+    const fhTotal = fams.reduce((a,f) => a + f.h, 0) + gap * Math.max(0, fams.length - 1);
+    let fy = top + Math.max(0, (areaH - fhTotal) / 2);
+    fams.forEach(f => { f.y = fy; fy += f.h + gap; });
+    const planTop = top + Math.max(0, (areaH - fhTotal) / 2);
+    let out = `<defs>
+      <linearGradient id="srcG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(95,231,255,.22)"/><stop offset="1" stop-color="rgba(95,231,255,.07)"/></linearGradient>
+      <pattern id="hatchPat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(153,173,194,.24)" stroke-width="1.4"/></pattern>
+    </defs>`;
+    out += `<text x="36" y="24" font-size="9.5" font-weight="700" letter-spacing=".14em" fill="#7e94aa" font-family="ui-monospace,Menlo,monospace">套餐文本 → 模型家族</text>`;
+    out += `<text x="944" y="24" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".06em" fill="#6f869d" font-family="ui-monospace,Menlo,monospace">${esc(SLICE_LABEL[state.slice])} · 宽度按 Tokens 比例</text>`;
+    // left source node
+    out += `<g>
+      <rect x="${leftX}" y="${planTop.toFixed(1)}" width="${leftW}" height="${Math.max(34, fhTotal).toFixed(1)}" rx="13" fill="url(#srcG)" stroke="rgba(95,231,255,.5)"/>
+      <text x="${leftX+14}" y="${(planTop+23).toFixed(1)}" font-size="11" font-weight="800" fill="#eef6fc">Agent Plan 文本</text>
+      <text x="${leftX+14}" y="${(planTop+47).toFixed(1)}" font-size="21" font-weight="850" fill="#5fe7ff" font-family="ui-monospace,Menlo,monospace">${fmt(s.plan)}</text>
+      <text x="${leftX+14}" y="${(planTop+63).toFixed(1)}" font-size="9.5" fill="#7e94aa" font-family="ui-monospace,Menlo,monospace">Tokens · WithinPlan</text>
+    </g>`;
+    // source segment flows stack matching source node top
+    let srcCursor = planTop;
+    fams.forEach((f, i) => {
+      const segH = f.h / fhTotal * Math.max(34, fhTotal);
+      const rh = f.h, y0 = srcCursor, y1 = f.y;
+      const col = FAM_COLORS[f.name] || '#5fe7ff';
+      out += `<path d="${ribbon(leftX+leftW, y0, y0+rh, rightX, y1, y1+rh)}" fill="${col}" opacity=".22"/>
+        <path d="${ribbon(leftX+leftW, y0, y0+rh, rightX, y1, y1+rh)}" fill="none" stroke="${col}" stroke-opacity=".54" stroke-width="1"/>`;
+      srcCursor += rh;
+      const share = (f.val / total * 100).toFixed(1);
+      out += `<g>
+        <rect x="${rightX}" y="${f.y.toFixed(1)}" width="${rightW}" height="${Math.max(24,f.h).toFixed(1)}" rx="11" fill="rgba(8,14,21,.72)" stroke="${col}" stroke-opacity=".48"/>
+        <circle cx="${rightX+15}" cy="${(f.y + Math.max(24,f.h)/2).toFixed(1)}" r="3.5" fill="${col}"/>
+        <text x="${rightX+27}" y="${(f.y + Math.max(24,f.h)/2 - 4).toFixed(1)}" font-size="11.5" font-weight="800" fill="#eef6fc">${esc(f.name)} <tspan fill="#7e94aa" font-weight="600" font-size="9.5">· ${share}%</tspan></text>
+        <text x="${rightX+27}" y="${(f.y + Math.max(24,f.h)/2 + 11).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" font-family="ui-monospace,Menlo,monospace">${fmt(f.val)} T</text>
+      </g>`;
+    });
+    // divider
+    out += `<line x1="36" y1="278" x2="944" y2="278" stroke="rgba(255,255,255,.1)"/>`;
+    out += `<text x="36" y="302" font-size="9.5" font-weight="700" letter-spacing=".14em" fill="#7e94aa" font-family="ui-monospace,Menlo,monospace">归因通道 · 消耗到本仓产出的可归因覆盖</text>`;
+    out += `<text x="944" y="302" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing=".06em" fill="${s.attributionAudited ? '#ffb454' : '#6f869d'}" font-family="ui-monospace,Menlo,monospace">${s.attributionAudited ? '仅按 12.16 本地审计文件' : '当日无本地审计映射'}</text>`;
+    const bTop = 326, bBot = 512, bH = bBot - bTop;
+    const left2X = 36, left2W = 160;
+    out += `<rect x="${left2X}" y="${bTop}" width="${left2W}" height="${bH}" rx="13" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.18)"/>
+      <text x="${left2X+14}" y="${bTop+24}" font-size="11" font-weight="800" fill="#eef6fc">${esc(SLICE_LABEL[state.slice])} 套餐文本</text>
+      <text x="${left2X+14}" y="${bTop+48}" font-size="20" font-weight="850" fill="#eef6fc" font-family="ui-monospace,Menlo,monospace">${fmt(s.plan)}</text>
+      <text x="${left2X+14}" y="${bTop+65}" font-size="9.5" fill="#7e94aa" font-family="ui-monospace,Menlo,monospace">Tokens</text>`;
+    const right2X = 610, right2W = 334;
+    if (s.attributionAudited && s.audit > 0){
+      const audH = Math.max(28, s.audit / s.plan * bH);
+      const unH = Math.max(28, bH - audH - 12);
+      out += `<path d="${ribbon(left2X+left2W, bTop, bTop+audH, right2X, bTop, bTop+audH)}" fill="rgba(95,231,255,.24)" stroke="rgba(95,231,255,.55)" stroke-width="1"/>`;
+      out += `<path d="${ribbon(left2X+left2W, bTop+audH+1, bTop+bH, right2X, bTop+audH+12, bTop+audH+12+unH)}" fill="url(#hatchPat)" stroke="rgba(160,180,200,.22)" stroke-width="1"/>`;
+      out += `<g><rect x="${right2X}" y="${bTop}" width="${right2W}" height="${audH}" rx="11" fill="rgba(10,28,38,.82)" stroke="rgba(95,231,255,.6)"/>
+        <text x="${right2X+16}" y="${(bTop+audH/2-3).toFixed(1)}" font-size="11.5" font-weight="800" fill="#dff8ff">本仓审计留痕 <tspan font-family="ui-monospace,Menlo,monospace" fill="#5fe7ff">${fmt(s.audit)} T</tspan></text>
+        <text x="${right2X+16}" y="${(bTop+audH/2+12).toFixed(1)}" font-size="9.5" fill="#83a8be">04 创作编辑部 69,795 · 覆盖率 ${s.coverage.toFixed(1)}%</text></g>`;
+      const uy = bTop + audH + 12;
+      out += `<g><rect x="${right2X}" y="${uy}" width="${right2W}" height="${unH}" rx="11" fill="rgba(12,18,25,.72)" stroke="rgba(170,190,210,.28)" stroke-dasharray="6 5"/>
+        <text x="${right2X+16}" y="${(uy+unH/2-3).toFixed(1)}" font-size="11.5" font-weight="800" fill="#cfdbe7">未逐笔归因 / 未知产出 <tspan font-family="ui-monospace,Menlo,monospace" fill="#c5d2df">${fmt(s.unassigned)} T</tspan></text>
+        <text x="${right2X+16}" y="${(uy+unH/2+12).toFixed(1)}" font-size="9.5" fill="#8095a8">${(s.unassigned/s.plan*100).toFixed(1)}% · 不代表没有产出，只代表本仓未留痕</text></g>`;
+    } else {
+      const unH = bH;
+      out += `<path d="${ribbon(left2X+left2W, bTop, bTop+bH, right2X, bTop, bTop+unH)}" fill="url(#hatchPat)" stroke="rgba(160,180,200,.22)" stroke-width="1"/>`;
+      out += `<g><rect x="${right2X}" y="${bTop}" width="${right2W}" height="${unH}" rx="11" fill="rgba(12,18,25,.72)" stroke="rgba(170,190,210,.28)" stroke-dasharray="6 5"/>
+        <text x="${right2X+16}" y="${(bTop+unH/2-4).toFixed(1)}" font-size="12" font-weight="800" fill="#cfdbe7">${state.slice==='2026-12-17' ? '未逐笔归因 · 07:04 时点仍在累积' : '未逐笔归因 · 未保存逐笔产出映射'}</text>
+        <text x="${right2X+16}" y="${(bTop+unH/2+14).toFixed(1)}" font-size="10" fill="#8095a8" font-family="ui-monospace,Menlo,monospace">${fmt(s.unassigned)} T · 100%</text></g>`;
+      out += `<g transform="translate(${(left2X+left2W+right2X)/2},${bTop+bH/2})"><rect x="-88" y="-11" width="176" height="22" rx="11" fill="rgba(10,12,16,.9)" stroke="rgba(255,180,84,.4)"/><text x="0" y="3.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffb454">${state.slice==='2026-12-17'?'聚合延迟 · 不代表没有产出':'当日未做逐笔归因'}</text></g>`;
+    }
+    svg.innerHTML = out;
+    // units row
+    const unit = $('#unitRow');
+    unit.innerHTML = `
+      <div class="unit"><span>独立平台推理统计</span><b>${fmt(s.platform)}<small>Tokens · ${s.req} 次请求</small></b><i>不与套餐明细相加，计费归属以账单为准</i></div>
+      <div class="unit"><span>图像生成</span><b>${fmt(s.images)}<small>张 · Seedream</small></b><i>${s.images ? 'Flash 18 · Pro 1，均在套餐内' : '当日无图像记录'}</i></div>
+      <div class="unit"><span>语音合成</span><b>${s.ttsKnown ? '25' : '0'}<small>字符 · TTS</small></b><i>${s.ttsKnown ? '12.15 短文本记录，未核验是否进入成片' : '当日无 TTS 记录'}</i></div>`;
+    $('#flowSliceLabel').textContent = SLICE_LABEL[state.slice];
+    // replay entrance
+    const wrap = $('#flowWrap'); wrap.classList.remove('anim-in'); void wrap.offsetWidth; wrap.classList.add('anim-in');
+  }
+
+  /* ---------- ACT 3 matrix ---------- */
+  const MX_COLS = ['04 创作生产','02 价值日报','01 画像','03 探索','外部世界'];
+  const MX_ROWS = [
+    {name:'文本推理与编辑', cells:[
+      {v:'69,795 T',s:'22 次文本 · 04 审计',tone:'main',detail:'12.16 04 创作编辑部：22 次文本调用，69,795 Tokens；36 个候选命题 → 20 初筛 → 9 正式选题。'},
+      {v:'—',s:'未单列 · 本地规则',tone:'dim',detail:'02 价值日报链为本地规则与本地渲染，未调用文本模型。12.16 本地审计中 04 单列 69,795 Tokens，04 与 02 合计 71,390 Tokens。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'01 画像不在本次 02 审计范围内，不推断没有调用。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'03 探索不在本次 02 审计范围内。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'外部世界没有本仓文本调用审计。'}
+    ]},
+    {name:'图像生成与封面', cells:[
+      {v:'19 张',s:'10 可归因 · 6 精选封面',tone:'main',detail:'12.16 套餐内图像 19 张：Seedream Flash 18 张、Pro 1 张；04 创作编辑部 9 张底图、6 张精选封面（红队替换）、1 次收窄、8 次 QC 调整；04/02 本地审计可对应 10 张生产图。'},
+      {v:'—',s:'本地海报渲染',tone:'dim',detail:'02 价值日报海报为本地渲染，不占用生成图像。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'01 画像无本页可核验图像记录。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'03 探索无本页可核验图像记录。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'外部世界的封面为真实作品封面本地增强，未生成新图像。'}
+    ]},
+    {name:'本地规则与渲染', cells:[
+      {v:'—',s:'未单列',tone:'dim',detail:'04 创作生产以文本模型与图像为主，未见本地规则渲染单列。'},
+      {v:'3.4s / 7.5s',s:'分析 / 短片 · 无文本模型',tone:'main',detail:'12.17 02:27 value-daily 本地生成：函数分析 3.4s、海报本地渲染、短片 7.5s；全部本地规则/渲染，未调用文本模型。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'01 画像无本页可核验本地渲染记录。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'03 探索无本页可核验本地渲染记录。'},
+      {v:'85 条外部线索',s:'12.17 · 24 仓 / 3 提交',tone:'main',detail:'value-daily 12.17 扫描：24 个仓库、3 个新提交、85 条外部线索，作为本地规则输出的外部线索。'}
+    ]},
+    {name:'审计与归因', cells:[
+      {v:'21.6%',s:'覆盖 71,390 T',tone:'link',detail:'12.16 套餐文本 330,949 Tokens，本仓审计可对应 71,390 Tokens（04 69,795 + 02 1,595），覆盖率 21.6%；其余 259,559 未逐笔归因。'},
+      {v:'71,390 T',s:'04 ↔ 02 留痕连接',tone:'link',detail:'目前唯一被审计核验的跨域连接：04 创作编辑部与 02 价值日报在同一 12.16 审计口径下可对应 71,390 Tokens、10 张生产图。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'01 画像未纳入本仓审计。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'03 探索未纳入本仓审计。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'未核验外部账单或价值兑现。'}
+    ]},
+    {name:'扫描、发布与反馈', cells:[
+      {v:'—',s:'未单列',tone:'dim',detail:'04 创作编辑部未单列发布扫描；发布由创作者中心适配器另行核验。'},
+      {v:'24 仓 · 3 提交',s:'85 条外部线索',tone:'main',detail:'12.17 02:27 value-daily 本地规则扫描 24 个仓库、3 个新提交、85 条外部线索。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'01 画像不在本次扫描口径内。'},
+      {v:'未观察',s:'本页无审计记录',tone:'dim',detail:'03 探索不在本次扫描口径内。'},
+      {v:'2 条 · 393 播放',s:'24 赞评藏转 · 12.17 核验',tone:'main',detail:'12.17 11:03 抖音创作者中心登录态只读扫描核验 2 条新作品：312+81 播放、24 赞评藏转；平均播放占比 3.39% / 1.01%。'}
+    ]}
+  ];
+  function renderMatrix(){
+    const grid = $('#matrixGrid');
+    let html = `<div class="mx-head">能力 / 证据领域</div>` + MX_COLS.map(c => `<div class="mx-head">${esc(c)}</div>`).join('');
+    MX_ROWS.forEach((r, ri) => {
+      html += `<div class="mx-rowlab">${esc(r.name)}</div>`;
+      r.cells.forEach((c, ci) => {
+        const clickable = c.tone !== 'dim';
+        html += `<button type="button" class="mx-cell ${c.tone}" data-r="${ri}" data-c="${ci}" ${clickable ? '' : 'tabindex="-1" aria-disabled="true"'} aria-label="${esc(r.name)} × ${esc(MX_COLS[ci])}：${esc(c.v)} ${esc(c.s)}">
+          <span class="v">${esc(c.v)}</span><span class="s">${esc(c.s)}</span></button>`;
+      });
+    });
+    grid.innerHTML = html;
+    grid.querySelectorAll('.mx-cell').forEach(btn => {
+      const r = +btn.dataset.r, c = +btn.dataset.c, cell = MX_ROWS[r].cells[c];
+      btn.addEventListener('click', () => {
+        if (cell.tone === 'dim') return;
+        state.matrixSel = r + ',' + c;
+        grid.querySelectorAll('.mx-cell').forEach(b => b.classList.remove('sel'));
+        btn.classList.add('sel');
+        $('#matrixNote').innerHTML = `<b>${esc(MX_ROWS[r].name)} × ${esc(MX_COLS[c])}</b><p>${esc(cell.detail)}</p>`;
+      });
+    });
+    // default note
+    $('#matrixNote').innerHTML = `<b>选择记录</b><p>点击任意有记录的格子查看证据依据。空单元只表示本页尚未核验；当前唯一被审计核验的跨域连接是 04 创作编辑部 ↔ 02 价值日报（12.16 审计范围，71,390 Tokens / 10 张生产图）。</p>`;
+    // apply selection if any
+    if (state.matrixSel){
+      const btn = grid.querySelector(`[data-r="${state.matrixSel.split(',')[0]}"][data-c="${state.matrixSel.split(',')[1]}"]`);
+      if (btn && !btn.classList.contains('dim')) btn.click();
+    }
+  }
+
+  /* ---------- ACT 4 fishbone + steps ---------- */
+  function fishBranch(x, y, up, title, sub, col, dash){
+    const dir = up ? -1 : 1;
+    const ty = y + dir * 98;
+    const tx = x - 118;
+    return `<g>
+      <path d="M ${x} ${y} L ${tx} ${ty}" stroke="${col}" stroke-opacity=".42" stroke-width="1.2" ${dash?'stroke-dasharray="4 5"':''}/>
+      <circle cx="${x}" cy="${y}" r="3" fill="${col}"/>
+      <text x="${tx-8}" y="${ty-8}" text-anchor="start" font-size="11.5" font-weight="800" fill="#e9f1f9">${esc(title)}</text>
+      <text x="${tx-8}" y="${ty+8}" text-anchor="start" font-size="9.6" fill="#8da3b8">${esc(sub)}</text>
+    </g>`;
+  }
+  function renderFish(){
+    const s = stats(state.slice);
+    const svg = $('#fishSvg'); if (!svg) return;
+    const spineY = 196;
+    let out = `<defs><linearGradient id="spineG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.08)"/><stop offset=".6" stop-color="rgba(255,255,255,.42)"/><stop offset="1" stop-color="rgba(255,180,84,.5)"/></linearGradient></defs>`;
+    // subtle scan lines
+    for (let k = 0; k < 5; k++) out += `<line x1="20" y1="${60 + k*68}" x2="960" y2="${60 + k*68}" stroke="rgba(255,255,255,.035)"/>`;
+    out += `<line x1="34" y1="${spineY}" x2="866" y2="${spineY}" stroke="url(#spineG)" stroke-width="2.2"/><path d="M 858 ${spineY-6} L 874 ${spineY} L 858 ${spineY+6}" fill="none" stroke="#ffb454" stroke-width="1.8"/>`;
+    out += `<text x="34" y="${spineY-8}" font-size="9" font-weight="700" fill="#5fe7ff" letter-spacing=".12em" font-family="ui-monospace,Menlo,monospace">促进 / +</text>`;
+    out += `<text x="34" y="${spineY+17}" font-size="9" font-weight="700" fill="#ff7a66" letter-spacing=".12em" font-family="ui-monospace,Menlo,monospace">削弱 / −</text>`;
+    const pos = [
+      [`套餐内图像 ${fmt(s.images)} 张`, s.images ? 'Seedream Flash 18 · Pro 1' : '当日无图像记录', '#5fe7ff', !s.images],
+      [s.attributionAudited ? `审计留痕 ${fmt(s.audit)} T` : '当日无审计留痕', s.attributionAudited ? '10 张生产图 · 12.16 口径' : '未保存逐笔产出映射', s.attributionAudited ? '#ffb454' : '#93a9bf', !s.attributionAudited],
+      ['本地规则链', '3.4s 分析 · 7.5s 短片', '#5fe7ff', false],
+      [s.works ? '12.17 核验 2 条作品' : '当日无已核验作品', s.works ? '393 播放 · 24 赞评藏转' : '外部扫描于 12.17 11:03', s.works ? '#5fe7ff' : '#93a9bf', !s.works]
+    ];
+    const neg = [
+      [`未逐笔归因 ${fmt(s.unassigned)} T`, s.attributionAudited ? `${(s.unassigned/s.plan*100).toFixed(1)}% 套餐文本` : '100% 套餐文本未映射', '#ff7a66'],
+      ['平均播放占比 3.39% / 1.01%', '仅 2 条新作品 · 12.17 核验', '#ff7a66'],
+      ['5 小时窗口 0%', '未返回已用绝对值 · 数据缺口', '#ffb454'],
+      ['无付费 / 复购记录', '未查询现金账单 · 兑现未验证', '#ff7a66']
+    ];
+    [170, 392, 614, 806].forEach((x, i) => {
+      const p = pos[i], n = neg[i];
+      out += fishBranch(x, spineY, true, p[0], p[1], p[2], p[3]);
+      out += fishBranch(x, spineY, false, n[0], n[1], n[2], i === 2);
+    });
+    // head: value realization dashed node
+    out += `<g transform="translate(920,${spineY})">
+      <circle r="34" fill="rgba(10,13,18,.8)" stroke="rgba(255,180,84,.65)" stroke-dasharray="5 5"/>
+      <text y="-3" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffb454">价值兑现</text>
+      <text y="12" text-anchor="middle" font-size="8.6" fill="#9db1c4" font-family="ui-monospace,Menlo,monospace">未验证</text>
+    </g>`;
+    svg.innerHTML = out;
+    $('#forceSliceLabel').textContent = SLICE_LABEL[state.slice];
+  }
+  function renderSteps(){
+    const svg = $('#stepSvg'); if (!svg) return;
+    const W = 980, topY = 34, baseY = 142;
+    const max = 330949;
+    const days = D.days;
+    const pt = (d, i) => {
+      const x = 210 + i * 250, v = d.plan, h = 8 + (v / max) * (baseY - topY - 8);
+      return {x, y: baseY - h, v, label: d.label, key: d.key};
+    };
+    const pts = days.map(pt);
+    const colFor = (d) => state.slice === 'all' || state.slice === d.key ? '#5fe7ff' : 'rgba(170,190,210,.28)';
+    let out = ``;
+    out += `<line x1="60" y1="${baseY}" x2="930" y2="${baseY}" stroke="rgba(255,255,255,.16)"/>`;
+    // step path
+    for (let i = 0; i < pts.length; i++){
+      const p = pts[i], on = state.slice === 'all' || state.slice === p.key;
+      const c = i === 0 ? '#5fe7ff' : i === 1 ? '#ffb454' : '#ff7a66';
+      out += `<g class="step-col" data-key="${p.key}" style="cursor:pointer">
+        <rect x="${p.x-92}" y="14" width="184" height="${baseY-4}" rx="12" fill="${on?'rgba(255,255,255,.035)':'transparent'}" stroke="${on?'rgba(255,255,255,.16)':'transparent'}"/>
+        <rect x="${p.x-30}" y="${p.y}" width="60" height="${baseY-p.y}" rx="6" fill="${c}" opacity="${on?.42:.16}"/>
+        <line x1="${p.x-30}" y1="${p.y}" x2="${p.x+30}" y2="${p.y}" stroke="${c}" stroke-width="1.5" opacity="${on?.9:.4}"/>
+        <circle cx="${p.x}" cy="${baseY}" r="3.5" fill="${on?c:'#6f869d'}"/>
+        <text x="${p.x}" y="${Math.max(30,p.y-10)}" text-anchor="middle" font-size="14" font-weight="850" fill="${on?'#f4f8fc':'#9db1c4'}" font-family="ui-monospace,Menlo,monospace">${fmt(p.v)}<tspan font-size="9" font-weight="600" fill="#7e94aa"> T</tspan></text>
+        <text x="${p.x}" y="${baseY+22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${on?'#e8f0f8':'#7e94aa'}" font-family="ui-monospace,Menlo,monospace">${p.label}</text>
+        <text x="${p.x}" y="${baseY+38}" text-anchor="middle" font-size="8.8" fill="#6f869d">${p.key==='2026-12-17'?'07:04 时点':'套餐文本'}</text>
+      </g>`;
+    }
+    // step connectors
+    for (let i = 0; i < pts.length - 1; i++){
+      const a = pts[i], b = pts[i+1];
+      const c = i === 0 ? '#5fe7ff' : '#ff7a66';
+      out += `<path d="M ${a.x+30} ${a.y} H ${b.x-30} V ${b.y}" fill="none" stroke="${c}" stroke-width="2" stroke-opacity=".7"/>`;
+      out += `<path d="M ${b.x-30} ${b.y} L ${b.x-22} ${b.y-4} V ${b.y+4} Z" fill="${c}" opacity=".7"/>`;
+    }
+    // all badge if selected all
+    if (state.slice === 'all'){
+      out += `<g transform="translate(840,28)"><rect x="-68" y="-1" width="136" height="24" rx="12" fill="rgba(95,231,255,.12)" stroke="rgba(95,231,255,.45)"/><text x="0" y="14" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5fe7ff">3日合计 ${fmt(382138)} T</text></g>`;
+    }
+    svg.innerHTML = out;
+    svg.querySelectorAll('.step-col').forEach(g => g.addEventListener('click', () => setSlice(g.dataset.key)));
+  }
+
+  /* ---------- ACT 5 star map ---------- */
+  function starNode(id, x, y, r, title, sub, col, dashed, pulse){
+    return `<g class="star-node" data-node="${id}" tabindex="0" role="button" aria-label="${esc(title)} ${esc(sub)}">
+      ${pulse ? `<circle cx="${x}" cy="${y}" r="${r+9}" fill="none" stroke="${col}" stroke-opacity=".22" stroke-width="1"/>` : ''}
+      <circle cx="${x}" cy="${y}" r="${r}" fill="${col}" fill-opacity=".12" stroke="${col}" stroke-opacity=".85" stroke-width="1.5" ${dashed?'stroke-dasharray="5 4"':''}/>
+      <circle cx="${x}" cy="${y}" r="${Math.max(3,r*.24)}" fill="${col}"/>
+      <text x="${x}" y="${y - r - 10}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#eef6fc">${esc(title)}</text>
+      <text x="${x}" y="${y + r + 17}" text-anchor="middle" font-size="9.3" fill="${col}">${esc(sub)}</text>
+    </g>`;
+  }
+  function renderStar(){
+    const s = stats(state.slice);
+    const svg = $('#starSvg'); if (!svg) return;
+    const worksOn = s.works;
+    // deterministic stars
+    const stars = [[44,38,1],[92,86,1.2],[166,28,1],[230,74,1.4],[318,42,1],[396,68,1],[470,30,1.3],[544,64,1],[628,30,1.2],[696,70,1],[778,40,1.4],[866,78,1],[928,44,1],[74,170,1],[908,166,1.2],[58,332,1],[910,326,1],[118,412,1.2],[864,420,1],[320,416,1],[682,404,1.2],[752,150,1],[260,196,1]];
+    let out = `<defs><radialGradient id="starGlow"><stop offset="0" stop-color="rgba(95,231,255,.14)"/><stop offset="1" stop-color="rgba(95,231,255,0)"/></radialGradient></defs>`;
+    out += `<ellipse cx="490" cy="225" rx="390" ry="190" fill="url(#starGlow)" opacity=".5"/>`;
+    stars.forEach(([x,y,r]) => { out += `<circle cx="${x}" cy="${y}" r="${r}" fill="#cfe3f5" opacity="${.16 + (x%7)*.025}"/>`; });
+    // faint orbit rings
+    out += `<ellipse cx="490" cy="225" rx="350" ry="165" fill="none" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 8"/>
+      <ellipse cx="490" cy="225" rx="230" ry="108" fill="none" stroke="rgba(255,255,255,.055)" stroke-dasharray="2 8"/>`;
+    // connections
+    out += `<path d="M 300 168 L 170 322" stroke="${worksOn?'rgba(95,231,255,.58)':'rgba(140,160,180,.2)'}" stroke-width="1.3" ${worksOn?'':'stroke-dasharray="4 6"'}/>`;
+    out += `<path d="M 300 168 L 490 225" stroke="${worksOn?'rgba(95,231,255,.3)':'rgba(140,160,180,.14)'}" stroke-width="1" stroke-dasharray="3 7"/>`;
+    out += `<path d="M 490 225 L 640 112" stroke="rgba(160,180,200,.22)" stroke-width="1" stroke-dasharray="4 6"/>
+      <path d="M 490 225 L 812 246" stroke="rgba(160,180,200,.22)" stroke-width="1" stroke-dasharray="4 6"/>
+      <path d="M 490 225 L 630 350" stroke="rgba(160,180,200,.22)" stroke-width="1" stroke-dasharray="4 6"/>`;
+    out += `<path d="M 470 92 Q 490 140 490 190" stroke="rgba(255,180,84,.5)" stroke-width="1.2" stroke-dasharray="4 6"/>
+      <path d="M 204 82 Q 300 120 490 200" stroke="rgba(140,165,190,.28)" stroke-width="1" stroke-dasharray="3 6"/>`;
+    // nodes
+    out += starNode('leads', 468, 80, 21, '85 条外部线索', 'value-daily 扫描 · 线索非需求', '#ffb454', true, false);
+    out += starNode('supply', 196, 78, 16, '24 仓 · 3 提交', '供给信号，不是需求', '#7fa3bf', true, false);
+    out += starNode('works', 300, 168, worksOn?27:17, worksOn?'2 条已核验作品':'当日未核验作品', worksOn?'393 播放 · 24 互动':'12.17 11:03 才有外部扫描', worksOn?'#5fe7ff':'#7e94aa', !worksOn, worksOn);
+    out += starNode('audience', 170, 322, worksOn?22:13, '内容受众', worksOn?'弱反馈 · 393 播放':'当日无反馈', worksOn?'#5fe7ff':'#71869b', !worksOn, false);
+    out += starNode('gov', 640, 112, 16, '区域决策者', '0 条已核验需求 · 假设', '#9db1c4', true, false);
+    out += starNode('industry', 812, 246, 16, '产业企业', '0 条已核验需求 · 假设', '#9db1c4', true, false);
+    out += starNode('edu', 630, 350, 16, '数学教育', '0 条已核验需求 · 假设', '#9db1c4', true, false);
+    // center value node
+    out += `<g class="star-node" data-node="value" tabindex="0" role="button" aria-label="价值兑现 0 条已核验">
+      <circle cx="490" cy="225" r="42" fill="rgba(8,11,15,.85)" stroke="rgba(255,180,84,.6)" stroke-dasharray="5 5" stroke-width="1.3"/>
+      <text x="490" y="221" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffb454">价值兑现</text>
+      <text x="490" y="236" text-anchor="middle" font-size="8.6" fill="#9db1c4" font-family="ui-monospace,Menlo,monospace">0 条已核验</text>
+    </g>`;
+    out += `<text x="490" y="432" text-anchor="middle" font-size="9" fill="#6f869d" letter-spacing=".06em" font-family="ui-monospace,Menlo,monospace">真实观察 · 弱信号 · 假设 · 缺口 —— 线索与播放不等于需求验证</text>`;
+    svg.innerHTML = out;
+    svg.querySelectorAll('.star-node').forEach(el => {
+      el.addEventListener('click', () => { state.starSel = el.dataset.node; renderDemandDetail(); });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); state.starSel = el.dataset.node; renderDemandDetail(); } });
+    });
+    $('#demandSliceLabel').textContent = SLICE_LABEL[state.slice];
+    renderDemandDetail();
+  }
+  const DEMAND_INFO = {
+    works: {k:'真实观察', h:'2 条已核验作品', p:'12.17 11:03 抖音创作者中心登录态只读扫描 + 公开分享页交叉验证：《未来真正稀缺的，是谁更早看见》312 播放 / 11 赞 / 3 评 / 3 藏，平均播放占比 3.39%；《一个普通人关于 AI 时代的长期实验》81 播放 / 3 赞 / 2 评 / 2 藏，平均播放占比 1.01%。<b>这是反馈信号，不是需求验证。</b>'},
+    audience: {k:'弱反馈', h:'内容受众', p:'两条作品合计 393 播放、24 赞评藏转；播放占比仍低。可说明有人看到，不能说明有人持续需要或愿意付费。'},
+    leads: {k:'弱信号', h:'85 条外部线索', p:'value-daily 12.17 02:27 本地规则扫描记录 85 条外部线索；尚未独立核验，也不等于需求、合同或收入。<b>线索必须被验证才进入下一层。</b>'},
+    supply: {k:'供给信号', h:'24 仓 · 3 新提交', p:'12.17 value-daily 扫描 24 个仓库、3 个新提交（grade7-math-visualized、huizhou-radar、ling-studio）。这是内部供给与活跃信号，不是外部需求证据。'},
+    gov: {k:'假设 · 缺口', h:'区域决策者', p:'候选应用场景假设；本页没有询价、预算、合同或持续使用记录。<b>0 条已核验需求证据。</b>'},
+    industry: {k:'假设 · 缺口', h:'产业企业', p:'候选应用场景假设；本页没有需求访谈、POC、合同或付费记录。<b>0 条已核验需求证据。</b>'},
+    edu: {k:'假设 · 缺口', h:'数学教育', p:'候选应用场景假设；本页没有教师/学生使用数据、付费或续用记录。<b>0 条已核验需求证据。</b>'},
+    value: {k:'缺口', h:'价值兑现', p:'未查询现金账单；本页无已核验收入、预算、合同或持续使用。播放、线索与调用量均<b>不能替代价值兑现证据</b>。'}
+  };
+  function renderDemandDetail(){
+    const info = DEMAND_INFO[state.starSel] || DEMAND_INFO.works;
+    $('#demandDetail').innerHTML = `<h4><small>${esc(info.k)}</small>${esc(info.h)}</h4><p>${info.p}</p>`;
+  }
+
+  /* ---------- global slice ---------- */
+  function setSlice(key){
+    if (!SLICE_LABEL[key]) key = '2026-12-16';
+    state.slice = key;
+    if (!(key === '2026-12-17' || key === 'all') && (state.starSel === 'works' || state.starSel === 'audience')) state.starSel = 'value';
+    $$('.tbtn').forEach(b => b.classList.toggle('on', b.dataset.slice === key));
+    const range = $('#timeRange');
+    if (range){
+      if (key === 'all') range.value = '3';
+      else range.value = String(Math.max(0, SLICE_ORDER.indexOf(key)));
+    }
+    renderHero();
+    renderSankey();
+    renderFish();
+    renderSteps();
+    renderStar();
+  }
+
+  /* ---------- wire events ---------- */
+  $$('.tbtn').forEach(b => b.addEventListener('click', () => setSlice(b.dataset.slice)));
+  const tr = $('#timeRange');
+  if (tr) tr.addEventListener('input', () => { setSlice(SLICE_ORDER[+tr.value] || '2026-12-16'); });
+  const ex = $('#explode');
+  if (ex){
+    ex.addEventListener('input', () => {
+      state.explode = +ex.value;
+      $('#explodeOut').textContent = state.explode + '%';
+      renderStack();
+    });
+  }
+  // act anchor nav
+  const actLinks = $$('#acts a');
+  actLinks.forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1), target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
+    actLinks.forEach(x => x.classList.toggle('on', x === a));
+    history.replaceState(null, '', '#' + id);
+  }));
+  // scroll spy
+  if ('IntersectionObserver' in window){
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting){
+          const id = en.target.id;
+          actLinks.forEach(a => a.classList.toggle('on', a.dataset.act === id));
+        }
+      });
+    }, {rootMargin: '-28% 0px -62% 0px', threshold: 0});
+    $$('section[data-act]').forEach(sec => obs.observe(sec));
+  }
+
+  /* ---------- init ---------- */
+  refreshScrollMargins();
+  selectLayer(2);
+  renderMatrix();
+  setSlice('2026-12-16');
+  requestAnimationFrame(refreshScrollMargins);
+  setTimeout(refreshScrollMargins, 400);
+})();
+</script>
+</body>
+</html>
