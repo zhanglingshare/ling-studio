@@ -128,9 +128,9 @@ body{font-family:"Noto Sans CJK SC","Noto Sans CJK HK","Noto Sans CJK JP",system
 </head>
 <body>
 <div class="stage">
-  <img class="bg-photo" src="./assets/profile/01a/hall.webp" alt="">
+  <img data-retry="0" class="bg-photo" src="./assets/profile/01a/hall.webp" alt="">
   <div class="bg-scrim"></div>
-  <img class="hero" src="./assets/profile/01a/ling.webp" alt="">
+  <img data-retry="0" class="hero" src="./assets/profile/01a/ling.webp" alt="">
   <div class="left-shade"></div>
   <div class="bg-glow-o"></div><div class="bg-glow-c"></div>
 
@@ -226,19 +226,19 @@ body{font-family:"Noto Sans CJK SC","Noto Sans CJK HK","Noto Sans CJK JP",system
     </div>
     <div class="w-grid">
       <div class="w-card active">
-        <img class="w-img" src="./assets/profile/01a/city.webp" alt="">
+        <img data-retry="0" class="w-img" src="./assets/profile/01a/city.webp" alt="">
         <div><div class="w-kicker">区域经济</div><div class="w-title">产业演化与决策模拟</div><div class="w-desc">产业结构与政策情景的可计算沙盘。</div><span class="w-work">博罗产业风洞</span></div>
       </div>
       <div class="w-card">
-        <img class="w-img" src="./assets/profile/01a/edu.webp" alt="">
+        <img data-retry="0" class="w-img" src="./assets/profile/01a/edu.webp" alt="">
         <div><div class="w-kicker">未来教育</div><div class="w-title">数学游戏与互动课堂</div><div class="w-desc">抽象概念可视化与游戏化学习。</div><span class="w-work">林老师数学教室</span></div>
       </div>
       <div class="w-card">
-        <img class="w-img" src="./assets/profile/01a/industry.webp" alt="">
+        <img data-retry="0" class="w-img" src="./assets/profile/01a/industry.webp" alt="">
         <div><div class="w-kicker">企业智能</div><div class="w-title">工业数据与设备智能</div><div class="w-desc">设备可视化与跨设备智能协同。</div><span class="w-work">宇泰工业数据中心</span></div>
       </div>
       <div class="w-card">
-        <img class="w-img" src="./assets/profile/01a/create.webp" alt="">
+        <img data-retry="0" class="w-img" src="./assets/profile/01a/create.webp" alt="">
         <div><div class="w-kicker">数字创造</div><div class="w-title">三维交互与内容创作</div><div class="w-desc">实时渲染、互动原型、影像与自媒体生产。</div><span class="w-work">F1 夜间换胎</span></div>
       </div>
     </div>
@@ -291,6 +291,9 @@ dims.forEach((d,i)=>{
 </script>
 <script>
 (function(){function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);document.documentElement.style.setProperty("--s",String(s))}fit();window.addEventListener("resize",fit)})();
+</script>
+<script>
+(function(){document.querySelectorAll('img[data-retry]').forEach(function(img){img.addEventListener('error',function(){var a=Number(img.dataset.retry||0);if(a>=5)return;img.dataset.retry=String(a+1);window.setTimeout(function(){var u=new URL(img.getAttribute('src'),window.location.href);u.searchParams.set('retry',String(a+1));img.src=u.toString()},450*(a+1))})})})();
 </script>
 </body>
 </html>
