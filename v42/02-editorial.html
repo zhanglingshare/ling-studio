@@ -162,7 +162,7 @@ a{color:inherit;text-decoration:none}
 <main class="wrap">
   <div class="page-head">
     <h1 class="page-title"><span>02</span><em>价值势能</em></h1>
-    <div class="page-meta">AI 生产引擎舱 · 12.15–12.17 官方用量 + 出刊审计 · 刷新于 07:04</div>
+    <div class="page-meta">AI 生产引擎舱 · 12.15–12.17 官方用量 07:04 + 抖音补录 09:32</div>
   </div>
   <div class="title-rule"></div>
   <section class="hero">
@@ -182,7 +182,7 @@ a{color:inherit;text-decoration:none}
         <button data-day="2026-12-16">12.16</button>
         <button data-day="2026-12-17">12.17</button>
       </div>
-      <div class="source-pill">数据：Ark CLI usage / plan-details · 刷新于 2026-12-17 07:04<br>本地：value-daily（12.17 02:27）+ editorial/observe-daily（12.16）</div>
+      <div class="source-pill">数据：Ark CLI usage / plan-details · 07:04；抖音分享补录 09:32<br>本地：value-daily（12.17 02:27）+ editorial-daily（12.16）+ observe-daily（12.17 分享链接）</div>
     </div>
   </section>
 
@@ -300,22 +300,22 @@ a{color:inherit;text-decoration:none}
     </article>
 
     <article class="panel">
-      <div class="head"><div class="title" style="--pc:var(--coral)"><i></i>发布与反馈适配器</div><div class="note">抖音 / 视频号 / 作品数据</div></div>
+      <div class="head"><div class="title" style="--pc:var(--coral)"><i></i>发布与反馈适配器</div><div class="note">抖音 / 分享链接手动核验</div></div>
       <div class="body">
         <div class="distribute">
-          <div><b>视频发布变动尚未接入</b><p>这里不把“没有抓取到”显示为 0 发布。接入作品链接、发布时间、播放与互动后，将与 AI 消耗、出刊数量并列为“发布—反馈”产出链。</p></div>
-          <span class="dist-state">待接入 API / 手动回填</span>
+          <div><b>12.17 已补录 1 条分享作品</b><p>《未来真正稀缺的，是谁更早看见》时长 6 分 31 秒；公开页核验 7 赞、2 评、3 收藏、0 转发。作品列表接口未恢复，不代表当日全量扫描。</p></div>
+          <span class="dist-state">分享链接已接入</span>
         </div>
         <div class="metric-chips" style="grid-template-columns:1fr 1fr 1fr">
-          <div class="mchip" style="--mc:var(--dim)"><b>—</b><span>发布数</span></div>
+          <div class="mchip" style="--mc:var(--coral)"><b>1</b><span>分享核验</span></div>
           <div class="mchip" style="--mc:var(--dim)"><b>—</b><span>播放 / 完播</span></div>
-          <div class="mchip" style="--mc:var(--dim)"><b>—</b><span>互动 / 涨粉</span></div>
+          <div class="mchip" style="--mc:var(--cyan)"><b>12</b><span>赞评藏转</span></div>
         </div>
       </div>
     </article>
   </section>
 
-  <p class="foot">口径说明：Agent Plan 数据来自 Ark CLI <code>usage plan-details</code>，单位为 Tokens / Images / 字符，全部记录为 WithinPlan；平台数据来自 <code>usage stats</code>，为独立推理聚合口径。套餐额度单位以控制台 AFP/配额字段为准。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。本次刷新 2026-12-17 07:04（窗口 12.15–12.17；12.17 为查询时已有聚合记录，平台与套餐明细均有 5–30 分钟延迟，不等同全天最终值）。12.17 value-daily 为本地规则与本地渲染，未调用文本模型；editorial-daily / observe-daily 最新归档仍为 12.16。</p>
+  <p class="foot">口径说明：Agent Plan 数据来自 Ark CLI <code>usage plan-details</code>，单位为 Tokens / Images / 字符，全部记录为 WithinPlan；平台数据来自 <code>usage stats</code>，为独立推理聚合口径。套餐额度单位以控制台 AFP/配额字段为准。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。本次刷新 2026-12-17 07:04（窗口 12.15–12.17；12.17 为查询时已有聚合记录，平台与套餐明细均有 5–30 分钟延迟，不等同全天最终值）。12.17 value-daily 为本地规则与本地渲染，未调用文本模型；editorial-daily 最新归档为 12.16，observe-daily 已按 09:32 用户分享链接补录 12.17 单条作品，未恢复全量抓取。补录时一次 Seed Evolving 编辑建议请求返回 503，未产生可核验 usage，未自动重试或走现金；封面使用真实作品封面本地增强，未生成新图像。</p>
 </main>
 
 <script>
