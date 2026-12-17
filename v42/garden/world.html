@@ -233,7 +233,7 @@ function cameraUpdate(){
  }else{
    cam.fov=44;cam.near=.86
    let distance=320*zoom*Math.max(1.03,.966/cam.aspect)
-   cam.position.set(skyFocus.x+distance*C(elev)*S(az),skyFocus.y+9+distance*S(elev),skyFocus.z+distance*C(elev)*C(az))
+   cam.position.set(skyFocus.x+distance*C(elev)*S(az),skyFocus.y+distance*S(elev),skyFocus.z+distance*C(elev)*C(az))
    cam.lookAt(skyFocus)
  }
  cam.far=air?2200:1100;cam.updateProjectionMatrix();cam.updateMatrixWorld()
@@ -463,7 +463,7 @@ function fallback(){
  resize3d=()=>{redraw=true};setLight=t=>{twilight=t>.5?1:0}
  drawScene=()=>{
    let moving=motion||Object.keys(touch).length||theme!==Math.round(theme)
-   screen(moving?640:1440)
+   screen(moving?640:960)
    clearTimeout(staticFrame);if(moving)staticFrame=setTimeout(()=>{dirty=true},175)
    let m=cam.matrixWorldInverse.elements,f=cam.matrixWorld.elements
    let tx=m[12],ty=m[13],tz=-m[14],xx=m[0],xy=-m[8],xz=m[4],yx=m[1],yy=-m[9],yz=m[5],zx=-m[2],zy=m[10],zz=-m[6]
@@ -622,6 +622,7 @@ function drawMap(big){
  for(let [x,y,r] of data.sh)if(r>1.76)dot(x,y,r,'#538160')
  dot(0,-7,15,'#99a88e');dot(0,-7,8.9,'#5bd5d5');dot(0,-7,2,'#ecdfae')
  rect(45,14,16.1,19.1,'#63ab98');dot(-32,-48,6,'#d59865');dot(34,-48,10,'#cc965d');rect(-32,12,29,5.1,'#d49c77')
+ for(let a of village.actors())if(a.pose)dot(a.pose.x,a.pose.y,big?1.15:1.3,a.name==='陈阿姨'?'#ffdf9e':'#b8d7c3');
  for(let [i,[x,y,t]] of data.towers.entries()){
    rect(x,y,37.2,21,t===0?'#e4d9bd':'#e0ccaa',t)
    rect(x,y,34.6,18,'#b88860',t)
@@ -746,9 +747,9 @@ const village=(()=>{
  const C=VillageCore,E=id=>document.getElementById(id),root=E('villagePanel'),content=E('villageContent'),status=E('villageStatus');
  const spec=[["林老师","老师",4745860,15195062,1.69,[[-2,-56],[-2,-44]],1.1,4],["陈阿姨","居民",11950923,3689557,1.64,[[2,-72],[2,-66]],0.75,0],["小宇","同学",3234973,2569281,1.52,[[-2,-88],[-2,-60]],1.25,6],["小南","同学",14986581,4806239,1.49,[[2,-88],[2,-76]],1.2,11],["周师傅","测量员",13930556,3360330,1.74,[[5,-64],[22,-64]],1,3],["许工程师","工程师",6134667,3689301,1.77,[[-22,-64],[-5,-64]],1.05,8],["李叔叔","居民",7958164,4870473,1.71,[[58,-60],[58,-15]],1.13,9],["小雨","同学",12871016,4017000,1.48,[[0,21],[0,63]],1.18,5]];
  let state;try{state=C.initial(JSON.parse(localStorage.getItem('fengwei-garden-world-v1')||'null'))}catch(e){state=C.initial(null)}
- let phase='idle',pos=9,prediction=null,assisted=false,last=0,actors=[],bench=null,guide=null,markers=[],projected=[],requested=false,npcTime=0;
+ let phase='idle',pos=9,prediction=null,assisted=false,predictionHelp=false,last=0,actors=[],bench=null,bench2=null,guide=null,requested=false,npcTime=0,holdUntil=0,heldName='';
  function store(){try{localStorage.setItem('fengwei-garden-world-v1',JSON.stringify(state))}catch(e){}}
- const shapeBox=new T.BoxGeometry(1,1,1),shapeHead=new T.SphereGeometry(.5,12,8),shapeLimb=new T.CylinderGeometry(.5,.5,1,8),materials=new Map();
+ const shapeBox=new T.BoxGeometry(1,1,1),shapeHead=new T.SphereGeometry(.5,12,8),shapeLimb=new T.CylinderGeometry(.5,.5,1,8),shapeVertical=new T.CylinderGeometry(.5,.5,1,8).rotateX(Math.PI/2),materials=new Map();
  function mat(color){if(!materials.has(color))materials.set(color,new T.MeshLambertMaterial({color}));return materials.get(color)}
  function obj(parent,shape,color,x,y,z,w,d,h){let o=new T.Mesh(shape,mat(color));o.position.set(x,y,z);o.scale.set(w,d,h);parent.add(o);return o}
  function createPerson(p){
@@ -762,11 +763,11 @@ const village=(()=>{
    let limbs=[];
    for(let sign of [-1,1]){
      const leg=new T.Group();leg.position.set(0,sign*.107,.57);g.add(leg);
-     obj(leg,shapeLimb,slacks,0,0,-.21,.11,.13,.44).rotation.x=Math.PI/2;
+     obj(leg,shapeVertical,slacks,0,0,-.21,.11,.13,.44);
      obj(leg,shapeBox,sole,.055,0,-.50,.23,.12,.11);
      const arm=new T.Group();arm.position.set(0,sign*.265,.99);g.add(arm);
-     obj(arm,shapeLimb,shirt,0,0,-.12,.13,.14,.26).rotation.x=Math.PI/2;
-     obj(arm,shapeLimb,skin,0,0,-.33,.11,.115,.23).rotation.x=Math.PI/2;
+     obj(arm,shapeVertical,shirt,0,0,-.12,.13,.14,.26);
+     obj(arm,shapeVertical,skin,0,0,-.33,.11,.115,.23);
      obj(arm,shapeHead,skin,.015,0,-.455,.11,.11,.13);
      limbs.push({leg,arm,sign});
    }
@@ -775,17 +776,17 @@ const village=(()=>{
    if(role==='老师')obj(g,shapeBox,0xe5d8bc,.15,0,1.02,.025,.30,.07);
    g.scale.setScalar(h/1.43);
    const label=document.createElement('button');label.textContent=name+' · '+role;label.dataset.role=role==='居民'&&name==='陈阿姨'?'居民任务':role;label.hidden=true;label.addEventListener('click',()=>talk(name));E('villagers').appendChild(label);
-   return {name,role,g,limbs,path,speed,offset,label,h,pose:null};
+   return {name,role,g,limbs,path,speed,offset,label,h,pose:null,clock:0};
  }
  function buildBench(){let g=new T.Group();world.add(g);let wood=0xb9824c,metal=0x38474a;for(let y of [-.75,.75]){obj(g,shapeBox,metal,0,y,.24,.46,.13,.44);obj(g,shapeBox,metal,-.22,y,.6,.085,.085,.65)}for(let i=0;i<3;i++)obj(g,shapeBox,wood,-.19+i*.18,0,.47,.15,1.8,.075);for(let j=0;j<2;j++)obj(g,shapeBox,wood,-.25,0,.69+j*.16,.075,1.8,.12);return g}
  function lineMesh(group,a,b,z,col,r=.045){let from=new T.Vector3(a[0],a[1],z),to=new T.Vector3(b[0],b[1],z),o=new T.Mesh(shapeLimb,mat(col)),v=to.clone().sub(from);o.position.copy(from.clone().add(to).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize());o.scale.set(r*2,v.length(),r*2);group.add(o);return o}
  function init(){
-   actors=spec.map(createPerson);bench=buildBench();guide=new T.Group();world.add(guide);
+   actors=spec.map(createPerson);bench=buildBench();bench2=buildBench();bench2.rotation.z=Math.PI;guide=new T.Group();world.add(guide);
    lineMesh(guide,[C.LANE,C.A],[C.LANE,C.B],.08,0xffd783,.07);
-   for(let y of [C.A,C.B]){obj(guide,shapeLimb,0xffd783,C.LANE,y,.35,.15,.15,.7).rotation.x=Math.PI/2;obj(guide,shapeHead,0xffe0a0,C.LANE,y,.76,.24,.24,.24)}
+   for(let y of [C.A,C.B]){obj(guide,shapeVertical,0xffd783,C.LANE,y,.35,.15,.15,.7);obj(guide,shapeHead,0xffe0a0,C.LANE,y,.76,.24,.24,.24)}
    sync();tick(0,true);
  }
- function sync(){if(!bench)return;const editing=phase==='placing'||phase==='variantPlace';const installed=state.level>0;bench.visible=editing||installed;bench.position.set(C.LANE,C.A+(editing?pos:state.level===2?state.variant:state.bench),0);guide.visible=editing;E('placementNotice').hidden=!editing||root.hidden;E('villageJournal').textContent='园区委托 · '+state.level+' / 2';dirty=true}
+ function sync(){if(!bench)return;const first=phase==='placing',second=phase==='variantPlace',editing=first||second;bench.visible=first||state.level>=1;bench.position.set(C.LANE,C.A+(first?pos:state.bench??20),0);bench2.visible=second||state.level===2;bench2.position.set(-C.LANE,C.A+(second?pos:state.variant??24),0);guide.visible=editing;guide.position.x=second?-2*C.LANE:0;E('placementNotice').hidden=!editing||root.hidden;E('villageJournal').textContent='园区委托 · '+state.level+' / 2';dirty=true}
  function begin(which){root.hidden=false;status.textContent='';phase=which;render();sync()}
  function hide(){root.hidden=true;if(phase==='placing'||phase==='variantPlace'){phase='idle';sync()}else phase='idle';E('placementNotice').hidden=true;dirty=true}
  function speak(text){if(!('speechSynthesis' in window)){status.textContent='此浏览器暂无语音支持。';return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.83;speechSynthesis.speak(u)}catch(e){status.textContent='语音不可用，请阅读文字提示。'}}
@@ -795,11 +796,11 @@ const village=(()=>{
    if(name==='陈阿姨'){begin(state.level===0?'offer':state.level===1?'variantOffer':'finished');return}
    begin('chat');const msg=name==='林老师'?'如果要把东西放在两端正中间，可以先想想两边的距离。需要时再找我。':name==='周师傅'?'我在检查道路的测量标记。你可以接陈阿姨的长椅委托。':name==='许工程师'?'完成设计前，先确认测量点和施工位置。':a.role==='同学'?'我在园区散步，等下去看看工程进度。':'今天天气不错，想在这里多走一会儿。';content.innerHTML='<p>'+msg+'</p><div class="row"><button id="sayNPC">听他说</button><button class="primary" id="byeNPC">再见</button></div>';E('sayNPC').onclick=()=>speak(msg);E('byeNPC').onclick=hide;
  }
- function focusBench(){mode(true);az=0;elev=1.22;zoom=.43;skyFocus.set(C.LANE,0,-(C.A+C.B)/2);cameraUpdate();dirty=true}
- function restoreFocus(){skyFocus.set(0,0,-1)}
+ function focusBench(){mode(true);az=0;elev=1.35;zoom=.30;skyFocus.set(phase==='variantPlace'?-C.LANE:C.LANE,.5,-(C.A+C.B)/2);cameraUpdate();dirty=true}
+ function restoreFocus(){skyFocus.set(0,9,1)}
  function measure(){
    let n=content.querySelector('#benchPlan');if(!n)return;
-   let x=30+pos*6;let reveal=phase==='placing'||assisted;let verified=phase==='variantPlace'&&!assisted;
+   let x=30+pos*6;let reveal=phase==='placing'||assisted;
    n.innerHTML='<rect width="300" height="108" rx="8" fill="#142c27"/><path d="M30 54H270" stroke="#7b9582" stroke-width="15" stroke-linecap="round"/><path d="M30 54H'+x+'" stroke="#86cdb6" stroke-width="3"/><path d="M'+x+' 54H270" stroke="#e5c285" stroke-width="3"/><circle cx="30" cy="54" r="5" fill="#fff0c6"/><circle cx="270" cy="54" r="5" fill="#fff0c6"/><text x="30" y="31" fill="#fff0c6" text-anchor="middle" font-size="12">A</text><text x="270" y="31" fill="#fff0c6" text-anchor="middle" font-size="12">B</text><g transform="translate('+x+',54)"><rect x="-10" y="-12" width="20" height="24" rx="3" fill="#b9824c" stroke="#ffdf9e" stroke-width="2"/><path d="M-6 -8V8M0 -8V8M6 -8V8" stroke="#e4bd85"/><text x="0" y="-21" fill="#ffdf9e" font-size="12" text-anchor="middle">M</text></g><text x="150" y="94" fill="#d4e5d7" text-anchor="middle" font-size="11">AB = 40 模型单位</text>';
    E('benchMeasure').textContent=reveal?'AM = '+pos+'　 /　 MB = '+(C.L-pos):'测量读数暂隐藏 · 先预测，再验证';
    E('benchPos').textContent='当前位置：从 A 起第 '+pos+' 单位';
@@ -807,11 +808,12 @@ const village=(()=>{
  }
  function setPos(v){pos=Math.round(C.clamp(v,0,C.L));status.textContent='';measure()}
  function render(){
-   let heading=E('villageTitle');heading.textContent=phase==='offer'?'陈阿姨的长椅':phase==='placing'?'布置休息长椅':phase==='variantOffer'?'第二张长椅':phase==='predict'?'先想一想':phase==='variantPlace'?'安装第二张长椅':phase==='finished'?'工程已完成':'园区委托';
+   let heading=E('villageTitle');heading.textContent=phase==='offer'?'陈阿姨的长椅':phase==='placing'?'布置休息长椅':phase==='firstDone'?'长椅建好了':phase==='variantOffer'?'第二张长椅':phase==='predict'?'先想一想':phase==='variantPlace'?'安装第二张长椅':phase==='finished'?'工程已完成':'园区委托';
    if(phase==='idle'){content.innerHTML='<p>园区居民有一个小小的建设需求。你可以去找陈阿姨聊聊，也可以继续漫游。</p><div class="row"><button class="primary" id="findResident">找陈阿姨</button><button id="resumeVillage">继续漫游</button></div>';E('findResident').onclick=()=>talk('陈阿姨');E('resumeVillage').onclick=hide}
-   if(phase==='offer'){content.innerHTML='<p>“两边散步的人都想坐一会儿。你能帮我把长椅摆到两个休息点正中间吗？”</p><small>自由摆放，确认两边距离相等就能安装。</small><div class="row"><button class="primary" id="acceptVillage">接下委托</button><button id="laterVillage">稍后再说</button></div>';E('acceptVillage').onclick=()=>{pos=9;begin('placing');focusBench()};E('laterVillage').onclick=hide}
-   if(phase==='variantOffer'){content.innerHTML='<p>“谢谢你！现在另一个休息点更靠近 B，我希望第二张长椅距 A 比距 B 多 8 个模型单位。你能找到位置吗？”</p><div class="row"><button class="primary" id="tryVariant">试试新的设计</button><button id="laterVillage">稍后再说</button></div>';E('tryVariant').onclick=()=>begin('predict');E('laterVillage').onclick=hide}
-   if(phase==='predict'){content.innerHTML='<p>A、B 相距 40 个模型单位。AM 比 MB 多 8。你预计 AM 是多少？</p><label for="predictValue" class="brief">AM 的预测值（0 至 40）</label><input id="predictValue" type="number" min="0" max="40" step="1" inputmode="numeric" placeholder="输入你的计算结果"><div class="row"><button class="primary" id="commitPredict">去安装验证</button><button id="hintPredict">请教林老师</button></div>';E('commitPredict').onclick=()=>{let raw=E('predictValue').value,v=Number(raw);if(raw.trim()===''||!Number.isInteger(v)||v<0||v>40){status.textContent='请输入 0 至 40 的整数。';return}prediction=v;pos=v;assisted=false;begin('variantPlace');focusBench()};E('hintPredict').onclick=()=>{status.textContent='两段和是40，差是8。先想象从较长的一段拿走8，再把剩下的平分。';speak('先从较长的一段拿走八个单位，再把剩下的长度平分。')}}
+   if(phase==='offer'){content.innerHTML='<p>“两边散步的人都想坐一会儿。你能帮我把长椅摆到两个休息点正中间吗？”</p><small>自由摆放，确认两边距离相等就能安装。</small><div class="row"><button class="primary" id="acceptVillage">接下委托</button><button id="laterVillage">稍后再说</button></div>';E('acceptVillage').onclick=()=>{pos=9;assisted=false;begin('placing');focusBench()};E('laterVillage').onclick=hide}
+   if(phase==='firstDone'){content.innerHTML='<p>陈阿姨道谢了。第一张长椅已经安装在大道一侧，漫游回来仍会保留。</p><p>你发现了：线段中点到两端的距离相等。</p><div class="row"><button class="primary" id="backWalk">先去散步</button><button id="nextJob">看看另一项委托</button></div>';E('backWalk').onclick=()=>{hide();mode(false)};E('nextJob').onclick=()=>begin('variantOffer')}
+   if(phase==='variantOffer'){content.innerHTML='<p>“谢谢你！现在另一个休息点更靠近 B，我希望第二张长椅距 A 比距 B 多 8 个模型单位。你能找到位置吗？”</p><div class="row"><button class="primary" id="tryVariant">试试新的设计</button><button id="laterVillage">稍后再说</button></div>';E('tryVariant').onclick=()=>{predictionHelp=false;begin('predict')};E('laterVillage').onclick=hide}
+   if(phase==='predict'){content.innerHTML='<p>A、B 相距 40 个模型单位。AM 比 MB 多 8。你预计 AM 是多少？</p><label for="predictValue" class="brief">AM 的预测值（0 至 40）</label><input id="predictValue" type="number" min="0" max="40" step="1" inputmode="numeric" placeholder="输入你的计算结果"><div class="row"><button class="primary" id="commitPredict">去安装验证</button><button id="hintPredict">请教林老师</button></div>';E('commitPredict').onclick=()=>{let raw=E('predictValue').value,v=Number(raw);if(raw.trim()===''||!Number.isInteger(v)||v<0||v>40){status.textContent='请输入 0 至 40 的整数。';return}prediction=v;pos=v;assisted=predictionHelp;begin('variantPlace');focusBench()};E('hintPredict').onclick=()=>{predictionHelp=true;status.textContent='两段和是40，差是8。先想象从较长的一段拿走8，再把剩下的平分。';speak('先从较长的一段拿走八个单位，再把剩下的长度平分。')}}
    if(phase==='placing'||phase==='variantPlace'){
      content.innerHTML='<p>'+(phase==='placing'?'把长椅放在 A、B 正中间。点场景金色测量线，或拖动下方长椅。':'根据你的预测安装第二张长椅，再确认是否满足差为 8。')+'</p><svg class="plan" id="benchPlan" viewBox="0 0 300 108" aria-label="拖动长椅平面示意"></svg><div class="measure" id="benchMeasure"></div><div class="brief" id="benchPos"></div><div class="row"><button id="benchMinus" aria-label="向A移动一个单位">向 A −1</button><button id="benchPlus" aria-label="向B移动一个单位">向 B +1</button><button id="benchFocus">俯瞰现场</button></div><div class="row"><button class="primary" id="installBench">确认安装</button><button id="helpBench">请教林老师</button></div>';
      const p=E('benchPlan');let dragging=false;const fromEvent=e=>{let r=p.getBoundingClientRect(),x=(e.clientX-r.left)*300/r.width;setPos((x-30)/6)};p.addEventListener('pointerdown',e=>{dragging=true;p.setPointerCapture(e.pointerId);fromEvent(e)});p.addEventListener('pointermove',e=>{if(dragging)fromEvent(e)});p.addEventListener('lostpointercapture',()=>dragging=false);
@@ -819,30 +821,30 @@ const village=(()=>{
      E('helpBench').onclick=()=>{assisted=true;measure();let t=phase==='placing'?'线段的中点把总长分成相等的两段。':'AM 与 MB 的和是40，差是8。可以先去掉差，再平分。';status.textContent=t;speak(t)};
      E('installBench').onclick=install;measure()
    }
-   if(phase==='finished'){content.innerHTML='<p>两次建设都完成了。长椅已保存到园区。你可以自由走动，从不同角度观察它。</p><p>获得「园区测量员」称号。这里的两项任务不代表第六章已全部掌握。</p><div class="row"><button class="primary" id="finishWalk">回到花园</button><button id="practiceAgain">重新练习</button></div><a style="color:#f7d896;font-size:12px" href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/">林老师第六章完整课程 ↗</a>';E('finishWalk').onclick=hide;E('practiceAgain').onclick=()=>{pos=9;begin('placing');focusBench()}}
+   if(phase==='finished'){content.innerHTML='<p>两次建设都完成了。长椅已保存到园区。你可以自由走动，从不同角度观察它。</p><p>获得「园区测量员」称号。这里的两项任务不代表第六章已全部掌握。</p><div class="row"><button class="primary" id="finishWalk">回到花园</button><button id="practiceAgain">重新练习</button></div><a style="color:#f7d896;font-size:12px" href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/">林老师第六章完整课程 ↗</a>';E('finishWalk').onclick=()=>{hide();mode(false)};E('practiceAgain').onclick=()=>{pos=9;begin('placing');focusBench()}}
  }
  function install(){
    let kind=phase==='placing'?0:1;
    if(!C.assess(pos,kind)){assisted=true;measure();status.textContent=kind===0?'还没居中：两端分别是 '+pos+' 和 '+(C.L-pos)+'。再移动一点。':'现在 AM−MB = '+(2*pos-C.L)+'，不是 8。调整后再确认。';return}
-   if(kind===0){state.level=Math.max(1,state.level);state.bench=pos;store();begin(state.level===2?'finished':'variantOffer');status.textContent='安装成功：AM = MB = '+pos+'。M 是 AB 的中点。';say('陈阿姨：谢谢！两边都一样近了。')}
+   if(kind===0){state.level=Math.max(1,state.level);state.bench=pos;store();begin(state.level===2?'finished':'firstDone');status.textContent='安装成功：AM = MB = '+pos+'。M 是 AB 的中点。';say('陈阿姨：谢谢！两边都一样近了。')}
    else{state.level=2;state.variant=pos;store();begin('finished');status.textContent='安装成功：AM = '+pos+'，MB = '+(C.L-pos)+'。'+(prediction===pos&&!assisted?'首次预测正确。':'通过调整完成，之后还需要独立复测。');say('获得园区测量员称号')}
    sync()
  }
- function clickPlacement(x,y){if(root.hidden||!['placing','variantPlace'].includes(phase)||!air||!mapbg.hidden||!popup.hidden)return false;let p=intersect(x,y);if(!p||Math.abs(p[0]-C.LANE)>4||p[1]<C.A-1||p[1]>C.B+1)return false;setPos(p[1]-C.A);return true}
+ function clickPlacement(x,y){if(root.hidden||!['placing','variantPlace'].includes(phase)||!air||!mapbg.hidden||!popup.hidden)return false;let p=intersect(x,y);if(!p||Math.abs(p[0]-(phase==='variantPlace'?-C.LANE:C.LANE))>3.2||p[1]<C.A-1||p[1]>C.B+1)return false;setPos(p[1]-C.A);return true}
  function tick(t,force=false){
    if(!actors.length)return;
-   let interval=renderer?.045:.19;if(!force&&t-last<interval)return;last=t;npcTime=t;
+   let interval=renderer?.045:.19;if(!force&&t-last<interval)return;const dt=force?0:Math.min(.3,Math.max(0,t-last));last=t;npcTime=t;
    for(let a of actors){
-     let p=C.positionAt(a.path,t,a.speed,a.offset);
-     if(a.name==='陈阿姨'&&(phase!=='idle'||requested==='陈阿姨')&&a.pose){p={...a.pose,moving:false}}
+     const hold=(a.name==='陈阿姨'&&phase!=='idle')||requested===a.name||(heldName===a.name&&t<holdUntil);if(!hold)a.clock+=dt;
+     let p=C.positionAt(a.path,a.clock,a.speed,a.offset);if(hold)p.moving=false;
      a.pose=p;a.g.position.set(p.x,p.y,.05);a.g.rotation.z=p.yaw;
      let f=p.moving?Math.sin(t*7.5+a.offset)*.53:0;for(let l of a.limbs){l.leg.rotation.y=f*l.sign;l.arm.rotation.y=-f*l.sign*.8}a.g.position.z=.05+(p.moving?Math.abs(Math.sin(t*7.5+a.offset))*.035:0);
    }
-   if(requested){let a=actors.find(x=>x.name===requested);if(a&&Math.hypot(person.x-a.pose.x,person.y-a.pose.y)<5&&!air){requested=false;say(a.name+'在附近，点人物名字聊天。')}}
+   if(requested){let a=actors.find(x=>x.name===requested);if(a&&Math.hypot(person.x-a.pose.x,person.y-a.pose.y)<5&&!air){heldName=a.name;holdUntil=t+15;requested=false;say(a.name+'在附近，点人物名字聊天。')}}
    dirty=true
  }
  function labels(){
-   for(let a of actors){let p=a.pose;if(!p)continue;const dist=Math.hypot(p.x-person.x,p.y-person.y);let v=new T.Vector3(p.x,a.h+.18,-p.y).project(cam);let visible=!air&&dist<15&&v.z>-1&&v.z<1&&Math.abs(v.x)<.93&&Math.abs(v.y)<.88&&!root.hidden===false; // panel open hides labels
+   for(let a of actors){let p=a.pose;if(!p)continue;const dist=Math.hypot(p.x-person.x,p.y-person.y);let v=new T.Vector3(p.x,a.h+.18,-p.y).project(cam);let visible=!air&&dist<15&&v.z>-1&&v.z<1&&Math.abs(v.x)<.93&&Math.abs(v.y)<.88&&root.hidden&&mapbg.hidden&&popup.hidden;
      if(visible&&!free(person.x,person.y,p.x,p.y))visible=false;
      a.label.hidden=!visible;if(visible){a.label.style.left=(v.x+1)*innerWidth/2+'px';a.label.style.top=(1-v.y)*innerHeight/2+'px';a.label.textContent=a.name+(a.name==='陈阿姨'&&state.level<2?' · 有委托':' · '+a.role)}
    }
@@ -850,14 +852,14 @@ const village=(()=>{
  function drawCPU(raster,hex,w,h,fx,hx,hy,cam){
    world.updateMatrixWorld(true);
    const inv=cam.matrixWorldInverse,arr=[];
-   for(let a of actors)arr.push(a.g);if(bench?.visible)arr.push(bench);if(guide?.visible)arr.push(guide);
+   for(let a of actors)arr.push(a.g);if(bench?.visible)arr.push(bench);if(bench2?.visible)arr.push(bench2);if(guide?.visible)arr.push(guide);
    for(let g of arr){if(!g.visible)continue;g.traverse(o=>{if(!o.isMesh||!o.visible)return;const geom=o.geometry,at=geom.getAttribute('position'),idx=geom.index;const mv=new T.Matrix4().multiplyMatrices(inv,o.matrixWorld),v=new T.Vector3(),pts=[];
        for(let i=0;i<at.count;i++){v.fromBufferAttribute(at,i).applyMatrix4(mv);pts.push([v.x,v.y,-v.z])}
-       const n=idx?idx.count:at.count,col=o.material.color;
+       const n=idx?idx.count:at.count,rgb=o.material.color.clone().convertLinearToSRGB();
        for(let i=0;i<n;i+=3){let a=pts[idx?idx.getX(i):i],b=pts[idx?idx.getX(i+1):i+1],c=pts[idx?idx.getX(i+2):i+2];if(Math.min(a[2],b[2],c[2])<.116)continue;
          let p=[a,b,c].map(q=>[hx+q[0]*fx/q[2],hy-q[1]*fx/q[2],1/q[2]]);if(p.every(q=>q[0]<0)||p.every(q=>q[0]>w)||p.every(q=>q[1]<0)||p.every(q=>q[1]>h))continue;
          let normal=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).cross(new T.Vector3(c[0]-a[0],c[1]-a[1],c[2]-a[2])).normalize();let lit=.72+.27*Math.abs(normal.y)+.08*Math.abs(normal.x);
-         let rgb=col.clone().convertLinearToSRGB();raster(...p[0],...p[1],...p[2],hex(rgb.r*255*lit,rgb.g*255*lit,rgb.b*255*lit),false)
+         raster(...p[0],...p[1],...p[2],hex(rgb.r*255*lit,rgb.g*255*lit,rgb.b*255*lit),false)
        }
    })}
  }
