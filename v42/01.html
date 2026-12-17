@@ -546,8 +546,25 @@ button.q-item:hover,button.q-item:focus-visible{background:rgba(255,133,59,.14);
   $('btnSearch').addEventListener('click',openSearch);
   $('btnBell').addEventListener('click',openNotes);
 
+  /* ---------- scene deep link (?scene=factory#home) ---------- */
+  function resolveScene(){
+    var sc='';
+    try{ sc=new URLSearchParams(window.location.search).get('scene')||''; }catch(e){}
+    if(!sc){ try{ if(window.top!==window) sc=new URLSearchParams(window.top.location.search).get('scene')||''; }catch(e){} }
+    sc=String(sc).trim().toLowerCase();
+    if(!sc) return -1;
+    var alias={region:'区域经济',math:'未来教育',game:'未来教育',factory:'企业智能',studio:'整合力',media:'数字创造',education:'未来教育',enterprise:'企业智能',creation:'数字创造',workspace:'整合力'};
+    var key=alias[sc]||sc;
+    for(var i=0;i<WORLDS.length;i++){ if(WORLDS[i].k===key||WORLDS[i].w===key) return WORLD_DIM[i]; }
+    for(var j=0;j<DIMS.length;j++){ if(DIMS[j].n===key||DIMS[j].n.replace('力','')===key) return j; }
+    if(/^[0-3]$/.test(sc)) return WORLD_DIM[+sc];
+    return -1;
+  }
+
   /* ---------- boot ---------- */
   setK(); drawRadar(); renderPanel();
+  var sceneIdx=resolveScene();
+  if(sceneIdx>=0){ select(sceneIdx); }
   var rt=null;
   window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ setK(); drawRadar(); },120); });
 })();
