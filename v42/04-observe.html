@@ -517,8 +517,45 @@ body.modal-open{overflow:hidden}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* responsive */
+/* published review strip */
+.review-section{margin:24px 0 4px}
+.review-panel{position:relative;overflow:hidden;border:1px solid rgba(98,224,203,.22);border-radius:var(--radius);background:linear-gradient(135deg,rgba(13,31,48,.92),rgba(8,17,30,.82) 58%,rgba(24,29,43,.78));box-shadow:0 22px 60px rgba(0,0,0,.24)}
+.review-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 92% 0,rgba(98,224,203,.12),transparent 34%)}
+.review-head{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:20px 22px 14px}
+.review-kicker{display:flex;align-items:center;gap:8px;color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.review-kicker i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(98,224,203,.1)}
+.review-title{margin:7px 0 5px;font-size:clamp(20px,2.2vw,28px);line-height:1.18;font-weight:900;letter-spacing:-.03em}
+.review-title em{font-style:normal;color:var(--cyan)}
+.review-sub{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7;max-width:760px}
+.review-kpis{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex:none;max-width:360px}
+.rkpi{min-width:74px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(6,13,24,.48);text-align:right}
+.rkpi b{display:block;font-size:18px;line-height:1.1;font-weight:900;color:#f4f7fb;font-variant-numeric:tabular-nums}
+.rkpi span{display:block;margin-top:3px;color:var(--dim);font-size:10px;white-space:nowrap}
+.review-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 22px 18px}
+.rcard{display:grid;grid-template-columns:108px minmax(0,1fr);gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(7,15,27,.58);min-width:0}
+.rcover{position:relative;width:108px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#17283d,#0a1322);border:1px solid rgba(255,255,255,.08)}
+.rcover img{width:100%;height:100%;object-fit:cover}
+.rcover-fallback{display:grid;place-items:center;height:100%;padding:10px;text-align:center;color:var(--gold);font-weight:900;font-size:14px;line-height:1.35}
+.rbody{min-width:0}
+.rmeta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.rdate{color:var(--cyan);font-size:10.5px;font-weight:800;letter-spacing:.06em}
+.rsource{color:var(--dim);font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtitle{margin:0 0 7px;font-size:15px;line-height:1.45;font-weight:850;color:#f3f6fa}
+.rmetrics{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+.rmetric{display:inline-flex;align-items:baseline;gap:4px;padding:3px 7px;border-radius:7px;background:rgba(157,183,214,.09);border:1px solid rgba(157,183,214,.10);font-size:10.5px;color:var(--dim)}
+.rmetric b{color:#e8f0f7;font-size:11.5px;font-variant-numeric:tabular-nums}
+.rline{margin:6px 0 0;font-size:12px;line-height:1.65;color:#b9c8d7}
+.rline b{color:#e7eef6;font-weight:800}
+.rnext{margin-top:8px;padding:8px 10px;border-left:2px solid var(--gold);border-radius:0 8px 8px 0;background:rgba(242,200,121,.07);color:#d9c9a5;font-size:11.5px;line-height:1.6}
+.rwarn{margin-top:7px;color:var(--coral);font-size:10.5px;line-height:1.55}
+.ractions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.rlink{display:inline-flex;align-items:center;gap:5px;color:var(--cyan);font-size:11.5px;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(98,224,203,.35);padding-bottom:1px}
+.rduration{color:var(--dim);font-size:10.5px;font-variant-numeric:tabular-nums}
+.review-foot{position:relative;padding:0 22px 18px;color:var(--dim);font-size:10.5px;line-height:1.65}
 @media (max-width:1120px){
   .hero{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:24px}
+  .review-grid{grid-template-columns:1fr}
+  .review-kpis{justify-content:flex-start;max-width:none}
   .backstage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .b-card.quota{grid-column:1/-1}
   .quota-layout{max-width:520px}
@@ -609,6 +646,17 @@ body.modal-open{overflow:hidden}
   .dive-step{grid-template-columns:40px minmax(0,1fr);gap:10px}
   .dive-step .dnum{width:38px;height:38px}
   .dive-step:not(:last-child):before{left:19px;top:38px}
+}
+@media (max-width:680px){
+  .review-head{flex-direction:column;padding:17px 16px 12px}
+  .review-kpis{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+  .rkpi{min-width:0;padding:8px 6px;text-align:center}
+  .rkpi b{font-size:16px}
+  .review-grid{padding:0 16px 14px}
+  .review-foot{padding:0 16px 15px}
+  .rcard{grid-template-columns:88px minmax(0,1fr);gap:11px;padding:12px}
+  .rcover{width:88px}
+  .ractions{align-items:flex-start;flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.001s!important;animation-delay:0ms!important;transition-duration:.001s!important;scroll-behavior:auto!important}
@@ -763,6 +811,8 @@ function coverVisual(t, ratio='3x4', idx=0){
   return src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : textCoverHtml(t,ratio);
 }
 function fmtDateDot(d){ const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/); return m?(m[1]+'.'+m[2]+'.'+m[3]):esc(d); }
+function todayInCst(){ try{ return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'}); }catch(e){ return new Date().toISOString().slice(0,10); } }
+function editionBadgeText(date){ return date===todayInCst() ? '今日已出刊' : '选题刊归档'; }
 function editionNum(p){ const m=String(p.edition||'').match(/\d+/); return m?pad2(m[0]):'01'; }
 function recentEditions(list, keep=3){
   return (Array.isArray(list)?list:[])
@@ -808,7 +858,7 @@ function mount(payload){
         <button class="tbtn" id="editionBtn" aria-haspopup="true" aria-expanded="false"><span id="editionLabel"><span class="ed-full">第${editionNum(p)}期 · ${fmtDateDot(p.date)}</span><span class="ed-short">${shortDate}</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
         <div class="edition-menu" id="editionMenu" hidden></div>
         <button class="tbtn" id="deskBtn">制作台 <span id="deskCount">0</span></button>
-        <span class="live-badge"><i></i>今日已出刊</span>
+        <span class="live-badge"><i></i>${editionBadgeText(p.date)}</span>
       </div>
     </div>
   </header>
@@ -833,6 +883,8 @@ function mount(payload){
         <div class="stack-hint">本期主打 · 点击封面打开制作包</div>
       </div>
     </section>
+
+    <section class="review-section" id="reviewStrip" aria-label="最新已发布作品复盘" hidden></section>
 
     <section class="pipeline-wrap" aria-label="今日编辑部流水线">
       <div class="pipeline-top"><div><b>今天编辑部怎么运转</b>不是一次生成，而是找题、挑刺、修订、成片包</div><button class="link-btn" id="backstageJump">看后台与真实用量 ↓</button></div>
@@ -890,6 +942,8 @@ function mount(payload){
   renderFilterChips();
   renderTopics(false);
   renderBackstage();
+  if(!state.latestPayload || p.date===state.latestPayload.date) renderReviewStrip();
+  else hideReviewStrip();
   updateDeskCount();
   animateCounts(app);
   window.LingEditorial = { openTopic, openDesk, getState: ()=>state };
@@ -904,6 +958,102 @@ function animateCounts(root){
     const tick=now=>{ const f=Math.min(1,(now-start)/dur); const e=1-Math.pow(1-f,3); el.textContent=String(Math.round(target*e)); if(f<1) requestAnimationFrame(tick); else el.textContent=String(target); };
     requestAnimationFrame(tick);
   });
+}
+
+/* ---------- published review strip ---------- */
+let reviewRequest=0;
+function hideReviewStrip(){
+  const root=$('#reviewStrip');
+  if(root){ root.hidden=true; root.innerHTML=''; }
+}
+function reviewDuration(sec){
+  const n=Math.max(0,Math.round(Number(sec)||0));
+  if(!n) return '';
+  return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+}
+function reviewMetric(label,value){
+  if(value===null || value===undefined || value==='') return '';
+  return `<span class="rmetric">${esc(label)} <b>${esc(value)}</b></span>`;
+}
+function reviewCardHtml(x){
+  const m=x.creator_metrics||{};
+  const metrics=[
+    ['播放',m.plays],['赞',m.digg],['评',m.comment],['藏',m.collect],['转',m.share],['涨粉',m.new_followers],['均播占比',m.avg_play_ratio]
+  ].map(([k,v])=>reviewMetric(k,v)).join('');
+  const alt=Array.isArray(x.alt_titles)?x.alt_titles.map(String).find(v=>v && v!==x.recommended_title):'';
+  const duration=reviewDuration(x.duration_s);
+  const cover=x.cover_image
+    ? `<img src="${esc(x.cover_image)}" alt="${esc(x.recommended_title||x.original_title||'作品封面')}" loading="lazy">`
+    : `<div class="rcover-fallback">${esc((x.cover_text||'凌哥作品').slice(0,18))}</div>`;
+  return `<article class="rcard">
+    <div class="rcover">${cover}</div>
+    <div class="rbody">
+      <div class="rmeta"><span class="rdate">${esc(fmtDateDot(x.date))}</span>${duration?`<span class="rduration">${esc(duration)}</span>`:''}</div>
+      <h3 class="rtitle">${esc(x.recommended_title||x.original_title||'未命名作品')}</h3>
+      <div class="rmetrics">${metrics}</div>
+      <p class="rline"><b>诊断：</b>${esc(x.diagnosis||'暂无标题诊断。')}</p>
+      ${alt?`<p class="rline"><b>备选：</b>${esc(alt)}</p>`:''}
+      ${x.next_step?`<div class="rnext"><b>下一步：</b>${esc(x.next_step)}</div>`:''}
+      ${x.cover_note?`<p class="rwarn">封面口径：${esc(x.cover_note)}</p>`:''}
+      <div class="ractions">
+        <a class="rlink" href="${esc(x.url||'#')}" target="_blank" rel="noopener noreferrer">打开抖音原片 ↗</a>
+        ${x.recommended_title?`<button class="rlink" type="button" data-copy="${esc(x.recommended_title)}" data-copy-label="推荐标题已复制">复制推荐标题</button>`:''}
+      </div>
+    </div>
+  </article>`;
+}
+function reviewKpi(value,label){
+  return `<div class="rkpi"><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
+}
+async function renderReviewStrip(){
+  const root=$('#reviewStrip');
+  if(!root) return;
+  const req=++reviewRequest;
+  let d=null;
+  try{
+    await injectScript('data/observe-daily/latest.js?review='+Date.now());
+    if(window.OBSERVE_DAILY) d=window.OBSERVE_DAILY;
+  }catch(e){ d=null; }
+  if(!d){
+    try{
+      const r=await fetch('data/observe-daily/latest.json?review='+Date.now(),{cache:'no-store'});
+      if(r.ok) d=await r.json();
+    }catch(e){ d=null; }
+  }
+  if(req!==reviewRequest) return;
+  const items=(d&&Array.isArray(d.items)?d.items:[]).filter(x=>x && x.date===d.date && x.creator_metrics);
+  if(!items.length){ hideReviewStrip(); return; }
+  const totals=items.reduce((a,x)=>{
+    const m=x.creator_metrics||{};
+    a.plays+=Number(m.plays||0);
+    a.interactions+=Number(m.digg||0)+Number(m.comment||0)+Number(m.share||0)+Number(m.collect||0);
+    a.followers+=Number(m.new_followers||0);
+    return a;
+  },{plays:0,interactions:0,followers:0});
+  const log=(d.daily&&d.daily.source_log)||{};
+  const fetchLog=log.fetch||{};
+  const scanned=String(fetchLog.scanned_at||log.creator_scan?.scanned_at||'').replace('T',' ').slice(5,16);
+  const source=fetchLog.source||log.creator_scan?.source||'抖音公开数据与用户分享链接';
+  const note=log.note||d.updated_note||'';
+  const asr=log.asr&&log.asr.detail ? log.asr.detail : '';
+  root.hidden=false;
+  root.innerHTML=`<div class="review-panel">
+    <div class="review-head">
+      <div>
+        <div class="review-kicker"><i></i>PUBLISHED FEEDBACK · 已发复盘</div>
+        <h2 class="review-title">${esc(fmtDateDot(d.date))} 新片反馈，<em>先看留存与表达</em></h2>
+        <p class="review-sub">数据来自创作者中心登录态与公开分享页交叉核验；这是发布后复盘，不冒充新的 9 题选题刊，完整编辑部生产记录在下方。</p>
+      </div>
+      <div class="review-kpis">
+        ${reviewKpi(items.length,'条新作品')}
+        ${reviewKpi(fmt(totals.plays),'播放')}
+        ${reviewKpi(fmt(totals.interactions),'赞评藏转')}
+        ${reviewKpi('+'+totals.followers,'吸粉')}
+      </div>
+    </div>
+    <div class="review-grid">${items.map(reviewCardHtml).join('')}</div>
+    <div class="review-foot">${esc(source)}${scanned?' · 扫描时间 '+esc(scanned):''}。${esc(note)}${asr?' 音视频解析：'+esc(asr):''}</div>
+  </div>`;
 }
 
 /* ---------- shell events ---------- */
