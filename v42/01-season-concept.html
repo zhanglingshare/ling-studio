@@ -1,793 +1,1088 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>01 赛季能力卡 · 凌哥工作台</title>
-  <link rel="preconnect" href="https://miaoda.feishu.cn">
-  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
-  <style>
-    :root{
-      --bg:#05060e;
-      --bg2:#090b18;
-      --panel:rgba(16,12,30,.62);
-      --panel-strong:rgba(22,16,40,.82);
-      --line:rgba(226,196,139,.18);
-      --line-strong:rgba(243,210,143,.5);
-      --text:#f6f0ff;
-      --muted:#a99bbd;
-      --muted2:#7c6f92;
-      --gold:#f3d28f;
-      --gold-deep:#b98948;
-      --gold-bright:#fff0bd;
-      --violet:#bd9cff;
-      --cyan:#79e7ff;
-      --green:#70efc4;
-      --pink:#ff9db7;
-      --shadow:0 30px 90px rgba(0,0,0,.5);
-      --ease:cubic-bezier(.16,1,.3,1);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;overflow-x:clip}
-    body{
-      margin:0;color:var(--text);overflow-x:clip;
-      font-family:"Noto Sans SC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:linear-gradient(180deg,var(--bg) 0%,#070810 45%,#05060e 100%);
-      -webkit-font-smoothing:antialiased;
-      text-rendering:optimizeLegibility;
-    }
-    ::selection{background:rgba(243,210,143,.28);color:#fff}
-    a{color:inherit}
-    button{font:inherit;color:inherit;cursor:pointer}
-    img{display:block;max-width:100%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>01 赛季能力卡 · 凌哥工作台</title>
+<style>
+:root{
+  --bg:#05060e; --bg2:#090b18;
+  --line:rgba(226,196,139,.18); --line-strong:rgba(243,210,143,.5);
+  --text:#f6f0ff; --muted:#a99bbd; --muted2:#7c6f92;
+  --gold:#f3d28f; --gold-deep:#b98948; --gold-bright:#fff0bd;
+  --violet:#bd9cff; --cyan:#79e7ff; --green:#70efc4; --pink:#ff9db7; --amber:#ffd080;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --navh:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--navh) + 16px)}
+body{margin:0;color:var(--text);overflow-x:clip;font-family:"Noto Sans SC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,var(--bg),#070912 50%,#05060e);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:rgba(243,210,143,.3);color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,p{margin:0}
 
-    /* fixed particle field */
-    #fx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8}
-    .page{position:relative;z-index:1}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75}
 
-    /* ===== nav ===== */
-    .nav{
-      position:absolute;top:0;left:0;right:0;z-index:20;
-      display:flex;align-items:center;justify-content:space-between;gap:16px;
-      padding:18px clamp(20px,4vw,64px);backdrop-filter:blur(10px);
-      background:linear-gradient(180deg,rgba(5,6,14,.72),transparent);
-    }
-    .brand{display:flex;align-items:center;gap:11px}
-    .brand-mark{
-      width:30px;height:30px;transform:rotate(45deg);flex:none;
-      border:1px solid var(--line-strong);
-      background:linear-gradient(145deg,rgba(243,210,143,.26),rgba(126,83,196,.14));
-      box-shadow:0 0 26px rgba(243,210,143,.16);
-    }
-    .brand-mark span{display:grid;place-items:center;width:100%;height:100%;transform:rotate(-45deg);color:var(--gold);font-weight:900;font-size:14px}
-    .brand-copy strong{display:block;letter-spacing:.16em;font-size:12px}
-    .brand-copy small{display:block;color:var(--muted2);font-size:10px;letter-spacing:.12em;margin-top:2px}
-    .nav-pills{display:flex;gap:8px;flex-wrap:wrap}
-    .pill{
-      border:1px solid var(--line);background:rgba(20,15,36,.6);color:#d8c9ec;
-      padding:6px 11px;border-radius:999px;font-size:11px;white-space:nowrap;backdrop-filter:blur(8px);
-    }
-    .pill.gold{color:var(--gold);border-color:rgba(243,210,143,.42);background:rgba(122,88,39,.16)}
+/* ============ TOP NAV ============ */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--navh);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 clamp(14px,3vw,40px);background:rgba(5,6,14,.74);backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid rgba(243,210,143,.14)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand-mark{width:28px;height:28px;transform:rotate(45deg);border:1px solid var(--line-strong);background:linear-gradient(145deg,rgba(243,210,143,.26),rgba(126,83,196,.14));box-shadow:0 0 22px rgba(243,210,143,.16);display:grid;place-items:center}
+.brand-mark span{transform:rotate(-45deg);color:var(--gold);font-weight:900;font-size:13px}
+.brand-copy strong{display:block;letter-spacing:.16em;font-size:12px;line-height:1.1}
+.brand-copy small{display:block;color:var(--muted2);font-size:10px;letter-spacing:.1em;margin-top:3px}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:4px}
+.tab{border:0;background:transparent;border-radius:999px;padding:7px 18px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;transition:background .3s var(--ease),color .3s;white-space:nowrap}
+.tab b{font-size:11px;letter-spacing:.08em;color:var(--muted2);font-weight:900}
+.tab:hover{color:#fff}
+.tab.active{background:linear-gradient(120deg,rgba(243,210,143,.22),rgba(189,156,255,.2));color:#fff;box-shadow:inset 0 0 0 1px rgba(243,210,143,.38)}
+.tab.active b{color:var(--gold)}
+.nav-note{font-size:11px;color:var(--muted2);letter-spacing:.04em;white-space:nowrap}
 
-    /* ===== reveal system ===== */
-    .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-    .reveal.in{opacity:1;transform:none}
-    @media(prefers-reduced-motion:reduce){
-      .reveal{opacity:1;transform:none;transition:none}
-    }
+/* ============ VIEW SWITCH ============ */
+.view{display:none;position:relative;z-index:1;padding-top:var(--navh)}
+.view.active{display:block;animation:viewIn .7s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wrap{width:min(1400px,calc(100% - 56px));margin:0 auto}
 
-    /* ===== hero ===== */
-    .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
-    .hero-bg{position:absolute;inset:0;z-index:-2}
-    .hero-bg img{
-      width:100%;height:100%;object-fit:cover;object-position:center;
-      animation:heroZoom 24s var(--ease) both;
-    }
-    @keyframes heroZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
-    .hero-veil{position:absolute;inset:0;
-      background:
-        radial-gradient(ellipse at 18% 50%,rgba(7,8,18,.18),transparent 42%),
-        radial-gradient(ellipse at 82% 30%,rgba(7,8,18,.1),transparent 40%),
-        linear-gradient(90deg,rgba(5,6,14,.94) 0%,rgba(5,6,14,.7) 34%,rgba(5,6,14,.24) 58%,rgba(5,6,14,.1) 78%,rgba(5,6,14,.72) 100%),
-        linear-gradient(0deg,rgba(5,6,14,.95) 0%,transparent 34%);
-    }
-    .hero-scan{position:absolute;inset:0;pointer-events:none;
-      background:linear-gradient(100deg,transparent 30%,rgba(255,240,189,.06) 48%,rgba(121,231,255,.05) 52%,transparent 70%);
-      background-size:220% 100%;animation:scan 7s linear infinite;mix-blend-mode:screen;
-    }
-    @keyframes scan{from{background-position:220% 0}to{background-position:-120% 0}}
-    .hero-inner{
-      width:min(1440px,calc(100% - 48px));margin:0 auto;
-      display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);
-      gap:clamp(28px,5vw,72px);align-items:center;padding:110px 0 70px;
-    }
-    .hero-inner>*{min-width:0}
-    .hero-card{perspective:1400px}
-    .pc{
-      position:relative;aspect-ratio:1330/1773;transform-style:preserve-3d;will-change:transform;
-      transition:transform .5s var(--ease);
-    }
-    .pc-inner{position:absolute;inset:0;overflow:hidden;border:1px solid rgba(243,210,143,.4);
-      box-shadow:0 0 0 1px rgba(243,210,143,.08),0 46px 120px rgba(0,0,0,.62),0 0 80px rgba(189,156,255,.12);
-    }
-    .pc-inner img{width:100%;height:100%;object-fit:cover;object-position:center top}
-    .pc-inner:after{content:"";position:absolute;inset:0;
-      background:linear-gradient(180deg,rgba(5,4,12,.1),transparent 42%,transparent 60%,rgba(5,4,12,.9));
-    }
-    .pc-glow{position:absolute;inset:-8%;z-index:-1;border-radius:50%;
-      background:radial-gradient(circle,rgba(243,210,143,.22),rgba(126,83,196,.12) 42%,transparent 70%);
-      filter:blur(20px);animation:breathe 6s ease-in-out infinite;
-    }
-    @keyframes breathe{0%,100%{opacity:.7;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}}
-    .pc-ovr{
-      position:absolute;left:10.4%;top:5.2%;width:17.5%;text-align:center;color:var(--gold);
-      text-shadow:0 4px 18px rgba(0,0,0,.8);z-index:2;
-    }
-    .pc-ovr small{display:block;font-size:clamp(8px,.7vw,10px);letter-spacing:.2em;font-weight:900;color:#f8e7bd}
-    .pc-ovr strong{display:block;font-size:clamp(30px,3.4vw,50px);line-height:.9;font-weight:950;letter-spacing:-.08em}
-    .pc-season{position:absolute;right:7%;top:7%;text-align:right;color:#e9d9ff;z-index:2;
-      font-size:clamp(9px,.8vw,11px);letter-spacing:.16em;text-shadow:0 2px 10px #000}
-    .pc-season b{display:block;color:var(--gold);font-size:1.35em;letter-spacing:.08em}
-    .pc-meta{position:absolute;left:8%;right:8%;bottom:6.2%;text-align:center;z-index:2}
-    .pc-meta h2{margin:0;font-size:clamp(26px,2.7vw,40px);line-height:1;letter-spacing:.08em;color:#fff1c9;text-shadow:0 5px 22px #000}
-    .pc-meta .role{margin:8px 0 10px;color:#e4d4f7;font-size:clamp(11px,1vw,13px);font-weight:700}
-    .pc-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
-    .pc-tags span{border:1px solid rgba(243,210,143,.36);background:rgba(18,11,32,.62);color:#f4e4bd;padding:4px 8px;font-size:10px}
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
 
-    .hero-copy{max-width:640px}
-    .kicker{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:.28em;font-weight:800}
-    .kicker:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
-    .hero-title{
-      margin:14px 0 10px;font-size:clamp(44px,7vw,104px);line-height:.96;letter-spacing:-.05em;font-weight:950;
-      background:linear-gradient(120deg,#fff 6%,#ffe9bd 32%,#f3d28f 55%,#bd9cff 88%);
-      -webkit-background-clip:text;background-clip:text;color:transparent;
-      text-shadow:0 22px 70px rgba(0,0,0,.4);
-    }
-    .hero-role{margin:0;color:#d9c9ec;font-size:clamp(15px,1.7vw,20px);letter-spacing:.06em}
-    .hero-ovr{display:flex;align-items:center;gap:22px;margin:30px 0 26px}
-    .ovr-ring{position:relative;width:clamp(120px,13vw,164px);height:clamp(120px,13vw,164px);flex:none}
-    .ovr-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-    .ovr-ring .track{fill:none;stroke:rgba(255,255,255,.09);stroke-width:7}
-    .ovr-ring .val{fill:none;stroke:url(#goldGrad);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(243,210,143,.5))}
-    .ovr-core{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-    .ovr-core .num{font-size:clamp(40px,5vw,62px);line-height:.9;font-weight:950;letter-spacing:-.06em;color:var(--gold-bright);font-variant-numeric:tabular-nums}
-    .ovr-core small{display:block;margin-top:4px;color:#c7b6e0;font-size:11px;letter-spacing:.3em;font-weight:800}
-    .hero-ovr-note{max-width:300px}
-    .hero-ovr-note b{color:#fff0c8;font-size:15px}
-    .hero-ovr-note p{margin:7px 0 0;color:var(--muted);font-size:12.5px;line-height:1.7}
-    .hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:30px}
-    .hero-tags span{border:1px solid rgba(189,156,255,.3);background:rgba(189,156,255,.1);color:#e6d9ff;padding:7px 12px;font-size:12px;letter-spacing:.04em}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-    .btn{
-      position:relative;display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-      padding:13px 22px;font-size:14px;font-weight:700;letter-spacing:.04em;overflow:hidden;
-      border:1px solid rgba(243,210,143,.55);
-    }
-    .btn.gold{color:#2a1d08;background:linear-gradient(120deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep))}
-    .btn.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
-    .btn.gold:hover:after{transform:translateX(120%)}
-    .btn.ghost{color:#e9ddff;border-color:rgba(189,156,255,.36);background:rgba(22,16,40,.42)}
-    .btn.ghost:hover{background:rgba(189,156,255,.12)}
-    .scroll-cue{
-      position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;
-      color:var(--muted2);font-size:10px;letter-spacing:.24em;text-align:center;
-    }
-    .scroll-cue span{display:block;width:1px;height:44px;margin:10px auto 0;background:linear-gradient(180deg,var(--gold),transparent);animation:cue 1.8s ease-in-out infinite}
-    @keyframes cue{0%,100%{transform:scaleY(.4);opacity:.3}50%{transform:scaleY(1);opacity:1}}
+/* ============ SHARED ============ */
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:.28em;font-weight:800}
+.kicker:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.sec-head{max-width:780px;margin-bottom:clamp(28px,4vw,52px)}
+.sec-head h2{margin:12px 0 10px;font-size:clamp(30px,4.4vw,58px);line-height:1.03;letter-spacing:-.03em;font-weight:950}
+.sec-head p{color:var(--muted);font-size:14px;line-height:1.85}
+.section{padding:clamp(56px,8vw,118px) 0}
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;text-decoration:none;padding:13px 22px;font-size:14px;font-weight:700;letter-spacing:.04em;border:1px solid transparent;overflow:hidden}
+.btn.gold{color:#2a1d08;background:linear-gradient(120deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));border-color:rgba(243,210,143,.55)}
+.btn.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+.btn.gold:hover:after{transform:translateX(120%)}
+.btn.ghost{color:#e9ddff;border-color:rgba(189,156,255,.36);background:rgba(22,16,40,.42)}
+.btn.ghost:hover{background:rgba(189,156,255,.12)}
 
-    /* ===== sections ===== */
-    .section{width:min(1440px,calc(100% - 48px));margin:0 auto;padding:clamp(70px,9vw,130px) 0}
-    .sec-head{max-width:760px;margin-bottom:clamp(30px,4vw,54px)}
-    .sec-head .kicker{color:var(--gold)}
-    .sec-head h2{margin:12px 0 10px;font-size:clamp(28px,4vw,52px);line-height:1.04;letter-spacing:-.03em;font-weight:950}
-    .sec-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+/* ================= 01A HERO ================= */
+.hero-a{position:relative;min-height:calc(100svh - var(--navh));display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero-a-bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(38px) saturate(1.3);opacity:.34;z-index:-3;transform:scale(1.08)}
+.hero-a-veil{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(ellipse at 14% 44%,rgba(243,210,143,.14),transparent 38%),
+  radial-gradient(ellipse at 84% 28%,rgba(121,231,255,.1),transparent 40%),
+  radial-gradient(ellipse at 70% 86%,rgba(189,156,255,.12),transparent 42%),
+  linear-gradient(180deg,rgba(5,6,14,.92),rgba(5,6,14,.72) 44%,rgba(5,6,14,.96))}
+.hero-a-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 72%)}
+.hero-a-inner{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center;padding:clamp(30px,5vh,64px) 0 clamp(36px,5vh,64px)}
+.hero-card{perspective:1500px;position:relative}
+.hero-card:before{content:"";position:absolute;inset:-14%;z-index:-1;background:conic-gradient(from 0deg,rgba(243,210,143,.34),transparent 18%,rgba(189,156,255,.3) 42%,transparent 60%,rgba(121,231,255,.26) 82%,rgba(243,210,143,.34));filter:blur(34px);opacity:.42;animation:spin 24s linear infinite;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pc{position:relative;aspect-ratio:1330/1773;transform-style:preserve-3d;transition:transform .5s var(--ease);will-change:transform}
+.pc-inner{position:absolute;inset:0;overflow:hidden;border:1px solid rgba(243,210,143,.42);box-shadow:0 0 0 1px rgba(243,210,143,.08),0 48px 120px rgba(0,0,0,.66),0 0 90px rgba(189,156,255,.14);background:#0b0815}
+.pc-inner img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.pc-inner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,12,.1),transparent 42%,transparent 58%,rgba(5,4,12,.9))}
+.pc-glare{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,240,189,.3),transparent 46%);mix-blend-mode:screen;opacity:.8}
+.pc-ovr{position:absolute;left:10.4%;top:5.2%;width:17.5%;text-align:center;color:var(--gold);text-shadow:0 4px 18px rgba(0,0,0,.8);z-index:2}
+.pc-ovr small{display:block;font-size:clamp(8px,.7vw,10px);letter-spacing:.2em;font-weight:900;color:#f8e7bd}
+.pc-ovr strong{display:block;font-size:clamp(30px,3.4vw,50px);line-height:.9;font-weight:950;letter-spacing:-.08em;font-variant-numeric:tabular-nums}
+.pc-season{position:absolute;right:7%;top:7%;text-align:right;color:#e9d9ff;z-index:2;font-size:clamp(9px,.8vw,11px);letter-spacing:.16em;text-shadow:0 2px 10px #000}
+.pc-season b{display:block;color:var(--gold);font-size:1.35em;letter-spacing:.08em}
+.pc-meta{position:absolute;left:8%;right:8%;bottom:6.2%;text-align:center;z-index:2}
+.pc-meta h2{font-size:clamp(26px,2.7vw,40px);line-height:1;letter-spacing:.08em;color:#fff1c9;text-shadow:0 5px 22px #000}
+.pc-meta .role{margin:8px 0 10px;color:#e4d4f7;font-size:clamp(11px,1vw,13px);font-weight:700}
+.pc-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+.pc-tags span{border:1px solid rgba(243,210,143,.36);background:rgba(18,11,32,.62);color:#f4e4bd;padding:4px 8px;font-size:10px}
 
-    /* attributes */
-    .attrs-grid{display:grid;grid-template-columns:minmax(360px,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
-    .attrs-grid>*{min-width:0}
-    .radar-wrap{position:relative;width:min(100%,560px);margin:0 auto;overflow:hidden}
-    .radar-sweep{
-      position:absolute;inset:6.5%;border-radius:50%;pointer-events:none;opacity:.5;
-      background:conic-gradient(from 0deg,rgba(243,210,143,.34),transparent 22%);
-      -webkit-mask:radial-gradient(circle,transparent 0 62%,#000 63%);
-      mask:radial-gradient(circle,transparent 0 62%,#000 63%);
-      animation:sweep 6s linear infinite;
-    }
-    @keyframes sweep{to{transform:rotate(360deg)}}
-    .radar-wrap svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 18px rgba(189,156,255,.12))}
-    .radar-cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-    .radar-cap b{display:block;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--gold-bright);letter-spacing:-.03em;font-weight:950}
-    .radar-cap span{display:block;margin-top:5px;color:var(--muted2);font-size:10px;letter-spacing:.22em}
-    .bars-panel{min-width:0}
-    .bars{display:grid;gap:10px}
-    .bar-row{
-      display:grid;grid-template-columns:minmax(80px,110px) minmax(90px,1fr) 40px 22px;align-items:center;gap:12px;
-      padding:9px 12px;border:1px solid transparent;border-radius:8px;text-align:left;background:transparent;transition:border-color .2s,background .2s;
-    }
-    .bar-row:hover,.bar-row.active{border-color:rgba(243,210,143,.32);background:linear-gradient(90deg,rgba(243,210,143,.1),rgba(189,156,255,.05))}
-    .bar-name{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .bar-track{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-    .bar-fill{
-      height:100%;border-radius:99px;transform-origin:left;transform:scaleX(0);
-      background:linear-gradient(90deg,var(--c,var(--gold-deep)),var(--gold) 62%,#fff0bd);
-      box-shadow:0 0 14px var(--c,var(--gold));
-      transition:transform 1.1s var(--ease);
-    }
-    .bar-row.in .bar-fill{transform:scaleX(var(--w))}
-    .bar-num{font-size:14px;font-weight:900;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
-    .bar-trend{font-size:11px;color:var(--muted2);text-align:center}
-    .bar-trend.up{color:var(--green)} .bar-trend.down{color:var(--pink)}
+.hero-copy{max-width:680px;min-width:0}
+.hero-title{margin:14px 0 6px;font-size:clamp(50px,7.4vw,112px);line-height:.92;letter-spacing:-.05em;font-weight:950;background:linear-gradient(118deg,#fff 4%,#ffe9bd 34%,var(--gold) 58%,var(--violet) 94%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 18px 50px rgba(0,0,0,.5))}
+.hero-name-sub{color:#d9c9ec;font-size:clamp(14px,1.5vw,18px);letter-spacing:.08em;margin-top:4px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;color:var(--muted);font-size:12.5px}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta span:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.hero-quote{margin:18px 0 0;color:#e9dff7;font-size:clamp(15px,1.6vw,19px);line-height:1.7;max-width:560px}
+.hero-ovr{display:flex;align-items:center;gap:22px;margin:26px 0 22px}
+.ovr-ring{position:relative;width:clamp(116px,12vw,154px);height:clamp(116px,12vw,154px);flex:none}
+.ovr-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ovr-ring .track{fill:none;stroke:rgba(255,255,255,.09);stroke-width:7}
+.ovr-ring .val{fill:none;stroke:url(#goldGrad);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(243,210,143,.5))}
+.ovr-core{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ovr-core .num{font-size:clamp(38px,4.6vw,58px);line-height:.9;font-weight:950;letter-spacing:-.06em;color:var(--gold-bright);font-variant-numeric:tabular-nums}
+.ovr-core small{display:block;margin-top:4px;color:#c7b6e0;font-size:10px;letter-spacing:.3em;font-weight:800}
+.hero-ovr-note{max-width:310px}
+.hero-ovr-note b{color:#fff0c8;font-size:14px}
+.hero-ovr-note p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+.hero-tags span{border:1px solid rgba(189,156,255,.3);background:rgba(189,156,255,.1);color:#e6d9ff;padding:6px 12px;font-size:12px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
-    .detail{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(18px,3vw,34px);
-      border:1px solid rgba(189,156,255,.2);background:linear-gradient(145deg,rgba(37,26,60,.7),rgba(11,8,22,.72));
-      padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
-    .detail h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em;font-weight:900}
-    .detail .dk{color:var(--cyan);font-size:10px;letter-spacing:.22em;font-weight:800}
-    .detail p{color:#cdbfdd;font-size:13.5px;line-height:1.8;margin:0 0 14px}
-    .detail-side{border-left:1px solid rgba(255,255,255,.1);padding-left:clamp(18px,3vw,30px)}
-    .detail-side label{display:block;color:var(--muted2);font-size:10px;letter-spacing:.16em;margin-bottom:8px}
-    .chip-row{display:flex;flex-wrap:wrap;gap:7px}
-    .chip{border:1px solid rgba(189,156,255,.28);background:rgba(189,156,255,.09);color:#e2d3ff;padding:5px 10px;font-size:11px}
-    .chip.gold{border-color:rgba(243,210,143,.32);background:rgba(243,210,143,.1);color:var(--gold)}
-    .season-strip{grid-column:1/-1;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
-    .season-strip label{display:block;color:var(--muted2);font-size:10px;letter-spacing:.16em;margin-bottom:12px}
-    .snap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-    .snap-point{display:flex;align-items:center;gap:9px}
-    .snap-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
-    .snap-line{flex:1;min-width:40px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(243,210,143,.1))}
-    .snap-meta b{display:block;font-size:12.5px;color:#fff0c8}
-    .snap-meta span{color:var(--muted);font-size:11px}
+/* ================= 01A CAPABILITY ================= */
+.cap-grid{display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.cap-grid>*{min-width:0}
+.radar-wrap{position:relative;width:min(100%,620px);margin:0 auto;overflow:visible}
+.radar-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.radar-beam{transform-origin:300px 300px;animation:sweep 7s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.radar-cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.radar-cap b{display:block;font-size:clamp(34px,4vw,50px);line-height:1;color:var(--gold-bright);letter-spacing:-.03em;font-weight:950;font-variant-numeric:tabular-nums}
+.radar-cap span{display:block;margin-top:5px;color:var(--muted2);font-size:10px;letter-spacing:.24em}
+.radar-node{cursor:pointer;transition:opacity .25s}
+.radar-node circle{transition:r .25s var(--ease),stroke .25s}
+.radar-node text{transition:opacity .25s;font-weight:700}
+.radar-node.dim{opacity:.36}
+.radar-node.active text:nth-of-type(1){filter:drop-shadow(0 0 10px currentColor)}
 
-    /* worlds */
-    .worlds{width:100%;max-width:none;padding:0;position:relative}
-    .worlds-strip{position:relative;min-height:min(78vh,760px);overflow:hidden;isolation:isolate}
-    .worlds-bg{position:absolute;inset:0;z-index:-2}
-    .worlds-bg img{width:100%;height:100%;object-fit:cover;object-position:center;animation:heroZoom 22s var(--ease) both}
-    .worlds-veil{position:absolute;inset:0;background:
-      linear-gradient(0deg,rgba(5,6,14,.97),rgba(5,6,14,.5) 40%,rgba(5,6,14,.62)),
-      linear-gradient(90deg,rgba(5,6,14,.5),transparent 30%,transparent 70%,rgba(5,6,14,.5))}
-    .worlds-inner{position:relative;padding:clamp(80px,10vw,140px) clamp(20px,4vw,64px);min-height:min(78vh,760px);display:flex;flex-direction:column;justify-content:center}
-    .worlds-inner .sec-head{max-width:640px}
-    .hotspots{position:absolute;inset:0;z-index:3;pointer-events:none}
-    .hotspot{
-      position:absolute;width:40px;height:40px;border-radius:50%;padding:0;pointer-events:auto;
-      border:1px solid rgba(255,255,255,.6);background:rgba(7,9,20,.6);display:grid;place-items:center;
-      transform:translate(-50%,-50%);transition:transform .25s var(--ease),box-shadow .25s;
-    }
-    .hotspot:before{content:"";position:absolute;inset:-10px;border:1px solid currentColor;border-radius:50%;opacity:.35;animation:pulse 2.4s ease-out infinite}
-    .hotspot i{width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor}
-    .hotspot.active{box-shadow:0 0 0 8px rgba(243,210,143,.12),0 0 34px rgba(243,210,143,.5);border-color:var(--gold);color:var(--gold)}
-    .hotspot:hover{transform:translate(-50%,-50%) scale(1.14)}
-    .hotspot-label{
-      position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;
-      border:1px solid rgba(255,255,255,.16);background:rgba(7,8,18,.86);padding:5px 10px;font-size:11px;color:#eee4ff;
-      pointer-events:none;opacity:0;transition:opacity .2s;backdrop-filter:blur(8px);
-    }
-    .hotspot.active .hotspot-label,.hotspot:hover .hotspot-label{opacity:1}
-    @keyframes pulse{from{transform:scale(.72);opacity:.6}to{transform:scale(1.4);opacity:0}}
-    .world-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
-    .world-card{
-      border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(28,20,48,.78),rgba(9,7,18,.82));
-      padding:20px;backdrop-filter:blur(10px);transition:transform .35s var(--ease),border-color .35s;position:relative;overflow:hidden;
-    }
-    .world-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--wc)}
-    .world-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--wc) 46%,transparent)}
-    .world-card.active{border-color:var(--wc);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px color-mix(in srgb,var(--wc) 18%,transparent)}
-    .world-en{font-size:9.5px;letter-spacing:.2em;font-weight:900;color:var(--wc)}
-    .world-card h3{margin:7px 0 9px;font-size:20px;letter-spacing:-.01em}
-    .world-card p{color:#c4b8d6;font-size:12px;line-height:1.7;margin:0 0 14px}
-    .world-attrs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px}
-    .world-attrs span{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#d9cdec;padding:3px 7px;font-size:10px}
-    .world-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
-    .world-links a{font-size:11px;color:#e6dcff;text-decoration:none;border:1px solid color-mix(in srgb,var(--wc) 36%,transparent);background:color-mix(in srgb,var(--wc) 9%,transparent);padding:6px 9px}
-    .world-links a:hover{background:color-mix(in srgb,var(--wc) 18%,transparent);border-color:var(--wc)}
+.bars{display:grid;gap:8px}
+.bar-row{display:grid;grid-template-columns:22px minmax(76px,104px) minmax(80px,1fr) 40px;align-items:center;gap:10px;padding:9px 12px;border:1px solid transparent;border-radius:10px;text-align:left;background:transparent;transition:border-color .25s,background .25s}
+.bar-row:hover,.bar-row.active{border-color:rgba(243,210,143,.34);background:linear-gradient(90deg,rgba(243,210,143,.12),rgba(189,156,255,.06))}
+.bar-rank{font-size:10px;color:var(--muted2);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.bar-name{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.bar-fill{display:block;height:100%;border-radius:99px;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--c),var(--gold) 68%,#fff0bd);box-shadow:0 0 14px var(--c);transition:transform 1.1s var(--ease)}
+.bar-row.in .bar-fill{transform:scaleX(var(--w))}
+.bar-num{font-size:14px;font-weight:900;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+.bar-row.active .bar-num{color:var(--gold-bright)}
 
-    /* contract */
-    .contract-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
-    .card-block{border:1px solid rgba(255,255,255,.1);background:linear-gradient(150deg,rgba(26,19,45,.7),rgba(10,8,20,.72));padding:26px}
-    .card-block h3{margin:0 0 12px;font-size:18px}
-    .contract{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-    .contract div{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);padding:13px;min-width:0}
-    .contract b{display:block;color:var(--gold);font-size:12px;margin-bottom:5px}
-    .contract span{display:block;color:var(--muted);font-size:11px;line-height:1.55}
-    .next-list{display:grid;gap:11px}
-    .next-item{border-left:2px solid var(--violet);padding:11px 13px;background:rgba(189,156,255,.07)}
-    .next-item.gold{border-color:var(--gold);background:rgba(243,210,143,.07)}
-    .next-item b{display:block;font-size:13px;margin-bottom:4px}
-    .next-item span{color:var(--muted);font-size:11px;line-height:1.6}
+.detail{margin-top:18px;display:grid;grid-template-columns:1.42fr 1fr;gap:clamp(18px,3vw,36px);border:1px solid rgba(189,156,255,.22);background:linear-gradient(145deg,rgba(37,26,60,.72),rgba(11,8,22,.74));padding:clamp(20px,2.8vw,32px);box-shadow:0 30px 80px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.detail:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(180deg,var(--gold),var(--violet),transparent)}
+.detail h3{margin:6px 0 8px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;font-weight:900}
+.detail .dk{color:var(--cyan);font-size:10px;letter-spacing:.22em;font-weight:800}
+.detail p{color:#cdbfdd;font-size:13.5px;line-height:1.85;margin:0 0 12px}
+.detail-side{border-left:1px solid rgba(255,255,255,.1);padding-left:clamp(18px,3vw,30px)}
+.detail-side label{display:block;color:var(--muted2);font-size:10px;letter-spacing:.16em;margin-bottom:8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid rgba(189,156,255,.28);background:rgba(189,156,255,.09);color:#e2d3ff;padding:5px 10px;font-size:11px;border-radius:6px}
+.chip.gold{border-color:rgba(243,210,143,.32);background:rgba(243,210,143,.1);color:var(--gold)}
+.chip.active{border-color:var(--gold);background:rgba(243,210,143,.18);color:var(--gold-bright)}
+.season-note{margin-top:14px;padding:12px 14px;border:1px dashed rgba(243,210,143,.3);background:rgba(243,210,143,.05);font-size:11.5px;color:#d9c9ec;line-height:1.7}
+.season-note b{color:var(--gold)}
 
-    .foot{padding:26px 20px;text-align:center;color:var(--muted2);font-size:11px;line-height:1.8}
+/* ================= 01A WORLD ATLAS ================= */
+.world-strip{position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(121,231,255,.16)}
+.world-strip-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:slowZoom 26s var(--ease) both}
+@keyframes slowZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.world-strip:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,6,14,.72) 0%,rgba(5,6,14,.06) 26%,rgba(5,6,14,.04) 62%,rgba(5,6,14,.9) 100%)}
+.world-strip-inner{position:relative;min-height:clamp(560px,70vh,820px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3.4vw,44px)}
+.world-strip-head{max-width:620px}
+.world-strip-head h2{margin:10px 0 6px;font-size:clamp(26px,3.4vw,46px);letter-spacing:-.03em;font-weight:950}
+.world-strip-head p{color:#cbbfe0;font-size:13px;line-height:1.7}
+.hotspots{position:absolute;inset:0;pointer-events:none}
+.hotspot{position:absolute;width:42px;height:42px;border-radius:50%;padding:0;border:1px solid rgba(255,255,255,.6);background:rgba(7,9,20,.6);display:grid;place-items:center;transform:translate(-50%,-50%);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;pointer-events:auto;z-index:3}
+.hotspot:before{content:"";position:absolute;inset:-11px;border:1px solid currentColor;border-radius:50%;opacity:.35;animation:pulse 2.4s ease-out infinite}
+.hotspot i{width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor}
+.hotspot.active,.hotspot:hover{box-shadow:0 0 0 8px rgba(243,210,143,.12),0 0 36px rgba(243,210,143,.5);border-color:var(--gold);transform:translate(-50%,-50%) scale(1.12)}
+@keyframes pulse{from{transform:scale(.72);opacity:.6}to{transform:scale(1.42);opacity:0}}
+.hotspot-label{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;border:1px solid rgba(255,255,255,.16);background:rgba(7,8,18,.88);padding:5px 10px;font-size:11px;color:#eee4ff;pointer-events:none;opacity:0;transition:opacity .2s;backdrop-filter:blur(8px);border-radius:6px}
+.hotspot.active .hotspot-label,.hotspot:hover .hotspot-label{opacity:1}
+.world-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.world-card{border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(28,20,48,.8),rgba(9,7,18,.84));padding:18px;backdrop-filter:blur(10px);transition:transform .35s var(--ease),border-color .35s,opacity .3s;position:relative;overflow:hidden;text-align:left;cursor:pointer}
+.world-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--wc)}
+.world-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--wc) 46%,transparent)}
+.world-card.active{border-color:var(--wc);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px color-mix(in srgb,var(--wc) 18%,transparent)}
+.world-card.linked:not(.active){border-color:color-mix(in srgb,var(--wc) 42%,transparent);background:linear-gradient(160deg,rgba(36,26,60,.86),rgba(11,8,22,.86))}
+.world-card.dimmed{opacity:.42}
+.world-en{font-size:9.5px;letter-spacing:.2em;font-weight:900;color:var(--wc)}
+.world-card h3{margin:7px 0 9px;font-size:19px;letter-spacing:-.01em}
+.world-card p{color:#c4b8d6;font-size:12px;line-height:1.7;margin:0 0 12px}
+.world-attrs{display:flex;flex-wrap:wrap;gap:5px}
+.world-attrs span{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#d9cdec;padding:3px 7px;font-size:10px;border-radius:5px}
+.world-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.world-links a{font-size:11px;color:#e6dcff;text-decoration:none;border:1px solid color-mix(in srgb,var(--wc) 36%,transparent);background:color-mix(in srgb,var(--wc) 9%,transparent);padding:6px 9px;border-radius:6px}
+.world-links a:hover{background:color-mix(in srgb,var(--wc) 18%,transparent);border-color:var(--wc)}
+.world-links span{font-size:11px;color:var(--muted2);border:1px dashed rgba(255,255,255,.14);padding:6px 9px;border-radius:6px}
 
-    @media(max-width:1080px){
-      .hero-inner{grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:32px}
-      .attrs-grid{grid-template-columns:1fr}
-      .radar-wrap{max-width:500px}
-      .detail{grid-template-columns:1fr}
-      .detail-side{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
-      .world-cards{grid-template-columns:repeat(2,1fr)}
-      .contract-grid{grid-template-columns:1fr}
-      .contract{grid-template-columns:repeat(2,1fr)}
-    }
-    @media(max-width:720px){
-      .nav{padding:14px 16px}
-      .nav-pills .pill:nth-child(2),.nav-pills .pill:nth-child(3){display:none}
-      .hero-inner{grid-template-columns:1fr;padding:96px 0 80px;gap:44px}
-      .hero-card{max-width:340px;margin:0 auto;width:100%}
-      .hero-title{font-size:clamp(44px,13vw,72px)}
-      .section,.hero-inner{width:calc(100% - 32px)}
-      .bar-row{grid-template-columns:minmax(66px,84px) minmax(60px,1fr) 34px 18px;gap:8px;padding:9px 7px}
-      .world-cards{grid-template-columns:1fr}
-      .contract{grid-template-columns:1fr}
-      .hotspot-label{display:none}
-    }
-    @media(prefers-reduced-motion:reduce){
-      *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-    }
-  </style>
+/* ================= 01A SIGNALS ================= */
+.signals{border:1px solid rgba(243,210,143,.2);background:linear-gradient(120deg,rgba(243,210,143,.07),rgba(189,156,255,.06));padding:18px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.signals-title{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.1em;color:var(--gold);font-weight:800;white-space:nowrap}
+.signal-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.signal-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-width:0}
+.signal{border-left:2px solid var(--sc);padding-left:11px}
+.signal b{display:block;font-size:11px;color:var(--sc);letter-spacing:.06em;margin-bottom:3px}
+.signal span{display:block;font-size:12px;color:#d7cbe8;line-height:1.55}
+
+/* ================= 01B ================= */
+.evo-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.evo-tab{border:1px solid rgba(255,255,255,.14);background:rgba(20,14,36,.5);color:#cfc2e2;padding:9px 16px;border-radius:999px;font-size:13px;transition:all .25s}
+.evo-tab:hover{border-color:rgba(243,210,143,.4);color:#fff}
+.evo-tab.active{border-color:var(--gold);background:rgba(243,210,143,.14);color:var(--gold-bright)}
+.evo-tab.rollback{border-style:dashed;color:#a99bbd}
+.evo-tab.rollback.active{border-color:var(--pink);background:rgba(255,157,183,.1);color:var(--pink)}
+.graph-panel{position:relative;border:1px solid rgba(121,231,255,.18);background:linear-gradient(150deg,rgba(22,17,40,.86),rgba(7,7,16,.9));padding:clamp(12px,2vw,24px);overflow:hidden}
+.graph-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:28px 28px;opacity:.18;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.graph-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative}
+.graph-scroll svg{width:100%;min-width:900px;height:auto;display:block;overflow:visible}
+.graph-hint{display:none;margin-top:8px;font-size:11px;color:var(--muted2);text-align:center;letter-spacing:.08em}
+.evo-col-title{font-size:12px;letter-spacing:.16em;fill:var(--muted2);font-weight:800}
+.evo-col-title tspan{fill:var(--muted2)}
+.evo-base{fill:none;stroke:rgba(255,255,255,.1);stroke-width:1.4}
+.evo-flow{fill:none;stroke-width:2.1;stroke-linecap:round;stroke-dasharray:4 14;animation:evoFlow 1.5s linear infinite;opacity:.92}
+@keyframes evoFlow{to{stroke-dashoffset:-36}}
+.evo-node{cursor:pointer;transition:opacity .25s}
+.evo-box{fill:rgba(10,9,22,.86);stroke-width:1.2;transition:stroke .25s,fill .25s}
+.evo-text{fill:#e9e0f7;font-size:14.5px;font-weight:600;pointer-events:none;letter-spacing:.02em}
+.evo-node[data-col="0"] .evo-box{stroke:rgba(121,231,255,.4)}
+.evo-node[data-col="1"] .evo-box{stroke:rgba(189,156,255,.42)}
+.evo-node[data-col="2"] .evo-box{stroke:rgba(243,210,143,.5)}
+.evo-node[data-col="3"] .evo-box{stroke:rgba(112,239,196,.42)}
+.evo-node:hover .evo-box{fill:rgba(255,255,255,.08);stroke:#fff}
+.evo-node.active .evo-box{fill:rgba(243,210,143,.14);stroke:var(--gold);stroke-width:2}
+.evo-node.dim{opacity:.16}
+.evo-edge.dim .evo-flow{opacity:.08;animation:none}
+.evo-edge.hot .evo-flow{stroke-width:3.2;stroke-dasharray:6 10;animation-duration:.8s;filter:drop-shadow(0 0 8px currentColor)}
+.graph-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.graph-note{font-size:12px;color:var(--muted);line-height:1.7;max-width:760px}
+.graph-note b{color:#fff0c8;font-weight:700}
+.graph-state{font-size:12px;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* timeline */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:22px}
+.timeline:before{content:"";position:absolute;left:10px;right:10px;top:11px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--gold) 48%,var(--violet))}
+.tl-item{position:relative;padding-top:36px}
+.tl-dot{position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;border:1px solid var(--tl);background:rgba(5,6,14,.9);display:grid;place-items:center;box-shadow:0 0 18px color-mix(in srgb,var(--tl) 50%,transparent)}
+.tl-dot:after{content:"";width:7px;height:7px;border-radius:50%;background:var(--tl);box-shadow:0 0 10px var(--tl)}
+.tl-item h4{margin:8px 0 7px;font-size:16px;letter-spacing:-.01em}
+.tl-item p{font-size:12px;color:var(--muted);line-height:1.75}
+.tl-k{font-size:10px;letter-spacing:.2em;color:var(--tl);font-weight:900}
+.tl-tag{display:inline-block;margin-top:6px;font-size:10.5px;color:#d6c8ea;border:1px solid rgba(255,255,255,.12);padding:3px 8px;border-radius:5px;background:rgba(255,255,255,.04)}
+
+/* ================= 01C ================= */
+.shift-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.shift-tab{border:1px solid rgba(255,255,255,.14);background:rgba(20,14,36,.5);color:#cfc2e2;padding:9px 18px;border-radius:999px;font-size:13px;display:flex;align-items:center;gap:8px;transition:all .25s}
+.shift-tab span{font-size:10px;letter-spacing:.1em;color:var(--muted2);font-weight:900}
+.shift-tab:hover{border-color:rgba(243,210,143,.4);color:#fff}
+.shift-tab.active{border-color:var(--gold);background:rgba(243,210,143,.14);color:var(--gold-bright)}
+.shift-tab.active span{color:var(--gold)}
+.shift-stage{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,2.4vw,32px);align-items:stretch}
+.shift-col{border:1px solid rgba(255,255,255,.1);padding:clamp(18px,2.4vw,30px);position:relative;overflow:hidden}
+.shift-col.old{background:linear-gradient(150deg,rgba(22,18,34,.72),rgba(10,8,18,.74));border-color:rgba(255,255,255,.09)}
+.shift-col.old:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.022) 18px 19px);pointer-events:none}
+.shift-col.new{background:linear-gradient(150deg,rgba(58,40,22,.6),rgba(26,18,12,.72));border-color:rgba(243,210,143,.4);box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 50px rgba(243,210,143,.06)}
+.shift-label{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.2em;font-weight:800;color:var(--muted2)}
+.shift-label small{font-size:9px;letter-spacing:.14em;opacity:.7}
+.shift-col.new .shift-label{color:var(--gold)}
+.shift-quote{margin-top:12px;font-size:clamp(20px,2.5vw,31px);line-height:1.3;letter-spacing:-.01em;font-weight:900}
+.shift-col.old .shift-quote{color:#b8accb}
+.shift-col.new .shift-quote{color:var(--gold-bright)}
+.shift-mini{margin-top:14px;font-size:13px;line-height:1.8;color:var(--muted)}
+.shift-col.new .shift-mini{color:#e7d7b8}
+.shift-arrow{display:flex;align-items:center;justify-content:center;min-width:54px}
+.shift-arrow svg{width:54px;height:54px;overflow:visible}
+.shift-arrow path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 9;animation:evoFlow 1.4s linear infinite;filter:drop-shadow(0 0 6px rgba(243,210,143,.6))}
+.shift-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.fact{border:1px solid rgba(255,255,255,.1);background:rgba(16,12,30,.62);padding:18px}
+.fact label{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted2);margin-bottom:8px}
+.fact p{font-size:13px;line-height:1.8;color:#d6c9e7}
+.fact.open{border-color:rgba(243,210,143,.32);background:linear-gradient(140deg,rgba(243,210,143,.1),rgba(16,12,30,.6))}
+.fact.open label{color:var(--gold)}
+.fact.open p{color:#f0e2c2}
+
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.principle{border:1px solid rgba(189,156,255,.2);background:linear-gradient(155deg,rgba(31,23,52,.72),rgba(10,8,20,.78));padding:22px;position:relative;overflow:hidden;transition:transform .35s var(--ease),border-color .35s}
+.principle:hover{transform:translateY(-5px);border-color:rgba(243,210,143,.45)}
+.principle-num{font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:900}
+.principle h3{margin:10px 0 14px;font-size:24px;letter-spacing:-.02em}
+.principle dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0}
+.principle dt{font-size:10.5px;color:var(--muted2);letter-spacing:.06em;padding-top:3px;white-space:nowrap}
+.principle dd{margin:0;font-size:12.5px;line-height:1.65;color:#dcd0ec}
+.principle .q{margin-top:16px;padding-top:13px;border-top:1px dashed rgba(255,255,255,.16);font-size:12.5px;color:var(--gold);line-height:1.6}
+.note-line{margin-top:18px;font-size:11.5px;color:var(--muted2);line-height:1.7}
+
+/* ============ FOOTER ============ */
+.foot{padding:28px 20px 40px;text-align:center;color:var(--muted2);font-size:11px;line-height:1.8;position:relative;z-index:1}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1080px){
+  .hero-a-inner{grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:32px}
+  .cap-grid{grid-template-columns:1fr}
+  .radar-wrap{max-width:520px}
+  .detail{grid-template-columns:1fr}
+  .detail-side{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
+  .world-cards{grid-template-columns:repeat(2,1fr)}
+  .signal-list{grid-template-columns:1fr}
+  .timeline{grid-template-columns:repeat(2,1fr);gap:22px}
+  .timeline:before{display:none}
+  .shift-stage{grid-template-columns:1fr}
+  .shift-arrow{transform:rotate(90deg);min-height:54px}
+  .shift-facts,.principles{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .brand-copy small{display:none}
+  .nav-note{display:none}
+  .tab{padding:7px 12px;font-size:12px;gap:5px}
+}
+@media(max-width:560px){
+  .brand{display:none}
+  .topnav{justify-content:center;padding:0 10px}
+  .tab{padding:7px 9px;font-size:11.5px;gap:4px}
+  .tab b{font-size:9.5px}
+}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 28px)}
+  .brand-copy{display:none}
+  .hero-a-inner{grid-template-columns:1fr;padding-top:18px;gap:26px}
+  .hero-card{max-width:300px;margin:0 auto;width:100%}
+  .hero-title{font-size:clamp(46px,13vw,70px)}
+  .hero-ovr{gap:16px}
+  .bar-row{grid-template-columns:18px minmax(64px,84px) minmax(50px,1fr) 34px;gap:7px;padding:9px 6px}
+  .world-strip{background:#070913}
+  .world-strip-img{position:relative;width:100%;height:auto;aspect-ratio:2047/1152;z-index:1;animation:none}
+  .world-strip:after{display:none}
+  .hotspots{inset:auto;top:0;left:0;right:0;aspect-ratio:2047/1152;z-index:4}
+  .world-strip-inner{min-height:auto;padding:18px 14px 20px}
+  .hotspot-label{display:none}
+  .world-cards{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .tl-item{padding-top:32px}
+  .signals{padding:16px}
+  .graph-hint{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .bar-fill{transform:scaleX(var(--w))}
+}
+</style>
 </head>
 <body>
-  <canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-  <div class="page">
-    <header class="nav">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true"><span>L</span></div>
-        <div class="brand-copy">
-          <strong>LING STUDIO · SEASON CARD</strong>
-          <small>01 人物与能力 · 高保真概念稿</small>
-        </div>
-      </div>
-      <div class="nav-pills">
-        <span class="pill gold">赛季能力卡视觉语言</span>
-        <span class="pill">未覆盖正式 01.html</span>
-        <span class="pill">数值由代码绘制</span>
-      </div>
-    </header>
+<header class="topnav">
+  <a class="brand" href="#top" aria-label="凌哥工作台 01">
+    <span class="brand-mark" aria-hidden="true"><span>L</span></span>
+    <span class="brand-copy"><strong>LING STUDIO · SEASON CARD</strong><small>01 人物与能力</small></span>
+  </a>
+  <nav class="tabs" role="tablist" aria-label="01 子页面">
+    <button class="tab active" role="tab" aria-selected="true" data-view="a"><b>01A</b><span>人物与能力</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-view="b"><b>01B</b><span>能力进化</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-view="c"><b>01C</b><span>价值观与突破</span></button>
+  </nav>
+  <span class="nav-note">高保真概念预览 · 未覆盖正式 01.html</span>
+</header>
 
-    <section class="hero" id="top">
-      <div class="hero-bg">
-        <img data-retry="0" src="assets/profile/ling-world-hero.webp" alt="区域经济、未来教育、企业AI与交互创造四个概念世界">
-      </div>
-      <div class="hero-veil"></div>
-      <div class="hero-scan"></div>
+<main id="top">
 
-      <div class="hero-inner">
-        <div class="hero-card reveal" id="heroCard">
-          <div class="pc" id="pc">
-            <div class="pc-glow"></div>
-            <div class="pc-inner">
-              <img data-retry="0" src="assets/profile/ling-season-card.webp" alt="凌哥赛季人物卡美术底图">
-            </div>
-            <div class="pc-ovr"><small>OVR</small><strong>89</strong></div>
-            <div class="pc-season"><span>SEASON</span><b>S01</b></div>
-            <div class="pc-meta">
-              <h2>张凌 · 凌哥</h2>
-              <div class="role">跨域创造者 / 复杂系统可视化</div>
-              <div class="pc-tags">
-                <span>系统建模</span><span>AI 协同</span><span>知识可视化</span><span>跨域组合</span>
-              </div>
-            </div>
+<!-- ============================================================ 01A ============================================================ -->
+<section class="view active" id="view-a" role="tabpanel" aria-label="01A 人物与能力">
+  <section class="hero-a" id="heroA">
+    <img class="hero-a-bg" data-retry="0" src="assets/profile/ling-world-hero.webp" alt="">
+    <div class="hero-a-veil"></div>
+    <div class="hero-a-grid"></div>
+    <div class="wrap hero-a-inner">
+      <div class="hero-card reveal" id="heroCard">
+        <div class="pc" id="pc">
+          <div class="pc-inner">
+            <img data-retry="0" src="assets/profile/ling-season-card.webp" alt="凌哥赛季人物卡美术底图">
+            <div class="pc-glare"></div>
           </div>
-        </div>
-
-        <div class="hero-copy">
-          <div class="kicker">SEASON MODE · PROFILE 01</div>
-          <h1 class="hero-title">张凌 · 凌哥</h1>
-          <p class="hero-role">跨域创造者 / 复杂系统可视化</p>
-
-          <div class="hero-ovr">
-            <div class="ovr-ring">
-              <svg viewBox="0 0 200 200" aria-hidden="true">
-                <defs>
-                  <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#fff0bd"/>
-                    <stop offset=".5" stop-color="#f3d28f"/>
-                    <stop offset="1" stop-color="#b98948"/>
-                  </linearGradient>
-                </defs>
-                <circle class="track" cx="100" cy="100" r="88"/>
-                <circle class="val" id="ovrRing" cx="100" cy="100" r="88"/>
-              </svg>
-              <div class="ovr-core">
-                <div><div class="num" id="ovrNum">0</div><small>OVERALL</small></div>
-              </div>
-            </div>
-            <div class="hero-ovr-note">
-              <b>综合能力 · S01 建卡基线</b>
-              <p>八项核心属性均值，分数、权重与趋势以后台编辑器预设为准，不是独立测评。</p>
-            </div>
-          </div>
-
-          <div class="hero-tags">
-            <span>数学统计</span><span>科研建模</span><span>技术开发</span><span>教育传播</span>
-          </div>
-
-          <div class="hero-actions">
-            <a class="btn gold" href="#attrs">进入能力面板</a>
-            <a class="btn ghost" href="#worlds">四个作品世界</a>
+          <div class="pc-ovr"><small>OVR</small><strong>89</strong></div>
+          <div class="pc-season"><span>SEASON</span><b>S01</b></div>
+          <div class="pc-meta">
+            <h2>张凌 · 凌哥</h2>
+            <div class="role">跨域创造者 / 复杂系统可视化</div>
+            <div class="pc-tags"><span>系统建模</span><span>AI 协同</span><span>知识可视化</span><span>跨域组合</span></div>
           </div>
         </div>
       </div>
 
-      <div class="scroll-cue">SCROLL<span></span></div>
-    </section>
+      <div class="hero-copy">
+        <div class="kicker reveal">THE PERSON BEHIND THE WORLD · 01A</div>
+        <h1 class="hero-title reveal" data-delay="60">张凌 · 凌哥</h1>
+        <div class="hero-name-sub reveal" data-delay="110">张凌 · 博士 · 副教授</div>
+        <div class="hero-meta reveal" data-delay="150">
+          <span>广东紫金</span><span>现居惠州</span><span>南粤优秀教师</span>
+        </div>
+        <p class="hero-quote reveal" data-delay="190">把数学、教育、技术与现实问题，变成可以亲手体验的世界。</p>
 
-    <section class="section" id="attrs">
+        <div class="hero-ovr reveal" data-delay="230">
+          <div class="ovr-ring">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff0bd"/><stop offset=".5" stop-color="#f3d28f"/><stop offset="1" stop-color="#b98948"/>
+                </linearGradient>
+              </defs>
+              <circle class="track" cx="100" cy="100" r="88"/>
+              <circle class="val" id="ovrRing" cx="100" cy="100" r="88"/>
+            </svg>
+            <div class="ovr-core"><div><div class="num" id="ovrNum">0</div><small>OVERALL</small></div></div>
+          </div>
+          <div class="hero-ovr-note">
+            <b>综合能力 · S01 建卡基线</b>
+            <p>八项核心属性均值，分数、权重与趋势由后台编辑器预设并反映趋势，不是独立测评。</p>
+          </div>
+        </div>
+
+        <div class="hero-tags reveal" data-delay="270">
+          <span>惠先锋党员讲师</span><span>驻镇工作队队员</span><span>高校教师</span><span>发展赛道不参与评分</span>
+        </div>
+        <div class="hero-actions reveal" data-delay="300">
+          <a class="btn gold" href="#cap" data-scroll>进入能力面板</a>
+          <a class="btn ghost" href="#worlds" data-scroll>四个作品世界</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITY -->
+  <section class="section" id="cap">
+    <div class="wrap">
       <div class="sec-head reveal">
-        <div class="kicker">CORE ATTRIBUTES</div>
+        <div class="kicker">CAPABILITY PROFILE</div>
         <h2>八维能力雷达</h2>
-        <p>每项分数都可追溯到后台预设、赛季快照与确认事件；雷达、属性条和趋势均由代码绘制。</p>
+        <p>点击任一属性，查看它与作品世界的调用关系；分数是后台编辑器预设的赛季基线，雷达、属性条与联动全部由代码精确绘制。</p>
       </div>
 
-      <div class="attrs-grid">
-        <div class="radar-wrap reveal" id="radarWrap"></div>
-
-        <div class="bars-panel">
-          <div class="bars reveal" id="bars"></div>
-        </div>
-
-        <div class="detail reveal" id="detail"></div>
+      <div class="cap-grid">
+        <div class="radar-wrap reveal" id="radarWrap" aria-label="八维能力雷达图"></div>
+        <div class="bars reveal" id="bars"></div>
       </div>
-    </section>
+      <div class="detail reveal" id="detail"></div>
+    </div>
+  </section>
 
-    <section class="worlds" id="worlds">
-      <div class="worlds-strip">
-        <div class="worlds-bg">
-          <img data-retry="0" src="assets/profile/ling-world-hero.webp" alt="">
-        </div>
-        <div class="worlds-veil"></div>
+  <!-- WORLD ATLAS -->
+  <section class="section" id="worlds" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">WORLD ATLAS</div>
+        <h2>四个作品世界</h2>
+        <p>同一套美术母语言：统一透视、统一光源、各自独立生命。点击场景热点或世界卡，反向观察它调用了哪些能力。</p>
+      </div>
+
+      <div class="world-strip reveal" id="worldStrip">
+        <img class="world-strip-img" data-retry="0" src="assets/profile/ling-world-hero.webp" alt="区域经济、未来教育、企业AI与交互创造四个概念世界">
         <div class="hotspots" id="hotspots"></div>
-        <div class="worlds-inner">
-          <div class="sec-head reveal">
-            <div class="kicker">WORLD ATLAS</div>
-            <h2>四个作品世界</h2>
-            <p>统一透视、统一光源、独立生命。点击场景热点或世界卡，观察同一能力在不同世界中的调用关系。</p>
+        <div class="world-strip-inner">
+          <div class="world-strip-head">
+            <div class="kicker" style="color:var(--gold)">SEASON 01 · WORLD MAP</div>
+            <h2>四个世界，一套能力底座</h2>
+            <p>左侧为赛季人物卡，右侧为四个作品世界的等距概念场景：区域经济、未来教育、企业 AI、交互创造。</p>
           </div>
           <div class="world-cards" id="worldCards"></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="contract-grid">
-        <div class="card-block reveal">
-          <div class="kicker" style="color:var(--gold)">EDITOR CONTRACT</div>
-          <h3>后台编辑器字段</h3>
-          <div class="contract">
-            <div><b>当前分</b><span>0–99，核心/技能/隐藏属性分层。</span></div>
-            <div><b>赛季快照</b><span>S01、S02 等周期 OVR 与单项分数。</span></div>
-            <div><b>趋势</b><span>上升、下降、稳定、新激活或待记录。</span></div>
-            <div><b>依据</b><span>作品、事件、链接、备注与来源等级。</span></div>
-            <div><b>可见性</b><span>公开卡面、仅本机、仅后台三层分离。</span></div>
-          </div>
-        </div>
-        <div class="card-block reveal">
-          <div class="kicker" style="color:var(--cyan)">NEXT VIEWS</div>
-          <h3>01B / 01C 延展</h3>
-          <div class="next-list">
-            <div class="next-item"><b>01B 能力进化</b><span>用时间轴、桑基图或迁移网络表现“旧能力产生新连接”，不把关联画成已验证因果。</span></div>
-            <div class="next-item gold"><b>01C 认知转折</b><span>以“旧判断—触发证据—新判断—行动—待验证结果”做决策展品。</span></div>
-          </div>
+  <!-- SIGNALS -->
+  <section style="padding:0 0 clamp(40px,6vw,80px)">
+    <div class="wrap">
+      <div class="signals reveal">
+        <div class="signals-title"><span class="signal-dot"></span>最近变化<br>RECENT SIGNALS</div>
+        <div class="signal-list">
+          <div class="signal" style="--sc:#79e7ff"><b>新的能力连接</b><span>将游戏设计机制引入初一数学教学</span></div>
+          <div class="signal" style="--sc:#f3d28f"><b>推翻旧有路径</b><span>放弃孤立数学小游戏，转向完整游戏世界</span></div>
+          <div class="signal" style="--sc:#ff9db7"><b>尚未抵达</b><span>孩子是否真正喜欢新数学游戏，仍待验证</span></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+</section>
 
-    <footer class="foot">
-      凌哥工作台 · 01 赛季能力卡高保真概念稿。美术资产由 Seedream 生成并与真实作品链接分层；分数与趋势以后台编辑器为准。
-    </footer>
-  </div>
+<!-- ============================================================ 01B ============================================================ -->
+<section class="view" id="view-b" role="tabpanel" aria-label="01B 能力进化">
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">CAPABILITY IN MOTION · 01B</div>
+        <h2>能力进化</h2>
+        <p>真正值得展示的不是能力数量增加，而是能力之间产生了过去不存在的连接。下面三套网络是概念示意，不是已验证的因果模型，等待由实际作品、能力事件和使用记录支撑。</p>
+      </div>
 
-  <script>
-    const ATTRS = [
-      {name:'数学统计', en:'MATH', value:88, color:'#5fd7ff', desc:'把现实问题转成变量、关系、分布与可计算模型；在区域模拟和数学教学中作为共同底座。', worlds:['region','education','creation'], evidence:'区域模型 / 数学可视化'},
-      {name:'技术开发', en:'DEV', value:91, color:'#79e7ff', desc:'从交互原型、数据页面到前端可视化，把模型和内容变成可操作产品。', worlds:['region','education','enterprise','creation'], evidence:'多个公开模拟器与工作台'},
-      {name:'科研建模', en:'RESEARCH', value:92, color:'#9aa8ff', desc:'使用情景推演、统计建模、SNA/SEM 与蒙特卡洛等方法组织复杂系统分析。', worlds:['region','enterprise'], evidence:'模型方法与研究项目'},
-      {name:'教育传播', en:'EDU', value:93, color:'#ffd080', desc:'把抽象机制转成普通人能理解的图形、动画、叙事和互动任务。', worlds:['education','creation'], evidence:'数学教室与公开内容'},
-      {name:'项目建设', en:'BUILD', value:88, color:'#70efc4', desc:'推进需求、资源、开发、交付与验收，把研究和演示落成实际项目。', worlds:['region','enterprise'], evidence:'区域项目与企业原型'},
-      {name:'资源整合', en:'ORCHESTRATE', value:85, color:'#bd9cff', desc:'连接跨领域工具、数据、合作网络与 AI 能力，形成新的协作生产方式。', worlds:['region','enterprise','creation'], evidence:'跨领域协作记录'},
-      {name:'组织治理', en:'GOVERN', value:84, color:'#c3a0ff', desc:'理解基层执行、组织协同、公共事务与项目落地中的约束和责任。', worlds:['region'], evidence:'驻镇实践与项目记录'},
-      {name:'AI 协同', en:'AI', value:94, color:'#ff9db7', desc:'把 AI 用于研究、内容生产、视觉资产、代码开发和多智能体协作，同时保留人工裁决。', worlds:['region','education','enterprise','creation'], evidence:'方舟 / 多 AI 工作流'}
-    ];
+      <div class="evo-tabs reveal" role="tablist" aria-label="能力网络">
+        <button class="evo-tab active" data-domain="region">区域经济</button>
+        <button class="evo-tab" data-domain="education">未来教育</button>
+        <button class="evo-tab" data-domain="creation">交互创造</button>
+        <button class="evo-tab rollback" data-domain="rollback">路径回撤示意</button>
+      </div>
 
-    const WORLDS = {
-      region:{name:'区域经济世界', en:'REGIONAL ECONOMY', color:'#67dcff', x:83.5, y:22.5,
-        desc:'惠城、博罗、仲恺等区域产业情景：把规划目标、产业变量、空间关系和压力测试转成可交互沙盘。',
-        attrs:['数学统计','科研建模','技术开发','项目建设','组织治理','AI 协同'],
-        links:[['博罗模拟器','https://zhanglingshare.github.io/boluo-simulator/'],['惠城模拟器','https://zhanglingshare.github.io/huicheng-simulator/'],['仲恺模拟器','https://zhanglingshare.github.io/zhongkai-simulator/']]},
-      education:{name:'未来教育世界', en:'FUTURE EDUCATION', color:'#ffd080', x:53.5, y:25.5,
-        desc:'从动态数学讲解走向完整游戏化学习世界；当前重点是《零点电网》《折光要塞》和可验证的学习反馈。',
-        attrs:['数学统计','教育传播','技术开发','AI 协同'],
-        links:[['林老师数学教室','https://zhanglingshare.github.io/grade7-math-visualized/']]},
-      enterprise:{name:'企业 AI 世界', en:'INDUSTRIAL SYSTEMS', color:'#c3a0ff', x:57.5, y:68.5,
-        desc:'面向设备运行、数据看板、智能导航和受控人机协作；AI 提供观察、解释与建议，不替代正式控制和裁决。',
-        attrs:['技术开发','项目建设','资源整合','AI 协同'],
-        links:[]},
-      creation:{name:'交互创造世界', en:'INTERACTIVE WORLDS', color:'#70efc4', x:83.5, y:69.5,
-        desc:'F1、空间探索、游戏机制和实时可视化共同构成的交互试验场，强调可操作、可分享和可迭代。',
-        attrs:['技术开发','教育传播','数学统计','AI 协同'],
-        links:[['F1 作品','https://zhanglingshare.github.io/ling-studio/v42/f1/'],['探索空间','https://zhanglingshare.github.io/ling-studio/v42/realm03/']]}
-    };
-
-    const $ = id => document.getElementById(id);
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = matchMedia('(pointer: fine)').matches;
-    let selectedAttr = 7;
-    let selectedWorld = 'region';
-
-    const overall = () => Math.round(ATTRS.reduce((s,a)=>s+a.value,0)/ATTRS.length);
-    const OVR = overall();
-
-    /* ---- reveal ---- */
-    function initReveal(){
-      const els = document.querySelectorAll('.reveal');
-      if(!('IntersectionObserver' in window) || reduceMotion){
-        els.forEach(e=>e.classList.add('in'));
-        return;
-      }
-      const io = new IntersectionObserver((entries)=>{
-        entries.forEach(en=>{
-          if(en.isIntersecting){
-            const d = Number(en.target.dataset.delay||0);
-            setTimeout(()=>en.target.classList.add('in'), d);
-            io.unobserve(en.target);
-          }
-        });
-      },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-      els.forEach(e=>io.observe(e));
-    }
-
-    /* ---- particle field ---- */
-    function initParticles(){
-      const cv = $('fx');
-      if(!cv || reduceMotion) return;
-      const ctx = cv.getContext('2d');
-      let w,h,raf; const N=64; let pts=[];
-      function resize(){
-        w=cv.width=innerWidth; h=cv.height=innerHeight;
-        pts=Array.from({length:N},()=>({
-          x:Math.random()*w,y:Math.random()*h,
-          vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,
-          r:Math.random()*1.6+.5,
-          c:['#f3d28f','#bd9cff','#79e7ff','#ff9db7'][Math.floor(Math.random()*4)]
-        }));
-      }
-      function tick(){
-        ctx.clearRect(0,0,w,h);
-        for(const p of pts){
-          p.x+=p.vx; p.y+=p.vy;
-          if(p.x<0||p.x>w)p.vx*=-1; if(p.y<0||p.y>h)p.vy*=-1;
-          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7);
-          ctx.fillStyle=p.c; ctx.globalAlpha=.5; ctx.fill();
-        }
-        ctx.globalAlpha=1;
-        for(let i=0;i<pts.length;i++){
-          for(let j=i+1;j<pts.length;j++){
-            const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-            if(d<13000){
-              const al=(1-d/13000)*.12;
-              ctx.strokeStyle='rgba(189,156,255,'+al.toFixed(3)+')';
-              ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-            }
-          }
-        }
-        raf=requestAnimationFrame(tick);
-      }
-      resize(); addEventListener('resize',resize); tick();
-      document.addEventListener('visibilitychange',()=>{
-        if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf){tick()}
-      });
-    }
-
-    /* ---- count up ---- */
-    function countUp(el,target,dur=1400){
-      if(reduceMotion){el.textContent=target;return}
-      const t0=performance.now();
-      function step(t){
-        const k=Math.min(1,(t-t0)/dur);
-        const e=1-Math.pow(1-k,3);
-        el.textContent=Math.round(target*e);
-        if(k<1)requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-
-    /* ---- OVR ring ---- */
-    function initOvrRing(){
-      const ring=$('ovrRing'), r=88, C=2*Math.PI*r, frac=OVR/99;
-      ring.style.strokeDasharray=C.toFixed(1);
-      ring.style.strokeDashoffset=C.toFixed(1);
-      requestAnimationFrame(()=>{
-        setTimeout(()=>{
-          ring.style.transition='stroke-dashoffset 1.5s cubic-bezier(.16,1,.3,1)';
-          ring.style.strokeDashoffset=(C*(1-frac)).toFixed(1);
-          countUp($('ovrNum'),OVR);
-        },200);
-      });
-    }
-
-    /* ---- radar ---- */
-    function renderRadar(){
-      const wrap=$('radarWrap');
-      const size=520, cx=size/2, cy=size/2, R=178;
-      const angles=ATTRS.map((_,i)=>-90+i*45);
-      let grid='';
-      [25,50,75,99].forEach(lv=>{
-        const rr=R*lv/99;
-        const pts=angles.map(a=>`${(cx+Math.cos(a*Math.PI/180)*rr).toFixed(1)},${(cy+Math.sin(a*Math.PI/180)*rr).toFixed(1)}`).join(' ');
-        grid+=`<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>`;
-      });
-      let axes='';
-      angles.forEach(a=>{
-        axes+=`<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(a*Math.PI/180)*R).toFixed(1)}" y2="${(cy+Math.sin(a*Math.PI/180)*R).toFixed(1)}" stroke="rgba(255,255,255,.1)" stroke-width="1"/>`;
-      });
-      const polyPts=ATTRS.map((attr,i)=>{
-        const rr=R*attr.value/99, a=angles[i]*Math.PI/180;
-        return `${(cx+Math.cos(a)*rr).toFixed(1)},${(cy+Math.sin(a)*rr).toFixed(1)}`;
-      }).join(' ');
-      let verts='';
-      ATTRS.forEach((attr,i)=>{
-        const rr=R*attr.value/99, a=angles[i]*Math.PI/180;
-        const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr;
-        verts+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${attr.color}" stroke="rgba(255,255,255,.6)" stroke-width="1"><animate attributeName="r" values="4.5;6;4.5" dur="2.6s" repeatCount="indefinite"/></circle>`;
-      });
-      let labels='';
-      ATTRS.forEach((attr,i)=>{
-        const a=angles[i]*Math.PI/180, lr=R+34;
-        const x=cx+Math.cos(a)*lr, y=cy+Math.sin(a)*lr;
-        labels+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="${attr.color}" font-size="16" font-weight="700">${attr.name}</text>`;
-      });
-      wrap.innerHTML=`
-        <div class="radar-sweep" aria-hidden="true"></div>
-        <svg viewBox="0 0 ${size} ${size}" role="img" aria-label="八维能力雷达图">
-          <defs>
-            <linearGradient id="polyGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="rgba(243,210,143,.5)"/><stop offset="1" stop-color="rgba(189,156,255,.34)"/>
-            </linearGradient>
-            <filter id="polyGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
-          ${grid}${axes}
-          <polygon points="${polyPts}" fill="url(#polyGrad)" stroke="#f3d28f" stroke-width="2" filter="url(#polyGlow)" style="transform-origin:${cx}px ${cy}px;animation:polyIn 1.3s cubic-bezier(.16,1,.3,1) both"/>
-          ${verts}${labels}
-        </svg>
-        <div class="radar-cap"><b id="radarOvr">${OVR}</b><span>OVERALL</span></div>`;
-      const style=document.createElement('style');
-      style.textContent='@keyframes polyIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}';
-      document.head.appendChild(style);
-      countUp($('radarOvr'),OVR);
-    }
-
-    /* ---- bars ---- */
-    function renderBars(){
-      const wrap=$('bars');
-      wrap.innerHTML=ATTRS.map((a,i)=>`
-        <button class="bar-row ${i===selectedAttr?'active':''}" data-attr="${i}" style="--c:${a.color}">
-          <span class="bar-name">${a.name}</span>
-          <span class="bar-track"><span class="bar-fill" style="--w:${(a.value/99).toFixed(3)}"></span></span>
-          <span class="bar-num" data-count="${a.value}">${a.value}</span>
-          <span class="bar-trend" title="趋势待赛季快照">—</span>
-        </button>`).join('');
-      wrap.querySelectorAll('[data-attr]').forEach(btn=>{
-        btn.addEventListener('click',()=>{selectedAttr=+btn.dataset.attr; syncFromAttr();});
-      });
-      if('IntersectionObserver' in window && !reduceMotion){
-        const io=new IntersectionObserver(es=>es.forEach(en=>{
-          if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}
-        }),{threshold:.3});
-        wrap.querySelectorAll('.bar-row').forEach(r=>io.observe(r));
-      }else{
-        wrap.querySelectorAll('.bar-row').forEach(r=>r.classList.add('in'));
-      }
-    }
-
-    /* ---- detail ---- */
-    function renderDetail(){
-      const a=ATTRS[selectedAttr];
-      const worlds=a.worlds.map(id=>{
-        const w=WORLDS[id];
-        return `<button class="chip ${id===selectedWorld?'active':''}" data-jump-world="${id}" style="${id===selectedWorld?'border-color:var(--gold);color:var(--gold)':''}">${w.name.replace('世界','')}</button>`;
-      }).join('');
-      $('detail').innerHTML=`
-        <div>
-          <div class="dk">ATTRIBUTE DETAIL / ${a.en}</div>
-          <h3>${a.name} · ${a.value}</h3>
-          <p>${a.desc}</p>
+      <div class="graph-panel reveal">
+        <div class="graph-scroll">
+          <svg id="evoGraph" viewBox="0 0 1220 620" role="img" aria-label="能力迁移网络"></svg>
         </div>
-        <div class="detail-side">
-          <label>调用于作品世界</label>
-          <div class="chip-row">${worlds}</div>
-          <div style="height:16px"></div>
-          <label>评分依据</label>
-          <div class="chip-row"><span class="chip gold">${a.evidence}</span></div>
-          <div class="season-strip">
-            <label>赛季快照</label>
-            <div class="snap">
-              <div class="snap-point"><span class="snap-dot"></span><div class="snap-meta"><b>S01 · 建卡基线</b><span>${a.value} 分</span></div></div>
-              <span class="snap-line"></span>
-              <div class="snap-meta"><span>趋势自本期记录<br>不伪造历史曲线</span></div>
-            </div>
-          </div>
-        </div>`;
-      $('detail').querySelectorAll('[data-jump-world]').forEach(btn=>{
-        btn.addEventListener('click',()=>selectWorld(btn.dataset.jumpWorld));
-      });
+        <div class="graph-hint">← 左右滑动查看完整能力网络 →</div>
+        <div class="graph-foot">
+          <div class="graph-note" id="evoNote"></div>
+          <div class="graph-state" id="evoState">点击任一节点查看它的连接</div>
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="sec-head reveal" style="margin-top:clamp(44px,6vw,84px);margin-bottom:6px">
+        <div class="kicker" style="color:var(--violet)">STAGES · 关键跃迁</div>
+        <h2 style="font-size:clamp(24px,3vw,38px)">五个阶段</h2>
+        <p>非完整年表，只标出导致能力重组的几次跃迁；无确切年份的阶段不标年份。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal" style="--tl:#79e7ff">
+          <span class="tl-dot"></span><div class="tl-k">01</div>
+          <span class="tl-tag">1998 · 数学底子</span>
+          <h4>暨南大学数学系</h4>
+          <p>数学与统计训练，成为后来所有跨域工作的共同底座。</p>
+        </div>
+        <div class="tl-item reveal" style="--tl:#9ad8ff">
+          <span class="tl-dot"></span><div class="tl-k">02</div>
+          <span class="tl-tag">长期教学</span>
+          <h4>把抽象关系讲成图形</h4>
+          <p>从课堂讲解到动态数学动画，积累教学设计、表达与课程结构能力。</p>
+        </div>
+        <div class="tl-item reveal" style="--tl:#f3d28f">
+          <span class="tl-dot"></span><div class="tl-k">03</div>
+          <span class="tl-tag">区域建模</span>
+          <h4>从模型到可压测的沙盘</h4>
+          <p>惠城、博罗、仲恺等区域模拟器，把产业变量接进可交互场景。</p>
+        </div>
+        <div class="tl-item reveal" style="--tl:#bd9cff">
+          <span class="tl-dot"></span><div class="tl-k">04</div>
+          <span class="tl-tag">AI 协同</span>
+          <h4>把多 AI 接进工作流</h4>
+          <p>火山引擎、方舟与多 AI 协作进入研究、内容、视觉与开发。</p>
+        </div>
+        <div class="tl-item reveal" style="--tl:#70efc4">
+          <span class="tl-dot"></span><div class="tl-k">05</div>
+          <span class="tl-tag">现在</span>
+          <h4>两个完整的数学世界</h4>
+          <p>放弃孤立小游戏，转向《零点电网》《折光要塞》的完整游戏设计。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============================================================ 01C ============================================================ -->
+<section class="view" id="view-c" role="tabpanel" aria-label="01C 价值观与突破">
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">PRINCIPLES &amp; TRADE-OFFS · 01C</div>
+        <h2>价值观与突破</h2>
+        <p>真正重要的，不是展示了几个漂亮的原则，而是人在关键路口如何改变判断。以下认知转变由本人确认或修改，AI 只提候选，不擅自定义。</p>
+      </div>
+
+      <div class="shift-tabs reveal" role="tablist" aria-label="认知转变">
+        <button class="shift-tab active" data-shift="0"><span>01</span>教育路线</button>
+        <button class="shift-tab" data-shift="1"><span>02</span>区域模型</button>
+        <button class="shift-tab" data-shift="2"><span>03</span>人机关系</button>
+      </div>
+
+      <div class="shift-stage reveal" id="shiftStage" aria-live="polite">
+        <div class="shift-col old">
+          <div class="shift-label">曾经相信 <small>BEFORE</small></div>
+          <div class="shift-quote" id="shiftOld"></div>
+          <p class="shift-mini" id="shiftOldMini"></p>
+        </div>
+        <div class="shift-arrow" aria-hidden="true">
+          <svg viewBox="0 0 54 54"><path d="M4 27 H44 M32 13 L46 27 L32 41"/></svg>
+        </div>
+        <div class="shift-col new">
+          <div class="shift-label">现在相信 <small>NOW</small></div>
+          <div class="shift-quote" id="shiftNew"></div>
+          <p class="shift-mini" id="shiftNewMini"></p>
+        </div>
+      </div>
+
+      <div class="shift-facts reveal" id="shiftFacts"></div>
+
+      <div class="sec-head reveal" style="margin-top:clamp(48px,6vw,90px);margin-bottom:6px">
+        <div class="kicker" style="color:var(--gold)">THREE PRINCIPLES</div>
+        <h2 style="font-size:clamp(24px,3vw,38px)">三条原则</h2>
+        <p>从 V42 设计报告中提炼的原则与待验证问题，并非自动人格判断。</p>
+      </div>
+      <div class="principles" id="principles"></div>
+      <p class="note-line reveal">价值观不是分数：这里只保留“做了什么选择、为什么、还缺什么证据”。若某条原则不再成立，应在后台编辑器中被修改或删除，而不是被 AI 固化。</p>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer class="foot">
+  凌哥工作台 · 01 赛季能力卡高保真概念稿 · 未覆盖正式 01.html · 美术资产由 Seedream 生成，数值与图表由代码绘制
+</footer>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(pointer: fine)').matches;
+
+  /* ============ DATA ============ */
+  const ATTRS = [
+    {name:'数学统计', en:'MATH', value:88, color:'#79e7ff', desc:'把现实问题转成变量、关系、分布与可计算模型；在区域模拟和数学教学中作为共同底座。', worlds:['region','education','creation'], evidence:'区域模型 / 数学可视化'},
+    {name:'技术开发', en:'DEV', value:91, color:'#9ad8ff', desc:'从交互原型、数据页面到前端可视化，把模型和内容变成可操作产品。', worlds:['region','education','enterprise','creation'], evidence:'多个公开模拟器与工作台'},
+    {name:'科研建模', en:'RESEARCH', value:92, color:'#a8b4ff', desc:'使用情景推演、统计建模、SNA/SEM 与蒙特卡洛等方法组织复杂系统分析。', worlds:['region','enterprise'], evidence:'模型方法与研究项目'},
+    {name:'教育传播', en:'EDU', value:93, color:'#ffd080', desc:'把抽象机制转成普通人能理解的图形、动画、叙事和互动任务。', worlds:['education','creation'], evidence:'数学教室与公开内容'},
+    {name:'项目建设', en:'BUILD', value:88, color:'#70efc4', desc:'推进需求、资源、开发、交付与验收，把研究和演示落成实际项目。', worlds:['region','enterprise'], evidence:'区域项目与企业原型'},
+    {name:'资源整合', en:'ORCHESTRATE', value:85, color:'#bd9cff', desc:'连接跨领域工具、数据、合作网络与 AI 能力，形成新的协作生产方式。', worlds:['region','enterprise','creation'], evidence:'跨领域协作记录'},
+    {name:'组织治理', en:'GOVERN', value:84, color:'#c3a0ff', desc:'理解基层执行、组织协同、公共事务与项目落地中的约束和责任。', worlds:['region'], evidence:'驻镇实践与项目记录'},
+    {name:'AI 协同', en:'AI', value:94, color:'#ff9db7', desc:'把 AI 用于研究、内容生产、视觉资产、代码开发和多智能体协作，同时保留人工裁决。', worlds:['region','education','enterprise','creation'], evidence:'方舟 / 多 AI 工作流'}
+  ];
+  const WORLDS = {
+    region:{name:'区域经济世界', en:'REGIONAL ECONOMY', color:'#67dcff', x:83.5, y:22.5, desc:'惠城、博罗、仲恺等区域产业情景：把规划目标、产业变量、空间关系和压力测试转成可交互沙盘。', attrs:['数学统计','科研建模','技术开发','项目建设','组织治理','AI 协同'], links:[['博罗模拟器','https://zhanglingshare.github.io/boluo-simulator/'],['惠城模拟器','https://zhanglingshare.github.io/huicheng-simulator/'],['仲恺模拟器','https://zhanglingshare.github.io/zhongkai-simulator/']]},
+    education:{name:'未来教育世界', en:'FUTURE EDUCATION', color:'#ffd080', x:53.5, y:25.5, desc:'从动态数学讲解走向完整游戏化学习世界；当前重点是《零点电网》《折光要塞》和可验证的学习反馈。', attrs:['数学统计','教育传播','技术开发','AI 协同'], links:[['林老师数学教室','https://zhanglingshare.github.io/grade7-math-visualized/']]},
+    enterprise:{name:'企业 AI 世界', en:'INDUSTRIAL SYSTEMS', color:'#c3a0ff', x:57.5, y:68.5, desc:'面向设备运行、数据看板、智能导航和受控人机协作；AI 提供观察、解释与建议，不替代正式控制和裁决。', attrs:['技术开发','项目建设','资源整合','AI 协同'], links:[]},
+    creation:{name:'交互创造世界', en:'INTERACTIVE WORLDS', color:'#70efc4', x:83.5, y:69.5, desc:'F1、空间探索、游戏机制和实时可视化共同构成的交互试验场，强调可操作、可分享和可迭代。', attrs:['技术开发','教育传播','数学统计','AI 协同'], links:[['F1 作品','https://zhanglingshare.github.io/ling-studio/v42/f1/'],['探索空间','https://zhanglingshare.github.io/ling-studio/v42/realm03/']]}
+  };
+  const EVO = {
+    region:{name:'区域经济', color:'#67dcff', note:'从数学统计、区域经济知识与驻镇实践出发，经情景建模、系统开发和 AI 协同，汇入区域模拟器与政策情景推演。<b>实际采用与数据校准仍在等待现实证据。</b>',
+      nodes:['数学统计','区域经济知识','驻镇实践','情景建模','系统开发','现实问题理解','AI 协同增强','区域模拟器','政策情景推演','实际采用待验证'],
+      edges:[[0,3],[1,4],[2,5],[3,6],[4,6],[5,6],[6,7],[6,8],[7,9],[8,9]]},
+    education:{name:'未来教育', color:'#ffd080', note:'从数学与管理信息系统、软件工程和长期教学实践出发，经数学建模、程序开发、教学设计与传播，汇入动态数学教学与游戏化学习探索。<b>真实学习效果仍需孩子反馈验证。</b>',
+      nodes:['数学与管理信息系统','软件工程','长期教学实践','数学建模','程序与系统开发','教学设计与传播','AI 协同增强','动态数学教学','游戏化学习探索','真实学习反馈'],
+      edges:[[0,3],[1,4],[2,5],[3,6],[4,6],[5,6],[6,7],[6,8],[7,9],[8,9]]},
+    creation:{name:'交互创造', color:'#70efc4', note:'从数学与几何、软件工程、交互设计到空间计算、程序动画与场景设计，经 AI 协同汇入 F1 交互场景与数学游戏探索。<b>体验反馈仍待验证。</b>',
+      nodes:['数学与几何','软件工程','交互设计','空间计算','程序动画','场景设计','AI 协同增强','F1 交互场景','数学游戏探索','体验反馈待验证'],
+      edges:[[0,3],[1,4],[2,5],[3,6],[4,6],[5,6],[6,7],[6,8],[7,9],[8,9]]},
+    rollback:{name:'路径回撤示意', color:'#ff9db7', rollback:true, note:'回撤演示：假设下游路径停止或重新评估，边界处随之变暗。<b>这不是实际事件记录，只是可视化能力的示意。</b>',
+      nodes:['数学与管理信息系统','软件工程','长期教学实践','数学建模','程序与系统开发','教学设计与传播','AI 协同增强','动态数学教学','游戏化学习探索','真实学习反馈'],
+      edges:[[0,3],[1,4],[2,5],[3,6],[4,6],[5,6],[6,7],[6,8],[7,9],[8,9]]}
+  };
+  const SHIFTS = [
+    {tab:'教育路线', old:'数学游戏越多越好', oldMini:'多做几个小游戏，孩子就能多练、多玩。', now:'两个完整的游戏世界', nowMini:'孤立的换皮小游戏留不住孩子，需要完整世界、机制与多人协作。',
+     facts:[['触发证据','孩子并不喜欢玩孤立的小游戏；有题目过于简单，也有页面看不懂。'],['已经行动','停下换皮题，转向《零点电网》《折光要塞》两个完整游戏世界。'],['尚未抵达','孩子是否真的喜欢新的数学游戏？六关筛选是否通过？']]},
+    {tab:'区域模型', old:'模型就是给出预测', oldMini:'算出未来会怎样，用一条曲线或一个数字给出答案。', now:'模型是条件试验场', nowMini:'目标不是预测；把政策目标转成可以压测的问题，观察条件变化后的结果。',
+     facts:[['触发证据','真实世界参数不可控，单一预测容易被误读为承诺。'],['已经行动','区域模拟器用情景区间、敏感性与局限说明呈现不确定性。'],['尚未抵达','预测准确性、真实采纳情况和实际经济效果尚未核实。']]},
+    {tab:'人机关系', old:'AI 是更强的工具', oldMini:'更强的模型、更多的工具，就能自然带来价值。', now:'AI 是受控协作者', nowMini:'AI 负责观察、解释与建议；人保留确认、授权与最终裁决。',
+     facts:[['触发证据','设备与组织的真实约束在聊天窗口之外；价值必须进入业务。'],['已经行动','在宇泰等项目中让“确认—授权—裁决—回读”进入流程。'],['尚未抵达','真实控制、授权机制与收益，仍需内网实测与现场验证。']]}
+  ];
+  const PRINCIPLES = [
+    {n:'01', name:'面向普通人', act:'开放自定义画像和规则', dir:'可参与性', limit:'开发者视角的偏差', open:'普通用户是否愿意长期使用？'},
+    {n:'02', name:'知识服务', act:'数学图形、公式、动画联动', dir:'讲清讲透', limit:'复杂技术不等于学习效果', open:'学习效果是否真正改善？'},
+    {n:'03', name:'真实价值', act:'将专业本领转化为可交互产品', dir:'真实使用', limit:'作品数量不等于价值', open:'是否有人持续使用和付费？'}
+  ];
+
+  const OVR = Math.round(ATTRS.reduce((s,a)=>s+a.value,0)/ATTRS.length);
+  let selectedAttr = 7, selectedWorld = 'region', activeDomain = 'region', activeNode = -1, activeShift = 0;
+
+  /* ============ REVEAL ============ */
+  let io = null;
+  function initReveal(){
+    if(!('IntersectionObserver' in window) || reduceMotion){
+      $$('.reveal').forEach(e=>e.classList.add('in'));
+      return;
     }
-
-    /* ---- worlds ---- */
-    function renderWorlds(){
-      const hs=$('hotspots');
-      hs.innerHTML=Object.entries(WORLDS).map(([id,w])=>`
-        <button class="hotspot ${id===selectedWorld?'active':''}" data-world="${id}" style="left:${w.x}%;top:${w.y}%;color:${w.color}" aria-label="${w.name}">
-          <i></i><span class="hotspot-label">${w.name}</span>
-        </button>`).join('');
-      hs.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>selectWorld(b.dataset.world)));
-
-      $('worldCards').innerHTML=Object.entries(WORLDS).map(([id,w])=>{
-        const attrs=w.attrs.map(n=>`<span>${n}</span>`).join('');
-        const links=w.links.length?w.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join(''):`<a style="opacity:.5;pointer-events:none">入口待绑定</a>`;
-        return `
-        <article class="world-card reveal ${id===selectedWorld?'active':''}" data-worldcard="${id}" style="--wc:${w.color}">
-          <div class="world-en">${w.en}</div>
-          <h3>${w.name}</h3>
-          <p>${w.desc}</p>
-          <div class="world-attrs">${attrs}</div>
-          <div class="world-links">${links}</div>
-        </article>`;
-      }).join('');
-      document.querySelectorAll('[data-worldcard]').forEach(c=>{
-        c.addEventListener('click',()=>selectWorld(c.dataset.worldcard));
-        c.addEventListener('mouseenter',()=>selectWorld(c.dataset.worldcard,true));
+    io = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          const d = Number(en.target.dataset.delay||0);
+          setTimeout(()=>en.target.classList.add('in'), d);
+          io.unobserve(en.target);
+        }
       });
-    }
+    },{threshold:.1, rootMargin:'0px 0px -5% 0px'});
+    $$('.reveal').forEach(e=>io.observe(e));
+  }
 
-    function selectWorld(id,soft){
-      selectedWorld=id;
-      if(!soft){
-        const w=WORLDS[id];
-        const idx=ATTRS.findIndex(a=>a.name===w.attrs[0]);
-        if(idx>=0 && !w.attrs.includes(ATTRS[selectedAttr].name)) selectedAttr=idx;
+  /* ============ PARTICLES ============ */
+  function initParticles(){
+    const cv = $('#fx'); if(!cv || reduceMotion) return;
+    const ctx = cv.getContext('2d');
+    let w,h,raf=0,pts=[];
+    const N = 54;
+    function resize(){
+      w = cv.width = innerWidth; h = cv.height = innerHeight;
+      pts = Array.from({length:N},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.16,r:Math.random()*1.5+.5,c:['#f3d28f','#bd9cff','#79e7ff','#ff9db7'][Math.floor(Math.random()*4)]}));
+    }
+    function tick(){
+      ctx.clearRect(0,0,w,h);
+      for(const p of pts){
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>w)p.vx*=-1; if(p.y<0||p.y>h)p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fillStyle=p.c; ctx.globalAlpha=.5; ctx.fill();
       }
-      document.querySelectorAll('[data-world]').forEach(b=>b.classList.toggle('active',b.dataset.world===id));
-      document.querySelectorAll('[data-worldcard]').forEach(c=>c.classList.toggle('active',c.dataset.worldcard===id));
-      renderDetail();
+      ctx.globalAlpha=1;
+      for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+        if(d<14000){ctx.strokeStyle='rgba(189,156,255,'+((1-d/14000)*.11).toFixed(3)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+      }
+      raf = requestAnimationFrame(tick);
     }
+    resize(); addEventListener('resize',resize); tick();
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden){cancelAnimationFrame(raf);raf=0} else if(!raf){tick()} });
+  }
 
-    function syncFromAttr(){
-      const worlds=ATTRS[selectedAttr].worlds;
-      if(!worlds.includes(selectedWorld)) selectedWorld=worlds[0];
-      renderBars(); renderDetail();
-      document.querySelectorAll('[data-world]').forEach(b=>b.classList.toggle('active',b.dataset.world===selectedWorld));
-      document.querySelectorAll('[data-worldcard]').forEach(c=>c.classList.toggle('active',c.dataset.worldcard===selectedWorld));
+  /* ============ COUNT UP ============ */
+  function countUp(el, target, dur){
+    dur = dur || 1400;
+    if(reduceMotion){ el.textContent = target; return; }
+    const t0 = performance.now();
+    (function step(t){
+      const k = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-k,3);
+      el.textContent = Math.round(target*e);
+      if(k<1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+
+  /* ============ OVR RING ============ */
+  function initOvrRing(){
+    const ring = $('#ovrRing'); if(!ring) return;
+    const r=88, C=2*Math.PI*r, frac=OVR/99;
+    ring.style.strokeDasharray = C.toFixed(1);
+    ring.style.strokeDashoffset = C.toFixed(1);
+    setTimeout(()=>{
+      ring.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(.16,1,.3,1)';
+      ring.style.strokeDashoffset = (C*(1-frac)).toFixed(1);
+      countUp($('#ovrNum'), OVR, 1500);
+    }, 350);
+  }
+
+  /* ============ RADAR ============ */
+  function renderRadar(){
+    const wrap = $('#radarWrap'); if(!wrap) return;
+    const S=600, CX=300, CY=300, R=176;
+    const ang = i => (-90 + i*45) * Math.PI/180;
+    let grid='';
+    [0.25,0.5,0.75,1].forEach(lv=>{
+      const rr=R*lv;
+      const pts=ATTRS.map((_,i)=>`${(CX+Math.cos(ang(i))*rr).toFixed(1)},${(CY+Math.sin(ang(i))*rr).toFixed(1)}`).join(' ');
+      grid+=`<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,${lv===1?.14:.07})" stroke-width="1"/>`;
+    });
+    let axes='';
+    ATTRS.forEach((_,i)=>{
+      axes+=`<line x1="${CX}" y1="${CY}" x2="${(CX+Math.cos(ang(i))*R).toFixed(1)}" y2="${(CY+Math.sin(ang(i))*R).toFixed(1)}" stroke="rgba(255,255,255,.12)" stroke-width="1"/>`;
+    });
+    const polyPts = ATTRS.map((a,i)=>{
+      const rr=R*a.value/99;
+      return `${(CX+Math.cos(ang(i))*rr).toFixed(1)},${(CY+Math.sin(ang(i))*rr).toFixed(1)}`;
+    }).join(' ');
+    let nodes='';
+    ATTRS.forEach((a,i)=>{
+      const rr=R*a.value/99, x=CX+Math.cos(ang(i))*rr, y=CY+Math.sin(ang(i))*rr;
+      const lr=R+42, lx=CX+Math.cos(ang(i))*lr, ly=CY+Math.sin(ang(i))*lr;
+      const cosv=Math.cos(ang(i));
+      const anchor=Math.abs(cosv)<0.25?'middle':cosv>0?'start':'end';
+      const dy = Math.sin(ang(i)) < -0.8 ? -12 : Math.sin(ang(i))>0.8 ? 14 : 5;
+      nodes+=`<g class="radar-node" data-attr="${i}">
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${a.color}" stroke="rgba(255,255,255,.8)" stroke-width="1.5"/>
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="none" stroke="${a.color}" stroke-opacity=".35" stroke-width="1"><animate attributeName="r" values="8;16;8" dur="3s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".4;0;.4" dur="3s" repeatCount="indefinite"/></circle>
+        <text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anchor}" fill="${a.color}" font-size="16" font-weight="700">${a.name}</text>
+        <text x="${lx.toFixed(1)}" y="${(ly+dy+20).toFixed(1)}" text-anchor="${anchor}" fill="rgba(255,255,255,.5)" font-size="12" font-weight="700">${a.value}</text>
+      </g>`;
+    });
+    wrap.innerHTML = `
+      <svg viewBox="0 0 ${S} ${S}" role="img" aria-label="八维能力雷达图">
+        <defs>
+          <linearGradient id="polyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="rgba(243,210,143,.52)"/><stop offset="1" stop-color="rgba(189,156,255,.34)"/>
+          </linearGradient>
+          <linearGradient id="beamGrad" gradientUnits="userSpaceOnUse" x1="${CX}" y1="${CY}" x2="${CX}" y2="${CY-R}">
+            <stop offset="0" stop-color="rgba(243,210,143,0)"/><stop offset=".72" stop-color="rgba(243,210,143,.35)"/><stop offset="1" stop-color="rgba(243,210,143,.9)"/>
+          </linearGradient>
+          <filter id="polyGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        ${grid}${axes}
+        <g class="radar-beam" aria-hidden="true"><line x1="${CX}" y1="${CY}" x2="${CX}" y2="${CY-R}" stroke="url(#beamGrad)" stroke-width="2.5" stroke-linecap="round"/></g>
+        <polygon points="${polyPts}" fill="url(#polyGrad)" stroke="#f3d28f" stroke-width="2.2" filter="url(#polyGlow)" style="transform-origin:${CX}px ${CY}px;animation:polyIn 1.3s cubic-bezier(.16,1,.3,1) both"/>
+        ${nodes}
+      </svg>
+      <div class="radar-cap"><b id="radarOvr">${OVR}</b><span>OVERALL</span></div>
+      <style>@keyframes polyIn{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}</style>`;
+    countUp($('#radarOvr'), OVR, 1500);
+    wrap.querySelectorAll('.radar-node').forEach(g=>{
+      g.addEventListener('click',()=>selectAttr(Number(g.dataset.attr)));
+      g.addEventListener('mouseenter',()=>hoverAttr(Number(g.dataset.attr)));
+      g.addEventListener('mouseleave',()=>hoverAttr(-1));
+    });
+    markRadar();
+  }
+  function hoverAttr(i){
+    const wrap=$('#radarWrap'); if(!wrap) return;
+    wrap.querySelectorAll('.radar-node').forEach((g,k)=>g.classList.toggle('dim', i>=0 && k!==i && k!==selectedAttr));
+  }
+  function markRadar(){
+    const wrap=$('#radarWrap'); if(!wrap) return;
+    wrap.querySelectorAll('.radar-node').forEach((g,k)=>{
+      g.classList.toggle('active', k===selectedAttr);
+      g.classList.remove('dim');
+      const c=g.querySelector('circle');
+      if(c) c.setAttribute('r', k===selectedAttr ? '8' : '5.5');
+    });
+  }
+
+  /* ============ BARS ============ */
+  function renderBars(){
+    const wrap=$('#bars'); if(!wrap) return;
+    wrap.innerHTML = ATTRS.map((a,i)=>`
+      <button class="bar-row ${i===selectedAttr?'active':''}" data-attr="${i}" style="--c:${a.color}">
+        <span class="bar-rank">${String(i+1).padStart(2,'0')}</span>
+        <span class="bar-name">${a.name}</span>
+        <span class="bar-track"><span class="bar-fill" style="--w:${(a.value/99).toFixed(3)}"></span></span>
+        <span class="bar-num">${a.value}</span>
+      </button>`).join('');
+    wrap.querySelectorAll('.bar-row').forEach(btn=>btn.addEventListener('click',()=>selectAttr(Number(btn.dataset.attr))));
+    if('IntersectionObserver' in window && !reduceMotion){
+      const io2=new IntersectionObserver(es=>es.forEach(en=>{
+        if(en.isIntersecting){en.target.classList.add('in');io2.unobserve(en.target);}
+      }),{threshold:.25});
+      wrap.querySelectorAll('.bar-row').forEach(r=>io2.observe(r));
+    } else wrap.querySelectorAll('.bar-row').forEach(r=>r.classList.add('in'));
+  }
+
+  /* ============ DETAIL ============ */
+  function renderDetail(){
+    const el=$('#detail'); if(!el) return;
+    const a=ATTRS[selectedAttr];
+    const worlds = a.worlds.map(id=>{
+      const w=WORLDS[id];
+      return `<button class="chip ${id===selectedWorld?'active':''}" data-jump-world="${id}">${w.name.replace('世界','')}</button>`;
+    }).join('');
+    el.innerHTML = `
+      <div>
+        <div class="dk">ATTRIBUTE DETAIL / ${a.en}</div>
+        <h3>${a.name} · ${a.value}</h3>
+        <p>${a.desc}</p>
+        <div class="chip-row"><span class="chip gold">评分依据：${a.evidence}</span></div>
+      </div>
+      <div class="detail-side">
+        <label>调用于作品世界</label>
+        <div class="chip-row">${worlds}</div>
+        <div class="season-note"><b>S01 · 建卡基线 ${a.value} 分</b><br>暂无历史赛季快照：趋势自本期记录，由后台编辑器按赛季写入快照，不伪造历史曲线。</div>
+      </div>`;
+    el.querySelectorAll('[data-jump-world]').forEach(b=>b.addEventListener('click',()=>selectWorld(b.dataset.jumpWorld)));
+  }
+
+  /* ============ WORLDS ============ */
+  function renderWorlds(){
+    const hs=$('#hotspots'); if(!hs) return;
+    hs.innerHTML = Object.entries(WORLDS).map(([id,w])=>`
+      <button class="hotspot ${id===selectedWorld?'active':''}" data-world="${id}" style="left:${w.x}%;top:${w.y}%;color:${w.color}" aria-label="${w.name}">
+        <i></i><span class="hotspot-label">${w.name}</span>
+      </button>`).join('');
+    hs.querySelectorAll('[data-world]').forEach(b=>b.addEventListener('click',()=>selectWorld(b.dataset.world)));
+    renderWorldCards();
+  }
+  function renderWorldCards(){
+    const box=$('#worldCards'); if(!box) return;
+    const a=ATTRS[selectedAttr];
+    box.innerHTML = Object.entries(WORLDS).map(([id,w])=>{
+      const linked = a.worlds.includes(id);
+      const active = id===selectedWorld;
+      const attrs = w.attrs.map(n=>`<span>${n}</span>`).join('');
+      const links = w.links.length ? w.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('') : `<span>入口待绑定</span>`;
+      return `<article class="world-card ${active?'active':''} ${linked?'linked':'dimmed'}" data-worldcard="${id}" style="--wc:${w.color}" tabindex="0" role="button" aria-pressed="${active}">
+        <div class="world-en">${w.en}</div>
+        <h3>${w.name}</h3>
+        <p>${w.desc}</p>
+        <div class="world-attrs">${attrs}</div>
+        <div class="world-links">${links}</div>
+      </article>`;
+    }).join('');
+    box.querySelectorAll('[data-worldcard]').forEach(c=>{
+      const go=()=>selectWorld(c.dataset.worldcard);
+      c.addEventListener('click',go);
+      c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+    });
+  }
+
+  function selectAttr(i){
+    if(i<0||i>=ATTRS.length) return;
+    selectedAttr=i;
+    if(!ATTRS[i].worlds.includes(selectedWorld)) selectedWorld=ATTRS[i].worlds[0];
+    syncCap();
+  }
+  function selectWorld(id){
+    if(!WORLDS[id]) return;
+    selectedWorld=id;
+    const names=WORLDS[id].attrs;
+    if(!names.includes(ATTRS[selectedAttr].name)){
+      const idx=ATTRS.findIndex(a=>a.name===names[0]);
+      if(idx>=0) selectedAttr=idx;
     }
+    syncCap();
+  }
+  function syncCap(){
+    document.querySelectorAll('#bars .bar-row').forEach((b,i)=>b.classList.toggle('active',i===selectedAttr));
+    document.querySelectorAll('#hotspots .hotspot').forEach(b=>b.classList.toggle('active',b.dataset.world===selectedWorld));
+    markRadar();
+    renderDetail();
+    renderWorldCards();
+  }
 
-    /* ---- card tilt ---- */
-    function initTilt(){
-      if(!finePointer || reduceMotion) return;
-      const card=$('heroCard');
-      card.addEventListener('mousemove',e=>{
-        const r=card.getBoundingClientRect();
-        const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-        $('pc').style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg) translateZ(20px)`;
+  /* ============ 01B EVO GRAPH ============ */
+  const POS = [[24,70],[24,270],[24,470],[390,70],[390,270],[390,470],[770,270],[1000,80],[1000,270],[1000,460]];
+  const NW=190, NH=56;
+  function renderEvo(key){
+    const svg=$('#evoGraph'); if(!svg) return;
+    const d=EVO[key];
+    const colOf = i => i<3?0 : i<6?1 : i===6?2 : 3;
+    const colColor = ['#79e7ff','#bd9cff','#f3d28f','#70efc4'];
+    let defs=`<defs>
+      <filter id="evoGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>`;
+    let out=defs;
+    out+=`<text class="evo-col-title" x="24" y="40">长期积累 · INPUTS</text>`;
+    out+=`<text class="evo-col-title" x="390" y="40">可调用能力 · CAPABILITIES</text>`;
+    out+=`<text class="evo-col-title" x="770" y="40">AI 连接器</text>`;
+    out+=`<text class="evo-col-title" x="1000" y="40">作品与反馈 · OUTPUTS</text>`;
+    // edges
+    d.edges.forEach(([a,b],idx)=>{
+      const x1=POS[a][0]+NW, y1=POS[a][1]+NH/2, x2=POS[b][0], y2=POS[b][1]+NH/2;
+      const dx=Math.max(46,(x2-x1)*.55);
+      const path=`M${x1} ${y1} C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}`;
+      const dim = d.rollback && idx>=6;
+      out+=`<g class="evo-edge ${dim?'dim':''}" data-e="${a}-${b}" data-a="${a}" data-b="${b}" style="color:${colColor[colOf(b)]}">
+        <path class="evo-base" d="${path}"/>
+        <path class="evo-flow" d="${path}" stroke="${colColor[colOf(b)]}"/>
+      </g>`;
+    });
+    // nodes
+    d.nodes.forEach((name,i)=>{
+      const [x,y]=POS[i], c=colOf(i);
+      const dim = d.rollback && i>=7;
+      out+=`<g class="evo-node ${dim?'dim':''}" data-i="${i}" data-col="${c}" tabindex="0" role="button" aria-label="${name}">
+        <rect class="evo-box" x="${x}" y="${y}" width="${NW}" height="${NH}" rx="12"/>
+        <text class="evo-text" x="${x+NW/2}" y="${y+NH/2+5.5}" text-anchor="middle">${name}</text>
+      </g>`;
+    });
+    svg.innerHTML=out;
+    svg.querySelectorAll('.evo-node').forEach(g=>{
+      const act=()=>{ activeNode = (activeNode===Number(g.dataset.i)? -1 : Number(g.dataset.i)); syncEvo(); };
+      g.addEventListener('click',act);
+      g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+    });
+    $('#evoNote').innerHTML = d.note;
+    $('#evoState').textContent = '点击任一节点查看它的连接';
+    syncEvo();
+  }
+  function syncEvo(){
+    const d=EVO[activeDomain];
+    const nodes=$$('#evoGraph .evo-node'), edges=$$('#evoGraph .evo-edge');
+    if(activeNode<0){
+      nodes.forEach(g=>{
+        g.classList.toggle('dim', !!(d.rollback && Number(g.dataset.i)>=7));
+        g.classList.remove('active');
       });
-      card.addEventListener('mouseleave',()=>{$('pc').style.transform='rotateY(0) rotateX(0)';});
-    }
-
-    /* ---- image retry ---- */
-    function initImgRetry(){
-      document.querySelectorAll('img[data-retry]').forEach(img=>{
-        img.addEventListener('error',()=>{
-          const attempt=Number(img.dataset.retry||0);
-          if(attempt>=4) return;
-          img.dataset.retry=String(attempt+1);
-          setTimeout(()=>{
-            const u=new URL(img.getAttribute('src'),location.href);
-            u.searchParams.set('retry',attempt+1);
-            img.src=u.toString();
-          },500*(attempt+1));
-        });
+      edges.forEach(g=>{
+        const idx=d.edges.findIndex(([a,b])=>g.dataset.a==a && g.dataset.b==b);
+        g.classList.toggle('dim', !!(d.rollback && idx>=6));
+        g.classList.remove('hot');
       });
+      $('#evoState').textContent='点击任一节点查看它的连接';
+      return;
     }
+    const related=new Set([activeNode]);
+    d.edges.forEach(([a,b])=>{ if(a===activeNode) related.add(b); if(b===activeNode) related.add(a); });
+    nodes.forEach(g=>{
+      const i=Number(g.dataset.i);
+      g.classList.toggle('active', i===activeNode);
+      g.classList.toggle('dim', !related.has(i));
+    });
+    edges.forEach(g=>{
+      const a=Number(g.dataset.a), b=Number(g.dataset.b);
+      const hot = a===activeNode||b===activeNode;
+      g.classList.toggle('hot', hot);
+      g.classList.toggle('dim', !hot);
+    });
+    $('#evoState').textContent = `已选：${d.nodes[activeNode]} · 连接 ${related.size-1} 个节点`;
+  }
 
-    /* ---- boot ---- */
+  /* ============ 01C SHIFTS ============ */
+  function renderShift(i){
+    const s=SHIFTS[i]; if(!s) return;
+    activeShift=i;
+    $('#shiftOld').textContent=s.old;
+    $('#shiftOldMini').textContent=s.oldMini;
+    $('#shiftNew').textContent=s.now;
+    $('#shiftNewMini').textContent=s.nowMini;
+    $('#shiftFacts').innerHTML = s.facts.map((f,idx)=>`
+      <div class="fact ${idx===2?'open':''}"><label>${f[0]}</label><p>${f[1]}</p></div>`).join('');
+    document.querySelectorAll('.shift-tab').forEach((b,k)=>b.classList.toggle('active',k===i));
+    const stage=$('#shiftStage');
+    if(stage && !reduceMotion){
+      stage.style.animation='none'; void stage.offsetWidth; stage.style.animation='viewIn .55s cubic-bezier(.16,1,.3,1) both';
+    }
+  }
+  function renderPrinciples(){
+    const box=$('#principles'); if(!box) return;
+    box.innerHTML = PRINCIPLES.map(p=>`
+      <article class="principle reveal">
+        <div class="principle-num">PRINCIPLE / ${p.n}</div>
+        <h3>${p.name}</h3>
+        <dl>
+          <dt>实际行动</dt><dd>${p.act}</dd>
+          <dt>坚持方向</dt><dd>${p.dir}</dd>
+          <dt>可能的限制</dt><dd>${p.limit}</dd>
+        </dl>
+        <div class="q">尚未解决：${p.open}</div>
+      </article>`).join('');
+    if(io) box.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+  }
+
+  /* ============ VIEW SWITCH ============ */
+  const VIEWS=['a','b','c'];
+  function activateView(key, push){
+    if(!VIEWS.includes(key)) key='a';
+    $$('.view').forEach(v=>v.classList.toggle('active', v.id==='view-'+key));
+    $$('.tab').forEach(t=>{
+      const on=t.dataset.view===key;
+      t.classList.toggle('active',on);
+      t.setAttribute('aria-selected',on?'true':'false');
+    });
+    if(push) history.replaceState(null,'','#'+key);
+    window.scrollTo({top:0,behavior:'auto'});
+    // ensure reveal items already inside viewport become visible
+    requestAnimationFrame(()=>{
+      const v=document.getElementById('view-'+key);
+      if(!v) return;
+      v.querySelectorAll('.reveal').forEach(el=>{
+        const r=el.getBoundingClientRect();
+        if(r.top<innerHeight && r.bottom>0 && !el.classList.contains('in')){
+          el.classList.add('in');
+        }
+      });
+    });
+    if(key==='b' && !window.__evoInit){ window.__evoInit=true; renderEvo(activeDomain); }
+  }
+  function initTabs(){
+    $$('.tab').forEach(t=>t.addEventListener('click',()=>activateView(t.dataset.view,true)));
+    const tabsEl=$('.tabs');
+    if(tabsEl) tabsEl.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+      const cur=VIEWS.indexOf(document.querySelector('.tab.active').dataset.view);
+      const next=(cur+(e.key==='ArrowRight'?1:-1)+3)%3;
+      activateView(VIEWS[next],true);
+      document.querySelector('.tab.active').focus();
+    });
+    addEventListener('hashchange',()=>{
+      const key=location.hash.replace('#','');
+      if(VIEWS.includes(key)) activateView(key,false);
+    });
+  }
+
+  /* ============ TILT ============ */
+  function initTilt(){
+    const card=$('#heroCard'); if(!card || !finePointer || reduceMotion) return;
+    const pc=$('#pc'), glare=card.querySelector('.pc-glare');
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      pc.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${-(y-.5)*12}deg) translateZ(20px)`;
+      if(glare){glare.style.setProperty('--mx',(x*100)+'%');glare.style.setProperty('--my',(y*100)+'%');}
+    });
+    card.addEventListener('mouseleave',()=>{pc.style.transform='rotateY(0) rotateX(0)';});
+  }
+
+  /* ============ IMG RETRY ============ */
+  function initImgRetry(){
+    $$('img[data-retry]').forEach(img=>{
+      img.addEventListener('error',()=>{
+        const attempt=Number(img.dataset.retry||0);
+        if(attempt>=4) return;
+        img.dataset.retry=String(attempt+1);
+        setTimeout(()=>{
+          const u=new URL(img.getAttribute('src'),location.href);
+          u.searchParams.set('retry',attempt+1);
+          img.src=u.toString();
+        },500*(attempt+1));
+      });
+    });
+  }
+
+  /* ============ BOOT ============ */
+  function boot(){
     initReveal();
     initParticles();
     initOvrRing();
@@ -795,8 +1090,24 @@
     renderBars();
     renderDetail();
     renderWorlds();
+    renderPrinciples();
+    renderShift(0);
     initTilt();
     initImgRetry();
-  </script>
+    initTabs();
+
+    document.querySelectorAll('.evo-tab').forEach(b=>b.addEventListener('click',()=>{
+      activeDomain=b.dataset.domain; activeNode=-1;
+      document.querySelectorAll('.evo-tab').forEach(x=>x.classList.toggle('active',x===b));
+      renderEvo(activeDomain);
+    }));
+    document.querySelectorAll('.shift-tab').forEach(b=>b.addEventListener('click',()=>renderShift(Number(b.dataset.shift))));
+
+    const initial=(location.hash||'').replace('#','');
+    if(VIEWS.includes(initial)) activateView(initial,false);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
 </body>
 </html>
