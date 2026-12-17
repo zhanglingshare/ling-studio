@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 · 凌哥 / 人格选择界面 · 01A 沉浸范式概念稿</title>
+<style>
+:root{
+  --bg:#050a15; --orange:#ff853b; --orange2:#ffb05d; --cyan:#62f9ff;
+  --ink:#f7faff; --sub:#c8d3e6; --muted:#8d9bb5; --line:rgba(199,220,255,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg)}
+body{display:flex;align-items:center;justify-content:center}
+body{font-family:"Noto Sans CJK SC","Noto Sans CJK HK","Noto Sans CJK JP",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:relative;flex:none;width:1920px;height:1080px;overflow:hidden;background:var(--bg);zoom:var(--s,1)}
+.bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero{position:absolute;left:136px;top:268px;height:560px;width:auto;z-index:3;filter:drop-shadow(0 22px 40px rgba(0,0,0,.55)) brightness(.94) contrast(1.02);-webkit-mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,.55) 95%,transparent 100%);mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,.55) 95%,transparent 100%)}
+.left-shade{position:absolute;left:0;top:0;width:372px;height:1080px;z-index:4;pointer-events:none;background:linear-gradient(90deg,rgba(5,10,21,.80) 0%,rgba(5,10,21,.50) 46%,rgba(5,10,21,.13) 78%,transparent 100%)}
+.bg-scrim{position:absolute;inset:0;background:
+ linear-gradient(90deg,rgba(4,9,20,.60) 0%,rgba(4,9,20,.30) 22%,rgba(4,9,20,.10) 44%,rgba(4,9,20,.34) 70%,rgba(4,9,20,.72) 100%),
+ linear-gradient(180deg,rgba(4,9,20,.90) 0%,rgba(4,9,20,.30) 14%,rgba(4,9,20,0) 34%,rgba(4,9,20,.45) 70%,rgba(4,9,20,.92) 92%,#050a15 100%)}
+.bg-glow-o{position:absolute;left:-180px;top:300px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,133,59,.13),transparent 66%);pointer-events:none}
+.bg-glow-c{position:absolute;right:-160px;top:120px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(64,190,255,.12),transparent 67%);pointer-events:none}
+
+/* top navigation */
+.top{position:absolute;left:0;right:0;top:0;height:76px;display:flex;align-items:center;padding:0 54px;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;width:286px}
+.brand b{font-size:23px;font-weight:900;letter-spacing:.02em;line-height:1.05}
+.brand small{display:block;font:600 10px/1.2 Arial,sans-serif;letter-spacing:.22em;color:var(--muted);margin-top:3px}
+.nav{display:flex;align-items:center;gap:34px;flex:1;justify-content:center}
+.nav a{position:relative;font-size:15.5px;font-weight:560;color:#dce4f2;text-decoration:none;white-space:nowrap;padding:8px 0;text-shadow:0 1px 6px #020917}
+.nav a.on{color:#fff;font-weight:750}
+.nav a.on:after{content:"";position:absolute;left:50%;bottom:-2px;width:24px;height:3px;border-radius:3px;background:var(--orange);transform:translateX(-50%)}
+.top-icons{display:flex;gap:12px;width:286px;justify-content:flex-end}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(234,241,255,.22);background:rgba(7,19,39,.42);display:grid;place-items:center;color:#e6eefc}
+.icon-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* narrative tabs */
+.tabs{position:absolute;top:88px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:15}
+.tab{height:48px;display:flex;align-items:center;gap:10px;padding:0 26px;border-radius:13px;border:1px solid var(--line);background:rgba(9,19,37,.62);backdrop-filter:blur(14px);color:#aebbd2;font-size:16px;font-weight:650;white-space:nowrap}
+.tab .tri{width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid currentColor;opacity:.75}
+.tab.on{color:#fff;border-color:rgba(255,164,93,.62);background:linear-gradient(105deg,rgba(255,156,73,.24),rgba(255,116,47,.09));box-shadow:inset 0 1px 0 rgba(255,209,157,.22),0 10px 34px rgba(255,118,47,.10)}
+.tab.on .tri{color:var(--orange2)}
+
+/* main grid */
+.main{position:absolute;left:56px;right:56px;top:158px;bottom:252px;display:grid;grid-template-columns:560px 470px 1fr;gap:26px;z-index:10}
+
+/* left identity */
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--orange2);font:800 12px/1 Arial,sans-serif;letter-spacing:.26em}
+.eyebrow i{width:38px;height:2px;background:linear-gradient(90deg,var(--orange),transparent)}
+.name{margin-top:14px;font-size:82px;line-height:1;font-weight:950;letter-spacing:-.05em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.tag{margin-top:18px;font-size:16.5px;line-height:1.78;color:#d8e0ef;font-weight:460;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.rule{width:54px;height:3px;border-radius:3px;margin-top:20px;background:linear-gradient(90deg,var(--orange),rgba(255,133,59,.15))}
+.roles{margin-top:22px;display:flex;flex-direction:column;gap:13px}
+.quote{margin-top:34px;padding-left:16px;border-left:2px solid rgba(255,150,74,.55);font-size:15.5px;line-height:1.75;color:#b9c6dc;text-shadow:0 2px 12px #000;max-width:330px}
+.role{display:flex;align-items:center;gap:13px;font-size:16.5px;font-weight:560;color:#e7edf9;text-shadow:0 1px 8px #000}
+.role .ric{width:36px;height:36px;border-radius:11px;border:1px solid rgba(234,241,255,.20);background:rgba(8,18,36,.52);backdrop-filter:blur(8px);display:grid;place-items:center;color:var(--orange2)}
+.role svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* radar center */
+.radar-col{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.radar-col:before{content:"";position:absolute;left:50%;top:52%;width:580px;height:540px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(5,10,21,.80) 0%,rgba(5,10,21,.42) 43%,transparent 69%);pointer-events:none;z-index:0}
+.radar-col>*{position:relative;z-index:1}
+.panel-title{display:flex;align-items:center;gap:14px;align-self:stretch;padding:0 12px}
+.panel-title h2{font-size:22px;font-weight:850;letter-spacing:.01em}
+.seg{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:11px;border:1px solid var(--line);background:rgba(8,17,34,.58)}
+.seg span{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:650;color:var(--muted)}
+.seg span.on{color:#201208;background:linear-gradient(105deg,#ffb066,#ff8138);box-shadow:0 4px 14px rgba(255,126,52,.28)}
+.radar-wrap{position:relative;width:468px;height:423px;margin-top:2px}
+.radar-wrap svg{width:100%;height:100%;display:block}
+.radar-hint{margin-top:-6px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.radar-hint b{color:var(--orange2);font-weight:700}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+/* right column */
+.side{display:flex;flex-direction:column;gap:16px;min-width:0;height:100%}
+.glass{border:1px solid var(--line);border-radius:20px;background:linear-gradient(158deg,rgba(20,35,63,.74),rgba(8,16,32,.68));backdrop-filter:blur(16px);box-shadow:0 22px 60px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.05);padding:24px 26px;display:flex;flex-direction:column}
+.sel-head{display:flex;align-items:center;gap:14px}
+.sel-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--orange2);border:1px solid rgba(255,176,93,.35);background:rgba(255,133,59,.10)}
+.sel-ic svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sel-head h3{font-size:19px;font-weight:850}
+.sel-head small{display:block;margin-top:3px;font:700 10.5px Arial,sans-serif;letter-spacing:.18em;color:var(--muted)}
+.preset{margin-left:auto;font-size:12px;font-weight:700;color:var(--orange2);border:1px solid rgba(255,176,93,.32);background:rgba(255,133,59,.09);padding:6px 11px;border-radius:999px}
+.score-row{display:flex;align-items:baseline;gap:12px;margin:16px 0 4px}
+.score{font-size:58px;line-height:1;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.delta{font-size:17px;font-weight:800;color:#54e0b0}
+.score-note{font-size:13.5px;color:var(--muted)}
+.chain{margin-top:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.node{font-size:13.5px;font-weight:750;padding:9px 13px;border-radius:11px;border:1px solid rgba(199,220,255,.18);background:rgba(12,24,46,.72);color:#e8effc}
+.node.hot{border-color:rgba(255,164,93,.5);color:#ffd2a6;background:rgba(255,133,59,.10)}
+.arr{color:var(--orange);font-weight:900}
+.result{margin-top:14px;display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:13px;background:linear-gradient(100deg,rgba(255,133,59,.16),rgba(98,249,255,.06));border:1px solid rgba(255,164,93,.24)}
+.result .ric{color:var(--orange2)}
+.result b{font-size:15.5px}
+.result span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+
+.evid-head{display:flex;align-items:baseline;justify-content:space-between}
+.evid-head h3{font-size:17px;font-weight:850}
+.evid-head span{font-size:12px;color:var(--muted)}
+.trend{margin:18px 0 16px}
+.trend svg{height:96px}
+.evid-tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag-chip{font-size:13px;font-weight:600;color:#dce6f6;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(10,21,41,.66)}
+.evid-note{margin-top:auto;padding-top:15px;border-top:1px solid rgba(199,220,255,.10);font-size:12px;line-height:1.6;color:var(--muted);display:flex;gap:8px}
+.evid-note i{width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-top:7px;flex:none;box-shadow:0 0 8px var(--cyan)}
+
+/* bottom worlds */
+.worlds{position:absolute;left:56px;right:56px;bottom:24px;z-index:12}
+.w-head{display:flex;align-items:center;gap:14px;margin-bottom:13px}
+.w-head .bar{width:5px;height:21px;border-radius:3px;background:var(--orange);transform:skewX(-18deg);box-shadow:7px 0 0 rgba(237,128,56,.55)}
+.w-head h2{font-size:21px;font-weight:850}
+.w-head p{font-size:13.5px;color:var(--muted);margin-left:4px}
+.w-head .right{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:9px}
+.w-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.w-card{height:176px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(150deg,rgba(18,31,55,.78),rgba(8,16,32,.74));backdrop-filter:blur(14px);padding:16px;display:flex;gap:15px;align-items:center;position:relative;overflow:hidden}
+.w-card:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px transparent;transition:.25s;pointer-events:none}
+.w-card.active{border-color:rgba(255,164,93,.55);background:linear-gradient(150deg,rgba(48,33,24,.82),rgba(12,20,38,.78));box-shadow:0 16px 40px rgba(0,0,0,.38),0 0 34px rgba(255,133,59,.10)}
+.w-card.active:after{box-shadow:inset 0 0 0 1px rgba(255,176,93,.28)}
+.w-img{width:144px;height:144px;border-radius:15px;object-fit:cover;flex:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.w-card:not(.active) .w-img{filter:saturate(.82) brightness(.86)}
+.w-kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--orange2);margin-bottom:7px}
+.w-title{font-size:19px;font-weight:850;line-height:1.3;margin-bottom:7px}
+.w-desc{font-size:12.8px;line-height:1.55;color:var(--sub);margin-bottom:11px}
+.w-work{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#cfe0f7;border:1px solid var(--line);background:rgba(9,20,40,.7);padding:6px 10px;border-radius:9px}
+.w-card.active .w-work{color:#ffd9b8;border-color:rgba(255,164,93,.3);background:rgba(255,133,59,.1)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <img class="bg-photo" src="./assets/profile/01a/hall.webp" alt="">
+  <div class="bg-scrim"></div>
+  <img class="hero" src="./assets/profile/01a/ling.webp" alt="">
+  <div class="left-shade"></div>
+  <div class="bg-glow-o"></div><div class="bg-glow-c"></div>
+
+  <div class="top">
+    <div class="brand">
+      <svg width="38" height="33" viewBox="0 0 42 36"><path fill="#ff7d32" d="M12 1h9L10 26h20l-4 9H0z"/><path fill="#ffb05d" d="M26 1h8L25 21h-8z"/><path fill="#fff" d="M34 26h8l-4 9h-8z"/></svg>
+      <div><b>凌哥工作台</b><small>LING STUDIO</small></div>
+    </div>
+    <nav class="nav">
+      <a>00 门户</a><a class="on">01 能力画像</a><a>02 价值势能</a><a>03 探索空间</a>
+      <a>04 创作编辑部</a><a>05 社会计算</a><a>06 数学制作台</a>
+    </nav>
+    <div class="top-icons">
+      <div class="icon-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <div class="icon-btn"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+      <div class="icon-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 2.6 14H2.5a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 2.6V2.5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on"><span class="tri"></span>01A 我是谁，我有什么</div>
+    <div class="tab"><span class="tri"></span>01B 我是如何走到今天</div>
+    <div class="tab"><span class="tri"></span>01C 我还能抵达哪里</div>
+  </div>
+
+  <div class="main">
+    <section class="id-col">
+      <div class="eyebrow"><i></i>ZHANG LING</div>
+      <h1 class="name">凌哥</h1>
+      <p class="tag">用数学 × AI × 创造力<br>探索认知与教育的更多可能</p>
+      <div class="rule"></div>
+      <div class="roles">
+        <div class="role"><span class="ric"><svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/></svg></span>数学教师 / 创作者</div>
+        <div class="role"><span class="ric"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></span>AI 应用实践者</div>
+        <div class="role"><span class="ric"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg></span>教育内容创作者</div>
+        <div class="role"><span class="ric"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>跨学科探索者</div>
+      </div>
+    </section>
+
+    <section class="radar-col">
+      <div class="panel-title">
+        <h2>六维能力画像</h2>
+        <div class="seg"><span class="on">当前预设</span><span>历史轮廓</span></div>
+      </div>
+      <div class="radar-wrap"><svg id="radar" width="520" height="470" viewBox="0 0 520 470"></svg></div>
+      <div class="radar-hint"><span class="live-dot"></span>选择能力轴，联动下方对应世界与证据</div>
+    </section>
+
+    <aside class="side">
+      <div class="glass">
+        <div class="sel-head">
+          <span class="sel-ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+          <div><h3>建模力</h3><small>MODELING · 后台预设</small></div>
+          <span class="preset">已确认</span>
+        </div>
+        <div class="score-row"><span class="score">92</span><span class="delta">+7</span></div>
+        <div class="score-note">历史轮廓 85 · 变化只来自预设调整与已确认事件</div>
+        <div class="chain">
+          <span class="node hot">建模力 92</span><span class="arr">×</span>
+          <span class="node">创造力 90</span><span class="arr">×</span>
+          <span class="node">交付力 85</span>
+        </div>
+        <div class="result">
+          <span class="ric"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span>
+          <div><b>组合抵达：区域产业风洞模拟器</b><span>能力被调用、组合并形成可交付系统的路径证据</span></div>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="evid-head"><h3>趋势与证据</h3><span>近 6 个确认节点 · 概念演示</span></div>
+        <div class="trend"><svg width="100%" height="72" viewBox="0 0 520 72" preserveAspectRatio="none">
+          <defs><linearGradient id="ta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".34"/><stop offset="1" stop-color="#ff9a4d" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 56 L90 50 L180 52 L270 38 L360 30 L450 22 L520 16 L520 72 L0 72 Z" fill="url(#ta)"/>
+          <path d="M0 56 L90 50 L180 52 L270 38 L360 30 L450 22 L520 16" fill="none" stroke="#ff9a4d" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="520" cy="16" r="5" fill="#ffd2a6" stroke="#ff8138" stroke-width="2"/>
+        </svg></div>
+        <div class="evid-tags">
+          <span class="tag-chip">博罗产业风洞模拟器</span>
+          <span class="tag-chip">初一数学游戏化平台</span>
+          <span class="tag-chip">宇泰工业数据中心</span>
+          <span class="tag-chip">凌哥工作台</span>
+        </div>
+        <div class="evid-note"><i></i><span>正式版中分数、趋势与组合关系由后台预设和你确认的事件生成；AI 只提交候选，不自动改分。</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="worlds">
+    <div class="w-head">
+      <span class="bar"></span><h2>我的世界</h2>
+      <p>四个统一地台的探索领域 · 与六维能力联动</p>
+      <div class="right"><span class="live-dot"></span>建模力高亮：区域经济世界</div>
+    </div>
+    <div class="w-grid">
+      <div class="w-card active">
+        <img class="w-img" src="./assets/profile/01a/city.webp" alt="">
+        <div><div class="w-kicker">区域经济</div><div class="w-title">产业演化与决策模拟</div><div class="w-desc">产业结构与政策情景的可计算沙盘。</div><span class="w-work">博罗产业风洞</span></div>
+      </div>
+      <div class="w-card">
+        <img class="w-img" src="./assets/profile/01a/edu.webp" alt="">
+        <div><div class="w-kicker">未来教育</div><div class="w-title">数学游戏与互动课堂</div><div class="w-desc">抽象概念可视化与游戏化学习。</div><span class="w-work">林老师数学教室</span></div>
+      </div>
+      <div class="w-card">
+        <img class="w-img" src="./assets/profile/01a/industry.webp" alt="">
+        <div><div class="w-kicker">企业智能</div><div class="w-title">工业数据与设备智能</div><div class="w-desc">设备可视化与跨设备智能协同。</div><span class="w-work">宇泰工业数据中心</span></div>
+      </div>
+      <div class="w-card">
+        <img class="w-img" src="./assets/profile/01a/create.webp" alt="">
+        <div><div class="w-kicker">数字创造</div><div class="w-title">三维交互与内容创作</div><div class="w-desc">实时渲染、互动原型、影像与自媒体生产。</div><span class="w-work">F1 夜间换胎</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const svg=document.getElementById('radar');
+const NS='http://www.w3.org/2000/svg';
+const cx=260,cy=235,R=156;
+const dims=[
+ {n:'洞察力',v:88,h:82,d:'+6'},
+ {n:'建模力',v:92,h:85,d:'+7'},
+ {n:'创造力',v:90,h:84,d:'+6'},
+ {n:'交付力',v:85,h:80,d:'+5'},
+ {n:'学习力',v:87,h:83,d:'+4'},
+ {n:'整合力',v:84,h:79,d:'+5'}
+];
+const ang=i=>-Math.PI/2+i*Math.PI/3;
+const pt=(i,r)=>[cx+Math.cos(ang(i))*r,cy+Math.sin(ang(i))*r];
+function el(k,a){const e=document.createElementNS(NS,k);for(const q in a)e.setAttribute(q,a[q]);svg.appendChild(e);return e}
+[.25,.5,.75,1].forEach(f=>{
+ const p=dims.map((_,i)=>pt(i,R*f).join(',')).join(' ');
+ el('polygon',{points:p,fill:f===1?'rgba(98,249,255,.025)':'none',stroke:'rgba(170,198,240,.18)','stroke-width':1});
+});
+dims.forEach((_,i)=>{const [x,y]=pt(i,R);el('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'rgba(170,198,240,.16)','stroke-width':1})});
+const hp=dims.map((d,i)=>pt(i,R*d.h/100).join(',')).join(' ');
+el('polygon',{points:hp,fill:'rgba(98,249,255,.05)',stroke:'#62dff2','stroke-width':1.6,'stroke-dasharray':'6 6',opacity:.75});
+const cp=dims.map((d,i)=>pt(i,R*d.v/100).join(',')).join(' ');
+el('polygon',{points:cp,fill:'url(#rf)',stroke:'#ff9a4d','stroke-width':2.8,'stroke-linejoin':'round'});
+const defs=document.createElementNS(NS,'defs');
+defs.innerHTML='<radialGradient id="rf" cx="50%" cy="48%" r="62%"><stop offset="0" stop-color="#ffb05d" stop-opacity=".34"/><stop offset="1" stop-color="#ff7a2f" stop-opacity=".10"/></radialGradient>';
+svg.insertBefore(defs,svg.firstChild);
+dims.forEach((d,i)=>{
+ const [x,y]=pt(i,R*d.v/100);
+ el('circle',{cx:x,cy:y,r:5.2,fill:'#ffd2a6',stroke:'#ff7a2f','stroke-width':2});
+});
+el('text',{x:cx,y:cy-4,'text-anchor':'middle','font-size':46,'font-weight':900,fill:'#fff','letter-spacing':'-2'}).textContent='88';
+el('text',{x:cx,y:cy+22,'text-anchor':'middle','font-size':13,'font-weight':650,fill:'#9fb0cc'}).textContent='综合预设';
+dims.forEach((d,i)=>{
+ const [x,y]=pt(i,R+37);
+ const cos=Math.cos(ang(i));
+ const anchor=Math.abs(cos)<.3?'middle':(cos>0?'start':'end');
+ const t=el('text',{x,y:y-4,'text-anchor':anchor,'font-size':16.5,'font-weight':750,fill:'#eaf0fc'});
+ t.textContent=d.n;
+ const v=el('text',{x,y:y+18,'text-anchor':anchor,'font-size':14.5,'font-weight':850,fill:'#ffb066'});
+ v.textContent=d.v+'  ';
+ const ds=document.createElementNS(NS,'tspan');ds.setAttribute('fill','#54e0b0');ds.setAttribute('font-size','12.5');ds.textContent=d.d;v.appendChild(ds);
+});
+</script>
+<script>
+(function(){function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);document.documentElement.style.setProperty("--s",String(s))}fit();window.addEventListener("resize",fit)})();
+</script>
+</body>
+</html>
