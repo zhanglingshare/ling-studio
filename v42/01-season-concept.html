@@ -249,7 +249,7 @@
     <section class="hero-grid" aria-label="人物赛季卡与能力数值">
       <article class="panel card-stage">
         <div class="player-card">
-          <img src="assets/profile/ling-season-card.webp" alt="凌哥赛季人物卡美术底图">
+          <img data-retry="0" src="assets/profile/ling-season-card.webp" alt="凌哥赛季人物卡美术底图">
           <div class="ovr">
             <small>OVR</small>
             <strong id="cardOvr">89</strong>
@@ -343,7 +343,7 @@
 
       <div class="atlas-grid">
         <div class="atlas-stage" id="atlasStage">
-          <img src="assets/profile/ling-world-hero.webp" alt="区域经济、未来教育、企业AI与交互创造四个概念世界">
+          <img data-retry="0" src="assets/profile/ling-world-hero.webp" alt="区域经济、未来教育、企业AI与交互创造四个概念世界">
         </div>
 
         <aside class="world-info" id="worldInfo" style="--wc:var(--cyan)">
@@ -535,6 +535,19 @@
       renderHotspots();
       renderWorld();
     }
+
+    document.querySelectorAll('img[data-retry]').forEach(img=>{
+      img.addEventListener('error',()=>{
+        const attempt=Number(img.dataset.retry||0);
+        if(attempt>=4) return;
+        img.dataset.retry=String(attempt+1);
+        window.setTimeout(()=>{
+          const retryUrl=new URL(img.getAttribute('src'),window.location.href);
+          retryUrl.searchParams.set('retry',String(attempt+1));
+          img.src=retryUrl.toString();
+        },450*(attempt+1));
+      });
+    });
 
     const ovr=overall();
     $('cardOvr').textContent=ovr;
