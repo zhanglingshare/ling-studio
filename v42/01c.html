@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a12">
+<title>01C · 凌哥 / 抵达 · 选择测绘图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{background:#050a12;color:#e8f0fa;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+button{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+textarea{font-family:inherit}
+:focus-visible{outline:1px solid #ff9d42;outline-offset:2px}
+.top{flex:none;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:#050a12;border-bottom:1px solid rgba(140,175,220,.14);z-index:40}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-size:17px;font-weight:850;letter-spacing:.01em;color:#e8f0fa;white-space:nowrap}
+.brand small{font:600 9.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;color:#6a809b;white-space:nowrap}
+.top-link{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#8fa6c0;border-bottom:1px solid transparent;padding-bottom:3px}
+.top-link:hover{color:#ff9d42;border-color:#ff9d42}
+html.embed .top{display:none}
+.sheet{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#050a12;background-image:linear-gradient(rgba(120,160,210,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,210,.035) 1px,transparent 1px);background-size:74px 74px}
+.frame{position:absolute;inset:14px;border:1px solid rgba(130,170,220,.16);pointer-events:none;z-index:30}
+.frame:before,.frame:after{content:"";position:absolute;width:9px;height:9px;border:1px solid rgba(180,210,245,.45)}
+.frame:before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.frame:after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.top-sub{position:absolute;left:44px;right:44px;top:26px;z-index:20;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.code{display:block;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff9d42}
+.top-sub h1{font-size:27px;font-weight:850;letter-spacing:-.01em;margin-top:8px;line-height:1.1}
+.top-sub .sub{font-size:11.5px;color:#7389a4;margin-top:7px;letter-spacing:.02em}
+.t-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.t-right nav{display:flex;gap:18px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#637994}
+.t-right nav a{padding-bottom:5px;border-bottom:1px solid transparent;white-space:nowrap}
+.t-right nav a.on{color:#e8f0fa;border-color:#e8f0fa}
+.t-right nav a:hover{color:#fff}
+.mode{display:flex;gap:14px}
+.mode button{border:0;background:none;font-size:12px;color:#6a809b;padding:0 0 4px;border-bottom:1px solid transparent;cursor:pointer;white-space:nowrap}
+.mode button.on{color:#ff9d42;border-color:#ff9d42;font-weight:700}
+
+/* stage */
+.stage-wrap{position:absolute;left:20px;top:104px;width:55%;bottom:76px;z-index:4;overflow:hidden}
+.ghost{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;user-select:none;font-weight:900;font-size:clamp(50px,7.4vw,116px);letter-spacing:-.035em;line-height:.9;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(150,190,230,.14)}
+.ghost span{display:inline-block}
+.ghost.in span{animation:ghostIn .64s cubic-bezier(.16,.84,.24,1) both,ghostDrift 12s ease-in-out .7s infinite alternate}
+@keyframes ghostIn{0%{opacity:0;transform:translateY(16px) scale(1.08);letter-spacing:.08em}100%{opacity:1;transform:none;letter-spacing:-.035em}}
+@keyframes ghostDrift{0%{transform:translateY(-3px)}100%{transform:translateY(5px)}}
+.stage-wrap svg{position:relative;z-index:2;width:100%;height:100%;display:block}
+.sweep{position:absolute;top:-10%;bottom:-10%;left:0;width:32%;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(130,200,255,.06) 35%,rgba(255,170,90,.17) 50%,rgba(130,200,255,.06) 65%,transparent);transform:translateX(-140%)}
+.stage-note{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:14px;padding-top:9px;border-top:1px solid rgba(140,175,220,.18);font:600 9px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#5c718c}
+.stage-note b{color:#8da5bf;font-weight:700}
+
+/* right rail */
+.rail{position:absolute;right:40px;top:106px;width:38.2%;bottom:76px;z-index:10;display:flex;flex-direction:column;min-height:0;overflow:auto}
+.pr-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(140,175,220,.26);padding-bottom:8px;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#7f97b4;white-space:nowrap}
+.pr-h b{color:#ff9d42;font-weight:800}
+.pr-h .chip{font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#6a809b}
+.pr-body{padding-top:12px;flex:1;min-height:0}
+.pr-body.anim{animation:prIn .48s cubic-bezier(.16,.84,.24,1)}
+@keyframes prIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.pr-body h2{font-size:25px;font-weight:850;letter-spacing:-.01em;line-height:1.15;color:#f2f7fd}
+.pr-body h2 small{display:block;font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#5f7590;margin-bottom:7px}
+.pr-rows{margin-top:12px;border-top:1px solid rgba(140,175,220,.14)}
+.prow{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid rgba(140,175,220,.10);align-items:baseline}
+.prow .rk{font:600 9px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#627892;white-space:nowrap}
+.prow p{font-size:12.5px;line-height:1.55;color:#cbd8e8}
+.prow.open .rk{color:#ff9d42}
+.prow.open p{color:#f0f6fd;font-weight:650}
+.btn-challenge{margin-top:11px;border:1px solid rgba(255,157,66,.5);background:rgba(255,157,66,.07);color:#ffb367;font-size:12px;font-weight:700;padding:8px 13px;cursor:pointer;border-radius:2px;letter-spacing:.02em}
+.btn-challenge:hover{background:rgba(255,157,66,.17);color:#ffd0a0}
+
+/* participate */
+.participate{margin-top:12px;padding-top:11px;border-top:1px solid rgba(140,175,220,.24);flex:none}
+.part-h{display:flex;justify-content:space-between;align-items:baseline;font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#7f97b4;white-space:nowrap}
+.part-h b{color:#ff9d42;font-weight:800}
+.part-h span:last-child{letter-spacing:.02em;font-weight:500;color:#5f7590}
+.part-q{font-size:11px;line-height:1.55;color:#7189a4;margin:8px 0 7px}
+#comment{width:100%;height:52px;border-radius:2px;border:1px solid rgba(140,175,220,.26);background:#070d17;color:#eef5fd;padding:8px 10px;font-size:12.5px;line-height:1.5;outline:none;resize:none;display:block}
+#comment:focus{border-color:#ff9d42}
+.part-acts{display:flex;gap:9px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.btn-primary{border:1px solid rgba(255,157,66,.65);background:rgba(255,157,66,.13);color:#ffc17c;font-size:12px;font-weight:700;padding:8px 14px;cursor:pointer;border-radius:2px}
+.btn-primary:hover{background:rgba(255,157,66,.24);color:#fff}
+.btn-ghost{border:1px solid rgba(140,175,220,.26);background:none;color:#9fb6cf;font-size:12px;padding:8px 12px;cursor:pointer;border-radius:2px}
+.btn-ghost:hover{border-color:#ff9d42;color:#ff9d42}
+.btn-ghost.on{border-color:#ff9d42;color:#ff9d42;background:rgba(255,157,66,.08)}
+.part-msg{font-size:10.5px;color:#ff9d42;min-height:0;margin-top:6px}
+.comments{margin-top:9px;max-height:104px;overflow:auto;border-top:1px solid rgba(140,175,220,.12);padding-top:4px}
+.cm{display:flex;gap:9px;padding:6px 0;border-bottom:1px solid rgba(140,175,220,.07);font-size:11.5px;color:#b9cce2;line-height:1.55}
+.cm:last-child{border-bottom:0}
+.cm i{font:600 9px/1.6 ui-monospace,Menlo,monospace;font-style:normal;color:#5c718c;flex:none;letter-spacing:.04em}
+.cm-empty{font-size:11px;color:#5f7590;padding:8px 0 4px;line-height:1.6}
+
+/* bottom */
+.bottom{position:absolute;left:44px;right:44px;bottom:18px;height:50px;z-index:15;border-top:1px solid rgba(140,175,220,.26);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.bottom .k{font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#ff9d42;white-space:nowrap}
+.bottom .t{font-size:11.5px;color:#8ca2bd;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom .r{font-size:10.5px;color:#647a95;line-height:1.55;text-align:right;max-width:44%}
+.sheet-foot{position:absolute;left:44px;bottom:3px;font:600 8.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#465a73;z-index:20;white-space:nowrap}
+
+/* svg */
+.orbit{fill:none;stroke:rgba(130,170,220,.13);stroke-width:1}
+.orbit.dash{stroke-dasharray:2 9;animation:spinSlow 150s linear infinite;transform-origin:420px 300px}
+.orbit.mid{stroke:rgba(130,170,220,.2)}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.tickring{stroke:rgba(130,175,225,.2);stroke-width:1;fill:none;transform-origin:420px 300px;animation:spinSlow 180s linear infinite}
+.linkbase{fill:none;stroke:rgba(130,170,220,.2);stroke-width:1}
+.linkflow{fill:none;stroke-width:1.6;stroke-dasharray:5 15;stroke-linecap:round;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.corebox rect{fill:#0b1826;stroke:rgba(255,157,66,.6);stroke-width:1.2}
+.corebox text{pointer-events:none}
+.stn{cursor:pointer;opacity:0;animation:nodeIn .55s cubic-bezier(.16,.84,.24,1) forwards}
+@keyframes nodeIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.stn .disc{fill:#08111d;stroke:rgba(130,170,220,.5);stroke-width:1.2;transition:stroke .25s,fill .25s}
+.stn .ring{fill:none;stroke:rgba(130,170,220,.35);stroke-width:1;stroke-dasharray:3 7}
+.stn:hover .disc{stroke:rgba(180,220,255,.9)}
+.stn:hover .ring{stroke:rgba(180,220,255,.7)}
+.stn .num{font:800 24px/1 ui-monospace,Menlo,monospace;fill:#dbe8f6;letter-spacing:-.02em}
+.stn .nm{font-size:15px;font-weight:750;fill:#e4eefb}
+.stn .tag{font:600 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;fill:#6f86a1}
+.stn .st{font:600 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#5c718c}
+.stn.sel .disc{fill:#1a140b;stroke:#ff9d42;stroke-width:2}
+.stn.sel .ring{stroke:rgba(255,157,66,.8);animation:spin 10s linear infinite;transform-origin:center;transform-box:fill-box}
+.stn.sel .num{fill:#ffb367}
+.stn.sel .nm{fill:#fff}
+.stn.sel .tag{fill:#ffb367}
+.stn.sel .st{fill:#c9d8ea}
+@keyframes spin{to{transform:rotate(360deg)}}
+.corner{font:600 8px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;fill:#465c76}
+
+@media (min-width:1600px){
+  .top-sub h1{font-size:30px}
+  .code{font-size:11px}
+  .top-sub .sub{font-size:12px}
+  .pr-body h2{font-size:28px}
+  .prow p{font-size:13.5px}
+  .cm{font-size:12px}
+}
+@media (max-width:880px){
+  html,body{height:auto}
+  body{display:block;height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto}
+  .top{height:48px;padding:0 18px}
+  .brand b{font-size:16px}
+  .brand small{display:none}
+  .sheet{height:auto;min-height:100vh;overflow:visible;padding-bottom:24px;background-size:44px 44px}
+  .frame{display:none}
+  .top-sub{position:static;padding:18px 18px 0;flex-direction:column;gap:12px}
+  .top-sub h1{font-size:23px;margin-top:7px;line-height:1.22}
+  .top-sub .sub{font-size:11px;line-height:1.55}
+  .t-right{align-items:flex-start;width:100%;gap:10px}
+  .t-right nav{gap:14px;font-size:10.5px}
+  .stage-wrap{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:12px 18px 0;height:400px}
+  .ghost{top:45%}
+  .stage-note{font-size:8.5px;flex-wrap:wrap}
+  .rail{position:static;width:auto;margin:14px 18px 0;bottom:auto;overflow:visible}
+  .prow{grid-template-columns:72px 1fr;gap:10px}
+  .pr-body h2{font-size:23px}
+  .participate{margin-top:16px}
+  #comment{height:64px;font-size:13px}
+  .comments{max-height:none;overflow:visible}
+  .bottom{position:static;height:auto;margin:18px 18px 0;padding-top:12px;display:block}
+  .bottom .t{white-space:normal;line-height:1.6}
+  .bottom .r{text-align:left;max-width:none;margin-top:8px}
+  .sheet-foot{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top" role="banner">
+  <a class="brand" href="./index.html#portal" aria-label="凌哥工作台 首页"><b>凌哥工作台</b><small>LING STUDIO / 01C</small></a>
+  <a class="top-link" href="./01.html">← 回到 01A 画像</a>
+</div>
+<div class="sheet" id="sheet">
+  <div class="frame"></div>
+  <header class="top-sub">
+    <div>
+      <span class="code">01C / 抵达 · PRINCIPLES &amp; TRADE-OFFS</span>
+      <h1>抵达之前，先看清取舍</h1>
+      <div class="sub">选择测绘图 · 三条原则不是人格评分，而是反复做出的选择 · 点击轨道站查看行动、限制与未解决问题</div>
+    </div>
+    <div class="t-right">
+      <nav aria-label="01 子页">
+        <a href="./01.html">01A 画像</a>
+        <a href="./01b.html">01B 来路</a>
+        <a class="on" href="./01c.html" aria-current="page">01C 抵达</a>
+      </nav>
+      <div class="mode" role="tablist" aria-label="三条原则">
+        <button type="button" role="tab" data-p="0" class="on" aria-selected="true">01 面向普通人</button>
+        <button type="button" role="tab" data-p="1" aria-selected="false">02 知识服务</button>
+        <button type="button" role="tab" data-p="2" aria-selected="false">03 真实价值</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stage-wrap" id="stageWrap">
+    <div class="ghost" id="ghost" aria-hidden="true"><span>PRINCIPLES</span></div>
+    <div class="sweep" id="sweep" aria-hidden="true"></div>
+    <svg id="stage" viewBox="0 0 840 560" role="img" aria-label="选择测绘图：三条原则围绕反复做出的选择"></svg>
+    <div class="stage-note">
+      <span><b>读图</b> · 原则来自 V42 设计报告提炼，并非自动人格判断；节点大小不代表评分。</span>
+      <span id="stageCoord">STATION 01 / 03</span>
+    </div>
+  </div>
+
+  <aside class="rail" aria-label="原则详情与参与">
+    <div class="pr-h"><span>PRINCIPLE / <b id="prIdx">01</b> OF 03</span><span class="chip" id="prChip">可参与性 · 待验证</span></div>
+    <div class="pr-body" id="prBody">
+      <h2><small id="prEn">ACCESS / PRINCIPLE 01</small><span id="prT">面向普通人</span></h2>
+      <div class="pr-rows">
+        <div class="prow"><span class="rk">实际行动</span><p id="prAct"></p></div>
+        <div class="prow"><span class="rk">坚持方向</span><p id="prDir"></p></div>
+        <div class="prow"><span class="rk">可能的限制</span><p id="prLim"></p></div>
+        <div class="prow open"><span class="rk">尚未解决</span><p id="prOpen"></p></div>
+      </div>
+      <button type="button" class="btn-challenge" id="btnChallenge">挑战这个判断 →</button>
+    </div>
+
+    <div class="participate">
+      <div class="part-h"><span>参与这个世界 / PARTICIPATE</span><span><b id="cCount">0</b> 条本机想法</span></div>
+      <p class="part-q">你对哪个选择感兴趣？留下一个想法，或者挑战一个判断。</p>
+      <textarea id="comment" maxlength="300" placeholder="写下一个想法，或者挑战上面的判断…" aria-label="留下想法"></textarea>
+      <div class="part-acts">
+        <button type="button" class="btn-primary" id="btnSave">保存想法</button>
+        <button type="button" class="btn-ghost" id="btnFollow" aria-pressed="false">追踪这个问题（本机收藏）</button>
+      </div>
+      <div class="part-msg" id="partMsg" role="status"></div>
+      <div class="comments" id="comments"></div>
+    </div>
+  </aside>
+
+  <footer class="bottom">
+    <div>
+      <div class="k">抵达不是终点 / ARRIVAL IS A LOOP</div>
+      <div class="t">原则 → 行动 → 真实反馈 → 重新审视；作品与反馈回到 01A 来路继续测绘。</div>
+    </div>
+    <div class="r">所有想法与收藏只保存在本机浏览器，未连接线上 V42 或社交服务。</div>
+  </footer>
+  <div class="sheet-foot">SHEET 01C · SCALE 1:1 · REV 2026-12-17</div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var $=function(id){return document.getElementById(id)};
+  if(window.top!==window.self){root.classList.add('embed');}
+  var reduced=false; try{ reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  /* ---------- 原则（来自 V42 设计报告提炼，沿用 legacy 01C 语义） ---------- */
+  var PR=[
+    {t:'面向普通人', en:'ACCESS', tag:'可参与性', act:'开放自定义画像和规则', dir:'可参与性', lim:'开发者视角的偏差', open:'普通用户是否愿意长期使用？'},
+    {t:'知识服务', en:'CLARITY', tag:'讲清讲透', act:'数学图形、公式、动画联动', dir:'讲清讲透', lim:'复杂技术不等于学习效果', open:'学习效果是否真正改善？'},
+    {t:'真实价值', en:'REALITY', tag:'真实使用', act:'将专业本领转化为可交互产品', dir:'真实使用', lim:'作品数量不等于价值', open:'是否有人持续使用和付费？'}
+  ];
+  var centers=[[420,96],[170,408],[670,408]];
+  var active=0, sweepTimer=0;
+
+  /* ---------- 选择测绘图 ---------- */
+  function drawStage(){
+    var svg=$('stage'), cx=420, cy=296;
+    var h='';
+    /* survey grid */
+    [92,176,258,330].forEach(function(r,i){
+      h+='<circle class="'+(i===1?'orbit mid':'orbit')+'" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
+    });
+    h+='<circle class="orbit dash" cx="'+cx+'" cy="'+cy+'" r="296"/>';
+    var ticks='';
+    for(var q=0;q<120;q++){
+      var a=q/120*Math.PI*2, r0=q%5===0?326:331;
+      ticks+='M'+(cx+Math.cos(a)*r0).toFixed(1)+' '+(cy+Math.sin(a)*r0).toFixed(1)+'L'+(cx+Math.cos(a)*336).toFixed(1)+' '+(cy+Math.sin(a)*336).toFixed(1);
+    }
+    h+='<path class="tickring" d="'+ticks+'"/>';
+    /* diagonal coordinate hairlines */
+    h+='<line class="orbit" x1="18" y1="'+(cy)+'" x2="822" y2="'+cy+'"/>';
+    h+='<line class="orbit" x1="'+cx+'" y1="18" x2="'+cx+'" y2="540"/>';
+    h+='<text class="corner" x="22" y="26">01C · CHOICE ATLAS</text>';
+    h+='<text class="corner" x="818" y="26" text-anchor="end">3 PRINCIPLES · 0 SCORES</text>';
+    h+='<text class="corner" x="22" y="546">SCALE 1:1 · 2026-12-17</text>';
+    h+='<text class="corner" x="818" y="546" text-anchor="end">REV PRINCIPLES-01</text>';
+    /* links center -> stations */
+    PR.forEach(function(p,i){
+      var tx=centers[i][0], ty=centers[i][1], on=(i===active);
+      var mx=(cx+tx)/2 + (i===0?0:(i===1?46:-46));
+      var my=(cy+ty)/2 + (i===0?-10:8);
+      var d='M'+cx+' '+cy+' Q'+mx+' '+my+' '+tx+' '+ty;
+      h+='<path class="linkbase" d="'+d+'"/>';
+      h+='<path id="lp'+i+'" class="linkflow" d="'+d+'" style="stroke:'+(on?'#ff9d42':'rgba(120,170,225,.6)')+';opacity:'+(on?1:.55)+'"/>';
+      if(on){
+        h+='<circle r="2.8" fill="#ffd0a0"><animateMotion dur="2.3s" repeatCount="indefinite" path="'+d+'"/></circle>';
+      }
+    });
+    /* core */
+    h+='<g class="corebox">';
+    h+='<rect x="'+(cx-72)+'" y="'+(cy-28)+'" width="144" height="56" fill="#0b1826" stroke="rgba(255,157,66,.6)"/>';
+    h+='<rect x="'+(cx-64)+'" y="'+(cy-20)+'" width="128" height="40" fill="none" stroke="rgba(255,157,66,.22)"/>';
+    h+='<text x="'+cx+'" y="'+(cy-1)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#f2f7fd">反复做出的选择</text>';
+    h+='<text x="'+cx+'" y="'+(cy+15)+'" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="7.5" letter-spacing="1.2" fill="#8b6a4b">PRINCIPLES · 跨事件沉淀</text>';
+    h+='</g>';
+    h+='<circle cx="'+cx+'" cy="'+cy+'" r="2.5" fill="#ff9d42"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/></circle>';
+    /* stations */
+    PR.forEach(function(p,i){
+      var x=centers[i][0], y=centers[i][1], on=(i===active);
+      var delay=reduced?0:(i*70);
+      h+='<g class="stn'+(on?' sel':'')+'" data-p="'+i+'" tabindex="0" role="button" aria-label="原则 '+(i+1)+' '+p.t+'" style="animation-delay:'+delay+'ms">';
+      if(on) h+='<circle cx="'+x+'" cy="'+y+'" r="48" fill="none" stroke="rgba(255,157,66,.3)" stroke-width="1"><animate attributeName="r" values="48;64" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.8s" repeatCount="indefinite"/></circle>';
+      h+='<circle class="ring" cx="'+x+'" cy="'+y+'" r="57" fill="none" stroke="'+(on?'rgba(255,157,66,.8)':'rgba(130,170,220,.35)')+'" stroke-width="1" stroke-dasharray="3 7"/>';
+      h+='<circle class="disc" cx="'+x+'" cy="'+y+'" r="44"/>';
+      h+='<text class="num" x="'+x+'" y="'+(y+8)+'" text-anchor="middle">0'+(i+1)+'</text>';
+      h+='<text class="nm" x="'+x+'" y="'+(y+78)+'" text-anchor="middle">'+p.t+'</text>';
+      h+='<text class="tag" x="'+x+'" y="'+(y+95)+'" text-anchor="middle">'+p.tag+' · 待验证</text>';
+      h+='</g>';
+    });
+    /* orbiting survey dots */
+    for(var s=0;s<16;s++){
+      var ang=s*.39+1.2, rr=250+(s%3)*22;
+      var sx=cx+Math.cos(ang)*rr, sy=cy+Math.sin(ang)*rr*.72;
+      h+='<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="'+(s%4===0?1.5:.9)+'" fill="rgba(140,200,250,'+(0.25+(s%3)*.13)+')"/>';
+    }
+    svg.innerHTML=h;
+    svg.querySelectorAll('.stn').forEach(function(g){
+      var i=+g.dataset.p;
+      function pick(){ if(i===active) return; active=i; drawStage(); drawInfo(); sweep(); }
+      g.addEventListener('click',pick);
+      g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } });
+    });
+  }
+
+  function drawInfo(){
+    var p=PR[active];
+    $('prIdx').textContent='0'+(active+1);
+    $('prChip').textContent=p.tag+' · 待验证';
+    $('prEn').textContent=p.en+' / PRINCIPLE 0'+(active+1);
+    $('prT').textContent=p.t;
+    $('prAct').textContent=p.act;
+    $('prDir').textContent=p.dir;
+    $('prLim').textContent=p.lim;
+    $('prOpen').textContent=p.open;
+    $('stageCoord').textContent='STATION 0'+(active+1)+' / 03';
+    document.querySelectorAll('.mode button').forEach(function(b){
+      var on=(+b.dataset.p===active); b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false');
+    });
+    var body=$('prBody'); if(body&&!reduced){ body.classList.remove('anim'); void body.offsetWidth; body.classList.add('anim'); }
+    var g=$('ghost'); if(g){ g.innerHTML='<span>'+p.en+'</span>'; g.classList.remove('in'); void g.offsetWidth; g.classList.add('in'); fitGhost(); }
+    drawComments();
+    renderFollow();
+  }
+  function fitGhost(){
+    var g=$('ghost'), w=$('stageWrap'); if(!g||!w) return;
+    var ww=w.clientWidth, hh=w.clientHeight; if(!ww||!hh) return;
+    g.style.fontSize='';
+    var fs=parseFloat(getComputedStyle(g).fontSize)||100;
+    var want=Math.min(fs, hh*.34, ww*.17);
+    g.style.fontSize=want+'px';
+    var sw=g.scrollWidth||1;
+    if(sw>ww*.92){ g.style.fontSize=Math.max(34,want*ww*.92/sw)+'px'; }
+  }
+  function sweep(){
+    var sw=$('sweep'); if(!sw||reduced) return;
+    try{ sw.animate([{transform:'translateX(-140%)',opacity:0},{opacity:1,offset:.22},{opacity:1,offset:.72},{transform:'translateX(440%)',opacity:0}],{duration:640,easing:'cubic-bezier(.3,.1,.2,1)'}); }catch(e){}
+  }
+
+  /* ---------- 本机参与：想法 + 追踪 ---------- */
+  var CK='ling01comments', FK='ling01follow';
+  function load(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
+  function drawComments(){
+    var list=load(CK,[]); if(!Array.isArray(list)) list=[];
+    $('cCount').textContent=String(list.length);
+    if(!list.length){ $('comments').innerHTML='<div class="cm-empty">还没有想法。成为第一个挑战这个判断的人；内容只保存在本机浏览器。</div>'; return; }
+    $('comments').innerHTML=list.slice(0,20).map(function(x,i){
+      var t=typeof x==='string'?x:(x&&x.t)||'';
+      return '<div class="cm"><i>'+String(list.length-i).padStart(2,'0')+'</i><span>'+esc(t)+'</span></div>';
+    }).join('');
+  }
+  function renderFollow(){
+    var on=!!load(FK,false), b=$('btnFollow');
+    if(!b) return;
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+    b.textContent=on?'已在本机收藏 · 取消':'追踪这个问题（本机收藏）';
+  }
+  function saveComment(){
+    var ta=$('comment'), s=ta.value.trim(), msg=$('partMsg');
+    if(!s){ msg.textContent='先写下一个想法，再保存。'; ta.focus(); return; }
+    var list=load(CK,[]); if(!Array.isArray(list)) list=[];
+    if(list.some(function(x){ return (typeof x==='string'?x:x&&x.t)===s; })){ msg.textContent='这条想法已经保存过了。'; return; }
+    list.unshift(s);
+    if(!save(CK,list)){ msg.textContent='本机存储不可用，本次想法无法保存。'; return; }
+    ta.value=''; msg.textContent='已保存在本机浏览器。'; drawComments();
+    setTimeout(function(){ if($('partMsg').textContent==='已保存在本机浏览器。') $('partMsg').textContent=''; },2600);
+  }
+  $('btnSave').addEventListener('click',saveComment);
+  $('comment').addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey)&&e.key==='Enter') saveComment(); });
+  $('btnFollow').addEventListener('click',function(){
+    var next=!load(FK,false); save(FK,next); renderFollow();
+    var msg=$('partMsg'); msg.textContent=next?'已在本机收藏这个问题。':'已取消本机收藏。';
+    setTimeout(function(){ if(msg.textContent.indexOf('本机收藏')>=0) msg.textContent=''; },2200);
+  });
+  $('btnChallenge').addEventListener('click',function(){
+    $('comment').focus();
+    try{ $('comment').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'}); }catch(e){}
+    $('partMsg').textContent='写一句反驳或追问，再点「保存想法」。';
+  });
+
+  /* ---------- events & boot ---------- */
+  document.querySelectorAll('.mode button').forEach(function(b){
+    b.addEventListener('click',function(){ var i=+b.dataset.p; if(i===active) return; active=i; drawStage(); drawInfo(); sweep(); });
+  });
+  window.addEventListener('resize',function(){ clearTimeout(sweepTimer); sweepTimer=setTimeout(fitGhost,120); });
+  function initial(){
+    var p='';
+    try{ p=new URLSearchParams(window.location.search).get('principle')||''; }catch(e){}
+    if(/^[0-2]$/.test(p)) return +p;
+    var sc='';
+    try{ sc=new URLSearchParams(window.location.search).get('scene')||''; }catch(e){}
+    if(!sc){ try{ if(window.top!==window) sc=new URLSearchParams(window.top.location.search).get('scene')||''; }catch(e){} }
+    sc=String(sc).trim().toLowerCase();
+    if(['math','game','education','future'].indexOf(sc)>=0) return 1;
+    if(['factory','enterprise','studio','workspace'].indexOf(sc)>=0) return 2;
+    return 0;
+  }
+  active=initial();
+  drawStage(); drawInfo();
+  requestAnimationFrame(fitGhost);
+
+  /* 嵌入 01 容器时，移动端按内容实际高度回填 iframe，避免沿用上一页高度 */
+  function fitParent(){
+    try{
+      if(window.top===window.self || !window.frameElement || window.innerWidth>880) return;
+      var last=document.querySelector('.bottom'); if(!last) return;
+      var h=Math.ceil(last.getBoundingClientRect().bottom + (window.scrollY||0) + 30);
+      if(h<300) return;
+      var cur=parseFloat(window.frameElement.style.height)||0;
+      if(Math.abs(cur-h)>2) window.frameElement.style.height=h+'px';
+    }catch(e){}
+  }
+  window.addEventListener('load',fitParent); window.addEventListener('resize',fitParent);
+  setTimeout(fitParent,350); setTimeout(fitParent,1100);
+})();
+</script>
+</body>
+</html>
