@@ -676,8 +676,30 @@ button.q-item:hover,button.q-item:focus-visible{background:rgba(255,138,61,.14);
 })();
 </script>
 <script>
-/* Pages CDN 偶发 503：图片失败时自动重试 */
-(function(){[].slice.call(document.querySelectorAll('img[data-retry]')).forEach(function(img){function fail(){var a=Number(img.dataset.retry||0);img.style.visibility='hidden';if(a>=12){img.dataset.failed='1';return}img.dataset.retry=String(a+1);window.setTimeout(function(){var u=new URL(img.getAttribute('src'),window.location.href);u.searchParams.set('retry',String(a+1));img.src=u.toString()},300+260*a)}img.addEventListener('load',function(){if(img.naturalWidth>0){img.style.visibility=''}else{fail()}});img.addEventListener('error',fail);if(img.complete&&img.naturalWidth===0){fail()}})})();
+/* Pages CDN 偶发 503：图片失败或超时未回时自动重试（指数退避，最多 12 次） */
+(function(){
+  [].slice.call(document.querySelectorAll('img[data-retry]')).forEach(function(img){
+    var timer=null, done=false;
+    function clear(){ if(timer){ clearTimeout(timer); timer=null; } }
+    function onload(){ done=true; clear(); img.style.visibility=''; }
+    function arm(){ clear(); if(done) return; timer=setTimeout(function(){ if(done) return; if(img.complete&&img.naturalWidth>0){ onload(); } else { fail(); } }, 4200); }
+    function fail(){
+      if(done) return;
+      var a=Number(img.dataset.retry||0); img.style.visibility='hidden';
+      if(a>=12){ img.dataset.failed='1'; clear(); return; }
+      img.dataset.retry=String(a+1);
+      setTimeout(function(){
+        if(done) return;
+        var u=new URL(img.getAttribute('src'),window.location.href);
+        u.searchParams.set('retry',String(a+1)+'_'+Date.now());
+        img.src=u.toString(); arm();
+      }, 250+220*a);
+    }
+    img.addEventListener('load',function(){ if(img.naturalWidth>0){ onload(); } else { fail(); } });
+    img.addEventListener('error',fail);
+    if(img.complete){ if(img.naturalWidth>0){ onload(); } else { arm(); } } else { arm(); }
+  });
+})();
 </script>
 </body>
 </html>
