@@ -182,7 +182,7 @@ a{color:inherit;text-decoration:none}
         <button data-day="2026-12-16">12.16</button>
         <button data-day="2026-12-17">12.17</button>
       </div>
-      <div class="source-pill">数据：Ark CLI usage / plan-details · 07:04；抖音创作者中心登录态扫描 11:03<br>本地：value-daily（12.17 02:27）+ editorial-daily（12.16）+ observe-daily（12.17 两条）</div>
+      <div class="source-pill">Ark 用量停留在 12.17 07:04；抖音创作者中心扫描为 12.17 11:03；12.18 复查未取得新用量或新作品<br>本地：value-daily（12.17 22:40 复扫）+ editorial-daily（12.16）+ observe-daily（12.17 两条）</div>
     </div>
   </section>
 
@@ -266,9 +266,9 @@ a{color:inherit;text-decoration:none}
           </div>
         </div>
         <div class="audit-card" style="--ac:var(--gold)">
-          <div class="ac-head"><div><b>02 价值日报生产链</b><span>12.17 02:27 · value-daily</span></div><span class="ac-tag">本地规则 + 本地渲染</span></div>
+          <div class="ac-head"><div><b>02 价值日报生产链</b><span>12.17 22:40 · value-daily</span></div><span class="ac-tag">本地规则 + 本地渲染</span></div>
           <div class="metrics">
-            <span class="pill"><b>本地规则</b> 分析</span><span class="pill">函数 <b>3.4s</b></span><span class="pill">海报 <b>本地</b></span><span class="pill">短片 <b>7.5s</b></span><span class="pill">新提交 <b>3</b></span>
+            <span class="pill"><b>本地规则</b> 分析</span><span class="pill">函数 <b>2.4s</b></span><span class="pill">海报 <b>本地</b></span><span class="pill">短片 <b>7.5s</b></span><span class="pill">新提交 <b>3</b></span><span class="pill">推送 <b>8</b></span>
           </div>
         </div>
       </div>
@@ -282,7 +282,7 @@ a{color:inherit;text-decoration:none}
         <div class="timeline">
           <div class="trow">
             <span class="date">12.17</span>
-            <div><b>截至 07:04：Agent Plan 229 Tokens、平台统计 135 Tokens / 1 次请求</b><small>02:27 已生成本地 value-daily 脉冲：24 个仓库、3 个新提交、85 条外部线索；分析与海报均为本地规则/渲染，未调用文本模型。用量聚合有 5–30 分钟延迟，不等同全天最终值。</small></div>
+            <div><b>截至 07:04：Agent Plan 229 Tokens、平台统计 135 Tokens / 1 次请求</b><small>22:40 晚间复扫生成本地 value-daily：24 个仓库、3 个新提交、8 次推送、85 条外部线索；分析与海报均为本地规则/渲染，未调用文本模型。用量聚合有 5–30 分钟延迟，不等同全天最终值。</small></div>
             <div class="tval"><span class="auto-count">229</span><small>套餐 Tokens</small></div>
           </div>
           <div class="trow">
@@ -315,7 +315,7 @@ a{color:inherit;text-decoration:none}
     </article>
   </section>
 
-  <p class="foot">口径说明：Agent Plan 数据来自 Ark CLI <code>usage plan-details</code>，单位为 Tokens / Images / 字符，全部记录为 WithinPlan；平台数据来自 <code>usage stats</code>，为独立推理聚合口径。套餐额度单位以控制台 AFP/配额字段为准。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。本次刷新 2026-12-17 07:04（窗口 12.15–12.17；12.17 为查询时已有聚合记录，平台与套餐明细均有 5–30 分钟延迟，不等同全天最终值）。12.17 value-daily 为本地规则与本地渲染，未调用文本模型；editorial-daily 最新归档为 12.16；observe-daily 已在 11:03 通过已登录创作者中心只读页面核验 12.17 两条作品，并以公开分享页交叉验证作者与时长。旧公开作品列表 API 仍不可用，本次未做全量翻页。09:32 一次 Seed Evolving 编辑建议请求返回 503，未产生可核验 usage，未自动重试或走现金；11:03 扫描未调用新模型，封面使用真实作品封面本地增强，未生成新图像。</p>
+  <p class="foot">口径说明：Agent Plan 数据来自 Ark CLI <code>usage plan-details</code>，单位为 Tokens / Images / 字符，全部记录为 WithinPlan；平台数据来自 <code>usage stats</code>，为独立推理聚合口径。套餐额度单位以控制台 AFP/配额字段为准。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。本次刷新 2026-12-17 07:04（窗口 12.15–12.17；12.17 为查询时已有聚合记录，平台与套餐明细均有 5–30 分钟延迟，不等同全天最终值）。12.17 value-daily 为本地规则与本地渲染，未调用文本模型；editorial-daily 最新归档为 12.16；observe-daily 已在 11:03 通过已登录创作者中心只读页面核验 12.17 两条作品，并以公开分享页交叉验证作者与时长。旧公开作品列表 API 仍不可用，本次未做全量翻页。09:32 一次 Seed Evolving 编辑建议请求返回 503，未产生可核验 usage，未自动重试或走现金；11:03 扫描未调用新模型，封面使用真实作品封面本地增强，未生成新图像。12 月 18 日 07:09 定时复查时，Ark SSO 刷新令牌失效，plan、usage、stats 均未取得新结果，因此保留上述 12 月 17 日 07:04 真实用量；抖音旧公开接口返回空响应，公开检索未确认账号新作品且未收到新的分享链接，04 保留 12 月 17 日两条归档，不把旧快照表述为当日抓取。本次仅补合 12 月 17 日 22:40 本地 value 复扫，未新增模型、图像或视频消耗。</p>
 </main>
 
 <script>
