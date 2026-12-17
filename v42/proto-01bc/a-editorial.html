@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方向A · 编辑部档案 EDITORIAL DOSSIER</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:#e9ebec;color:#0b0d10;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.sheet{position:relative;height:100vh;display:grid;grid-template-columns:58% 42%;background:#e9ebec}
+/* left visual pane */
+.visual{position:relative;overflow:hidden;background:#0b0d10;color:#f4f4f2}
+.visual img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.06) brightness(.72);transform:scale(1.04);transition:opacity .5s ease,transform 1.2s cubic-bezier(.2,.75,.2,1)}
+.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,9,11,.96) 0%,rgba(7,9,11,.55) 32%,rgba(7,9,11,.08) 62%,rgba(7,9,11,.42) 100%),linear-gradient(90deg,rgba(7,9,11,.42),transparent 50%)}
+.v-top{position:absolute;left:40px;right:40px;top:30px;z-index:3;display:flex;justify-content:space-between;align-items:baseline;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em}
+.v-top .k{color:#ff5a1f;font-weight:800}
+.v-top .r{color:rgba(244,244,242,.66)}
+.v-copy{position:absolute;left:40px;right:40px;bottom:150px;z-index:3}
+.v-copy .idx{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#ff5a1f;margin-bottom:14px}
+.v-copy h1{font-size:clamp(34px,3.6vw,56px);line-height:1.12;font-weight:900;letter-spacing:-.02em;max-width:14em;text-wrap:balance}
+.v-copy p{font-size:13.5px;line-height:1.75;color:rgba(244,244,242,.68);margin-top:16px;max-width:34em}
+/* route strip */
+.route{position:absolute;left:40px;right:40px;bottom:34px;z-index:4;border-top:1px solid rgba(244,244,242,.26);padding-top:16px;display:flex;align-items:center;gap:14px}
+.r-btn{width:30px;height:30px;border:1px solid rgba(244,244,242,.4);border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none;transition:border-color .2s,background .2s,color .2s}
+.r-btn:hover{border-color:#ff5a1f;color:#ff5a1f}
+.r-btn:active{transform:scale(.94)}
+.route-line{flex:1;position:relative;display:flex;justify-content:space-between;align-items:center;height:30px}
+.route-line:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(244,244,242,.28)}
+.r-dot{position:relative;width:18px;height:18px;border-radius:50%;background:#0b0d10;border:1px solid rgba(244,244,242,.5);font:700 8px/16px ui-monospace,Menlo,monospace;text-align:center;color:rgba(244,244,242,.75);transition:all .22s cubic-bezier(.2,.75,.2,1)}
+.r-dot:hover{border-color:#fff;color:#fff}
+.r-dot.on{width:28px;height:28px;line-height:26px;background:#ff5a1f;border-color:#ff5a1f;color:#fff;font-size:10px}
+.r-cap{position:absolute;left:40px;right:40px;bottom:78px;z-index:4;display:flex;gap:14px;align-items:baseline;font-size:12px;color:rgba(244,244,242,.82)}
+.r-cap b{font:800 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#ff5a1f}
+/* right paper pane */
+.paper{position:relative;padding:30px 44px 26px;display:flex;flex-direction:column;min-height:0;background:#e9ebec;color:#0b0d10}
+.p-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(11,13,16,.22);padding-bottom:14px}
+.p-top nav{display:flex;gap:18px;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#5f6b76}
+.p-top nav a.on{color:#0b0d10;border-bottom:1px solid #0b0d10;padding-bottom:4px}
+.p-top nav a:hover{color:#ff5a1f}
+.p-top .brand{font-weight:900;font-size:17px;letter-spacing:-.01em}
+.worlds{margin-top:24px;display:flex;gap:26px;align-items:baseline;flex-wrap:wrap}
+.worlds button{font-size:13px;font-weight:700;color:#8a949c;padding-bottom:5px;border-bottom:2px solid transparent;transition:color .18s,border-color .18s}
+.worlds button span{font:600 9px/1 ui-monospace,Menlo,monospace;margin-right:5px;letter-spacing:.08em}
+.worlds button:hover{color:#0b0d10}
+.worlds button.on{color:#0b0d10;border-color:#ff5a1f}
+.retreat{margin-left:auto;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#5f6b76;border-bottom:1px dashed #8a949c;padding-bottom:3px}
+.retreat.on{color:#c4231a;border-color:#c4231a}
+.p-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+.bigidx{font-size:clamp(84px,8vw,128px);line-height:.82;font-weight:900;letter-spacing:-.06em;color:#0b0d10}
+.bigidx small{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#8a949c;margin-left:10px;vertical-align:top}
+.node-title{font-size:clamp(26px,2.4vw,36px);font-weight:900;letter-spacing:-.015em;margin-top:12px;line-height:1.15}
+.node-desc{font-size:14.5px;line-height:1.75;color:#3c464f;margin-top:12px;max-width:30em}
+.ledger{margin-top:22px;border-top:1px solid rgba(11,13,16,.22);padding-top:14px}
+.ledger .lh{display:flex;justify-content:space-between;align-items:baseline;font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#5f6b76}
+.ledger .lh b{color:#ff5a1f}
+.ledger p{font-size:12px;line-height:1.7;color:#68737c;margin-top:10px}
+.ledger .row{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(11,13,16,.12);font-size:12.5px;align-items:baseline}
+.ledger .row b{font:700 10px/1 ui-monospace,Menlo,monospace;color:#5f6b76}
+.ledger .row em{font-style:normal;font-weight:800;margin-left:auto;color:#ff5a1f}
+.p-acts{display:flex;align-items:center;gap:16px;margin-top:16px}
+.solid{background:#0b0d10;color:#f1f2f2;padding:12px 20px;font-size:13px;font-weight:800;letter-spacing:.02em;transition:background .18s,transform .1s}
+.solid:hover{background:#ff5a1f}
+.solid:active{transform:translateY(1px)}
+.tlink{font-size:12px;font-weight:700;border-bottom:1px solid #0b0d10;padding-bottom:2px}
+.tlink:hover{color:#ff5a1f;border-color:#ff5a1f}
+.rule{margin-top:16px;font-size:11px;line-height:1.75;color:#77828b;border-top:1px solid rgba(11,13,16,.16);padding-top:12px}
+/* C variant */
+.c-cols{display:flex;gap:0;flex:1;min-height:0}
+.c-head{padding:18px 0 8px}
+.c-head .num{font:900 clamp(60px,6vw,96px)/.85 ui-monospace,Menlo,monospace;letter-spacing:-.05em}
+.c-head h2{font-size:clamp(28px,2.6vw,38px);font-weight:900;letter-spacing:-.015em;margin-top:8px}
+.c-head .tag{display:inline-block;margin-top:10px;font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#ff5a1f}
+.c-qa{margin-top:18px;border-top:1px solid rgba(11,13,16,.22)}
+.c-qa .q{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(11,13,16,.14);align-items:baseline}
+.c-qa .q b{font:800 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#5f6b76}
+.c-qa .q span{font-size:15px;line-height:1.55;font-weight:600;color:#14191d}
+.c-qa .q.open b{color:#ff5a1f}
+.c-qa .q.open span{font-weight:800}
+.c-write{margin-top:14px}
+.c-write textarea{width:100%;height:68px;border:0;border-bottom:1px solid #0b0d10;background:transparent;resize:none;font-size:13.5px;line-height:1.6;padding:8px 0;outline:none;color:#0b0d10}
+.c-write textarea::placeholder{color:#8a949c}
+.c-write textarea:focus{border-color:#ff5a1f}
+.c-write .wr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.c-write small{font-size:11px;color:#77828b}
+#cCount{font:800 16px/1 ui-monospace,Menlo,monospace;margin-right:4px;color:#0b0d10}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var view=(new URLSearchParams(location.search).get('view')||'b').toLowerCase();
+  var B={
+    worlds:[
+      {k:'未来教育',en:'FUTURE EDUCATION',img:'edu.webp',result:'林老师数学教室',nodes:['数学与管理信息系统','软件工程','长期教学实践','数学建模','程序开发','教学设计','AI 协同','动态数学教学','游戏化学习','学习反馈待验证'],desc:'数学与管理信息系统 → 数学建模 → 程序开发 → AI 协同 → 动态数学教学 → 学习反馈（尚待证实）'},
+      {k:'区域经济',en:'REGIONAL ECONOMY',img:'city.webp',result:'产业风洞模拟器',nodes:['数学统计','区域经济','驻镇实践','情景建模','系统开发','现实问题','AI 协同','区域模拟器','政策情景推演','实际采用待验证'],desc:'数学统计 → 情景建模 → 系统开发 → AI 协同 → 区域模拟器 → 政策情景推演 → 实际采用（待验证）'},
+      {k:'数字创造',en:'INTERACTIVE WORLDS',img:'create.webp',result:'F1 夜间换胎交互影像',nodes:['数学与几何','软件工程','交互设计','空间计算','程序动画','场景设计','AI 协同','F1 交互','数学游戏','体验反馈待验证'],desc:'数学与几何 → 空间计算 → 程序动画 → AI 协同 → F1 交互 → 数学游戏 → 体验反馈（待验证）'}
+    ],
+    scene:0, node:6, retreat:false
+  };
+  var C={
+    p:[
+      {t:'面向普通人',en:'ACCESS',tag:'可参与性 · 待验证',img:'edu.webp',act:'开放自定义画像和规则',dir:'可参与性',lim:'开发者视角的偏差',open:'普通用户是否愿意长期使用？'},
+      {t:'知识服务',en:'CLARITY',tag:'讲清讲透 · 待验证',img:'hall.webp',act:'数学图形、公式、动画联动',dir:'讲清讲透',lim:'复杂技术不等于学习效果',open:'学习效果是否真正改善？'},
+      {t:'真实价值',en:'REALITY',tag:'真实使用 · 待验证',img:'industry.webp',act:'将专业本领转化为可交互产品',dir:'真实使用',lim:'作品数量不等于价值',open:'是否有人持续使用和付费？'}
+    ], active:1, comments:[]
+  };
+  function descB(i){ if(i<3) return '长期积累，作为后续能力的来源。'; if(i<6) return '由积累形成的可调用能力，支撑跨场景调用。'; if(i===6) return '连接不同能力，支持跨场景组合。'; if(i<9) return '关联作品方向，回到 01A 画像查看对应抵达。'; return '需要真实使用反馈，不能用内部估评分替代。'; }
+  function renderB(){
+    var w=B.worlds[B.scene], img='../assets/profile/01a/'+w.img;
+    var dots=''; for(var i=0;i<10;i++) dots+='<button class="r-dot'+(i===B.node?' on':'')+'" data-i="'+i+'" title="'+w.nodes[i]+'">'+String(i+1).padStart(2,'0')+'</button>';
+    $('#sheet').innerHTML=
+      '<section class="visual">'+
+        '<img class="bg" id="bg" src="'+img+'" alt="">'+
+        '<div class="v-top"><span class="k">01B / 来路 · CAPABILITY IN MOTION</span><span class="r">'+w.en+' · 10 STATIONS</span></div>'+
+        '<div class="v-copy"><div class="idx">SCENE 0'+(B.scene+1)+' / '+w.result+'</div><h1>'+(B.retreat?'回撤不是归零，<br>是重新审视下游的路。':'过去的积累，<br>今天重新连成一条路。')+'</h1><p>'+w.desc+'</p></div>'+
+        '<div class="r-cap"><b>NODE '+(B.node<9?'0':'')+(B.node+1)+' / 10</b><span><strong>'+w.nodes[B.node]+'</strong> · '+(B.retreat&&B.node>=7?'回撤演示：这条下游路径被重新审视，不代表能力下降。':descB(B.node))+'</span></div>'+
+        '<div class="route"><button class="r-btn" id="prev" aria-label="上一个节点">←</button><div class="route-line">'+dots+'</div><button class="r-btn" id="next" aria-label="下一个节点">→</button></div>'+
+      '</section>'+
+      '<section class="paper">'+
+        '<div class="p-top"><a class="brand" href="../index.html#portal">凌哥工作台</a><nav><a href="./01.html">01A 画像</a><a class="on" href="./01b.html">01B 来路</a><a href="./01c.html">01C 抵达</a></nav></div>'+
+        '<div class="worlds">'+B.worlds.map(function(x,i){return '<button data-s="'+i+'" class="'+(i===B.scene?'on':'')+'"><span>0'+(i+1)+'</span>'+x.k+'</button>'}).join('')+'<button class="retreat'+(B.retreat?' on':'')+'" id="retreat">'+(B.retreat?'回撤示意 · 开':'路径回撤示意')+'</button></div>'+
+        '<div class="p-main">'+
+          '<div class="bigidx">'+(B.node<9?'0':'')+(B.node+1)+'<small>OF 10</small></div>'+
+          '<div class="node-title">'+w.nodes[B.node]+'</div>'+
+          '<div class="node-desc">'+(B.node>=7&&B.node<=8?'关联作品方向：'+w.result+'。可回到 01A 画像查看对应抵达。':descB(B.node))+'</div>'+
+          '<div class="ledger"><div class="lh"><span>已确认的能力事件 / CONFIRMED EVENTS</span><b>0 EVENTS</b></div><p>暂无本人确认事件。默认分与初始分一致，不伪造历史变化。记录只写入本机浏览器。</p></div>'+
+          '<div class="p-acts"><button class="solid" id="rec">＋ 记录一个变化</button><button class="tlink" id="open">看另一个世界 →</button></div>'+
+          '<div class="rule">读图：左三列为长期积累与可调用能力，中列为组合枢纽，右两列为作品与外部反馈；流动只表示调用方向。回撤是演示，不代表已发生的能力下降。</div>'+
+        '</div>'+
+      '</section>';
+    bindB();
+  }
+  function bindB(){
+    $('#prev').onclick=function(){ B.node=(B.node+9)%10; renderB(); };
+    $('#next').onclick=function(){ B.node=(B.node+1)%10; renderB(); };
+    document.querySelectorAll('.r-dot').forEach(function(d){ d.onclick=function(){ B.node=+d.dataset.i; renderB(); }; });
+    document.querySelectorAll('.worlds [data-s]').forEach(function(b){ b.onclick=function(){ B.scene=+b.dataset.s; B.node=6; renderB(); }; });
+    $('#retreat').onclick=function(){ B.retreat=!B.retreat; if(B.retreat) B.node=8; renderB(); };
+    $('#rec').onclick=function(){ alert('原型：记录一个变化（生产版写入 ling.profile.v1）'); };
+    $('#open').onclick=function(){ B.scene=(B.scene+1)%3; B.node=6; renderB(); };
+  }
+  function renderC(){
+    var p=C.p[C.active], img='../assets/profile/01a/'+p.img;
+    var tabs=C.p.map(function(x,i){return '<button data-p="'+i+'" class="'+(i===C.active?'on':'')+'"><span>0'+(i+1)+'</span>'+x.t+'</button>'}).join('');
+    var rows=[['实际行动',p.act,0],['坚持方向',p.dir,0],['可能的限制',p.lim,0],['尚未解决',p.open,1]].map(function(r){return '<div class="q'+(r[2]?' open':'')+'"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join('');
+    $('#sheet').innerHTML=
+      '<section class="visual">'+
+        '<img class="bg" id="bg" src="'+img+'" alt="">'+
+        '<div class="v-top"><span class="k">01C / 抵达 · PRINCIPLES &amp; TRADE-OFFS</span><span class="r">CHOICE ATLAS · NO SCORES</span></div>'+
+        '<div class="v-copy"><div class="idx">PRINCIPLE 0'+(C.active+1)+' / '+p.en+'</div><h1>'+p.t+'，<br>不是口号，是取舍。</h1><p>反复做出的选择：'+p.act+'。每一项坚持都附带着代价与尚未解决的问题。</p></div>'+
+        '<div class="route"><button class="r-btn" id="prev" aria-label="上一条原则">←</button><div class="route-line" style="justify-content:space-around">'+C.p.map(function(x,i){return '<button class="r-dot'+(i===C.active?' on':'')+'" data-i="'+i+'" title="'+x.t+'">0'+(i+1)+'</button>'}).join('')+'</div><button class="r-btn" id="next" aria-label="下一条原则">→</button></div>'+
+      '</section>'+
+      '<section class="paper">'+
+        '<div class="p-top"><a class="brand" href="../index.html#portal">凌哥工作台</a><nav><a href="./01.html">01A 画像</a><a href="./01b.html">01B 来路</a><a class="on" href="./01c.html">01C 抵达</a></nav></div>'+
+        '<div class="c-head"><div class="num">0'+(C.active+1)+'</div><h2>'+p.t+'</h2><span class="tag">'+p.en+' / '+p.tag+'</span></div>'+
+        '<div class="c-qa">'+rows+'</div>'+
+        '<div class="c-write"><textarea id="ta" placeholder="你对这个选择有什么想法，或者要挑战这个判断？"></textarea><div class="wr"><small>仅保存在本机浏览器 · <b id="cCount">0</b> 条想法</small><div style="display:flex;gap:14px;align-items:center"><button class="tlink" id="follow">追踪这个问题</button><button class="solid" id="save">保存想法</button></div></div></div>'+
+      '</section>';
+    bindC();
+  }
+  function bindC(){
+    document.querySelectorAll('.route .r-dot').forEach(function(d){ d.onclick=function(){ C.active=+d.dataset.i; renderC(); }; });
+    $('#prev').onclick=function(){ C.active=(C.active+2)%3; renderC(); };
+    $('#next').onclick=function(){ C.active=(C.active+1)%3; renderC(); };
+    $('#save').onclick=function(){ var v=$('#ta').value.trim(); if(!v){$('#ta').focus();return;} C.comments.unshift(v); renderC(); $('#cCount').textContent=C.comments.length; };
+    $('#follow').onclick=function(){ this.textContent='已追踪 · 本机收藏'; this.style.color='#ff5a1f'; };
+  }
+  if(view==='c') renderC(); else renderB();
+})();
+</script>
+</body>
+</html>

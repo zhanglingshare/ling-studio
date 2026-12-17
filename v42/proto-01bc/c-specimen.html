@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方向C · 全息展陈 HOLO SPECIMEN</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:#eef1f3;color:#0b0e11;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #ff4d1a;outline-offset:2px}
+.sheet{position:relative;height:100vh;overflow:hidden;background:
+  radial-gradient(50% 60% at 8% 10%,rgba(120,220,255,.28),transparent 70%),
+  radial-gradient(42% 52% at 92% 12%,rgba(178,150,255,.24),transparent 70%),
+  radial-gradient(46% 50% at 66% 96%,rgba(255,186,140,.24),transparent 70%),
+  #eef1f3}
+.sheet:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(11,14,17,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(11,14,17,.045) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+/* top */
+.top{position:absolute;left:0;right:0;top:0;height:64px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;z-index:30;border-bottom:1px solid rgba(11,14,17,.16);background:rgba(255,255,255,.5);backdrop-filter:blur(18px) saturate(150%)}
+.brand b{font-size:16px;font-weight:900}
+.brand small{font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#6a7682;margin-left:10px}
+.top .mid{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#5f6c78}
+.nav{display:flex;gap:20px;font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#6a7682}
+.nav a.on{color:#0b0e11;border-bottom:2px solid #ff4d1a;padding-bottom:4px}
+.nav a:hover{color:#ff4d1a}
+/* layout grid */
+.main{position:absolute;left:0;right:0;top:64px;bottom:0;display:grid;grid-template-columns:292px minmax(0,1fr) 288px;gap:0;padding:30px 36px 30px}
+.left{padding-right:26px;display:flex;flex-direction:column;min-height:0}
+.bignum{font-size:clamp(92px,8.8vw,134px);font-weight:900;line-height:.82;letter-spacing:-.065em;color:#0b0e11}
+.left h1{font-size:clamp(23px,1.9vw,27px);font-weight:900;letter-spacing:-.02em;margin-top:16px;line-height:1.15}
+.left .lede{font-size:12.5px;line-height:1.75;color:#4d5a66;margin-top:12px;max-width:21em}
+.scenes{margin-top:30px;border-top:1px solid rgba(11,14,17,.2)}
+.scenes button{display:flex;align-items:baseline;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid rgba(11,14,17,.12);font-size:14px;font-weight:700;color:#6a7682;transition:all .2s;position:relative}
+.scenes button span{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.scenes button:hover{color:#0b0e11}
+.scenes button.on{color:#0b0e11}
+.scenes button.on:before{content:"";position:absolute;left:-14px;top:50%;width:5px;height:5px;background:#ff4d1a;transform:translateY(-50%)}
+.scenes button.on:after{content:"●";margin-left:auto;font-size:8px;color:#ff4d1a}
+.left .footnote{margin-top:auto;font-size:11px;line-height:1.75;color:#6a7682;border-top:1px solid rgba(11,14,17,.16);padding-top:12px}
+.left .footnote b{color:#0b0e11}
+/* glass board */
+.board{position:relative;border-radius:26px;padding:24px 28px 20px;display:flex;flex-direction:column;min-height:0;
+  background:linear-gradient(155deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.56) 48%,rgba(255,255,255,.72) 100%);
+  border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 40px 90px -50px rgba(25,45,70,.5),0 2px 10px rgba(20,40,60,.05),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.4)}
+.board:before{content:"";position:absolute;inset:0;border-radius:25px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.55) 0%,transparent 28%,transparent 75%,rgba(160,220,255,.14) 100%)}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;position:relative;z-index:1}
+.bhead .l{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#4d5a66}
+.bhead .l b{color:#0b0e11}
+.bhead .r{font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#7b8792}
+/* B board content */
+.spot{display:flex;align-items:center;gap:34px;margin-top:10px;position:relative;z-index:1;flex:1;min-height:0}
+.disc{position:relative;width:292px;height:292px;flex:none}
+.disc:before{content:"";position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(from 210deg,#6fe4ff,#b39dff 22%,#ffc179 44%,#ff92b4 62%,#8ff0d8 80%,#6fe4ff);filter:blur(.3px);opacity:.95;transition:transform 1.2s cubic-bezier(.2,.75,.2,1)}
+.disc:after{content:"";position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 35%,rgba(255,255,255,.8) 48%,transparent 60% 100%);mix-blend-mode:screen;pointer-events:none}
+.disc .in{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:5px solid rgba(255,255,255,.94);box-shadow:0 18px 40px -20px rgba(20,40,60,.55),inset 0 0 0 1px rgba(11,14,17,.1);background:#fff;z-index:2}
+.disc img{width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.04);transition:opacity .35s}
+.spotCopy{flex:1;min-width:0}
+.spotCopy .tagline{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#ff4d1a}
+.spotCopy .big{font-size:clamp(86px,8vw,138px);font-weight:900;line-height:.86;letter-spacing:-.05em;margin-top:6px}
+.spotCopy h2{font-size:clamp(28px,2.4vw,38px);font-weight:900;letter-spacing:-.015em;margin-top:8px;line-height:1.15}
+.spotCopy p{font-size:14px;line-height:1.75;color:#4d5a66;margin-top:10px;max-width:24em}
+.spotCopy .meta{display:flex;gap:18px;margin-top:12px;font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#5f6c78}
+.spotCopy .meta b{color:#0b0e11}
+/* flow grid */
+.flowWrap{margin-top:0;padding-top:16px;border-top:1px solid rgba(11,14,17,.16);position:relative;z-index:1}
+.flowHead{display:flex;justify-content:space-between;font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#6a7682;margin-bottom:9px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.node{position:relative;height:64px;padding:8px 9px;border:1px solid rgba(11,14,17,.28);background:rgba(255,255,255,.55);transition:all .22s;border-radius:0;display:flex;flex-direction:column;justify-content:space-between}
+.node:hover{border-color:#0b0e11;background:#fff}
+.node .ni{font:700 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#6a7682}
+.node .nn{font-size:11.5px;font-weight:700;line-height:1.3;letter-spacing:0}
+.node:not(:nth-child(5n)):not(:nth-child(10)):after{content:"";position:absolute;right:-11px;top:50%;width:11px;height:1px;background:rgba(11,14,17,.35);z-index:2}
+.node:not(:nth-child(5n)):before{content:"";position:absolute;right:-13px;top:50%;width:4px;height:4px;border-top:1px solid rgba(11,14,17,.45);border-right:1px solid rgba(11,14,17,.45);transform:translateY(-50%) rotate(45deg);z-index:2}
+.node.core{border-width:1.5px;border-color:#0b0e11}
+.node.sel{background:#0b0e11;color:#fff;border-color:#0b0e11;box-shadow:0 10px 24px -12px rgba(11,14,17,.6)}
+.node.sel .ni{color:#ff7a4a}
+.node.sel:after{background:#ff4d1a !important;height:2px !important}
+.node.dim{opacity:.45}
+/* right column */
+.right{padding-left:26px;display:flex;flex-direction:column;min-height:0}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(11,14,17,.2);padding-bottom:10px}
+.rhead b{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#0b0e11}
+.rhead span{font:700 10px/1 ui-monospace,Menlo,monospace;color:#ff4d1a}
+.right .evp{font-size:12px;line-height:1.75;color:#56636f;margin-top:12px}
+.rec{margin-top:14px;background:#0b0e11;color:#fff;font-size:12.5px;font-weight:800;padding:12px 16px;display:inline-flex;align-items:center;gap:8px;transition:all .2s;align-self:flex-start}
+.rec:hover{background:#ff4d1a}
+.rec:active{transform:translateY(1px)}
+.ruleBox{margin-top:26px;border-top:1px solid rgba(11,14,17,.16);padding-top:12px}
+.ruleBox b{font:700 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#6a7682;display:block;margin-bottom:8px}
+.ruleBox p{font-size:11.5px;line-height:1.8;color:#5f6c78}
+.ruleBox p+p{margin-top:8px}
+.right .rfoot{margin-top:auto;font-size:11px;color:#6a7682;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(11,14,17,.16);padding-top:12px}
+.rfoot a{border-bottom:1px solid #0b0e11;font-weight:700;color:#0b0e11;padding-bottom:2px}
+.rfoot a:hover{color:#ff4d1a;border-color:#ff4d1a}
+/* C board */
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0;margin-top:14px;position:relative;z-index:1}
+.tcol{position:relative;text-align:left;padding:16px 15px;border:1px solid rgba(11,14,17,.18);background:rgba(255,255,255,.4);display:flex;flex-direction:column;transition:all .35s cubic-bezier(.2,.75,.2,1);min-height:0;overflow:hidden;border-radius:2px}
+.tcol:hover{border-color:#0b0e11;background:rgba(255,255,255,.72)}
+.tcol .tn{font:900 64px/.82 ui-monospace,Menlo,monospace;letter-spacing:-.06em;color:#0b0e11;transition:color .3s}
+.tcol .tdisc{width:146px;height:146px;border-radius:50%;margin:16px 0 14px;position:relative;flex:none}
+.tcol .tdisc:before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 40deg,#c8d4dc,#e8edf0,#c8d4dc);transition:background .4s}
+.tcol .tdisc .in{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 12px 26px -16px rgba(20,40,60,.45);z-index:2;background:#dfe5e9}
+.tcol .tdisc img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) contrast(1.04) brightness(1.02);transition:filter .4s}
+.tcol h3{font-size:21px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.tcol .tsub{font:700 8.5px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.13em;color:#6a7682;margin-top:6px}
+.tcol .trows{margin-top:14px;border-top:1px solid rgba(11,14,17,.18);display:flex;flex-direction:column}
+.tcol .trow{padding:8px 0;border-bottom:1px solid rgba(11,14,17,.1)}
+.tcol .trow b{display:block;font:700 8.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#7b8792}
+.tcol .trow span{display:block;font-size:11.5px;line-height:1.5;margin-top:3px;color:#24303a}
+.tcol .trow.open span{font-weight:800}
+.tcol .tfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;font:700 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#7b8792;border-top:1px solid rgba(11,14,17,.12)}
+.tcol .tfoot em{font-style:normal;font-size:12px}
+.tcol.on .tfoot{color:#ff7a4a;border-color:rgba(255,255,255,.15)}
+.tcol.on{background:#0b0e11;border-color:#0b0e11;box-shadow:0 30px 60px -26px rgba(10,15,22,.65);transform:translateY(-4px)}
+.tcol.on .tn{color:#fff}
+.tcol.on .tdisc:before{background:conic-gradient(from 210deg,#6fe4ff,#b39dff 22%,#ffc179 44%,#ff92b4 62%,#8ff0d8 80%,#6fe4ff)}
+.tcol.on .tdisc .in{border-color:rgba(255,255,255,.92)}
+.tcol.on .tdisc img{filter:saturate(.95) contrast(1.05)}
+.tcol.on h3{color:#fff}
+.tcol.on .tsub{color:#ff7a4a}
+.tcol.on .trows{border-color:rgba(255,255,255,.22)}
+.tcol.on .trow{border-color:rgba(255,255,255,.12)}
+.tcol.on .trow b{color:#8da3b8}
+.tcol.on .trow span{color:#e8eff5}
+.tcol.on .trow.open b{color:#ff7a4a}
+.tcol.on .trow.open span{color:#fff}
+.c-detail{margin-top:auto;border-top:1px solid rgba(11,14,17,.16);padding-top:12px}
+.c-detail .dh{display:flex;justify-content:space-between;font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.13em;color:#6a7682}
+.c-detail .dh b{color:#ff4d1a}
+.c-detail textarea{width:100%;height:64px;border:1px solid rgba(11,14,17,.25);background:rgba(255,255,255,.6);padding:8px 10px;font:inherit;font-size:12.5px;line-height:1.55;margin-top:9px;resize:none;outline:none;border-radius:2px}
+.c-detail textarea:focus{border-color:#0b0e11;background:#fff}
+.c-detail .dr{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.c-detail .dr small{font-size:10.5px;color:#6a7682}
+.c-detail .dr small b{color:#0b0e11;font:800 13px/1 ui-monospace,Menlo,monospace}
+.c-detail .save{background:#0b0e11;color:#fff;font-size:12px;font-weight:800;padding:9px 14px;transition:all .2s}
+.c-detail .save:hover{background:#ff4d1a}
+.ghostbtn{font-size:11.5px;font-weight:700;border-bottom:1px solid #0b0e11;padding-bottom:2px}
+.ghostbtn.on{color:#ff4d1a;border-color:#ff4d1a}
+.c-sideTitle{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#0b0e11;border-bottom:1px solid rgba(11,14,17,.2);padding-bottom:10px}
+.c-sideTitle span{color:#ff4d1a}
+.c-desc{font-size:12px;line-height:1.75;color:#56636f;margin-top:10px}
+.c-desc b{color:#0b0e11}
+.c-qlist{margin-top:14px;border-top:1px solid rgba(11,14,17,.14)}
+.c-qlist .qi{padding:9px 0;border-bottom:1px solid rgba(11,14,17,.1)}
+.c-qlist b{display:block;font:700 8.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#7b8792}
+.c-qlist span{display:block;font-size:12px;line-height:1.5;margin-top:3px;color:#24303a;font-weight:600}
+.c-qlist .qi.open b{color:#ff4d1a}
+.c-qlist .qi.open span{font-weight:800}
+.c-acts{display:flex;gap:14px;align-items:center;margin-top:12px}
+.c-part{margin-top:auto;border-top:1px solid rgba(11,14,17,.16);padding-top:12px}
+.c-part textarea{width:100%;height:62px;border:1px solid rgba(11,14,17,.25);background:rgba(255,255,255,.6);padding:8px 10px;font:inherit;font-size:12.5px;line-height:1.55;margin-top:9px;resize:none;outline:none;border-radius:2px}
+.c-part textarea:focus{border-color:#0b0e11;background:#fff}
+.c-part .prow{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.c-part small{font-size:10.5px;color:#6a7682}
+.c-part small b{color:#0b0e11;font:800 13px/1 ui-monospace,Menlo,monospace}
+.c-part .save{background:#0b0e11;color:#fff;font-size:12px;font-weight:800;padding:9px 14px;transition:all .2s}
+.c-part .save:hover{background:#ff4d1a}
+.c-comments{margin-top:8px;max-height:54px;overflow:auto;font-size:11px;line-height:1.6;color:#4d5a66}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet"></div>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var view=(new URLSearchParams(location.search).get('view')||'b').toLowerCase();
+  var B={scenes:[
+    {k:'未来教育',en:'FUTURE EDUCATION',img:'edu.webp',res:'林老师数学教室',nodes:['数学与管理信息系统','软件工程','长期教学实践','数学建模','程序开发','教学设计','AI 协同','动态数学教学','游戏化学习','学习反馈待验证']},
+    {k:'区域经济',en:'REGIONAL ECONOMY',img:'city.webp',res:'产业风洞模拟器',nodes:['数学统计','区域经济','驻镇实践','情景建模','系统开发','现实问题','AI 协同','区域模拟器','政策情景推演','实际采用待验证']},
+    {k:'数字创造',en:'INTERACTIVE WORLDS',img:'create.webp',res:'F1 夜间换胎交互影像',nodes:['数学与几何','软件工程','交互设计','空间计算','程序动画','场景设计','AI 协同','F1 交互','数学游戏','体验反馈待验证']}
+  ], scene:0, active:6, retreat:false};
+  var C={p:[
+    {t:'面向普通人',en:'ACCESS',img:'edu.webp',tag:'可参与性 · 待验证',act:'开放自定义画像和规则',dir:'可参与性',lim:'开发者视角的偏差',open:'普通用户是否愿意长期使用？'},
+    {t:'知识服务',en:'CLARITY',img:'hall.webp',tag:'讲清讲透 · 待验证',act:'数学图形、公式、动画联动',dir:'讲清讲透',lim:'复杂技术不等于学习效果',open:'学习效果是否真正改善？'},
+    {t:'真实价值',en:'REALITY',img:'industry.webp',tag:'真实使用 · 待验证',act:'将专业本领转化为可交互产品',dir:'真实使用',lim:'作品数量不等于价值',open:'是否有人持续使用和付费？'}
+  ], active:1, follow:false, comments:[]};
+  function descB(i){ if(i<3) return '长期积累，作为后续能力的来源。'; if(i<6) return '由积累形成的可调用能力，支撑跨场景调用。'; if(i===6) return '连接不同能力，支持跨场景组合。'; if(i<9) return '关联作品方向，可回到 01A 画像查看对应抵达。'; return '需要真实使用反馈，不能用内部估评分替代。'; }
+  function tags(i){ return i<3?'GROUND':i<6?'SKILLS':i===6?'HUB':i<9?'WORKS':'SIGNAL'; }
+  function topBar(){
+    return '<div class="top"><div class="brand"><b>凌哥工作台</b><small>01 / HOLO SPECIMEN</small></div><div class="mid">'+(view==='c'?'01C 抵达 · 原则样本':'01B 来路 · 路径样本')+'</div><nav class="nav"><a href="./01.html">01A 画像</a><a class="'+(view!=='c'?'on':'')+'" href="./01b.html">01B 来路</a><a class="'+(view==='c'?'on':'')+'" href="./01c.html">01C 抵达</a></nav></div>';
+  }
+  function renderB(){
+    var sc=B.scenes[B.scene];
+    var nodes=sc.nodes.map(function(n,i){return '<button class="node'+(i===6?' core':'')+(i===B.active?' sel':'')+(B.retreat&&i>=7?' dim':'')+'" data-i="'+i+'"><span class="ni">0'+(i+1)+' / '+tags(i)+'</span><span class="nn">'+n+'</span></button>'}).join('');
+    $('#sheet').innerHTML=topBar()+
+      '<div class="main">'+
+        '<aside class="left">'+
+          '<div class="bignum">01B</div>'+
+          '<h1>'+(B.retreat?'回撤，<br>重新审视下游。':'来路，<br>是一条被反复走的路。')+'</h1>'+
+          '<p class="lede">'+sc.en+' · '+sc.res+'。将长期积累按调用顺序排成 10 个节点，看它们怎样一步步抵达今天的作品。</p>'+
+          '<div class="scenes">'+B.scenes.map(function(x,i){return '<button data-s="'+i+'" class="'+(i===B.scene&&!B.retreat?'on':'')+'"><span>0'+(i+1)+'</span>'+x.k+'</button>'}).join('')+'<button id="retreat" class="'+(B.retreat?'on':'')+'"><span>↺</span>路径回撤示意</button></div>'+
+          '<div class="footnote"><b>读图规则</b><br>左三列是长期积累，中列是反复调用的组合枢纽，右两列是作品方向与待验证的外部反馈。回撤仅为演示，不代表能力下降。</div>'+
+        '</aside>'+
+        '<section class="board">'+
+          '<div class="bhead"><span class="l">SPECIMEN 0'+(B.scene+1)+' / <b>'+sc.en+'</b></span><span class="r">NODE 0'+(B.active+1)+' OF 10</span></div>'+
+          '<div class="spot">'+
+            '<div class="disc"><div class="in"><img src="../assets/profile/01a/'+sc.img+'" alt=""></div></div>'+
+            '<div class="spotCopy"><div class="tagline">'+(B.retreat&&B.active>=7?'RETREAT DEMO · 回撤示意':'ACTIVE NODE · 当前节点')+'</div><div class="big">0'+(B.active+1)+'</div><h2>'+sc.nodes[B.active]+'</h2><p>'+(B.retreat&&B.active>=7?'回撤演示：这条下游路径被重新审视，不代表能力下降。':descB(B.active))+'</p><div class="meta"><span>WORLD <b>'+sc.k+'</b></span><span>RESULT <b>'+sc.res+'</b></span></div></div>'+
+          '</div>'+
+          '<div class="flowWrap"><div class="flowHead"><span>PATH 01 → 10 · 点击任意节点</span><span>方向表示调用关系，不表示等级</span></div><div class="flow">'+nodes+'</div></div>'+
+        '</section>'+
+        '<aside class="right">'+
+          '<div class="rhead"><b>已确认的能力事件</b><span>0 EVENTS</span></div>'+
+          '<p class="evp">暂无本人确认事件。默认分与初始分一致，不伪造历史变化。记录只写入本机浏览器。</p>'+
+          '<button class="rec" id="rec">＋ 记录一个变化</button>'+
+          '<div class="ruleBox"><b>HOW TO READ A NODE</b><p>每个节点都可以停留查看。选中节点后，左侧大号数字、名称与说明会同步更新。</p><p>“回撤示意”会把右侧下游节点标记为待重新审视——这是路径操作，不是能力扣分。</p></div>'+
+          '<div class="rfoot"><span>10 NODES · ONE DIRECTION</span><a href="./01c.html">去 01C 抵达 →</a></div>'+
+        '</aside>'+
+      '</div>';
+    bindB();
+  }
+  function bindB(){
+    document.querySelectorAll('.node').forEach(function(n){ n.onclick=function(){ B.active=+n.dataset.i; renderB(); }; });
+    document.querySelectorAll('.scenes [data-s]').forEach(function(b){ b.onclick=function(){ B.scene=+b.dataset.s; B.active=6; B.retreat=false; renderB(); }; });
+    $('#retreat').onclick=function(){ B.retreat=!B.retreat; B.active=B.retreat?8:6; renderB(); };
+    $('#rec').onclick=function(){ alert('原型：记录一个变化'); };
+  }
+  function renderC(){
+    var p=C.p[C.active];
+    var cols=C.p.map(function(x,i){return '<button class="tcol'+(i===C.active?' on':'')+'" data-p="'+i+'"><span class="tn">0'+(i+1)+'</span><div class="tdisc"><div class="in"><img src="../assets/profile/01a/'+x.img+'" alt=""></div></div><h3>'+x.t+'</h3><span class="tsub">'+x.en+' / '+x.tag+'</span><div class="trows"><div class="trow"><b>实际行动</b><span>'+x.act+'</span></div><div class="trow"><b>坚持方向</b><span>'+x.dir+'</span></div><div class="trow"><b>可能的限制</b><span>'+x.lim+'</span></div><div class="trow open"><b>尚未解决</b><span>'+x.open+'</span></div></div><div class="tfoot"><span>SPECIMEN 0'+(i+1)+'</span><em>'+(i===C.active?'当前选择 ●':'查看样本 →')+'</em></div></button>'}).join('');
+    $('#sheet').innerHTML=topBar()+
+      '<div class="main">'+
+        '<aside class="left">'+
+          '<div class="bignum">01C</div>'+
+          '<h1>抵达，<br>是取舍的结果。</h1>'+
+          '<p class="lede">不是成绩单，也不打总分。三条反复做出的选择，各自带着代价与尚未解决的问题。</p>'+
+          '<div class="scenes">'+C.p.map(function(x,i){return '<button data-p="'+i+'" class="'+(i===C.active?'on':'')+'"><span>0'+(i+1)+'</span>'+x.t+'</button>'}).join('')+'</div>'+
+          '<div class="footnote"><b>读图规则</b><br>点击任意原则样本或在样本间切换。照片不是装饰，而是每条原则所指向的真实场景；仍未解决的问题以强调色标出。</div>'+
+        '</aside>'+
+        '<section class="board">'+
+          '<div class="bhead"><span class="l">PRINCIPLE SPECIMENS / <b>三条选择样本</b></span><span class="r">CHOOSE 01 — 03</span></div>'+
+          '<div class="triptych">'+cols+'</div>'+
+        '</section>'+
+        '<aside class="right">'+
+          '<div class="c-sideTitle">PRINCIPLE 0'+(C.active+1)+' / <span>'+p.en+'</span></div>'+
+          '<p class="c-desc"><b>'+p.t+'</b> — '+p.act+'。坚持'+p.dir+'，但必须同时承认：'+p.lim+'。</p>'+
+          '<div class="c-qlist">'+
+            '<div class="qi"><b>实际行动</b><span>'+p.act+'</span></div>'+
+            '<div class="qi"><b>坚持方向</b><span>'+p.dir+'</span></div>'+
+            '<div class="qi"><b>可能的限制</b><span>'+p.lim+'</span></div>'+
+            '<div class="qi open"><b>尚未解决</b><span>'+p.open+'</span></div>'+
+          '</div>'+
+          '<div class="c-acts"><button class="ghostbtn'+(C.follow?' on':'')+'" id="follow">'+(C.follow?'已在本机收藏 · 取消':'追踪这个问题')+'</button><button class="ghostbtn" id="focus">写一条想法 ↓</button></div>'+
+          '<div class="c-part"><div class="dh" style="display:flex;justify-content:space-between;font:700 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.13em;color:#6a7682;margin-top:18px"><span>参与这个世界 / PARTICIPATE</span><b style="color:#ff4d1a">'+C.comments.length+' 条想法</b></div><textarea id="ta" placeholder="写下一个想法，或者挑战上面的判断…"></textarea><div class="prow"><small>仅保存在本机浏览器</small><button class="save" id="save">保存想法</button></div><div class="c-comments">'+C.comments.map(function(x){return '<div>· '+x+'</div>'}).join('')+'</div></div>'+
+        '</aside>'+
+      '</div>';
+    bindC();
+  }
+  function bindC(){
+    document.querySelectorAll('[data-p]').forEach(function(b){ b.onclick=function(){ C.active=+b.dataset.p; renderC(); }; });
+    $('#follow').onclick=function(){ C.follow=!C.follow; renderC(); };
+    $('#focus').onclick=function(){ $('#ta').focus(); };
+    $('#save').onclick=function(){ var v=$('#ta').value.trim(); if(!v){$('#ta').focus();return;} C.comments.unshift(v); renderC(); };
+  }
+  if(view==='c') renderC(); else renderB();
+})();
+</script>
+</body>
+</html>
