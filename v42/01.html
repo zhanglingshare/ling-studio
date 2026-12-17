@@ -554,7 +554,7 @@ button.q-item:hover,button.q-item:focus-visible{background:rgba(255,133,59,.14);
 </script>
 <script>
 /* Pages CDN 偶发 503：图片失败时自动重试 */
-(function(){document.querySelectorAll('img[data-retry]').forEach(function(img){img.addEventListener('error',function(){var a=Number(img.dataset.retry||0);if(a>=5)return;img.dataset.retry=String(a+1);window.setTimeout(function(){var u=new URL(img.getAttribute('src'),window.location.href);u.searchParams.set('retry',String(a+1));img.src=u.toString()},450*(a+1))})})})();
+(function(){[].slice.call(document.querySelectorAll('img[data-retry]')).forEach(function(img){function fail(){var a=Number(img.dataset.retry||0);img.style.visibility='hidden';if(a>=12){img.dataset.failed='1';return}img.dataset.retry=String(a+1);window.setTimeout(function(){var u=new URL(img.getAttribute('src'),window.location.href);u.searchParams.set('retry',String(a+1));img.src=u.toString()},300+260*a)}img.addEventListener('load',function(){if(img.naturalWidth>0){img.style.visibility=''}else{fail()}});img.addEventListener('error',fail);if(img.complete&&img.naturalWidth===0){fail()}})})();
 </script>
 </body>
 </html>
