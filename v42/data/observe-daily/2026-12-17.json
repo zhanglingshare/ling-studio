@@ -233,7 +233,7 @@
           "7719966553597311674",
           "7719978738578800873"
         ],
-        "public_post_api_error": "公开作品列表接口仍不可用；本次仅核验用户分享的单条作品，不代表全量新作品扫描。"
+        "public_post_api_error": "旧公开作品列表 API 返回空响应；本轮改用已登录创作者中心 DOM 与公开分享页，不依赖该列表 API。"
       },
       "source_works": 34,
       "shared_links_checked": 1,
@@ -244,12 +244,13 @@
         "share": 0,
         "collect": 3,
         "duration_s": 390.816,
-        "create_time": 1797444801
+        "create_time": 1797444801,
+        "snapshot_at": "2026-12-17T09:31:45+08:00"
       },
       "asr": {
         "status": "metadata_only",
         "tool": "extract_video",
-        "detail": "返回标题、作者、简介与时长，未返回逐字稿"
+        "detail": "第一条由 extract_video 返回标题、作者、简介与时长；第二条由公开分享页元数据核验；均未取得逐字稿。"
       },
       "text_model": "local-editor-fallback",
       "text_usage": null,
