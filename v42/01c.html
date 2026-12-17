@@ -21,7 +21,7 @@ textarea{font-family:inherit}
 .top-link{font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#8fa6c0;border-bottom:1px solid transparent;padding-bottom:3px}
 .top-link:hover{color:#ff9d42;border-color:#ff9d42}
 html.embed .top{display:none}
-.sheet{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#050a12;background-image:linear-gradient(rgba(120,160,210,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,210,.035) 1px,transparent 1px);background-size:74px 74px}
+.sheet{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#050a12;background-image:linear-gradient(rgba(120,160,210,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,210,.035) 1px,transparent 1px);background-size:74px 74px;--w:#ff9d42}
 .frame{position:absolute;inset:14px;border:1px solid rgba(130,170,220,.16);pointer-events:none;z-index:30}
 .frame:before,.frame:after{content:"";position:absolute;width:9px;height:9px;border:1px solid rgba(180,210,245,.45)}
 .frame:before{left:-1px;top:-1px;border-right:0;border-bottom:0}
@@ -38,6 +38,18 @@ html.embed .top{display:none}
 .mode{display:flex;gap:14px}
 .mode button{border:0;background:none;font-size:12px;color:#6a809b;padding:0 0 4px;border-bottom:1px solid transparent;cursor:pointer;white-space:nowrap}
 .mode button.on{color:#ff9d42;border-color:#ff9d42;font-weight:700}
+
+/* live field + principle plate */
+.field{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen}
+.plate{position:relative;height:134px;flex:none;margin-bottom:12px;overflow:hidden;background:#08101c;border-bottom:1px solid rgba(140,175,220,.22)}
+.plate img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.05) brightness(.82);transform:scale(1.02);transition:opacity .28s ease,transform .5s cubic-bezier(.2,.75,.2,1)}
+.plate.swap img{opacity:.25;transform:scale(1.05)}
+.plate-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,10,18,.96) 2%,rgba(5,10,18,.34) 48%,rgba(5,10,18,.05) 100%),linear-gradient(90deg,rgba(5,10,18,.72),transparent 70%)}
+.plate-cap{position:absolute;left:14px;right:12px;bottom:10px;display:flex;flex-direction:column;gap:3px}
+.plate-cap span{font:700 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--w)}
+.plate-cap b{font-size:17px;font-weight:850;letter-spacing:-.01em;color:#f4f9ff}
+.plate-cap small{font-size:10.5px;color:#9db2ca;letter-spacing:.02em}
+.plate:after{content:"";position:absolute;left:0;top:0;width:32px;height:2px;background:var(--w)}
 
 /* stage */
 .stage-wrap{position:absolute;left:20px;top:104px;width:55%;bottom:76px;z-index:4;overflow:hidden}
@@ -121,19 +133,20 @@ html.embed .top{display:none}
 .stn .ring{fill:none;stroke:rgba(130,170,220,.35);stroke-width:1;stroke-dasharray:3 7}
 .stn:hover .disc{stroke:rgba(180,220,255,.9)}
 .stn:hover .ring{stroke:rgba(180,220,255,.7)}
-.stn .num{font:800 24px/1 ui-monospace,Menlo,monospace;fill:#dbe8f6;letter-spacing:-.02em}
-.stn .nm{font-size:15px;font-weight:750;fill:#e4eefb}
-.stn .tag{font:600 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;fill:#6f86a1}
+.stn .num{font:800 27px/1 ui-monospace,Menlo,monospace;fill:#dbe8f6;letter-spacing:-.02em}
+.stn .nm{font-size:17px;font-weight:800;fill:#e4eefb}
+.stn .tag{font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;fill:#7b93ae}
 .stn .st{font:600 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:#5c718c}
-.stn.sel .disc{fill:#1a140b;stroke:#ff9d42;stroke-width:2}
-.stn.sel .ring{stroke:rgba(255,157,66,.8)}
+.stn.sel .disc{fill:#101b28;stroke:var(--w,#ff9d42);stroke-width:2}
+.stn.sel .ring{stroke:var(--w,#ff9d42);stroke-width:1.3}
 .stn:active .disc{fill:#122033}
-.stn.sel .num{fill:#ffb367}
+.stn.sel .num{fill:var(--w,#ffb367)}
 .stn.sel .nm{fill:#fff}
-.stn.sel .tag{fill:#ffb367}
+.stn.sel .tag{fill:var(--w,#ffb367)}
 .stn.sel .st{fill:#c9d8ea}
 .corner{font:600 8px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;fill:#465c76}
 
+@media (max-height:800px){ .plate{height:104px} }
 @media (min-width:1600px){
   .top-sub h1{font-size:30px}
   .code{font-size:11px}
@@ -155,7 +168,7 @@ html.embed .top{display:none}
   .top-sub .sub{font-size:11px;line-height:1.55}
   .t-right{align-items:flex-start;width:100%;gap:10px}
   .t-right nav{gap:14px;font-size:10.5px}
-  .stage-wrap{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:12px 18px 0;height:400px}
+  .stage-wrap{position:relative;left:auto;top:auto;bottom:auto;width:auto;margin:12px 18px 0;height:330px}
   .ghost{top:45%}
   .stage-note{font-size:8.5px;flex-wrap:wrap}
   .rail{position:static;width:auto;margin:14px 18px 0;bottom:auto;overflow:visible}
@@ -201,6 +214,7 @@ html.embed .top{display:none}
 
   <div class="stage-wrap" id="stageWrap">
     <div class="ghost" id="ghost" aria-hidden="true"><span>PRINCIPLES</span></div>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
     <div class="sweep" id="sweep" aria-hidden="true"></div>
     <svg id="stage" viewBox="0 0 840 560" role="img" aria-label="选择测绘图：三条原则围绕反复做出的选择"></svg>
     <div class="stage-note">
@@ -210,6 +224,11 @@ html.embed .top{display:none}
   </div>
 
   <aside class="rail" aria-label="原则详情与参与">
+    <div class="plate" id="plate">
+      <img id="plateImg" src="./assets/profile/01a/edu.webp" alt="">
+      <div class="plate-shade" aria-hidden="true"></div>
+      <div class="plate-cap"><span id="plateK">PRINCIPLE PLATE · 01</span><b id="plateT">面向普通人</b><small id="plateS">开放自定义画像和规则</small></div>
+    </div>
     <div class="pr-h"><span>PRINCIPLE / <b id="prIdx">01</b> OF 03</span><span class="chip" id="prChip">可参与性 · 待验证</span></div>
     <div class="pr-body" id="prBody">
       <h2><small id="prEn">ACCESS / PRINCIPLE 01</small><span id="prT">面向普通人</span></h2>
@@ -254,10 +273,11 @@ html.embed .top{display:none}
 
   /* ---------- 原则（来自 V42 设计报告提炼，沿用 legacy 01C 语义） ---------- */
   var PR=[
-    {t:'面向普通人', en:'ACCESS', tag:'可参与性', act:'开放自定义画像和规则', dir:'可参与性', lim:'开发者视角的偏差', open:'普通用户是否愿意长期使用？'},
-    {t:'知识服务', en:'CLARITY', tag:'讲清讲透', act:'数学图形、公式、动画联动', dir:'讲清讲透', lim:'复杂技术不等于学习效果', open:'学习效果是否真正改善？'},
-    {t:'真实价值', en:'REALITY', tag:'真实使用', act:'将专业本领转化为可交互产品', dir:'真实使用', lim:'作品数量不等于价值', open:'是否有人持续使用和付费？'}
+    {t:'面向普通人', en:'ACCESS', tag:'可参与性', act:'开放自定义画像和规则', dir:'可参与性', lim:'开发者视角的偏差', open:'普通用户是否愿意长期使用？', img:'edu.webp', col:'#ffb454'},
+    {t:'知识服务', en:'CLARITY', tag:'讲清讲透', act:'数学图形、公式、动画联动', dir:'讲清讲透', lim:'复杂技术不等于学习效果', open:'学习效果是否真正改善？', img:'hall.webp', col:'#5fe7ff'},
+    {t:'真实价值', en:'REALITY', tag:'真实使用', act:'将专业本领转化为可交互产品', dir:'真实使用', lim:'作品数量不等于价值', open:'是否有人持续使用和付费？', img:'industry.webp', col:'#ff7a66'}
   ];
+  var PCOL=['#ffb454','#5fe7ff','#ff7a66'];
   var centers=[[420,96],[170,408],[670,408]];
   var active=0, sweepTimer=0;
 
@@ -306,11 +326,11 @@ html.embed .top{display:none}
       var x=centers[i][0], y=centers[i][1];
       var delay=reduced?0:(i*70);
       h+='<g class="stn" data-p="'+i+'" tabindex="0" role="button" aria-pressed="false" aria-label="原则 '+(i+1)+' '+p.t+'" style="animation-delay:'+delay+'ms">';
-      h+='<circle class="ring" cx="'+x+'" cy="'+y+'" r="57" fill="none" stroke="rgba(130,170,220,.35)" stroke-width="1" stroke-dasharray="3 7"/>';
-      h+='<circle class="disc" cx="'+x+'" cy="'+y+'" r="44"/>';
+      h+='<circle class="ring" cx="'+x+'" cy="'+y+'" r="62" fill="none" stroke="rgba(130,170,220,.35)" stroke-width="1" stroke-dasharray="3 7"/>';
+      h+='<circle class="disc" cx="'+x+'" cy="'+y+'" r="48"/>';
       h+='<text class="num" x="'+x+'" y="'+(y+8)+'" text-anchor="middle">0'+(i+1)+'</text>';
-      h+='<text class="nm" x="'+x+'" y="'+(y+78)+'" text-anchor="middle">'+p.t+'</text>';
-      h+='<text class="tag" x="'+x+'" y="'+(y+95)+'" text-anchor="middle">'+p.tag+' · 待验证</text>';
+      h+='<text class="nm" x="'+x+'" y="'+(y+83)+'" text-anchor="middle">'+p.t+'</text>';
+      h+='<text class="tag" x="'+x+'" y="'+(y+101)+'" text-anchor="middle">'+p.tag+' · 待验证</text>';
       h+='</g>';
     });
     for(var s2=0;s2<16;s2++){
@@ -336,7 +356,7 @@ html.embed .top{display:none}
     document.querySelectorAll('#stage .linkflow').forEach(function(p){
       var i=+p.dataset.p, on=(i===active);
       p.classList.toggle('on',on);
-      p.style.stroke=on?'#ff9d42':'rgba(120,170,225,.6)';
+      p.style.stroke=on?PCOL[active]:'rgba(120,170,225,.6)';
       p.style.opacity=on?'1':'.55';
     });
     document.querySelectorAll('#stage .travel').forEach(function(c){
@@ -349,11 +369,27 @@ html.embed .top{display:none}
     updateStation(true);
     drawInfo();
     sweep();
+    if(window.__cField) window.__cField.burst();
   }
 
   var ghostWord='';
+  function updatePlate(p){
+    var box=$('plate'), img=$('plateImg'); if(!box||!img) return;
+    $('plateK').textContent='PRINCIPLE PLATE · 0'+(active+1);
+    $('plateT').textContent=p.t;
+    $('plateS').textContent=p.act;
+    img.alt=p.t+' · '+p.en;
+    box.classList.add('swap');
+    var src='./assets/profile/01a/'+p.img, done=false;
+    function reveal(){ if(done) return; done=true; requestAnimationFrame(function(){ box.classList.remove('swap'); }); }
+    img.onload=reveal;
+    img.onerror=function(){ setTimeout(function(){ if(!done) img.src=src; },260); };
+    img.src=src; setTimeout(reveal,420);
+  }
   function drawInfo(){
     var p=PR[active];
+    var sheet=$('sheet'); if(sheet) sheet.style.setProperty('--w',p.col);
+    updatePlate(p);
     $('prIdx').textContent='0'+(active+1);
     $('prChip').textContent=p.tag+' · 待验证';
     $('prEn').textContent=p.en+' / PRINCIPLE 0'+(active+1);
@@ -368,6 +404,7 @@ html.embed .top{display:none}
     });
     var body=$('prBody'); if(body&&!reduced){ body.classList.remove('anim'); void body.offsetWidth; body.classList.add('anim'); }
     var g=$('ghost');
+    if(g){ g.style.webkitTextStrokeColor=p.col+'44'; }
     if(g && p.en!==ghostWord){ ghostWord=p.en; g.innerHTML='<span>'+p.en+'</span>'; g.classList.remove('in'); void g.offsetWidth; g.classList.add('in'); fitGhost(); }
     drawComments();
     renderFollow();
@@ -432,6 +469,68 @@ html.embed .top{display:none}
     try{ $('comment').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'}); }catch(e){}
     $('partMsg').textContent='写一句反驳或追问，再点「保存想法」。';
   });
+
+  /* ---------- choice field: three orbital tracks, active principle energized ---------- */
+  (function(){
+    var cv=$('field'); if(!cv) return;
+    var ctx=cv.getContext('2d'); if(!ctx) return;
+    var W=0,H=0,dpr=1,raf=0,start=performance.now(),burstAt=-1e9;
+    function rnd(seed){ var x=Math.sin(seed*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+    var RGB=['255,180,84','95,231,255','255,122,102'];
+    var ST=[[420,96],[170,408],[670,408]], CX=420, CY=296;
+    var dust=[]; for(var i=0;i<26;i++) dust.push({a:rnd(i+1)*6.2832,r:.2+rnd(i+31)*.8,sp:.008+rnd(i+51)*.014,sz:.7+rnd(i+71)*1.1});
+    function resize(){
+      var r=cv.getBoundingClientRect(); if(!r.width||!r.height) return;
+      W=r.width; H=r.height; dpr=Math.min(2,window.devicePixelRatio||1);
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function frame(now){
+      raf=0; if(!W||!H) resize(); if(!W||!H){ if(!reduced) raf=requestAnimationFrame(frame); return; }
+      var t=(now-start)/1000, scale=Math.min(W/840,H/560), ox=(W-840*scale)/2, oy=(H-560*scale)/2;
+      var mx=ox+CX*scale, my=oy+CY*scale;
+      ctx.clearRect(0,0,W,H); ctx.globalCompositeOperation='lighter';
+      /* three orbit ellipses through each principle station, centered on the core */
+      for(var i=0;i<3;i++){
+        var sx=ox+ST[i][0]*scale, sy=oy+ST[i][1]*scale;
+        var dx=sx-mx, dy=sy-my, dist=Math.sqrt(dx*dx+dy*dy), ang=Math.atan2(dy,dx);
+        var act=(i===active), col=RGB[i], a=act?.42:.12;
+        ctx.save(); ctx.translate(mx,my); ctx.rotate(ang);
+        ctx.strokeStyle='rgba('+col+','+a+')'; ctx.lineWidth=act?1.3:1;
+        ctx.beginPath(); ctx.ellipse(0,0,dist,dist*.38,0,0,6.2832); ctx.stroke();
+        /* travelling signal on the ellipse: active = bright comet, inactive = one dim dot */
+        var ph=(t*(act?.34:.07)+i*.33)%6.2832;
+        var ex=Math.cos(ph)*dist, ey=Math.sin(ph)*dist*.38;
+        ctx.fillStyle='rgba('+col+','+(act?.95:.35)+')';
+        ctx.beginPath(); ctx.arc(ex,ey,act?2.6:1.4,0,6.2832); ctx.fill();
+        if(act){
+          var g=ctx.createRadialGradient(ex,ey,0,ex,ey,16);
+          g.addColorStop(0,'rgba('+col+',.55)'); g.addColorStop(1,'rgba('+col+',0)');
+          ctx.fillStyle=g; ctx.beginPath(); ctx.arc(ex,ey,16,0,6.2832); ctx.fill();
+        }
+        ctx.restore();
+      }
+      /* inward drifting survey dust */
+      dust.forEach(function(d){
+        var rr=((d.r - t*d.sp)%1+1)%1, rad=(70+rr*250)*scale, a=ang2(d.a);
+        ctx.fillStyle='rgba(150,200,245,'+(0.10+0.16*(1-rr))+')';
+        ctx.beginPath(); ctx.arc(mx+Math.cos(d.a)*rad, my+Math.sin(d.a)*rad*.78, d.sz, 0, 6.2832); ctx.fill();
+      });
+      /* active principle burst when switched */
+      var bk=(now-burstAt)/720;
+      if(bk>=0&&bk<1){
+        var sx2=ox+ST[active][0]*scale, sy2=oy+ST[active][1]*scale;
+        ctx.strokeStyle='rgba('+RGB[active]+','+(0.6*(1-bk))+')'; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.arc(sx2,sy2,(64+bk*90)*scale,0,6.2832); ctx.stroke();
+      }
+      ctx.globalCompositeOperation='source-over';
+      if(!reduced) raf=requestAnimationFrame(frame);
+    }
+    function ang2(v){ return v; }
+    window.__cField={burst:function(){ burstAt=performance.now(); if(!raf&&!reduced) raf=requestAnimationFrame(frame); }, kick:function(){ if(!raf&&!reduced) raf=requestAnimationFrame(frame); }};
+    if(window.ResizeObserver){ try{ new ResizeObserver(function(){ resize(); if(reduced) frame(performance.now()); }).observe(cv); }catch(e){} }
+    window.addEventListener('resize',function(){ resize(); if(reduced) frame(performance.now()); });
+    resize(); if(reduced) frame(performance.now()); else raf=requestAnimationFrame(frame);
+  })();
 
   /* ---------- events & boot ---------- */
   document.querySelectorAll('.mode button').forEach(function(b){
