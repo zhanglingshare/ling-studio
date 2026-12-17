@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方向A · 特稿 — 01 个人能力画像</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:#0a0b0d;color:#f1f2f4;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+.page{position:relative;width:100%;height:100vh;min-height:660px;padding:0 40px 14px;display:flex;flex-direction:column;overflow:hidden;background:#0a0b0d}
+.wm{position:absolute;right:-34px;bottom:-190px;font-weight:900;font-size:540px;line-height:1;letter-spacing:-.07em;color:#0f1114;pointer-events:none;user-select:none}
+.mast{position:relative;z-index:5;flex:none;height:52px;display:flex;align-items:center;border-bottom:1px solid #22252b;gap:22px}
+.mast .id{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ff5a1f;white-space:nowrap}
+.mast .sub{font-size:12px;color:#8a8e97;white-space:nowrap}
+.mast nav{margin-left:auto;display:flex;gap:22px;font-size:12.5px}
+.mast nav a{color:#787c86;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.mast nav a.on{color:#f2f3f5;border-color:#f2f3f5}
+.mode{display:flex;gap:14px;padding-left:22px;border-left:1px solid #22252b}
+.mode button{border:0;background:none;color:#777b85;font-size:12.5px;cursor:pointer;padding:0;white-space:nowrap}
+.mode button.on{color:#ff5a1f;font-weight:700}
+.spread{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:45% 55%}
+.left{position:relative;min-width:0}
+.display{position:absolute;left:0;top:30px;z-index:3;font-size:clamp(36px,3.55vw,50px);line-height:1.1;font-weight:900;letter-spacing:-.045em;color:#f4f5f7}
+.display .o{color:#ff5a1f}
+.display small{display:block;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;color:#8a8e97;margin-bottom:20px}
+.portrait{position:absolute;right:1%;bottom:0;height:72%;width:auto;max-width:100%;object-fit:contain;filter:saturate(.8) contrast(1.06);-webkit-mask-image:linear-gradient(to bottom,#000 76%,rgba(0,0,0,.55) 91%,transparent 100%);mask-image:linear-gradient(to bottom,#000 76%,rgba(0,0,0,.55) 91%,transparent 100%)}
+.credit{position:absolute;left:2px;top:172px;font:600 10px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#676b74;white-space:nowrap;z-index:4}
+.right{display:flex;flex-direction:column;min-width:0;padding:26px 0 0 40px;border-left:1px solid #22252b}
+.kicker{font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;color:#ff5a1f;margin-bottom:14px;white-space:nowrap}
+.right h2{font-size:clamp(21px,1.85vw,27px);line-height:1.3;font-weight:850;letter-spacing:-.02em;margin-bottom:10px}
+.dek{font-size:12.5px;line-height:1.7;color:#8a8e97;max-width:480px;margin-bottom:14px}
+.ledger{list-style:none;border-top:1px solid #22252b}
+.row{display:grid;grid-template-columns:28px 78px 1fr 52px 30px;align-items:center;gap:10px;height:42px;border-bottom:1px solid #1b1e23;cursor:pointer;padding:0 2px}
+.row:hover{background:#0f1114}
+.row .idx{font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#5e626b}
+.row .nm{font-size:14.5px;font-weight:650;color:#c6c9d0;white-space:nowrap}
+.row .rule{position:relative;height:1px;background:#24272d}
+.row .rule i{position:absolute;left:0;top:0;height:1px;background:#747983;display:block;width:0}
+.row .val{font-size:24px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;color:#e6e7eb;letter-spacing:-.02em;line-height:1}
+.row .dlt{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8a8e97;text-align:right}
+.row.on .nm,.row.on .val{color:#fff}
+.row.on .idx{color:#ff5a1f}
+.row.on .rule i{height:2px;background:#ff5a1f;top:0}
+.row.on .rule{background:#2c3037}
+.row.on .dlt{color:#ff5a1f}
+.arrive{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:16px;padding:11px 0 10px;border-bottom:1px solid #22252b}
+.arrive .k{grid-column:1/-1;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;color:#8a8e97;margin-bottom:6px}
+.arrive .t{font-size:clamp(19px,1.65vw,24px);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.arrive .tag{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;color:#ff5a1f;border:1px solid #ff5a1f;padding:5px 8px;white-space:nowrap}
+.arrive .d{grid-column:1/-1;font-size:11.5px;line-height:1.55;color:#8a8e97;margin-top:4px}
+.worlds{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;border-bottom:1px solid #1b1e23}
+.wbtn{display:flex;align-items:center;gap:8px;border:0;background:none;padding:6px 8px 9px 0;cursor:pointer;text-align:left;border-bottom:2px solid transparent;margin-bottom:-1px;min-width:0}
+.wbtn img{width:34px;height:34px;object-fit:cover;flex:none;filter:grayscale(.65) brightness(.82)}
+.wbtn .wn{display:block;font-size:12px;font-weight:750;white-space:nowrap;color:#bfc2ca}
+.wbtn .ww{display:block;font:500 9.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#6f737c;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}
+.wbtn.on{border-color:#ff5a1f}
+.wbtn.on img{filter:none}
+.wbtn.on .wn{color:#fff}
+.wbtn.on .ww{color:#ff5a1f}
+.foot{flex:none;display:flex;justify-content:space-between;align-items:center;padding-top:8px;font:500 9.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;color:#5b5f68;white-space:nowrap}
+@media (max-width:880px){
+  body{overflow:auto}
+  .page{height:auto;min-height:100vh;padding:0 18px 18px;overflow:visible}
+  .mast{height:46px;gap:10px;flex-wrap:wrap}
+  .mast .sub{display:none}
+  .mast nav{display:none}
+  .mode{margin-left:auto;border:0;padding-left:0}
+  .spread{display:block}
+  .left{height:400px}
+  .display{top:22px;font-size:34px}
+  .portrait{height:74%;right:0}
+  .credit{top:auto;bottom:8px;left:0;font-size:9px}
+  .right{padding:20px 0 0;border-left:0;border-top:1px solid #22252b;margin-top:10px}
+  .row{grid-template-columns:24px 66px 1fr 44px 26px;height:44px}
+  .worlds{grid-template-columns:1fr 1fr}
+  .foot{display:none}
+  .wm{display:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="wm">01</div>
+  <header class="mast">
+    <span class="id">LING / 01A</span><span class="sub">个人能力画像 · 特稿版</span>
+    <nav>
+      <a class="on" href="#">01A 我是谁</a><a href="#">01B 如何走到今天</a><a href="#">01C 还能抵达哪里</a>
+    </nav>
+    <div class="mode"><button class="on" data-mode="cur">当前预设</button><button data-mode="his">历史轮廓</button></div>
+  </header>
+  <main class="spread">
+    <section class="left">
+      <h1 class="display"><small>01 / 个人能力特稿</small>把能力<br>做成<span class="o">抵达</span>。</h1>
+      <img class="portrait" src="../assets/profile/01a/ling.webp" alt="凌哥">
+      <div class="credit">OVR <span id="ovr">88</span> · 综合预设 · 非独立测评</div>
+    </section>
+    <section class="right">
+      <div class="kicker">六维能力 × 四个世界 × 一条抵达路径</div>
+      <h2>分数不是勋章，是每一次交付留下的刻度。</h2>
+      <p class="dek">六维能力按后台预设呈现，每一条能力都要在一件已确认的作品上着陆。点击任一维度，查看它最终抵达哪里。</p>
+      <ol class="ledger" id="ledger"></ol>
+      <div class="arrive">
+        <div class="k">组合抵达 / 已确认</div>
+        <div class="t" id="arriveT">宇泰工业数据中心</div>
+        <span class="tag">已确认</span>
+        <div class="d" id="arriveD">能上线、能维护、能持续迭代，才算真正交付。</div>
+      </div>
+      <div class="worlds" id="worlds"></div>
+    </section>
+  </main>
+  <footer class="foot"><span>01 个人能力画像 / 特稿版</span><span>后台预设 × 已确认事件 · AI 不自动改分</span></footer>
+</div>
+<script>
+(function(){
+  var DIMS=[
+    {n:'洞察力',v:88,h:82,world:0,work:'博罗产业风洞',result:'区域产业风洞模拟器',sub:'从县域数据里识别关键变量，转成可推演的情景'},
+    {n:'建模力',v:92,h:85,world:0,work:'博罗产业风洞',result:'区域产业风洞模拟器',sub:'能力被调用、组合并形成可交付系统的路径证据'},
+    {n:'创造力',v:90,h:84,world:3,work:'F1 夜间换胎',result:'F1 夜间换胎交互影像',sub:'实时渲染与影像叙事，把技术做成看得见的画面'},
+    {n:'交付力',v:85,h:80,world:2,work:'宇泰工业数据中心',result:'宇泰工业数据中心',sub:'能上线、能维护、能持续迭代，才算真正交付'},
+    {n:'学习力',v:87,h:83,world:1,work:'林老师数学教室',result:'林老师数学教室',sub:'把抽象概念做成能玩、能迁移的数学世界'},
+    {n:'整合力',v:84,h:79,world:2,work:'凌哥工作台',result:'凌哥工作台',sub:'把七个页面、多套数据与 AI 串成同一个系统'}
+  ];
+  var WORLDS=[
+    {k:'区域经济',w:'博罗产业风洞',img:'city.webp'},
+    {k:'未来教育',w:'林老师数学教室',img:'edu.webp'},
+    {k:'企业智能',w:'宇泰工业数据中心',img:'industry.webp'},
+    {k:'数字创造',w:'F1 夜间换胎',img:'create.webp'}
+  ];
+  var WD=[1,4,3,2];
+  var sel=3, mode='cur';
+  function V(d){return mode==='cur'?d.v:d.h}
+  function render(){
+    var ledger=document.getElementById('ledger');
+    ledger.innerHTML=DIMS.map(function(d,i){
+      var on=i===sel, v=V(d);
+      return '<li class="row'+(on?' on':'')+'" data-i="'+i+'"><span class="idx">0'+(i+1)+'</span><span class="nm">'+d.n+'</span><span class="rule"><i style="width:'+v+'%"></i></span><span class="val">'+v+'</span><span class="dlt">'+(mode==='cur'?'+'+String(d.v-d.h):'历史')+'</span></li>';
+    }).join('');
+    ledger.querySelectorAll('.row').forEach(function(r){r.addEventListener('click',function(){sel=+r.dataset.i;render()})});
+    var d=DIMS[sel];
+    document.getElementById('arriveT').textContent=d.result;
+    document.getElementById('arriveD').textContent=d.sub;
+    var ov=Math.round(DIMS.reduce(function(s,x){return s+V(x)},0)/6);
+    document.getElementById('ovr').textContent=ov;
+    var worlds=document.getElementById('worlds');
+    worlds.innerHTML=WORLDS.map(function(w,i){
+      return '<button class="wbtn'+(d.world===i?' on':'')+'" data-w="'+i+'"><img src="../assets/profile/01a/'+w.img+'" alt=""><span><span class="wn">'+w.k+'</span><span class="ww">'+w.w+'</span></span></button>';
+    }).join('');
+    worlds.querySelectorAll('.wbtn').forEach(function(b){b.addEventListener('click',function(){sel=WD[+b.dataset.w];render()})});
+    document.querySelectorAll('.mode button').forEach(function(b){b.classList.toggle('on',b.dataset.mode===mode)});
+  }
+  document.querySelectorAll('.mode button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.mode;render()})});
+  render();
+})();
+</script>
+</body>
+</html>
