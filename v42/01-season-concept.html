@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 赛季能力卡 · 凌哥工作台概念预览</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+  <style>
+    :root{
+      --bg:#070913;
+      --bg2:#0d0a18;
+      --panel:rgba(22,16,36,.76);
+      --panel2:rgba(31,22,50,.92);
+      --line:rgba(226,196,139,.22);
+      --line-strong:rgba(243,210,143,.48);
+      --text:#f5efff;
+      --muted:#aa9dbd;
+      --muted2:#7f7294;
+      --gold:#f3d28f;
+      --gold-deep:#b98948;
+      --purple:#bd9cff;
+      --cyan:#79e7ff;
+      --green:#70efc4;
+      --pink:#ff9db7;
+      --shadow:0 24px 70px rgba(0,0,0,.42);
+      --clip:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:"Noto Sans SC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 12% -8%,rgba(126,83,196,.34),transparent 34rem),
+        radial-gradient(circle at 88% 4%,rgba(64,169,205,.16),transparent 32rem),
+        radial-gradient(circle at 50% 110%,rgba(185,137,72,.13),transparent 36rem),
+        linear-gradient(180deg,#080814 0%,#070913 48%,#050710 100%);
+      min-height:100vh;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.34;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+      background-size:56px 56px;
+      mask-image:linear-gradient(to bottom,#000,transparent 78%);
+    }
+    a,button{font:inherit;color:inherit}
+    button{cursor:pointer}
+    .page{width:min(1440px,calc(100% - 40px));margin:0 auto;padding:22px 0 42px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      padding:10px 0 18px;border-bottom:1px solid rgba(226,196,139,.14);margin-bottom:20px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{
+      width:34px;height:34px;transform:rotate(45deg);border:1px solid var(--line-strong);
+      background:linear-gradient(145deg,rgba(243,210,143,.22),rgba(126,83,196,.12));
+      box-shadow:0 0 24px rgba(243,210,143,.12);flex:none;
+    }
+    .brand-mark span{display:grid;place-items:center;width:100%;height:100%;transform:rotate(-45deg);color:var(--gold);font-weight:900}
+    .brand-copy strong{display:block;letter-spacing:.12em;font-size:13px}
+    .brand-copy small{display:block;color:var(--muted2);font-size:11px;letter-spacing:.08em;margin-top:2px}
+    .top-pills{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{
+      border:1px solid var(--line);background:rgba(24,17,39,.62);color:#d8c9ec;
+      padding:7px 11px;border-radius:999px;font-size:12px;white-space:nowrap;
+    }
+    .pill.gold{color:var(--gold);border-color:rgba(243,210,143,.38);background:rgba(122,88,39,.14)}
+    .hero-grid{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:18px;align-items:stretch}
+    .panel{
+      position:relative;border:1px solid var(--line);background:
+        linear-gradient(145deg,rgba(48,34,73,.54),rgba(15,11,27,.82) 46%,rgba(18,13,31,.9));
+      box-shadow:var(--shadow);clip-path:var(--clip);
+    }
+    .panel:before{
+      content:"";position:absolute;left:18px;right:18px;top:0;height:1px;
+      background:linear-gradient(90deg,transparent,var(--line-strong),transparent);pointer-events:none;
+    }
+    .panel-pad{padding:18px}
+    .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.22em;font-weight:700;text-transform:uppercase}
+    .section-title{margin:5px 0 4px;font-size:clamp(22px,2.2vw,34px);line-height:1.12;letter-spacing:-.03em;font-weight:900}
+    .section-sub{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    /* Player card */
+    .card-stage{padding:14px;display:flex;flex-direction:column;gap:12px}
+    .player-card{
+      position:relative;aspect-ratio:1330/1773;width:100%;overflow:hidden;isolation:isolate;
+      border:1px solid rgba(243,210,143,.34);background:#0b0815;
+      box-shadow:inset 0 0 42px rgba(0,0,0,.35),0 24px 60px rgba(0,0,0,.48);
+    }
+    .player-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:0}
+    .player-card:after{
+      content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:linear-gradient(180deg,rgba(5,4,12,.12) 0%,transparent 38%,transparent 58%,rgba(5,4,12,.88) 100%);
+    }
+    .ovr{
+      position:absolute;z-index:2;left:10.2%;top:5.1%;width:17.5%;text-align:center;color:var(--gold);
+      text-shadow:0 3px 14px rgba(0,0,0,.72);
+    }
+    .ovr small{display:block;font-size:clamp(8px,.8vw,11px);letter-spacing:.18em;font-weight:900;color:#f8e7bd}
+    .ovr strong{display:block;font-size:clamp(30px,3.5vw,54px);line-height:.92;font-weight:950;letter-spacing:-.08em}
+    .season-stamp{
+      position:absolute;z-index:2;right:7%;top:7%;text-align:right;color:#e9d9ff;
+      font-size:clamp(9px,.9vw,12px);letter-spacing:.16em;text-shadow:0 2px 10px #000;
+    }
+    .season-stamp b{display:block;color:var(--gold);font-size:1.35em;letter-spacing:.08em}
+    .card-meta{position:absolute;z-index:2;left:8%;right:8%;bottom:6.2%;text-align:center}
+    .card-meta h2{margin:0;font-size:clamp(25px,2.6vw,40px);line-height:1;letter-spacing:.08em;color:#fff1c9;text-shadow:0 4px 18px #000}
+    .card-meta .role{margin:7px 0 9px;color:#e4d4f7;font-size:clamp(11px,1.05vw,14px);font-weight:700}
+    .card-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+    .card-tags span{
+      border:1px solid rgba(243,210,143,.34);background:rgba(20,12,34,.62);color:#f4e4bd;
+      padding:4px 8px;font-size:10px;letter-spacing:.04em;
+    }
+    .card-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .card-stats div{border:1px solid rgba(243,210,143,.18);background:rgba(243,210,143,.06);padding:9px 10px}
+    .card-stats b{display:block;color:var(--gold);font-size:15px;line-height:1.2}
+    .card-stats span{display:block;color:var(--muted);font-size:10px;margin-top:3px;line-height:1.45}
+    .card-note{color:var(--muted);font-size:11px;line-height:1.6;margin:0;text-align:center}
+    /* Dashboard */
+    .dashboard{display:flex;flex-direction:column;min-width:0}
+    .dash-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+    .rating-line{display:flex;align-items:flex-end;gap:14px}
+    .big-ovr{font-size:clamp(58px,7vw,96px);line-height:.82;font-weight:950;letter-spacing:-.08em;color:var(--gold);text-shadow:0 10px 36px rgba(243,210,143,.16)}
+    .rating-meta{padding-bottom:4px}
+    .rating-meta strong{display:block;font-size:15px;color:#fff0c8}
+    .rating-meta span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+    .editor-badge{
+      border:1px solid rgba(121,231,255,.28);background:rgba(38,126,151,.1);color:#b9f3ff;
+      padding:8px 11px;font-size:11px;line-height:1.5;max-width:330px;
+    }
+    .dash-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(280px,.78fr);gap:14px}
+    .subpanel{border:1px solid rgba(189,156,255,.16);background:rgba(10,8,20,.52);padding:14px;min-width:0}
+    .subpanel h3{margin:0 0 11px;font-size:13px;letter-spacing:.12em;color:#e7d8ff}
+    .attr-list{display:grid;gap:7px}
+    .attr{
+      width:100%;display:grid;grid-template-columns:minmax(86px,1.05fr) minmax(90px,2fr) 38px 22px;align-items:center;gap:9px;
+      border:1px solid transparent;background:transparent;padding:7px 8px;text-align:left;color:var(--text);
+    }
+    .attr:hover,.attr.active{border-color:rgba(243,210,143,.3);background:linear-gradient(90deg,rgba(243,210,143,.1),rgba(189,156,255,.055))}
+    .attr-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bar{height:7px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+    .bar i{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold) 58%,#fff0bd);box-shadow:0 0 12px rgba(243,210,143,.22);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+    .attr-num{font-size:13px;font-weight:900;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+    .trend{font-size:11px;color:var(--muted2);text-align:center}
+    .trend.up{color:var(--green)} .trend.down{color:var(--pink)}
+    @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(var(--w))}}
+    .detail-kicker{color:var(--cyan);font-size:10px;letter-spacing:.18em;font-weight:800}
+    .detail-title{font-size:22px;font-weight:900;margin:5px 0 8px;letter-spacing:-.02em}
+    .detail-copy{color:#c9bdd9;font-size:13px;line-height:1.75;margin:0 0 12px}
+    .detail-block{border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-top:10px}
+    .detail-block label{display:block;color:var(--muted2);font-size:10px;letter-spacing:.14em;margin-bottom:6px}
+    .chip-row{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{border:1px solid rgba(189,156,255,.25);background:rgba(189,156,255,.09);color:#e2d3ff;padding:4px 8px;font-size:11px}
+    .chip.gold{border-color:rgba(243,210,143,.3);background:rgba(243,210,143,.09);color:var(--gold)}
+    button.chip{cursor:pointer;font:inherit}
+    .chip.active{border-color:var(--gold);background:rgba(243,210,143,.16);color:var(--gold)}
+    .spark{width:100%;height:74px;display:block;margin:4px 0 8px}
+    .spark text{fill:var(--muted2);font-size:10px}
+    .spark-note{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+    /* Atlas */
+    .atlas-section{margin-top:18px;padding:16px}
+    .section-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:13px}
+    .atlas-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.62fr);gap:14px}
+    .atlas-stage{position:relative;overflow:hidden;border:1px solid rgba(121,231,255,.18);background:#080914;aspect-ratio:2047/1152}
+    .atlas-stage>img{width:100%;height:100%;object-fit:cover;display:block;opacity:.96}
+    .atlas-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,7,16,.32),transparent 34%,transparent 70%,rgba(5,7,16,.24))}
+    .hotspot{
+      position:absolute;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.55);
+      background:rgba(8,10,22,.58);box-shadow:0 0 0 5px rgba(255,255,255,.06),0 0 24px rgba(121,231,255,.22);
+      transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;
+    }
+    .hotspot:before{content:"";position:absolute;inset:-9px;border:1px solid currentColor;border-radius:50%;opacity:.35;animation:pulse 2.2s ease-out infinite}
+    .hotspot span{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+    .hotspot.active{border-color:var(--gold);box-shadow:0 0 0 6px rgba(243,210,143,.1),0 0 30px rgba(243,210,143,.42)}
+    .hotspot-label{
+      position:absolute;z-index:2;left:50%;top:calc(100% + 7px);transform:translateX(-50%);white-space:nowrap;
+      border:1px solid rgba(255,255,255,.16);background:rgba(7,8,18,.82);padding:4px 8px;font-size:10px;color:#eee4ff;
+      pointer-events:none;backdrop-filter:blur(8px);opacity:0;transition:opacity .18s ease;
+    }
+    .hotspot.active .hotspot-label,.hotspot:hover .hotspot-label,.hotspot:focus-visible .hotspot-label{opacity:1}
+    @keyframes pulse{from{transform:scale(.72);opacity:.55}to{transform:scale(1.35);opacity:0}}
+    .world-info{border:1px solid rgba(189,156,255,.17);background:linear-gradient(160deg,rgba(35,24,56,.72),rgba(10,8,20,.66));padding:16px;display:flex;flex-direction:column;min-width:0}
+    .world-en{font-size:10px;letter-spacing:.2em;font-weight:900;color:var(--wc,var(--cyan))}
+    .world-info h3{margin:6px 0 8px;font-size:24px;letter-spacing:-.02em}
+    .world-info p{color:#c8bbd8;font-size:13px;line-height:1.75;margin:0 0 13px}
+    .link-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:13px}
+    .link-row a,.link-row button{
+      border:1px solid color-mix(in srgb,var(--wc,var(--cyan)) 38%,transparent);
+      background:color-mix(in srgb,var(--wc,var(--cyan)) 10%,transparent);
+      color:#f2eaff;text-decoration:none;padding:7px 10px;font-size:12px;
+    }
+    .link-row a:hover{border-color:var(--wc,var(--cyan));background:color-mix(in srgb,var(--wc,var(--cyan)) 18%,transparent)}
+    .link-row .disabled{opacity:.58;cursor:not-allowed}
+    .attr-link{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+    .attr-link button{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);padding:4px 8px;font-size:11px;color:#d9cdec}
+    .attr-link button.active{border-color:var(--gold);color:var(--gold);background:rgba(243,210,143,.1)}
+    /* Bottom contract */
+    .bottom-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:18px}
+    .contract{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+    .contract div{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);padding:10px;min-width:0}
+    .contract b{display:block;color:var(--gold);font-size:12px;margin-bottom:4px}
+    .contract span{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+    .next-list{display:grid;gap:9px;margin-top:11px}
+    .next-item{border-left:2px solid var(--purple);padding:9px 11px;background:rgba(189,156,255,.07)}
+    .next-item.gold{border-color:var(--gold);background:rgba(243,210,143,.07)}
+    .next-item b{display:block;font-size:13px;margin-bottom:3px}
+    .next-item span{color:var(--muted);font-size:11px;line-height:1.55}
+    .foot{margin-top:18px;color:var(--muted2);font-size:11px;line-height:1.7;text-align:center}
+    @media(max-width:1080px){
+      .hero-grid{grid-template-columns:330px minmax(0,1fr)}
+      .dash-grid,.atlas-grid,.bottom-grid{grid-template-columns:1fr}
+      .card-stage{max-width:430px;margin:0 auto;width:100%}
+      .contract{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:720px){
+      .page{width:min(100% - 22px,1440px);padding-top:12px}
+      .hero-grid{grid-template-columns:1fr}
+      .card-stage{max-width:360px}
+      .dash-head{align-items:flex-start}
+      .attr{grid-template-columns:minmax(72px,1fr) minmax(70px,1.4fr) 34px 18px;gap:6px;padding:7px 4px}
+      .hotspot-label{display:none}
+      .contract{grid-template-columns:1fr}
+      .section-title{font-size:23px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>L</span></div>
+        <div class="brand-copy">
+          <strong>LING STUDIO · PROFILE SEASON CARD</strong>
+          <small>01A 人物与能力 / FIFA 式赛季卡美术方向</small>
+        </div>
+      </div>
+      <div class="top-pills">
+        <span class="pill gold">高保真概念预览</span>
+        <span class="pill">未覆盖正式 01.html</span>
+        <span class="pill">数值由代码绘制</span>
+      </div>
+    </header>
+
+    <section class="hero-grid" aria-label="人物赛季卡与能力数值">
+      <article class="panel card-stage">
+        <div class="player-card">
+          <img src="assets/profile/ling-season-card.webp" alt="凌哥赛季人物卡美术底图">
+          <div class="ovr">
+            <small>OVR</small>
+            <strong id="cardOvr">89</strong>
+          </div>
+          <div class="season-stamp">
+            <span>SEASON</span>
+            <b>S01</b>
+          </div>
+          <div class="card-meta">
+            <h2>张凌 · 凌哥</h2>
+            <div class="role">跨域创造者 / 复杂系统可视化</div>
+            <div class="card-tags">
+              <span>系统建模</span><span>AI 协同</span><span>知识可视化</span><span>跨域组合</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-stats">
+          <div><b>8 / 8</b><span>核心属性已建卡</span></div>
+          <div><b>S01</b><span>赛季基线 · 趋势待快照</span></div>
+        </div>
+        <p class="card-note">人物与卡框为 AI 概念美术；OVR、标签、属性和趋势均为可编辑数据层，不使用图片内文字。</p>
+      </article>
+
+      <section class="panel dashboard panel-pad">
+        <div class="dash-head">
+          <div>
+            <div class="eyebrow">Season Ratings</div>
+            <h1 class="section-title">当前赛季能力卡</h1>
+            <p class="section-sub">保留高数值球员卡语言，但每项分数都能追溯到后台预设、赛季快照和确认事件。</p>
+          </div>
+          <div class="editor-badge">
+            后台编辑器拥有当前分、权重、趋势、依据与可见性；AI 只提候选，不自动改分。
+          </div>
+        </div>
+
+        <div class="rating-line" style="margin-bottom:14px">
+          <div class="big-ovr" id="heroOvr">89</div>
+          <div class="rating-meta">
+            <strong>综合能力 · S01 建卡基线</strong>
+            <span id="ratingFormula">八项核心属性均值，仅作编辑器预设展示，不是独立测评。</span>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="subpanel">
+            <h3>核心属性 / CORE ATTRIBUTES</h3>
+            <div class="attr-list" id="attrList"></div>
+          </div>
+
+          <aside class="subpanel" aria-live="polite">
+            <div class="detail-kicker" id="detailKicker">ATTRIBUTE DETAIL</div>
+            <div class="detail-title" id="detailTitle">AI 协同 · 94</div>
+            <p class="detail-copy" id="detailCopy"></p>
+
+            <div class="detail-block">
+              <label>关联作品世界</label>
+              <div class="chip-row" id="detailWorlds"></div>
+            </div>
+
+            <div class="detail-block">
+              <label>赛季趋势</label>
+              <svg class="spark" viewBox="0 0 260 74" role="img" aria-label="赛季趋势占位图">
+                <line x1="18" y1="56" x2="244" y2="56" stroke="rgba(255,255,255,.1)"/>
+                <line x1="18" y1="34" x2="244" y2="34" stroke="rgba(255,255,255,.06)" stroke-dasharray="3 5"/>
+                <circle cx="34" cy="38" r="5" fill="#f3d28f"/>
+                <text x="48" y="42">S01 基线</text>
+              </svg>
+              <p class="spark-note">尚无历史赛季快照。后续由后台按赛季写入 OVR 与单项分数，或由已确认事件生成可追溯曲线。</p>
+            </div>
+
+            <div class="detail-block">
+              <label>评分依据</label>
+              <div class="chip-row">
+                <span class="chip gold" id="detailEvidence">编辑器预设 / 代表作品待绑定</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel atlas-section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">World Atlas</div>
+          <h2 class="section-title" style="font-size:clamp(21px,2vw,28px)">四个作品世界</h2>
+          <p class="section-sub">点击场景热点或能力项，观察同一能力在不同世界中的调用关系。</p>
+        </div>
+        <span class="pill">统一透视 · 统一光源 · 独立生命</span>
+      </div>
+
+      <div class="atlas-grid">
+        <div class="atlas-stage" id="atlasStage">
+          <img src="assets/profile/ling-world-hero.webp" alt="区域经济、未来教育、企业AI与交互创造四个概念世界">
+        </div>
+
+        <aside class="world-info" id="worldInfo" style="--wc:var(--cyan)">
+          <div class="world-en" id="worldEn">REGIONAL ECONOMY</div>
+          <h3 id="worldName">区域经济世界</h3>
+          <p id="worldDesc"></p>
+          <div class="detail-block" style="border-top:0;padding-top:0;margin-top:0">
+            <label>调用能力</label>
+            <div class="attr-link" id="worldAttrs"></div>
+          </div>
+          <div class="link-row" id="worldLinks"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel panel-pad">
+        <div class="eyebrow">Editor Contract</div>
+        <h2 class="section-title" style="font-size:22px">后台编辑器字段</h2>
+        <p class="section-sub">趋势不是每天改分，而是赛季快照、规则事件和人工确认共同形成的版本记录。</p>
+        <div class="contract">
+          <div><b>当前分</b><span>0–99，核心/技能/隐藏属性分层。</span></div>
+          <div><b>赛季快照</b><span>S01、S02 等周期 OVR 与单项分数。</span></div>
+          <div><b>趋势</b><span>上升、下降、稳定、新激活或待记录。</span></div>
+          <div><b>依据</b><span>作品、事件、链接、备注与来源等级。</span></div>
+          <div><b>可见性</b><span>公开卡面、仅本机、仅后台三层分离。</span></div>
+        </div>
+      </article>
+
+      <article class="panel panel-pad">
+        <div class="eyebrow">Next Views</div>
+        <h2 class="section-title" style="font-size:22px">01B / 01C 延展</h2>
+        <div class="next-list">
+          <div class="next-item">
+            <b>01B 能力进化</b>
+            <span>用时间轴、桑基图或迁移网络表现“旧能力产生新连接”，不把关联画成已验证因果。</span>
+          </div>
+          <div class="next-item gold">
+            <b>01C 认知转折</b>
+            <span>以“旧判断—触发证据—新判断—行动—待验证结果”做决策展品，而非抽象价值观星球。</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      凌哥工作台 · 01 赛季能力卡高保真概念稿。美术资产由 Seedream 生成并与真实作品链接分层；分数和趋势以后台编辑器为准。
+    </footer>
+  </main>
+
+  <script>
+    const ATTRS = [
+      {name:'数学统计', value:88, desc:'把现实问题转成变量、关系、分布与可计算模型；在区域模拟和数学教学中作为共同底座。', worlds:['region','education','creation'], evidence:'区域模型 / 数学可视化'},
+      {name:'技术开发', value:91, desc:'从交互原型、数据页面到前端可视化，把模型和内容变成可操作产品。', worlds:['region','education','enterprise','creation'], evidence:'多个公开模拟器与工作台'},
+      {name:'科研建模', value:92, desc:'使用情景推演、统计建模、SNA/SEM 与蒙特卡洛等方法组织复杂系统分析。', worlds:['region','enterprise'], evidence:'模型方法与研究项目'},
+      {name:'教育传播', value:93, desc:'把抽象机制转成普通人能理解的图形、动画、叙事和互动任务。', worlds:['education','creation'], evidence:'数学教室与公开内容'},
+      {name:'项目建设', value:88, desc:'推进需求、资源、开发、交付与验收，把研究和演示落成实际项目。', worlds:['region','enterprise'], evidence:'区域项目与企业原型'},
+      {name:'资源整合', value:85, desc:'连接跨领域工具、数据、合作网络与 AI 能力，形成新的协作生产方式。', worlds:['region','enterprise','creation'], evidence:'跨领域协作记录'},
+      {name:'组织治理', value:84, desc:'理解基层执行、组织协同、公共事务与项目落地中的约束和责任。', worlds:['region'], evidence:'驻镇实践与项目记录'},
+      {name:'AI 协同', value:94, desc:'把 AI 用于研究、内容生产、视觉资产、代码开发和多智能体协作，同时保留人工裁决。', worlds:['region','education','enterprise','creation'], evidence:'方舟 / 多 AI 工作流'}
+    ];
+
+    const WORLDS = {
+      region:{
+        name:'区域经济世界', en:'REGIONAL ECONOMY', color:'#67dcff', x:83.5, y:23.5,
+        desc:'惠城、博罗、仲恺等区域产业情景：把规划目标、产业变量、空间关系和压力测试转成可交互沙盘。',
+        attrs:['数学统计','科研建模','技术开发','项目建设','组织治理','AI 协同'],
+        links:[
+          ['博罗模拟器','https://zhanglingshare.github.io/boluo-simulator/'],
+          ['惠城模拟器','https://zhanglingshare.github.io/huicheng-simulator/'],
+          ['仲恺模拟器','https://zhanglingshare.github.io/zhongkai-simulator/']
+        ]
+      },
+      education:{
+        name:'未来教育世界', en:'FUTURE EDUCATION', color:'#ffd080', x:53.5, y:25.5,
+        desc:'从动态数学讲解走向完整游戏化学习世界；当前重点是《零点电网》《折光要塞》和可验证的学习反馈。',
+        attrs:['数学统计','教育传播','技术开发','AI 协同'],
+        links:[['林老师数学教室','https://zhanglingshare.github.io/grade7-math-visualized/']]
+      },
+      enterprise:{
+        name:'企业 AI 世界', en:'INDUSTRIAL SYSTEMS', color:'#c3a0ff', x:57.5, y:68.5,
+        desc:'面向设备运行、数据看板、智能导航和受控人机协作；AI 提供观察、解释与建议，不替代正式控制和裁决。',
+        attrs:['技术开发','项目建设','资源整合','AI 协同'],
+        links:[], disabled:'企业演示入口待绑定'
+      },
+      creation:{
+        name:'交互创造世界', en:'INTERACTIVE WORLDS', color:'#70efc4', x:83.5, y:69.5,
+        desc:'F1、空间探索、游戏机制和实时可视化共同构成的交互试验场，强调可操作、可分享和可迭代。',
+        attrs:['技术开发','教育传播','数学统计','AI 协同'],
+        links:[
+          ['F1 作品','https://zhanglingshare.github.io/ling-studio/v42/f1/'],
+          ['探索空间','https://zhanglingshare.github.io/ling-studio/v42/realm03/']
+        ]
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    let selectedAttr = 7;
+    let selectedWorld = 'region';
+
+    function overall(){
+      return Math.round(ATTRS.reduce((sum,x)=>sum+x.value,0)/ATTRS.length);
+    }
+
+    function renderAttrs(){
+      $('attrList').innerHTML = ATTRS.map((a,i)=>`
+        <button class="attr ${i===selectedAttr?'active':''}" data-attr="${i}" aria-pressed="${i===selectedAttr}">
+          <span class="attr-name">${a.name}</span>
+          <span class="bar" aria-hidden="true"><i style="--w:${a.value/100}"></i></span>
+          <span class="attr-num">${a.value}</span>
+          <span class="trend" title="趋势待赛季快照">—</span>
+        </button>
+      `).join('');
+      document.querySelectorAll('[data-attr]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          selectedAttr = Number(btn.dataset.attr);
+          const worlds = ATTRS[selectedAttr].worlds;
+          if(!worlds.includes(selectedWorld)) selectedWorld = worlds[0];
+          renderAll();
+        });
+      });
+    }
+
+    function renderDetail(){
+      const a = ATTRS[selectedAttr];
+      $('detailKicker').textContent = 'ATTRIBUTE / ' + a.name.toUpperCase();
+      $('detailTitle').textContent = `${a.name} · ${a.value}`;
+      $('detailCopy').textContent = a.desc;
+      $('detailEvidence').textContent = a.evidence;
+      $('detailWorlds').innerHTML = a.worlds.map(id=>{
+        const w=WORLDS[id];
+        return `<button data-world="${id}" class="chip ${id===selectedWorld?'active':''}">${w.name.replace('世界','')}</button>`;
+      }).join('');
+      document.querySelectorAll('#detailWorlds [data-world]').forEach(btn=>{
+        btn.addEventListener('click',()=>selectWorld(btn.dataset.world));
+      });
+    }
+
+    function renderHotspots(){
+      const stage=$('atlasStage');
+      stage.querySelectorAll('.hotspot').forEach(n=>n.remove());
+      Object.entries(WORLDS).forEach(([id,w])=>{
+        const b=document.createElement('button');
+        b.className='hotspot'+(id===selectedWorld?' active':'');
+        b.dataset.world=id;
+        b.style.left=w.x+'%';
+        b.style.top=w.y+'%';
+        b.style.color=w.color;
+        b.setAttribute('aria-label',w.name);
+        b.innerHTML=`<span></span><span class="hotspot-label">${w.name}</span>`;
+        b.addEventListener('click',()=>selectWorld(id));
+        stage.appendChild(b);
+      });
+    }
+
+    function renderWorld(){
+      const id=selectedWorld,w=WORLDS[id];
+      const info=$('worldInfo');
+      info.style.setProperty('--wc',w.color);
+      $('worldEn').textContent=w.en;
+      $('worldName').textContent=w.name;
+      $('worldDesc').textContent=w.desc;
+      $('worldAttrs').innerHTML=w.attrs.map(name=>{
+        const idx=ATTRS.findIndex(a=>a.name===name);
+        return `<button data-attr-jump="${idx}" class="${idx===selectedAttr?'active':''}">${name}</button>`;
+      }).join('');
+      document.querySelectorAll('[data-attr-jump]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          selectedAttr=Number(btn.dataset.attrJump);
+          renderAll();
+        });
+      });
+      $('worldLinks').innerHTML = w.links.length
+        ? w.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('')
+        : `<button class="disabled" disabled>${w.disabled}</button>`;
+    }
+
+    function selectWorld(id){
+      selectedWorld=id;
+      const firstAttr=WORLDS[id].attrs[0];
+      const idx=ATTRS.findIndex(a=>a.name===firstAttr);
+      if(idx>=0 && !WORLDS[id].attrs.includes(ATTRS[selectedAttr].name)) selectedAttr=idx;
+      renderAll();
+    }
+
+    function renderAll(){
+      renderAttrs();
+      renderDetail();
+      renderHotspots();
+      renderWorld();
+    }
+
+    const ovr=overall();
+    $('cardOvr').textContent=ovr;
+    $('heroOvr').textContent=ovr;
+    $('ratingFormula').textContent=`八项核心属性均值 ${ovr}；分数、权重与趋势以后台编辑器预设为准。`;
+    renderAll();
+  </script>
+</body>
+</html>
