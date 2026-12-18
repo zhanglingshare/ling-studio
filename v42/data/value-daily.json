@@ -1,13 +1,13 @@
 {
   "schema": "ling-studio.value-daily.v1",
-  "date": "2026-12-17",
-  "generated_at": "2026-12-17T22:40:15.178837+08:00",
-  "generated_at_display": "2026-12-17 22:40",
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T22:27:52.046459+08:00",
+  "generated_at_display": "2026-12-18 22:27",
   "timezone": "Asia/Shanghai",
   "scan": {
-    "scan_at": "2026-12-17T14:01:39+00:00",
-    "scan_time": "22:01",
-    "scans_total": 16,
+    "scan_at": "2026-12-18T13:41:37+00:00",
+    "scan_time": "21:41",
+    "scans_total": 17,
     "repos_seen": 24,
     "changes_today": 3,
     "changes_recorded": 3,
@@ -20,7 +20,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:01",
+        "time": "21:41",
         "url": "https://github.com/zhanglingshare/grade7-math-visualized"
       },
       {
@@ -30,7 +30,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:01",
+        "time": "21:41",
         "url": "https://github.com/zhanglingshare/huizhou-radar"
       },
       {
@@ -40,18 +40,11 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:01",
+        "time": "21:41",
         "url": "https://github.com/zhanglingshare/ling-studio"
       }
     ],
     "history": [
-      {
-        "date": "2026-12-04",
-        "label": "12.04",
-        "changes": 3,
-        "repos": 23,
-        "at": "23:44"
-      },
       {
         "date": "2026-12-06",
         "label": "12.06",
@@ -142,13 +135,20 @@
         "changes": 3,
         "repos": 24,
         "at": "22:01"
+      },
+      {
+        "date": "2026-12-18",
+        "label": "12.18",
+        "changes": 3,
+        "repos": 24,
+        "at": "21:41"
       }
     ],
-    "pushes_today": 8
+    "pushes_today": 3
   },
   "signals": {
     "total": 85,
-    "generated": "2026-12-17T13:55:52.743665+00:00",
+    "generated": "2026-12-18T13:33:44.784426+00:00",
     "sources": {
       "HN求助": {
         "ok": true,
@@ -169,46 +169,46 @@
     },
     "top": [
       {
-        "title": "What should one do to take back the control of his life?",
+        "title": "Ask HN: Anyone nervous about the future of software engineering?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50934887",
-        "summary": "Just turned 23 yo on 14th, didn't celebrate my birthday as I usually do, because a part of me felt something was missing, as if something has been taken out of "
+        "url": "https://news.ycombinator.com/item?id=50951096",
+        "summary": "I spent my whole life thinking about how software should be made and taking pride in keeping my codebase and architecture clean. Now when I open X.com I get int"
       },
       {
-        "title": "Tell HN: Apple's password reset is still broken 3 days after the 503 outage",
+        "title": "Ask HN: Should HN have its own /meet page?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50934785",
-        "summary": "After getting locked out for trying new altserver I got my hopes up for a fast solution seeing people discussing 503 error on monday: https://news.ycombinator.c"
+        "url": "https://news.ycombinator.com/item?id=50950472",
+        "summary": "meet.hn creator here. With meet.hn trending again (https://news.ycombinator.com/item?id=50947153), I'd like to discuss adding /meet to HN itself again. When I r"
       },
       {
-        "title": "Do you notice any change in the quality of software around you?",
+        "title": "Ask HN: Anyone wrapping coding assistant in API proxy?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50934336",
-        "summary": "With such growth of AI tooling which, according to Jevons paradox advocates, shall increase the demand for the software and start resolve longstanding issues wi"
+        "url": "https://news.ycombinator.com/item?id=50950213",
+        "summary": "Get more tokens this way. I assume they have ways of blocking this. Goal would be to use my coding assistant like an OpenAI response format."
       },
       {
-        "title": "Ask HN: Anyone nervous we'll see an explosion in cyber attacks over Christmas?",
+        "title": "Ask HN: Microsoft VEO Situation",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50933620",
-        "summary": "It feels like the first Christmas with near infinite scalable attacks. With security teams running on a skeleton crews in most western countries, I'm wondering "
+        "url": "https://news.ycombinator.com/item?id=50950164",
+        "summary": "What is the Microsoft VEO situation has been irl? Saw some really good team engineering leads exit the company."
       },
       {
-        "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
+        "title": "Ask HN: Made a launching plat over 100Launches but what HN users want?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50933107",
-        "summary": "My prompt \"Do some research on HUawei Atlas300i, i am curious on how to use 2 of them in a setup to run local models. 192gb VRAM should be enough for alot of th"
+        "url": "https://news.ycombinator.com/item?id=50949628",
+        "summary": "Hey I am Sahil a 18y/o buidling from Bengaluru , I built showstartup .com a plce where you can launch and a city simulation where real people can meet or bust i"
       },
       {
-        "title": "The Million Dollar Punch",
+        "title": "Ask HN: Does AI unblock research on EM-field interaction with Proteins?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50932627",
-        "summary": "There is a legend in the underground that has been passed on from generation to generation: The Milliok Dollar Punch. The legend says that if you punch the worl"
+        "url": "https://news.ycombinator.com/item?id=50949081",
+        "summary": "I asked LLMs about it but would prefer POVs of humans on this broad, interdisciplinary topic. Why interesting: EEG is very low resolution, capturing synchronize"
       }
     ]
   },
@@ -246,29 +246,29 @@
     "elapsed_ms": 0
   },
   "image": {
-    "src": "./data/value-daily/2026-12-17-poster.jpg",
-    "file": "2026-12-17-poster.jpg",
+    "src": "./data/value-daily/2026-12-18-poster.jpg",
+    "file": "2026-12-18-poster.jpg",
     "model": "本地数据海报",
     "engine": "本地渲染",
     "quota": null,
-    "generated_at": "2026-12-17T22:40:12.791698+08:00",
+    "generated_at": "2026-12-18T22:27:49.158357+08:00",
     "elapsed_ms": 0,
     "prompt": "fallback poster",
     "source": "fallback"
   },
   "video": {
-    "src": "./data/value-daily/2026-12-17.mp4",
-    "poster": "./data/value-daily/2026-12-17-video-poster.jpg",
-    "file": "2026-12-17.mp4",
+    "src": "./data/value-daily/2026-12-18.mp4",
+    "poster": "./data/value-daily/2026-12-18-video-poster.jpg",
+    "file": "2026-12-18.mp4",
     "duration": 7.5,
     "engine": "程序生成数据短片",
-    "generated_at": "2026-12-17T22:40:15.178403+08:00",
+    "generated_at": "2026-12-18T22:27:52.046031+08:00",
     "source": "local"
   },
   "function": {
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 2418
+    "elapsed_ms": 2919
   }
 }

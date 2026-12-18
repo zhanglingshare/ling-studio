@@ -1,0 +1,274 @@
+{
+  "schema": "ling-studio.value-daily.v1",
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T22:27:52.046459+08:00",
+  "generated_at_display": "2026-12-18 22:27",
+  "timezone": "Asia/Shanghai",
+  "scan": {
+    "scan_at": "2026-12-18T13:41:37+00:00",
+    "scan_time": "21:41",
+    "scans_total": 17,
+    "repos_seen": 24,
+    "changes_today": 3,
+    "changes_recorded": 3,
+    "unchanged": 21,
+    "active": [
+      {
+        "repo": "grade7-math-visualized",
+        "name": "林老师数学教室",
+        "desc": "初一数学可视化",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "21:41",
+        "url": "https://github.com/zhanglingshare/grade7-math-visualized"
+      },
+      {
+        "repo": "huizhou-radar",
+        "name": "惠州情报雷达",
+        "desc": "八区数据总控",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "21:41",
+        "url": "https://github.com/zhanglingshare/huizhou-radar"
+      },
+      {
+        "repo": "ling-studio",
+        "name": "凌哥工作台",
+        "desc": "工作台与页面系统",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "21:41",
+        "url": "https://github.com/zhanglingshare/ling-studio"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-06",
+        "label": "12.06",
+        "changes": 4,
+        "repos": 24,
+        "at": "00:10"
+      },
+      {
+        "date": "2026-12-07",
+        "label": "12.07",
+        "changes": 3,
+        "repos": 24,
+        "at": "00:13"
+      },
+      {
+        "date": "2026-12-08",
+        "label": "12.08",
+        "changes": 2,
+        "repos": 24,
+        "at": "04:36"
+      },
+      {
+        "date": "2026-12-09",
+        "label": "12.09",
+        "changes": 2,
+        "repos": 24,
+        "at": "03:23"
+      },
+      {
+        "date": "2026-12-10",
+        "label": "12.10",
+        "changes": 7,
+        "repos": 24,
+        "at": "06:11"
+      },
+      {
+        "date": "2026-12-11",
+        "label": "12.11",
+        "changes": 2,
+        "repos": 24,
+        "at": "07:50"
+      },
+      {
+        "date": "2026-12-12",
+        "label": "12.12",
+        "changes": 4,
+        "repos": 24,
+        "at": "08:16"
+      },
+      {
+        "date": "2026-12-13",
+        "label": "12.13",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:57"
+      },
+      {
+        "date": "2026-12-14",
+        "label": "12.14",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:41"
+      },
+      {
+        "date": "2026-12-15",
+        "label": "12.15",
+        "changes": 3,
+        "repos": 24,
+        "at": "11:19"
+      },
+      {
+        "date": "2026-12-16",
+        "label": "12.16",
+        "changes": 8,
+        "repos": 24,
+        "at": "10:51"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "12.17",
+        "changes": 3,
+        "repos": 24,
+        "at": "01:50"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "12.17",
+        "changes": 3,
+        "repos": 24,
+        "at": "22:01"
+      },
+      {
+        "date": "2026-12-18",
+        "label": "12.18",
+        "changes": 3,
+        "repos": 24,
+        "at": "21:41"
+      }
+    ],
+    "pushes_today": 3
+  },
+  "signals": {
+    "total": 85,
+    "generated": "2026-12-18T13:33:44.784426+00:00",
+    "sources": {
+      "HN求助": {
+        "ok": true,
+        "count": 35
+      },
+      "V2EX": {
+        "ok": true,
+        "count": 20
+      },
+      "少数派": {
+        "ok": true,
+        "count": 10
+      },
+      "HN新项目": {
+        "ok": true,
+        "count": 20
+      }
+    },
+    "top": [
+      {
+        "title": "Ask HN: Anyone nervous about the future of software engineering?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50951096",
+        "summary": "I spent my whole life thinking about how software should be made and taking pride in keeping my codebase and architecture clean. Now when I open X.com I get int"
+      },
+      {
+        "title": "Ask HN: Should HN have its own /meet page?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50950472",
+        "summary": "meet.hn creator here. With meet.hn trending again (https://news.ycombinator.com/item?id=50947153), I'd like to discuss adding /meet to HN itself again. When I r"
+      },
+      {
+        "title": "Ask HN: Anyone wrapping coding assistant in API proxy?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50950213",
+        "summary": "Get more tokens this way. I assume they have ways of blocking this. Goal would be to use my coding assistant like an OpenAI response format."
+      },
+      {
+        "title": "Ask HN: Microsoft VEO Situation",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50950164",
+        "summary": "What is the Microsoft VEO situation has been irl? Saw some really good team engineering leads exit the company."
+      },
+      {
+        "title": "Ask HN: Made a launching plat over 100Launches but what HN users want?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50949628",
+        "summary": "Hey I am Sahil a 18y/o buidling from Bengaluru , I built showstartup .com a plce where you can launch and a city simulation where real people can meet or bust i"
+      },
+      {
+        "title": "Ask HN: Does AI unblock research on EM-field interaction with Proteins?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50949081",
+        "summary": "I asked LLMs about it but would prefer POVs of humans on this broad, interdisciplinary topic. Why interesting: EEG is very low resolution, capturing synchronize"
+      }
+    ]
+  },
+  "analysis": {
+    "headline": "3 个项目今天都有新动作",
+    "summary": "24 个公开仓库完成扫描，3 个出现新提交：林老师数学教室、惠州情报雷达、凌哥工作台。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
+    "moves": [
+      {
+        "repo": "林老师数学教室",
+        "label": "默认分支有新提交",
+        "meaning": "初一数学可视化，今天往前推进了一步"
+      },
+      {
+        "repo": "惠州情报雷达",
+        "label": "默认分支有新提交",
+        "meaning": "八区数据总控，今天往前推进了一步"
+      },
+      {
+        "repo": "凌哥工作台",
+        "label": "默认分支有新提交",
+        "meaning": "工作台与页面系统，今天往前推进了一步"
+      }
+    ],
+    "watch": [
+      "新提交是否对应能打开查看的更新",
+      "同一项目明天是否继续推进",
+      "机会线索里是否有可验证的新需求"
+    ],
+    "verdict": "势能信号：持续推进",
+    "source": "fallback",
+    "engine": "本地规则（方舟未接入）",
+    "model": null,
+    "quota": null,
+    "usage": null,
+    "elapsed_ms": 0
+  },
+  "image": {
+    "src": "./data/value-daily/2026-12-18-poster.jpg",
+    "file": "2026-12-18-poster.jpg",
+    "model": "本地数据海报",
+    "engine": "本地渲染",
+    "quota": null,
+    "generated_at": "2026-12-18T22:27:49.158357+08:00",
+    "elapsed_ms": 0,
+    "prompt": "fallback poster",
+    "source": "fallback"
+  },
+  "video": {
+    "src": "./data/value-daily/2026-12-18.mp4",
+    "poster": "./data/value-daily/2026-12-18-video-poster.jpg",
+    "file": "2026-12-18.mp4",
+    "duration": 7.5,
+    "engine": "程序生成数据短片",
+    "generated_at": "2026-12-18T22:27:52.046031+08:00",
+    "source": "local"
+  },
+  "function": {
+    "name": "scripts/value_daily.py",
+    "engine": "GitHub Actions · 每日 15:50",
+    "status": "ok",
+    "elapsed_ms": 2919
+  }
+}
