@@ -164,16 +164,50 @@ button,a,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;
 @media(max-width:900px){.studio{grid-template-columns:1fr}.console{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:18px}.console-head{padding-top:0}.film{flex:1 0 116px}.director{height:140px}}
 @media(max-width:640px){.wrap{width:calc(100% - 26px)}.top{height:50px}.brand small{display:none}.head{padding:20px 0 14px;flex-direction:column;align-items:flex-start;gap:10px}.head h1{font-size:42px}.head-right p{font-size:12px}.head-right .rule{gap:12px;font-size:9px}.directors{gap:9px;margin-bottom:14px}.director{height:128px;padding:12px 10px;align-items:flex-start;gap:4px}.director .copy{max-width:86%;padding-top:0}.director .portrait-wrap{width:104px;right:-22px;bottom:-20px;top:8px;opacity:.72}.director h2{font-size:14px;line-height:1.3;letter-spacing:-.02em}.director .eng{font-size:8px;letter-spacing:.05em;margin:6px 0 5px;gap:5px}.director .eng i{width:9px}.director p{font-size:9.5px;line-height:1.4;margin-top:5px}.director .state{display:none!important}.director .num{display:none}.scene{aspect-ratio:1.62}.theatre-top{height:38px}.theatre-top .section-name{font-size:11.5px}.tag{font-size:8.5px}.stage-label{left:10px;top:9px;font-size:8px}.stage-bottom{right:9px;bottom:6px;font-size:8px}.control{padding:7px 0;gap:8px}.control label{font-size:10.5px}.control output{font-size:10px;min-width:40px}.control button{padding:5px 8px;font-size:10px}.film{flex:0 0 96px;padding:8px 7px;display:block;min-height:56px}.film svg{display:none}.film strong{font-size:10.5px}.film span{font-size:9px}.console-head h2{font-size:13px}.prompt-title{font-size:19px}.prompt{font-size:12.5px;max-height:300px}.dispatch-head{align-items:flex-start}.dispatch-head h2{font-size:19px}.schedule{grid-template-columns:1fr;gap:8px}.slot{grid-template-columns:74px 1fr;padding:10px 0 8px}.slot time{font-size:21px}.feeditem{grid-template-columns:1fr;gap:5px;padding:12px 0}.feeditem button{justify-self:start}.footer{flex-direction:column;gap:5px}.toast{left:13px;right:13px;bottom:13px;max-width:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* 统一导航壳（00 页吸顶横栏规格，07 接入工作台） */
+#wbHeader{height:56px;padding:0 24px;gap:10px}
+#wbHeader .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:none}
+#wbHeader .bname{display:flex;flex-direction:column;line-height:1.15;font-size:15px;font-weight:800}
+#wbHeader .bname small{font:500 8.5px/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.14em;color:#8a99aa}
+#wbHeader .mark{flex:none}
+#wbNav{display:flex;align-items:center;justify-content:flex-end;gap:2px;flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow:visible}
+#wbNav a{display:inline-flex;align-items:center;position:relative;flex:none;font-size:13px;line-height:1.2;color:#a8b7c9;text-decoration:none;padding:11px 9px;white-space:nowrap;font-weight:500;background:transparent;border:0;border-radius:0}
+#wbNav a:hover{color:#fff}
+#wbNav a:focus-visible{outline:2px solid #ff7d32;outline-offset:-2px;border-radius:4px}
+#wbNav a.active{color:#fff}
+#wbNav a.active::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:2px;border-radius:2px;background:#ff7d32}
+.wb-menu-btn{display:none;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e8eef7;font:600 13px/1 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer}
+.wb-menu-btn:hover{border-color:rgba(255,125,50,.55);color:#ffd0ad}
+#serviceStatus{position:absolute;right:24px;top:16px;z-index:6;border:1px solid var(--line);background:rgba(5,8,12,.72);padding:6px 10px;border-radius:99px}
+main.wrap{position:relative}
+@media(max-width:1180px){
+ #wbHeader{padding:9px 16px}
+ #wbNav{display:none}
+ .wb-menu-btn{display:inline-flex}
+ body.nav-open #wbNav{display:grid;position:absolute;left:0;right:0;top:100%;z-index:96;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 16px 18px;max-height:calc(100dvh - 58px);overflow:auto;background:rgba(9,14,22,.985);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+ body.nav-open #wbNav a{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);font-size:14px;color:#c7d3e2}
+ body.nav-open #wbNav a.active{background:rgba(255,125,50,.14);border-color:rgba(255,125,50,.5);color:#ffd2b5}
+ body.nav-open #wbNav a.active::after{display:none}
+ #serviceStatus{right:16px;top:12px}
+}
+@media(max-width:640px){#serviceStatus{display:inline-flex;position:static;margin:12px 0 -8px}}
+@media(max-width:420px){
+ #wbHeader{padding:8px 13px}
+ #wbHeader .bname{font-size:14px}
+ .wb-menu-btn{padding:0 10px}
+ body.nav-open #wbNav{padding:10px 12px 16px;gap:7px}
+ body.nav-open #wbNav a{font-size:13px;padding:9px 10px}
+}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="https://zhanglingshare.github.io/ling-studio/v42/#portal"><span class="mark"><b>凌</b></span>凌哥工作台 <small>CREATIVE DIVISION / 07</small></a>
-    <span class="status" id="serviceStatus"><i class="dot"></i><span>正在连接方舟实时服务…</span></span>
-  </div>
+<header class="top" id="wbHeader">
+  <a class="brand" href="../index.html#portal"><span class="mark"><b>凌</b></span><span class="bname">凌哥工作台<small>CREATIVE DIVISION / 07</small></span></a>
+  <nav id="wbNav" aria-label="工作台主导航"><a href="../index.html#portal">首页</a><a href="../index.html#home">个人画像</a><a href="../index.html#report">价值势能</a><a href="../index.html#explore">探索空间</a><a href="../index.html#observe">创作编辑部</a><a href="../index.html#decompose">社会计算实验室</a><a href="../index.html#fusion">双游戏制作台</a><a href="./index.html" class="active" aria-current="page">07 创意设计局</a><a href="../index.html#audience">战略决策风洞</a><a href="../index.html#cases">案例库</a><a href="../index.html#settings">系统设置</a><a href="../future/index.html">关于未来的思考</a></nav>
+  <button type="button" id="wbNavBtn" class="wb-menu-btn" aria-controls="wbNav" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>菜单</span></button>
 </header>
 <main class="wrap">
+  <span class="status float" id="serviceStatus"><i class="dot"></i><span>正在连接方舟实时服务…</span></span>
   <div class="head">
     <div>
       <div class="eyebrow">07 / ART &amp; MOTION</div>
@@ -295,6 +329,9 @@ button,a,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;
   </footer>
 </main>
 <div id="toast" class="toast" role="status" hidden></div>
+<script>
+(function(){const h=document.getElementById('wbHeader'),b=document.getElementById('wbNavBtn'),n=document.getElementById('wbNav');if(!h||!b||!n)return;const set=o=>{document.body.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'关闭导航':'打开导航')};b.addEventListener('click',e=>{e.stopPropagation();set(!document.body.classList.contains('nav-open'))});n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('click',e=>{if(document.body.classList.contains('nav-open')&&!h.contains(e.target))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});window.addEventListener('resize',()=>{if(window.innerWidth>1180)set(false)})})();
+</script>
 <script src="config.js?v=20261218-1408"></script>
 <script src="app.js"></script>
 </body>
