@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a11">
+<link rel="icon" href="data:,">
+<title>01B / 01C 设计迭代 · 原型 v2</title>
+<style>
+:root{
+  --bg:#060a11;--card:#0b1421;--line:rgba(145,172,208,.18);--line2:rgba(145,172,208,.3);
+  --text:#eaf1fb;--muted:#9cb0c8;--faint:#6f839d;--accent:#ff8a34;--accent2:#ffb066;
+  --sans:"MiSans VF","HarmonyOS Sans SC","PingFang SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular","Cascadia Mono","Roboto Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(900px 520px at 88% 4%,rgba(255,138,52,.08),transparent 62%),linear-gradient(180deg,#070b12,#05080e 70%);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+header.top{position:sticky;top:0;z-index:20;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(6,10,17,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(145,172,208,.14)}
+.brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px}
+.brand i{font-style:normal;font-family:var(--mono);color:var(--accent);letter-spacing:-2px}
+.brand small{font-family:var(--mono);font-size:10px;letter-spacing:.13em;color:var(--faint);font-weight:500;margin-left:4px}
+.top .back{font-size:12.5px;color:var(--muted)}
+.hero{padding:46px 0 28px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.17em;color:var(--accent);font-weight:600}
+h1{margin-top:10px;font-size:clamp(32px,4.4vw,54px);line-height:1.18;letter-spacing:-.5px;font-weight:800}
+.hero p{margin-top:14px;color:var(--muted);font-size:15px;max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:800;font-size:14.5px}
+.btn.pri{background:var(--accent);color:#180e05}
+.btn.pri:hover{background:#ffa054}
+.btn.sec{border:1px solid var(--line2);color:var(--text);background:rgba(11,20,33,.7)}
+.btn.sec:hover{border-color:var(--accent)}
+.sec-block{margin-top:34px;padding-top:26px;border-top:1px solid rgba(145,172,208,.15)}
+.sec-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--accent);font-weight:600}
+h2{margin-top:6px;font-size:25px;line-height:1.3;font-weight:800;letter-spacing:.2px}
+.lead{margin-top:8px;color:var(--muted);font-size:14px;max-width:880px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,#0c1624,#0a121e 70%);padding:17px 19px}
+.card h3{font-size:16px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 small{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--faint);font-weight:500}
+.card p,.card li{font-size:13.5px;color:var(--muted)}
+.card ul{padding-left:0;list-style:none;display:grid;gap:6px}
+.card li{position:relative;padding-left:15px}
+.card li:before{content:"";position:absolute;left:1px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.85}
+.card li b{color:var(--text);font-weight:600}
+.hl{color:var(--accent2);font-weight:600}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.flow span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(9,17,29,.7);white-space:nowrap}
+.flow i{font-style:normal;color:var(--faint);font-family:var(--mono);font-size:11px}
+.tokens{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.tok{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:#0b1421;padding:15px 17px}
+.tok .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--faint);flex:none;width:66px;padding-top:3px}
+.tok b{font-size:14px;display:block}
+.tok small{font-size:12.5px;color:var(--muted);display:block;margin-top:3px}
+.sw{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sw i{width:26px;height:12px;border-radius:3px;display:block}
+.sans-demo{display:block;font-family:var(--sans);font-weight:800;font-size:20px;letter-spacing:.2px}
+.mono-demo{display:block;margin-top:5px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent2)}
+.compare{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#08111c}
+.compare img{display:block;width:100%;height:auto}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 16px;font-size:12px;color:var(--faint);border-top:1px solid var(--line)}
+.cap b{color:var(--text);font-weight:600}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.check{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;background:#0b1421;padding:15px 17px}
+.check .ic{width:26px;height:26px;border-radius:50%;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.45);color:#6ee7b7;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;margin-top:1px}
+.check b{font-size:14px;display:block}
+.check small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.note{margin-top:20px;padding:15px 18px;border:1px solid rgba(255,138,52,.3);border-radius:14px;background:rgba(255,138,52,.06);font-size:13px;color:#e9c9aa}
+.note b{color:var(--accent2)}
+footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid rgba(145,172,208,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;color:#5b6f88}
+@media (max-width:920px){
+  .wrap{padding:0 16px}
+  header.top{padding:0 16px}.brand small{display:none}
+  .hero{padding:28px 0 20px}
+  .grid2,.grid3,.tokens,.checks{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  h2{font-size:22px}
+  .card{padding:15px 16px}
+  .tok{flex-direction:column;gap:6px}.tok .k{width:auto}
+  .flow span{font-size:11.5px;padding:4px 10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i>//</i>凌哥工作台<small>01B / 01C · DESIGN NOTE V2</small></div>
+  <a class="back" href="../../01.html">← 回 01A 画像</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">01 / CAPABILITY ATLAS · REDESIGN PROTOTYPE V2</p>
+    <h1>01B 来路 与 01C 抵达<br>设计说明 + 可交互原型</h1>
+    <p>先定用户、页面责任、信息层级与视觉方向，再做原型。方向承接 00 页的真实摄影质感和克制的科技感，但不复制 00 的版式，也不沿用旧版 01B/01C 的霓虹测绘图。</p>
+    <div class="cta">
+      <a class="btn pri" href="./01b.html">进入 01B 能力传导台 →</a>
+      <a class="btn sec" href="./01c.html">进入 01C 原则展板 →</a>
+      <a class="btn sec" href="./compare-01b.png">查看 01B 对比图</a>
+      <a class="btn sec" href="./compare-01c.png">查看 01C 对比图</a>
+    </div>
+  </section>
+
+  <section class="sec-block" aria-labelledby="s1">
+    <p class="sec-no">01 / USERS</p><h2 id="s1">先明确：给谁看</h2>
+    <div class="grid3">
+      <article class="card"><h3>外部访客 · 潜在合作者 <small>PRIMARY</small></h3><p>第一次看到工作台的人。停留 1–3 分钟，想知道：这些作品不是孤立的，背后有哪些长期积累？做事时坚持什么、又坦白了哪些限制？</p></article>
+      <article class="card"><h3>凌哥本人 <small>SECONDARY</small></h3><p>用来回看和校准：每条能力链是否真有事实支撑；哪些原则仍待验证；对外表达是否克制、不自我神话。</p></article>
+      <article class="card"><h3>不承担 <small>OUT OF SCOPE</small></h3><p>不做招聘打分，不做人格测评，不替 01A 重复展示六维分数；所有“待验证”保留，不伪造证据。</p></article>
+    </div>
+  </section>
+
+  <section class="sec-block" aria-labelledby="s2">
+    <p class="sec-no">02 / PAGE RESPONSIBILITY</p><h2 id="s2">三页各回答一个问题</h2>
+    <div class="grid3">
+      <article class="card"><h3>01A 画像 <small>已有能力</small></h3><p>“他现在有什么能力？”六维能力地形图与分数口径；其它两页不抢这个职责。</p></article>
+      <article class="card"><h3>01B 来路 <small>能力怎么来的</small></h3><p>“这些能力从哪里来、如何被调用、组合并抵达作品？”用十条节点和三个世界说清传导链，并保留本人确认事件入口。</p></article>
+      <article class="card"><h3>01C 抵达 <small>做事的原则</small></h3><p>“抵达作品时反复做了什么选择、付出什么代价、什么还没解决？”三条原则 + 行动 / 方向 / 限制 / 未解问题，邀请访客挑战。</p></article>
+    </div>
+  </section>
+
+  <section class="sec-block" aria-labelledby="s3">
+    <p class="sec-no">03 / INFORMATION HIERARCHY</p><h2 id="s3">信息层级：先结论，再路径，再证据</h2>
+    <div class="grid2">
+      <article class="card"><h3>01B 来路 <small>5</small></h3>
+        <ul>
+          <li><b>一句结论：</b>过去的积累，今天重新连成一条路。</li>
+          <li><b>世界选择：</b>未来教育 / 区域经济 / 数字创造，切换即换完整路径。</li>
+          <li><b>主舞台：</b>按 01 历史积累 → 02 能力形成 → 03 组合枢纽 → 04 现实作品 → 05 外部反馈，五阶段纵向分组。</li>
+          <li><b>右侧档案：</b>只显示当前节点说明与已确认事件账本，想深挖再点“在 01A 查看对应能力分”。</li>
+          <li><b>路径回撤：</b>下游路径变暗并标注“重新审视”，不制造能力下降。</li>
+        </ul>
+      </article>
+      <article class="card"><h3>01C 抵达 <small>4</small></h3>
+        <ul>
+          <li><b>三块实景展板：</b>先让人“看见”三条原则（课堂 / 书房 / 工业现场），不是先读表格。</li>
+          <li><b>一页判断档案：</b>实际行动、坚持方向、可能的限制、尚未解决；橙色只标“尚未解决”。</li>
+          <li><b>参与：</b>挑战这个判断、写下想法、本机收藏，全部只存本机浏览器。</li>
+          <li><b>闭环：</b>抵达不是终点：原则 → 行动 → 真实反馈 → 重新审视，回到 01A 来路。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec-block" aria-labelledby="s4">
+    <p class="sec-no">04 / VISUAL DIRECTION</p><h2 id="s4">夜间档案馆 × 真实模型舞台</h2>
+    <p class="lead">继承 00 页最有效的两点：<span class="hl">真实图像带来的信任</span>，以及<span class="hl">只让一个橙色承担“当前/主操作”的克制</span>。不复制 00 的大头像横幅布局；旧版的霓虹青全息感收敛为细线、网格和小号等宽标注。</p>
+    <div class="tokens">
+      <div class="tok"><span class="k">FONT / 字体</span><div><span class="sans-demo">凌哥工作台 · 01 能力测绘图</span><span class="mono-demo">LING STUDIO / 01B · WORLD PLATE 01</span><small>中文用系统无衬线栈（MiSans / HarmonyOS Sans / PingFang SC / Noto Sans SC）；技术标注用等宽字体，小号、宽字距、只做辅助，不用来写大段正文。</small></div></div>
+      <div class="tok"><span class="k">COLOR / 色彩</span><div><div class="sw"><i style="background:#060a11"></i><i style="background:#0b1421"></i><i style="background:#22344b"></i><i style="background:#ff8a34"></i><i style="background:#ffb066"></i><i style="background:#eaf1fb"></i><i style="background:#9cb0c8"></i></div><small>底色 #060a11 / 卡片 #0b1421；文字 #eaf1fb / 次文字 #9cb0c8；主强调橙 #ff8a34 只给当前节点、当前路径、主按钮。各世界/原则只用一个低饱和副色做识别点，不整屏染色。</small></div></div>
+      <div class="tok"><span class="k">COMPOSITION / 构图</span><div><b>01B：左舞台 + 右档案</b><small>真实世界模型铺在桌面舞台右侧作背景，左侧五列传导链压在最上层；右侧固定“当前节点 + 事件账本”，不再把十节点摊成一张密集大图。</small></div></div>
+      <div class="tok"><span class="k">素材</span><div><b>已有真实 3D 模型图</b><small>沿用 assets/profile/01a 的 edu / city / create / hall / industry 五张图，不新增外部图片生成；01C 三块展板直接对应三条原则，01B 三个世界共用同一张图版切换。</small></div></div>
+      <div class="tok"><span class="k">MOTION / 动态</span><div><b>只有“路径在流动”一件事</b><small>选中节点的路径出现一个 1.9 秒循环的橙色光点，其它全部静态；切换世界/节点用 180–350ms 透明度与描边过渡；prefers-reduced-motion 下全部停用。</small></div></div>
+      <div class="tok"><span class="k">LANGUAGE / 语气</span><div><b>克制、可验证、不神化</b><small>沿用原文案与“待验证 / 关联示意，不是因果已验证 / 只记已发生的事实，不预测、不补分”，不改写为胜利叙事。</small></div></div>
+    </div>
+  </section>
+
+  <section class="sec-block" aria-labelledby="s5">
+    <p class="sec-no">05 / BEFORE vs AFTER</p><h2 id="s5">和旧版比，改了什么</h2>
+    <p class="lead">同一台 1440×900 视口实拍：左边是线上正式页（e0ca977 Atlas 测绘版），右边是独立原型 v2。正式页本轮没有改动。</p>
+    <div class="compare">
+      <img src="./compare-01b.png" alt="01B 旧版与原型 v2 对比板：旧版为十节点测绘图，新版为五阶段能力传导台，带真实模型背景与右侧节点/事件档案">
+      <div class="cap"><b>01B 来路</b><span>旧版：十节点平铺 + 小缩略图 + 霓虹青 → 新版：五阶段纵向分组 + 真实模型舞台 + 右侧当前节点与事件账本</span></div>
+    </div>
+    <div class="compare">
+      <img src="./compare-01c.png" alt="01C 旧版与原型 v2 对比板：旧版为三轨测绘图，新版为三块实景原则展板与右侧判断档案">
+      <div class="cap"><b>01C 抵达</b><span>旧版：轨道 + 圆环占半屏 + 密集信息表 → 新版：三块实景展板 + 一页判断档案 + 闭环说明</span></div>
+    </div>
+  </section>
+
+  <section class="sec-block" aria-labelledby="s6">
+    <p class="sec-no">06 / ACCESSIBILITY &amp; MOBILE CHECKS</p><h2 id="s6">可访问性与移动端检查</h2>
+    <div class="checks">
+      <div class="check"><span class="ic">✓</span><div><b>axe-core WCAG 2.1 AA：0 违规</b><small>01B、01C 各自在 1440×1000 与 390×844 两个视口运行，0 violations；标题层级 h1→h2、图片 alt、按钮可访问名、重复 ID 均通过。</small></div></div>
+      <div class="check"><span class="ic">✓</span><div><b>响应式：320–1440px 无横向溢出</b><small>320 / 360 / 390 / 768 / 1024 / 1440 宽度逐项实测 scrollWidth 等于 clientWidth；01C 展板在手机端为横向 scroll-snap，不挤压页面。</small></div></div>
+      <div class="check"><span class="ic">✓</span><div><b>键盘可用</b><small>01B 世界切换支持 ←/→ 方向键，SVG 节点可 Tab 聚焦、Enter/Space 选择；01C 展板可 Tab 聚焦、←/→ 切换；弹窗为原生 dialog，Esc 可关，焦点返回触发按钮。</small></div></div>
+      <div class="check"><span class="ic">✓</span><div><b>减少动态 / 触控目标</b><small>prefers-reduced-motion 下脉冲点与过渡全部取消（实测 0 个动画）；按钮、切换项、输入框最小高度 ≥ 42–44px；手机端世界切换、节点、展板均为整块可点。</small></div></div>
+      <div class="check"><span class="ic">✓</span><div><b>真实交互已跑通</b><small>01B：切换三世界、点击/键盘选节点、路径回撤、打开并提交“记录一个变化”后事件数 0→1；01C：切换三原则、挑战聚焦输入框、保存想法 0→1、本机收藏状态切换。</small></div></div>
+      <div class="check"><span class="ic">✓</span><div><b>数据与存储不伪造</b><small>原型只读取真实数据语义；事件账本沿用 ling.profile.v1，想法/收藏沿用 ling01comments / ling01follow；初始状态 0 条事件、0 条想法。写不进去（隐私模式等）时只提示，不假装成功。</small></div></div>
+    </div>
+    <p class="note"><b>当前状态：</b>这是独立原型（v42/proto-01bc/v2/），正式 01B / 01C 仍是已恢复的 e0ca977 Atlas 版。等凌哥确认方向后，再把这两份原型落成正式页，并接入 01A/00 的统一导航壳。</p>
+  </section>
+
+  <footer><span>SHEET 01B / 01C · PROTOTYPE V2 · 2026-12-18</span><span>LING STUDIO · NO PRODUCTION FILES OVERWRITTEN</span></footer>
+</main>
+</body>
+</html>
