@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a11">
+<link rel="icon" href="data:,">
+<title>01B / 01C 动画交互原型 v3 · 说明</title>
+<style>
+:root{--bg:#050910;--card:#0b1421;--line:rgba(140,175,215,.16);--line2:rgba(140,175,215,.3);--text:#eaf1fb;--muted:#9cb0c8;--faint:#6f849e;--acc:#ff8a34;--acc2:#ffb066;--sans:"MiSans VF","HarmonyOS Sans SC","PingFang SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono","SFMono-Regular","Cascadia Mono","Roboto Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(700px 480px at 85% 4%,rgba(255,138,52,.07),transparent 62%),#050910;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+header.top{position:sticky;top:0;z-index:20;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(5,9,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:16.5px;display:flex;align-items:center;gap:10px}
+.brand i{font-style:normal;font-family:var(--mono);color:var(--acc);letter-spacing:-2px}
+.brand small{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--faint);font-weight:500}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{padding:38px 0 10px}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--acc);font-weight:700}
+h1{margin-top:8px;font-size:clamp(28px,3.6vw,46px);line-height:1.18;font-weight:900;letter-spacing:-.4px}
+.hero p{margin-top:12px;color:var(--muted);font-size:14.5px;max-width:820px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--acc);color:#1a0f05;box-shadow:0 8px 22px rgba(255,138,52,.25)}
+.btn.sec{border:1px solid var(--line2);color:var(--text);background:rgba(11,22,38,.7)}
+.sec{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.sec-no{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;color:var(--acc);font-weight:700}
+h2{margin-top:5px;font-size:23px;font-weight:900}
+.sec>p{margin-top:7px;color:var(--muted);font-size:13.5px;max-width:880px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:14px;background:linear-gradient(165deg,#0c1624,#0a121e 70%);padding:16px 18px}
+.card h3{font-size:15.5px;font-weight:800;margin-bottom:6px}
+.card p,.card li{font-size:13px;color:var(--muted)}
+.card ul{padding-left:0;list-style:none;display:grid;gap:5px}
+.card li{position:relative;padding-left:15px}
+.card li:before{content:"";position:absolute;left:1px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--acc);opacity:.85}
+.card li b{color:var(--text);font-weight:600}
+.hl{color:var(--acc2);font-weight:600}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.check{display:flex;gap:11px;border:1px solid var(--line);border-radius:13px;background:#0b1421;padding:13px 15px}
+.check .ic{width:24px;height:24px;border-radius:50%;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.45);color:#6ee7b7;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none;margin-top:2px}
+.check b{font-size:13.5px;display:block}
+.check small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.note{margin-top:18px;padding:14px 16px;border:1px solid rgba(255,138,52,.3);border-radius:13px;background:rgba(255,138,52,.06);font-size:13px;color:#e9c9aa;line-height:1.7}
+.note b{color:var(--acc2)}
+footer{margin:28px 0 36px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#526982}
+@media (max-width:820px){
+  .wrap{padding:0 16px}
+  header.top{padding:0 16px}.brand small{display:none}
+  .grid2,.grid3,.checks{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><i>//</i>凌哥工作台<small>01B / 01C · PROTOTYPE V3</small></div></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">01 / CAPABILITY FLOW + ARRIVAL GAP · DATA-VIZ + MOTION</p>
+    <h1>01B 来路 与 01C 抵达<br>数据可视化 + 动画 · 交互原型 v3</h1>
+    <p>按凌哥确认的方向：<span class="hl">01B 能力传导流</span>用流动光点呈现能力调用；<span class="hl">01C 抵达断裂图</span>诊断产品与用户的断裂，标出缺失的<span class="hl">深链接（媒人）</span>候选。所有数字来自原有真实结构，候选媒人是<span class="hl">待验证假设</span>，不当作事实。</p>
+    <div class="cta">
+      <a class="btn pri" href="./01b.html">进入 01B 能力传导流 →</a>
+      <a class="btn pri" href="./01c.html">进入 01C 抵达断裂图 →</a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <p class="sec-no">01 / 01B · 能力传导流</p>
+    <h2>十站能力流：积累 → 能力 → 组合 → 作品 → 反馈</h2>
+    <p>沿用原 01B 的 3 世界、10 节点、5 阶段与 EDGES 真实结构，不新增业务数字。</p>
+    <div class="grid2">
+      <div class="card"><h3>图上发生了什么</h3>
+        <ul>
+          <li><b>流动光点：</b>橙色光点沿当前调用路径（含组合枢纽 AI 协同）持续流动；能力关系是灰蓝细线。</li>
+          <li><b>选中节点：</b>外环呼吸 + 虚线刻度，右侧面板同步度数、上游 3 / 下游 2、阶段位置。</li>
+          <li><b>世界切换：</b>未来教育 / 区域经济 / 数字创造，节点标签与传导链整体重排。</li>
+          <li><b>回撤审视：</b>下游节点与路径变暗、改虚线，标注“重新审视”，不制造能力下降。</li>
+        </ul>
+      </div>
+      <div class="card"><h3>右侧读数面板（全真实结构）</h3>
+        <ul>
+          <li><b>DEGREE：</b>由 EDGES 实时计算（AI 协同 = 4，最高）。</li>
+          <li><b>上游输入 / 下游分支：</b>入边与出边数。</li>
+          <li><b>五阶段节点分布：</b>3·3·1·2·1 柱状，当前阶段点亮。</li>
+          <li><b>已确认事件：</b>沿用 ling.profile.v1，只写本机；0 条时不伪造。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <p class="sec-no">02 / 01C · 抵达断裂图</p>
+    <h2>产品与用户之间断在哪？缺了哪一个深链接</h2>
+    <p>三条断裂线对应三条原则的真实字段：产品端行为 → 断裂点 → 用户端问题，中间留出“缺失的深链接（媒人）”插槽。</p>
+    <div class="grid3">
+      <div class="card"><h3>01 面向普通人 · ACCESS</h3><p>产品端「开放自定义画像和规则」→ 断裂「开发者视角的偏差」→ 用户「是否愿意长期使用？」<br><span class="hl">候选深链接：翻译层 / 上手向导 / 模板陪跑（假设 · 待验证）</span></p></div>
+      <div class="card"><h3>02 知识服务 · CLARITY</h3><p>产品端「数学图形、公式、动画联动」→ 断裂「复杂技术 ≠ 学习效果」→ 用户「学习效果是否真正改善？」<br><span class="hl">候选深链接：练习反馈闭环 / 学习教练（假设 · 待验证）</span></p></div>
+      <div class="card"><h3>03 真实价值 · REALITY</h3><p>产品端「将专业本领转化为可交互产品」→ 断裂「作品数量 ≠ 价值」→ 用户「是否有人持续使用和付费？」<br><span class="hl">候选深链接：场景服务商 / 渠道陪跑 / 持续交付（假设 · 待验证）</span></p></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>动画与参与</h3>
+      <ul>
+        <li><b>断裂动画：</b>断裂处火花闪烁、插槽虚线呼吸、一个光点反复从产品端试图穿过断裂抵达用户端——但始终未接通，直到补上深链接。</li>
+        <li><b>补充一个深链接：</b>弹窗写入本机（ling01comments），标注 hypothesis:true，永不伪装成结论。</li>
+        <li><b>本机收藏：</b>沿用 ling01follow 语义。</li>
+        <li><b>闭环：</b>原则 → 行动 → 真实反馈 → 重新审视，回到 01A 来路继续测绘。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <p class="sec-no">03 / CHECKS</p>
+    <h2>已实测的检查项</h2>
+    <div class="checks">
+      <div class="check"><span class="ic">✓</span><div><b>交互全部跑通</b><small>01B：三世界切换、节点点选/键盘、回撤、记录变化 0→1；01C：三断裂线切换（图上/页签/手机卡片）、补充深链接 0→1、本机收藏切换。</small></div></div>
+      <div class="check"><span class="ic">✓</span><div><b>axe WCAG 2.1 AA 0 违规</b><small>桌面 1440 与手机 390 两视口均扫描通过；SVG 用 role=group，交互元素有可访问名。</small></div></div>
+      <div class="check"><span class="ic">✓</span><div><b>320–1440px 无横向溢出</b><small>逐档实测；手机端 01B 转节点列表、01C 转断裂线卡片，不挤压页面。</small></div></div>
+      <div class="check"><span class="ic">✓</span><div><b>减少动态模式</b><small>prefers-reduced-motion 下无流动粒子（实测 0 个）、无呼吸/火花动画。</small></div></div>
+    </div>
+    <p class="note"><b>状态：</b>独立原型（proto-01bc/v3），正式 01B / 01C 仍是 e0ca977 Atlas 版，未被覆盖。深链接候选是我按现有字段提的假设，等你确认或替换后，再落正式页并接统一导航。</p>
+  </section>
+  <footer><span>SHEET 01B / 01C · PROTOTYPE V3 · 2026-12-18</span><span>DATA-VIZ + MOTION · NO PRODUCTION FILES OVERWRITTEN</span></footer>
+</main>
+</body>
+</html>
