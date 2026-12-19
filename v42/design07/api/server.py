@@ -245,6 +245,367 @@ def generate_visual(prompt, size="1024x1024"):
     raise RuntimeError("Seedream 生成失败（当前套餐网关超时或无可用额度）：%s" % last)
 
 
+# ================= 04 创作编辑部 · 新玩法（真实模型调用，不伪造） =================
+import datetime
+import uuid
+
+PLAY_TEXT_MODEL = os.environ.get("EDITORIAL_PLAY_TEXT_MODEL", TEXT_MODEL)
+PLAY_IMAGE_MODEL = os.environ.get("EDITORIAL_PLAY_IMAGE_MODEL", IMAGE_MODEL)
+PLAY_SOURCE = "Agent Plan · 个人版套餐"
+PLAY_BLOCK_WORDS = [
+    "带货", "直播卖货", "挂车", "选品", "电商卖货",
+    "学校", "学院", "大学", "中学", "小学", "幼儿园", "招生", "校名", "课程", "职称", "考核", "院系",
+]
+PLAY_COVER_SIZES = {
+    "3:4": ["1152x1536", "1024x1365", "1024x1024"],
+    "16:9": ["1536x864", "1280x720", "1024x1024"],
+}
+
+
+def _play_now():
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds")
+
+
+def _play_topic(raw):
+    txt = re.sub(r"\s+", " ", str(raw or "")).strip()
+    txt = re.sub(r"^(?:口令[:：]?\s*)?(?:开一场选题会|选题会)[\s:：,，\-]*", "", txt).strip()
+    if len(txt) < 4:
+        raise ValueError("题眼至少 4 个字，再具体一点。")
+    if len(txt) > 80:
+        raise ValueError("题眼最多 80 个字，收束成一个具体现象或判断。")
+    for w in PLAY_BLOCK_WORDS:
+        if w in txt:
+            raise ValueError("这个题眼不在 04 编辑部的选题边界内（不带货、不碰校园事务），换一个现象或判断试试。")
+    return txt
+
+
+def _play_usage(u):
+    if not isinstance(u, dict):
+        return {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None}
+    def _n(k):
+        v = u.get(k)
+        return int(v) if isinstance(v, (int, float)) else None
+    return {
+        "prompt_tokens": _n("prompt_tokens"),
+        "completion_tokens": _n("completion_tokens"),
+        "total_tokens": _n("total_tokens"),
+        "prompt_tokens_details": u.get("prompt_tokens_details"),
+        "completion_tokens_details": u.get("completion_tokens_details"),
+    }
+
+
+def _play_meta(kind, secs, usage, attempts, extra=None):
+    meta = {
+        "call_id": uuid.uuid4().hex[:10],
+        "kind": kind,
+        "model": PLAY_TEXT_MODEL,
+        "secs": round(secs, 2),
+        "attempts": attempts,
+        "usage": _play_usage(usage),
+        "source": PLAY_SOURCE,
+        "billing": "套餐内（Agent Plan）",
+        "cash_cost": 0,
+        "ts": _play_now(),
+    }
+    if extra:
+        meta.update(extra)
+    return meta
+
+
+def _play_chat_once(messages, max_tokens, temperature, timeout):
+    key = _read_key()
+    if not key:
+        raise RuntimeError("服务端未配置 ARK_API_KEY")
+    payload = {
+        "model": PLAY_TEXT_MODEL,
+        "messages": messages,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "thinking": {"type": "disabled"},
+        "stream": True,
+        "stream_options": {"include_usage": True},
+    }
+    req = urllib.request.Request(
+        ARK_BASE + "/chat/completions",
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "Accept": "text/event-stream"},
+    )
+    t0 = time.time()
+    parts, usage, finish_reason, saw_done = [], {}, None, False
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            for raw in r:
+                line = raw.decode("utf-8", "ignore").strip()
+                if not line.startswith("data:"):
+                    continue
+                data = line[5:].strip()
+                if data == "[DONE]":
+                    saw_done = True
+                    break
+                try:
+                    obj = json.loads(data)
+                except Exception:
+                    continue
+                if obj.get("usage"):
+                    usage = obj["usage"]
+                for ch in obj.get("choices") or []:
+                    if ch.get("finish_reason"):
+                        finish_reason = ch["finish_reason"]
+                    delta = ch.get("delta") or ch.get("message") or {}
+                    c = delta.get("content")
+                    if isinstance(c, list):
+                        c = "".join(p.get("text", "") for p in c if isinstance(p, dict))
+                    if c:
+                        parts.append(c)
+    except urllib.error.HTTPError as e:
+        detail = ""
+        try:
+            detail = e.read().decode("utf-8", "ignore")[:300]
+        except Exception:
+            pass
+        err = RuntimeError("方舟返回 HTTP %s：%s" % (e.code, detail))
+        err.http_status = e.code
+        raise err
+    except Exception as e:
+        raise RuntimeError("方舟请求失败：%s" % e)
+    content = "".join(parts).strip()
+    if not content:
+        raise RuntimeError("方舟流式响应为空")
+    if finish_reason == "length":
+        raise RuntimeError("模型输出达到长度上限，已中断")
+    if finish_reason is None and not saw_done:
+        raise RuntimeError("流式响应提前中断（未收到完成标记）")
+    return content, round(time.time() - t0, 2), usage
+
+
+def _play_chat(messages, max_tokens=1200, temperature=0.55, timeout=55):
+    last = None
+    for attempt in range(1, 3):
+        try:
+            content, secs, usage = _play_chat_once(messages, max_tokens, temperature, timeout)
+            return content, secs, usage, attempt
+        except Exception as e:
+            last = e
+            status = getattr(e, "http_status", None)
+            sys.stderr.write("[editorial-play] chat attempt %d failed: %s\n" % (attempt, e))
+            if status in (400, 401, 403, 404):
+                break
+            if attempt < 2:
+                time.sleep(1.2)
+    raise RuntimeError("语言模型调用失败：%s" % last)
+
+
+def _play_array(v, fallback=None):
+    if isinstance(v, list):
+        return [str(x).strip() for x in v if str(x).strip()]
+    if isinstance(v, str) and v.strip():
+        return [v.strip()]
+    return fallback or []
+
+
+PLAY_BRIEF_SYS = """你是凌哥工作台 04「创作编辑部」的选题会。服务张凌博士的决策推演内容矩阵，系列是《选择的代价》。
+你的任务：把用户给的题眼/现象，拆成一条值得拍的决策推演短视频选题——不写流量题，不写标题党，讲清条件、机制、代价与观测指标。
+
+硬边界（必须遵守）：
+- 不带货、不推荐商品、不做直播卖货/选品内容；不讨论任何学校、校园、教育机构相关事务。
+- 涉及地缘、政策、公共议题时，只写条件、机制与可观测指标，不作对错判断，措辞克制。
+- 不编造数据、案例、机构或引用；如需举例数字，必须明确写成“假设”。
+- 标题锋利但不羞辱读者，不用“震惊/必看/封神”等廉价词。
+
+只输出一个合法 JSON 对象，不要 Markdown 代码块，不要额外解释，结构严格如下：
+{
+  "thesis": "核心判断，26-42字，一句话，有反常识但讲得通",
+  "angle": "切入角度，55-90字，说明从什么常见误区切入",
+  "tension": "真正的矛盾或代价，35-65字",
+  "audience": ["3类具体受众，每类6-14字"],
+  "titles": ["备选标题1，≤22字", "备选标题2，≤22字", "备选标题3，≤22字"],
+  "redteam": [
+    {"knife": "立场刀", "issue": "可能的立场偏颇或绝对化", "fix": "修订办法"},
+    {"knife": "证据刀", "issue": "证据/事实薄弱点", "fix": "修订办法"},
+    {"knife": "表达刀", "issue": "表达上容易变成流量话术的点", "fix": "修订办法"}
+  ],
+  "boundary": "边界声明，≤55字"
+}"""
+
+
+def play_brief(body):
+    topic = _play_topic(body.get("topic"))
+    messages = [
+        {"role": "system", "content": PLAY_BRIEF_SYS},
+        {"role": "user", "content": "题眼/现象：%s\n请按规定的 JSON 结构完成选题拆解。" % topic},
+    ]
+    text, secs, usage, attempts = _play_chat(messages, max_tokens=1000, temperature=0.55, timeout=55)
+    try:
+        out = parse_json(text)
+    except Exception:
+        raise RuntimeError("模型已返回，但未解析为结构化选题拆解：" + text[:180])
+    if not isinstance(out, dict):
+        raise RuntimeError("模型返回格式不是 JSON 对象")
+    for k in ("thesis", "angle", "tension", "boundary"):
+        if not isinstance(out.get(k), str) or len(out[k].strip()) < 4:
+            raise RuntimeError("模型返回缺少字段：%s" % k)
+    out["topic"] = topic
+    out["audience"] = _play_array(out.get("audience"))
+    out["titles"] = _play_array(out.get("titles"))[:4]
+    rt = out.get("redteam")
+    out["redteam"] = rt if isinstance(rt, list) else []
+    if not out["titles"]:
+        raise RuntimeError("模型返回缺少备选标题")
+    meta = _play_meta("brief", secs, usage, attempts)
+    return {"ok": True, "data": out, "meta": meta}
+
+
+PLAY_SCRIPT_SYS = """你是凌哥工作台 04「创作编辑部」的主编 + 红队 + 质检。基于已完成的拆题，写一版可直接拍摄的成片包。
+内容标准：先推演，再判断；口语化、短句、有判断也有机制；不写流量题、不做带货、不碰任何学校/校园/教育机构事务；地缘政策只讲条件、机制与观测指标，不作对错判断；不编造数据/案例/引用，假设数字要标注“假设”。
+
+只输出一个合法 JSON 对象，不要 Markdown 代码块，不要额外解释，结构严格如下：
+{
+  "title": "最终推荐标题，≤24字，不用感叹号",
+  "alt_titles": ["备选标题1", "备选标题2", "备选标题3"],
+  "hook": "开场3秒钩子，≤42字",
+  "oral_60": "60秒口播稿，160-220字，口语短句，结尾留一个可讨论的问题",
+  "oral_90": "90秒口播稿，260-330字，比60秒版多给一层机制或反例",
+  "storyboard": [
+    {"sec": "0-5s", "visual": "画面/镜头描述", "vo": "对应口播", "on_screen": "屏幕字，≤12字"}
+  ],
+  "cover": {
+    "main": "封面主文案，6-11字，像杂志标题，不用感叹号",
+    "sub": "封面副文案，10-18字",
+    "scene": "给 Seedream 的封面底图画面描述，中文，40-70字，只写场景/物件/光线/构图，严禁包含任何文字、字母、数字、logo"
+  },
+  "redteam_final": ["红队修订/保留意见，2-3条，每条≤45字"],
+  "qc": ["质检结论，2-3条，每条≤45字"],
+  "next_step": "发布后最该看的一项复盘指标或下一步动作，≤40字",
+  "boundary": "边界声明，≤50字"
+}
+要求 storyboard 必须 4-5 个镜头，sec 连续覆盖到 60 秒左右；oral_60 与口播镜头对应。"""
+
+
+def play_script(body):
+    topic = _play_topic(body.get("topic"))
+    brief = body.get("brief") if isinstance(body.get("brief"), dict) else {}
+    thesis = str(brief.get("thesis") or body.get("thesis") or "").strip()[:160]
+    angle = str(brief.get("angle") or "").strip()[:220]
+    titles = _play_array(brief.get("titles") or body.get("titles"))[:4]
+    if not thesis:
+        raise ValueError("缺少上一步的核心判断，请先完成拆题")
+    messages = [
+        {"role": "system", "content": PLAY_SCRIPT_SYS},
+        {"role": "user", "content": (
+            "题眼：%s\n核心判断：%s\n切入角度：%s\n备选标题：%s\n"
+            "请输出最终成片包 JSON。"
+        ) % (topic, thesis, angle or "未提供", " / ".join(titles) or "未提供")},
+    ]
+    text, secs, usage, attempts = _play_chat(messages, max_tokens=2000, temperature=0.6, timeout=58)
+    try:
+        out = parse_json(text)
+    except Exception:
+        raise RuntimeError("模型已返回，但未解析为结构化成片包：" + text[:180])
+    if not isinstance(out, dict):
+        raise RuntimeError("模型返回格式不是 JSON 对象")
+    for k in ("title", "hook", "oral_60", "oral_90", "next_step", "boundary"):
+        if not isinstance(out.get(k), str) or len(out[k].strip()) < 3:
+            raise RuntimeError("模型返回缺少字段：%s" % k)
+    cover = out.get("cover")
+    if not isinstance(cover, dict) or not all(isinstance(cover.get(x), str) and cover[x].strip() for x in ("main", "sub", "scene")):
+        raise RuntimeError("模型返回缺少封面文案或底图场景")
+    out["alt_titles"] = _play_array(out.get("alt_titles"))[:4]
+    sb = out.get("storyboard")
+    out["storyboard"] = sb if isinstance(sb, list) else []
+    out["redteam_final"] = _play_array(out.get("redteam_final"))
+    out["qc"] = _play_array(out.get("qc"))
+    out["topic"] = topic
+    meta = _play_meta("script", secs, usage, attempts)
+    return {"ok": True, "data": out, "meta": meta}
+
+
+def play_cover(body):
+    ratio = str(body.get("ratio") or "3:4").strip()
+    if ratio not in PLAY_COVER_SIZES:
+        raise ValueError("只支持 3:4 或 16:9 封面")
+    topic = _play_topic(body.get("topic"))
+    main = str(body.get("main") or "").strip()[:24]
+    sub = str(body.get("sub") or "").strip()[:36]
+    scene = re.sub(r"\s+", " ", str(body.get("scene") or "")).strip()[:110]
+    if len(scene) < 8:
+        raise ValueError("封面底图场景描述过短，无法出图")
+    ratio_txt = "3:4 竖版构图，右上或左上暗部留出标题负空间" if ratio == "3:4" else "16:9 横版构图，左侧暗部留出标题负空间"
+    prompt = ("《选择的代价》栏目封面底图，深色电影质感，暖金与冷蓝对比，强视觉隐喻，无任何文字字母数字logo水印边框。"
+              "场景：%s。%s。") % (scene, ratio_txt)
+    prompt = re.sub(r"\s+", " ", prompt).strip()[:190]
+    last = None
+    used_size = PLAY_COVER_SIZES[ratio][0]
+    for attempt in range(1, 3):
+        try:
+            for size in PLAY_COVER_SIZES[ratio]:
+                used_size = size
+                payload = {"model": PLAY_IMAGE_MODEL, "prompt": prompt, "size": size, "watermark": False}
+                data, secs = _post("/images/generations", payload, timeout=62)
+                item = (data.get("data") or [{}])[0]
+                url = item.get("url") or ""
+                b64 = item.get("b64_json") or ""
+                image_uri = ""
+                if url:
+                    try:
+                        req = urllib.request.Request(url, headers={"User-Agent": "LingEditorialPlay/1.0"})
+                        with urllib.request.urlopen(req, timeout=25) as rr:
+                            raw = rr.read(9 * 1024 * 1024)
+                            ctype = (rr.headers.get("Content-Type") or "image/jpeg").split(";")[0]
+                        image_uri = "data:%s;base64,%s" % (ctype, base64.b64encode(raw).decode("ascii"))
+                    except Exception as dl_err:
+                        sys.stderr.write("[editorial-play] cover download fallback to url: %s\n" % dl_err)
+                elif b64:
+                    image_uri = "data:image/png;base64,%s" % b64
+                if not url and not image_uri:
+                    raise RuntimeError("Seedream 未返回图片")
+                native = size == PLAY_COVER_SIZES[ratio][0]
+                meta = {
+                    "call_id": uuid.uuid4().hex[:10],
+                    "kind": "cover",
+                    "model": PLAY_IMAGE_MODEL,
+                    "secs": round(secs, 2),
+                    "attempts": attempt,
+                    "size": size,
+                    "ratio": ratio,
+                    "native_ratio": native,
+                    "images": 1,
+                    "usage": None,
+                    "source": PLAY_SOURCE,
+                    "billing": "套餐内（Agent Plan）",
+                    "cash_cost": 0,
+                    "ts": _play_now(),
+                }
+                return {"ok": True, "data": {
+                    "ratio": ratio, "size": size, "url": url, "image": image_uri,
+                    "prompt_used": prompt, "cover_main": main, "cover_sub": sub, "topic": topic,
+                }, "meta": meta}
+        except urllib.error.HTTPError as e:
+            detail = ""
+            try:
+                detail = e.read().decode("utf-8", "ignore")[:260]
+            except Exception:
+                pass
+            last = "Seedream HTTP %s：%s" % (e.code, detail)
+            sys.stderr.write("[editorial-play] cover attempt %d failed: %s\n" % (attempt, last))
+            if e.code in (400, 401, 403, 404) and ("size" not in detail.lower() and "尺寸" not in detail and "resolution" not in detail.lower()):
+                break
+        except Exception as e:
+            last = str(e)
+            sys.stderr.write("[editorial-play] cover attempt %d failed: %s\n" % (attempt, last))
+        if attempt < 2:
+            time.sleep(1.0)
+    raise RuntimeError("Seedream 封面生成失败：%s" % last)
+
+
+def play_health():
+    return {
+        "ok": True, "service": "editorial-play", "ark": bool(_read_key()),
+        "text_model": PLAY_TEXT_MODEL, "image_model": PLAY_IMAGE_MODEL, "base": ARK_BASE,
+        "source": PLAY_SOURCE, "sizes": {k: v[0] for k, v in PLAY_COVER_SIZES.items()},
+        "time": _play_now(),
+    }
+
+
 CACHE = {}
 CACHE_LOCK = threading.Lock()
 RATE = {}
@@ -293,6 +654,9 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if self.path.split("?")[0] in ("/api/play/health", "/api/editorial-play/health"):
+            self._json(200, play_health())
+            return
         if self.path.split("?")[0] in ("/api/health", "/health"):
             self._json(200, {"ok": True, "service": "design07", "ark": bool(_read_key()), "text_model": TEXT_MODEL,
                              "vision_model": VISION_MODEL, "image_model": IMAGE_MODEL, "base": ARK_BASE,
@@ -302,7 +666,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?")[0]
-        if path not in ("/api/consult", "/api/reference-image"):
+        if path not in ("/api/consult", "/api/reference-image", "/api/play/brief", "/api/play/script", "/api/play/cover"):
             self._json(404, {"ok": False, "error": "not found"})
             return
         ip = self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
@@ -320,7 +684,13 @@ class Handler(BaseHTTPRequestHandler):
             self._json(400, {"ok": False, "error": "请求格式错误：%s" % e})
             return
         try:
-            if path == "/api/consult":
+            if path == "/api/play/brief":
+                self._json(200, play_brief(body))
+            elif path == "/api/play/script":
+                self._json(200, play_script(body))
+            elif path == "/api/play/cover":
+                self._json(200, play_cover(body))
+            elif path == "/api/consult":
                 role = "motion" if body.get("role") == "motion" else "art"
                 target = str(body.get("target") or "")[:80]
                 request = str(body.get("request") or "").strip()[:800]

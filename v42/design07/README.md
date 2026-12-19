@@ -19,6 +19,12 @@
 | GET | `/api/health` | 返回服务与模型在线状态 |
 | POST | `/api/consult` | 输入 `role/target/request/url/image/html`；有截图时先由方舟视觉模型识别构图与层级，再由文本模型生成完整即插即用提示词 |
 | POST | `/api/reference-image` | 按需调用 Seedream 生成一张视觉参考图（默认 `doubao-seedream-5.0-flash`） |
+| GET | `/api/play/health` | 04 创作编辑部「新玩法」健康检查（返回文本/图像模型与真实尺寸） |
+| POST | `/api/play/brief` | 04 新玩法第 1 步：题眼拆解、核心判断、备选标题与红队第一刀（真实流式语言模型 + Tokens 记账） |
+| POST | `/api/play/script` | 04 新玩法第 2 步：推荐标题、60/90 秒口播、分镜、封面文案、红队终审与质检 |
+| POST | `/api/play/cover` | 04 新玩法第 3/4 步：Seedream 真实出图 3:4（1152×1536）与 16:9（1536×864），返回 base64 图片与真实元数据 |
+
+> 04 新玩法共用本函数线上地址，只走 Agent Plan 套餐、不自动切按量现金；前后端双边拦截带货与校园事务题眼。更新后端时：`ve vefaas fn push --id gzcdoiyx --yes` 后 `ve vefaas fn release --id gzcdoiyx --yes`。
 
 本地启动：
 
