@@ -339,6 +339,38 @@ def cover_lines(t):
             lines = [title[:half], title[half:]]
     return lines[:2]
 
+def slim_slate(payload, keep_min=3, keep_max=6):
+    """收敛今日选题到 3-6 个：top3 已发布优先 + 每条内容线各保 1 题；其余进 reserve 备用，不删除。"""
+    topics = payload.get('topics') or []
+    published = [t for t in topics if isinstance(t.get('cover_rank'), int)]
+    published.sort(key=lambda t: t['cover_rank'])
+    kept = published[:keep_min]
+    kept_ids = {t['id'] for t in kept}
+    # 每条内容线补 no 最小的一条（且未在 kept 中）
+    by_line = {}
+    for t in topics:
+        by_line.setdefault(t.get('line') or '全部', []).append(t)
+    for line, arr in by_line.items():
+        arr.sort(key=lambda t: (t.get('no') or ''))
+        for t in arr:
+            if len(kept) >= keep_max:
+                break
+            if t['id'] in kept_ids:
+                continue
+            if line in {k['line'] for k in kept}:
+                # 该线已有代表，不再补
+                continue
+            kept.append(t)
+            kept_ids.add(t['id'])
+            break
+    kept.sort(key=lambda t: (t.get('no') or ''))
+    reserve = [t for t in topics if t['id'] not in kept_ids]
+    payload['topics'] = kept
+    payload['reserve'] = reserve
+    payload['selection_note'] = (payload.get('selection_note') or '') + (
+        '｜ 2026-12-20 按凌哥口径收敛：top3 已发布 + 每条内容线各保 1 题 = %d 个，其余 %d 个入备用库' % (len(kept), len(reserve)))
+    return len(kept), len(reserve)
+
 def main():
     latest_path = os.path.join(DATA_DIR, 'latest.json')
     payload = json.load(open(latest_path, encoding='utf-8'))
@@ -373,11 +405,12 @@ def main():
         t['pack'] = pack
         made += 1
         print('packed', tid, '| han=%d score=%d' % (n, pack['score']), '|', lines)
+    kept, reserved = slim_slate(payload)
     json.dump(payload, open(latest_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     # 同步 latest.js
     js = 'window.EDITORIAL_DAILY = ' + json.dumps(payload, ensure_ascii=False) + ';'
     open(os.path.join(DATA_DIR, 'latest.js'), 'w', encoding='utf-8').write(js)
-    print('done. topics packed:', made)
+    print('done. topics packed:', made, '| slate kept:', kept, '| reserve:', reserved)
 
 if __name__ == '__main__':
     main()
