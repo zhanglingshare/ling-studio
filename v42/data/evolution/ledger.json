@@ -4,19 +4,16 @@
     "name": "Ling Evolution Core",
     "version": "1.0.0",
     "mode": "manual",
-    "generated_at": "2026-12-20T04:53:17+08:00"
+    "generated_at": "2026-12-20T04:57:15+08:00"
   },
   "summary": {
     "pages_total": 6,
     "status_counts": {
       "live": 1,
       "manual": 1,
-      "ok": 3,
-      "partial": 1
+      "ok": 4
     },
-    "attention": [
-      "05 产业决策推演：双源同步 · 推荐已生成 · 函数待接"
-    ],
+    "attention": [],
     "candidates": 12,
     "model_calls_this_run": 0
   },
@@ -417,8 +414,8 @@
       "name": "产业决策推演",
       "route": "research/05.html",
       "data_file": "data/needs05.json + opportunity-daily.json",
-      "status": "partial",
-      "status_label": "双源同步 · 推荐已生成 · 函数待接",
+      "status": "ok",
+      "status_label": "双源同步 · 推荐已生成 · 机会观察已上屏",
       "freshness": {
         "latest": "2026-12-19",
         "days": 1,
@@ -430,6 +427,7 @@
         "opportunities": 85,
         "recommendations": 8,
         "function_code": true,
+        "widget_mounted": true,
         "function_wired": false
       },
       "checks": [
@@ -452,6 +450,12 @@
           "detail": "opportunity-recommendations.json 8 条"
         },
         {
+          "key": "widget_mounted",
+          "ok": true,
+          "label": "机会观察已上屏",
+          "detail": "research/05.html 已挂载 opportunity05.js（静态推荐快照，不改动原页面）"
+        },
+        {
           "key": "function_code",
           "ok": true,
           "label": "veFaaS 机会函数代码",
@@ -460,14 +464,12 @@
         {
           "key": "function_wired",
           "ok": false,
-          "label": "前端已接机会函数",
-          "detail": "前端只读静态 JSON，没有调用 opportunity05 函数"
+          "label": "实时问一问函数已接",
+          "detail": "静态快照已上屏；实时问一问入口待启（函数只走 Agent Plan，需口令）"
         }
       ],
-      "issues": [
-        "opportunity05 函数代码存在但前端未调用：有函数、没接线；为不破坏现有 UI，留待凌哥确认入口"
-      ],
-      "next_action": "两条数据线已对齐、推荐快照已生成；剩下只差在既有 05 页安全接上机会函数入口（不破坏现有 UI，需先过概念确认）。",
+      "issues": [],
+      "next_action": "两条数据线已对齐、推荐快照已生成并挂到 05 页底部；下一步如要接实时问一问，需带口令+Agent Plan，先确认入口再动。",
       "candidates": [
         {
           "id": "05-evidence-card",
@@ -485,14 +487,14 @@
           "status": "candidate"
         },
         {
-          "id": "05-wire-function",
+          "id": "05-live-function",
           "layer": "能力层",
           "title": "把 opportunity05 接成“实时问一问”，静态快照仍由离线生成",
-          "action": "前端增加一个按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数只走 Agent Plan，不自动切现金。",
-          "why": "函数已写但没接线，属于沉没能力。",
+          "action": "在已上屏的机会观察模块增加按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数只走 Agent Plan，不自动切现金。",
+          "why": "函数已写但未接实时入口；当前为离线推荐的只读快照。",
           "evidence": [
             "functions/opportunity05/index.py: POST + Bearer 口令",
-            "前端未调用"
+            "opportunity05.js 已挂载到 research/05.html"
           ],
           "score": 78,
           "effort": "M",
@@ -505,9 +507,10 @@
         "v42/opportunity-daily.json",
         "v42/opportunity-recommendations.json",
         "functions/opportunity05/index.py",
-        "v42/research/05.html"
+        "v42/research/05.html",
+        "v42/opportunity05.js"
       ],
-      "status_rank": 3
+      "status_rank": 5
     },
     {
       "id": "06",
@@ -635,7 +638,7 @@
       "status_label": "函数在线 · 缺沉淀",
       "freshness": {
         "latest": "实时",
-        "checked_at": "2026-12-20T04:53:17+08:00",
+        "checked_at": "2026-12-20T04:57:15+08:00",
         "api": "https://submvbje5gbsmunmfopf1.apigateway-cn-beijing.volceapi.com"
       },
       "metrics": {
@@ -647,7 +650,7 @@
           "vision_model": "doubao-seed-2-1-pro-260628",
           "image_model": "doubao-seedream-5.0-flash",
           "base": "https://ark.cn-beijing.volces.com/api/plan/v3",
-          "time": "2026-12-20 04:53:17"
+          "time": "2026-12-20 04:57:15"
         },
         "http": 200,
         "play_http": 401,
@@ -868,14 +871,14 @@
       "page_name": "创意设计局"
     },
     {
-      "id": "05-wire-function",
+      "id": "05-live-function",
       "layer": "能力层",
       "title": "把 opportunity05 接成“实时问一问”，静态快照仍由离线生成",
-      "action": "前端增加一个按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数只走 Agent Plan，不自动切现金。",
-      "why": "函数已写但没接线，属于沉没能力。",
+      "action": "在已上屏的机会观察模块增加按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数只走 Agent Plan，不自动切现金。",
+      "why": "函数已写但未接实时入口；当前为离线推荐的只读快照。",
       "evidence": [
         "functions/opportunity05/index.py: POST + Bearer 口令",
-        "前端未调用"
+        "opportunity05.js 已挂载到 research/05.html"
       ],
       "score": 78,
       "effort": "M",
@@ -1144,6 +1147,50 @@
         "03": "manual",
         "04": "ok",
         "05": "partial",
+        "06": "ok",
+        "07": "live"
+      },
+      "candidates": 12,
+      "model_calls": 0,
+      "tokens": 0,
+      "images": 0,
+      "cash": 0,
+      "note": "进化核心首轮体检：只读真实数据/额度，不调用模型、不出图、不自动改页面"
+    },
+    {
+      "run_id": "20261220T045711",
+      "generated_at": "2026-12-20T04:57:11+08:00",
+      "mode": "manual",
+      "scope": [
+        "05"
+      ],
+      "page_status": {
+        "05": "ok"
+      },
+      "candidates": 2,
+      "model_calls": 0,
+      "tokens": 0,
+      "images": 0,
+      "cash": 0,
+      "note": "进化核心首轮体检：只读真实数据/额度，不调用模型、不出图、不自动改页面"
+    },
+    {
+      "run_id": "20261220T045715",
+      "generated_at": "2026-12-20T04:57:15+08:00",
+      "mode": "manual",
+      "scope": [
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "page_status": {
+        "02": "ok",
+        "03": "manual",
+        "04": "ok",
+        "05": "ok",
         "06": "ok",
         "07": "live"
       },

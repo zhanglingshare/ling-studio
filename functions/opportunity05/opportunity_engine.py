@@ -53,6 +53,8 @@ def recommend(items,n=8,exclude=None):
                 x[k]=original[k]
         if not x.get("region"):
             x["region"]=byid[ids[0]].get("region") or "跨领域"
+        if not x.get("summary"):
+            x["summary"]="；".join(s for s in [x.get("obstacle"), x.get("application")] if s)[:180]
         x["handoffs"]=[
             {"role":"线索侦察","method":"采集去重","output":{"count":len(rows),"matched":len(ids)}},
             {"role":"需求分析","method":MODELS[0][1],"output":{"signals":related[:5]},"trace":t1},

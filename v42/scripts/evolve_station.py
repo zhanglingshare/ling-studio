@@ -399,13 +399,15 @@ def build_05():
     o_date = (opp.get("items") or [{}])[0].get("date") or parse_date(opp.get("generated"))
     n_age, o_age = days_ago(n_date), days_ago(o_date)
     fn_code = (REPO / "functions" / "opportunity05" / "index.py").is_file()
-    # 前端是否真正调用 opportunity05 函数（不是只读静态 JSON）
-    wired = False
+    # 前端是否已经挂载机会观察组件 / 是否真正调用 opportunity05 实时函数
+    live_wired = False
     for p in list((V42 / "research").glob("*.js")) + list(V42.glob("needs05.js")) + list(V42.glob("opportunity05.js")):
         txt = p.read_text(encoding="utf-8", errors="ignore")
         if re.search(r"/api/opportunit|opportunity05.*fetch|functions\.app", txt):
-            wired = True
+            live_wired = True
             break
+    page05 = (V42 / "research" / "05.html").read_text(encoding="utf-8", errors="ignore") if (V42 / "research" / "05.html").is_file() else ""
+    mounted = "opportunity05.js" in page05 and 'id="opportunity05"' in page05
     opp_age = days_ago(o_date)
     rec_items = len((rec or {}).get("items") or []) if isinstance(rec, dict) else 0
     synced = (n_age is not None and n_age <= 2) and (opp_age is not None and opp_age <= 2) and rec_items > 0
@@ -413,8 +415,9 @@ def build_05():
         {"key": "needs_fresh", "ok": n_age is not None and n_age <= 2, "label": "需求场新鲜度", "detail": f"needs05.json date={n_date}，距今 {n_age} 天"},
         {"key": "opportunity_fresh", "ok": opp_age is not None and opp_age <= 2, "label": "机会信号新鲜度", "detail": f"opportunity-daily {o_date}（{len(opp.get('items') or [])} 条），距今 {opp_age} 天"},
         {"key": "recommendations_present", "ok": rec_items > 0, "label": "AI 推荐快照", "detail": f"opportunity-recommendations.json {rec_items} 条" if rec_items else "opportunity-recommendations.json 缺失"},
+        {"key": "widget_mounted", "ok": mounted, "label": "机会观察已上屏", "detail": "research/05.html 已挂载 opportunity05.js（静态推荐快照，不改动原页面）" if mounted else "原 05 页面尚未挂载机会观察组件"},
         {"key": "function_code", "ok": fn_code, "label": "veFaaS 机会函数代码", "detail": "functions/opportunity05/index.py 存在" if fn_code else "未找到函数代码"},
-        {"key": "function_wired", "ok": wired, "label": "前端已接机会函数", "detail": "前端有调用路径" if wired else "前端只读静态 JSON，没有调用 opportunity05 函数"},
+        {"key": "function_wired", "ok": live_wired, "label": "实时问一问函数已接", "detail": "前端已调用机会函数" if live_wired else "静态快照已上屏；实时问一问入口待启（函数只走 Agent Plan，需口令）"},
     ]
     issues = []
     if not synced:
@@ -422,40 +425,39 @@ def build_05():
             issues.append(f"needs05.json 停在 {n_date}（{n_age} 天前），与机会信号不同步")
         if rec_items == 0:
             issues.append("opportunity-recommendations.json 缺失，05 页看不到 AI 排序推荐")
-    if fn_code and not wired:
-        issues.append("opportunity05 函数代码存在但前端未调用：有函数、没接线；为不破坏现有 UI，留待凌哥确认入口")
+    if not mounted:
+        issues.append("机会观察组件尚未挂载到 research/05.html")
     cands = []
     if not synced:
         cands.append(candidate("05-sync-lines", "数据层", "05 两条数据线同步刷一次",
                   "手动跑 needs05_build.py / judge.py 生成最新需求场，再用 Plan 模型生成 opportunity-recommendations.json；两条数据都带 generated_at 与来源。",
                   f"needs05={n_date}，opportunity={o_date}，相差 {abs((parse_date(o_date) - parse_date(n_date)).days) if parse_date(o_date) and parse_date(n_date) else '?'} 天。",
                   [f"needs05.date={n_date}", f"opportunity.date={o_date}"], 90, "M"))
-    cands += [
-        candidate("05-evidence-card", "规则层", "机会卡强制四栏：来源 / 反证 / 付费证据 / 下一步验证",
+    cands.append(candidate("05-evidence-card", "规则层", "机会卡强制四栏：来源 / 反证 / 付费证据 / 下一步验证",
                   "在机会卡数据契约里加这四个字段；缺任一项的卡只能进候选池，不能上主推。生成脚本按真实链接校验，不编造。",
                   "当前 opportunity-daily 有 85 条信号，推荐卡已有 counterpoint 与 evidence，但付费证据与下一步验证未做统一强制栏。",
-                  ["opportunity-daily.items=85", "functions/opportunity05/index.py 已有 recommend 结构"], 86, "M"),
-        candidate("05-wire-function", "能力层", "把 opportunity05 接成“实时问一问”，静态快照仍由离线生成",
-                  "前端增加一个按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数只走 Agent Plan，不自动切现金。",
-                  "函数已写但没接线，属于沉没能力。",
-                  ["functions/opportunity05/index.py: POST + Bearer 口令", "前端未调用"], 78, "M"),
-    ]
-    if not wired and synced:
-        status, label = "partial", "双源同步 · 推荐已生成 · 函数待接"
+                  ["opportunity-daily.items=85", "functions/opportunity05/index.py 已有 recommend 结构"], 86, "M"))
+    if not live_wired:
+        cands.append(candidate("05-live-function", "能力层", "把 opportunity05 接成“实时问一问”，静态快照仍由离线生成",
+                  "在已上屏的机会观察模块增加按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数只走 Agent Plan，不自动切现金。",
+                  "函数已写但未接实时入口；当前为离线推荐的只读快照。",
+                  ["functions/opportunity05/index.py: POST + Bearer 口令", "opportunity05.js 已挂载到 research/05.html"], 78, "M"))
+    if synced and mounted:
+        status, label = "ok", "双源同步 · 推荐已生成 · 机会观察已上屏"
     elif synced:
-        status, label = "ok", "双源同步 · 推荐已生成 · 函数已接"
+        status, label = "partial", "双源同步 · 推荐已生成 · 组件待挂载"
     else:
-        status, label = "partial", "双源不同步 · 函数未接线"
+        status, label = "partial", "双源不同步 · 组件待挂载"
     return {
         "id": "05", "name": "产业决策推演", "route": "research/05.html", "data_file": "data/needs05.json + opportunity-daily.json",
         "status": status, "status_label": label,
         "freshness": {"latest": o_date, "days": opp_age, "needs_date": n_date, "needs_days": n_age},
-        "metrics": {"needs": len(needs.get("needs") or []), "opportunities": len(opp.get("items") or []), "recommendations": rec_items, "function_code": fn_code, "function_wired": wired},
+        "metrics": {"needs": len(needs.get("needs") or []), "opportunities": len(opp.get("items") or []), "recommendations": rec_items, "function_code": fn_code, "widget_mounted": mounted, "function_wired": live_wired},
         "checks": checks,
         "issues": issues,
-        "next_action": "两条数据线已对齐、推荐快照已生成；剩下只差在既有 05 页安全接上机会函数入口（不破坏现有 UI，需先过概念确认）。" if synced else "先把两条数据线对齐并补 recommendations；函数可后接。",
+        "next_action": "两条数据线已对齐、推荐快照已生成并挂到 05 页底部；下一步如要接实时问一问，需带口令+Agent Plan，先确认入口再动。" if synced and mounted else "补齐数据并挂载机会观察组件；不改动原有 UI 与导出视频。",
         "candidates": cands,
-        "evidence_files": ["v42/data/needs05.json", "v42/opportunity-daily.json", "v42/opportunity-recommendations.json", "functions/opportunity05/index.py", "v42/research/05.html"],
+        "evidence_files": ["v42/data/needs05.json", "v42/opportunity-daily.json", "v42/opportunity-recommendations.json", "functions/opportunity05/index.py", "v42/research/05.html", "v42/opportunity05.js"],
     }
 
 
