@@ -1,13 +1,13 @@
 {
   "schema": "ling-studio.value-daily.v1",
-  "date": "2026-12-18",
-  "generated_at": "2026-12-18T22:27:52.046459+08:00",
-  "generated_at_display": "2026-12-18 22:27",
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T21:38:58.487063+08:00",
+  "generated_at_display": "2026-12-19 21:38",
   "timezone": "Asia/Shanghai",
   "scan": {
-    "scan_at": "2026-12-18T13:41:37+00:00",
-    "scan_time": "21:41",
-    "scans_total": 17,
+    "scan_at": "2026-12-19T12:59:24+00:00",
+    "scan_time": "20:59",
+    "scans_total": 18,
     "repos_seen": 24,
     "changes_today": 3,
     "changes_recorded": 3,
@@ -20,7 +20,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "21:41",
+        "time": "20:59",
         "url": "https://github.com/zhanglingshare/grade7-math-visualized"
       },
       {
@@ -30,7 +30,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "21:41",
+        "time": "20:59",
         "url": "https://github.com/zhanglingshare/huizhou-radar"
       },
       {
@@ -40,18 +40,11 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "21:41",
+        "time": "20:59",
         "url": "https://github.com/zhanglingshare/ling-studio"
       }
     ],
     "history": [
-      {
-        "date": "2026-12-06",
-        "label": "12.06",
-        "changes": 4,
-        "repos": 24,
-        "at": "00:10"
-      },
       {
         "date": "2026-12-07",
         "label": "12.07",
@@ -142,13 +135,20 @@
         "changes": 3,
         "repos": 24,
         "at": "21:41"
+      },
+      {
+        "date": "2026-12-19",
+        "label": "12.19",
+        "changes": 3,
+        "repos": 24,
+        "at": "20:59"
       }
     ],
-    "pushes_today": 3
+    "pushes_today": 0
   },
   "signals": {
     "total": 85,
-    "generated": "2026-12-18T13:33:44.784426+00:00",
+    "generated": "2026-12-19T12:54:36.279679+00:00",
     "sources": {
       "HN求助": {
         "ok": true,
@@ -169,46 +169,46 @@
     },
     "top": [
       {
-        "title": "Ask HN: Anyone nervous about the future of software engineering?",
+        "title": "Octorun: Run in AI agents in cloud on your hardware",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50951096",
-        "summary": "I spent my whole life thinking about how software should be made and taking pride in keeping my codebase and architecture clean. Now when I open X.com I get int"
+        "url": "https://news.ycombinator.com/item?id=50963686",
+        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
       },
       {
-        "title": "Ask HN: Should HN have its own /meet page?",
+        "title": "In a future where content could be \"perfectly\" AI generated, how would we cope?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50950472",
-        "summary": "meet.hn creator here. With meet.hn trending again (https://news.ycombinator.com/item?id=50947153), I'd like to discuss adding /meet to HN itself again. When I r"
+        "url": "https://news.ycombinator.com/item?id=50963622",
+        "summary": "We are not quite there yet. But AI is coming for everything digital. For some stuff, in a sense it matter s little. Code written by AI can still be judged on it"
       },
       {
-        "title": "Ask HN: Anyone wrapping coding assistant in API proxy?",
+        "title": "Ask HN: ChatGPT vs. Claude – which has a better way of presenting usage limits?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50950213",
-        "summary": "Get more tokens this way. I assume they have ways of blocking this. Goal would be to use my coding assistant like an OpenAI response format."
+        "url": "https://news.ycombinator.com/item?id=50963547",
+        "summary": "I give another try on codex after pause for half a year and hit credits limit. The ChatGPT's way of presenting usage is really confusing to me. Here is how Chat"
       },
       {
-        "title": "Ask HN: Microsoft VEO Situation",
+        "title": "Ask HN: Position of AI use disclosure text",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50950164",
-        "summary": "What is the Microsoft VEO situation has been irl? Saw some really good team engineering leads exit the company."
+        "url": "https://news.ycombinator.com/item?id=50963535",
+        "summary": "Hello! (This post was made without AI.) Isn't common sense to disclose the use of AI at the start of a post, not at the end?!"
       },
       {
-        "title": "Ask HN: Made a launching plat over 100Launches but what HN users want?",
+        "title": "Ask HN: LLM are quite good at producing short technical \"war stories\" fiction",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50949628",
-        "summary": "Hey I am Sahil a 18y/o buidling from Bengaluru , I built showstartup .com a plce where you can launch and a city simulation where real people can meet or bust i"
+        "url": "https://news.ycombinator.com/item?id=50962878",
+        "summary": "LLMs are super competent coder and can do some prose, that fact combined make them good warstories teller. I was fascinated by stories such as the Randar/Nocom "
       },
       {
-        "title": "Ask HN: Does AI unblock research on EM-field interaction with Proteins?",
+        "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50949081",
-        "summary": "I asked LLMs about it but would prefer POVs of humans on this broad, interdisciplinary topic. Why interesting: EEG is very low resolution, capturing synchronize"
+        "url": "https://news.ycombinator.com/item?id=50962809",
+        "summary": "I transferred a domain I have owned for many years from another registrar to Wix. After the transfer, Wix refunded the transaction and blocked my new and only a"
       }
     ]
   },
@@ -246,29 +246,29 @@
     "elapsed_ms": 0
   },
   "image": {
-    "src": "./data/value-daily/2026-12-18-poster.jpg",
-    "file": "2026-12-18-poster.jpg",
+    "src": "./data/value-daily/2026-12-19-poster.jpg",
+    "file": "2026-12-19-poster.jpg",
     "model": "本地数据海报",
     "engine": "本地渲染",
     "quota": null,
-    "generated_at": "2026-12-18T22:27:49.158357+08:00",
+    "generated_at": "2026-12-19T21:38:54.057682+08:00",
     "elapsed_ms": 0,
     "prompt": "fallback poster",
     "source": "fallback"
   },
   "video": {
-    "src": "./data/value-daily/2026-12-18.mp4",
-    "poster": "./data/value-daily/2026-12-18-video-poster.jpg",
-    "file": "2026-12-18.mp4",
+    "src": "./data/value-daily/2026-12-19.mp4",
+    "poster": "./data/value-daily/2026-12-19-video-poster.jpg",
+    "file": "2026-12-19.mp4",
     "duration": 7.5,
     "engine": "程序生成数据短片",
-    "generated_at": "2026-12-18T22:27:52.046031+08:00",
+    "generated_at": "2026-12-19T21:38:58.486605+08:00",
     "source": "local"
   },
   "function": {
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 2919
+    "elapsed_ms": 4472
   }
 }
