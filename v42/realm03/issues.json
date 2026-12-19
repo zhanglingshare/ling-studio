@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-18",
+    "folder": "weeks/2026-12-18",
+    "master": "week.mp4",
+    "format": "1080p · 24 fps",
+    "project": "recent",
+    "works": [
+      {
+        "title": "01B 来路 · 能力传导测绘图",
+        "label": "能力传导",
+        "id": "capability",
+        "scene": "01b",
+        "seconds": 8,
+        "desc": "十站能力流：积累 → 能力 → 组合 → 作品 → 反馈。点选任一节点，看能力如何重新连成一条路。",
+        "action": "打开 01B",
+        "href": "../01b.html",
+        "source": "https://github.com/zhanglingshare/ling-studio/commit/29e1557c1b06d2beb06761ed59490fe7649d6dc7"
+      },
+      {
+        "title": "01C 抵达 · 断裂与深链接",
+        "label": "抵达断裂",
+        "id": "arrival",
+        "scene": "01c",
+        "seconds": 8,
+        "desc": "产品与用户之间断在哪？三条断裂线、三个待验证的深链接候选，逐个切换诊断。",
+        "action": "打开 01C",
+        "href": "../01c.html",
+        "source": "https://github.com/zhanglingshare/ling-studio/commit/29e1557c1b06d2beb06761ed59490fe7649d6dc7"
+      },
+      {
+        "title": "07 创意设计局",
+        "label": "创意设计局",
+        "id": "design07",
+        "scene": "design07",
+        "seconds": 8,
+        "desc": "两个总监、十二个可交互演示。先看效果，再调用方法。",
+        "action": "打开 07",
+        "href": "../design07/index.html",
+        "source": "https://github.com/zhanglingshare/ling-studio/commit/3c38164b78fa3540213e944422359eaa1005bcdd"
+      },
+      {
+        "title": "18 案例库 · 全球 AI 高手方法与提示词",
+        "label": "AI 方法库",
+        "id": "methods",
+        "scene": "methods",
+        "seconds": 8,
+        "desc": "9 个方法条目、7 位外部作者或团队。不是收藏名人金句，而是把公开方法转成可执行、可验证的工作流程。",
+        "action": "打开方法库",
+        "href": "../cases/ai-methods/index.html",
+        "source": "https://github.com/zhanglingshare/ling-studio/commit/6b2e374bc456712b15e2c8912147fba1ace3cb67"
+      }
+    ]
+  },
+  {
     "date": "2026-12-16",
     "folder": "weeks/2026-12-16",
     "master": "garden.mp4",
@@ -42,14 +95,44 @@
     ]
   },
   {
-    "date":"2026-12-14",
-    "folder":"weeks/2026-12-14",
-    "master":"week.mp4",
-    "format":"720p · 60 fps",
-    "works":[
-      {"title":"F1 夜间换胎","label":"F1 赛车","id":"race","scene":"pit","seconds":10,"desc":"从赛车进站到换好轮胎出站，十秒看完整场配合。","action":"玩换胎","href":"../f1/","source":"https://github.com/zhanglingshare/ling-studio/commit/e280faf076ae1049e6ffae618478b33745a70cc3"},
-      {"title":"歼20 夜航","label":"歼20","id":"flight","scene":"air","seconds":12,"desc":"跟着镜头，从夜间机库走向跑道，再飞入夜空。","action":"打开","href":"https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/math-home/airbase3d.html","source":"https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548"},
-      {"title":"苍穹破阵","label":"游戏版初一数学","id":"math","scene":"game","seconds":18,"desc":"飞行途中，哪一个才是一元一次方程？选对了，继续闯关。","action":"玩数学","href":"https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5-delta/","source":"https://github.com/zhanglingshare/grade7-math-visualized/commit/b784744ad093abeed578e35982f142f0024ffdb6"}
+    "date": "2026-12-14",
+    "folder": "weeks/2026-12-14",
+    "master": "week.mp4",
+    "format": "720p · 60 fps",
+    "works": [
+      {
+        "title": "F1 夜间换胎",
+        "label": "F1 赛车",
+        "id": "race",
+        "scene": "pit",
+        "seconds": 10,
+        "desc": "从赛车进站到换好轮胎出站，十秒看完整场配合。",
+        "action": "玩换胎",
+        "href": "../f1/",
+        "source": "https://github.com/zhanglingshare/ling-studio/commit/e280faf076ae1049e6ffae618478b33745a70cc3"
+      },
+      {
+        "title": "歼20 夜航",
+        "label": "歼20",
+        "id": "flight",
+        "scene": "air",
+        "seconds": 12,
+        "desc": "跟着镜头，从夜间机库走向跑道，再飞入夜空。",
+        "action": "打开",
+        "href": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/math-home/airbase3d.html",
+        "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/6bfc753545e6ac799d608f1008f46cea90c33548"
+      },
+      {
+        "title": "苍穹破阵",
+        "label": "游戏版初一数学",
+        "id": "math",
+        "scene": "game",
+        "seconds": 18,
+        "desc": "飞行途中，哪一个才是一元一次方程？选对了，继续闯关。",
+        "action": "玩数学",
+        "href": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5-delta/",
+        "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/b784744ad093abeed578e35982f142f0024ffdb6"
+      }
     ]
   }
 ]
