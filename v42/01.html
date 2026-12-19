@@ -244,6 +244,19 @@ tbody tr.on{background:linear-gradient(90deg,rgba(255,157,66,.14),rgba(255,157,6
   .sheet-foot{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* movie export */
+.tr-row{display:flex;align-items:center;gap:16px}
+.movie-cta{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,157,66,.55);background:linear-gradient(135deg,rgba(255,157,66,.17),rgba(255,157,66,.05));color:#ffb45c;border-radius:999px;padding:7px 13px;font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.05em;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s,background .2s,transform .1s ease}
+.movie-cta svg{width:11px;height:11px;flex:none}
+.movie-cta:hover{border-color:#ff9d42;color:#fff;background:linear-gradient(135deg,rgba(255,157,66,.28),rgba(255,157,66,.1))}
+.movie-cta:active{transform:scale(.96)}
+@media (max-width:880px){
+  .t-right{flex-direction:column;align-items:stretch;gap:10px}
+  .tr-row{width:100%;justify-content:space-between}
+  .mode{width:100%}
+  .movie-cta{padding:6px 11px;font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -271,11 +284,14 @@ tbody tr.on{background:linear-gradient(90deg,rgba(255,157,66,.14),rgba(255,157,6
       <div class="sub">六维能力测绘 · 四个世界 · 一条组合路径 · 点击能力轴查看抵达</div>
     </div>
     <div class="t-right">
-      <nav aria-label="01 子页">
-        <a class="on" href="./01.html" aria-current="page">01A 画像</a>
-        <a href="./01b.html">01B 来路</a>
-        <a href="./01c.html">01C 抵达</a>
-      </nav>
+      <div class="tr-row">
+        <nav aria-label="01 子页">
+          <a class="on" href="./01.html" aria-current="page">01A 画像</a>
+          <a href="./01b.html">01B 来路</a>
+          <a href="./01c.html">01C 抵达</a>
+        </nav>
+        <button class="movie-cta" id="btnMovie" type="button" aria-label="导出 01A 能力地形图视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>导出视频</button>
+      </div>
       <div class="mode" role="tablist" aria-label="口径切换">
         <button type="button" class="on" data-mode="cur" role="tab" aria-selected="true">当前预设</button>
         <button type="button" data-mode="his" role="tab" aria-selected="false">历史轮廓</button>
@@ -321,6 +337,7 @@ tbody tr.on{background:linear-gradient(90deg,rgba(255,157,66,.14),rgba(255,157,6
   <div id="dlgB"></div>
 </dialog>
 
+<script src="./movie-kit.js"></script>
 <script>
 (function(){
   var root=document.documentElement;
@@ -1043,6 +1060,381 @@ tbody tr.on{background:linear-gradient(90deg,rgba(255,157,66,.14),rgba(255,157,6
   booting=false;
   fitGhost();
   if(window.__atlasField) window.__atlasField.burst();
+  window.__ling01Data={DIMS:DIMS,WORLDS:WORLDS};
+})();
+</script>
+<script>
+/* 01A · 逐帧影片导出：复用 movie-kit.js 的 WebCodecs + MP4 封装链路 */
+(function(){
+  'use strict';
+  var E=window.LingExport, U=E.util, D=window.__ling01Data;
+  var DIMS=D.DIMS, WORLDS=D.WORLDS;
+  var ORANGE='#ff9d42', GOLD='#ffb454', CYAN='#5fe7ff', PINK='#ff5f8a', INK='#e8f0fa', MUTED='#7389a4', BLUE='#6c8fb8';
+  var WCOL=['#ffb454','#5fe7ff','#ff9d42','#ff5f8a'];
+  var DUR=26, FPS=60;
+  var IMG={
+    ling:'./assets/profile/01a/ling.webp',
+    city:'./assets/profile/01a/city.webp',
+    edu:'./assets/profile/01a/edu.webp',
+    industry:'./assets/profile/01a/industry.webp',
+    create:'./assets/profile/01a/create.webp'
+  };
+  var WIMG=['city','edu','industry','create'];
+  function gradText(g,s,x,y,size,weight,c0,c1,align,alpha){
+    g.save();
+    if(alpha!=null) g.globalAlpha*=alpha;
+    U.font(g,size,weight);
+    var m=g.measureText(s), w=m.width;
+    var px=align==='center'?x-w/2:align==='right'?x-w:x;
+    var grad=g.createLinearGradient(px,y-size,px+w,y+size*.18);
+    grad.addColorStop(0,c0); grad.addColorStop(.58,c1); grad.addColorStop(1,'#ff8a45');
+    g.fillStyle=grad; g.textAlign='left'; g.textBaseline='alphabetic';
+    g.fillText(s,px,y);
+    g.restore();
+  }
+  function rings(g,cx,cy,t,count,maxR,accent){
+    g.save();
+    for(var i=0;i<count;i++){
+      var r=maxR*(i+1)/count;
+      g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2);
+      g.strokeStyle='rgba(130,170,220,'+(0.12-i*0.012)+')'; g.lineWidth=i===0?1.4:1; g.stroke();
+    }
+    var a=t*.55;
+    g.beginPath(); g.arc(cx,cy,maxR*.86,a,a+1.15);
+    g.strokeStyle=accent||'rgba(255,157,66,.55)'; g.lineWidth=3; g.stroke();
+    g.beginPath(); g.arc(cx,cy,maxR*.66,-a*1.4,-a*1.4+.8);
+    g.strokeStyle='rgba(95,231,255,.35)'; g.lineWidth=2; g.stroke();
+    g.strokeStyle='rgba(130,170,220,.10)'; g.lineWidth=1;
+    g.beginPath(); g.moveTo(cx-maxR,cy); g.lineTo(cx+maxR,cy); g.moveTo(cx,cy-maxR); g.lineTo(cx,cy+maxR); g.stroke();
+    g.restore();
+  }
+  function sceneOpen(g,t,W,H,im){
+    var a=U.easeOut(U.ramp(t,.0,.8));
+    rings(g,1390,540,t,7,560);
+    /* portrait glow + cutout */
+    var pa=U.easeOut(U.ramp(t,.25,.95));
+    if(pa>0 && im.ling){
+      g.save();
+      g.globalAlpha=pa;
+      var glow=g.createRadialGradient(1540,640,80,1540,640,600);
+      glow.addColorStop(0,'rgba(255,157,66,.22)'); glow.addColorStop(.5,'rgba(255,120,50,.07)'); glow.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=glow; g.fillRect(920,60,1000,1020);
+      var ph=780, pw=ph*(im.ling.naturalWidth||615)/(im.ling.naturalHeight||660);
+      var py=220+(1-U.easeOut(U.ramp(t,.25,1.35)))*34;
+      U.drawFit(g,im.ling,1870-pw,py,pw,ph);
+      /* warm rim line on left of portrait */
+      var rim=g.createLinearGradient(1080,0,1320,0);
+      rim.addColorStop(0,'rgba(255,157,66,0)'); rim.addColorStop(.55,'rgba(255,157,66,.18)'); rim.addColorStop(1,'rgba(255,157,66,0)');
+      g.fillStyle=rim; g.fillRect(1080,150,260,820);
+      g.restore();
+    }
+    var x=118;
+    /* overline */
+    var p0=U.easeOut(U.ramp(t,.1,.8));
+    U.text(g,'01A / 个人能力画像 · SHEET 01',x,246,{size:22,weight:800,color:ORANGE,mono:true,letterSpacing:'3px',alpha:p0});
+    /* title lines */
+    var p1=U.easeOut(U.ramp(t,.22,.9));
+    U.text(g,'凌哥的',x,368+(1-p1)*26,{size:92,weight:900,color:INK,alpha:p1});
+    var p2=U.easeOut(U.ramp(t,.42,1.0));
+    gradText(g,'能力地形图',x-4,500+(1-p2)*30,128,900,'#fff0d6',GOLD,'left',p2);
+    /* rule */
+    var rw=U.easeOut(U.ramp(t,.85,.8))*640;
+    var lg=g.createLinearGradient(x,0,x+640,0);
+    lg.addColorStop(0,ORANGE); lg.addColorStop(.6,'rgba(255,157,66,.35)'); lg.addColorStop(1,'rgba(255,157,66,0)');
+    g.fillStyle=lg; g.fillRect(x,536,rw,3);
+    /* sub */
+    var p3=U.easeOut(U.ramp(t,1.0,.8));
+    U.text(g,'六维能力测绘 · 四个世界 · 一条组合路径',x,596+(1-p3)*14,{size:31,weight:650,color:'#b9cbdf',alpha:p3});
+    /* quote */
+    var p4=U.easeOut(U.ramp(t,1.25,.8));
+    g.save(); g.globalAlpha=p4;
+    g.fillStyle=ORANGE; g.fillRect(x,652,4,74);
+    U.text(g,'能力被调用、组合，并形成',x+24,686,{size:27,weight:600,color:'#9fb7d1'});
+    U.text(g,'可交付系统的路径证据',x+24,724,{size:27,weight:600,color:'#9fb7d1'});
+    g.restore();
+    /* stat pills */
+    var pills=['6 个能力维度','4 个世界','1 条组合抵达'];
+    var px=x;
+    pills.forEach(function(s,i){
+      var pp=U.easeOut(U.ramp(t,1.5+i*.1,.65));
+      if(pp>0){
+        g.save(); g.globalAlpha=pp;
+        var w=U.pill(g,s,px,786+ (1-pp)*12,{size:20,h:44,padX:18,color:'#d9e7f6',stroke:'rgba(150,190,230,.28)',fill:'rgba(12,26,44,.72)'});
+        g.restore();
+        px+=w+12;
+      }
+    });
+    /* bottom hairline + tiny caption */
+    var p5=U.ramp(t,1.7,.8);
+    U.text(g,'LING STUDIO · PERSON ATLAS',x,962,{size:17,weight:700,color:'#5f7590',mono:true,letterSpacing:'2.6px',alpha:p5});
+    U.text(g,'2026 · 能力地形图',x,992,{size:17,weight:500,color:'#4f6480',alpha:p5});
+  }
+
+  function radarPoly(cx,cy,R,vals,p,scale){
+    var out=[];
+    for(var i=0;i<6;i++){
+      var a=-Math.PI/2+i*Math.PI/3;
+      var r=R*(vals[i]/100)*p*(scale==null?1:scale);
+      out.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);
+    }
+    return out;
+  }
+  function polyPath(g,pts){
+    g.beginPath();
+    pts.forEach(function(pt,i){ if(i===0) g.moveTo(pt[0],pt[1]); else g.lineTo(pt[0],pt[1]); });
+    g.closePath();
+  }
+  function sceneRadar(g,t,W,H,im){
+    var sc=t-4.4, dur=6.2;
+    U.text(g,'01 / 六维能力测绘',112,196,{size:20,weight:800,color:ORANGE,mono:true,letterSpacing:'2.6px'});
+    U.text(g,'六维能力地形',110,268,{size:58,weight:900,color:INK});
+    U.text(g,'当前预设 vs 上一版轮廓 · 雷达按 0–100 刻度',112,310,{size:23,weight:500,color:MUTED});
+    var cx=700, cy=594, R=236;
+    var vals=DIMS.map(function(d){return d.v;});
+    var hvals=DIMS.map(function(d){return d.h;});
+    var p=U.easeOut(U.ramp(sc,.5,1.25));
+    var ph=U.easeOut(U.ramp(sc,.1,1.05));
+    /* grid rings */
+    g.save();
+    for(var ring=1;ring<=5;ring++){
+      polyPath(g,radarPoly(cx,cy,R,[100,100,100,100,100,100],ring/5));
+      g.fillStyle=ring%2?'rgba(16,32,52,.22)':'rgba(0,0,0,0)'; g.fill();
+      g.strokeStyle=ring===5?'rgba(130,170,220,.34)':'rgba(130,170,220,.16)'; g.lineWidth=ring===5?1.6:1; g.stroke();
+    }
+    for(var i=0;i<6;i++){
+      var a=-Math.PI/2+i*Math.PI/3;
+      g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);
+      g.strokeStyle='rgba(130,170,220,.16)'; g.lineWidth=1; g.stroke();
+      g.beginPath(); g.arc(cx+Math.cos(a)*R,cy+Math.sin(a)*R,4,0,Math.PI*2);
+      g.fillStyle='rgba(150,190,230,.5)'; g.fill();
+    }
+    /* rotating sweep */
+    var sa=sc*.55;
+    var sg=g.createLinearGradient(cx,cy,cx+Math.cos(sa)*R,cy+Math.sin(sa)*R);
+    sg.addColorStop(0,'rgba(255,157,66,0)'); sg.addColorStop(1,'rgba(255,157,66,.24)');
+    g.beginPath(); g.moveTo(cx,cy); g.arc(cx,cy,R,sa-.32,sa); g.closePath(); g.fillStyle=sg; g.fill();
+    /* historical */
+    g.globalAlpha=ph*.9;
+    polyPath(g,radarPoly(cx,cy,R,hvals,1));
+    g.setLineDash([9,9]); g.strokeStyle='rgba(120,160,210,.78)'; g.lineWidth=2.4; g.stroke(); g.setLineDash([]);
+    polyPath(g,radarPoly(cx,cy,R,hvals,1));
+    g.fillStyle='rgba(90,130,180,.08)'; g.fill();
+    g.globalAlpha=1;
+    /* current */
+    if(p>0){
+      polyPath(g,radarPoly(cx,cy,R,vals,p));
+      var fg=g.createRadialGradient(cx,cy,20,cx,cy,R);
+      fg.addColorStop(0,'rgba(255,157,66,.38)'); fg.addColorStop(.7,'rgba(255,140,60,.18)'); fg.addColorStop(1,'rgba(255,157,66,.08)');
+      g.fillStyle=fg; g.fill();
+      g.save(); g.shadowColor='rgba(255,157,66,.55)'; g.shadowBlur=22;
+      g.strokeStyle=ORANGE; g.lineWidth=4.5; g.lineJoin='round'; g.stroke(); g.restore();
+      for(var vi=0;vi<6;vi++){
+        var pt=radarPoly(cx,cy,R,vals,p)[vi];
+        var isHi=vi===1;
+        g.beginPath(); g.arc(pt[0],pt[1],isHi?9:6,0,Math.PI*2);
+        g.fillStyle=isHi?'#fff0d8':'#ffb45c'; g.fill();
+        g.strokeStyle=isHi?ORANGE:'rgba(255,157,66,.7)'; g.lineWidth=2; g.stroke();
+        if(isHi){
+          var pr=12+Math.sin(sc*4)*3;
+          g.beginPath(); g.arc(pt[0],pt[1],pr,0,Math.PI*2);
+          g.strokeStyle='rgba(255,157,66,.45)'; g.lineWidth=2; g.stroke();
+        }
+      }
+    }
+    g.restore();
+    /* labels */
+    var aligns=['center','left','left','center','right','right'];
+    for(var li=0;li<6;li++){
+      var ang=-Math.PI/2+li*Math.PI/3;
+      var lx=cx+Math.cos(ang)*(R+64), ly=cy+Math.sin(ang)*(R+68);
+      var la=U.easeOut(U.ramp(sc,.55+li*.06,.55));
+      if(la<=0) continue;
+      var on=li===1;
+      var nameY= li===0? ly-30 : li===3? ly+6 : ly-4;
+      var valY = li===0? ly+12 : li===3? ly+48 : ly+34;
+      U.text(g,DIMS[li].n,lx,nameY,{size:26,weight:on?800:700,color:on?ORANGE:'#cfdcec',align:aligns[li],alpha:la});
+      U.text(g,String(Math.round(vals[li]*p)),lx,valY,{size:40,weight:850,color:on?ORANGE:INK,align:aligns[li],alpha:la});
+    }
+    /* right survey panel */
+    U.panel(g,1110,220,710,664,{r:20,accent:'rgba(255,157,66,.8)'});
+    U.text(g,'测绘记录 / SURVEY LOG',1146,270,{size:18,weight:800,color:'#9fb7d1',mono:true,letterSpacing:'2px'});
+    U.text(g,'预设 × 已确认事件',1782,270,{size:17,weight:500,color:'#5f7590',align:'right'});
+    U.line(g,1146,288,1782,288,'rgba(140,175,220,.18)',1.2);
+    for(var di=0;di<6;di++){
+      var d=DIMS[di];
+      var rowP=U.easeOut(U.ramp(sc,.55+di*.12,.7));
+      if(rowP<=0) continue;
+      var y=368+di*82;
+      var onRow=di===1;
+      g.save(); g.globalAlpha=rowP;
+      if(onRow){
+        U.rr(g,1134,y-42,662,64,10); g.fillStyle='rgba(255,157,66,.075)'; g.fill();
+        g.fillStyle=ORANGE; g.fillRect(1134,y-42,3,64);
+      }
+      U.text(g,'0'+(di+1),1152,y-2,{size:16,weight:700,color:onRow?ORANGE:'#5c718c',mono:true});
+      U.text(g,d.n,1194,y-2,{size:28,weight:onRow?800:700,color:onRow?ORANGE:'#cfdcec'});
+      /* bar */
+      U.rr(g,1338,y-14,286,8,4); g.fillStyle='rgba(126,170,214,.14)'; g.fill();
+      var bw=286*(d.v/100)*rowP;
+      U.rr(g,1338,y-14,Math.max(2,bw),8,4);
+      g.fillStyle=onRow?'#ff9d42':'rgba(126,170,214,.55)'; g.fill();
+      /* value */
+      U.text(g,String(Math.round(d.v*rowP)),1744,y+4,{size:36,weight:850,color:onRow?ORANGE:INK,align:'right'});
+      U.text(g,'+'+(d.v-d.h),1790,y-2,{size:19,weight:700,color:onRow?'#ffd0a0':CYAN,align:'right',mono:true});
+      g.restore();
+    }
+    U.text(g,'分数为后台预设，不是独立测评；历史轮廓为上一版预设，AI 只提交候选，不自动改分。',112,992,{size:20,weight:500,color:'#6a809b'});
+  }
+
+  function sceneWorlds(g,t,W,H,im){
+    var sc=t-10.6, dur=6;
+    U.text(g,'02 / 四个世界',112,196,{size:20,weight:800,color:ORANGE,mono:true,letterSpacing:'2.6px'});
+    U.text(g,'能力抵达的四个世界',110,268,{size:58,weight:900,color:INK});
+    U.text(g,'每一个世界，都对应一组被调用的能力',112,310,{size:23,weight:500,color:MUTED});
+    var gap=24, cw=(1920-220-gap*3)/4, ch=560, y=330;
+    for(var i=0;i<4;i++){
+      var w=WORLDS[i], col=WCOL[i];
+      var p=U.easeOut(U.ramp(sc,.25+i*.14,.85));
+      if(p<=0) continue;
+      var x=110+i*(cw+gap);
+      var yy=y+(1-p)*42;
+      g.save(); g.globalAlpha=p;
+      U.rr(g,x,yy,cw,ch,20);
+      g.save(); g.clip();
+      var img=im[WIMG[i]];
+      if(img){
+        U.imageCover(g,img,x,yy,cw,ch,1.03+.07*sc/dur,.5);
+      } else {
+        g.fillStyle='#12263c'; g.fillRect(x,yy,cw,ch);
+      }
+      var dim=g.createLinearGradient(0,yy+ch*.35,0,yy+ch);
+      dim.addColorStop(0,'rgba(4,10,18,0)'); dim.addColorStop(.55,'rgba(4,10,18,.78)'); dim.addColorStop(1,'rgba(4,10,18,.96)');
+      g.fillStyle=dim; g.fillRect(x,yy,cw,ch);
+      g.restore();
+      U.rr(g,x,yy,cw,ch,20);
+      g.strokeStyle='rgba(150,190,230,.28)'; g.lineWidth=1.5; g.stroke();
+      g.save(); U.rr(g,x,yy,cw,ch,20); g.clip();
+      g.fillStyle=col; g.globalAlpha=p*.9; g.fillRect(x,yy,cw,4); g.restore();
+      /* top meta */
+      U.text(g,'0'+(i+1)+' / WORLD',x+24,yy+38,{size:16,weight:800,color:col,mono:true,letterSpacing:'1.8px'});
+      g.beginPath(); g.arc(x+cw-30,yy+32,5,0,Math.PI*2); g.fillStyle=col; g.fill();
+      /* bottom text */
+      U.text(g,w.k,x+24,yy+ch-140,{size:38,weight:850,color:'#f4f9ff'});
+      U.text(g,w.w,x+24,yy+ch-100,{size:23,weight:600,color:'#b6c9de'});
+      U.line(g,x+24,yy+ch-82,x+cw-24,yy+ch-82,'rgba(160,195,235,.22)',1);
+      var dims=DIMS.filter(function(d){return d.world===i;});
+      U.text(g,'关联能力',x+24,yy+ch-52,{size:16,weight:600,color:'#6a809b',mono:false});
+      U.text(g,dims.map(function(d){return d.n+' '+d.v;}).join(' · '),x+24,yy+ch-24,{size:19,weight:750,color:'#dfeaf6'});
+      g.restore();
+    }
+    U.text(g,'从县域数据到影像叙事：能力被不同世界调用，才留下可验证的作品。',112,968,{size:22,weight:500,color:'#6a809b'});
+  }
+
+  function sceneArrival(g,t,W,H,im){
+    var sc=t-16.6, dur=5;
+    /* left portrait */
+    var pa=U.easeOut(U.ramp(sc,.05,.85));
+    rings(g,430,560,sc+10,6,430);
+    if(pa>0 && im.ling){
+      g.save(); g.globalAlpha=pa;
+      var og=g.createRadialGradient(420,620,60,420,620,420);
+      og.addColorStop(0,'rgba(255,157,66,.2)'); og.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=og; g.fillRect(0,150,880,880);
+      var ph=670, pw=ph*(im.ling.naturalWidth||615)/(im.ling.naturalHeight||660);
+      U.drawFit(g,im.ling,60,330+(1-pa)*26,pw,ph);
+      g.restore();
+    }
+    /* right copy */
+    var x=790;
+    var p0=U.easeOut(U.ramp(sc,.25,.7));
+    U.text(g,'组合抵达 / ARRIVAL',x,300,{size:22,weight:800,color:ORANGE,mono:true,letterSpacing:'2.6px',alpha:p0});
+    U.pill(g,'已确认',x+310,266,{size:17,h:34,padX:13,color:'#ffd0a0',stroke:'rgba(255,157,66,.45)',fill:'rgba(255,157,66,.12)'});
+    /* title reveal */
+    var tp=U.easeOut(U.ramp(sc,.4,1.0));
+    g.save();
+    g.beginPath(); g.rect(x-8,330,1050*tp+10,150); g.clip();
+    gradText(g,'区域产业风洞模拟器',x-2,458,86,900,'#fff1d9','#ffb454','left',1);
+    g.restore();
+    var p2=U.easeOut(U.ramp(sc,.72,.8));
+    U.text(g,'从县域数据里识别关键变量，转成可推演的情景',x,536+(1-p2)*14,{size:30,weight:600,color:'#b9cbdf',alpha:p2});
+    U.text(g,'能力被调用、组合，并形成可交付系统的路径证据',x,588,{size:23,weight:500,color:'#7c93ae',alpha:p2});
+    /* flow nodes */
+    var nodes=['能力被调用','组合','可交付系统'];
+    var nx=x, ny=710, nw=292, nh=92;
+    var flowP=U.easeOut(U.ramp(sc,.85,1.1));
+    g.save(); g.globalAlpha=flowP;
+    for(var i=0;i<3;i++){
+      var px=nx+i*(nw+52);
+      U.panel(g,px,ny,nw,nh,{r:16,accent:i===2?ORANGE:CYAN,fill0:'rgba(12,28,47,.9)',fill1:'rgba(6,15,27,.86)'});
+      U.text(g,'0'+(i+1),px+20,ny+30,{size:15,weight:800,color:i===2?ORANGE:CYAN,mono:true});
+      U.text(g,nodes[i],px+20,ny+66,{size:26,weight:800,color:'#e8f0fa'});
+      if(i<2){
+        var lx1=px+nw+6, lx2=px+nw+46, ly=ny+46;
+        U.line(g,lx1,ly,lx2,ly,'rgba(127,228,255,.45)',2);
+        g.beginPath(); g.moveTo(lx2-8,ly-6); g.lineTo(lx2,ly); g.lineTo(lx2-8,ly+6); g.closePath();
+        g.fillStyle='rgba(127,228,255,.7)'; g.fill();
+        var dotX=lx1+((sc*120+i*40)%48);
+        g.beginPath(); g.arc(Math.min(dotX,lx2),ly,3.5,0,Math.PI*2); g.fillStyle='#ffe2b8'; g.fill();
+      }
+    }
+    g.restore();
+    U.text(g,'01A / PERSON ATLAS',x,882,{size:17,weight:700,color:'#5f7590',mono:true,letterSpacing:'2.4px',alpha:flowP});
+    U.text(g,'能力 · 组合 · 抵达',x,914,{size:19,weight:600,color:'#6a809b',alpha:flowP});
+  }
+
+  function sceneClose(g,t,W,H){
+    var sc=t-21.6, dur=4.4;
+    rings(g,960,540,sc+20,8,720,'rgba(255,157,66,.22)');
+    var p0=U.easeOut(U.ramp(sc,.05,.7));
+    U.text(g,'LING STUDIO · 01A / 能力地形图',960,286,{size:21,weight:800,color:ORANGE,mono:true,letterSpacing:'3px',align:'center',alpha:p0});
+    var p1=U.easeOut(U.ramp(sc,.2,.85));
+    U.text(g,'六维能力 · 四个世界',960,420+(1-p1)*20,{size:84,weight:900,color:INK,align:'center',alpha:p1});
+    var p2=U.easeOut(U.ramp(sc,.4,.85));
+    gradText(g,'一条可交付的组合路径',960,536+(1-p2)*20,84,900,'#fff0d6',GOLD,'center',p2);
+    /* three stats */
+    var stats=[['6','个能力维度'],['4','个世界'],['1','条组合抵达']];
+    var sw=360, sx=960-sw*1.5+40, sy=690;
+    stats.forEach(function(s,i){
+      var pp=U.easeOut(U.ramp(sc,.65+i*.1,.7));
+      if(pp<=0) return;
+      var cx=sx+sw*i+sw/2;
+      g.save(); g.globalAlpha=pp;
+      U.text(g,s[0],cx,sy,{size:66,weight:900,color:i===2?ORANGE:'#fff',align:'center'});
+      U.text(g,s[1],cx,sy+40,{size:22,weight:600,color:'#8fa6c0',align:'center'});
+      if(i<2){ g.fillStyle='rgba(140,175,220,.2)'; g.fillRect(cx+sw/2-1,sy-58,1,108); }
+      g.restore();
+    });
+    var p3=U.easeOut(U.ramp(sc,1.05,.8));
+    U.text(g,'分数为后台预设，不是独立测评；AI 只提交候选，不自动改分。',960,884,{size:24,weight:500,color:'#8fa6c0',align:'center',alpha:p3});
+    U.text(g,'凌哥工作台 · 01A 个人能力画像 · REV 2026-12-17',960,930,{size:19,weight:600,color:'#5f7590',mono:true,align:'center',letterSpacing:'1.6px',alpha:p3});
+  }
+
+  function draw(g,t,W,H,c){
+    var im=c.images;
+    U.bg(g,t,{top:'#071220',mid:'#050b14',bottom:'#04080f',gx:W*.84,gy:H*.24,cx:W*.15,cy:H*.82});
+    function scene(start,end,fn){
+      if(t<start||t>=end) return;
+      var a=Math.min(U.ramp(t,start,.55),1-U.ramp(t,end-.42,.42));
+      g.save(); g.globalAlpha=a; fn(); g.restore();
+    }
+    scene(0,4.4,function(){sceneOpen(g,t,W,H,im);});
+    scene(4.4,10.6,function(){sceneRadar(g,t,W,H,im);});
+    scene(10.6,16.6,function(){sceneWorlds(g,t,W,H,im);});
+    scene(16.6,21.6,function(){sceneArrival(g,t,W,H,im);});
+    scene(21.6,26,function(){sceneClose(g,t,W,H,im);});
+    U.frame(g,t,'凌哥工作台 / LING STUDIO · 01A','SHEET 01A · REV 2026-12-17','演示预设 · 非独立测评 · AI 只提交候选，不自动改分');
+  }
+
+  var spec={
+    duration:DUR, fps:FPS, bitrate:12000000, phase:'01A 逐帧渲染', images:IMG, draw:draw,
+    fileName:'凌哥工作台_01A_能力地形图_1080p60.mp4',
+    description:'26 秒 1080p60 逐帧影片：开场、六维能力雷达（当前预设 vs 上一版轮廓）、四个世界、组合抵达与收束。分数为后台预设，画面保留“非独立测评”标识。',
+    chips:['1920 × 1080','60 fps','26 秒','演示预设标识','无配音'],
+    note:'画面中的分数为后台演示预设，不是独立测评；AI 只提交候选，不自动改分。WebCodecs 逐帧渲染 + 本地 H.264 MP4 封装，全部在浏览器内完成，不调用模型、不产生 Tokens 或额度消耗。'
+  };
+  var btn=document.getElementById('btnMovie');
+  if(btn) btn.addEventListener('click',function(){ E.open(spec); });
+  window.__ling01Movie=spec;
 })();
 </script>
 <script>

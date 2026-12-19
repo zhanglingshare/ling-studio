@@ -145,6 +145,12 @@ a{color:inherit;text-decoration:none}
 .reveal{opacity:0}.reveal.in{animation:cardIn .76s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--rd,0ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.982)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#flowBg{display:none}.reveal{opacity:1}*,*:before,*:after{animation:none!important;transition:none!important}.bar:after,.track i:after,.qtrack i:after,.attrib-bar i:after{display:none}}
+
+/* movie export */
+.movie-export{border:1px solid rgba(255,194,122,.48);background:linear-gradient(135deg,rgba(255,194,122,.18),rgba(255,194,122,.06));color:var(--gold);border-radius:10px;padding:8px 13px;font-size:11px;font-weight:900;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.movie-export:hover{border-color:var(--gold);color:#fff;background:linear-gradient(135deg,rgba(255,194,122,.3),rgba(255,194,122,.1))}
+.movie-export svg{width:10px;height:10px;flex:none}
+@media(max-width:880px){.hero-actions{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -175,6 +181,7 @@ a{color:inherit;text-decoration:none}
       <div class="hero-actions">
         <span class="live-replay"><i></i>动态回放</span>
         <button class="replay" id="replayBtn" type="button">↻ 重播脉冲</button>
+        <button class="movie-export" id="btnMovie" type="button" aria-label="导出 02 价值势能视频"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>导出视频</button>
       </div>
       <div class="range" id="rangeTabs">
         <button class="active" data-day="all">3日合计</button>
@@ -318,6 +325,7 @@ a{color:inherit;text-decoration:none}
   <p class="foot">口径说明：Agent Plan 数据来自 Ark CLI <code>usage plan-details</code>，单位为 Tokens / Images / 字符，全部记录为 WithinPlan；平台数据来自 <code>usage stats</code>，为账号独立推理聚合口径。套餐额度单位以控制台 AFP/配额字段为准。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。本次刷新 2026-12-19 07:04（窗口 12.17–12.19；12.19 为查询时已有聚合记录，平台与套餐明细均有 5–30 分钟延迟，不等同全天最终值）。12.18 value-daily 为本地规则与本地渲染，未调用文本模型；12.19 value-daily 尚未到生成时点；editorial-daily 最新归档为 12.16；observe-daily 保留 12.17 两条已核验作品。抖音旧公开作品列表接口返回空响应，公开检索未确认账号新作品且未收到新的分享链接，故 04 不生成 12.19 新档、不把旧快照表述为当日抓取。本次仅查询用量并更新 02 页面，未新增模型、图像或视频消耗。</p>
 </main>
 
+<script src="./movie-kit.js"></script>
 <script>
 const D = {
   days:[
@@ -515,6 +523,393 @@ $("#replayBtn").addEventListener("click",e=>{
 initReveal();
 startFlow();
 playAll("all");
+</script>
+<script>
+/* 02 · 逐帧影片导出：复用 movie-kit.js 的 WebCodecs + MP4 封装链路 */
+(function(){
+  'use strict';
+  var E=window.LingExport, U=E.util;
+  var W=1920, H=1080, DUR=28, FPS=60;
+  var GOLD='#ffc27a', ORANGE='#ffb454', CYAN='#7fe4ff', BLUE='#7aa8ff', TEAL='#6fe3c4', INK='#f4f9ff', MUTED='#7f96b2';
+  var DAYS=(typeof D!=='undefined'&&D.days)?D.days:[
+    {key:'2026-12-17',label:'12.17',plan:8178,platform:26366,req:6,images:0,chars:0},
+    {key:'2026-12-18',label:'12.18',plan:25873,platform:16476,req:5,images:12,chars:0},
+    {key:'2026-12-19',label:'12.19',plan:0,platform:291837,req:223,images:29,chars:0,today:true}
+  ];
+  var RECORDS=(typeof D!=='undefined'&&D.records)?D.records:[
+    {day:'2026-12-17',family:'豆包',model:'Seed Evolving',tokens:8178},
+    {day:'2026-12-18',family:'豆包',model:'Seed 2.1 Pro',tokens:24487},
+    {day:'2026-12-18',family:'豆包',model:'Seed Evolving',tokens:1386}
+  ];
+  var PLAN_TOTAL=DAYS.reduce(function(a,d){return a+d.plan;},0);
+  var IMG_TOTAL=DAYS.reduce(function(a,d){return a+d.images;},0);
+  var PLAT_TOTAL=DAYS.reduce(function(a,d){return a+d.platform;},0);
+  var REQ_TOTAL=DAYS.reduce(function(a,d){return a+d.req;},0);
+  function gradText(g,s,x,y,size,weight,c0,c1,align,alpha){
+    g.save();
+    if(alpha!=null) g.globalAlpha*=alpha;
+    U.font(g,size,weight);
+    var m=g.measureText(s), w=m.width;
+    var px=align==='center'?x-w/2:align==='right'?x-w:x;
+    var grad=g.createLinearGradient(px,y-size,px+w,y+size*.18);
+    grad.addColorStop(0,c0); grad.addColorStop(.55,c1); grad.addColorStop(1,'#ff9a55');
+    g.fillStyle=grad; g.textAlign='left'; g.textBaseline='alphabetic';
+    g.fillText(s,px,y);
+    g.restore();
+  }
+  function dot(g,x,y,c,r){ g.beginPath(); g.arc(x,y,r||5,0,Math.PI*2); g.fillStyle=c; g.fill(); }
+  function flowLines(g,t,W,H){
+    g.save();
+    for(var k=0;k<4;k++){
+      g.beginPath();
+      var off=k*90+t*(18+k*6);
+      for(var x=-40;x<=W+40;x+=40){
+        var y=H*(.28+k*.17)+Math.sin((x+off)*.0052+k*1.7)*(42+k*9)+Math.sin((x-off*.4)*.011)*16;
+        if(x===-40) g.moveTo(x,y); else g.lineTo(x,y);
+      }
+      var lg=g.createLinearGradient(0,0,W,0);
+      lg.addColorStop(0,'rgba(127,228,255,0)');
+      lg.addColorStop(.28,k%2?'rgba(127,228,255,.16)':'rgba(255,194,122,.14)');
+      lg.addColorStop(.68,k%2?'rgba(255,194,122,.12)':'rgba(127,228,255,.15)');
+      lg.addColorStop(1,'rgba(127,228,255,0)');
+      g.strokeStyle=lg; g.lineWidth=1.8; g.stroke();
+    }
+    for(var i=0;i<16;i++){
+      var px=((i*197.3+t*(22+i*3))%(W+120))-60;
+      var py=H*(.18)+((i*137.7)%H)*.64;
+      g.beginPath(); g.arc(px,py,1.6+(i%3)*.7,0,Math.PI*2);
+      g.fillStyle=i%2?'rgba(255,194,122,.4)':'rgba(127,228,255,.4)'; g.fill();
+    }
+    g.restore();
+  }
+  function telemetryDial(g,cx,cy,r,t){
+    g.save();
+    for(var i=0;i<4;i++){
+      g.beginPath(); g.arc(cx,cy,r-i*38,0,Math.PI*2);
+      g.strokeStyle='rgba(126,170,214,'+(0.16-i*.025)+')'; g.lineWidth=i===0?2:1; g.stroke();
+    }
+    /* arcs */
+    var arcs=[
+      [0,GOLD,1.1,t*.35],
+      [1,CYAN,1.7,-t*.25+1.2],
+      [2,BLUE,.8,t*.2+2.8]
+    ];
+    arcs.forEach(function(a){
+      g.beginPath();
+      g.arc(cx,cy,r-18-a[0]*38,a[3],a[3]+a[2]);
+      g.strokeStyle=a[1]; g.globalAlpha=.75; g.lineWidth=5; g.lineCap='round'; g.stroke();
+    });
+    g.globalAlpha=1;
+    for(var k=0;k<36;k++){
+      var ang=k/36*Math.PI*2+t*.04;
+      g.beginPath();
+      g.moveTo(cx+Math.cos(ang)*(r+8),cy+Math.sin(ang)*(r+8));
+      g.lineTo(cx+Math.cos(ang)*(r+(k%3===0?24:16)),cy+Math.sin(ang)*(r+(k%3===0?24:16)));
+      g.strokeStyle='rgba(150,190,230,.22)'; g.lineWidth=1; g.stroke();
+    }
+    var pulse=6+Math.sin(t*3)*2;
+    dot(g,cx-r-2,cy,ORANGE,pulse);
+    g.restore();
+  }
+
+  function sceneOpen(g,t,W,H){
+    flowLines(g,t,W,H);
+    telemetryDial(g,1470,535,260,t);
+    /* center dial text */
+    var p0=U.easeOut(U.ramp(t,.15,.9));
+    U.text(g,'12.17 — 12.19',1470,520,{size:44,weight:900,color:INK,align:'center',alpha:p0});
+    U.text(g,'官方用量查询至 12.19 07:04',1470,568,{size:20,weight:600,color:'#9fb7d1',align:'center',alpha:p0});
+    U.text(g,'AGENT PLAN × 平台推理 × 本地产出',1470,608,{size:16,weight:700,color:'#6f88a6',mono:true,align:'center',letterSpacing:'1.6px',alpha:p0});
+    var x=118;
+    var p1=U.easeOut(U.ramp(t,.12,.8));
+    g.save(); g.globalAlpha=p1;
+    g.fillStyle=CYAN; g.fillRect(x,224,44,2);
+    g.restore();
+    U.text(g,'AI PRODUCTION TELEMETRY · 12.17—12.19',x+58,232,{size:21,weight:800,color:CYAN,mono:true,letterSpacing:'2.6px',alpha:p1});
+    var p2=U.easeOut(U.ramp(t,.28,.9));
+    U.text(g,'02',x-6,430+(1-p2)*26,{size:158,weight:900,color:INK,alpha:p2});
+    gradText(g,'价值势能',x+214,430+(1-p2)*26,158,900,'#fff1d9',GOLD,'left',p2);
+    var p3=U.easeOut(U.ramp(t,.55,.85));
+    U.text(g,'AI 生产引擎舱',x+4,516+(1-p3)*14,{size:44,weight:800,color:'#dbe8f6',alpha:p3});
+    U.text(g,'近3日真实用量 · 套餐额度 · 可核验产出',x+4,570,{size:27,weight:600,color:'#9fb7d1',alpha:p3});
+    /* pills */
+    var ps=['Agent Plan 套餐明细','平台推理统计 · 独立口径','本地产出审计'];
+    var px=x+4; var py=820;
+    ps.forEach(function(s,i){
+      var pp=U.easeOut(U.ramp(t,1.0+i*.12,.65));
+      if(pp<=0) return;
+      g.save(); g.globalAlpha=pp;
+      var w=U.pill(g,s,px,py,{size:18,h:42,padX:16,color:'#cfe3f5',stroke:'rgba(150,190,230,.28)',fill:'rgba(10,25,42,.72)'});
+      g.restore(); px+=w+12;
+    });
+    U.text(g,'2026-12-19 07:04 查询 · 数据窗口 12.17—12.19',x+4,916,{size:20,weight:600,color:'#6a809b',alpha:p1});
+  }
+
+  function sceneKpi(g,t,W,H){
+    var sc=t-4.4;
+    U.text(g,'01 / 三日总览',112,194,{size:20,weight:800,color:GOLD,mono:true,letterSpacing:'2.6px'});
+    var p=U.easeOut(U.ramp(sc,.08,.75));
+    /* headline line 1 */
+    g.save(); g.globalAlpha=p;
+    U.font(g,54,900);
+    var t1a='近3日，方舟内 ', t1b='3.41万 Tokens';
+    var w1=g.measureText(t1a).width;
+    U.text(g,t1a,110,294,{size:54,weight:900,color:INK});
+    gradText(g,t1b,110+w1,294,54,900,'#fff1d9',GOLD,'left',1);
+    g.restore();
+    var p2=U.easeOut(U.ramp(sc,.2,.8));
+    g.save(); g.globalAlpha=p2;
+    U.text(g,'41 张图像',110,374,{size:54,weight:900,color:CYAN});
+    U.text(g,'进入生产舱',110+265,374,{size:54,weight:900,color:INK});
+    g.restore();
+    /* KPI cards */
+    var kpis=[
+      {c:GOLD,lab:'AGENT PLAN 文本',val:PLAN_TOTAL,unit:'Tokens',sub:['12.17 8,178 · 12.18 25,873','12.19 0（07:04 查询，聚合有延迟）']},
+      {c:CYAN,lab:'图像生成',val:IMG_TOTAL,unit:'张',sub:['Seedream Flash 31 · Pro 8 · 5.5 2','均在套餐内']},
+      {c:TEAL,lab:'语音合成',val:0,unit:'字符',sub:['窗口内未返回 TTS 字符','ASR 2.0 记录 0 小时']},
+      {c:BLUE,lab:'月度套餐额度',val:36.35,unit:'%',dec:2,sub:['7,270.85 / 20,000','2027-01-06 重置']}
+    ];
+    var gap=16, cw=(1920-220-gap*3)/4, y=446, ch=274;
+    kpis.forEach(function(k,i){
+      var pp=U.easeOut(U.ramp(sc,.28+i*.13,.85));
+      if(pp<=0) return;
+      var x=110+i*(cw+gap), yy=y+(1-pp)*26;
+      g.save(); g.globalAlpha=pp;
+      U.panel(g,x,yy,cw,ch,{r:18,accent:k.c,fill0:'rgba(13,28,47,.9)',fill1:'rgba(6,15,27,.86)'});
+      dot(g,x+30,yy+37,k.c,5);
+      U.text(g,k.lab.toUpperCase(),x+46,yy+44,{size:17,weight:800,color:'#a9c0da',mono:true,letterSpacing:'1.2px'});
+      var cv=U.easeOut(U.ramp(sc,.45+i*.13,1.0));
+      var shown=k.dec? (k.val*cv).toFixed(2) : U.fmt(k.val*cv);
+      var numSize=k.val>999?66:74;
+      U.text(g,shown,x+26,yy+142,{size:numSize,weight:900,color:k.c});
+      g.save(); U.font(g,numSize,900); var nw=g.measureText(shown).width; g.restore();
+      U.text(g,k.unit,x+26+nw+10,yy+142,{size:24,weight:700,color:'#8fa6c0'});
+      U.text(g,k.sub[0],x+26,yy+203,{size:18,weight:600,color:'#8fa6c0'});
+      U.text(g,k.sub[1],x+26,yy+236,{size:17,weight:500,color:'#6f88a5'});
+      g.restore();
+    });
+    var pn=U.easeOut(U.ramp(sc,1.15,.8));
+    U.text(g,'套餐明细全部记为 WithinPlan；平台推理统计为账号独立口径，不与套餐明细直接相加，计费归属以账单为准。',112,810,{size:21,weight:500,color:'#7c93ae',alpha:pn});
+    /* bottom mini strip */
+    g.save(); g.globalAlpha=pn;
+    U.rr(g,110,856,1700,74,14); g.fillStyle='rgba(10,24,40,.68)'; g.fill(); g.strokeStyle='rgba(126,170,214,.18)'; g.lineWidth=1.3; g.stroke();
+    U.text(g,'WINDOW',138,902,{size:16,weight:800,color:CYAN,mono:true,letterSpacing:'1.6px'});
+    U.text(g,'12.17 — 12.19',240,902,{size:23,weight:750,color:INK});
+    U.text(g,'12.19 当日 Agent Plan 文本为 0；套餐图像 29 张；平台统计 291,837 Tokens / 223 次请求（07:04 查询，聚合有延迟）',520,902,{size:19,weight:500,color:'#8fa6c0'});
+    g.restore();
+  }
+
+  function scenePlan(g,t,W,H){
+    var sc=t-10.2;
+    U.text(g,'02 / 套餐消耗脉冲',112,194,{size:20,weight:800,color:GOLD,mono:true,letterSpacing:'2.6px'});
+    U.text(g,'Agent Plan 套餐三日消耗',110,266,{size:54,weight:900,color:INK});
+    U.text(g,'柱高按 Tokens；图像为独立单位标记',112,308,{size:22,weight:500,color:MUTED});
+    /* left chart panel */
+    U.panel(g,110,346,1228,594,{r:18,accent:GOLD});
+    U.text(g,'三日消耗脉冲',148,400,{size:23,weight:800,color:'#dfeaf6'});
+    U.text(g,'AGENT PLAN TEXT TOKENS',1308,400,{size:15,weight:700,color:'#6f88a5',mono:true,align:'right',letterSpacing:'1.2px'});
+    var x0=220, y0=820, cw=1000, chH=330, maxV=26000;
+    /* grid */
+    for(var gi=0;gi<=4;gi++){
+      var gy=y0-chH*gi/4;
+      U.line(g,x0,gy,x0+cw,gy,gi===0?'rgba(140,175,220,.32)':'rgba(130,170,220,.11)',gi===0?1.5:1);
+      U.text(g,gi===0?'0':U.fmt(maxV*gi/4),x0-18,gy+5,{size:15,weight:600,color:'#59708c',mono:true,align:'right'});
+    }
+    var centers=[400,740,1080];
+    DAYS.forEach(function(d,i){
+      var pp=U.easeOut(U.ramp(sc,.35+i*.16,.9));
+      if(pp<=0) return;
+      var bx=centers[i]-62, bw=124;
+      var valH=Math.max(d.plan?8:3, d.plan/maxV*chH*pp);
+      var bh=d.plan? valH : 4;
+      /* bar glow */
+      var grad=g.createLinearGradient(0,y0-bh,0,y0);
+      grad.addColorStop(0,'#ffe4b8'); grad.addColorStop(.32,GOLD); grad.addColorStop(1,'rgba(255,154,85,.55)');
+      U.rr(g,bx,y0-bh,bw,bh,10); g.fillStyle=grad; g.fill();
+      /* cap shine */
+      if(d.plan){ U.rr(g,bx+8,y0-bh+4,bw-16,6,3); g.fillStyle='rgba(255,255,255,.35)'; g.fill(); }
+      /* value */
+      U.text(g,Math.round(d.plan*pp).toLocaleString('en-US'),centers[i],y0-bh-18,{size:34,weight:850,color:d.plan?INK:'#6f88a5',align:'center'});
+      /* date */
+      U.text(g,d.label,centers[i],y0+52,{size:30,weight:850,color:d.today?GOLD:INK,align:'center'});
+      U.text(g,d.today?'07:04 查询':'',centers[i],y0+80,{size:15,weight:600,color:'#6f88a5',align:'center'});
+      /* image marker */
+      var imY=y0+118;
+      dot(g,centers[i]-62,imY,CYAN,5);
+      U.text(g,'图像 '+d.images+' 张',centers[i]-48,imY+6,{size:19,weight:650,color:'#a9c0da'});
+    });
+    U.text(g,'12.19 当日文本 0 为 07:04 查询值，聚合存在 5–30 分钟延迟；图像 29 张为套餐统计。',148,916,{size:17,weight:500,color:'#627a96'});
+    /* right quota panel */
+    U.panel(g,1370,346,440,594,{r:18,accent:BLUE});
+    U.text(g,'月度套餐额度',1402,400,{size:23,weight:800,color:'#dfeaf6'});
+    U.text(g,'MONTHLY',1778,400,{size:15,weight:700,color:'#6f88a5',mono:true,align:'right',letterSpacing:'1.2px'});
+    var cx=1590, cy=612, R=126, ring=26;
+    var qp=U.easeOut(U.ramp(sc,.45,1.2));
+    g.save();
+    g.beginPath(); g.arc(cx,cy,R,0,Math.PI*2); g.strokeStyle='rgba(126,170,214,.16)'; g.lineWidth=ring; g.stroke();
+    var start=-Math.PI/2, end=start+Math.PI*2*.3635*qp;
+    var qg=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);
+    qg.addColorStop(0,TEAL); qg.addColorStop(.55,GOLD); qg.addColorStop(1,'#ff9a55');
+    g.beginPath(); g.arc(cx,cy,R,start,end); g.strokeStyle=qg; g.lineWidth=ring; g.lineCap='round'; g.stroke();
+    g.restore();
+    U.text(g,(36.35*qp).toFixed(2)+'%',cx,cy+12,{size:50,weight:900,color:INK,align:'center'});
+    U.text(g,'MONTHLY',cx,cy+44,{size:16,weight:700,color:'#6f88a5',mono:true,align:'center',letterSpacing:'1.8px'});
+    U.line(g,1402,796,1778,796,'rgba(140,175,220,.18)',1.2);
+    U.text(g,'已用 7,270.85 / 20,000',1404,844,{size:25,weight:800,color:'#dbe8f6'});
+    U.text(g,'2027-01-06 重置',1404,882,{size:19,weight:500,color:'#7c93ae'});
+  }
+
+  function scenePlatform(g,t,W,H){
+    var sc=t-14.6;
+    U.text(g,'03 / 平台推理统计 · 独立口径',112,194,{size:20,weight:800,color:CYAN,mono:true,letterSpacing:'2.6px'});
+    U.text(g,'账号推理聚合',110,266,{size:54,weight:900,color:INK});
+    var p=U.easeOut(U.ramp(sc,.12,.9));
+    g.save(); g.globalAlpha=p;
+    var ptxt=U.fmt(PLAT_TOTAL*p), rtxt=U.fmt(REQ_TOTAL*p);
+    U.text(g,ptxt,110,426,{size:112,weight:900,color:CYAN});
+    g.save(); U.font(g,112,900); var pw=g.measureText(ptxt).width; g.restore();
+    U.text(g,'Tokens',110+pw+16,426,{size:34,weight:750,color:'#9fb7d1'});
+    U.text(g,rtxt,1050,426,{size:112,weight:900,color:BLUE});
+    g.save(); U.font(g,112,900); var rw=g.measureText(rtxt).width; g.restore();
+    U.text(g,'次请求',1050+rw+16,426,{size:34,weight:750,color:'#9fb7d1'});
+    g.restore();
+    U.text(g,'12.17—12.19 · 账号级聚合口径，不使用本仓审计折算',112,474,{size:22,weight:500,color:MUTED});
+    /* rows */
+    var maxV=Math.max.apply(null,DAYS.map(function(d){return d.platform;}));
+    var bx=330, maxW=980;
+    DAYS.forEach(function(d,i){
+      var pp=U.easeOut(U.ramp(sc,.28+i*.14,.85));
+      if(pp<=0) return;
+      var y=560+i*128;
+      g.save(); g.globalAlpha=pp;
+      U.text(g,d.label,112,y+8,{size:32,weight:850,color:d.today?GOLD:INK});
+      if(d.today) U.text(g,'07:04 查询',112,y+38,{size:16,weight:600,color:'#6f88a5'});
+      U.rr(g,bx,y-22,maxW,34,17); g.fillStyle='rgba(126,170,214,.08)'; g.fill();
+      var bw=Math.max(d.platform>0?12:4,d.platform/maxV*maxW*pp);
+      var bg=g.createLinearGradient(bx,0,bx+bw,0);
+      bg.addColorStop(0,'rgba(122,168,255,.55)'); bg.addColorStop(1,CYAN);
+      U.rr(g,bx,y-22,bw,34,17); g.fillStyle=bg; g.fill();
+      /* right values */
+      U.text(g,U.fmt(Math.round(d.platform*pp)),bx+maxW+38,y+2,{size:34,weight:850,color:INK});
+      U.text(g,d.req+' 次请求',bx+maxW+38,y+34,{size:18,weight:600,color:'#7c93ae'});
+      g.restore();
+    });
+    /* fix req text overwritten below via helper */
+    var pn=U.easeOut(U.ramp(sc,1.0,.8));
+    U.text(g,'账号聚合口径，不等于本仓产出；不与 Agent Plan 套餐明细直接相加，计费归属以账单为准。',112,962,{size:21,weight:500,color:'#7c93ae',alpha:pn});
+    U.text(g,'12.19 为 07:04 查询值，平台统计同样存在聚合延迟，不等同全天最终值。',112,998,{size:21,weight:500,color:'#6a809b',alpha:pn});
+  }
+
+  function sceneModels(g,t,W,H){
+    var sc=t-19.6;
+    U.text(g,'04 / 模型能量谱',112,194,{size:20,weight:800,color:GOLD,mono:true,letterSpacing:'2.6px'});
+    U.text(g,'模型能量谱',110,266,{size:54,weight:900,color:INK});
+    U.text(g,'按 Agent Plan 文本 Tokens 聚合 · 窗口内 '+U.fmt(PLAN_TOTAL),112,308,{size:22,weight:500,color:MUTED});
+    U.panel(g,110,346,1700,490,{r:18,accent:GOLD});
+    var groups={};
+    RECORDS.forEach(function(r){ groups[r.model]=(groups[r.model]||0)+r.tokens; });
+    var models=Object.keys(groups).map(function(k){return {name:k,tokens:groups[k]};}).sort(function(a,b){return b.tokens-a.tokens;});
+    var colors=[GOLD,CYAN,TEAL];
+    var maxV=models[0].tokens;
+    models.forEach(function(m,i){
+      var pp=U.easeOut(U.ramp(sc,.3+i*.16,.9));
+      if(pp<=0) return;
+      var y=470+i*128;
+      g.save(); g.globalAlpha=pp;
+      U.text(g,m.name,154,y-12,{size:32,weight:850,color:INK});
+      U.text(g,'豆包',154,y+24,{size:18,weight:600,color:'#7c93ae',mono:false});
+      var tx=520, tw=800;
+      U.rr(g,tx,y-34,tw,30,15); g.fillStyle='rgba(126,170,214,.09)'; g.fill();
+      var bw=Math.max(8,tw*(m.tokens/maxV)*pp);
+      var bg=g.createLinearGradient(tx,0,tx+bw,0);
+      bg.addColorStop(0,i===0?'rgba(255,194,122,.55)':'rgba(127,228,255,.5)');
+      bg.addColorStop(1,colors[i%colors.length]);
+      U.rr(g,tx,y-34,bw,30,15); g.fillStyle=bg; g.fill();
+      U.text(g,U.fmt(Math.round(m.tokens*pp)),tx+tw+32,y-2,{size:32,weight:850,color:INK});
+      U.text(g,'Tokens',tx+tw+32,y+26,{size:16,weight:600,color:'#7c93ae',mono:true});
+      U.text(g,(m.tokens/PLAN_TOTAL*100*pp).toFixed(1)+'%',1774,y-2,{size:34,weight:850,color:colors[i%colors.length],align:'right'});
+      g.restore();
+    });
+    U.line(g,154,690,1766,690,'rgba(140,175,220,.18)',1.2);
+    /* independent units strip */
+    var units=[
+      ['图像生成',IMG_TOTAL+' 张','Seedream Flash 31 · Pro 8 · 5.5 2'],
+      ['语音合成','0 字符','ASR 2.0 记录 0 小时'],
+      ['独立单位','不折 Tokens','图像 / 字符与文本 Tokens 分开记录']
+    ];
+    units.forEach(function(u,i){
+      var pp=U.easeOut(U.ramp(sc,.78+i*.12,.75));
+      if(pp<=0) return;
+      var x=154+i*548, y=720;
+      g.save(); g.globalAlpha=pp;
+      U.rr(g,x,y,516,78,12); g.fillStyle='rgba(9,22,38,.65)'; g.fill();
+      g.strokeStyle='rgba(126,170,214,.16)'; g.lineWidth=1.2; g.stroke();
+      U.text(g,u[0],x+18,y+30,{size:17,weight:700,color:'#7c93ae'});
+      U.text(g,u[1],x+18,y+62,{size:26,weight:850,color:i===2?CYAN:INK});
+      U.text(g,u[2],x+498,y+44,{size:15,weight:500,color:'#627a96',align:'right'});
+      g.restore();
+    });
+    var pn=U.easeOut(U.ramp(sc,1.05,.8));
+    U.text(g,'图像 41 张与 TTS 0 字符按独立单位记录，不折算为 Tokens；套餐文本合计 34,051 全部记为 WithinPlan。',112,916,{size:20,weight:500,color:'#6a809b',alpha:pn});
+  }
+
+  function sceneClose(g,t,W,H){
+    var sc=t-23.8;
+    U.text(g,'05 / 口径与出处',112,194,{size:20,weight:800,color:CYAN,mono:true,letterSpacing:'2.6px'});
+    var p=U.easeOut(U.ramp(sc,.1,.8));
+    U.text(g,'真实用量 · 分开记录 · 不混口径',110,280+(1-p)*18,{size:58,weight:900,color:INK,alpha:p});
+    var cards=[
+      {t:'查询时点',v:'2026-12-19 07:04',s:['窗口 12.17—12.19','12.19 值含聚合延迟，不等同全天最终'],c:CYAN},
+      {t:'本地档案',v:'value-daily',s:['12.18 22:27 生成 · 本地规则与本地渲染','editorial-daily 12.16 · observe-daily 12.17'],c:GOLD},
+      {t:'记录边界',v:'不估算费用',s:['未查询现金账单；不估算能耗 / 视频模型消耗','平台统计与套餐明细独立口径，不直接相加'],c:TEAL}
+    ];
+    var gap=22, cw=(1920-220-gap*2)/3, y=376, ch=352;
+    cards.forEach(function(cd,i){
+      var pp=U.easeOut(U.ramp(sc,.28+i*.15,.85));
+      if(pp<=0) return;
+      var x=110+i*(cw+gap), yy=y+(1-pp)*26;
+      g.save(); g.globalAlpha=pp;
+      U.panel(g,x,yy,cw,ch,{r:18,accent:cd.c});
+      U.text(g,cd.t,x+28,yy+52,{size:20,weight:800,color:cd.c,mono:true,letterSpacing:'1.6px'});
+      U.text(g,cd.v,x+28,yy+128,{size:i===1?42:42,weight:900,color:INK});
+      U.line(g,x+28,yy+164,x+cw-28,yy+164,'rgba(140,175,220,.18)',1.2);
+      U.text(g,cd.s[0],x+28,yy+214,{size:20,weight:600,color:'#a9c0da'});
+      // wrap second line if needed
+      var lines=U.wrap(g,cd.s[1],cw-56,{size:19,weight:500});
+      lines.forEach(function(ln,j){ U.text(g,ln,x+28,yy+256+j*32,{size:19,weight:500,color:'#7c93ae'}); });
+      g.restore();
+    });
+    var pn=U.easeOut(U.ramp(sc,.95,.8));
+    U.text(g,'凌哥工作台 · 02 价值势能 · 12.17—12.19 · 数据查询 2026-12-19 07:04',960,900,{size:22,weight:600,color:'#7c93ae',align:'center',alpha:pn});
+    U.text(g,'LING STUDIO / AI PRODUCTION TELEMETRY',960,944,{size:17,weight:700,color:'#5f7590',mono:true,letterSpacing:'2.2px',align:'center',alpha:pn});
+  }
+
+  function draw(g,t,W,H){
+    U.bg(g,t,{top:'#071320',mid:'#050c16',bottom:'#04080f',gx:W*.84,gy:H*.22,cx:W*.18,cy:H*.82});
+    function scene(start,end,fn){
+      if(t<start||t>=end) return;
+      var a=Math.min(U.ramp(t,start,.55),1-U.ramp(t,end-.42,.42));
+      g.save(); g.globalAlpha=a; fn(); g.restore();
+    }
+    scene(0,4.4,function(){sceneOpen(g,t,W,H);});
+    scene(4.4,10.2,function(){sceneKpi(g,t,W,H);});
+    scene(10.2,14.6,function(){scenePlan(g,t,W,H);});
+    scene(14.6,19.6,function(){scenePlatform(g,t,W,H);});
+    scene(19.6,23.8,function(){sceneModels(g,t,W,H);});
+    scene(23.8,28,function(){sceneClose(g,t,W,H);});
+    U.frame(g,t,'凌哥工作台 / LING STUDIO · 02','AI PRODUCTION TELEMETRY · 12.17—12.19','真实用量 · 套餐明细与平台统计分开记录，不相加');
+  }
+  var spec={
+    duration:DUR,fps:FPS,bitrate:12000000,phase:'02 逐帧渲染',images:{},draw:draw,
+    fileName:'凌哥工作台_02_价值势能_1080p60.mp4',
+    description:'28 秒 1080p60 逐帧影片：三日总览、Agent Plan 套餐脉冲、月度额度、独立平台统计、模型能量谱与口径出处。所有数字来自当前页面真实记录，套餐与平台口径分开显示。',
+    chips:['1920 × 1080','60 fps','28 秒','真实数据','无配音'],
+    note:'数字与页面当前数据一致（查询时点 2026-12-19 07:04）。平台推理统计与 Agent Plan 套餐明细为独立口径，不直接相加；未估算现金费用、能耗或视频模型消耗。全部在浏览器内逐帧渲染，不调用模型、不产生额度消耗。'
+  };
+  var btn=document.getElementById('btnMovie');
+  if(btn) btn.addEventListener('click',function(){ E.open(spec); });
+  window.__ling02Movie=spec;
+})();
 </script>
 </body>
 </html>
