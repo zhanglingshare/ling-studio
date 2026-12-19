@@ -5,190 +5,97 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>X 一手商业情报台 · 系统管理</title>
 <style>
-  :root{
-    --bg:#05090f;--bg2:#08111c;--panel:#0b1420;--panel2:#0e1b2b;--line:#1c334b;--line2:#284a68;
-    --ink:#eef5fc;--muted:#94a9c0;--dim:#5f7a97;--cyan:#5fe2ff;--gold:#ffc45c;--green:#62e0a6;
-    --red:#ff6b7d;--violet:#b7a4ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
-  body{background-image:linear-gradient(rgba(40,74,104,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(40,74,104,.13) 1px,transparent 1px);background-size:64px 64px;background-attachment:fixed}
-  a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
-  button,input,textarea{font:inherit;color:inherit}
-  button{cursor:pointer}
-  ::selection{background:rgba(95,226,255,.28)}
-  .mono{font-family:var(--mono)}
-  /* 密码门 */
-  #gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 70% 20%,#10263c 0,#05090f 58%,#03060a 100%)}
-  #gate:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(95,226,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(95,226,255,.06) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(#000,transparent 85%)}
-  .gate-box{position:relative;width:min(560px,100%);border:1px solid #21415e;background:linear-gradient(160deg,rgba(13,27,44,.96),rgba(6,13,22,.98));box-shadow:0 30px 120px rgba(0,0,0,.65);padding:34px 32px 28px}
-  .gate-box:before{content:"";position:absolute;left:0;top:0;width:84px;height:3px;background:var(--cyan)}
-  .gate-kicker{font:700 11px/1 var(--mono);letter-spacing:.26em;color:var(--cyan)}
-  .gate-box h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:14px 0 10px;font-weight:900}
-  .gate-box p{color:var(--muted);margin:0 0 22px;font-size:14px}
-  .gate-row{display:flex;gap:8px}
-  .gate-row input{flex:1;min-width:0;background:#07111c;border:1px solid #2a4d6d;padding:13px 14px;letter-spacing:.16em;font-family:var(--mono);font-size:16px;outline:none}
-  .gate-row input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(95,226,255,.12)}
-  .gate-row button{border:0;background:var(--gold);color:#1b1407;font-weight:900;padding:0 20px;letter-spacing:.06em}
-  .gate-row button:hover{filter:brightness(1.08)}
-  .gate-err{min-height:22px;color:var(--red);font-size:12px;margin-top:10px}
-  .gate-foot{margin-top:20px;color:var(--dim);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .shake{animation:shake .28s linear}
-  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-  /* 主页面 */
-  #app{display:none}
-  body.unlocked #gate{display:none}
-  body.unlocked #app{display:block}
-  .topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 22px;background:rgba(5,9,15,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .brand{font:800 12px/1.2 var(--mono);letter-spacing:.16em;color:var(--ink)}
-  .brand i{color:var(--cyan);font-style:normal}
-  .top-actions{display:flex;gap:8px;align-items:center;font-size:12px}
-  .chip{border:1px solid var(--line2);padding:5px 9px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.08em;background:rgba(11,20,32,.8)}
-  .chip.live{color:var(--green);border-color:#225541}
-  .btn{border:1px solid var(--line2);background:transparent;color:var(--ink);padding:7px 11px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-  .btn:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none}
-  .btn.gold{background:var(--gold);color:#1b1407;border-color:var(--gold);font-weight:800}
-  .wrap{max-width:1440px;margin:0 auto;padding:0 22px 70px}
-  /* HERO */
-  .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:34px;padding:54px 0 34px;border-bottom:1px solid var(--line);position:relative}
-  .hero:after{content:"01 / SIGNAL";position:absolute;right:0;top:52px;font:700 10px/1 var(--mono);letter-spacing:.24em;color:var(--dim)}
-  .eyebrow{font:700 11px/1.2 var(--mono);letter-spacing:.24em;color:var(--cyan);text-transform:uppercase}
-  h1.big{font-size:clamp(44px,7.4vw,104px);line-height:.96;letter-spacing:-.06em;font-weight:900;margin:18px 0 18px}
-  h1.big em{font-style:normal;color:var(--gold)}
-  .lede{max-width:760px;color:#c2d1e2;font-size:clamp(15px,1.5vw,19px);line-height:1.75;margin:0 0 22px}
-  .lede b{color:var(--ink)}
-  .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
-  .note-line{font-size:11px;color:var(--dim);margin-top:16px;max-width:720px;line-height:1.7}
-  .signal-board{border:1px solid var(--line2);background:linear-gradient(165deg,#0c1a2a,#07101a);padding:18px 18px 14px;align-self:start;position:relative;overflow:hidden}
-  .signal-board:before{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;background:radial-gradient(circle,rgba(95,226,255,.18),transparent 68%)}
-  .sb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
-  .sb-head b{font-size:14px}.sb-head span{font:600 10px/1 var(--mono);color:var(--dim);letter-spacing:.12em}
-  .chain{display:flex;flex-direction:column;gap:0}
-  .node{display:grid;grid-template-columns:34px 1fr 96px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed #1a3148}
-  .node:last-child{border-bottom:0}
-  .node .n{font:800 10px/1 var(--mono);color:var(--dim)}
-  .node .t b{display:block;font-size:13px}.node .t small{display:block;color:var(--dim);font-size:11px}
-  .meter{text-align:right}
-  .meter .mb{height:4px;background:#132338;margin-bottom:4px;overflow:hidden}
-  .meter .mb i{display:block;height:100%;background:var(--cyan)}
-  .meter small{font:700 9px/1 var(--mono);color:var(--dim)}
-  .node.primary .mb i{background:var(--gold)} .node.primary .t b{color:var(--gold)}
-  .node.third .mb i{background:var(--red)} .node.third .t b{color:#ffb0b8}
-  .board-foot{margin-top:12px;font-size:10px;color:var(--dim);line-height:1.6;border-top:1px solid var(--line);padding-top:10px}
-  /* SECTION */
-  section.band{padding:36px 0 10px}
-  .sec-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
-  .sec-head h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.035em;line-height:1.1;margin:0;font-weight:900}
-  .sec-head h2 span{font:700 10px/1 var(--mono);letter-spacing:.16em;color:var(--cyan);display:block;margin-bottom:8px}
-  .sec-head .idx{font:700 10px/1 var(--mono);color:var(--dim);letter-spacing:.16em;white-space:nowrap}
-  /* WHY */
-  .why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--panel)}
-  .why{padding:22px 22px 20px;border-right:1px solid var(--line);position:relative}
-  .why:last-child{border-right:0}
-  .why .num{font:900 36px/1 var(--mono);color:var(--cyan);letter-spacing:-.08em}
-  .why h3{font-size:18px;margin:9px 0 8px;letter-spacing:-.01em}
-  .why p{margin:0;color:var(--muted);font-size:13px}
-  .why .tag{display:inline-block;margin-top:12px;font:700 10px/1 var(--mono);letter-spacing:.08em;color:var(--gold);border:1px solid #5f4a24;padding:4px 6px}
-  /* SIGNAL MATRIX */
-  .matrix{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--line)}
-  .matrix th{font:700 10px/1.3 var(--mono);letter-spacing:.12em;color:var(--dim);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line2);background:var(--panel2);white-space:nowrap}
-  .matrix td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
-  .matrix tr:last-child td{border-bottom:0}
-  .matrix td:first-child{color:var(--cyan);font-family:var(--mono);font-size:11px;white-space:nowrap;width:54px}
-  .matrix td:nth-child(2){color:var(--ink);font-weight:800;width:150px}
-  .matrix td:nth-child(3){color:#d5e2ef;width:34%}
-  .matrix td:nth-child(4){width:26%}
-  .matrix .warn{color:#ffb2ba}
-  /* WATCHLIST */
-  .watch-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-  .source-groups{display:flex;flex-direction:column;gap:12px}
-  .sg{border:1px solid var(--line);background:var(--panel);padding:14px 15px}
-  .sg h3{margin:0 0 9px;font-size:12px;font-family:var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-  .handles{display:flex;flex-wrap:wrap;gap:6px}
-  .handle{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:#091421;padding:5px 8px;font:600 12px/1.2 var(--mono);color:#cfe7ff;text-decoration:none}
-  .handle:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none;background:#0c1e31}
-  .handle small{color:var(--dim);font:500 10px/1 sans-serif}
-  .side-note{border:1px solid #57451f;background:linear-gradient(165deg,#191508,#0b1017);padding:16px 16px 14px}
-  .side-note h3{color:var(--gold);font-size:15px;margin:0 0 8px}
-  .side-note p{color:var(--muted);font-size:12px;margin:0 0 8px}
-  .side-note ol{margin:0;padding-left:18px;color:var(--muted);font-size:12px}
-  .side-note li{margin:5px 0}
-  /* SEARCH KIT */
-  .queries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .query{border:1px solid var(--line);background:var(--panel);padding:13px 14px}
-  .query .qh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
-  .query h3{margin:0;font-size:13px}.query span{font:700 10px/1 var(--mono);color:var(--dim)}
-  .query code{display:block;background:#060d16;border:1px solid #182b41;padding:9px 10px;color:#aee9ff;font:12px/1.55 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;min-height:52px}
-  .q-actions{display:flex;gap:6px;margin-top:8px}
-  .q-actions button,.q-actions a{border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:11px;padding:5px 8px;text-decoration:none}
-  .q-actions button:hover,.q-actions a:hover{color:var(--cyan);border-color:var(--cyan);text-decoration:none}
-  /* WORKFLOW */
-  .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--panel)}
-  .step{padding:18px 16px;border-right:1px solid var(--line);position:relative}
-  .step:last-child{border-right:0}
-  .step .sn{font:900 26px/1 var(--mono);color:var(--gold)}
-  .step h3{font-size:14px;margin:8px 0 6px}
-  .step p{font-size:12px;color:var(--muted);margin:0}
-  .step:after{content:"→";position:absolute;right:-9px;top:18px;color:var(--cyan);font:700 14px/1 var(--mono);background:var(--bg);padding:2px;z-index:1}
-  .step:last-child:after{display:none}
-  /* NOTEBOOK */
-  .workbench{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
-  .form{border:1px solid var(--line2);background:var(--panel);padding:16px}
-  .form h3{margin:0 0 4px;font-size:16px}.form p.sub{margin:0 0 12px;color:var(--dim);font-size:11px}
-  .form label{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.08em;color:var(--muted);margin:10px 0 4px}
-  .form input,.form textarea{width:100%;background:#060e17;border:1px solid #22415e;padding:9px 10px;font-size:13px;outline:none}
-  .form input:focus,.form textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(95,226,255,.1)}
-  .form textarea{min-height:64px;resize:vertical}
-  .form .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .form-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .cards{display:flex;flex-direction:column;gap:9px}
-  .intel{border:1px solid var(--line);background:var(--panel);padding:12px 14px;position:relative}
-  .intel b{font-size:13px}.intel .im{font:600 10px/1.5 var(--mono);color:var(--dim);margin-bottom:5px}
-  .intel p{margin:5px 0 0;font-size:12px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
-  .intel .del{position:absolute;right:8px;top:8px;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:10px;padding:2px 6px}
-  .intel .del:hover{color:var(--red);border-color:var(--red)}
-  .empty{border:1px dashed var(--line2);padding:24px 16px;text-align:center;color:var(--dim);font-size:12px}
-  /* RULES */
-  .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .rule{border:1px solid var(--line);background:var(--panel);padding:14px 15px}
-  .rule b{display:block;font-size:13px;margin-bottom:4px}
-  .rule b i{font-style:normal;color:var(--red);margin-right:6px;font-family:var(--mono);font-size:11px}
-  .rule p{margin:0;color:var(--muted);font-size:12px}
-  .boundary{margin-top:16px;border:1px solid #5a2b36;background:#130a0f;padding:13px 15px;color:#d6b2b9;font-size:12px;line-height:1.8}
-  .footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:11px}
-  @media(max-width:1000px){
-    .hero{grid-template-columns:1fr;padding-top:36px}.hero:after{display:none}
-    .why-grid{grid-template-columns:1fr}.why{border-right:0;border-bottom:1px solid var(--line)}.why:last-child{border-bottom:0}
-    .watch-layout,.workbench{grid-template-columns:1fr}
-    .flow{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:after{display:none}
-    .rules{grid-template-columns:1fr 1fr}
-  }
-  @media(max-width:700px){
-    .wrap{padding:0 12px 46px}.topbar{padding:10px 12px}.brand{font-size:10px}
-    .hero{padding-top:26px;gap:22px}h1.big{font-size:48px}
-    .queries{grid-template-columns:1fr}.rules{grid-template-columns:1fr}
-    .matrix thead{display:none}.matrix,.matrix tbody,.matrix tr,.matrix td{display:block;width:100%}
-    .matrix tr{border-bottom:1px solid var(--line2);padding:8px 0}.matrix td{border:0;padding:5px 12px;width:auto!important}
-    .matrix td:first-child{color:var(--cyan)}
-    .form .row2{grid-template-columns:1fr}
-    .gate-box{padding:24px 18px}.gate-row{flex-direction:column}.gate-row button{padding:12px}
-  }
-  @media print{#gate{display:none!important}body.unlocked #app{display:block}.topbar{position:static}}
+:root{--bg:#05090f;--panel:#0b1420;--panel2:#0e1b2b;--line:#1c334b;--line2:#284a68;--ink:#eef5fc;--muted:#94a9c0;--dim:#5f7a97;--cyan:#5fe2ff;--gold:#ffc45c;--green:#62e0a6;--red:#ff6b7d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body{background-image:linear-gradient(rgba(40,74,104,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(40,74,104,.13) 1px,transparent 1px);background-size:64px 64px;background-attachment:fixed}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+::selection{background:rgba(95,226,255,.28)}
+#gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 70% 20%,#10263c 0,#05090f 58%,#03060a 100%)}
+#gate:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(95,226,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(95,226,255,.06) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(#000,transparent 85%)}
+.gate-box{position:relative;width:min(560px,100%);border:1px solid #21415e;background:linear-gradient(160deg,rgba(13,27,44,.96),rgba(6,13,22,.98));box-shadow:0 30px 120px rgba(0,0,0,.65);padding:34px 32px 28px}
+.gate-box:before{content:"";position:absolute;left:0;top:0;width:84px;height:3px;background:var(--cyan)}
+.gate-kicker{font:700 11px/1 var(--mono);letter-spacing:.26em;color:var(--cyan)}
+.gate-box h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:14px 0 10px;font-weight:900}
+.gate-box p{color:var(--muted);margin:0 0 22px;font-size:14px}
+.gate-row{display:flex;gap:8px}.gate-row input{flex:1;min-width:0;background:#07111c;border:1px solid #2a4d6d;padding:13px 14px;letter-spacing:.16em;font-family:var(--mono);font-size:16px;outline:none}
+.gate-row input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(95,226,255,.12)}
+.gate-row button{border:0;background:var(--gold);color:#1b1407;font-weight:900;padding:0 20px;letter-spacing:.06em}
+.gate-err{min-height:22px;color:var(--red);font-size:12px;margin-top:10px}
+.gate-foot{margin-top:20px;color:var(--dim);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.shake{animation:shake .28s linear}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#app{display:none}body.unlocked #gate{display:none}body.unlocked #app{display:block}
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 22px;background:rgba(5,9,15,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font:800 12px/1.2 var(--mono);letter-spacing:.16em}.brand i{color:var(--cyan);font-style:normal}
+.top-actions{display:flex;gap:8px;align-items:center;font-size:12px}
+.chip{border:1px solid var(--line2);padding:5px 9px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.08em;background:rgba(11,20,32,.8)}
+.chip.live{color:var(--green);border-color:#225541}
+.btn{border:1px solid var(--line2);background:transparent;color:var(--ink);padding:7px 11px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none}.btn.gold{background:var(--gold);color:#1b1407;border-color:var(--gold);font-weight:800}
+.wrap{max-width:1440px;margin:0 auto;padding:0 22px 70px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);gap:34px;padding:54px 0 34px;border-bottom:1px solid var(--line);position:relative}
+.hero:after{content:"01 / SIGNAL";position:absolute;right:0;top:52px;font:700 10px/1 var(--mono);letter-spacing:.24em;color:var(--dim)}
+.eyebrow{font:700 11px/1.2 var(--mono);letter-spacing:.24em;color:var(--cyan)}
+h1.big{font-size:clamp(44px,7.4vw,104px);line-height:.96;letter-spacing:-.06em;font-weight:900;margin:18px 0}h1.big em{font-style:normal;color:var(--gold)}
+.lede{max-width:760px;color:#c2d1e2;font-size:clamp(15px,1.5vw,19px);line-height:1.75;margin:0 0 22px}.lede b{color:var(--ink)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}.note-line{font-size:11px;color:var(--dim);margin-top:16px;max-width:720px;line-height:1.7}
+.signal-board{border:1px solid var(--line2);background:linear-gradient(165deg,#0c1a2a,#07101a);padding:18px 18px 14px;align-self:start;position:relative;overflow:hidden}
+.signal-board:before{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;background:radial-gradient(circle,rgba(95,226,255,.18),transparent 68%)}
+.sb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.sb-head b{font-size:14px}.sb-head span{font:600 10px/1 var(--mono);color:var(--dim);letter-spacing:.12em}
+.node{display:grid;grid-template-columns:34px 1fr 96px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed #1a3148}.node:last-child{border-bottom:0}
+.node .n{font:800 10px/1 var(--mono);color:var(--dim)}.node .t b{display:block;font-size:13px}.node .t small{display:block;color:var(--dim);font-size:11px}
+.meter{text-align:right}.meter .mb{height:4px;background:#132338;margin-bottom:4px;overflow:hidden}.meter .mb i{display:block;height:100%;background:var(--cyan)}.meter small{font:700 9px/1 var(--mono);color:var(--dim)}
+.node.primary .mb i{background:var(--gold)}.node.primary .t b{color:var(--gold)}.node.third .mb i{background:var(--red)}.node.third .t b{color:#ffb0b8}
+.board-foot{margin-top:12px;font-size:10px;color:var(--dim);line-height:1.6;border-top:1px solid var(--line);padding-top:10px}
+section.band{padding:36px 0 10px}
+.sec-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.sec-head h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.035em;line-height:1.1;margin:0;font-weight:900}
+.sec-head h2 span{font:700 10px/1 var(--mono);letter-spacing:.16em;color:var(--cyan);display:block;margin-bottom:8px}
+.sec-head .idx{font:700 10px/1 var(--mono);color:var(--dim);letter-spacing:.16em;white-space:nowrap}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--panel)}
+.why{padding:22px;border-right:1px solid var(--line)}.why:last-child{border-right:0}
+.why .num{font:900 36px/1 var(--mono);color:var(--cyan);letter-spacing:-.08em}.why h3{font-size:18px;margin:9px 0 8px}.why p{margin:0;color:var(--muted);font-size:13px}
+.why .tag{display:inline-block;margin-top:12px;font:700 10px/1 var(--mono);letter-spacing:.08em;color:var(--gold);border:1px solid #5f4a24;padding:4px 6px}
+.matrix{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--line)}
+.matrix th{font:700 10px/1.3 var(--mono);letter-spacing:.12em;color:var(--dim);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line2);background:var(--panel2);white-space:nowrap}
+.matrix td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.matrix tr:last-child td{border-bottom:0}.matrix td:first-child{color:var(--cyan);font-family:var(--mono);font-size:11px;white-space:nowrap;width:54px}.matrix td:nth-child(2){color:var(--ink);font-weight:800;width:150px}.matrix td:nth-child(3){color:#d5e2ef;width:34%}.matrix td:nth-child(4){width:26%}.warn{color:#ffb2ba!important}
+.watch-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.source-groups{display:flex;flex-direction:column;gap:12px}
+.sg{border:1px solid var(--line);background:var(--panel);padding:14px 15px}.sg h3{margin:0 0 9px;font-size:12px;font-family:var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.handles{display:flex;flex-wrap:wrap;gap:6px}.handle{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:#091421;padding:5px 8px;font:600 12px/1.2 var(--mono);color:#cfe7ff}
+.handle:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none;background:#0c1e31}.handle small{color:var(--dim);font:500 10px/1 sans-serif}
+.side-note{border:1px solid #57451f;background:linear-gradient(165deg,#191508,#0b1017);padding:16px 16px 14px}.side-note h3{color:var(--gold);font-size:15px;margin:0 0 8px}.side-note p{color:var(--muted);font-size:12px;margin:0 0 8px}.side-note ol{margin:0;padding-left:18px;color:var(--muted);font-size:12px}.side-note li{margin:5px 0}
+.queries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.query{border:1px solid var(--line);background:var(--panel);padding:13px 14px}
+.query .qh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}.query h3{margin:0;font-size:13px}.query span{font:700 10px/1 var(--mono);color:var(--dim)}
+.query code{display:block;background:#060d16;border:1px solid #182b41;padding:9px 10px;color:#aee9ff;font:12px/1.55 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;min-height:52px}
+.q-actions{display:flex;gap:6px;margin-top:8px}.q-actions button,.q-actions a{border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:11px;padding:5px 8px;text-decoration:none}.q-actions button:hover,.q-actions a:hover{color:var(--cyan);border-color:var(--cyan);text-decoration:none}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--panel)}
+.step{padding:18px 16px;border-right:1px solid var(--line);position:relative}.step:last-child{border-right:0}.step .sn{font:900 26px/1 var(--mono);color:var(--gold)}.step h3{font-size:14px;margin:8px 0 6px}.step p{font-size:12px;color:var(--muted);margin:0}
+.step:after{content:"→";position:absolute;right:-9px;top:18px;color:var(--cyan);font:700 14px/1 var(--mono);background:var(--bg);padding:2px;z-index:1}.step:last-child:after{display:none}
+.workbench{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}.form{border:1px solid var(--line2);background:var(--panel);padding:16px}
+.form h3{margin:0 0 4px;font-size:16px}.form p.sub{margin:0 0 12px;color:var(--dim);font-size:11px}.form label{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.08em;color:var(--muted);margin:10px 0 4px}
+.form input,.form textarea{width:100%;background:#060e17;border:1px solid #22415e;padding:9px 10px;font-size:13px;outline:none}.form input:focus,.form textarea:focus{border-color:var(--cyan)}.form textarea{min-height:64px;resize:vertical}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cards{display:flex;flex-direction:column;gap:9px}.intel{border:1px solid var(--line);background:var(--panel);padding:12px 14px;position:relative}.intel b{font-size:13px}.intel .im{font:600 10px/1.5 var(--mono);color:var(--dim);margin-bottom:5px}.intel p{margin:5px 0 0;font-size:12px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.intel .del{position:absolute;right:8px;top:8px;border:1px solid var(--line);background:transparent;color:var(--dim);font-size:10px;padding:2px 6px}.intel .del:hover{color:var(--red);border-color:var(--red)}
+.empty{border:1px dashed var(--line2);padding:24px 16px;text-align:center;color:var(--dim);font-size:12px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rule{border:1px solid var(--line);background:var(--panel);padding:14px 15px}.rule b{display:block;font-size:13px;margin-bottom:4px}.rule b i{font-style:normal;color:var(--red);margin-right:6px;font-family:var(--mono);font-size:11px}.rule p{margin:0;color:var(--muted);font-size:12px}
+.boundary{margin-top:16px;border:1px solid #5a2b36;background:#130a0f;padding:13px 15px;color:#d6b2b9;font-size:12px;line-height:1.8}
+.footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:11px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;padding-top:36px}.hero:after{display:none}.why-grid{grid-template-columns:1fr}.why{border-right:0;border-bottom:1px solid var(--line)}.why:last-child{border-bottom:0}.watch-layout,.workbench{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:after{display:none}.rules{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.wrap{padding:0 12px 46px}.topbar{padding:10px 12px}.brand{font-size:10px}.hero{padding-top:26px;gap:22px}h1.big{font-size:48px}.queries,.rules,.form .row2{grid-template-columns:1fr}.matrix thead{display:none}.matrix,.matrix tbody,.matrix tr,.matrix td{display:block;width:100%}.matrix tr{border-bottom:1px solid var(--line2);padding:8px 0}.matrix td{border:0;padding:5px 12px;width:auto!important}.gate-box{padding:24px 18px}.gate-row{flex-direction:column}.gate-row button{padding:12px}}
+@media print{#gate{display:none!important}body.unlocked #app{display:block}.topbar{position:static}}
 </style>
 </head>
 <body>
-
-<!-- 系统管理访问门：只做前端会话门，不存储明文口令 -->
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="gate-box" id="gateBox">
     <div class="gate-kicker">LING STUDIO / SYSTEM ADMIN · 密码保护</div>
     <h1 id="gateTitle">X 一手商业情报台</h1>
     <p>系统管理页新增内容。输入访问口令后进入；本次会话有效，关闭浏览器后重新验证。</p>
     <form id="gateForm" autocomplete="off">
-      <div class="gate-row">
-        <input id="gatePass" type="password" inputmode="text" autocomplete="off" placeholder="输入访问口令" aria-label="访问口令" maxlength="64">
-        <button type="submit">解锁 →</button>
-      </div>
+      <div class="gate-row"><input id="gatePass" type="password" autocomplete="off" placeholder="输入访问口令" aria-label="访问口令" maxlength="64"><button type="submit">解锁 →</button></div>
       <div class="gate-err" id="gateErr" role="alert"></div>
     </form>
     <div class="gate-foot"><span>X FIRST-HAND INTELLIGENCE</span><a href="./index.html#settings">返回工作台系统设置</a></div>
@@ -198,14 +105,9 @@
 <div id="app">
   <div class="topbar">
     <div class="brand"><i>◈</i> LING STUDIO <span style="color:var(--dim)">/</span> SYSTEM ADMIN <span style="color:var(--dim)">/</span> X INTEL</div>
-    <div class="top-actions">
-      <span class="chip live">● 已解锁 · 本次会话</span>
-      <a class="btn" href="./index.html#settings">← 系统设置</a>
-    </div>
+    <div class="top-actions"><span class="chip live">● 已解锁 · 本次会话</span><a class="btn" href="./index.html#settings">← 系统设置</a></div>
   </div>
-
   <div class="wrap">
-    <!-- HERO -->
     <section class="hero">
       <div>
         <div class="eyebrow">X · FIRST-HAND BUSINESS INTELLIGENCE</div>
@@ -218,358 +120,138 @@
         </div>
         <p class="note-line">本页是一张“来源导航 + 验证工作台”，不假装实时抓取 X 时间线：没有 X API 密钥时，不编造推文、不伪造截图。所有外链直达 X 搜索或公开账号，判断由你完成。</p>
       </div>
-
       <aside class="signal-board" aria-label="信息链示意">
         <div class="sb-head"><b>信息链：每传一手，损耗一次</b><span>SCHEMATIC</span></div>
-        <div class="chain">
-          <div class="node primary">
-            <span class="n">01</span>
-            <div class="t"><b>X 原文 / 当事人</b><small>创始人、工程师、公司官号、原始链接</small></div>
-            <div class="meter"><div class="mb"><i style="width:100%"></i></div><small>时效 100 · 保真 95</small></div>
-          </div>
-          <div class="node">
-            <span class="n">02</span>
-            <div class="t"><b>海外媒体 / Newsletter</b><small>补充背景，但已经开始选角度</small></div>
-            <div class="meter"><div class="mb"><i style="width:64%"></i></div><small>时效 65 · 保真 75</small></div>
-          </div>
-          <div class="node">
-            <span class="n">03</span>
-            <div class="t"><b>国内快讯 / 编译</b><small>标题先行，原文链接常丢</small></div>
-            <div class="meter"><div class="mb"><i style="width:38%"></i></div><small>时效 40 · 保真 55</small></div>
-          </div>
-          <div class="node third">
-            <span class="n">04</span>
-            <div class="t"><b>社群截图 / 二手解读</b><small>截一半、配结论，再传一轮</small></div>
-            <div class="meter"><div class="mb"><i style="width:16%"></i></div><small>时效 18 · 保真 30</small></div>
-          </div>
-        </div>
+        <div id="chain"></div>
         <div class="board-foot">条形为经验示意，不是统计测量。核心结论只有一句：<b style="color:var(--ink)">能回到原始链接的判断，才值得进入决策。</b></div>
       </aside>
     </section>
 
-    <!-- WHY -->
-    <section class="band" id="why">
-      <div class="sec-head">
-        <h2><span>01 / WHY X</span>为什么 X 更接近一手</h2>
-        <div class="idx">SPEED · VOICE · WEAK TIES</div>
-      </div>
-      <div class="why-grid">
-        <div class="why">
-          <div class="num">01</div>
-          <h3>速度差：先发生，后解释</h3>
-          <p>公司官网要等发布页、媒体要等通稿、财经号要等翻译。X 上的创始人或工程师，往往在发布前几小时就在说“我们在做什么、哪里还不行”。真正的信号常出现在“不完美”的中间态。</p>
-          <span class="tag">看时间戳 · 不只看结论</span>
-        </div>
-        <div class="why">
-          <div class="num">02</div>
-          <h3>原话差：语气也是信息</h3>
-          <p>“我们发布了 X”是公关；“我们终于把延迟从 2 秒压到 200 毫秒，但成本翻倍”是工程与商业现实。原文里的限定词、数字、抱怨和纠错，经过二手转述后通常只剩情绪。</p>
-          <span class="tag">保留原文 · 核对限定词</span>
-        </div>
-        <div class="why">
-          <div class="num">03</div>
-          <h3>关系差：能看见谁在回谁</h3>
-          <p>谁点赞、谁引用反驳、哪个竞品创始人沉默、哪位工程师在评论区补充细节——这些关系信号在二手快讯里全部消失。X 是一张实时关系图，不只是信息流。</p>
-          <span class="tag">看引用链 · 不只看正文</span>
-        </div>
-      </div>
-    </section>
+    <section class="band"><div class="sec-head"><h2><span>01 / WHY X</span>为什么 X 更接近一手</h2><div class="idx">SPEED · VOICE · WEAK TIES</div></div><div class="why-grid" id="whyGrid"></div></section>
 
-    <!-- WHAT -->
-    <section class="band" id="what">
-      <div class="sec-head">
-        <h2><span>02 / WHAT TO WATCH</span>什么值得盯</h2>
-        <div class="idx">SIGNALS · NOT NOISE</div>
-      </div>
-      <table class="matrix">
-        <thead><tr><th>#</th><th>赛道</th><th>一手信号（值得记）</th><th>交叉验证</th><th>容易踩的噪声</th></tr></thead>
-        <tbody>
-          <tr><td>S01</td><td>AI 模型与工具</td><td>模型卡、API 定价、context 长度、速率限制、开发者吐槽、版本回滚、benchmark 原始表</td><td>官方文档 / 定价页 / GitHub release / 实测</td><td class="warn">“史诗级”“碾压”；无链接的跑分截图</td></tr>
-          <tr><td>S02</td><td>创业与新产品</td><td>launch 帖、waitlist 关闭、定价页上线、创始人复盘、首日流量/宕机、招聘岗位</td><td>官网 / Product Hunt / 定价页 / 招聘页</td><td class="warn">只转“估值”；把融资当产品成功</td></tr>
-          <tr><td>S03</td><td>开源与开发者</td><td>repo 首发、commit 频率、issue 里的真实卡点、maintainer 抱怨、许可证变化</td><td>GitHub / commit / issue / release note</td><td class="warn">只转 star 数；不管维护活跃度</td></tr>
-          <tr><td>S04</td><td>产业与供应链</td><td>产能、交期、涨价/降价、缺料、物流、客户认证、工厂招聘或停工</td><td>公司公告 / 财报 / 海关 / 行业协会</td><td class="warn">匿名“朋友说”；没有时间地点</td></tr>
-          <tr><td>S05</td><td>资本与监管</td><td>融资条款、并购、IPO 递表、监管问询、诉讼、出口管制原文</td><td>SEC / 交易所 / 监管官网 / 一手文件</td><td class="warn">“据悉”“接近人士”；二手估值</td></tr>
-          <tr><td>S06</td><td>组织与人才</td><td>高管离职、团队集体变动、招聘 JD 里的新方向、薪酬口径、内部信</td><td>公司博客 / 个人主页 / 招聘页 / 诉讼</td><td class="warn">只凭一条情绪帖推断“公司要完”</td></tr>
-        </tbody>
-      </table>
+    <section class="band"><div class="sec-head"><h2><span>02 / WHAT TO WATCH</span>什么值得盯</h2><div class="idx">SIGNALS · NOT NOISE</div></div>
+      <table class="matrix"><thead><tr><th>#</th><th>赛道</th><th>一手信号（值得记）</th><th>交叉验证</th><th>容易踩的噪声</th></tr></thead><tbody id="signalRows"></tbody></table>
       <p class="note-line">用法：一条帖子只回答“谁在今天说了什么”；把它升级成可用判断，至少还要一份独立来源（官网、文件、代码、价格页）。两个来源互相打架时，不要急着选边，把矛盾本身记下来。</p>
     </section>
 
-    <!-- WHO -->
-    <section class="band" id="who">
-      <div class="sec-head">
-        <h2><span>03 / WHO TO FOLLOW</span>盯谁：入口清单</h2>
-        <div class="idx">CURATED · 非背书</div>
-      </div>
+    <section class="band"><div class="sec-head"><h2><span>03 / WHO TO FOLLOW</span>盯谁：入口清单</h2><div class="idx">CURATED · 非背书</div></div>
       <div class="watch-layout">
-        <div class="source-groups">
-          <div class="sg">
-            <h3>AI 实验室与创始人 / 一线研究者</h3>
-            <div class="handles">
-              <a class="handle" href="https://x.com/OpenAI" target="_blank" rel="noopener">@OpenAI <small>实验室</small></a>
-              <a class="handle" href="https://x.com/AnthropicAI" target="_blank" rel="noopener">@AnthropicAI <small>实验室</small></a>
-              <a class="handle" href="https://x.com/GoogleDeepMind" target="_blank" rel="noopener">@GoogleDeepMind <small>实验室</small></a>
-              <a class="handle" href="https://x.com/sama" target="_blank" rel="noopener">@sama <small>OpenAI</small></a>
-              <a class="handle" href="https://x.com/DarioAmodei" target="_blank" rel="noopener">@DarioAmodei <small>Anthropic</small></a>
-              <a class="handle" href="https://x.com/demishassabis" target="_blank" rel="noopener">@demishassabis <small>DeepMind</small></a>
-              <a class="handle" href="https://x.com/karpathy" target="_blank" rel="noopener">@karpathy <small>研究者</small></a>
-              <a class="handle" href="https://x.com/ylecun" target="_blank" rel="noopener">@ylecun <small>研究者</small></a>
-              <a class="handle" href="https://x.com/AndrewYNg" target="_blank" rel="noopener">@AndrewYNg <small>教育/应用</small></a>
-            </div>
-          </div>
-          <div class="sg">
-            <h3>创业、产品与商业拆解</h3>
-            <div class="handles">
-              <a class="handle" href="https://x.com/paulg" target="_blank" rel="noopener">@paulg <small>YC/创业</small></a>
-              <a class="handle" href="https://x.com/swyx" target="_blank" rel="noopener">@swyx <small>AI 工程</small></a>
-              <a class="handle" href="https://x.com/stratechery" target="_blank" rel="noopener">@stratechery <small>Ben Thompson</small></a>
-              <a class="handle" href="https://x.com/benedictevans" target="_blank" rel="noopener">@benedictevans <small>科技战略</small></a>
-              <a class="handle" href="https://x.com/naval" target="_blank" rel="noopener">@naval <small>商业/杠杆</small></a>
-              <a class="handle" href="https://x.com/ProductHunt" target="_blank" rel="noopener">@ProductHunt <small>新品</small></a>
-            </div>
-          </div>
-          <div class="sg">
-            <h3>平台、算力与硬件</h3>
-            <div class="handles">
-              <a class="handle" href="https://x.com/elonmusk" target="_blank" rel="noopener">@elonmusk <small>Tesla/xAI</small></a>
-              <a class="handle" href="https://x.com/xAI" target="_blank" rel="noopener">@xAI <small>实验室</small></a>
-              <a class="handle" href="https://x.com/MetaAI" target="_blank" rel="noopener">@MetaAI <small>实验室</small></a>
-              <a class="handle" href="https://x.com/nvidia" target="_blank" rel="noopener">@nvidia <small>算力</small></a>
-              <a class="handle" href="https://x.com/TSMC" target="_blank" rel="noopener">@TSMC <small>制造</small></a>
-            </div>
-          </div>
-        </div>
-        <aside class="side-note">
-          <h3>名单只是入口，不是答案</h3>
-          <p>关注谁不等于信谁。每个账号都要单独打三个标签：<b>身份</b>（他凭什么知道）、<b>利益</b>（他在卖什么）、<b>历史准确率</b>（过去说对/说错几次）。</p>
-          <ol>
-            <li>把“机构官号”和“个人观点”分开看。</li>
-            <li>创始人谈竞品时，默认有立场。</li>
-            <li>匿名爆料号只当线索，不当证据。</li>
-            <li>任何截图，先找原帖链接与发布时间。</li>
-            <li>国内账号若只给截图，先降级为二手。</li>
-          </ol>
-        </aside>
+        <div class="source-groups" id="sourceGroups"></div>
+        <aside class="side-note"><h3>名单只是入口，不是答案</h3><p>关注谁不等于信谁。每个账号都要单独打三个标签：<b>身份</b>（他凭什么知道）、<b>利益</b>（他在卖什么）、<b>历史准确率</b>（过去说对/说错几次）。</p><ol><li>把“机构官号”和“个人观点”分开看。</li><li>创始人谈竞品时，默认有立场。</li><li>匿名爆料号只当线索，不当证据。</li><li>任何截图，先找原帖链接与发布时间。</li><li>国内账号若只给截图，先降级为二手。</li></ol></aside>
       </div>
     </section>
 
-    <!-- SEARCH KIT -->
-    <section class="band" id="queries">
-      <div class="sec-head">
-        <h2><span>04 / SEARCH OPERATORS</span>四组搜索式，直接抄</h2>
-        <div class="idx">COPY · PASTE · VERIFY</div>
-      </div>
-      <div class="queries" id="queryGrid"></div>
-    </section>
+    <section class="band"><div class="sec-head"><h2><span>04 / SEARCH OPERATORS</span>四组搜索式，直接抄</h2><div class="idx">COPY · PASTE · VERIFY</div></div><div class="queries" id="queryGrid"></div></section>
 
-    <!-- FLOW -->
-    <section class="band" id="flow">
-      <div class="sec-head">
-        <h2><span>05 / FROM POST TO DECISION</span>从一条 X 到一张判断卡</h2>
-        <div class="idx">5 STEPS · 可回看</div>
-      </div>
-      <div class="flow">
-        <div class="step"><div class="sn">01</div><h3>抓原文</h3><p>存链接、作者、发布时间、原话截图；不先写结论。</p></div>
-        <div class="step"><div class="sn">02</div><h3>验身份</h3><p>他是谁？凭什么知道？有没有利益相关？</p></div>
-        <div class="step"><div class="sn">03</div><h3>找旁证</h3><p>官网、代码、定价页、监管文件、第二独立来源。</p></div>
-        <div class="step"><div class="sn">04</div><h3>写三行</h3><p>事实、影响、下一步可验证指标；不写“感觉”。</p></div>
-        <div class="step"><div class="sn">05</div><h3>回看作废</h3><p>设复查日期；被推翻就标作废，不偷偷改记忆。</p></div>
-      </div>
-    </section>
+    <section class="band"><div class="sec-head"><h2><span>05 / FROM POST TO DECISION</span>从一条 X 到一张判断卡</h2><div class="idx">5 STEPS · 可回看</div></div><div class="flow" id="flow"></div></section>
 
-    <!-- NOTEBOOK -->
-    <section class="band" id="notebook">
-      <div class="sec-head">
-        <h2><span>06 / WORKBENCH</span>情报卡工作台</h2>
-        <div class="idx">LOCAL ONLY · 不上传</div>
-      </div>
+    <section class="band" id="notebook"><div class="sec-head"><h2><span>06 / WORKBENCH</span>情报卡工作台</h2><div class="idx">LOCAL ONLY · 不上传</div></div>
       <div class="workbench">
         <form class="form" id="cardForm" autocomplete="off">
-          <h3>记一张一手情报卡</h3>
-          <p class="sub">只保存在本机浏览器（localStorage）；不发送到任何服务器，不伪造预填。</p>
-          <label for="fLink">原文链接（X / 官网 / 文件）</label>
-          <input id="fLink" type="url" placeholder="https://x.com/... 或 https://..." maxlength="500">
-          <div class="row2">
-            <div><label for="fWho">作者 / 身份</label><input id="fWho" maxlength="80" placeholder="例：某公司工程师"></div>
-            <div><label for="fType">信息级别</label><input id="fType" list="typeList" maxlength="20" placeholder="一手 / 二手 / 传闻"><datalist id="typeList"><option value="一手"><option value="二手"><option value="传闻"></datalist></div>
-          </div>
-          <label for="fFact">原文事实（只写看到什么）</label>
-          <textarea id="fFact" maxlength="800" placeholder="例：官方发布 X，称 API 价格下调 40%，但未给生效日期。"></textarea>
-          <label for="fCheck">旁证 / 待验证</label>
-          <textarea id="fCheck" maxlength="600" placeholder="例：待查定价页是否同步；生效日期未确认。"></textarea>
-          <div class="form-actions">
-            <button class="btn gold" type="submit">＋ 存入本机</button>
-            <button class="btn" type="button" id="exportCards">导出 JSON</button>
-            <button class="btn" type="button" id="clearCards">清空本机卡</button>
-          </div>
+          <h3>记一张一手情报卡</h3><p class="sub">只保存在本机浏览器（localStorage）；不发送到任何服务器，不伪造预填。</p>
+          <label for="fLink">原文链接（X / 官网 / 文件）</label><input id="fLink" type="url" placeholder="https://x.com/... 或 https://..." maxlength="500">
+          <div class="row2"><div><label for="fWho">作者 / 身份</label><input id="fWho" maxlength="80" placeholder="例：某公司工程师"></div><div><label for="fType">信息级别</label><input id="fType" list="typeList" maxlength="20" placeholder="一手 / 二手 / 传闻"><datalist id="typeList"><option value="一手"><option value="二手"><option value="传闻"></datalist></div></div>
+          <label for="fFact">原文事实（只写看到什么）</label><textarea id="fFact" maxlength="800" placeholder="例：官方发布 X，称 API 价格下调 40%，但未给生效日期。"></textarea>
+          <label for="fCheck">旁证 / 待验证</label><textarea id="fCheck" maxlength="600" placeholder="例：待查定价页是否同步；生效日期未确认。"></textarea>
+          <div class="form-actions"><button class="btn gold" type="submit">＋ 存入本机</button><button class="btn" type="button" id="exportCards">导出 JSON</button><button class="btn" type="button" id="clearCards">清空本机卡</button></div>
         </form>
-        <div>
-          <div class="cards" id="cards"></div>
-        </div>
+        <div><div class="cards" id="cards"></div></div>
       </div>
     </section>
 
-    <!-- RULES -->
-    <section class="band" id="rules">
-      <div class="sec-head">
-        <h2><span>07 / ANTI-NOISE</span>反噪声规则</h2>
-        <div class="idx">BEFORE YOU BELIEVE</div>
-      </div>
-      <div class="rules">
-        <div class="rule"><b><i>01</i>没有原帖链接，降级处理</b><p>截图、转述、“外网消息”一律当传闻；先找回原帖与发布时间。</p></div>
-        <div class="rule"><b><i>02</i>区分事实与预测</b><p>“已上线”是事实，“将干掉所有人”是预测；预测只能进观察项。</p></div>
-        <div class="rule"><b><i>03</i>账号三查：身份 / 利益 / 历史</b><p>新号、匿名号、卖课号爆出的“内部消息”，默认不当作证据。</p></div>
-        <div class="rule"><b><i>04</i>警惕情绪发动机</b><p>“震惊”“彻底改变”“最后机会”先扣分；越激动越要原文。</p></div>
-        <div class="rule"><b><i>05</i>二手可以看，但必须回源</b><p>国内编译和快讯可以当索引用，不能当终点；最终要落到一手链接。</p></div>
-        <div class="rule"><b><i>06</i>不把单点当趋势</b><p>一个人说了什么只是单点；至少再看时间序列、同行反应与独立数据。</p></div>
-      </div>
+    <section class="band"><div class="sec-head"><h2><span>07 / ANTI-NOISE</span>反噪声规则</h2><div class="idx">BEFORE YOU BELIEVE</div></div><div class="rules" id="rules"></div>
       <div class="boundary"><b>页面边界：</b>本页不是 X 的镜像站，也不提供未经核验的“实时快讯”。它只做三件事：把 X 作为一手源入口、把验证流程固化、把判断卡留在本机。任何外链内容以原发布者为准；涉及投资、法律、医疗等决策请自行做独立核查。</div>
     </section>
-
-    <div class="footer">
-      <span>凌哥工作台 · 系统管理内容 / X 一手商业情报台 · 单文件离线可用</span>
-      <span>口令门为前端会话保护；情报卡只存本机 localStorage；没有 X API 抓取，没有伪造推文。</span>
-    </div>
+    <div class="footer"><span>凌哥工作台 · 系统管理内容 / X 一手商业情报台 · 单文件离线可用</span><span>口令门为前端会话保护；情报卡只存本机 localStorage；没有 X API 抓取，没有伪造推文。</span></div>
   </div>
 </div>
 
 <script>
 (function(){
-  'use strict';
-  /* ── 密码门：只存 SHA-256 摘要，不存明文 ── */
-  var PASS_HASH='53b041daec408324d69ffa5390857ca5b46fbae2f73dee5d6756c8ebbc0cf816';
-  function sha256Hex(str){
-    if(window.crypto&&window.crypto.subtle&&window.isSecureContext){
-      var buf=new TextEncoder().encode(str);
-      return crypto.subtle.digest('SHA-256',buf).then(function(h){
-        return Array.prototype.map.call(new Uint8Array(h),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
-      });
-    }
-    return Promise.resolve(fallbackSha256(str));
-  }
-  // 极简 SHA-256 备用实现（file:// 无 subtle 时使用）
-  function fallbackSha256(ascii){
-    function rightRotate(v,a){return (v>>>a)|(v<<(32-a));}
-    var mathPow=Math.pow, maxWord=mathPow(2,32), i,j, result='';
-    var words=[], asciiBitLength=ascii.length*8;
-    var hash=fallbackSha256.h=fallbackSha256.h||[];
-    var k=fallbackSha256.k=fallbackSha256.k||[];
-    var primeCounter=k.length;
-    var isComposite={};
-    for(var candidate=2;primeCounter<64;candidate++){
-      if(!isComposite[candidate]){
-        for(i=0;i<313;i+=candidate) isComposite[i]=candidate;
-        hash[primeCounter]=(mathPow(candidate,.5)*maxWord)|0;
-        k[primeCounter++]=(mathPow(candidate,1/3)*maxWord)|0;
-      }
-    }
-    ascii+='\x80';
-    while(ascii.length%64-56) ascii+='\x00';
-    for(i=0;i<ascii.length;i++){
-      j=ascii.charCodeAt(i);
-      if(j>>8) return '';
-      words[i>>2]|=j<<((3-i)%4)*8;
-    }
-    words[words.length]=(asciiBitLength/maxWord)|0;
-    words[words.length]=asciiBitLength;
-    for(j=0;j<words.length;){
-      var w=words.slice(j,j+=16), oldHash=hash.slice(0);
-      hash=hash.slice(0);
-      for(var i=0;i<64;i++){
-        var w15=w[i-15],w2=w[i-2];
-        var a=hash[0],e=hash[4];
-        var temp1=hash[7]+(rightRotate(e,6)^rightRotate(e,11)^rightRotate(e,25))+((e&hash[5])^(~e&hash[6]))+k[i]+(w[i]=i<16?w[i]:(w[i-16]+(rightRotate(w15,7)^rightRotate(w15,18)^(w15>>>3))+w[i-7]+(rightRotate(w2,17)^rightRotate(w2,19)^(w2>>>10)))|0);
-        var temp2=(rightRotate(a,2)^rightRotate(a,13)^rightRotate(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
-        hash=[(temp1+temp2)|0].concat(hash);
-        hash[4]=(hash[4]+temp1)|0;
-        hash.length=8;
-      }
-      for(i=0;i<8;i++) hash[i]=(hash[i]+oldHash[i])|0;
-    }
-    for(i=0;i<8;i++){
-      for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;result+=((b<16)?'0':'')+b.toString(16);}
-    }
-    return result;
-  }
-  var gate=document.getElementById('gate'), box=document.getElementById('gateBox'), err=document.getElementById('gateErr'), input=document.getElementById('gatePass');
-  function unlock(){
-    document.body.classList.add('unlocked');
-    try{sessionStorage.setItem('ling.xintel.unlocked','1');}catch(e){}
-    renderCards();
-  }
-  if(sessionStorage.getItem('ling.xintel.unlocked')==='1'){ unlock(); }
-  else { setTimeout(function(){try{input.focus();}catch(e){}},120); }
-  document.getElementById('gateForm').addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var v=input.value;
-    if(!v){err.textContent='请输入访问口令';return;}
-    sha256Hex(v).then(function(h){
-      if(h===PASS_HASH){err.textContent='';unlock();}
-      else{err.textContent='口令不对，请重试';box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');input.select();}
-    });
-  });
-
-  /* ── 搜索式 ── */
-  var queries=[
-    {id:'q1',tag:'模型 / API 发布',q:'(launch OR released OR "API" OR "model card") min_faves:100 lang:en -filter:replies'},
-    {id:'q2',tag:'定价 / 商业模式',q:'(pricing OR "per seat" OR "usage-based" OR "$/mo") (AI OR SaaS OR API) min_faves:50 lang:en'},
-    {id:'q3',tag:'招聘 / 扩张信号',q:'("we\'re hiring" OR "join our team" OR "new role") (AI OR infra OR hardware) min_faves:20 lang:en'},
-    {id:'q4',tag:'踩坑 / 反例 / 失败',q:'(failed OR "post-mortem" OR "we learned" OR "still broken") (startup OR AI OR infra) min_faves:50 lang:en'}
-  ];
-  function xSearchUrl(q){return 'https://x.com/search?q='+encodeURIComponent(q)+'&src=typed_query&f=live';}
-  document.getElementById('queryGrid').innerHTML=queries.map(function(x){
-    return '<div class="query"><div class="qh"><h3>'+x.tag+'</h3><span>'+x.id.toUpperCase()+'</span></div><code id="code-'+x.id+'">'+x.q.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</code><div class="q-actions"><button type="button" data-copy="'+x.id+'">复制搜索式</button><a href="'+xSearchUrl(x.q)+'" target="_blank" rel="noopener">在 X 打开 ↗</a></div></div>';
-  }).join('');
-  document.getElementById('queryGrid').addEventListener('click',function(ev){
-    var b=ev.target.closest('[data-copy]');if(!b)return;
-    var x=queries.find(function(v){return v.id===b.dataset.copy;});if(!x)return;
-    copyText(x.q).then(function(ok){b.textContent=ok?'已复制 ✓':'复制失败，请手动选中';setTimeout(function(){b.textContent='复制搜索式';},1600);});
-  });
-  function copyText(t){
-    if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(t).then(function(){return true;}).catch(function(){return legacyCopy(t);});
-    return Promise.resolve(legacyCopy(t));
-  }
-  function legacyCopy(t){
-    try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}
-  }
-  document.getElementById('copyBrief').addEventListener('click',function(){
-    var t='X 一手商业情报工作流：抓原文→验身份→找旁证→写三行（事实/影响/可验证指标）→设复查日；没有原帖链接一律降级；国内编译只当索引，最终回源。';
-    copyText(t).then(function(ok){var b=document.getElementById('copyBrief');b.textContent=ok?'已复制工作流 ✓':'复制失败';setTimeout(function(){b.textContent='复制本页工作流';},1600);});
-  });
-
-  /* ── 本机情报卡 ── */
-  var KEY='ling.xintel.cards.v1';
-  function getCards(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
-  function setCards(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function renderCards(){
-    var wrap=document.getElementById('cards');if(!wrap)return;
-    var cards=getCards();
-    if(!cards.length){wrap.innerHTML='<div class="empty">本机还没有情报卡。先抓一条原文，再从左边记第一张；不预填假例子。</div>';return;}
-    wrap.innerHTML=cards.slice().reverse().map(function(c){
-      var link=c.link?'<a href="'+esc(c.link)+'" target="_blank" rel="noopener">原文 ↗</a>':'<span style="color:var(--dim)">无链接</span>';
-      return '<article class="intel"><button class="del" data-del="'+esc(c.id)+'">删除</button><div class="im">'+esc(c.date||'')+' · '+esc(c.type||'未分级')+' · '+esc(c.who||'身份未知')+' · '+link+'</div><b>'+esc(c.fact||'（未写事实）')+'</b>'+(c.check?'<p>待验证：'+esc(c.check)+'</p>':'')+'</article>';
-    }).join('');
-  }
-  document.getElementById('cardForm').addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var fact=document.getElementById('fFact').value.trim();
-    if(!fact){document.getElementById('fFact').focus();return;}
-    var cards=getCards();
-    cards.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),link:document.getElementById('fLink').value.trim(),who:document.getElementById('fWho').value.trim(),type:document.getElementById('fType').value.trim()||'未分级',fact:fact,check:document.getElementById('fCheck').value.trim(),date:new Date().toLocaleString('zh-CN')});
-    setCards(cards);ev.target.reset();renderCards();
-  });
-  document.getElementById('cards').addEventListener('click',function(ev){
-    var b=ev.target.closest('[data-del]');if(!b)return;
-    setCards(getCards().filter(function(c){return c.id!==b.dataset.del;}));renderCards();
-  });
-  document.getElementById('exportCards').addEventListener('click',function(){
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(getCards(),null,2)],{type:'application/json'}));a.download='x-intel-cards.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);
-  });
-  document.getElementById('clearCards').addEventListener('click',function(){
-    if(!getCards().length)return;
-    if(confirm('清空本机保存的情报卡？此操作只影响当前浏览器。')){setCards([]);renderCards();}
-  });
+'use strict';
+const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ── 数据 ── */
+const chain=[
+ ['01','X 原文 / 当事人','创始人、工程师、公司官号、原始链接',100,'时效 100 · 保真 95','primary'],
+ ['02','海外媒体 / Newsletter','补充背景，但已经开始选角度',64,'时效 65 · 保真 75',''],
+ ['03','国内快讯 / 编译','标题先行，原文链接常丢',38,'时效 40 · 保真 55',''],
+ ['04','社群截图 / 二手解读','截一半、配结论，再传一轮',16,'时效 18 · 保真 30','third']];
+const whys=[
+ ['速度差：先发生，后解释','公司官网要等发布页、媒体要等通稿、财经号要等翻译。X 上的创始人或工程师，往往在发布前几小时就在说“我们在做什么、哪里还不行”。真正的信号常出现在“不完美”的中间态。','看时间戳 · 不只看结论'],
+ ['原话差：语气也是信息','“我们发布了 X”是公关；“我们终于把延迟从 2 秒压到 200 毫秒，但成本翻倍”是工程与商业现实。原文里的限定词、数字、抱怨和纠错，经过二手转述后通常只剩情绪。','保留原文 · 核对限定词'],
+ ['关系差：能看见谁在回谁','谁点赞、谁引用反驳、哪个竞品创始人沉默、哪位工程师在评论区补充细节——这些关系信号在二手快讯里全部消失。X 是一张实时关系图，不只是信息流。','看引用链 · 不只看正文']];
+const rows=[
+ ['S01','AI 模型与工具','模型卡、API 定价、context 长度、速率限制、开发者吐槽、版本回滚、benchmark 原始表','官方文档 / 定价页 / GitHub release / 实测','“史诗级”“碾压”；无链接的跑分截图'],
+ ['S02','创业与新产品','launch 帖、waitlist 关闭、定价页上线、创始人复盘、首日流量/宕机、招聘岗位','官网 / Product Hunt / 定价页 / 招聘页','只转“估值”；把融资当产品成功'],
+ ['S03','开源与开发者','repo 首发、commit 频率、issue 里的真实卡点、maintainer 抱怨、许可证变化','GitHub / commit / issue / release note','只转 star 数；不管维护活跃度'],
+ ['S04','产业与供应链','产能、交期、涨价/降价、缺料、物流、客户认证、工厂招聘或停工','公司公告 / 财报 / 海关 / 行业协会','匿名“朋友说”；没有时间地点'],
+ ['S05','资本与监管','融资条款、并购、IPO 递表、监管问询、诉讼、出口管制原文','SEC / 交易所 / 监管官网 / 一手文件','“据悉”“接近人士”；二手估值'],
+ ['S06','组织与人才','高管离职、团队集体变动、招聘 JD 里的新方向、薪酬口径、内部信','公司博客 / 个人主页 / 招聘页 / 诉讼','只凭一条情绪帖推断“公司要完”']];
+const groups=[
+ ['AI 实验室与创始人 / 一线研究者',[['OpenAI','实验室'],['AnthropicAI','实验室'],['GoogleDeepMind','实验室'],['sama','OpenAI'],['DarioAmodei','Anthropic'],['demishassabis','DeepMind'],['karpathy','研究者'],['ylecun','研究者'],['AndrewYNg','教育/应用']]],
+ ['创业、产品与商业拆解',[['paulg','YC/创业'],['swyx','AI 工程'],['stratechery','Ben Thompson'],['benedictevans','科技战略'],['naval','商业/杠杆'],['ProductHunt','新品']]],
+ ['平台、算力与硬件',[['elonmusk','Tesla/xAI'],['xAI','实验室'],['MetaAI','实验室'],['nvidia','算力'],['TSMC','制造']]]];
+const queries=[
+ ['q1','模型 / API 发布','(launch OR released OR "API" OR "model card") min_faves:100 lang:en -filter:replies'],
+ ['q2','定价 / 商业模式','(pricing OR "per seat" OR "usage-based" OR "$/mo") (AI OR SaaS OR API) min_faves:50 lang:en'],
+ ['q3','招聘 / 扩张信号','("we\'re hiring" OR "join our team" OR "new role") (AI OR infra OR hardware) min_faves:20 lang:en'],
+ ['q4','踩坑 / 反例 / 失败','(failed OR "post-mortem" OR "we learned" OR "still broken") (startup OR AI OR infra) min_faves:50 lang:en']];
+const flow=[
+ ['抓原文','存链接、作者、发布时间、原话截图；不先写结论。'],['验身份','他是谁？凭什么知道？有没有利益相关？'],['找旁证','官网、代码、定价页、监管文件、第二独立来源。'],['写三行','事实、影响、下一步可验证指标；不写“感觉”。'],['回看作废','设复查日期；被推翻就标作废，不偷偷改记忆。']];
+const rules=[
+ ['没有原帖链接，降级处理','截图、转述、“外网消息”一律当传闻；先找回原帖与发布时间。'],['区分事实与预测','“已上线”是事实，“将干掉所有人”是预测；预测只能进观察项。'],['账号三查：身份 / 利益 / 历史','新号、匿名号、卖课号爆出的“内部消息”，默认不当作证据。'],['警惕情绪发动机','“震惊”“彻底改变”“最后机会”先扣分；越激动越要原文。'],['二手可以看，但必须回源','国内编译和快讯可以当索引用，不能当终点；最终要落到一手链接。'],['不把单点当趋势','一个人说了什么只是单点；至少再看时间序列、同行反应与独立数据。']];
+/* ── 渲染 ── */
+$('#chain').innerHTML=chain.map(([n,t,s,w,m,c])=>`<div class="node ${c}"><span class="n">${n}</span><div class="t"><b>${t}</b><small>${s}</small></div><div class="meter"><div class="mb"><i style="width:${w}%"></i></div><small>${m}</small></div></div>`).join('');
+$('#whyGrid').innerHTML=whys.map(([t,p,tag],i)=>`<div class="why"><div class="num">0${i+1}</div><h3>${t}</h3><p>${p}</p><span class="tag">${tag}</span></div>`).join('');
+$('#signalRows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="warn">${r[4]}</td></tr>`).join('');
+$('#sourceGroups').innerHTML=groups.map(([h,a])=>`<div class="sg"><h3>${h}</h3><div class="handles">${a.map(([u,r])=>`<a class="handle" href="https://x.com/${u}" target="_blank" rel="noopener">@${u} <small>${r}</small></a>`).join('')}</div></div>`).join('');
+const xUrl=q=>'https://x.com/search?q='+encodeURIComponent(q)+'&src=typed_query&f=live';
+$('#queryGrid').innerHTML=queries.map(([id,tag,q])=>`<div class="query"><div class="qh"><h3>${tag}</h3><span>${id.toUpperCase()}</span></div><code>${esc(q)}</code><div class="q-actions"><button type="button" data-copy="${id}">复制搜索式</button><a href="${xUrl(q)}" target="_blank" rel="noopener">在 X 打开 ↗</a></div></div>`).join('');
+$('#flow').innerHTML=flow.map(([t,p],i)=>`<div class="step"><div class="sn">0${i+1}</div><h3>${t}</h3><p>${p}</p></div>`).join('');
+$('#rules').innerHTML=rules.map(([t,p],i)=>`<div class="rule"><b><i>0${i+1}</i>${t}</b><p>${p}</p></div>`).join('');
+/* ── 密码门：只存 SHA-256 摘要，不存明文 ── */
+const HASH='53b041daec408324d69ffa5390857ca5b46fbae2f73dee5d6756c8ebbc0cf816';
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+function sha(s){
+ if(!(crypto&&crypto.subtle)) return Promise.reject(new Error('no-subtle'));
+ return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);
+}
+const gate=$('#gate'),box=$('#gateBox'),err=$('#gateErr'),input=$('#gatePass');
+function unlock(){document.body.classList.add('unlocked');try{sessionStorage.setItem('ling.xintel.unlocked','1')}catch(e){}renderCards();}
+if(sessionStorage.getItem('ling.xintel.unlocked')==='1') unlock(); else setTimeout(()=>{try{input.focus()}catch(e){}},120);
+$('#gateForm').addEventListener('submit',ev=>{
+ ev.preventDefault(); if(!input.value){err.textContent='请输入访问口令';return;}
+ sha(input.value).then(h=>{
+  if(h===HASH){err.textContent='';unlock();return;}
+  err.textContent='口令不对，请重试';box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');input.select();
+ }).catch(()=>{err.textContent='当前环境不支持安全校验，请通过 https 或 localhost 打开本页';});
+});
+/* ── 复制 ── */
+function legacyCopy(t){try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+function copyText(t){return navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(t).then(()=>true,()=>legacyCopy(t)):Promise.resolve(legacyCopy(t));}
+function flash(btn,txt,old){btn.textContent=txt;setTimeout(()=>btn.textContent=old,1600);}
+$('#queryGrid').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-copy]');if(!b)return;const x=queries.find(v=>v[0]===b.dataset.copy);if(!x)return;
+ copyText(x[2]).then(ok=>flash(b,ok?'已复制 ✓':'复制失败，请手动选中','复制搜索式'));
+});
+$('#copyBrief').addEventListener('click',()=>copyText('X 一手商业情报工作流：抓原文→验身份→找旁证→写三行（事实/影响/可验证指标）→设复查日；没有原帖链接一律降级；国内编译只当索引，最终回源。').then(ok=>flash($('#copyBrief'),ok?'已复制工作流 ✓':'复制失败','复制本页工作流')));
+/* ── 本机情报卡 ── */
+const KEY='ling.xintel.cards.v1';
+const getCards=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const setCards=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+function renderCards(){
+ const w=$('#cards'),cards=getCards();
+ if(!cards.length){w.innerHTML='<div class="empty">本机还没有情报卡。先抓一条原文，再从左边记第一张；不预填假例子。</div>';return;}
+ w.innerHTML=cards.slice().reverse().map(c=>`<article class="intel"><button class="del" data-del="${esc(c.id)}">删除</button><div class="im">${esc(c.date)} · ${esc(c.type)} · ${esc(c.who||'身份未知')} · ${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">原文 ↗</a>`:'<span style="color:var(--dim)">无链接</span>'}</div><b>${esc(c.fact||'（未写事实）')}</b>${c.check?`<p>待验证：${esc(c.check)}</p>`:''}</article>`).join('');
+}
+$('#cardForm').addEventListener('submit',ev=>{
+ ev.preventDefault();const fact=$('#fFact').value.trim();if(!fact){$('#fFact').focus();return;}
+ const cards=getCards();cards.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),link:$('#fLink').value.trim(),who:$('#fWho').value.trim(),type:$('#fType').value.trim()||'未分级',fact,check:$('#fCheck').value.trim(),date:new Date().toLocaleString('zh-CN')});
+ setCards(cards);ev.target.reset();renderCards();
+});
+$('#cards').addEventListener('click',ev=>{const b=ev.target.closest('[data-del]');if(!b)return;setCards(getCards().filter(c=>c.id!==b.dataset.del));renderCards();});
+$('#exportCards').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(getCards(),null,2)],{type:'application/json'}));a.download='x-intel-cards.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);});
+$('#clearCards').addEventListener('click',()=>{if(getCards().length&&confirm('清空本机保存的情报卡？此操作只影响当前浏览器。')){setCards([]);renderCards();}});
 })();
 </script>
 </body>
