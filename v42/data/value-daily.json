@@ -1,8 +1,8 @@
 {
   "schema": "ling-studio.value-daily.v1",
   "date": "2026-12-19",
-  "generated_at": "2026-12-19T21:38:58.487063+08:00",
-  "generated_at_display": "2026-12-19 21:38",
+  "generated_at": "2026-12-20T03:53:00.882601+08:00",
+  "generated_at_display": "2026-12-20 03:53",
   "timezone": "Asia/Shanghai",
   "scan": {
     "scan_at": "2026-12-19T12:59:24+00:00",
@@ -213,48 +213,52 @@
     ]
   },
   "analysis": {
-    "headline": "3 个项目今天都有新动作",
-    "summary": "24 个公开仓库完成扫描，3 个出现新提交：林老师数学教室、惠州情报雷达、凌哥工作台。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
+    "headline": "扫描十八轮，三处代码亮灯",
+    "summary": "今天扫了24个公开仓库，发现3个项目有新提交，分别是数学教室、情报雷达和工作台。这说明三条线都在继续动手推进，但提交只代表代码在更新，还不能说明功能已经跑通或有人用。另有85条机会线索，海外求助和新项目占比较多。",
+    "verdict": "稳中有动",
     "moves": [
       {
         "repo": "林老师数学教室",
-        "label": "默认分支有新提交",
-        "meaning": "初一数学可视化，今天往前推进了一步"
+        "label": "默认分支新提交",
+        "meaning": "初一数学可视化内容还在继续改"
       },
       {
         "repo": "惠州情报雷达",
-        "label": "默认分支有新提交",
-        "meaning": "八区数据总控，今天往前推进了一步"
+        "label": "默认分支新提交",
+        "meaning": "八区数据总控仍在往前推进"
       },
       {
         "repo": "凌哥工作台",
-        "label": "默认分支有新提交",
-        "meaning": "工作台与页面系统，今天往前推进了一步"
+        "label": "默认分支新提交",
+        "meaning": "工作台和页面系统今天有更新"
       }
     ],
     "watch": [
-      "新提交是否对应能打开查看的更新",
-      "同一项目明天是否继续推进",
-      "机会线索里是否有可验证的新需求"
+      "明天三个项目是否继续有提交",
+      "85条线索里是否出现具体需求",
+      "公开推送事件明天能否破零"
     ],
-    "verdict": "势能信号：持续推进",
-    "source": "fallback",
-    "engine": "本地规则（方舟未接入）",
-    "model": null,
-    "quota": null,
-    "usage": null,
-    "elapsed_ms": 0
+    "source": "arkcli",
+    "engine": "火山方舟 · doubao-seed-2-1-pro-260915",
+    "model": "doubao-seed-2-1-pro-260915",
+    "quota": "agent-plan",
+    "usage": {
+      "prompt_tokens": 830,
+      "completion_tokens": 546,
+      "total_tokens": 1376
+    },
+    "elapsed_ms": 10890
   },
   "image": {
-    "src": "./data/value-daily/2026-12-19-poster.jpg",
-    "file": "2026-12-19-poster.jpg",
-    "model": "本地数据海报",
-    "engine": "本地渲染",
-    "quota": null,
-    "generated_at": "2026-12-19T21:38:54.057682+08:00",
-    "elapsed_ms": 0,
-    "prompt": "fallback poster",
-    "source": "fallback"
+    "src": "./data/value-daily/2026-12-19.jpeg",
+    "file": "2026-12-19.jpeg",
+    "model": "doubao-seedream-5.0-flash",
+    "engine": "火山方舟 · Seedream",
+    "quota": "agent-plan",
+    "generated_at": "2026-12-20T03:52:45.557351+08:00",
+    "elapsed_ms": 23001,
+    "prompt": "深色现代数据产品主视觉，无文字，无水印，16:9横版。主题：扫描十八轮，三处代码亮灯，围绕 林老师数学教室、惠州情报雷达、凌哥工作台 等数字作品同时推进。深蓝黑背景，左侧有抽象的城市与工业轮廓微光，一条青蓝色到金色的上升光流从左下延伸到右上，发光数据节点与网格，粒子轨迹，电影级景深，克制、高级、有冲击力。不要出现任何文字、字母、数字或logo。",
+    "source": "arkcli"
   },
   "video": {
     "src": "./data/value-daily/2026-12-19.mp4",
@@ -262,13 +266,13 @@
     "file": "2026-12-19.mp4",
     "duration": 7.5,
     "engine": "程序生成数据短片",
-    "generated_at": "2026-12-19T21:38:58.486605+08:00",
+    "generated_at": "2026-12-20T03:53:00.879636+08:00",
     "source": "local"
   },
   "function": {
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 4472
+    "elapsed_ms": 143086
   }
 }
