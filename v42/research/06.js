@@ -1,4 +1,4 @@
-/* 06 · 数学项目总控台
+/* 06 · 让儿子爱上数学
  * 数据源：v42/data/math-project/latest.json（+ 内嵌最新快照兜底）
  * 实时更新：每 30s 轮询静态快照；密码门后读取 GitHub main 最新提交
  * 导出视频：复用 movie-kit.js（WebCodecs 本地逐帧渲染，不调用模型）
@@ -825,8 +825,8 @@
       var p0 = U.easeOut(U.ramp(sc,.05,.7));
       g.save(); g.globalAlpha = p0;
       U.pill(g,'06 / MATH PROJECT CONTROL ROOM',110,206,{size:20,h:46,padX:20,fill:'rgba(101,230,245,.08)',stroke:'rgba(101,230,245,.42)',color:CY});
-      U.text(g,'数学项目',108,432+(1-p0)*18,{size:118,weight:900,color:INK});
-      gradText(g,'总控台',108,568+(1-p0)*18,132,900,'#ffffff',CY,'left',p0);
+      U.text(g,'让儿子',108,432+(1-p0)*18,{size:118,weight:900,color:INK});
+      gradText(g,'爱上数学',108,568+(1-p0)*18,132,900,'#ffffff',CY,'left',p0);
       U.text(g,'给爸爸看的项目作战室：最新上线实拍、研究证据、',112,650,{size:30,weight:600,color:'#c4d8e6'});
       U.text(g,'父子玩法与成长信号，都在这里持续更新。',112,696,{size:30,weight:600,color:'#c4d8e6'});
       U.pill(g,'孩子只进入三岛门户，不进入 06',112,742,{size:23,h:48,padX:18,fill:'rgba(242,195,106,.09)',stroke:'rgba(242,195,106,.48)',color:GD});
@@ -1125,8 +1125,8 @@
         coop:'./06-assets/coop.jpg',
         actions:'./06-assets/ch5-actions.jpg'
       },
-      fileName:'凌哥工作台_06_数学项目总控台_1080p60.mp4',
-      description:'28 秒 1080p60 逐帧影片：数学项目总控台开场、真实上线展厅、实时项目雷达、研究证据、父子玩法与成长飞轮。',
+      fileName:'凌哥工作台_06_让儿子爱上数学_1080p60.mp4',
+      description:'28 秒 1080p60 逐帧影片：让儿子爱上数学开场、真实上线展厅、实时项目雷达、研究证据、父子玩法与成长飞轮。',
       chips:['1920 × 1080','60 fps','28 秒','真实上线实拍','0 模型调用'],
       note:'画面全部由浏览器内逐帧绘制并封装为 H.264 MP4；图片来自 2026-12-19 线上页面实拍，数据来自 v42/data/math-project/latest.json；导出过程不调用模型、不产生 Tokens 或额度消耗，无配音。',
       draw:draw

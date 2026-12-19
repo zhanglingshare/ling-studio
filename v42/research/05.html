@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
-<title>05 社会计算实验室 · 凌哥工作台</title>
+<title>05 产业决策推演 · 凌哥工作台</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyNmNWMxNzMnLz48dGV4dCB4PSczMicgeT0nNDUnIGZvbnQtc2l6ZT0nMzYnIGZvbnQtZmFtaWx5PSdQaW5nRmFuZyBTQyxNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZicgZm9udC13ZWlnaHQ9JzcwMCcgdGV4dC1hbmNob3I9J21pZGRsZScgZmlsbD0nIzFhMTIyNic+5YeMPC90ZXh0Pjwvc3ZnPg==">
 <style>
 *{box-sizing:border-box}
@@ -715,9 +715,9 @@ body{background:#05070b;color:#f4f1ea;overflow-x:hidden}
       <a href="../01.html"><i>01</i>画像</a>
       <a href="../02-editorial.html"><i>02</i>价值势能</a>
       <a href="../index.html#explore"><i>03</i>探索</a>
-      <a href="../04-observe.html"><i>04</i>编辑部</a>
-      <a class="active" href="./05.html" aria-current="page"><i>05</i>实验室</a>
-      <a href="./06.html"><i>06</i>总控台</a>
+      <a href="../04-observe.html"><i>04</i>精准表达与传播</a>
+      <a class="active" href="./05.html" aria-current="page"><i>05</i>产业决策推演</a>
+      <a href="./06.html"><i>06</i>让儿子爱上数学</a>
     </nav>
     <nav class="topnav" aria-label="页内导航">
       <button data-scroll="matrix">实验矩阵</button>
@@ -726,7 +726,7 @@ body{background:#05070b;color:#f4f1ea;overflow-x:hidden}
     </nav>
     <div class="topright">
       <span class="cycle"><i></i>72h 轮值 · 12.15 — 12.17</span>
-      <button class="btn-ghost btn-top" id="btnMovie" type="button" title="导出 05 实验室短片">▷ 导出视频</button>
+      <button class="btn-ghost btn-top" id="btnMovie" type="button" title="导出 05 产业决策推演短片">▷ 导出视频</button>
       <button class="btn-gold btn-top" data-play><span>新玩法</span></button>
     </div>
   </div>
@@ -738,8 +738,8 @@ body{background:#05070b;color:#f4f1ea;overflow-x:hidden}
   <section class="hero cine-lab">
     <div class="lab-atmos" aria-hidden="true"><i class="beam"></i><i class="halo"></i></div>
     <div class="hero-copy">
-      <div class="kicker">05 · SOCIAL COMPUTING LAB</div>
-      <h1>社会计算<br><span class="grad">实验室</span></h1>
+      <div class="kicker">05 · 产业决策推演</div>
+      <h1>产业决策<br><span class="grad">推演</span></h1>
       <p class="lede">给一个模块、一个算法、一个变量，开一间小实验室。<br><b>只留下可复现的发现。</b></p>
       <div class="cta">
         <button class="btn-gold btn-play" data-play>
@@ -871,7 +871,7 @@ body{background:#05070b;color:#f4f1ea;overflow-x:hidden}
 <main id="detailView" hidden></main>
 
 <footer>
-  <span>凌哥工作台 · V42 · 05 社会计算实验室 · 概念稿 v0.1</span>
+  <span>凌哥工作台 · V42 · 05 产业决策推演 · 概念稿 v0.1</span>
   <span><a href="./05-river.html" target="_blank" rel="noopener">旧版 05 · 区域决策研究院 ↗</a></span>
 </footer>
 <div class="disclaimer">边界：实验产物只写本地 <b>lab-runs/</b>；未获你批准，不改 <b>kernels.js</b>、不提交、不推送 GitHub 模拟器。晋级只输出补丁包、复现脚本与红队记录。本页为 UI 概念稿：实验台为浏览器内合成抽样，账本为示例数据，“新玩法”演示流程不调用真实模型。</div>
@@ -921,7 +921,7 @@ body{background:#05070b;color:#f4f1ea;overflow-x:hidden}
 <script src="../movie-kit.js"></script>
 <script>
 /* ============================================================
-   05 社会计算实验室 · 概念稿 v0.1
+   05 产业决策推演 · 概念稿 v0.1
    single-file, zero dependency
    ============================================================ */
 const $=(s,r=document)=>r.querySelector(s);
@@ -1795,7 +1795,7 @@ function showDetail(id){
     </div>`;
   }
   $('#homeView').hidden=true; host.hidden=false;
-  document.title=(exp.cat||'')+' · '+exp.q.slice(0,16)+' · 05 社会计算实验室';
+  document.title=(exp.cat||'')+' · '+exp.q.slice(0,16)+' · 05 产业决策推演';
   window.scrollTo(0,0);
   if(id==='hc') requestAnimationFrame(()=>{initHC()});
   if(id==='zk') initZK();
@@ -1824,7 +1824,7 @@ function route(){
 function showHome(){
   $('#detailView').hidden=true;
   $('#homeView').hidden=false;
-  document.title='05 社会计算实验室 · 凌哥工作台';
+  document.title='05 产业决策推演 · 凌哥工作台';
   window.scrollTo(0,0);
   requestAnimationFrame(()=>{ startOrbit(); if(bandPlayed) drawBand(1); });
   if(!ledgerInited){ ledgerInited=true; }
@@ -2098,11 +2098,11 @@ route();
     var x=112;
     var p0=U.easeOut(U.ramp(sc,.08,.8));
     g.save(); g.globalAlpha=p0;
-    dot(g,x+8,243,LIME,6); U.text(g,'05 · SOCIAL COMPUTING LAB',x+28,251,{size:20,weight:800,color:LIME,mono:true,letterSpacing:'2.8px'});
+    dot(g,x+8,243,LIME,6); U.text(g,'05 · 产业决策推演',x+28,251,{size:20,weight:800,color:LIME,mono:true,letterSpacing:'2.8px'});
     g.restore();
     var p1=U.easeOut(U.ramp(sc,.18,.85));
-    U.text(g,'社会计算',x-4,402+(1-p1)*26,{size:122,weight:900,color:INK,alpha:p1});
-    gradText(g,'实验室',x-4,532+(1-p1)*26,122,900,'#ffe8c4',LIME,'left',p1);
+    U.text(g,'产业决策',x-4,402+(1-p1)*26,{size:122,weight:900,color:INK,alpha:p1});
+    gradText(g,'推演',x-4,532+(1-p1)*26,122,900,'#ffe8c4',LIME,'left',p1);
     var p2=U.easeOut(U.ramp(sc,.38,.85));
     U.text(g,'给一个模块、一个算法、一个变量，开一间小实验室。',x+2,622+(1-p2)*14,{size:29,weight:550,color:'#b9c5cd',alpha:p2});
     U.text(g,'只留下可复现的发现。',x+2,686+(1-p2)*14,{size:42,weight:900,color:LIME,alpha:p2});
@@ -2116,7 +2116,7 @@ route();
     });
     var p3=U.easeOut(U.ramp(sc,.8,.8));
     U.text(g,'概念稿 · 合成抽样 · 账本为示例数据 · 不调用真实模型',x+2,858,{size:20,weight:650,color:'#74828d',alpha:p3});
-    U.text(g,'LING STUDIO · 05 / SOCIAL COMPUTING LAB',x+2,954,{size:16,weight:700,color:'#5f6c75',mono:true,letterSpacing:'2px',alpha:p3});
+    U.text(g,'LING STUDIO · 05 / 产业决策推演',x+2,954,{size:16,weight:700,color:'#5f6c75',mono:true,letterSpacing:'2px',alpha:p3});
 
     /* right instrument stage */
     var cp=U.easeOut(U.ramp(sc,.15,1));
@@ -2402,14 +2402,14 @@ route();
     for(var i=1;i<=4;i++){ g.beginPath(); g.arc(960,560,i*145,0,Math.PI*2); g.stroke(); }
     g.restore();
     var p0=U.easeOut(U.ramp(sc,.06,.75));
-    U.text(g,'05 · SOCIAL COMPUTING LAB',960,286,{size:21,weight:800,color:LIME,mono:true,letterSpacing:'3px',align:'center',alpha:p0});
+    U.text(g,'05 · 产业决策推演',960,286,{size:21,weight:800,color:LIME,mono:true,letterSpacing:'3px',align:'center',alpha:p0});
     var p1=U.easeOut(U.ramp(sc,.2,.85));
     gradText(g,'只留下可复现的发现。',960,452+(1-p1)*22,72,900,'#fff0d8',LIME,'center',p1);
     var p2=U.easeOut(U.ramp(sc,.45,.85));
     U.text(g,'给一个模块、一个算法、一个变量，开一间小实验室。',960,544+(1-p2)*14,{size:32,weight:600,color:'#c1ccd3',align:'center',alpha:p2});
     U.text(g,'9 在架实验 · 39,000 累计抽样 · 72h 轮值 · 0 未批准晋级',960,662,{size:27,weight:750,color:AMBER,align:'center',alpha:p2});
     U.text(g,'本页为 UI 概念稿：实验台为浏览器内合成抽样，账本为示例数据；未获批准不改 kernels.js、不提交、不推送模拟器。',960,804,{size:21,weight:550,color:'#8a97a1',align:'center',alpha:p2});
-    U.text(g,'凌哥工作台 · 05 社会计算实验室 · 12.15 — 12.17',960,918,{size:22,weight:700,color:'#7f8c96',align:'center',alpha:p2});
+    U.text(g,'凌哥工作台 · 05 产业决策推演 · 12.15 — 12.17',960,918,{size:22,weight:700,color:'#7f8c96',align:'center',alpha:p2});
   }
 
   function makeSpec(){
@@ -2425,8 +2425,8 @@ route();
     }
     return {
       duration:DUR,fps:FPS,bitrate:12000000,phase:'05 逐帧渲染',images:{},draw:draw,
-      fileName:'凌哥工作台_05_社会计算实验室_1080p60.mp4',
-      description:'26 秒 1080p60 逐帧影片：社会计算实验室开场、No.0417 最新报告、9 间在架实验、两个可复算发现、示例账本与边界声明。',
+      fileName:'凌哥工作台_05_产业决策推演_1080p60.mp4',
+      description:'26 秒 1080p60 逐帧影片：产业决策推演开场、No.0417 最新报告、9 间在架实验、两个可复算发现、示例账本与边界声明。',
       chips:['1920 × 1080','60 fps','26 秒','No.0417','概念稿'],
       note:'页面为 UI 概念稿：实验台为浏览器内合成抽样，账本为示例数据，「新玩法」演示流程不调用真实模型。影片中所有数字来自 05.html 当前展示内容；全部在浏览器内逐帧渲染，不调用模型、不产生额度消耗，不改 kernels.js、不自动运行新玩法。'
     };
@@ -2443,5 +2443,5 @@ route();
   });
 })();
 </script>
-</body>
+<script>(function(){try{var x=document.querySelector(".xnav");var a=x&&x.querySelector("a.active");if(x&&a&&innerWidth<=860){requestAnimationFrame(function(){var r=x.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<r.left||ar.right>r.right){x.scrollLeft=Math.max(0,x.scrollLeft+(ar.left-r.left)-(x.clientWidth-ar.width)/2);}});}}catch(e){}})();</script></body>
 </html>

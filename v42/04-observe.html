@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#060b13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2c879'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23181108'%3E%E5%87%8C%3C/text%3E%3C/svg%3E">
-<title>04 凌哥创作编辑部 · 凌哥决策模拟 AI 创作中心</title>
+<title>04 精准表达与传播 · 凌哥工作台</title>
 <style>
 :root{
   --bg:#060b13; --bg-2:#08111e; --panel:#0b1626; --panel-2:#0f1d30; --panel-3:#13233a;
@@ -1390,22 +1390,22 @@ function mount(payload){
   app.innerHTML = `
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand"><div class="brand-mark">凌</div><div><b>凌哥创作编辑部</b><small>LING EDITORIAL · 决策模拟 AI 创作中心</small></div></div>
+      <div class="brand"><div class="brand-mark">凌</div><div><b>04 精准表达与传播</b><small>凌哥创作编辑部 · LING EDITORIAL</small></div></div>
       <nav class="xnav" aria-label="工作台导航">
         <a href="./index.html"><i>00</i>门户</a>
         <a href="./01.html"><i>01</i>画像</a>
         <a href="./02-editorial.html"><i>02</i>价值势能</a>
         <a href="./index.html#explore"><i>03</i>探索</a>
-        <a class="active" href="./04-observe.html" aria-current="page"><i>04</i>编辑部</a>
-        <a href="./research/05.html"><i>05</i>实验室</a>
-        <a href="./research/06.html"><i>06</i>总控台</a>
+        <a class="active" href="./04-observe.html" aria-current="page"><i>04</i>精准表达与传播</a>
+        <a href="./research/05.html"><i>05</i>产业决策推演</a>
+        <a href="./research/06.html"><i>06</i>让儿子爱上数学</a>
       </nav>
       <div class="top-actions">
         <button class="tbtn tbtn-play" id="btnPlay" type="button" data-play-open title="真实调用模型开一场选题会"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.1 6.4 6.4 2.1-6.4 2.1L12 19.5l-2.1-6.4-6.4-2.1 6.4-2.1z" fill="currentColor"/></svg>新玩法</button>
         <button class="tbtn" id="editionBtn" aria-haspopup="true" aria-expanded="false"><span id="editionLabel"><span class="ed-full">第${editionNum(p)}期 · ${fmtDateDot(p.date)}</span><span class="ed-short">${shortDate}</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
         <div class="edition-menu" id="editionMenu" hidden></div>
         <button class="tbtn" id="deskBtn">制作台 <span id="deskCount">0</span></button>
-        <button class="tbtn" id="btnMovie" type="button" title="导出 04 编辑部短片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>导出视频</button>
+        <button class="tbtn" id="btnMovie" type="button" title="导出 04 精准表达与传播短片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>导出视频</button>
         <span class="live-badge"><i></i>${editionBadgeText(p.date)}</span>
       </div>
     </div>
@@ -1492,7 +1492,7 @@ function mount(payload){
     </section>
 
     <footer class="page-foot">
-      <div>凌哥创作编辑部 · 凌哥决策模拟 AI 创作中心</div>
+      <div>04 精准表达与传播 · 凌哥创作编辑部</div>
       <div>五条主线：人生 · 产业 · 历史 · 成长 · 思考　｜　不以流量论选题　｜　每日自动出刊</div>
     </footer>
   </main>
@@ -2724,7 +2724,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     for(var i=1;i<=5;i++){ g.beginPath(); g.arc(960,560,i*130,0,Math.PI*2); g.stroke(); }
     g.restore();
     var p0=U.easeOut(U.ramp(sc,.05,.7));
-    U.text(g,'LING EDITORIAL · 04 / 凌哥创作编辑部',960,286,{size:21,weight:800,color:GOLD,mono:true,letterSpacing:'3px',align:'center',alpha:p0});
+    U.text(g,'LING EDITORIAL · 04 / 精准表达与传播',960,286,{size:21,weight:800,color:GOLD,mono:true,letterSpacing:'3px',align:'center',alpha:p0});
     var p1=U.easeOut(U.ramp(sc,.2,.85));
     U.text(g,'凌哥决定思想方向，',960,420+(1-p1)*20,{size:52,weight:900,color:INK,align:'center',alpha:p1});
     gradText(g,'AI 负责拓展思想、挑战观点和提高表达质量。',960,510+(1-p1)*20,52,900,'#fff1d6',GOLD,'center',p1);
@@ -2733,7 +2733,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     var s=d.summary||{};
     var line=(s.candidates||36)+' 候选 → '+(s.shortlisted||20)+' 初筛 → '+(s.final||9)+' 选题 · '+(s.covers||6)+' 张精选封面 · 0 现金成本';
     U.text(g,line,960,732,{size:27,weight:750,color:GOLD,align:'center',alpha:p2});
-    U.text(g,'凌哥工作台 · 04 凌哥创作编辑部 · 第01期 · 2026.12.16',960,900,{size:22,weight:650,color:'#8b98a6',align:'center',alpha:p2});
+    U.text(g,'凌哥工作台 · 04 精准表达与传播 · 第01期 · 2026.12.16',960,900,{size:22,weight:650,color:'#8b98a6',align:'center',alpha:p2});
     U.text(g,'决策推演.博士凌哥 · 选题刊归档',960,942,{size:18,weight:600,color:'#5f6c78',align:'center',alpha:p2});
   }
 
@@ -2965,7 +2965,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
 '    <div class="plock-body">',
 '      <div class="plock-ico"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3h1a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2h1zm2 0h6V7a3 3 0 00-6 0v3z" fill="currentColor"/></svg></div>',
 '      <h3>输入访问密码，<em>再开选题会</em></h3>',
-'      <p class="plock-lede">04 编辑部「新玩法」已设置访问密码。验证通过后，本页面会话内可直接使用真实模型选题会与真跑记录。</p>',
+'      <p class="plock-lede">04 精准表达与传播「新玩法」已设置访问密码。验证通过后，本页面会话内可直接使用真实模型选题会与真跑记录。</p>',
 '      <label class="plock-label" for="plPassInput">访问密码</label>',
 '      <div class="plock-row"><input id="plPassInput" type="password" maxlength="64" placeholder="请输入访问密码" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pl-cta" id="plUnlockBtn" type="button">验证并开启 <span>→</span></button></div>',
 '      <div class="plock-err" id="plPassErr" role="alert"></div>',
@@ -3129,7 +3129,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     startTimer();
     var calls=[], brief=null, script=null, covers={};
     var startedIso=new Date().toISOString();
-    logLine('== 04 编辑部新玩法 · 真实选题会开始 ==','em');
+    logLine('== 04 精准表达与传播 · 真实选题会开始 ==','em');
     logLine('题眼：'+topic);
     logLine('实时服务：'+(state.caps ? state.caps.base+' · '+state.caps.source : API));
     try{
@@ -3498,5 +3498,5 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
   applyGateState();
 })();
 </script>
-</body>
+<script>(function(){try{var x=document.querySelector(".xnav");var a=x&&x.querySelector("a.active");if(x&&a&&innerWidth<=860){requestAnimationFrame(function(){var r=x.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<r.left||ar.right>r.right){x.scrollLeft=Math.max(0,x.scrollLeft+(ar.left-r.left)-(x.clientWidth-ar.width)/2);}});}}catch(e){}})();</script></body>
 </html>
