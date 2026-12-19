@@ -40,6 +40,10 @@ def main():
     ap.add_argument("--approve-frames",action="store_true",help="operator has checked the selected keyframes")
     ap.add_argument("--resolution",choices=["720p","1080p"],default="720p")
     a=ap.parse_args()
+    # 2026-12-20 进化护栏：03 规范已废止图生视频；此脚本仅保留作历史审计，默认拒绝执行。
+    if os.environ.get("LING_LEGACY_IMG2VIDEO_APPROVED") != "1":
+        print("已废止：03 规范明确禁止图生视频。produce.py 仅历史遗留，默认拒绝执行；不调用任何模型。如确需审计，请先得到凌哥明确授权并显式设置 LING_LEGACY_IMG2VIDEO_APPROVED=1（且只做 dry-run）。")
+        return
     import re
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",a.day): ap.error("invalid date")
     if a.max_new<1: ap.error("max-new must be positive")

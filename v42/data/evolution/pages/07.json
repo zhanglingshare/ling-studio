@@ -1,0 +1,103 @@
+{
+  "id": "07",
+  "name": "创意设计局",
+  "route": "design07/index.html",
+  "data_file": "design07/config.js + /api/health",
+  "status": "live",
+  "status_label": "函数在线 · 缺沉淀",
+  "freshness": {
+    "latest": "实时",
+    "checked_at": "2026-12-20T03:40:19+08:00",
+    "api": "https://submvbje5gbsmunmfopf1.apigateway-cn-beijing.volceapi.com"
+  },
+  "metrics": {
+    "health": {
+      "ok": true,
+      "service": "design07",
+      "ark": true,
+      "text_model": "doubao-seed-2-1-pro-260628",
+      "vision_model": "doubao-seed-2-1-pro-260628",
+      "image_model": "doubao-seedream-5.0-flash",
+      "base": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "time": "2026-12-20 03:40:16"
+    },
+    "http": 200,
+    "play_http": 401,
+    "telemetry": false
+  },
+  "checks": [
+    {
+      "key": "health_live",
+      "ok": true,
+      "label": "线上函数健康",
+      "detail": "GET /api/health → 200 · text=doubao-seed-2-1-pro-260628 · image=doubao-seedream-5.0-flash"
+    },
+    {
+      "key": "play_gate",
+      "ok": true,
+      "label": "04 新玩法网关",
+      "detail": "GET /api/play/health → 401（401 = 口令门正常）"
+    },
+    {
+      "key": "telemetry",
+      "ok": false,
+      "label": "调用/评分台账",
+      "detail": "没有持久台账：每次咨询结果不留痕"
+    }
+  ],
+  "issues": [
+    "07 实时咨询/出图没有沉淀 prompt 版本与评分，无法做 A/B 回放"
+  ],
+  "next_action": "加调用台账与 prompt 方法库；不改现有演示与实时咨询交互。",
+  "candidates": [
+    {
+      "id": "07-prompt-library",
+      "layer": "规则层",
+      "title": "把优胜咨询沉淀为版本化 prompt 方法库",
+      "action": "每次咨询记录：场景/角色/输入摘要/输出 prompt/是否采用/凌哥评分（1–5）；采用≥4 的进入方法库，按主题聚合；不存密钥与隐私原文。",
+      "why": "07 已有实时咨询与 12 个演示，但好结果没有沉淀，下一次又从零开始。",
+      "evidence": [
+        "/api/health 200（若在线）",
+        "telemetry.json 缺失"
+      ],
+      "score": 84,
+      "effort": "M",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    },
+    {
+      "id": "07-call-ledger",
+      "layer": "数据层",
+      "title": "补一张实时调用台账（模型/耗时/tokens/张数）",
+      "action": "veFaaS 服务端每次响应记录真实 usage（有就记，没有标 unknown）；只记聚合，不记录用户隐私；每日汇总进 evolution ledger。",
+      "why": "目前只能看到函数在线，无法知道 07 用了多少 Plan 额度。",
+      "evidence": [
+        "functions 共用 gzcdoiyx；页面只配置 API 地址"
+      ],
+      "score": 80,
+      "effort": "M",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    },
+    {
+      "id": "07-visual-review",
+      "layer": "能力层",
+      "title": "07 作为 02–06 的视觉审查/概念图出口",
+      "action": "需要新视觉时，由 07 出概念图或审查 rubric；Seedream 只做场景/隐喻，数值图表必须代码绘制；凌哥最终裁决。",
+      "why": "其他页面各自出图，风格不统一；07 本来就是设计能力供应中心。",
+      "evidence": [
+        "v42/design07/README.md：实时服务 + 12 演示"
+      ],
+      "score": 76,
+      "effort": "L",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    }
+  ],
+  "evidence_files": [
+    "v42/design07/config.js",
+    "v42/design07/api/server.py",
+    "v42/design07/README.md"
+  ],
+  "status_rank": 5
+}

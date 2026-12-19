@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>进化中枢 · 凌哥工作台 02–07</title>
+<style>
+  :root{
+    --bg:#050a12; --panel:#0a1422; --panel2:#0d1b2d; --line:#1e3550; --line2:#2a4a6b;
+    --ink:#e9f1fb; --muted:#8ea6c4; --dim:#5e7897; --cyan:#63d8ff; --gold:#ffc85a;
+    --teal:#54e0c1; --red:#ff6b7a; --green:#6be3a2; --violet:#b8a6ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  body{background-image:linear-gradient(rgba(42,74,107,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(42,74,107,.14) 1px,transparent 1px);background-size:56px 56px}
+  a{color:var(--cyan);text-decoration:none}
+  button{font:inherit}
+  .wrap{max-width:1440px;margin:0 auto;padding:26px 22px 60px}
+  header{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;border-bottom:1px solid var(--line2);padding-bottom:18px;margin-bottom:20px}
+  .eyebrow{font:700 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}
+  h1{font-size:clamp(28px,4vw,48px);line-height:1.05;margin:8px 0 6px;font-weight:900;letter-spacing:-.03em}
+  h1 em{color:var(--gold);font-style:normal}
+  .sub{color:var(--muted);max-width:860px}
+  .mode{text-align:right;flex:0 0 auto}
+  .mode b{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 10px;border-radius:999px;font:700 11px/1.2 ui-monospace,monospace;letter-spacing:.1em}
+  .mode small{display:block;color:var(--dim);margin-top:6px}
+  .quota{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:12px;margin-bottom:22px}
+  .q{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:14px 16px;position:relative;overflow:hidden}
+  .q:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+  .q.gold:before{background:var(--gold)} .q.teal:before{background:var(--teal)} .q.violet:before{background:var(--violet)}
+  .q .k{font:700 10px/1.2 ui-monospace,monospace;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .q .v{font-size:26px;font-weight:900;margin:5px 0 2px;letter-spacing:-.02em}
+  .q .s{font-size:11px;color:var(--dim)}
+  .bar{height:5px;background:#13233a;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+  h2{font-size:18px;margin:0 0 10px;letter-spacing:-.01em}
+  h2 span{font:700 10px/1 ui-monospace,monospace;color:var(--dim);letter-spacing:.14em;margin-left:8px}
+  .pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .page{background:var(--panel);border:1px solid var(--line);padding:14px 15px 13px;display:flex;flex-direction:column;gap:8px;min-height:210px}
+  .page[data-status="degraded"],.page[data-status="error"],.page[data-status="offline"]{border-color:#6b2734;box-shadow:inset 3px 0 0 var(--red)}
+  .page[data-status="stale"],.page[data-status="partial"]{border-color:#5c4520;box-shadow:inset 3px 0 0 var(--gold)}
+  .page[data-status="ok"],.page[data-status="live"]{box-shadow:inset 3px 0 0 var(--teal)}
+  .page[data-status="manual"]{box-shadow:inset 3px 0 0 var(--violet)}
+  .ph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .ph b{font-size:17px;letter-spacing:-.01em}
+  .ph b i{font:800 12px/1 ui-monospace,monospace;color:var(--cyan);font-style:normal;margin-right:6px}
+  .pill{font:700 10px/1.2 ui-monospace,monospace;padding:4px 8px;border-radius:2px;white-space:nowrap;border:1px solid currentColor}
+  .st-degraded,.st-error,.st-offline{color:var(--red)} .st-stale,.st-partial{color:var(--gold)}
+  .st-ok,.st-live{color:var(--teal)} .st-manual{color:var(--violet)}
+  .meta{color:var(--dim);font-size:11px;font-family:ui-monospace,monospace}
+  .checks{display:flex;flex-wrap:wrap;gap:5px}
+  .chk{font-size:11px;padding:2px 6px;border:1px solid var(--line2);color:var(--muted)}
+  .chk.ok{color:var(--green);border-color:#24523e} .chk.bad{color:var(--red);border-color:#6b2734}
+  .next{font-size:12px;color:var(--muted);margin-top:auto;border-top:1px dashed var(--line);padding-top:8px}
+  .next b{color:var(--ink)}
+  .cands{margin-top:20px}
+  .cand{display:grid;grid-template-columns:54px 1fr auto;gap:12px;background:var(--panel);border:1px solid var(--line);border-bottom:0;padding:11px 14px;align-items:center}
+  .cand:last-child{border-bottom:1px solid var(--line)}
+  .score{font:900 20px/1 ui-monospace,monospace;color:var(--gold);text-align:center}
+  .cand h3{margin:0;font-size:14px}
+  .cand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .tag{font:700 10px/1 ui-monospace,monospace;color:var(--cyan);border:1px solid #24506b;padding:3px 6px;white-space:nowrap}
+  .side{display:flex;flex-direction:column;gap:14px}
+  .box{background:var(--panel);border:1px solid var(--line);padding:14px 15px}
+  .box h3{font-size:13px;margin:0 0 9px;letter-spacing:.04em}
+  .free{display:flex;flex-direction:column;gap:6px}
+  .free .row{display:grid;grid-template-columns:1fr 120px 52px;gap:8px;align-items:center;font-size:11px}
+  .free .m{font-family:ui-monospace,monospace;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .free .b{height:4px;background:#13233a}.free .b i{display:block;height:100%;background:var(--teal)}
+  .free .r{text-align:right;font-family:ui-monospace,monospace;color:var(--muted)}
+  .rule li{margin:6px 0;color:var(--muted);font-size:12px}
+  .rule li b{color:var(--ink)}
+  .rule{padding-left:18px;margin:0}
+  .flow{counter-reset:s;display:flex;flex-direction:column;gap:0}
+  .flow div{counter-increment:s;position:relative;padding:0 0 10px 28px;font-size:12px;color:var(--muted);border-left:1px solid var(--line2);margin-left:8px}
+  .flow div:before{content:counter(s);position:absolute;left:-9px;top:-1px;width:17px;height:17px;border-radius:50%;background:var(--panel2);border:1px solid var(--cyan);color:var(--cyan);font:700 10px/17px ui-monospace,monospace;text-align:center}
+  .flow div:last-child{border-left-color:transparent;padding-bottom:0}
+  .flow b{color:var(--ink)}
+  .hist{font-size:11px;color:var(--dim);font-family:ui-monospace,monospace}
+  .hist div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0}
+  .foot{margin-top:22px;color:var(--dim);font-size:11px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .err{color:var(--red);font-size:12px}
+  @media(max-width:1040px){.layout{grid-template-columns:1fr}.quota{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:700px){.pages{grid-template-columns:1fr}.quota{grid-template-columns:1fr 1fr}.wrap{padding:16px 12px 40px}header{align-items:flex-start;flex-direction:column}.mode{text-align:left}.cand{grid-template-columns:44px 1fr}.cand .tag{grid-column:2}}
+  @media print{body{background:#fff;color:#000}.q,.page,.box,.cand{background:#fff;border-color:#bbb}.mode small,.meta,.next,.sub{color:#444}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">LING STUDIO / EVOLUTION CORE v1.0</div>
+      <h1>进化中枢 <em>02–07</em></h1>
+      <div class="sub">六个页面的真实体检、额度账本与候选区。机制默认<b>手动触发</b>：不恢复定时任务、不主动取数、不自动推送；模型路由 <b>Agent Plan → 免费额度 → 停</b>，绝不自作主张花现金。</div>
+    </div>
+    <div class="mode">
+      <b id="modePill">MANUAL · 手动</b>
+      <small id="genAt">读取台账中…</small>
+    </div>
+  </header>
+
+  <section class="quota" id="quota"></section>
+
+  <div class="layout">
+    <main>
+      <h2>页面体检 <span>STATUS · 真实数据</span></h2>
+      <div class="pages" id="pages"></div>
+
+      <h2 style="margin-top:24px">进化候选区 <span>CANDIDATES · 按分数排序 · 不自动执行</span></h2>
+      <div class="cands" id="cands"></div>
+    </main>
+
+    <aside class="side">
+      <div class="box">
+        <h3>免费额度 · 非 Plan 池</h3>
+        <div class="free" id="free"></div>
+        <div class="meta" id="freeNote" style="margin-top:8px"></div>
+      </div>
+      <div class="box">
+        <h3>一次进化怎么走</h3>
+        <div class="flow">
+          <div><b>触发</b>：凌哥一句话 / 手动 dispatch</div>
+          <div><b>体检</b>：数据新鲜度、来源、降级状态</div>
+          <div><b>路由</b>：Plan 内 → 免费额度 → 停</div>
+          <div><b>候选</b>：数据层 / 规则层 / 能力层</div>
+          <div><b>闸门</b>：证据 + 质量分 + 凌哥拍板</div>
+          <div><b>发布</b>：保留上一版，可一键回滚</div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>手动触发</h3>
+        <div class="meta" style="line-height:1.9;color:var(--muted)">本机 / 云主机：<br><code style="color:var(--cyan)">python3 v42/scripts/evolve_station.py --page all --apply</code><br>GitHub：Actions → <b style="color:var(--ink)">Evolution core (manual audit only)</b> → Run workflow。<br><span style="color:var(--dim)">没有 schedule；不会主动跑。</span></div>
+      </div>
+      <div class="box">
+        <h3>硬规矩</h3>
+        <ul class="rule" id="rules"></ul>
+      </div>
+      <div class="box">
+        <h3>运行记录</h3>
+        <div class="hist" id="hist"></div>
+      </div>
+    </aside>
+  </div>
+  <div class="foot">
+    <span>数据来自 <code>v42/data/evolution/ledger.json</code> · 由 <code>v42/scripts/evolve_station.py</code> 生成 · 只读审计，本轮 0 模型调用 / 0 现金</span>
+    <span id="err" class="err"></span>
+  </div>
+</div>
+
+<script src="./data/evolution/ledger.js"></script>
+<script>
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function pct(v){return (Math.round((Number(v)||0)*100)/100)+'%';}
+  function num(v){return Number(v||0).toLocaleString('en-US');}
+  var L=window.LING_EVOLUTION;
+  if(!L){
+    fetch('./data/evolution/ledger.json',{cache:'no-store'}).then(function(r){return r.json();}).then(render).catch(function(e){showErr('台账未加载：'+e);});
+  }else{render(L);}
+  function showErr(t){var el=document.getElementById('err');if(el)el.textContent=t;}
+  function render(L){
+    if(!L||!L.pages){showErr('台账为空');return;}
+    document.getElementById('genAt').textContent='体检 '+String(L.engine&&L.engine.generated_at||'').replace('T',' ').slice(0,16)+' · 模型调用 '+(L.summary&&L.summary.model_calls_this_run||0);
+    var q=L.quota||{};
+    var plan=(q.plan&&q.plan.periods)||[];
+    var month=plan.filter(function(p){return p.label==='monthly';})[0]||{};
+    var week=plan.filter(function(p){return p.label==='weekly';})[0]||{};
+    var five=plan.filter(function(p){return p.label==='5h';})[0]||{};
+    var st=q.usage_stats||{}; var tot=st.totals||{};
+    document.getElementById('quota').innerHTML=
+      '<div class="q gold"><div class="k">Agent Plan · '+(q.plan&&q.plan.tier||'—')+'</div><div class="v">'+pct(month.percent)+'</div><div class="s">月度 '+num(month.used)+' / '+num(month.total)+(month.remaining!=null?' · 余 '+num(month.remaining):'')+'</div><div class="bar"><i style="width:'+Math.min(100,Number(month.percent)||0)+'%"></i></div></div>'+
+      '<div class="q"><div class="k">周窗口</div><div class="v">'+pct(week.percent)+'</div><div class="s">'+num(week.used)+' / '+num(week.total)+' · 5h '+pct(five.percent)+'</div></div>'+
+      '<div class="q teal"><div class="k">平台 token（12月）</div><div class="v">'+num(tot.TotalTokens)+'</div><div class="s">'+num(tot.ReqCnt)+' 次请求 · '+num(tot.ImageCount)+' 张图</div></div>'+
+      '<div class="q violet"><div class="k">套餐明细 · 11.20–12.20</div><div class="v">'+Math.round((q.plan_details&&q.plan_details.images_within_plan)||0)+' 张图</div><div class="s">OutsideOfPlan 行 '+(q.plan_details&&q.plan_details.outside_plan_rows?q.plan_details.outside_plan_rows.length:0)+' · 快照 '+esc(String(q.snapshot_at||'').replace('T',' ').slice(0,16))+'</div></div>';
+
+    document.getElementById('pages').innerHTML=(L.pages||[]).map(function(p){
+      var checks=(p.checks||[]).map(function(c){return '<span class="chk '+(c.ok?'ok':'bad')+'" title="'+esc(c.detail)+'">'+(c.ok?'✓':'⚠')+' '+esc(c.label)+'</span>';}).join('');
+      var f=p.freshness||{};
+      var link=p.route?('<a href="./'+esc(p.route)+'" target="_blank" rel="noopener">打开 '+esc(p.id)+' ↗</a>'):'';
+      return '<article class="page" data-status="'+esc(p.status)+'">'+
+        '<div class="ph"><b><i>'+esc(p.id)+'</i>'+esc(p.name)+'</b><span class="pill st-'+esc(p.status)+'">'+esc(p.status_label)+'</span></div>'+
+        '<div class="meta">数据日期 '+esc(f.latest||'—')+(f.days!=null?' · 距今 '+f.days+' 天':'')+(f.needs_date?' · needs '+esc(f.needs_date):'')+'</div>'+
+        '<div class="checks">'+checks+'</div>'+
+        '<div class="next"><b>下一步：</b>'+esc(p.next_action)+' <span style="float:right">'+link+'</span></div>'+
+      '</article>';
+    }).join('');
+
+    var cands=L.candidates||[];
+    document.getElementById('cands').innerHTML=cands.map(function(c){
+      return '<div class="cand"><div class="score">'+esc(c.score)+'</div><div><h3>'+esc(c.title)+' <span class="meta">· '+esc(c.id)+'</span></h3><p>'+esc(c.why)+'</p></div><div class="tag">'+esc(c.page)+' · '+esc(c.layer)+'</div></div>';
+    }).join('')||'<div class="box">暂无候选</div>';
+
+    var free=(q.free||[]).filter(function(x){return x.remaining>0 && x.model!=='doubao-seed-audio-1-5';}).slice(0,7);
+    document.getElementById('free').innerHTML=free.map(function(x){
+      var p=x.total?Math.max(0,100-(x.percent_used||0)):0;
+      return '<div class="row"><span class="m" title="'+esc(x.model)+'">'+esc(x.model)+'</span><span class="b"><i style="width:'+p+'%"></i></span><span class="r">'+num(x.remaining)+'</span></div>';
+    }).join('');
+    document.getElementById('freeNote').textContent='另有 doubao-seed-audio-1-5 额度 3,600,000 未用（音频额度单列，不入上表）。额度单位按控制台；TTS/ASR 不在 usage stats 支持范围。';
+
+    var rules=(L.rules&&L.rules.hard_rules)||[];
+    document.getElementById('rules').innerHTML=rules.map(function(r){return '<li>'+esc(r)+'</li>';}).join('');
+
+    var hist=(L.history||[]).slice(-6).reverse();
+    document.getElementById('hist').innerHTML=hist.map(function(h){
+      return '<div><span>'+esc(String(h.generated_at||'').replace('T',' ').slice(5,16))+'</span><span>体检 '+(h.model_calls!=null?h.model_calls:0)+' 调用 · '+esc(h.candidates)+' 候选</span></div>';
+    }).join('')||'<div>暂无运行记录</div>';
+  }
+})();
+</script>
+</body>
+</html>

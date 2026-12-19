@@ -1,0 +1,45 @@
+# 凌哥工作台 · 进化核心（手动体检 / 候选生成）
+# 只有手动 workflow_dispatch 才运行；没有 schedule，不主动取数，不调用模型，不花额度。
+name: Evolution core (manual audit only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      page:
+        description: "页面：all 或 02,03,04,05,06,07"
+        required: true
+        default: "all"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evolution-manual
+  cancel-in-progress: false
+
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Audit real page state and write evolution ledger
+        run: python3 v42/scripts/evolve_station.py --page "${{ inputs.page }}" --apply
+
+      - name: Commit ledger only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v42/data/evolution
+          if git diff --cached --quiet; then
+            echo "No evolution ledger changes."
+            exit 0
+          fi
+          git commit -m "chore(evolution): manual audit $(TZ=Asia/Shanghai date +%F)"
+          git pull --rebase origin main
+          git push origin HEAD:main

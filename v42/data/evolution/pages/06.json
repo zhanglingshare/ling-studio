@@ -1,0 +1,115 @@
+{
+  "id": "06",
+  "name": "让儿子爱上数学",
+  "route": "research/06.html",
+  "data_file": "data/math-project/latest.json",
+  "status": "ok",
+  "status_label": "数据新鲜 · 缺试玩反馈",
+  "freshness": {
+    "latest": "2026-12-19",
+    "days": 1,
+    "baseline_time": "2026-12-19T15:12:00+08:00"
+  },
+  "metrics": {
+    "stats": {
+      "actions": 26,
+      "chapter5": 14,
+      "chapter6": 12,
+      "coopWaves": 3,
+      "topics": 180,
+      "exercises": 688,
+      "checks": "verify_train 259/259 · verify_coop 78/78 · verify_ai 58/58"
+    },
+    "commit": "10109015",
+    "releases": 5,
+    "playtest_log": true,
+    "playtest_entries": 0
+  },
+  "checks": [
+    {
+      "key": "data_fresh",
+      "ok": true,
+      "label": "项目基线新鲜度",
+      "detail": "updated_at=2026-12-19，距今 1 天；commit 10109015"
+    },
+    {
+      "key": "checks_recorded",
+      "ok": true,
+      "label": "自动校验记录",
+      "detail": "verify_train 259/259 · verify_coop 78/78 · verify_ai 58/58"
+    },
+    {
+      "key": "playtest_schema",
+      "ok": true,
+      "label": "试玩日志模板",
+      "detail": "playtest-log.json 已建"
+    },
+    {
+      "key": "playtest_entries",
+      "ok": false,
+      "label": "真实试玩记录",
+      "detail": "模板 0 条：等待凌哥口述/填写第一条真实观察"
+    },
+    {
+      "key": "no_fake_metrics",
+      "ok": true,
+      "label": "不编造学习效果",
+      "detail": "只记录校验通过数与试玩观察，不生成分数/提分承诺"
+    }
+  ],
+  "issues": [
+    "试玩日志模板已建但 0 条：关卡变体还缺第一条真实观察"
+  ],
+  "next_action": "先补试玩日志，再谈关卡变体；任何学习效果不虚构。",
+  "candidates": [
+    {
+      "id": "06-playtest-first-entry",
+      "layer": "数据层",
+      "title": "填第一条真实试玩观察（模板已建）",
+      "action": "按 playtest-log.json 的字段记录一次真实试玩：日期/关卡/用时/卡点/孩子原话/是否愿意再玩；只记观察，不记分数、不编造。",
+      "why": "模板已建，但还没有真实试玩条目；没有它，06 的“迭代”就没有输入。",
+      "evidence": [
+        "v42/data/math-project/playtest-log.json 存在，entries=0",
+        "math-project.latest.json 仅有仓库基线与校验数"
+      ],
+      "score": 88,
+      "effort": "S",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    },
+    {
+      "id": "06-variant-gate",
+      "layer": "规则层",
+      "title": "用试玩日志生成关卡变体，但先过六关筛选",
+      "action": "每次只提 1 个变体（改一条规则/一个数值），先离线跑规则模拟与边界检查，再按“六关筛选”决定是否进周五 MVP；不过关只留档。",
+      "why": "06 的游戏设计原则是不做换皮题、要更优策略与随机新局面；需要门禁而非批量堆关卡。",
+      "evidence": [
+        "stats.exercises=688 / topics=180（现存量）",
+        "checks: verify_train/coop/ai 全通过"
+      ],
+      "score": 84,
+      "effort": "M",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    },
+    {
+      "id": "06-visual-concept",
+      "layer": "能力层",
+      "title": "下一章视觉先出概念图，不直接写页",
+      "action": "让 07 或 Seedream 出 1 张下一章场景概念图 + 1 张 UI 分层示意；确认方向后再写游戏代码。",
+      "why": "06 页面已是成熟控制台，不能凭空换皮；先概念后工程。",
+      "evidence": [
+        "06 当前基线 12-19，UI 稳定"
+      ],
+      "score": 72,
+      "effort": "L",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    }
+  ],
+  "evidence_files": [
+    "v42/data/math-project/latest.json",
+    "v42/research/06.html"
+  ],
+  "status_rank": 5
+}

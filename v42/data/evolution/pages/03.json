@@ -1,0 +1,86 @@
+{
+  "id": "03",
+  "name": "凌哥的世界",
+  "route": "realm03/",
+  "data_file": "realm03/days/2026-12-14.json",
+  "status": "manual",
+  "status_label": "命令驱动 · 待新命令",
+  "freshness": {
+    "latest": "2026-12-14",
+    "days": 6,
+    "index_day": "2026-12-14"
+  },
+  "metrics": {
+    "chapters": 2,
+    "duration": 57,
+    "ban_img2video": true,
+    "legacy_produce": true
+  },
+  "checks": [
+    {
+      "key": "command_driven_spec",
+      "ok": true,
+      "label": "命令驱动规范",
+      "detail": "存在 DAILY_PIPELINE.md：凌哥发令后重新构思，不每日套模板"
+    },
+    {
+      "key": "ban_img2video",
+      "ok": true,
+      "label": "禁止图生视频",
+      "detail": "规范写明“坚决不用图生视频”"
+    },
+    {
+      "key": "day_valid",
+      "ok": true,
+      "label": "最新日脚本可读",
+      "detail": "2026-12-14 · 2 个章节"
+    },
+    {
+      "key": "legacy_code_guard",
+      "ok": true,
+      "label": "历史 produce.py 护栏",
+      "detail": "已加默认拒绝执行护栏（需 LING_LEGACY_IMG2VIDEO_APPROVED=1 且凌哥授权）"
+    }
+  ],
+  "issues": [
+    "最新日脚本为 2026-12-14（6 天前）；按规范等待凌哥命令，不自动更新"
+  ],
+  "next_action": "等凌哥点题；先给 3 个方案，再动页面。禁止图生视频。",
+  "candidates": [
+    {
+      "id": "03-next-episode-brief",
+      "layer": "能力层",
+      "title": "下一期 03：先出 3 个创意方案，再写代码",
+      "action": "读取最新真实事件（02/04/05/06 的变化），给 3 个方案：场景选择（复用 pit/air/game 哪些）、镜头结构、预计时长、真实素材清单；凌哥点头后才改页面。",
+      "why": "当前最新日为 12-14；03 是命令驱动的创意页，不能用模板批量生成。",
+      "evidence": [
+        "latest day=2026-12-14（6 天前）",
+        "chapters=2"
+      ],
+      "score": 82,
+      "effort": "L",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    },
+    {
+      "id": "03-event-intake",
+      "layer": "数据层",
+      "title": "把 02/04/05 的真实信号汇成 03 的选题池",
+      "action": "生成 candidates/03-events.json：每条事件带来源链接与日期；只作为创意原料，不自动改 03 页面。",
+      "why": "03 没有统一事件入口；每次靠手动翻仓库。",
+      "evidence": [
+        "02 scan / 04 editorial / 05 opportunity 都有日期化数据"
+      ],
+      "score": 76,
+      "effort": "M",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    }
+  ],
+  "evidence_files": [
+    "v42/realm03/DAILY_PIPELINE.md",
+    "v42/realm03/produce.py",
+    "v42/realm03/days/2026-12-14.json"
+  ],
+  "status_rank": 4
+}

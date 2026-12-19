@@ -38,11 +38,14 @@ jobs:
           ARK_FREE_ONLY_CONFIRMED: ${{ vars.ARK_FREE_ONLY_CONFIRMED }}
         run: python3 scripts/editorial_daily.py --date today
 
+      - name: Refresh evolution ledger for page 04 (audit only, 0 model calls)
+        run: python3 v42/scripts/evolve_station.py --page 04 --apply
+
       - name: Commit today's edition, covers and audit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add v42/data/editorial-daily
+          git add v42/data/editorial-daily v42/data/evolution
           if git diff --cached --quiet; then
             echo "No editorial changes today."
             exit 0

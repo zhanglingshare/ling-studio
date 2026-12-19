@@ -1,0 +1,362 @@
+{
+  "schema": "ling-evolution-quota.v1",
+  "snapshot_at": "2026-12-20T03:30:00+08:00",
+  "source": "ve arkcli usage plan / usage balance --type free-quota / usage stats / usage plan-details (read-only)",
+  "identity": {
+    "account": "决策模拟推演",
+    "plan_profile": "agent-plan_cn-beijing_personal",
+    "is_root": true
+  },
+  "plan": {
+    "viewer": {
+      "auth_method": "sso",
+      "is_root": true,
+      "user_id": "2131052103",
+      "user_name": "决策模拟推演",
+      "account_id": "2131052103",
+      "profile": "agent-plan_cn-beijing_personal",
+      "tenant": "volc",
+      "region": "cn-beijing",
+      "project_name": "账号全部资源"
+    },
+    "items": [
+      {
+        "product": "agent-plan",
+        "edition": "personal",
+        "tier": "small",
+        "subscribed": true,
+        "periods": [
+          {
+            "label": "5h",
+            "total": 2000,
+            "percent": 0
+          },
+          {
+            "label": "weekly",
+            "used": 89.314,
+            "total": 7000,
+            "percent": 1.2759142857142856,
+            "reset_at": "2026-12-21T00:00:00+08:00"
+          },
+          {
+            "label": "monthly",
+            "used": 7937.8285,
+            "total": 20000,
+            "percent": 39.689142499999996,
+            "reset_at": "2027-01-06T23:59:59+08:00"
+          }
+        ]
+      }
+    ]
+  },
+  "free_quota": {
+    "total_count": 45,
+    "items_returned": 12,
+    "items": [
+      {
+        "model": "doubao-seed-2-2-turbo",
+        "vendor": "字节跳动",
+        "state": "Unavailable",
+        "total": null,
+        "consumed": null,
+        "remaining": null,
+        "unit": "free_quota",
+        "raw_type": null
+      },
+      {
+        "model": "coze-2-2-turbo",
+        "vendor": "字节跳动",
+        "state": "Unavailable",
+        "total": null,
+        "consumed": null,
+        "remaining": null,
+        "unit": "free_quota",
+        "raw_type": null
+      },
+      {
+        "model": "doubao-seed-2-1-lite",
+        "vendor": "字节跳动",
+        "state": "Available",
+        "total": 500000,
+        "consumed": 500000,
+        "remaining": 0,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      },
+      {
+        "model": "glm-5-4",
+        "vendor": "Z.AI",
+        "state": "Available",
+        "total": 500000,
+        "consumed": 146757,
+        "remaining": 353243,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      },
+      {
+        "model": "kimi-k3-1-pro",
+        "vendor": "Kimi",
+        "state": "Available",
+        "total": 500000,
+        "consumed": 34,
+        "remaining": 499966,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      },
+      {
+        "model": "doubao-seed-audio-1-5",
+        "vendor": "字节跳动",
+        "state": "Available",
+        "total": 3600000,
+        "consumed": 0,
+        "remaining": 3600000,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      },
+      {
+        "model": "deepseek-v4-1-flash-economy",
+        "vendor": "DeepSeek",
+        "state": "Available",
+        "total": 500000,
+        "consumed": 48888,
+        "remaining": 451112,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      },
+      {
+        "model": "deepseek-v4-1-flash",
+        "vendor": "DeepSeek",
+        "state": "Available",
+        "total": 500000,
+        "consumed": 17044,
+        "remaining": 482956,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      },
+      {
+        "model": "glm-5-3-flash",
+        "vendor": "Z.AI",
+        "state": "Available",
+        "total": 500000,
+        "consumed": 7977,
+        "remaining": 492023,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      },
+      {
+        "model": "deepseek-v4-pro-ga",
+        "vendor": "DeepSeek",
+        "state": "Available",
+        "total": 500000,
+        "consumed": 54701,
+        "remaining": 445299,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      },
+      {
+        "model": "deepseek-v4-flash-ga",
+        "vendor": "DeepSeek",
+        "state": "Available",
+        "total": 500000,
+        "consumed": 9320,
+        "remaining": 490680,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      },
+      {
+        "model": "glm-5-2",
+        "vendor": "Z.AI",
+        "state": "Available",
+        "total": 500000,
+        "consumed": 9247,
+        "remaining": 490753,
+        "unit": "free_quota",
+        "raw_type": "FreeInference"
+      }
+    ]
+  },
+  "usage_stats": {
+    "range": "2026-12-01..2026-12-20",
+    "totals": {
+      "AudioOriginalDurationMs": "0",
+      "CacheTokensHit": "86949",
+      "ImageCount": "65",
+      "InputImageCount": "0",
+      "InputTokens": "596708",
+      "OutputTokens": "643219",
+      "ReqCnt": "522",
+      "TotalTokens": "1239927"
+    },
+    "data_count": 51
+  },
+  "plan_details": {
+    "range": "2026-11-20..2026-12-20",
+    "rows": [
+      {
+        "usage": 536325.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "doubao-seed-evolving"
+      },
+      {
+        "usage": 113336.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "auto"
+      },
+      {
+        "usage": 112214.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "deepseek-v4-flash-ga-260731"
+      },
+      {
+        "usage": 97824.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "doubao-seed-2-1-pro-260915"
+      },
+      {
+        "usage": 86776.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "glm-5-4-261123"
+      },
+      {
+        "usage": 78978.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "deepseek-v4-1-flash-261214"
+      },
+      {
+        "usage": 51375.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "doubao-seed-2-0-mini-260428"
+      },
+      {
+        "usage": 45055.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "deepseek-v4-1-flash-1214-261214"
+      },
+      {
+        "usage": 9544.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "doubao-seed-2-1-lite-260915"
+      },
+      {
+        "usage": 2000.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "kimi-k3-1-pro-261024"
+      },
+      {
+        "usage": 952.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "deepseek-v4-pro-ga-260813"
+      },
+      {
+        "usage": 878.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "glm-5.3"
+      },
+      {
+        "usage": 669.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "glm-5-3-flash-260828"
+      },
+      {
+        "usage": 375.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "deepseek-v4-1-flash-261017"
+      },
+      {
+        "usage": 224.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "kimi-k2-8-preview"
+      },
+      {
+        "usage": 203.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "kimi-k3"
+      },
+      {
+        "usage": 181.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "deepseek-v4-1-flash-economy-261017"
+      },
+      {
+        "usage": 105.0,
+        "unit": "Images",
+        "billing_type": "WithinPlan",
+        "object_name": "doubao-seedream-5-0-flash"
+      },
+      {
+        "usage": 25.0,
+        "unit": "字符",
+        "billing_type": "WithinPlan",
+        "object_name": "doubao-seed-tts-2.0"
+      },
+      {
+        "usage": 11.0,
+        "unit": "Images",
+        "billing_type": "WithinPlan",
+        "object_name": "doubao-seedream-5.5"
+      },
+      {
+        "usage": 9.0,
+        "unit": "Images",
+        "billing_type": "WithinPlan",
+        "object_name": "doubao-seedream-5-0-pro"
+      },
+      {
+        "usage": 0.0,
+        "unit": "Tokens",
+        "billing_type": "WithinPlan",
+        "object_name": "minimax-m4"
+      },
+      {
+        "usage": 0.0,
+        "unit": "小时",
+        "billing_type": "WithinPlan",
+        "object_name": "doubao-seed-asr-2.0"
+      }
+    ]
+  },
+  "media_asset": {
+    "tier": "",
+    "assets": {
+      "total": 50,
+      "used": 0,
+      "remaining": 50,
+      "percent": 0
+    },
+    "asset_groups": {
+      "total": 50,
+      "used": 0,
+      "remaining": 50,
+      "percent": 0
+    },
+    "shared_pool": {
+      "total": 50,
+      "used": 0,
+      "remaining": 50,
+      "percent": 0
+    }
+  },
+  "unknowns": [
+    "TTS/ASR 用量不在 arkcli usage stats 支持范围",
+    "usage stats 有 5–30 分钟聚合延迟",
+    "套餐额度单位以控制台字段为准，不折算成 tokens",
+    "未查询现金账单，不估算费用"
+  ]
+}

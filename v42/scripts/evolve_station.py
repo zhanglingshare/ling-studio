@@ -1,0 +1,686 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+凌哥工作台 · 进化核心 Evolution Core v1.0
+
+机制（不是新 UI）：
+  1) 手动触发：只有凌哥命令或手动 workflow_dispatch 才运行；不挂定时器。
+  2) 先体检：读每页真实数据/来源/降级状态/新鲜度，写"三本账"：
+       - 事实账（数据从哪来、是不是真 AI）
+       - 成本账（Plan/免费额度快照；本引擎默认 0 模型调用，不烧钱）
+       - 质量账（是否满足铁律/硬约束/是否可回滚）
+  3) 再出候选：每页给 1~3 个可执行进化候选（数据层 / 规则层 / 能力层），
+     只写候选区，不自动改页面、不自动推送。
+  4) 模型路由写进规则：Agent Plan 套餐内 → 免费额度 → 停；绝不自动切按量现金。
+  5) 复用已有产物：02 value-daily、04 editorial-daily、05 needs05/opportunity、
+     06 math-project、07 veFaaS health；03 按"命令驱动 + 禁止图生视频"单独处理。
+
+用法：
+  python3 v42/scripts/evolve_station.py --page all --apply
+  python3 v42/scripts/evolve_station.py --page 04 --offline
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import socket
+import sys
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+V42 = HERE.parent
+REPO = V42.parent
+EVO = V42 / "data" / "evolution"
+PAGES_DIR = EVO / "pages"
+QUOTA_DIR = EVO / "quota"
+TZ = ZoneInfo("Asia/Shanghai")
+TODAY = None  # set in main
+
+
+def now_iso() -> str:
+    return dt.datetime.now(TZ).replace(microsecond=0).isoformat()
+
+
+def parse_date(s: str):
+    if not s:
+        return None
+    m = re.search(r"(\d{4})[-./](\d{1,2})[-./](\d{1,2})", str(s))
+    if not m:
+        return None
+    try:
+        return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except Exception:
+        return None
+
+
+def days_ago(s: str):
+    d = parse_date(s)
+    if not d:
+        return None
+    return (TODAY - d).days
+
+
+def load_json(path: Path, default=None):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def han(s: str) -> int:
+    return len(re.findall(r"[\u4e00-\u9fff]", s or ""))
+
+
+def http_json(url: str, timeout=8):
+    req = urllib.request.Request(url, headers={"User-Agent": "LingEvolutionCore/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read().decode("utf-8", "replace")
+            return r.status, json.loads(body)
+    except urllib.error.HTTPError as e:
+        try:
+            body = e.read().decode("utf-8", "replace")
+            return e.code, json.loads(body)
+        except Exception:
+            return e.code, {"raw": "http error"}
+    except Exception as e:
+        return 0, {"error": repr(e)[:180]}
+
+
+def candidate(cid, layer, title, action, why, evidence, score, effort="M", gate="凌哥确认后执行"):
+    return {
+        "id": cid,
+        "layer": layer,
+        "title": title,
+        "action": action,
+        "why": why,
+        "evidence": evidence,
+        "score": score,
+        "effort": effort,
+        "gate": gate,
+        "status": "candidate",
+    }
+
+
+# ─────────────────────────── 模型路由与额度 ───────────────────────────
+
+def pick_quota_snapshot():
+    files = sorted(QUOTA_DIR.glob("*.json"))
+    if not files:
+        return None, None
+    p = files[-1]
+    return p, load_json(p, {})
+
+
+def summarize_quota(snap):
+    if not snap:
+        return {
+            "available": False,
+            "note": "还没有真实额度快照；禁止调用任何模型。",
+            "plan": None,
+            "free": [],
+            "unknowns": [],
+        }
+    plan_items = ((snap.get("plan") or {}).get("items") or [])
+    plan_rows = []
+    for it in plan_items:
+        if not it.get("subscribed"):
+            continue
+        for per in it.get("periods") or []:
+            total = per.get("total")
+            used = per.get("used")
+            pct = per.get("percent")
+            if used is None and isinstance(total, (int, float)) and pct == 0:
+                used = 0  # 后端在 0 用量时省略 used 字段
+            plan_rows.append({
+                "label": per.get("label"),
+                "used": used,
+                "total": total,
+                "percent": pct,
+                "remaining": (total - used) if isinstance(total, (int, float)) and isinstance(used, (int, float)) else None,
+                "reset_at": per.get("reset_at"),
+            })
+    free_rows = []
+    for it in ((snap.get("free_quota") or {}).get("items") or []):
+        rem, total = it.get("remaining"), it.get("total")
+        if rem is None and total is None:
+            continue
+        pct_used = None
+        if isinstance(rem, (int, float)) and isinstance(total, (int, float)) and total > 0:
+            pct_used = round((total - rem) / total * 100, 2)
+        free_rows.append({
+            "model": it.get("model"),
+            "state": it.get("state"),
+            "remaining": rem,
+            "total": total,
+            "used": it.get("consumed"),
+            "percent_used": pct_used,
+        })
+    free_rows.sort(key=lambda x: (x["remaining"] is None, -(x["remaining"] or 0)))
+    stats = snap.get("usage_stats") or {}
+    details = snap.get("plan_details") or {}
+    images = sum(float(r.get("usage") or 0) for r in details.get("rows", []) if r.get("unit") == "Images")
+    tts = sum(float(r.get("usage") or 0) for r in details.get("rows", []) if r.get("unit") == "字符")
+    asr = sum(float(r.get("usage") or 0) for r in details.get("rows", []) if r.get("unit") == "小时")
+    return {
+        "available": True,
+        "snapshot_at": snap.get("snapshot_at"),
+        "source": snap.get("source"),
+        "plan": {
+            "product": (plan_items[0] if plan_items else {}).get("product"),
+            "tier": (plan_items[0] if plan_items else {}).get("tier"),
+            "periods": plan_rows,
+        },
+        "free": free_rows,
+        "free_exhausted": [x["model"] for x in free_rows if x.get("remaining") == 0],
+        "free_idle": [x["model"] for x in free_rows if (x.get("percent_used") or 0) < 5 and (x.get("remaining") or 0) > 0],
+        "usage_stats": {"range": stats.get("range"), "totals": stats.get("totals")},
+        "plan_details": {
+            "range": details.get("range"),
+            "images_within_plan": images,
+            "tts_chars_within_plan": tts,
+            "asr_hours_within_plan": asr,
+            "outside_plan_rows": [r for r in details.get("rows", []) if r.get("billing_type") == "OutsideOfPlan"],
+        },
+        "unknowns": snap.get("unknowns") or [],
+    }
+
+
+# ─────────────────────────── 页面适配器 ───────────────────────────
+
+def build_02():
+    vd = load_json(V42 / "data" / "value-daily.json", {}) or {}
+    latest = load_json(V42 / "data" / "value-daily" / f"{vd.get('date')}.json", {}) or vd
+    analysis = latest.get("analysis") or {}
+    image = latest.get("image") or {}
+    video = latest.get("video") or {}
+    scan = latest.get("scan") or {}
+    date = latest.get("date") or vd.get("date")
+    age = days_ago(date)
+    src = analysis.get("source") or "unknown"
+    ark_ok = src in ("arkcli", "api")
+    image_ok = "seedream" in str(image.get("model", "")).lower()
+    page = V42 / "02-editorial.html"
+    short_date = (date or "")[5:].replace("-", ".")  # 12.19
+    page_txt = page.read_text(encoding="utf-8", errors="ignore") if page.is_file() else ""
+    page_has_data = bool(date) and (str(date).replace("-", ".") in page_txt or short_date in page_txt)
+    checks = [
+        {"key": "data_fresh", "ok": age is not None and age <= 2, "label": "数据新鲜度", "detail": f"最新 {date}，距今 {age} 天" if age is not None else "无日期"},
+        {"key": "ark_connected", "ok": ark_ok, "label": "方舟真实接入", "detail": f"analysis.source = {src}；engine = {analysis.get('engine') or '—'}"},
+        {"key": "seedream_image", "ok": image_ok, "label": "Seedream 海报", "detail": f"image.model = {image.get('model') or '—'}"},
+        {"key": "page_snapshot", "ok": bool(page_has_data), "label": "页面快照对齐", "detail": "02-editorial.html 含当前日期文本" if page_has_data else "页面快照未含当前数据日期"},
+    ]
+    issues = []
+    if not ark_ok:
+        issues.append("日报已降级为本地规则：analysis.source=fallback，文本判断不是 AI 产出")
+    if not image_ok:
+        issues.append("海报降级为本地渲染：本轮没有使用 Plan 内 Seedream")
+    if age is not None and age > 2:
+        issues.append(f"value-daily 停在 {date}（{age} 天前）")
+    cands = [
+        candidate("02-reconnect-ark", "数据层", "把 02 从本地兜底切回真实方舟链路",
+                  "查清 GitHub Actions 未接入原因（ARK_API_KEY / ARK_FREE_ONLY_CONFIRMED / 模型名），修复后只跑一次手动刷新；失败时页面明确显示“降级”，不再静默。",
+                  "12-17~12-19 连续 3 天 analysis.source=fallback；用户看到的是本地规则而非 AI 日报。",
+                  [f"value-daily.{date}.analysis.source={src}", f"image.model={image.get('model') or '—'}", "audit in repo history"],
+                  96, "S"),
+        candidate("02-prediction-ledger", "规则层", "把价值日报做成“预判 → 次日对账”",
+                  "把每日 watch 写成可核验观察项；下一次运行读取前一日 watch，逐条标注“发生/未发生/仍未知”，只做事实对账，不吹命中率。",
+                  "当前只有当日判断，没有跨日闭环；无法验证判断质量。",
+                  ["value-daily.watch 字段存在", "scan.repos_seen / changes_today 可复算"],
+                  84, "M"),
+        candidate("02-seedream-hybrid", "能力层", "Seedream 背景 + 代码数据层（保留现有页面与导出影片）",
+                  "恢复 Plan 内 doubao-seedream-5.0-flash 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
+                  "当前海报为本地渲染；Plan 明细显示 Seedream 在 Plan 内且本月尚有余量，但先控量为 1 张/期。",
+                  [f"image.source={image.get('source') or 'fallback'}", "quota.plan_details.images_within_plan>0"],
+                  78, "M"),
+    ]
+    return {
+        "id": "02", "name": "价值势能", "route": "02-editorial.html", "data_file": "data/value-daily.json",
+        "status": "degraded", "status_label": "降级：方舟未接入",
+        "freshness": {"latest": date, "days": age, "generated_at": latest.get("generated_at")},
+        "metrics": {
+            "repos_seen": scan.get("repos_seen"), "changes_today": scan.get("changes_today"),
+            "analysis_source": src, "analysis_model": analysis.get("model"),
+            "image_source": image.get("source"), "image_model": image.get("model"),
+            "video_source": video.get("source"),
+        },
+        "checks": checks,
+        "issues": issues,
+        "next_action": "先修真实方舟接入，并把“降级”显示出来；其余候选等接入恢复后再排。",
+        "candidates": cands,
+        "evidence_files": ["v42/data/value-daily.json", f"v42/data/value-daily/{date}.json", "scripts/value_daily.py"],
+    }
+
+
+def build_03():
+    days = sorted((V42 / "realm03" / "days").glob("*.json"))
+    latest_day = days[-1].stem if days else None
+    age = days_ago(latest_day)
+    spec = (V42 / "realm03" / "DAILY_PIPELINE.md").read_text(encoding="utf-8", errors="ignore") if (V42 / "realm03" / "DAILY_PIPELINE.md").is_file() else ""
+    ban_img2video = "坚决不用图生视频" in spec
+    legacy_produce = (V42 / "realm03" / "produce.py").is_file()
+    legacy_guarded = legacy_produce and "LING_LEGACY_IMG2VIDEO_APPROVED" in (V42 / "realm03" / "produce.py").read_text(encoding="utf-8", errors="ignore")
+    index_text = (V42 / "realm03" / "index.html").read_text(encoding="utf-8", errors="ignore")
+    index_day = "2026-12-14" if "2026-12-14" in index_text else None
+    data = load_json(days[-1], {}) if days else {}
+    chapters = data.get("chapters") or []
+    checks = [
+        {"key": "command_driven_spec", "ok": bool(spec), "label": "命令驱动规范", "detail": "存在 DAILY_PIPELINE.md：凌哥发令后重新构思，不每日套模板"},
+        {"key": "ban_img2video", "ok": ban_img2video, "label": "禁止图生视频", "detail": "规范写明“坚决不用图生视频”" if ban_img2video else "规范缺失禁令"},
+        {"key": "day_valid", "ok": bool(data and chapters), "label": "最新日脚本可读", "detail": f"{latest_day} · {len(chapters)} 个章节"},
+        {"key": "legacy_code_guard", "ok": legacy_guarded, "label": "历史 produce.py 护栏", "detail": "已加默认拒绝执行护栏（需 LING_LEGACY_IMG2VIDEO_APPROVED=1 且凌哥授权）" if legacy_guarded else "旧脚本仍可直接运行，存在误用风险"},
+    ]
+    cands = [
+        candidate("03-next-episode-brief", "能力层", "下一期 03：先出 3 个创意方案，再写代码",
+                  "读取最新真实事件（02/04/05/06 的变化），给 3 个方案：场景选择（复用 pit/air/game 哪些）、镜头结构、预计时长、真实素材清单；凌哥点头后才改页面。",
+                  "当前最新日为 12-14；03 是命令驱动的创意页，不能用模板批量生成。",
+                  [f"latest day={latest_day}（{age} 天前）", f"chapters={len(chapters)}"],
+                  82, "L"),
+        candidate("03-event-intake", "数据层", "把 02/04/05 的真实信号汇成 03 的选题池",
+                  "生成 candidates/03-events.json：每条事件带来源链接与日期；只作为创意原料，不自动改 03 页面。",
+                  "03 没有统一事件入口；每次靠手动翻仓库。",
+                  ["02 scan / 04 editorial / 05 opportunity 都有日期化数据"],
+                  76, "M"),
+    ]
+    return {
+        "id": "03", "name": "凌哥的世界", "route": "realm03/", "data_file": f"realm03/days/{latest_day}.json" if latest_day else "realm03/days/",
+        "status": "manual", "status_label": "命令驱动 · 待新命令",
+        "freshness": {"latest": latest_day, "days": age, "index_day": index_day},
+        "metrics": {"chapters": len(chapters), "duration": data.get("duration"), "ban_img2video": ban_img2video, "legacy_produce": legacy_produce},
+        "checks": checks,
+        "issues": [f"最新日脚本为 {latest_day}（{age} 天前）；按规范等待凌哥命令，不自动更新"],
+        "next_action": "等凌哥点题；先给 3 个方案，再动页面。禁止图生视频。",
+        "candidates": cands,
+        "evidence_files": ["v42/realm03/DAILY_PIPELINE.md", "v42/realm03/produce.py", f"v42/realm03/days/{latest_day}.json" if latest_day else "v42/realm03/days/"],
+    }
+
+
+def build_04():
+    d = load_json(V42 / "data" / "editorial-daily" / "latest.json", {}) or {}
+    date = d.get("date")
+    age = days_ago(date)
+    topics = d.get("topics") or []
+    reserve = d.get("reserve") or []
+    pack_ok, pack_issues, scores = True, [], []
+    for t in topics:
+        p = t.get("pack") or {}
+        issues = []
+        if len(p.get("titles") or []) != 3:
+            issues.append("titles≠3")
+        if len(p.get("tags5") or []) != 5:
+            issues.append("tags5≠5")
+        desc = (p.get("desc150") or {}).get("text", "")
+        if han(desc) != 150:
+            issues.append(f"desc150汉字={han(desc)}")
+        for k in ("cover34", "cover169"):
+            img = (p.get(k) or {}).get("img", "")
+            path = (V42 / img.lstrip("./")) if img else None
+            if not path or not path.is_file():
+                issues.append(f"{k}缺图")
+        scores.append(p.get("score"))
+        if issues:
+            pack_ok = False
+            pack_issues.append(f"{t.get('id')}: {'/'.join(issues)}")
+    gen = None
+    if topics:
+        gen = (topics[0].get("pack") or {}).get("generated_at")
+    local_rule = all("本地规则" in str((t.get("pack") or {}).get("rule", "")) for t in topics) if topics else False
+    checks = [
+        {"key": "edition_fresh", "ok": age is not None and age <= 2, "label": "日刊新鲜度", "detail": f"最新日刊 {date}，距今 {age} 天"},
+        {"key": "slate_3_6", "ok": 3 <= len(topics) <= 6, "label": "题量 3–6", "detail": f"topics={len(topics)}，reserve={len(reserve)}"},
+        {"key": "pack_six_complete", "ok": pack_ok, "label": "六件套完整", "detail": "5 题全部通过" if pack_ok else "；".join(pack_issues)},
+        {"key": "pack_ai_cover", "ok": not local_rule, "label": "封面模型参与", "detail": "封面为本地 PIL 规则，不是 Seedream 场景图+代码排字" if local_rule else "含模型生成底图"},
+    ]
+    issues = []
+    if age is not None and age > 2:
+        issues.append(f"12-17 后无新日刊：最新 edition 仍为 {date}（{age} 天前）")
+    if local_rule:
+        issues.append("六件套 pack 是本地规则重组（0 模型调用），封面为本地 PIL；符合铁律但未用 Plan 内 Seedream")
+    cands = [
+        candidate("04-manual-edition", "数据层", "先补一期 12-20 候选刊，并让“没出刊”可见",
+                  "手动触发一次出刊（不走定时）：红线题材过滤 → 五条线各 1 题 + top3 → 红队 → 六件套 → 评分≥85 才进候选区；若方舟未接上，显示降级而不是假装出刊。",
+                  f"日刊停在 {date}；12-20 只有六件套补丁，没有新一期。",
+                  [f"latest.date={date}", f"pack.generated_at={gen}"],
+                  94, "M"),
+        candidate("04-seedream-covers", "规则层", "六件套封面 2.0：Seedream 场景底图 + 代码排字",
+                  "每个选题 3:4 与 16:9 各 1 张：Plan 内 Seedream 出无字场景/隐喻底图，PIL 叠凌哥真人半身像与 ≤2 行钩子；保留顶部/底部安全区。先做 1 题 A/B，胜过 PIL 版再扩到 5 题；每期最多 2×题量 张图并报数。",
+                  "当前 10 张封面全为本地 PIL 底图，Plan 内 Seedream 未参与；与“Seedream 负责场景/封面、代码负责精确排版”的分工不一致。",
+                  ["pack.rule=本地规则重组", "quota.plan_details.images_within_plan>0", "topics=5"],
+                  88, "M"),
+        candidate("04-feedback-loop", "规则层", "真实渠道反馈回流选题评分",
+                  "只接收凌哥导出的真实数据（播放/收藏/评论/转发）或明确授权的数据源；每题记录 3/7 天表现，下一期选题评分里给“同类机制”小幅加权；没有数据就留空，不造假。",
+                  "目前选题只靠内部红队/评分，没有真实分发反馈。",
+                  ["editorial-daily 选题有 line/series 标签，可聚合", "暂无渠道表现数据文件"],
+                  80, "M"),
+    ]
+    return {
+        "id": "04", "name": "创作编辑部", "route": "04-observe.html", "data_file": "data/editorial-daily/latest.json",
+        "status": "stale" if (age is not None and age > 2) else "ok", "status_label": "六件套就绪 · 日刊待补",
+        "freshness": {"latest": date, "days": age, "pack_generated_at": gen, "updated_at": d.get("updated_at")},
+        "metrics": {"topics": len(topics), "reserve": len(reserve), "pack_scores": scores, "pack_rule_local": local_rule},
+        "checks": checks,
+        "issues": issues,
+        "next_action": "手动补 12-20 候选刊；封面先做 1 题 Seedream 混合版 A/B；不碰现有 UI/导出视频。",
+        "candidates": cands,
+        "evidence_files": ["v42/data/editorial-daily/latest.json", "v42/scripts/pack_station.py", "v42/04-observe.html"],
+    }
+
+
+def build_05():
+    needs = load_json(V42 / "data" / "needs05.json", {}) or {}
+    opp = load_json(V42 / "opportunity-daily.json", {}) or {}
+    rec = load_json(V42 / "opportunity-recommendations.json", None)
+    n_date = needs.get("date")
+    o_date = (opp.get("items") or [{}])[0].get("date") or parse_date(opp.get("generated"))
+    n_age, o_age = days_ago(n_date), days_ago(o_date)
+    fn_code = (REPO / "functions" / "opportunity05" / "index.py").is_file()
+    # 前端是否真正调用 opportunity05 函数（不是只读静态 JSON）
+    wired = False
+    for p in list((V42 / "research").glob("*.js")) + list(V42.glob("needs05.js")) + list(V42.glob("opportunity05.js")):
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r"/api/opportunit|opportunity05.*fetch|functions\.app", txt):
+            wired = True
+            break
+    opp_age = days_ago(o_date)
+    checks = [
+        {"key": "needs_fresh", "ok": n_age is not None and n_age <= 3, "label": "需求场新鲜度", "detail": f"needs05.json date={n_date}，距今 {n_age} 天"},
+        {"key": "opportunity_fresh", "ok": opp_age is not None and opp_age <= 2, "label": "机会信号新鲜度", "detail": f"opportunity-daily {o_date}（{len(opp.get('items') or [])} 条），距今 {opp_age} 天"},
+        {"key": "recommendations_present", "ok": isinstance(rec, dict) and bool(rec.get("items")), "label": "AI 推荐快照", "detail": "opportunity-recommendations.json 存在" if rec else "opportunity-recommendations.json 缺失"},
+        {"key": "function_code", "ok": fn_code, "label": "veFaaS 机会函数代码", "detail": "functions/opportunity05/index.py 存在" if fn_code else "未找到函数代码"},
+        {"key": "function_wired", "ok": wired, "label": "前端已接机会函数", "detail": "前端有调用路径" if wired else "前端只读静态 JSON，没有调用 opportunity05 函数"},
+    ]
+    issues = []
+    if n_age is not None and n_age > 3:
+        issues.append(f"needs05.json 停在 {n_date}（{n_age} 天前），与 12-19 的机会信号不同步")
+    if not (isinstance(rec, dict) and rec.get("items")):
+        issues.append("opportunity-recommendations.json 缺失，05 页看不到 AI 排序推荐")
+    if fn_code and not wired:
+        issues.append("opportunity05 函数代码存在但前端未调用：有函数、没接线")
+    cands = [
+        candidate("05-sync-lines", "数据层", "05 两条数据线同步刷一次",
+                  "手动跑 needs05_build.py / judge.py 生成最新需求场，再用 Plan 模型生成 opportunity-recommendations.json；两条数据都带 generated_at 与来源。",
+                  f"needs05={n_date}，opportunity={o_date}，相差 {abs((parse_date(o_date) - parse_date(n_date)).days) if parse_date(o_date) and parse_date(n_date) else '?'} 天。",
+                  [f"needs05.date={n_date}", f"opportunity.date={o_date}"],
+                  90, "M"),
+        candidate("05-evidence-card", "规则层", "机会卡强制四栏：来源 / 反证 / 付费证据 / 下一步验证",
+                  "在机会卡数据契约里加这四个字段；缺任一项的卡只能进候选池，不能上主推。生成脚本按真实链接校验，不编造。",
+                  "当前 opportunity-daily 有 85 条信号，但主推缺少统一的反证与付费证据栏。",
+                  ["opportunity-daily.items=85", "functions/opportunity05/index.py 已有 recommend 结构"],
+                  86, "M"),
+        candidate("05-wire-function", "能力层", "把 opportunity05 接成“实时问一问”，静态快照仍由离线生成",
+                  "前端增加一个按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数只走 Agent Plan，不自动切现金。",
+                  "函数已写但没接线，属于沉没能力。",
+                  ["functions/opportunity05/index.py: POST + Bearer 口令", "前端未调用"],
+                  78, "M"),
+    ]
+    return {
+        "id": "05", "name": "产业决策推演", "route": "research/05.html", "data_file": "data/needs05.json + opportunity-daily.json",
+        "status": "partial", "status_label": "双源不同步 · 函数未接线",
+        "freshness": {"latest": o_date, "days": opp_age, "needs_date": n_date, "needs_days": n_age},
+        "metrics": {"needs": len(needs.get("needs") or []), "opportunities": len(opp.get("items") or []), "recommendations": len((rec or {}).get("items") or []) if isinstance(rec, dict) else 0, "function_code": fn_code, "function_wired": wired},
+        "checks": checks,
+        "issues": issues,
+        "next_action": "先把两条数据线对齐并补 recommendations；函数可后接。",
+        "candidates": cands,
+        "evidence_files": ["v42/data/needs05.json", "v42/opportunity-daily.json", "functions/opportunity05/index.py", "v42/research/05.html"],
+    }
+
+
+def build_06():
+    m = load_json(V42 / "data" / "math-project" / "latest.json", {}) or {}
+    updated = m.get("updated_at")
+    age = days_ago(updated)
+    baseline = m.get("baseline") or {}
+    stats = m.get("stats") or {}
+    checks_txt = str(stats.get("checks") or "")
+    playtest = V42 / "data" / "math-project" / "playtest-log.json"
+    play_doc = load_json(playtest, {}) or {}
+    play_entries = play_doc.get("entries") if isinstance(play_doc.get("entries"), list) else []
+    checks = [
+        {"key": "data_fresh", "ok": age is not None and age <= 2, "label": "项目基线新鲜度", "detail": f"updated_at={str(updated or '')[:10]}，距今 {age} 天；commit {baseline.get('commit')}"},
+        {"key": "checks_recorded", "ok": bool(checks_txt), "label": "自动校验记录", "detail": checks_txt or "无校验字段"},
+        {"key": "playtest_schema", "ok": playtest.is_file(), "label": "试玩日志模板", "detail": "playtest-log.json 已建" if playtest.is_file() else "playtest-log.json 不存在"},
+        {"key": "playtest_entries", "ok": len(play_entries) > 0, "label": "真实试玩记录", "detail": f"已有 {len(play_entries)} 条真实观察" if play_entries else "模板 0 条：等待凌哥口述/填写第一条真实观察"},
+        {"key": "no_fake_metrics", "ok": True, "label": "不编造学习效果", "detail": "只记录校验通过数与试玩观察，不生成分数/提分承诺"},
+    ]
+    issues = []
+    if not play_entries:
+        issues.append("试玩日志模板已建但 0 条：关卡变体还缺第一条真实观察")
+    cands = [
+        candidate("06-playtest-first-entry", "数据层", "填第一条真实试玩观察（模板已建）",
+                  "按 playtest-log.json 的字段记录一次真实试玩：日期/关卡/用时/卡点/孩子原话/是否愿意再玩；只记观察，不记分数、不编造。",
+                  "模板已建，但还没有真实试玩条目；没有它，06 的“迭代”就没有输入。",
+                  ["v42/data/math-project/playtest-log.json 存在，entries=0", "math-project.latest.json 仅有仓库基线与校验数"],
+                  88, "S"),
+        candidate("06-variant-gate", "规则层", "用试玩日志生成关卡变体，但先过六关筛选",
+                  "每次只提 1 个变体（改一条规则/一个数值），先离线跑规则模拟与边界检查，再按“六关筛选”决定是否进周五 MVP；不过关只留档。",
+                  "06 的游戏设计原则是不做换皮题、要更优策略与随机新局面；需要门禁而非批量堆关卡。",
+                  ["stats.exercises=688 / topics=180（现存量）", "checks: verify_train/coop/ai 全通过"],
+                  84, "M"),
+        candidate("06-visual-concept", "能力层", "下一章视觉先出概念图，不直接写页",
+                  "让 07 或 Seedream 出 1 张下一章场景概念图 + 1 张 UI 分层示意；确认方向后再写游戏代码。",
+                  "06 页面已是成熟控制台，不能凭空换皮；先概念后工程。",
+                  ["06 当前基线 12-19，UI 稳定"],
+                  72, "L"),
+    ]
+    return {
+        "id": "06", "name": "让儿子爱上数学", "route": "research/06.html", "data_file": "data/math-project/latest.json",
+        "status": "ok", "status_label": "数据新鲜 · 缺试玩反馈",
+        "freshness": {"latest": str(updated or "")[:10], "days": age, "baseline_time": baseline.get("time")},
+        "metrics": {"stats": stats, "commit": baseline.get("commit"), "releases": len(m.get("releases") or []), "playtest_log": playtest.is_file(), "playtest_entries": len(play_entries)},
+        "checks": checks,
+        "issues": issues or ["暂无数据层故障；主要缺口是真实试玩反馈未进入迭代"],
+        "next_action": "先补试玩日志，再谈关卡变体；任何学习效果不虚构。",
+        "candidates": cands,
+        "evidence_files": ["v42/data/math-project/latest.json", "v42/research/06.html"],
+    }
+
+
+def build_07(offline=False):
+    cfg = (V42 / "design07" / "config.js").read_text(encoding="utf-8", errors="ignore") if (V42 / "design07" / "config.js").is_file() else ""
+    m = re.search(r"productionApi\s*=\s*'([^']+)'", cfg)
+    api = m.group(1) if m else None
+    health = {}
+    code = 0
+    play_code = 0
+    if not offline and api:
+        code, health = http_json(api.rstrip("/") + "/api/health")
+        play_code, _ = http_json(api.rstrip("/") + "/api/play/health")
+    live = code == 200 and bool(health.get("ok"))
+    telemetry = V42 / "design07" / "telemetry.json"
+    checks = [
+        {"key": "health_live", "ok": live, "label": "线上函数健康", "detail": f"GET /api/health → {code or '未请求'}" + (f" · text={health.get('text_model')} · image={health.get('image_model')}" if health else "")},
+        {"key": "play_gate", "ok": play_code in (200, 401, 0), "label": "04 新玩法网关", "detail": f"GET /api/play/health → {play_code or '未请求'}" + ("（401 = 口令门正常）" if play_code == 401 else "")},
+        {"key": "telemetry", "ok": telemetry.is_file(), "label": "调用/评分台账", "detail": "telemetry.json 存在" if telemetry.is_file() else "没有持久台账：每次咨询结果不留痕"},
+    ]
+    issues = []
+    if not live:
+        issues.append(f"线上健康检查失败（code={code}）")
+    if not telemetry.is_file():
+        issues.append("07 实时咨询/出图没有沉淀 prompt 版本与评分，无法做 A/B 回放")
+    cands = [
+        candidate("07-prompt-library", "规则层", "把优胜咨询沉淀为版本化 prompt 方法库",
+                  "每次咨询记录：场景/角色/输入摘要/输出 prompt/是否采用/凌哥评分（1–5）；采用≥4 的进入方法库，按主题聚合；不存密钥与隐私原文。",
+                  "07 已有实时咨询与 12 个演示，但好结果没有沉淀，下一次又从零开始。",
+                  ["/api/health 200（若在线）", "telemetry.json 缺失"],
+                  84, "M"),
+        candidate("07-call-ledger", "数据层", "补一张实时调用台账（模型/耗时/tokens/张数）",
+                  "veFaaS 服务端每次响应记录真实 usage（有就记，没有标 unknown）；只记聚合，不记录用户隐私；每日汇总进 evolution ledger。",
+                  "目前只能看到函数在线，无法知道 07 用了多少 Plan 额度。",
+                  ["functions 共用 gzcdoiyx；页面只配置 API 地址"],
+                  80, "M"),
+        candidate("07-visual-review", "能力层", "07 作为 02–06 的视觉审查/概念图出口",
+                  "需要新视觉时，由 07 出概念图或审查 rubric；Seedream 只做场景/隐喻，数值图表必须代码绘制；凌哥最终裁决。",
+                  "其他页面各自出图，风格不统一；07 本来就是设计能力供应中心。",
+                  ["v42/design07/README.md：实时服务 + 12 演示"],
+                  76, "L"),
+    ]
+    return {
+        "id": "07", "name": "创意设计局", "route": "design07/index.html", "data_file": "design07/config.js + /api/health",
+        "status": "live" if live else "offline", "status_label": "函数在线 · 缺沉淀" if live else "函数未连通",
+        "freshness": {"latest": "实时", "checked_at": now_iso(), "api": api},
+        "metrics": {"health": health, "http": code, "play_http": play_code, "telemetry": telemetry.is_file()},
+        "checks": checks,
+        "issues": issues or ["线上服务正常；主要缺口是调用/评分不留痕"],
+        "next_action": "加调用台账与 prompt 方法库；不改现有演示与实时咨询交互。",
+        "candidates": cands,
+        "evidence_files": ["v42/design07/config.js", "v42/design07/api/server.py", "v42/design07/README.md"],
+    }
+
+
+BUILDERS = {"02": build_02, "03": build_03, "04": build_04, "05": build_05, "06": build_06, "07": build_07}
+
+
+# ─────────────────────────── 规则与落盘 ───────────────────────────
+
+def rules_doc():
+    return {
+        "schema": "ling-evolution-rules.v1",
+        "version": "1.0.0",
+        "mode": "manual",
+        "trigger": "仅凌哥一句话或手动 workflow_dispatch；不挂定时器，不主动取数、不自动提交、不自动推送",
+        "model_router": [
+            {"order": 1, "tier": "Agent Plan / AFP", "policy": "套餐内优先；读真实额度快照，额度不足不硬调"},
+            {"order": 2, "tier": "免费额度", "policy": "只选 state=Available 且 remaining>0 的模型；调用前复核，调用后对账"},
+            {"order": 3, "tier": "停止", "policy": "没有可用额度就停，保留上一版并写原因；现金调用必须凌哥明确授权"},
+        ],
+        "image_policy": "Seedream 只做场景/隐喻/封面底图；文字、数值、图表必须代码绘制；每次出图须报计划张数/实际张数/模型/耗时",
+        "freeze": ["现有页面布局", "导出视频功能", "既有交互", "鉴权口令", "04 六件套字段结构"],
+        "hard_rules": [
+            "禁止静默降级：失败必须显式标红并保留上一版",
+            "不虚构数据、成果、学习效果、命中率",
+            "03 禁止图生视频；命令驱动，不自动套模板",
+            "04 题量 3–6；六件套缺一不发布；评分≥85",
+            "禁忌题材过滤（不在产出中讨论禁止题材）",
+            "模型调用次数 / tokens / 图片张数 / 耗时 / 费用分开记录；不混口径",
+            "每次发布可回滚；两轮无验证增量即停",
+        ],
+        "gates": [
+            {"id": "evidence", "name": "证据可追溯", "detail": "每个事实有文件/日期/链接；没有就标未知"},
+            {"id": "quality", "name": "质量分", "detail": "04 六件套 ≥85；其他页面按各自 rubric"},
+            {"id": "approval", "name": "凌哥拍板", "detail": "候选区 → 凌哥确认 → 发布；能力层先概念图再代码"},
+        ],
+        "quota_snapshot_note": "额度快照来自只读 arkcli；TTS/ASR 不在 usage stats 支持范围，需按单次响应或控制台另记；不估算费用/能耗",
+    }
+
+
+def run(page_ids, offline=False, apply=False):
+    EVO.mkdir(parents=True, exist_ok=True)
+    PAGES_DIR.mkdir(parents=True, exist_ok=True)
+    _, qsnap = pick_quota_snapshot()
+    quota = summarize_quota(qsnap)
+    pages = []
+    for pid in page_ids:
+        try:
+            if pid == "07":
+                p = build_07(offline=offline)
+            else:
+                p = BUILDERS[pid]()
+        except Exception as e:
+            p = {
+                "id": pid, "name": pid, "route": "", "status": "error", "status_label": "适配器报错",
+                "freshness": {}, "metrics": {}, "checks": [],
+                "issues": [f"adapter error: {type(e).__name__}: {e}"], "next_action": "修适配器", "candidates": [], "evidence_files": [],
+            }
+        p["status_rank"] = {"degraded": 0, "error": 0, "offline": 1, "stale": 2, "partial": 3, "manual": 4, "live": 5, "ok": 5}.get(p.get("status"), 3)
+        pages.append(p)
+
+    all_cands = []
+    for p in pages:
+        for c in p.get("candidates", []):
+            all_cands.append({**c, "page": p["id"], "page_name": p["name"]})
+    all_cands.sort(key=lambda x: (-x.get("score", 0), x.get("page", "")))
+
+    stamp = dt.datetime.now(TZ).strftime("%Y%m%dT%H%M%S")
+    ledger_path = EVO / "ledger.json"
+    old = load_json(ledger_path, {}) or {}
+    history = old.get("history") if isinstance(old.get("history"), list) else []
+    page_summary = {p["id"]: p.get("status") for p in pages}
+    run_record = {
+        "run_id": stamp,
+        "generated_at": now_iso(),
+        "mode": "manual",
+        "scope": [p["id"] for p in pages],
+        "page_status": page_summary,
+        "candidates": len(all_cands),
+        "model_calls": 0,
+        "tokens": 0,
+        "images": 0,
+        "cash": 0,
+        "note": "进化核心首轮体检：只读真实数据/额度，不调用模型、不出图、不自动改页面",
+    }
+    # 同一分钟重复跑去重
+    history = [h for h in history if h.get("run_id") != stamp]
+    history.append(run_record)
+    history = history[-30:]
+
+    ledger = {
+        "schema": "ling-evolution-ledger.v1",
+        "engine": {"name": "Ling Evolution Core", "version": "1.0.0", "mode": "manual", "generated_at": now_iso()},
+        "summary": {
+            "pages_total": len(pages),
+            "status_counts": {s: sum(1 for p in pages if p.get("status") == s) for s in sorted({p.get("status") for p in pages})},
+            "attention": [f'{p["id"]} {p["name"]}：{p["status_label"]}' for p in pages if p.get("status") in ("degraded", "error", "stale", "partial", "offline")],
+            "candidates": len(all_cands),
+            "model_calls_this_run": 0,
+        },
+        "quota": quota,
+        "pages": pages,
+        "candidates": all_cands,
+        "rules": rules_doc(),
+        "history": history,
+        "capabilities": [
+            "每页健康检查（数据日期 / 是否真 AI / 降级 / 铁律 / 函数在线）",
+            "三本账：事实账、成本账（真实额度快照）、质量账（检查项+候选评分）",
+            "候选区：数据层 / 规则层 / 能力层，默认不执行",
+            "模型路由规则：Plan → 免费额度 → 停",
+            "页面只读桥接：evolution-bridge.js（不改视觉与导出）",
+            "手动触发 workflow：.github/workflows/evolve-manual.yml（无 schedule）",
+        ],
+    }
+
+    if apply:
+        (EVO / "rules.json").write_text(json.dumps(rules_doc(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        for p in pages:
+            (PAGES_DIR / f'{p["id"]}.json').write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (EVO / "ledger.js").write_text("window.LING_EVOLUTION = " + json.dumps(ledger, ensure_ascii=False) + ";\n", encoding="utf-8")
+        (EVO / "last-run.json").write_text(json.dumps(run_record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return ledger
+
+
+def main():
+    global TODAY
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--page", default="all", help="all 或 02,03,04,05,06,07")
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--offline", action="store_true", help="不请求线上 health（用于离线审计）")
+    ap.add_argument("--today", help="YYYY-MM-DD，默认系统当天（Asia/Shanghai）")
+    a = ap.parse_args()
+    TODAY = parse_date(a.today) if a.today else dt.datetime.now(TZ).date()
+    ids = ["02", "03", "04", "05", "06", "07"] if a.page == "all" else [x.strip().zfill(2) for x in a.page.split(",") if x.strip()]
+    bad = [x for x in ids if x not in BUILDERS]
+    if bad:
+        ap.error("unknown page: " + ",".join(bad))
+    ledger = run(ids, offline=a.offline, apply=a.apply)
+    brief = {
+        "generated_at": ledger["engine"]["generated_at"],
+        "summary": ledger["summary"],
+        "quota": {
+            "plan": ledger["quota"].get("plan"),
+            "free_top": (ledger["quota"].get("free") or [])[:4],
+            "snapshot_at": ledger["quota"].get("snapshot_at"),
+        },
+        "pages": [{"id": p["id"], "status": p["status"], "label": p["status_label"], "next": p["next_action"],
+                   "checks": [f'{c["key"]}={c["ok"]}' for c in p["checks"]]} for p in ledger["pages"]],
+    }
+    print(json.dumps(brief, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

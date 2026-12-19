@@ -1,0 +1,27 @@
+{
+  "run_id": "20261220T034019",
+  "generated_at": "2026-12-20T03:40:19+08:00",
+  "mode": "manual",
+  "scope": [
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07"
+  ],
+  "page_status": {
+    "02": "degraded",
+    "03": "manual",
+    "04": "stale",
+    "05": "partial",
+    "06": "ok",
+    "07": "live"
+  },
+  "candidates": 17,
+  "model_calls": 0,
+  "tokens": 0,
+  "images": 0,
+  "cash": 0,
+  "note": "进化核心首轮体检：只读真实数据/额度，不调用模型、不出图、不自动改页面"
+}
