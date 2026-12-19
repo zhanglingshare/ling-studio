@@ -1547,7 +1547,7 @@ function reviewMetric(label,value){
   return `<span class="rmetric">${esc(label)} <b>${esc(value)}</b></span>`;
 }
 function reviewCardHtml(x){
-  const m=x.creator_metrics||{};
+  const m=x.creator_metrics||{digg:x.likes,comment:x.comments,share:x.shares,collect:x.collects};
   const metrics=[
     ['播放',m.plays],['赞',m.digg],['评',m.comment],['藏',m.collect],['转',m.share],['涨粉',m.new_followers],['均播占比',m.avg_play_ratio]
   ].map(([k,v])=>reviewMetric(k,v)).join('');
@@ -1592,15 +1592,21 @@ async function renderReviewStrip(){
     }catch(e){ d=null; }
   }
   if(req!==reviewRequest) return;
-  const items=(d&&Array.isArray(d.items)?d.items:[]).filter(x=>x && x.date===d.date && x.creator_metrics);
+  const allItems=(d&&Array.isArray(d.items)?d.items:[]).filter(Boolean);
+  const latestWorkDate=allItems.map(x=>String(x.date||'')).filter(Boolean).sort().pop();
+  const items=latestWorkDate?allItems.filter(x=>x.date===latestWorkDate):[];
   if(!items.length){ hideReviewStrip(); return; }
+  const metricsOf=x=>x.creator_metrics||{digg:x.likes,comment:x.comments,share:x.shares,collect:x.collects};
   const totals=items.reduce((a,x)=>{
-    const m=x.creator_metrics||{};
+    const m=metricsOf(x);
     a.plays+=Number(m.plays||0);
     a.interactions+=Number(m.digg||0)+Number(m.comment||0)+Number(m.share||0)+Number(m.collect||0);
     a.followers+=Number(m.new_followers||0);
     return a;
   },{plays:0,interactions:0,followers:0});
+  const hasCreator=items.some(x=>x.creator_metrics);
+  const hasPlays=items.every(x=>x.creator_metrics && x.creator_metrics.plays!=null);
+  const hasFollowers=items.every(x=>x.creator_metrics && x.creator_metrics.new_followers!=null);
   const log=(d.daily&&d.daily.source_log)||{};
   const fetchLog=log.fetch||{};
   const scanned=String(fetchLog.scanned_at||log.creator_scan?.scanned_at||'').replace('T',' ').slice(5,16);
@@ -1612,14 +1618,14 @@ async function renderReviewStrip(){
     <div class="review-head">
       <div>
         <div class="review-kicker"><i></i>PUBLISHED FEEDBACK · 已发复盘</div>
-        <h2 class="review-title">${esc(fmtDateDot(d.date))} 新片反馈，<em>先看留存与表达</em></h2>
-        <p class="review-sub">数据来自创作者中心登录态与公开分享页交叉核验；这是发布后复盘，不冒充新的 9 题选题刊，完整编辑部生产记录在下方。</p>
+        <h2 class="review-title">${esc(fmtDateDot(latestWorkDate||d.date))} 新片反馈，<em>${hasCreator?'先看留存与表达':'先看公开互动与表达'}</em></h2>
+        <p class="review-sub">${hasCreator?'数据来自创作者中心登录态与公开分享页交叉核验；':'数据来自抖音检索 / 视频解析与公开分享页公开互动；'}这是发布后复盘，不冒充新的 9 题选题刊，完整编辑部生产记录在下方。</p>
       </div>
       <div class="review-kpis">
         ${reviewKpi(items.length,'条新作品')}
-        ${reviewKpi(fmt(totals.plays),'播放')}
+        ${reviewKpi(hasPlays?fmt(totals.plays):'—',hasPlays?'播放':'播放（未取）')}
         ${reviewKpi(fmt(totals.interactions),'赞评藏转')}
-        ${reviewKpi('+'+totals.followers,'吸粉')}
+        ${reviewKpi(hasFollowers?'+'+totals.followers:'—',hasFollowers?'吸粉':'涨粉（未取）')}
       </div>
     </div>
     <div class="review-grid">${items.map(reviewCardHtml).join('')}</div>
@@ -2717,18 +2723,27 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
 
   function sceneFeedback(g,t,obs){
     var sc=t-20.4;
-    var items=(obs.items||[]).filter(function(x){return x.creator_metrics;}).slice(0,2);
+    var all=obs.items||[];
+    var latest=all.map(function(x){return String(x.date||'');}).filter(Boolean).sort().pop();
+    var items=all.filter(function(x){return x.date===latest;}).slice(0,2);
+    function om(x){ return x.creator_metrics||{plays:null,digg:x.likes,comment:x.comments,share:x.shares,collect:x.collects,avg_play_ratio:null,new_followers:null}; }
+    var hasCreator=items.some(function(x){return x.creator_metrics;});
+    var hasPlays=items.length>0 && items.every(function(x){return x.creator_metrics && x.creator_metrics.plays!=null;});
+    var hasFollowers=items.length>0 && items.every(function(x){return x.creator_metrics && x.creator_metrics.new_followers!=null;});
     var totals=items.reduce(function(a,x){
-      var m=x.creator_metrics||{};
+      var m=om(x);
       a.plays+=Number(m.plays||0);
       a.inter+=Number(m.digg||0)+Number(m.comment||0)+Number(m.share||0)+Number(m.collect||0);
       a.followers+=Number(m.new_followers||0);
       return a;
     },{plays:0,inter:0,followers:0});
+    var sl=(obs.daily&&obs.daily.source_log)||{}; var fl=sl.fetch||{};
+    var scan=String(fl.scanned_at||'').replace('T',' ').slice(5,16);
+    var sourceMode=hasCreator?'创作者中心登录态 + 公开分享页交叉核验':'抖音检索 / 视频解析 + 公开分享页公开互动';
     U.text(g,'04 / 发布后复盘',112,194,{size:20,weight:800,color:GOLD,mono:true,letterSpacing:'2.6px'});
-    U.text(g,'新片反馈，先看留存与表达',110,266,{size:54,weight:900,color:INK});
-    U.text(g,gm(obs.date)+' 新片复盘 · 创作者中心登录态 + 公开分享页交叉核验 · 扫描 11:03',112,310,{size:22,weight:500,color:MUTED});
-    var kpis=[[items.length,'条新作品'],[fmt(totals.plays),'播放'],[fmt(totals.inter),'赞评藏转'],['+'+totals.followers,'吸粉']];
+    U.text(g,hasCreator?'新片反馈，先看留存与表达':'新片反馈，先看公开互动与表达',110,266,{size:54,weight:900,color:INK});
+    U.text(g,gm(latest||obs.date)+' 新片复盘 · '+sourceMode+(scan?' · 扫描 '+scan:''),112,310,{size:20,weight:500,color:MUTED});
+    var kpis=[[items.length,'条新作品'],[hasPlays?fmt(totals.plays):'—',hasPlays?'播放':'播放（未取）'],[fmt(totals.inter),'赞评藏转'],[hasFollowers?'+'+totals.followers:'—',hasFollowers?'吸粉':'涨粉（未取）']];
     kpis.forEach(function(k,i){
       var pp=U.easeOut(U.ramp(sc,.2+i*.1,.7)); if(pp<=0) return;
       var x=112+i*185, y=356+(1-pp)*12;
@@ -2743,7 +2758,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     ];
     items.forEach(function(it,i){
       var pp=U.easeOut(U.ramp(sc,.35+i*.16,.85)); if(pp<=0) return;
-      var c=cards[i], y=c.y+(1-pp)*24, m=it.creator_metrics||{};
+      var c=cards[i], y=c.y+(1-pp)*24, m=om(it);
       g.save(); g.globalAlpha=pp;
       U.panel(g,c.x,y,c.w,c.h,{r:18,accent:i===0?GOLD:CYAN,fill0:'rgba(12,18,26,.9)',fill1:'rgba(6,9,13,.88)'});
       U.text(g,'0'+(i+1)+' / '+mmss(it.duration_s),c.x+28,y+44,{size:17,weight:800,color:i===0?GOLD:CYAN,mono:true,letterSpacing:'1.4px'});
@@ -2754,7 +2769,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
       var dLines=U.wrap(g,dTxt,c.w-56,{size:18,weight:550});
       dLines.slice(0,2).forEach(function(ln,j){ U.text(g,ln,c.x+28,y+218+j*25,{size:18,weight:550,color:'#9fb0c0'}); });
       U.line(g,c.x+28,y+242,c.x+c.w-28,y+242,'rgba(255,255,255,.10)',1.2);
-      var ms=[[fmt(m.plays),'播放'],[fmt(m.digg),'赞'],[fmt(m.comment),'评'],[fmt(m.collect),'藏'],[m.avg_play_ratio||'—','平均播放占比'],['+'+Number(m.new_followers||0),'吸粉']];
+      var ms=[[m.plays!=null?fmt(m.plays):'—','播放'],[fmt(m.digg),'赞'],[fmt(m.comment),'评'],[fmt(m.collect),'藏'],[m.avg_play_ratio||'—','平均播放占比'],[m.new_followers!=null?'+'+Number(m.new_followers):'—','吸粉']];
       ms.forEach(function(mm,j){
         var mx=c.x+28+(j%3)*250, my=y+268+Math.floor(j/3)*74;
         U.text(g,mm[0],mx,my+20,{size:31,weight:850,color:j===4?GOLD:INK});
@@ -2763,8 +2778,9 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
       g.restore();
     });
     var pn=U.easeOut(U.ramp(sc,1.0,.8));
-    U.text(g,'未取得逐字 ASR，不补造口播内容；以上为真实发布后复盘，不冒充新的选题刊。',112,908,{size:20,weight:500,color:'#7b8896',alpha:pn});
-    U.text(g,'诊断重点：标题里的作者视角与冲突出现时机；先看留存与表达，再谈流量。',112,946,{size:20,weight:500,color:'#65727f',alpha:pn});
+    var asrOk=sl.asr&&sl.asr.status==='available';
+    U.text(g,asrOk?'音视频解析：已取得逐字 ASR（extract_video）；以上为真实发布后复盘，不冒充新的选题刊。':'未取得逐字 ASR，不补造口播内容；以上为真实发布后复盘，不冒充新的选题刊。',112,908,{size:20,weight:500,color:'#7b8896',alpha:pn});
+    U.text(g,hasCreator?'诊断重点：标题里的作者视角与冲突出现时机；先看留存与表达，再谈流量。':'诊断重点：标题里的作者视角与冲突出现时机；先看公开互动与表达，再谈流量。',112,946,{size:20,weight:500,color:'#65727f',alpha:pn});
   }
 
   function sceneClose(g,t,d){
