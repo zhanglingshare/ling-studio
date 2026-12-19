@@ -38,6 +38,37 @@
         "action": "打开 07",
         "href": "../design07/index.html",
         "source": "https://github.com/zhanglingshare/ling-studio/commit/3c38164b78fa3540213e944422359eaa1005bcdd"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "folder": "weeks/2026-12-17",
+    "master": "week.mp4",
+    "format": "1080p · 24 fps",
+    "project": "recent",
+    "works": [
+      {
+        "title": "05 社会计算实验室",
+        "label": "社会计算",
+        "id": "lab05",
+        "scene": "05",
+        "seconds": 8,
+        "desc": "9 个在架实验。给一个模块、一个算法、一个变量，开一间小实验室，只留下可复现的发现。",
+        "action": "打开 05",
+        "href": "../research/05.html",
+        "source": "https://github.com/zhanglingshare/ling-studio/commit/569e7dcbe29b9f3cbc609ed06f75c2babe3e7d23"
+      },
+      {
+        "title": "06 双游戏制作台",
+        "label": "双游戏制作台",
+        "id": "studio06",
+        "scene": "06",
+        "seconds": 8,
+        "desc": "两款完整游戏、124 个可玩房间。第 5 章《基地指挥官》60 关，第 6 章《空间探索者》64 关。",
+        "action": "打开 06",
+        "href": "../research/06.html",
+        "source": "https://github.com/zhanglingshare/ling-studio/commit/b67f6c8506879e55aaa589eb0e77b16b2a8dabe1"
       },
       {
         "title": "18 案例库 · 全球 AI 高手方法与提示词",
