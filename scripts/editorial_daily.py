@@ -1250,7 +1250,7 @@ __PAYLOAD__""".replace("__PAYLOAD__", payload)
                         self.audit["image_log"].append({
                             "index": idx, "model": out.get("model") or model, "source": "agent-plan",
                             "prompt_chars": len(prompt), "elapsed_s": round(time.monotonic() - t0, 1),
-                            "output_url": out.get("output_url"),
+                            "output_host": (str(out.get("output_url") or "").split("://", 1)[-1].split("/", 1)[0] or "local"),
                         })
                         return "seedream"
                     url = out.get("output_url")
@@ -1258,7 +1258,7 @@ __PAYLOAD__""".replace("__PAYLOAD__", payload)
                         self.audit["image_log"].append({
                             "index": idx, "model": out.get("model") or model, "source": "agent-plan",
                             "prompt_chars": len(prompt), "elapsed_s": round(time.monotonic() - t0, 1),
-                            "output_url": url,
+                            "output_host": str(url).split("://", 1)[-1].split("/", 1)[0],
                         })
                         return "seedream"
                     self.fail_log("cover_bg", model, "no local_path/output_url in response")
@@ -1282,7 +1282,7 @@ __PAYLOAD__""".replace("__PAYLOAD__", payload)
                         self.audit["image_log"].append({
                             "index": idx, "model": out.get("model") or model, "source": "ark-api-key",
                             "prompt_chars": len(prompt), "elapsed_s": round(time.monotonic() - t0, 1),
-                            "output_url": url,
+                            "output_host": str(url).split("://", 1)[-1].split("/", 1)[0],
                         })
                         return "seedream-api"
                     self.fail_log("cover_bg", f"api:{model}", "no url")
