@@ -953,12 +953,14 @@ html{overflow-x:hidden}body{background:#05070b;color:#f5f2eb;overflow-x:hidden}
 @media(max-width:1120px){.hero{grid-template-columns:1fr;min-height:0;gap:34px;padding-top:32px}.hero-visual{height:560px;max-width:560px;margin:0 auto;width:100%}.cover-stack{width:400px;height:560px;left:0;right:0;margin:0 auto;transform:none}.pipeline{grid-template-columns:repeat(3,1fr)}.pipe-step:nth-child(4){border-right:0}}
 @media(max-width:760px){.shell{padding:0 16px 54px}.hero{padding:24px 0 26px}.hero h1{font-size:46px;margin:16px 0 16px}.hero-sub{font-size:14.5px}.hero-meta{margin-top:28px;padding-top:16px}.hero-meta b{font-size:25px}.hero-meta span{font-size:8.5px}.hero-visual{height:440px}.cover-stack{width:300px;height:440px}.review-head{display:block}.review-kpis{margin-top:14px;gap:22px;flex-wrap:wrap}.pipeline{grid-template-columns:repeat(2,1fr)}.pipe-step{padding:16px 12px!important;border-right:1px solid rgba(255,255,255,.07)!important;border-bottom:1px solid rgba(255,255,255,.07)}.topic-grid{grid-template-columns:1fr}.review-kpis .rkpi b{font-size:22px}#backstageToggle{font-size:15px;flex-direction:column;align-items:flex-start;gap:5px}}
 </style>
+<style>@media(max-width:560px){.topbar .brand b{display:none!important}.topbar .brand{flex:none!important}}</style>
 </head>
 <body>
 <div class="page-bg" aria-hidden="true"></div>
 <div id="app"><div class="boot"><div class="boot-logo">凌</div><p>编辑部正在排版今日选题…</p><div class="shimmer"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><div style="padding:40px;text-align:center;color:#9bafc3">本页需要启用 JavaScript 才能查看今天的 9 个选题与制作包。</div></noscript>
+<script src="./movie-kit.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1149,6 +1151,7 @@ function mount(payload){
         <button class="tbtn" id="editionBtn" aria-haspopup="true" aria-expanded="false"><span id="editionLabel"><span class="ed-full">第${editionNum(p)}期 · ${fmtDateDot(p.date)}</span><span class="ed-short">${shortDate}</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
         <div class="edition-menu" id="editionMenu" hidden></div>
         <button class="tbtn" id="deskBtn">制作台 <span id="deskCount">0</span></button>
+        <button class="tbtn" id="btnMovie" type="button" title="导出 04 编辑部短片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>导出视频</button>
         <span class="live-badge"><i></i>${editionBadgeText(p.date)}</span>
       </div>
     </div>
@@ -2134,6 +2137,350 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
  var hero=document.querySelector('.hero'), wrap=document.querySelector('.cover-stack'); var raf=0;
  if(hero&&wrap){hero.addEventListener('pointermove',function(e){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return; if(raf)return; raf=requestAnimationFrame(function(){raf=0;var r=hero.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;wrap.style.transform='rotateY('+(x*7).toFixed(2)+'deg) rotateX('+(-y*5).toFixed(2)+'deg) translate3d('+(x*-8).toFixed(1)+'px,'+(y*-6).toFixed(1)+'px,0)';});});
  hero.addEventListener('pointerleave',function(){wrap.style.transform='';});}
+})();
+</script>
+
+<script>
+/* 04 · 逐帧影片导出：复用 movie-kit.js；数据从当前 editorial-daily / observe-daily 读取 */
+(function(){
+  'use strict';
+  var E=window.LingExport, U=E.util;
+  var W=1920, H=1080, FPS=60, DUR=28;
+  var GOLD='#f2c879', GOLD2='#f5d18b', INK='#f5f5f1', MUTED='#8b98a6', CYAN='#67e0ce', CORAL='#f4a88d', GREEN='#9fd8a3', VIOLET='#bca8ff';
+  var LINE_COLORS={'人生':'#f4a88d','产业':'#67e0ce','历史':'#f2c879','成长':'#9fd8a3','思考':'#bca8ff'};
+  var FALLBACK={
+    editorial:null,
+    observe:{
+      date:'2026-12-17',
+      items:[
+        {duration_s:391,recommended_title:'AI越能做，为什么选择反而越难？',original_title:'未来真正稀缺的，是谁更早看见 凌哥工作台：一个普通人关于 AI 时代的长期实验。',
+         creator_metrics:{plays:312,digg:11,comment:3,share:0,collect:3,avg_play_ratio:'3.39%',new_followers:1}},
+        {duration_s:443,recommended_title:'真正的决策力，是提前想好何时停',original_title:'一个普通人关于 AI 时代的长期实验 真正的决策力不是算得准，而是事先想好什么时候该停。',
+         creator_metrics:{plays:81,digg:3,comment:2,share:0,collect:2,avg_play_ratio:'1.01%',new_followers:1}}
+      ]
+    }
+  };
+  function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
+  function gm(d){ var m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m?m[1]+'.'+m[2]+'.'+m[3]:String(d||''); }
+  function mmss(s){ s=Math.max(0,Math.round(s||0)); return Math.floor(s/60)+' 分 '+String(s%60).padStart(2,'0')+' 秒'; }
+  function gradText(g,s,x,y,size,weight,c0,c1,align,alpha){
+    g.save(); if(alpha!=null) g.globalAlpha*=alpha;
+    U.font(g,size,weight); var w=g.measureText(s).width;
+    var px=align==='center'?x-w/2:align==='right'?x-w:x;
+    var gr=g.createLinearGradient(px,y-size,px+w,y+size*.15);
+    gr.addColorStop(0,c0); gr.addColorStop(.55,c1); gr.addColorStop(1,'#d7a54c');
+    g.fillStyle=gr; g.textAlign='left'; g.textBaseline='alphabetic'; g.fillText(s,px,y); g.restore();
+  }
+  function dot(g,x,y,c,r){ g.beginPath(); g.arc(x,y,r||5,0,Math.PI*2); g.fillStyle=c; g.fill(); }
+  function bg(g,t){
+    U.bg(g,t,{top:'#0d1016',mid:'#07090d',bottom:'#040507',gx:W*.78,gy:H*.3,cx:W*.12,cy:H*.82});
+    g.save();
+    for(var x=0;x<=W;x+=96){ g.beginPath(); g.moveTo(x+.5,0); g.lineTo(x+.5,H); g.strokeStyle='rgba(255,255,255,.022)'; g.lineWidth=1; g.stroke(); }
+    g.restore();
+  }
+  function coverFallback(g,t,x,y,w,h,accent){
+    g.save();
+    U.rr(g,x,y,w,h,12); g.fillStyle='#0d1219'; g.fill();
+    g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=1.5; g.stroke();
+    U.text(g,t.no+' · '+t.line,x+28,y+52,{size:20,weight:800,color:accent||GOLD,mono:true});
+    var lines=U.wrap(g,t.title,w-56,{size:34,weight:850});
+    lines.slice(0,4).forEach(function(ln,i){ U.text(g,ln,x+28,y+140+i*52,{size:34,weight:850,color:INK}); });
+    g.restore();
+  }
+  function coverCard(g,img,t,x,y,w,h,accent){
+    g.save();
+    U.rr(g,x,y,w,h,14);
+    g.save(); g.clip();
+    if(img){ U.imageCover(g,img,x,y,w,h,1.0,.5); }
+    else { coverFallback(g,t,x,y,w,h,accent); }
+    var grad=g.createLinearGradient(0,y+h*.72,0,y+h);
+    grad.addColorStop(0,'rgba(4,6,9,0)'); grad.addColorStop(1,'rgba(4,6,9,.65)');
+    g.fillStyle=grad; g.fillRect(x,y+h*.72,w,h*.28);
+    g.restore();
+    U.rr(g,x,y,w,h,14); g.strokeStyle='rgba(255,255,255,.16)'; g.lineWidth=1.5; g.stroke();
+    g.restore();
+  }
+
+  function sceneOpen(g,t,im,d){
+    var sc=t;
+    /* right cover stack */
+    var cp=U.easeOut(U.ramp(sc,.15,1.0));
+    if(cp>0){
+      g.save(); g.globalAlpha=cp;
+      var cw=520, ch=693, cx=1260, cy=170+(1-cp)*28;
+      /* glow */
+      var gl=g.createRadialGradient(cx+cw/2,cy+ch/2,80,cx+cw/2,cy+ch/2,560);
+      gl.addColorStop(0,'rgba(242,200,121,.16)'); gl.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=gl; g.fillRect(cx-260,cy-220,cw+520,ch+420);
+      /* back cards */
+      g.save(); g.translate(cx+cw/2,cy+ch/2); g.rotate(-.055); U.rr(g,-cw/2+42,-ch/2+10,cw,ch,14); g.fillStyle='#0b0f14'; g.fill(); g.strokeStyle='rgba(255,255,255,.08)'; g.stroke(); g.restore();
+      g.save(); g.translate(cx+cw/2,cy+ch/2); g.rotate(.04); U.rr(g,-cw/2-38,-ch/2+16,cw,ch,14); g.fillStyle='#0b0f14'; g.fill(); g.strokeStyle='rgba(255,255,255,.08)'; g.stroke(); g.restore();
+      coverCard(g,im.cover1,d.topics[0],cx,cy,cw,ch,GOLD);
+      U.text(g,'第 01 期 · 本期主打',cx+18,cy+ch+42,{size:21,weight:750,color:GOLD});
+      U.text(g,'3:4 主视觉 · 精选封面',cx+cw-18,cy+ch+42,{size:17,weight:500,color:MUTED,align:'right'});
+      g.restore();
+    }
+    /* left copy */
+    var x=112;
+    var p0=U.easeOut(U.ramp(sc,.1,.8));
+    g.save(); g.globalAlpha=p0;
+    g.fillStyle='rgba(242,200,121,.12)'; U.rr(g,x,236,92,34,8); g.fill();
+    g.strokeStyle='rgba(242,200,121,.5)'; g.lineWidth=1.4; g.stroke();
+    U.text(g,'第 01 期',x+46,260,{size:18,weight:800,color:GOLD,align:'center'});
+    U.text(g,'2026.12.16  ·  选择的代价',x+112,259,{size:21,weight:650,color:'#b9c5d2',mono:false,letterSpacing:'1px'});
+    g.restore();
+    var p1=U.easeOut(U.ramp(sc,.2,.85));
+    U.text(g,'今天，值得拍的',x-4,404+(1-p1)*26,{size:84,weight:900,color:INK,alpha:p1});
+    var p2=U.easeOut(U.ramp(sc,.38,.9));
+    gradText(g,'9 个想法',x-6,552+(1-p2)*24,150,900,'#fff0cf',GOLD,'left',p2);
+    var p3=U.easeOut(U.ramp(sc,.62,.85));
+    U.text(g,'凌哥决定思想方向，AI 负责拓展思想、挑战观点和提高表达质量。',x+2,644+(1-p3)*14,{size:27,weight:550,color:'#b9c5d2',alpha:p3});
+    U.text(g,'没有流量题，只留下经得起追问的判断。',x+2,690+(1-p3)*14,{size:27,weight:650,color:INK,alpha:p3});
+    /* meta stats */
+    var s=d.summary||{};
+    var stats=[[s.candidates||36,'独立候选'],[s.final||9,'入选选题'],[s.covers||6,'精选封面'],[s.roles||12,'岗位协作']];
+    var sx=x+2;
+    stats.forEach(function(st,i){
+      var pp=U.easeOut(U.ramp(sc,.9+i*.1,.7)); if(pp<=0) return;
+      g.save(); g.globalAlpha=pp;
+      U.text(g,String(st[0]),sx,826+(1-pp)*10,{size:46,weight:900,color:i===0?GOLD:INK});
+      U.text(g,st[1],sx,862,{size:18,weight:550,color:MUTED});
+      sx+=150;
+      g.restore();
+      if(i<3){ g.save(); g.globalAlpha=pp; g.fillStyle='rgba(255,255,255,.12)'; g.fillRect(x+2+(i+1)*150-26,790,1,80); g.restore(); }
+    });
+    U.text(g,'LING EDITORIAL · 选题刊 · 不做流量题',x+2,952,{size:17,weight:700,color:'#64717d',mono:true,letterSpacing:'2px',alpha:p3});
+  }
+
+  function sceneFunnel(g,t,d){
+    var sc=t-4.6; var s=d.summary||{};
+    U.text(g,'01 / 编辑漏斗',112,194,{size:20,weight:800,color:GOLD,mono:true,letterSpacing:'2.6px'});
+    U.text(g,'不是一次生成，而是层层筛选',110,266,{size:54,weight:900,color:INK});
+    U.text(g,'五条思想主线，9 期互相递进 · 从候选池到制作包',112,310,{size:22,weight:500,color:MUTED});
+    var rows=[
+      {n:s.candidates||36,label:'独立候选',w:730,sub:'多模型提案与规则碰撞'},
+      {n:s.shortlisted||20,label:'初筛',w:560,sub:'总编判断 · 保留可追问的命题'},
+      {n:s.final||9,label:'正式选题',w:390,sub:'五条主线 · 互相递进'}
+    ];
+    rows.forEach(function(r,i){
+      var pp=U.easeOut(U.ramp(sc,.25+i*.16,.85)); if(pp<=0) return;
+      var y=382+i*162, x=112;
+      g.save(); g.globalAlpha=pp;
+      U.rr(g,x,y,780,126,14); g.fillStyle='rgba(11,17,25,.72)'; g.fill(); g.strokeStyle='rgba(255,255,255,.09)'; g.lineWidth=1.3; g.stroke();
+      var bw=Math.max(12,(r.w-190)*pp);
+      var gr=g.createLinearGradient(x+180,0,x+180+bw,0);
+      gr.addColorStop(0,'rgba(242,200,121,.22)'); gr.addColorStop(1,i===2?'rgba(242,200,121,.72)':'rgba(242,200,121,.48)');
+      U.rr(g,x+176,y+26,bw,74,10); g.fillStyle=gr; g.fill();
+      U.text(g,String(r.n),x+36,y+86,{size:64,weight:900,color:i===2?GOLD:INK});
+      U.text(g,r.label,x+196,y+56,{size:28,weight:800,color:INK});
+      U.text(g,r.sub,x+196,y+90,{size:17,weight:500,color:'#8b98a6'});
+      g.restore();
+    });
+    /* right metrics */
+    U.panel(g,940,342,870,590,{r:18,accent:GOLD,fill0:'rgba(14,19,27,.9)',fill1:'rgba(6,9,13,.86)'});
+    U.text(g,'编辑部后台记录',978,396,{size:23,weight:800,color:INK});
+    U.text(g,'ISSUE 01 · 2026.12.16',1772,396,{size:16,weight:700,color:'#6e7c89',mono:true,align:'right',letterSpacing:'1.4px'});
+    U.line(g,978,416,1772,416,'rgba(255,255,255,.10)',1.2);
+    var cells=[
+      [String(s.roles||12),'岗位协作','从发现模型到封面排版的完整链路'],
+      [String(s.text_calls||22),'次文本调用','总编 / 红队 / 口播校准 / 分镜'],
+      [String(s.image_calls||9),'张底图','Seedream 图像生成'],
+      [String(s.covers||6),'张精选封面','Top3 的 3:4 与 16:9 各 1 张'],
+      [fmt(s.total_tokens||69795),'套餐 Tokens','全部在 Agent Plan 内'],
+      ['0','现金成本','未产生按量现金支出']
+    ];
+    cells.forEach(function(c,i){
+      var pp=U.easeOut(U.ramp(sc,.45+i*.09,.7)); if(pp<=0) return;
+      var cx=978+(i%2)*406, cy=458+Math.floor(i/2)*128;
+      g.save(); g.globalAlpha=pp;
+      U.rr(g,cx,cy,382,106,12); g.fillStyle='rgba(8,13,20,.62)'; g.fill(); g.strokeStyle='rgba(255,255,255,.07)'; g.lineWidth=1.2; g.stroke();
+      U.text(g,c[0],cx+22,cy+58,{size:42,weight:900,color:i===4?GOLD:i===5?'#9fd8a3':INK});
+      U.text(g,c[1],cx+22,cy+86,{size:18,weight:700,color:'#c7d1dc'});
+      g.restore();
+    });
+    var pf=U.easeOut(U.ramp(sc,1.05,.8));
+    U.text(g,'红队替换 1 · 修订 8 · QC 调整 4 · 封面评审口径：机制解释力 / 可模拟性 / 主线多样性',112,978,{size:20,weight:500,color:'#7b8896',alpha:pf});
+  }
+
+  function sceneTopics(g,t,d){
+    var sc=t-10.0; var topics=d.topics||[];
+    U.text(g,'02 / 五条思想主线',112,194,{size:20,weight:800,color:GOLD,mono:true,letterSpacing:'2.6px'});
+    U.text(g,'9 个入选选题',110,266,{size:54,weight:900,color:INK});
+    var counts={}; topics.forEach(function(x){ counts[x.line]=(counts[x.line]||0)+1; });
+    var summary=['人生','产业','历史','成长','思考'].filter(function(k){return counts[k];}).map(function(k){return k+' '+counts[k];}).join(' · ');
+    U.text(g,'从个人选择写到产业规则、技术落地与认知判断 · '+summary,112,310,{size:22,weight:500,color:MUTED});
+    var gap=16, cw=(1920-220-gap*2)/3, ch=156, x0=110, y0=346;
+    topics.slice(0,9).forEach(function(tp,i){
+      var pp=U.easeOut(U.ramp(sc,.2+i*.075,.65)); if(pp<=0) return;
+      var x=x0+(i%3)*(cw+gap), y=y0+Math.floor(i/3)*(ch+16)+(1-pp)*18;
+      var col=LINE_COLORS[tp.line]||GOLD;
+      g.save(); g.globalAlpha=pp;
+      U.panel(g,x,y,cw,ch,{r:14,fill0:'rgba(12,17,24,.92)',fill1:'rgba(6,9,13,.88)',stroke:'rgba(255,255,255,.085)'});
+      g.fillStyle=col; g.fillRect(x,y+18,3,ch-36);
+      dot(g,x+28,y+34,col,5);
+      U.text(g,'0'+(tp.no||i+1),x+44,y+41,{size:17,weight:800,color:col,mono:true,letterSpacing:'1px'});
+      U.text(g,tp.line,x+102,y+41,{size:17,weight:700,color:'#a9b6c3'});
+      var hasCover=!!(tp.covers&&tp.covers['3x4']&&tp.covers['3x4'].length);
+      if(hasCover) U.text(g,'已成图',x+cw-24,y+41,{size:15,weight:700,color:GOLD,align:'right'});
+      var lines=U.wrap(g,tp.title,cw-48,{size:25,weight:800});
+      lines.slice(0,2).forEach(function(ln,j){ U.text(g,ln,x+24,y+92+j*34,{size:25,weight:800,color:INK}); });
+      g.restore();
+    });
+    var pn=U.easeOut(U.ramp(sc,1.0,.8));
+    U.text(g,'本期 9 题全部终审，其中 4 题（01 / 02 / 05 / 09）按终审意见微调后入刊。',112,966,{size:20,weight:500,color:'#7b8896',alpha:pn});
+  }
+
+  function sceneCovers(g,t,im,d,coverTopics){
+    var sc=t-15.6;
+    U.text(g,'03 / 本期精选封面',112,194,{size:20,weight:800,color:GOLD,mono:true,letterSpacing:'2.6px'});
+    U.text(g,'优先拍摄 Top3 · 6 张精选封面',110,266,{size:54,weight:900,color:INK});
+    U.text(g,'每天仅展示优先拍摄 Top3 的 3:4 与 16:9 各 1 张；其余选题保留封面文案。',112,310,{size:22,weight:500,color:MUTED});
+    var cw=390, ch=520, gap=44, x0=(1920-(cw*3+gap*2))/2, y=344;
+    coverTopics.slice(0,3).forEach(function(tp,i){
+      var pp=U.easeOut(U.ramp(sc,.25+i*.16,.85)); if(pp<=0) return;
+      var x=x0+i*(cw+gap), yy=y+(1-pp)*30;
+      var img=im['cover'+(i+1)]; var col=LINE_COLORS[tp.line]||GOLD;
+      g.save(); g.globalAlpha=pp;
+      coverCard(g,img,tp,x,yy,cw,ch,col);
+      U.rr(g,x,yy,96,34,8); g.fillStyle='rgba(5,8,12,.78)'; g.fill(); g.strokeStyle='rgba(242,200,121,.45)'; g.lineWidth=1.2; g.stroke();
+      U.text(g,'TOP '+(i+1),x+48,yy+24,{size:16,weight:800,color:GOLD,mono:true,align:'center'});
+      U.text(g,'0'+(i+1)+' · '+tp.line,x,yy+ch+38,{size:17,weight:750,color:col,mono:false});
+      var ln=U.wrap(g,tp.title,cw,{size:22,weight:800});
+      ln.slice(0,2).forEach(function(s,j){ U.text(g,s,x,yy+ch+72+j*30,{size:22,weight:800,color:INK}); });
+      g.restore();
+    });
+    var pn=U.easeOut(U.ramp(sc,1.05,.8));
+    U.text(g,'封面评审口径：机制解释力 · 可模拟性 · 主线多样性；其余 6 题为文本 / 无图选题',112,978,{size:20,weight:500,color:'#7b8896',alpha:pn});
+  }
+
+  function sceneFeedback(g,t,obs){
+    var sc=t-20.4;
+    var items=(obs.items||[]).filter(function(x){return x.creator_metrics;}).slice(0,2);
+    var totals=items.reduce(function(a,x){
+      var m=x.creator_metrics||{};
+      a.plays+=Number(m.plays||0);
+      a.inter+=Number(m.digg||0)+Number(m.comment||0)+Number(m.share||0)+Number(m.collect||0);
+      a.followers+=Number(m.new_followers||0);
+      return a;
+    },{plays:0,inter:0,followers:0});
+    U.text(g,'04 / 发布后复盘',112,194,{size:20,weight:800,color:GOLD,mono:true,letterSpacing:'2.6px'});
+    U.text(g,'新片反馈，先看留存与表达',110,266,{size:54,weight:900,color:INK});
+    U.text(g,gm(obs.date)+' 新片复盘 · 创作者中心登录态 + 公开分享页交叉核验 · 扫描 11:03',112,310,{size:22,weight:500,color:MUTED});
+    var kpis=[[items.length,'条新作品'],[fmt(totals.plays),'播放'],[fmt(totals.inter),'赞评藏转'],['+'+totals.followers,'吸粉']];
+    kpis.forEach(function(k,i){
+      var pp=U.easeOut(U.ramp(sc,.2+i*.1,.7)); if(pp<=0) return;
+      var x=112+i*185, y=356+(1-pp)*12;
+      g.save(); g.globalAlpha=pp;
+      U.text(g,k[0],x,y+42,{size:44,weight:900,color:i===0?GOLD:INK});
+      U.text(g,k[1],x,y+72,{size:17,weight:550,color:MUTED});
+      g.restore();
+    });
+    var cards=[
+      {x:110,y:452,w:830,h:400},
+      {x:980,y:452,w:830,h:400}
+    ];
+    items.forEach(function(it,i){
+      var pp=U.easeOut(U.ramp(sc,.35+i*.16,.85)); if(pp<=0) return;
+      var c=cards[i], y=c.y+(1-pp)*24, m=it.creator_metrics||{};
+      g.save(); g.globalAlpha=pp;
+      U.panel(g,c.x,y,c.w,c.h,{r:18,accent:i===0?GOLD:CYAN,fill0:'rgba(12,18,26,.9)',fill1:'rgba(6,9,13,.88)'});
+      U.text(g,'0'+(i+1)+' / '+mmss(it.duration_s),c.x+28,y+44,{size:17,weight:800,color:i===0?GOLD:CYAN,mono:true,letterSpacing:'1.4px'});
+      U.text(g,(it.recommended_title||it.original_title||'').slice(0,28),c.x+28,y+98,{size:30,weight:850,color:INK});
+      U.text(g,(it.recommended_title||it.original_title||'').slice(28),c.x+28,y+138,{size:30,weight:850,color:INK});
+      var dTxt=String(it.diagnosis||'').replace(/[“”]/g,'「」');
+      U.text(g,'标题诊断',c.x+28,y+190,{size:15,weight:800,color:i===0?GOLD:CYAN,mono:true,letterSpacing:'1px'});
+      var dLines=U.wrap(g,dTxt,c.w-56,{size:18,weight:550});
+      dLines.slice(0,2).forEach(function(ln,j){ U.text(g,ln,c.x+28,y+218+j*25,{size:18,weight:550,color:'#9fb0c0'}); });
+      U.line(g,c.x+28,y+242,c.x+c.w-28,y+242,'rgba(255,255,255,.10)',1.2);
+      var ms=[[fmt(m.plays),'播放'],[fmt(m.digg),'赞'],[fmt(m.comment),'评'],[fmt(m.collect),'藏'],[m.avg_play_ratio||'—','平均播放占比'],['+'+Number(m.new_followers||0),'吸粉']];
+      ms.forEach(function(mm,j){
+        var mx=c.x+28+(j%3)*250, my=y+268+Math.floor(j/3)*74;
+        U.text(g,mm[0],mx,my+20,{size:31,weight:850,color:j===4?GOLD:INK});
+        U.text(g,mm[1],mx,my+45,{size:16,weight:550,color:MUTED});
+      });
+      g.restore();
+    });
+    var pn=U.easeOut(U.ramp(sc,1.0,.8));
+    U.text(g,'未取得逐字 ASR，不补造口播内容；以上为真实发布后复盘，不冒充新的选题刊。',112,908,{size:20,weight:500,color:'#7b8896',alpha:pn});
+    U.text(g,'诊断重点：标题里的作者视角与冲突出现时机；先看留存与表达，再谈流量。',112,946,{size:20,weight:500,color:'#65727f',alpha:pn});
+  }
+
+  function sceneClose(g,t,d){
+    var sc=t-25.2;
+    U.bg(g,t,{top:'#0d1016',mid:'#07090d',bottom:'#040507',gx:W*.5,gy:H*.4,cx:W*.5,cy:H*.6});
+    g.save();
+    g.strokeStyle='rgba(242,200,121,.10)'; g.lineWidth=1.2;
+    for(var i=1;i<=5;i++){ g.beginPath(); g.arc(960,560,i*130,0,Math.PI*2); g.stroke(); }
+    g.restore();
+    var p0=U.easeOut(U.ramp(sc,.05,.7));
+    U.text(g,'LING EDITORIAL · 04 / 凌哥创作编辑部',960,286,{size:21,weight:800,color:GOLD,mono:true,letterSpacing:'3px',align:'center',alpha:p0});
+    var p1=U.easeOut(U.ramp(sc,.2,.85));
+    U.text(g,'凌哥决定思想方向，',960,420+(1-p1)*20,{size:52,weight:900,color:INK,align:'center',alpha:p1});
+    gradText(g,'AI 负责拓展思想、挑战观点和提高表达质量。',960,510+(1-p1)*20,52,900,'#fff1d6',GOLD,'center',p1);
+    var p2=U.easeOut(U.ramp(sc,.45,.85));
+    U.text(g,'没有流量题，只留下经得起追问的判断。',960,612+(1-p2)*16,{size:34,weight:650,color:'#b9c5d2',align:'center',alpha:p2});
+    var s=d.summary||{};
+    var line=(s.candidates||36)+' 候选 → '+(s.shortlisted||20)+' 初筛 → '+(s.final||9)+' 选题 · '+(s.covers||6)+' 张精选封面 · 0 现金成本';
+    U.text(g,line,960,732,{size:27,weight:750,color:GOLD,align:'center',alpha:p2});
+    U.text(g,'凌哥工作台 · 04 凌哥创作编辑部 · 第01期 · 2026.12.16',960,900,{size:22,weight:650,color:'#8b98a6',align:'center',alpha:p2});
+    U.text(g,'决策推演.博士凌哥 · 选题刊归档',960,942,{size:18,weight:600,color:'#5f6c78',align:'center',alpha:p2});
+  }
+
+  function makeSpec(d,obs,im){
+    function draw(g,t,W,H,c){
+      bg(g,t);
+      var ims=c.images||{};
+      var covers=(d.topics||[]).filter(function(x){return x.covers&&x.covers['3x4']&&x.covers['3x4'].length;});
+      function scene(start,end,fn){
+        if(t<start||t>=end) return;
+        var a=Math.min(U.ramp(t,start,.5),1-U.ramp(t,end-.4,.4));
+        g.save(); g.globalAlpha=a; fn(); g.restore();
+      }
+      scene(0,4.6,function(){sceneOpen(g,t,ims,d);});
+      scene(4.6,10.0,function(){sceneFunnel(g,t,d);});
+      scene(10.0,15.6,function(){sceneTopics(g,t,d);});
+      scene(15.6,20.4,function(){sceneCovers(g,t,ims,d,covers);});
+      scene(20.4,25.2,function(){sceneFeedback(g,t,obs);});
+      scene(25.2,28.0,function(){sceneClose(g,t,d);});
+      U.frame(g,t,'凌哥工作台 / LING EDITORIAL · 04','第01期 · 2026.12.16 · 选择的代价','选题刊 · 真实档案 · 不构成流量承诺');
+    }
+    return {
+      duration:DUR,fps:FPS,bitrate:12000000,phase:'04 逐帧渲染',images:im,draw:draw,
+      fileName:'凌哥工作台_04_创作编辑部_1080p60.mp4',
+      description:'28 秒 1080p60 逐帧影片：第01期选题刊开场、36→20→9 编辑漏斗、9 个入选选题、Top3 精选封面、12.17 新片真实反馈与收束。',
+      chips:['1920 × 1080','60 fps','28 秒','第01期 12.16','无配音'],
+      note:'数据来自当前 04 页面加载的 editorial-daily（第01期 · 2026.12.16）与 observe-daily（12.17 两条已核验作品，创作者中心登录态 + 公开分享页交叉核验）。未取得逐字 ASR，不补造口播内容；全部在浏览器内逐帧渲染，不调用模型、不产生额度消耗。'
+    };
+  }
+
+  async function collect(){
+    var d=window.EDITORIAL_DAILY||null;
+    if(!d){ try{ var r=await fetch('./data/editorial-daily/latest.json?t='+Date.now(),{cache:'no-store'}); if(r.ok) d=await r.json(); }catch(e){} }
+    if(!d) throw new Error('未找到 editorial-daily 数据');
+    var obs=window.OBSERVE_DAILY||null;
+    if(!obs || !obs.items){ try{ var r2=await fetch('./data/observe-daily/latest.json?t='+Date.now(),{cache:'no-store'}); if(r2.ok) obs=await r2.json(); }catch(e){} }
+    if(!obs || !obs.items) obs=FALLBACK.observe;
+    var covers=(d.topics||[]).filter(function(x){return x.covers&&x.covers['3x4']&&x.covers['3x4'].length;}).slice(0,3);
+    var im={};
+    covers.forEach(function(tp,i){ im['cover'+(i+1)]=tp.covers['3x4'][0]; });
+    if(!im.cover1) im.cover1='./data/editorial-daily/2026-12-16/covers/glm-1/cover-a-3x4.jpg';
+    if(!im.cover2) im.cover2='./data/editorial-daily/2026-12-16/covers/glm-4/cover-a-3x4.jpg';
+    if(!im.cover3) im.cover3='./data/editorial-daily/2026-12-16/covers/glm-6/cover-a-3x4.jpg';
+    return {d:d,obs:obs,im:im};
+  }
+  var loading=false;
+  document.addEventListener('click',async function(e){
+    var btn=e.target.closest&&e.target.closest('#btnMovie');
+    if(!btn) return;
+    e.preventDefault(); e.stopPropagation();
+    if(loading) return; loading=true;
+    try{
+      var data=await collect();
+      E.open(makeSpec(data.d,data.obs,data.im));
+    }catch(err){
+      alert('导出模块加载失败：'+(err&&err.message||err));
+    }finally{ loading=false; }
+  });
 })();
 </script>
 </body>

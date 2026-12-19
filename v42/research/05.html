@@ -679,6 +679,8 @@ body{background:#05070b;color:#f4f1ea;overflow-x:hidden}
 .ledger-foot{color:#65717c;border-top-color:rgba(255,255,255,.08)}
 @media(max-width:1020px){.cine-lab{grid-template-columns:1fr;gap:36px;padding-top:34px;min-height:0}.matrix{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.top-in{padding:0 14px}.cine-lab{padding:26px 16px 28px}.cine-lab h1{font-size:52px}.cine-lab .lede{font-size:15px}.lab-stage-inner{padding-left:18px}.lab-q{font-size:30px}.lab-curve{height:78px}.lab-num b{font-size:54px}.lab-meta{gap:16px}.ribbon{padding:0 16px 8px}.ribbon-in{grid-template-columns:repeat(2,1fr)}.ribbon .stat{padding:14px 12px}.ribbon .stat:nth-child(3){border-left:0;padding-left:0}.ribbon .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}.sec{padding:48px 16px 8px}.matrix{grid-template-columns:1fr;gap:0}.card{padding:18px 0 14px}.sec-head{display:block}.sec-side{padding-top:8px}#report .report{gap:26px;padding:28px 0}.r-kpis{grid-template-columns:1fr}.r-kpi{border-left:0;border-top:1px solid rgba(255,255,255,.08);padding:12px 0}.r-kpi:first-child{border-top:0}.ledger-kpis{grid-template-columns:repeat(2,1fr)}.lk{padding:12px 10px}.ledger-body{grid-template-columns:1fr}.agents{grid-template-columns:1fr}#ledgerToggle{font-size:15px;flex-direction:column;align-items:flex-start;gap:5px}}
+#btnMovie{white-space:nowrap}
+#btnMovie.btn-top{font-size:12px;padding:0 12px}
 </style>
 </head>
 <body>
@@ -696,6 +698,7 @@ body{background:#05070b;color:#f4f1ea;overflow-x:hidden}
     </nav>
     <div class="topright">
       <span class="cycle"><i></i>72h 轮值 · 12.15 — 12.17</span>
+      <button class="btn-ghost btn-top" id="btnMovie" type="button" title="导出 05 实验室短片">▷ 导出视频</button>
       <button class="btn-gold btn-top" data-play><span>新玩法</span></button>
     </div>
   </div>
@@ -887,6 +890,7 @@ body{background:#05070b;color:#f4f1ea;overflow-x:hidden}
 
 <div id="toast" style="position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;transition:.3s;z-index:120;background:rgba(16,14,30,.94);border:1px solid rgba(245,209,139,.4);color:#f1e9ff;font-size:12.5px;padding:10px 16px;border-radius:99px;pointer-events:none;white-space:nowrap"></div>
 
+<script src="../movie-kit.js"></script>
 <script>
 /* ============================================================
    05 社会计算实验室 · 概念稿 v0.1
@@ -2014,6 +2018,401 @@ route();
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
  setTimeout(init,700);
+})();
+</script>
+
+<script>
+/* 05 · 逐帧影片导出：复用 movie-kit.js；数据取自 05 概念稿真实页面数值与示例账本 */
+(function(){
+  'use strict';
+  var E=window.LingExport, U=E.util;
+  var W=1920,H=1080,FPS=60,DUR=26;
+  var LIME='#f2b56b',AMBER='#ffd39e',BLUE='#9dc3da',CORAL='#ffc57e',TEAL='#b9c9d6',VIOLET='#9dc3da',INK='#f4f1ea',MUTED='#99a4af';
+  var CAT_COLOR={'变量探针':LIME,'机制消融':AMBER,'数据诊断':BLUE,'人工社会':CORAL,'行为实验':TEAL,'LLM 主体':BLUE,'跨域迁移':'#d9b48f'};
+  var CARDS=[
+    {no:'01',cat:'变量探针',flag:true,st:'可复现',q:'相关性强了，越线率反而更高？'},
+    {no:'02',cat:'机制消融',flag:true,st:'可复现',q:'三条机制一共改善 12.92pp，协同只分到 0.17pp。'},
+    {no:'03',cat:'数据诊断',flag:true,st:'待数据',q:'把规划目标拿掉，中位数会掉 372 亿。'},
+    {no:'04',cat:'人工社会',flag:false,st:'玩具原型',q:'共同瓶颈沙盒：880 家企业，等同一个供应商。'},
+    {no:'05',cat:'行为实验',flag:false,st:'设计稿',q:'可逆选择 vs 坚定承诺：你会在第几步后悔？'},
+    {no:'06',cat:'LLM 主体',flag:false,st:'灵感',q:'同一方案，红队和裁判模型会不会互相点头？'},
+    {no:'07',cat:'跨域迁移',flag:false,st:'灵感',q:'把生产网络级联，借给一张知识点依赖图。'},
+    {no:'08',cat:'变量探针',flag:false,st:'待数据',q:'服务强度 → 交付周期 → 存续率：中介链站得住吗？'},
+    {no:'09',cat:'人工社会',flag:false,st:'灵感',q:'信息级联剧场：100 个主体怎样相信同一句话？'}
+  ];
+  function f1(n){ return (Math.round(n*10)/10).toFixed(1); }
+  function bg05(g,t){
+    U.bg(g,t,{top:'#0b1118',mid:'#070b10',bottom:'#05070b',gx:W*.82,gy:H*.26,cx:W*.14,cy:H*.86});
+    g.save();
+    var rg=g.createRadialGradient(W*.84,H*.22,0,W*.84,H*.22,560);
+    rg.addColorStop(0,'rgba(242,181,107,.10)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=rg; g.fillRect(W*.84-560,H*.22-560,1120,1120);
+    var rg2=g.createRadialGradient(W*.1,H*.8,0,W*.1,H*.8,600);
+    rg2.addColorStop(0,'rgba(157,195,218,.10)'); rg2.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=rg2; g.fillRect(W*.1-600,H*.8-600,1200,1200);
+    g.restore();
+  }
+  function gradText(g,s,x,y,size,weight,c0,c1,align,alpha){
+    g.save(); if(alpha!=null) g.globalAlpha*=alpha;
+    U.font(g,size,weight); var w=g.measureText(s).width;
+    var px=align==='center'?x-w/2:align==='right'?x-w:x;
+    var gr=g.createLinearGradient(px,y-size,px+w,y+size*.1);
+    gr.addColorStop(0,c0); gr.addColorStop(1,c1);
+    g.fillStyle=gr; g.textAlign='left'; g.textBaseline='alphabetic'; g.fillText(s,px,y); g.restore();
+  }
+  function dot(g,x,y,c,r){ g.beginPath(); g.arc(x,y,r||5,0,Math.PI*2); g.fillStyle=c; g.fill(); }
+  function sceneWrap(g,t,start,end,fn){
+    if(t<start||t>=end) return;
+    g.save(); fn(t-start); g.restore();
+  }
+
+  function sceneOpen(g,sc){
+    var x=112;
+    var p0=U.easeOut(U.ramp(sc,.08,.8));
+    g.save(); g.globalAlpha=p0;
+    dot(g,x+8,243,LIME,6); U.text(g,'05 · SOCIAL COMPUTING LAB',x+28,251,{size:20,weight:800,color:LIME,mono:true,letterSpacing:'2.8px'});
+    g.restore();
+    var p1=U.easeOut(U.ramp(sc,.18,.85));
+    U.text(g,'社会计算',x-4,402+(1-p1)*26,{size:122,weight:900,color:INK,alpha:p1});
+    gradText(g,'实验室',x-4,532+(1-p1)*26,122,900,'#ffe8c4',LIME,'left',p1);
+    var p2=U.easeOut(U.ramp(sc,.38,.85));
+    U.text(g,'给一个模块、一个算法、一个变量，开一间小实验室。',x+2,622+(1-p2)*14,{size:29,weight:550,color:'#b9c5cd',alpha:p2});
+    U.text(g,'只留下可复现的发现。',x+2,686+(1-p2)*14,{size:42,weight:900,color:LIME,alpha:p2});
+    var pills=['9 在架实验','39,000 累计抽样','72h 轮值','0 未批准晋级'];
+    var px=x+2;
+    pills.forEach(function(s,i){
+      var pp=U.easeOut(U.ramp(sc,.65+i*.1,.6)); if(pp<=0) return;
+      g.save(); g.globalAlpha=pp;
+      var w=U.pill(g,s,px,750,{size:19,h:42,padX:18,fill:'rgba(15,22,24,.88)',stroke:i===0?'rgba(242,181,107,.55)':'rgba(255,255,255,.14)',color:i===0?LIME:'#d7e2e0'});
+      px+=w+12; g.restore();
+    });
+    var p3=U.easeOut(U.ramp(sc,.8,.8));
+    U.text(g,'概念稿 · 合成抽样 · 账本为示例数据 · 不调用真实模型',x+2,858,{size:20,weight:650,color:'#74828d',alpha:p3});
+    U.text(g,'LING STUDIO · 05 / SOCIAL COMPUTING LAB',x+2,954,{size:16,weight:700,color:'#5f6c75',mono:true,letterSpacing:'2px',alpha:p3});
+
+    /* right instrument stage */
+    var cp=U.easeOut(U.ramp(sc,.15,1));
+    if(cp<=0) return;
+    var sw=720, sh=700, sx=1086, sy=178+(1-cp)*30;
+    g.save(); g.globalAlpha=cp;
+    var glow=g.createRadialGradient(sx+sw/2,sy+sh/2,100,sx+sw/2,sy+sh/2,540);
+    glow.addColorStop(0,'rgba(242,181,107,.12)'); glow.addColorStop(.5,'rgba(157,195,218,.06)'); glow.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=glow; g.fillRect(sx-220,sy-180,sw+440,sh+400);
+    U.panel(g,sx,sy,sw,sh,{r:20,accent:LIME,fill0:'rgba(13,20,22,.94)',fill1:'rgba(6,9,12,.92)',stroke:'rgba(242,181,107,.22)'});
+    U.text(g,'最新实验记录 · No. 0417',sx+36,sy+52,{size:19,weight:750,color:'#aebac2',mono:true,letterSpacing:'1.4px'});
+    dot(g,sx+sw-150,sy+45,AMBER,5);
+    U.text(g,'72H 轮值中',sx+sw-136,sy+52,{size:18,weight:800,color:AMBER,mono:true});
+    U.text(g,'越线概率更高，',sx+36,sy+146,{size:52,weight:900,color:INK});
+    U.text(g,'不等于更安全。',sx+36,sy+212,{size:52,weight:900,color:AMBER});
+    /* curve */
+    var cx0=sx+36, cy0=sy+264, cw=sw-72, chh=152;
+    for(var gi=0;gi<3;gi++){ g.beginPath(); g.moveTo(cx0,cy0+chh*gi/2); g.lineTo(cx0+cw,cy0+chh*gi/2); g.strokeStyle='rgba(255,255,255,.07)'; g.lineWidth=1; g.stroke(); }
+    var prog=U.easeInOut(U.ramp(sc,.7,1.5));
+    function curve(base,amp,color,lw){
+      g.beginPath();
+      var n=60;
+      for(var i=0;i<=n;i++){
+        var u=i/n, uu=u*prog;
+        var v=base+(Math.pow(uu,1.35)*amp);
+        var X=cx0+uu*cw, Y=cy0+chh-v*chh;
+        if(i===0) g.moveTo(X,Y); else g.lineTo(X,Y);
+      }
+      g.strokeStyle=color; g.lineWidth=lw; g.lineJoin='round'; g.lineCap='round'; g.stroke();
+    }
+    curve(0.14,.78,AMBER,4.5);
+    curve(0.04,.46,'rgba(157,195,218,.8)',3.5);
+    dot(g,cx0+cw*prog,cy0+chh-(0.14+Math.pow(prog,1.35)*.78)*chh,AMBER,6);
+    dot(g,cx0+cw*prog,cy0+chh-(0.04+Math.pow(prog,1.35)*.46)*chh,'rgba(157,195,218,.95)',4.5);
+    dot(g,cx0+14,sy+286,AMBER,5); U.text(g,'共同瓶颈',cx0+28,sy+292,{size:16,weight:700,color:AMBER});
+    dot(g,cx0+14,sy+312,'#9dc3da',5); U.text(g,'分裂情景',cx0+28,sy+318,{size:16,weight:600,color:'#9dc3da'});
+    /* big number */
+    var np=U.easeOut(U.ramp(sc,.55,1.1));
+    g.save(); g.globalAlpha*=np;
+    var val=Math.round(39000*np);
+    U.text(g,val.toLocaleString('en-US'),sx+36,sy+566,{size:86,weight:900,color:AMBER,mono:true});
+    U.text(g,'累计抽样 · 次',sx+42,sy+610,{size:20,weight:650,color:MUTED,letterSpacing:'1px'});
+    g.restore();
+    U.line(g,sx+36,sy+640,sx+sw-36,sy+640,'rgba(255,255,255,.10)',1.2);
+    var meta=['9 在架实验','72h 轮值','0 未批准晋级'];
+    meta.forEach(function(s,i){ U.text(g,s,sx+36+i*205,sy+674,{size:19,weight:650,color:'#b6c1c8',alpha:np}); });
+    g.restore();
+  }
+
+  function sceneReport(g,sc){
+    U.text(g,'01 / 最新实验记录 · No. 0417 · 2026-12-17',112,194,{size:20,weight:800,color:LIME,mono:true,letterSpacing:'2.4px'});
+    U.text(g,'越线概率更高，不等于更安全。',110,268,{size:56,weight:900,color:INK});
+    U.text(g,'共同瓶颈把分布拉宽：越线更容易，跌穿也更深。',112,312,{size:23,weight:550,color:MUTED});
+    var kpis=[
+      {label:'越线概率',val:'72.43',unit:'%',sub:'较分裂情景 +5.54pp',col:AMBER},
+      {label:'条件平均缺口',val:'77.89',unit:'亿',sub:'约为原模型 ×1.96',col:CORAL},
+      {label:'P10 下沿',val:'1114',unit:'亿',sub:'低约 232.9 亿',col:BLUE}
+    ];
+    kpis.forEach(function(k,i){
+      var pp=U.easeOut(U.ramp(sc,.22+i*.12,.8)); if(pp<=0) return;
+      var x=110+i*576, y=350+(1-pp)*18, w=548, h=176;
+      g.save(); g.globalAlpha=pp;
+      U.panel(g,x,y,w,h,{r:16,accent:k.col,fill0:'rgba(13,20,23,.92)',fill1:'rgba(6,9,12,.9)',stroke:'rgba(255,255,255,.09)'});
+      U.text(g,k.label,x+26,y+42,{size:19,weight:700,color:'#aab6be'});
+      U.text(g,k.val,x+26,y+112,{size:62,weight:900,color:k.col,mono:true});
+      var vw=g.measureText(k.val).width;
+      U.font(g,62,900,true); vw=g.measureText(k.val).width;
+      U.text(g,k.unit,x+26+vw+12,y+112,{size:26,weight:800,color:k.col});
+      U.text(g,k.sub,x+26,y+148,{size:18,weight:550,color:MUTED});
+      g.restore();
+    });
+    /* comparison panel */
+    var pp=U.easeOut(U.ramp(sc,.55,.9)); if(pp<=0) return;
+    var x=110,y=566,w=1700,h=332;
+    g.save(); g.globalAlpha=pp;
+    U.panel(g,x,y,w,h,{r:18,accent:BLUE,fill0:'rgba(12,18,22,.92)',fill1:'rgba(6,9,12,.9)',stroke:'rgba(255,255,255,.09)'});
+    U.text(g,'评审快照 · 两种情景对照',x+32,y+46,{size:23,weight:800,color:INK});
+    U.text(g,'合成抽样 · n = 10,000 · 种子 42 · 10 组种子同向',x+w-32,y+46,{size:17,weight:650,color:'#7f8c96',align:'right',mono:true});
+    U.line(g,x+32,y+66,x+w-32,y+66,'rgba(255,255,255,.09)',1.2);
+    function barGroup(gx, title, rows, max, unit, delta, color, delay){
+      U.text(g,title,gx,y+112,{size:21,weight:800,color:'#cdd8de'});
+      rows.forEach(function(r,i){
+        var bp=U.easeOut(U.ramp(sc,delay+i*.16,.8));
+        var ry=y+144+i*72;
+        U.text(g,r.label,gx,ry+22,{size:19,weight:650,color:i===1?color:'#9eabb5'});
+        var bx=gx+188, bw=468, bh=28;
+        U.rr(g,bx,ry,bw,bh,8); g.fillStyle='rgba(255,255,255,.055)'; g.fill();
+        var ww=Math.max(8,(r.val/max)*bw*bp);
+        var gr=g.createLinearGradient(bx,0,bx+ww,0);
+        gr.addColorStop(0,i===1?color:'rgba(157,195,218,.55)'); gr.addColorStop(1,i===1?color:'rgba(157,195,218,.85)');
+        U.rr(g,bx,ry,ww,bh,8); g.fillStyle=gr; g.fill();
+        U.text(g,(r.disp||(f1(r.val)+unit)),bx+bw+16,ry+23,{size:21,weight:800,color:i===1?color:INK,mono:true});
+      });
+      U.text(g,delta,gx,y+296,{size:19,weight:800,color:color});
+    }
+    barGroup(x+40,'越线概率 · %',[
+      {label:'分裂情景',val:66.89,disp:'66.89%'},{label:'共同瓶颈',val:72.43,disp:'72.43%'}
+    ],80,'%','越线概率 +5.54pp',AMBER,.7);
+    g.fillStyle='rgba(255,255,255,.09)'; g.fillRect(x+862,y+96,1,206);
+    barGroup(x+906,'条件平均缺口 · 亿元',[
+      {label:'分裂情景',val:39.75,disp:'39.75 亿'},{label:'共同瓶颈',val:77.89,disp:'77.89 亿'}
+    ],100,' 亿','缺口扩大到 ×1.96',CORAL,.82);
+    g.restore();
+    var pn=U.easeOut(U.ramp(sc,1.05,.7));
+    U.text(g,'概念稿：实验台为浏览器内合成抽样，不是预测承诺；数字来自 05 页最新报告 No.0417。',112,962,{size:20,weight:500,color:'#72808b',alpha:pn});
+  }
+
+  function sceneMatrix(g,sc){
+    U.text(g,'02 / 实验矩阵 · 9 间在架实验',112,194,{size:20,weight:800,color:LIME,mono:true,letterSpacing:'2.4px'});
+    U.text(g,'每个实验，只回答一个可证伪的问题',110,268,{size:56,weight:900,color:INK});
+    U.text(g,'3 张旗舰台 · 6 张灵感台 · 不按模拟器项目部划分，惠城、博罗、仲恺只是其中三张旗舰台',112,312,{size:22,weight:550,color:MUTED});
+    var gap=16, cw=(1700-gap*2)/3, ch=156, x0=110, y0=344;
+    CARDS.forEach(function(c,i){
+      var pp=U.easeOut(U.ramp(sc,.22+i*.07,.65)); if(pp<=0) return;
+      var x=x0+(i%3)*(cw+gap), y=y0+Math.floor(i/3)*(ch+15)+(1-pp)*16;
+      var col=CAT_COLOR[c.cat]||LIME;
+      g.save(); g.globalAlpha=pp;
+      U.panel(g,x,y,cw,ch,{r:14,fill0:'rgba(12,18,21,.92)',fill1:'rgba(6,9,12,.9)',stroke:'rgba(255,255,255,.085)'});
+      g.fillStyle=col; g.fillRect(x,y+18,3,ch-36);
+      dot(g,x+26,y+34,col,5);
+      U.text(g,c.no+' · '+c.cat,x+42,y+41,{size:17,weight:800,color:col});
+      if(c.flag){
+        U.pill(g,'旗舰',x+260,y+20,{size:14,h:26,padX:10,fill:'rgba(242,181,107,.10)',stroke:'rgba(242,181,107,.45)',color:LIME});
+      }
+      U.text(g,c.st,x+cw-22,y+41,{size:15,weight:700,color:c.st==='可复现'?LIME:c.st==='待数据'?AMBER:'#8c99a3',align:'right'});
+      var lines=U.wrap(g,c.q,cw-44,{size:24,weight:800});
+      lines.slice(0,2).forEach(function(ln,j){ U.text(g,ln,x+22,y+92+j*32,{size:24,weight:800,color:INK}); });
+      g.restore();
+    });
+    var pn=U.easeOut(U.ramp(sc,1.0,.75));
+    U.text(g,'本页为 UI 概念稿：实验台为浏览器内合成抽样，账本为示例数据；「新玩法」演示流程不调用真实模型。',112,968,{size:20,weight:550,color:'#72808b',alpha:pn});
+  }
+
+  function sceneFindings(g,sc){
+    U.text(g,'03 / 从矩阵到发现',112,194,{size:20,weight:800,color:LIME,mono:true,letterSpacing:'2.4px'});
+    U.text(g,'两个可复算的发现，不只看「全开有效」',110,268,{size:56,weight:900,color:INK});
+    U.text(g,'机制消融与规划目标对照 · 数字取自 05 页实验卡片',112,312,{size:22,weight:550,color:MUTED});
+    /* left */
+    var pp=U.easeOut(U.ramp(sc,.22,.85)); if(pp>0){
+      var x=110,y=348,w=830,h=582;
+      g.save(); g.globalAlpha=pp;
+      U.panel(g,x,y,w,h,{r:18,accent:AMBER,fill0:'rgba(13,19,22,.93)',fill1:'rgba(6,9,12,.9)',stroke:'rgba(255,255,255,.09)'});
+      U.text(g,'机制消融 · 三条机制一共改善 12.92pp',x+30,y+52,{size:25,weight:850,color:INK});
+      U.text(g,'协同只分到 0.17pp；Shapley 贡献 · pp',x+30,y+90,{size:19,weight:550,color:MUTED});
+      U.line(g,x+30,y+112,x+w-30,y+112,'rgba(255,255,255,.09)',1.2);
+      var bars=[
+        {name:'承载力',v:6.58,col:AMBER},
+        {name:'景气',v:6.17,col:BLUE},
+        {name:'协同',v:0.17,col:AMBER}
+      ];
+      bars.forEach(function(b,i){
+        var bp=U.easeOut(U.ramp(sc,.5+i*.18,.85));
+        var ry=y+160+i*104, maxW=470;
+        U.text(g,b.name,x+30,ry+26,{size:22,weight:750,color:'#cfd9df'});
+        var bx=x+150, bw=maxW, bh=34;
+        U.rr(g,bx,ry,bw,bh,8); g.fillStyle='rgba(255,255,255,.055)'; g.fill();
+        var ww=Math.max(b.v===0.17?8:10, (b.v/6.58)*bw*bp);
+        U.rr(g,bx,ry,ww,bh,8); g.fillStyle=b.col; g.fill();
+        U.text(g,b.v.toFixed(2),bx+bw+16,ry+27,{size:23,weight:850,color:b.col,mono:true});
+      });
+      U.text(g,'只看「全开有效」会高估协同：协同份额只有 0.17pp。',x+30,y+512,{size:21,weight:700,color:AMBER});
+      U.text(g,'种子 42–51 · 120 组 × 20 步 · 可复现实验台',x+30,y+548,{size:17,weight:600,color:'#73818c'});
+      g.restore();
+    }
+    /* right */
+    var pp2=U.easeOut(U.ramp(sc,.38,.85)); if(pp2>0){
+      var x2=980,y2=348,w2=830,h2=582;
+      g.save(); g.globalAlpha=pp2;
+      U.panel(g,x2,y2,w2,h2,{r:18,accent:BLUE,fill0:'rgba(13,19,22,.93)',fill1:'rgba(6,9,12,.9)',stroke:'rgba(255,255,255,.09)'});
+      U.text(g,'数据诊断 · 把规划目标拿掉，中位数会掉 372 亿。',x2+30,y2+52,{size:25,weight:850,color:INK});
+      U.text(g,'n = 10,000 · 2 × 2 对照 · 独立基线 vs 目标反推',x2+30,y2+90,{size:19,weight:550,color:MUTED});
+      U.line(g,x2+30,y2+112,x2+w2-30,y2+112,'rgba(255,255,255,.09)',1.2);
+      var bars2=[
+        {name:'独立基线',sub:'延续均值 × 延续波动',v:1228.1,col:'rgba(157,195,218,.85)'},
+        {name:'目标反推',sub:'规划均值 × 规划波动',v:1600.3,col:AMBER}
+      ];
+      bars2.forEach(function(b,i){
+        var bp=U.easeOut(U.ramp(sc,.62+i*.2,.95));
+        var ry=y2+168+i*150;
+        U.text(g,b.name,x2+30,ry+26,{size:23,weight:800,color:i===1?AMBER:INK});
+        U.text(g,b.sub,x2+30,ry+56,{size:16,weight:550,color:'#7f8c96'});
+        var bx=x2+30, bw=w2-60, bh=32;
+        U.rr(g,bx,ry+74,bw,bh,8); g.fillStyle='rgba(255,255,255,.055)'; g.fill();
+        var ww=Math.max(12,(b.v/1700)*bw*bp);
+        U.rr(g,bx,ry+74,ww,bh,8); g.fillStyle=b.col; g.fill();
+        var vTxt=(Math.round(b.v*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' 亿';
+        U.text(g,vTxt,bx+ww-16,ry+98,{size:22,weight:850,color:i===1?'#11160d':INK,align:'right',mono:true});
+      });
+      U.text(g,'Δ 372.2 亿',x2+30,y2+492,{size:38,weight:900,color:AMBER,mono:true});
+      U.text(g,'差距全部来自输入均值假设；需用 vintage 数据核对。',x2+30,y2+534,{size:19,weight:650,color:'#aebac2'});
+      g.restore();
+    }
+    var pn=U.easeOut(U.ramp(sc,1.0,.75));
+    U.text(g,'发现只在本地 lab-runs/ 留档；未获批准，不改 kernels.js、不提交、不推送 GitHub 模拟器。',112,972,{size:20,weight:550,color:'#72808b',alpha:pn});
+  }
+
+  function sceneLedger(g,sc){
+    U.text(g,'04 / AI 贡献与消耗 · 示例账本',112,194,{size:20,weight:800,color:LIME,mono:true,letterSpacing:'2.4px'});
+    U.text(g,'谁在推动实验室：分开记录，不互相折算',110,268,{size:56,weight:900,color:INK});
+    U.text(g,'近 3 日 12.15—12.17 · 豆包 + 火山方舟 + 火山引擎 + 本地内核',112,312,{size:22,weight:550,color:MUTED});
+    var bp=U.easeOut(U.ramp(sc,.25,.7));
+    if(bp>0){ g.save(); g.globalAlpha=bp; U.pill(g,'示例账本 · 演示数据',W-112-230,300,{size:18,h:36,padX:16,fill:'rgba(242,181,107,.12)',stroke:'rgba(242,181,107,.5)',color:AMBER}); g.restore(); }
+    var kpis=[
+      {v:'382,600',u:'Tokens',l:'豆包 + 火山方舟',col:INK},
+      {v:'6',u:'张',l:'生成图像 · Seedream',col:AMBER},
+      {v:'39,000',u:'次',l:'本地计算 · 0 Token',col:BLUE},
+      {v:'318',u:'s',l:'运行耗时 · 不折算 Token',col:BLUE}
+    ];
+    kpis.forEach(function(k,i){
+      var pp=U.easeOut(U.ramp(sc,.28+i*.1,.75)); if(pp<=0) return;
+      var x=110+i*428, y=348+(1-pp)*14, w=416, h=132;
+      g.save(); g.globalAlpha=pp;
+      U.panel(g,x,y,w,h,{r:14,fill0:'rgba(13,19,22,.92)',fill1:'rgba(6,9,12,.9)',stroke:'rgba(255,255,255,.085)'});
+      U.text(g,k.v,x+22,y+64,{size:44,weight:900,color:k.col,mono:true});
+      U.font(g,44,900,true); var vw=g.measureText(k.v).width;
+      U.text(g,k.u,x+22+vw+8,y+64,{size:20,weight:750,color:k.col});
+      U.text(g,k.l,x+22,y+102,{size:17,weight:600,color:MUTED});
+      g.restore();
+    });
+    /* left daily tokens */
+    var pp=U.easeOut(U.ramp(sc,.55,.85)); if(pp>0){
+      var x=110,y=510,w=744,h=402;
+      g.save(); g.globalAlpha=pp;
+      U.panel(g,x,y,w,h,{r:16,fill0:'rgba(12,18,21,.93)',fill1:'rgba(6,9,12,.9)',stroke:'rgba(255,255,255,.085)'});
+      U.text(g,'三日消耗脉冲',x+28,y+48,{size:23,weight:850,color:INK});
+      U.text(g,'Tokens · 柱高 = 当日总量',x+w-28,y+48,{size:16,weight:600,color:'#7f8c96',align:'right',mono:true});
+      var days=[
+        {d:'12.15',dou:37200,ark:59100,total:96300},
+        {d:'12.16',dou:78600,ark:123500,total:202100},
+        {d:'12.17',dou:32400,ark:51800,total:84200}
+      ];
+      var baseY=y+310, maxH=184, maxV=202100;
+      U.line(g,x+48,baseY,x+w-44,baseY,'rgba(255,255,255,.14)',1.2);
+      days.forEach(function(day,i){
+        var dp=U.easeOut(U.ramp(sc,.72+i*.16,.95));
+        var bw=104, gap=100, bx=x+92+i*(bw+gap), th=Math.max(4,(day.total/maxV)*maxH*dp);
+        var dh=th*(day.dou/day.total), ah=th-dh;
+        U.rr(g,bx,baseY-th,bw,dh,6); g.fillStyle=LIME; g.fill();
+        g.fillStyle=BLUE; g.fillRect(bx,baseY-th+dh,bw,Math.max(0,ah-2));
+        U.text(g,(day.total/1000).toFixed(1)+'k',bx+bw/2,baseY-th-14,{size:21,weight:800,color:i===1?AMBER:INK,align:'center',mono:true});
+        U.text(g,day.d,bx+bw/2,baseY+32,{size:18,weight:700,color:'#9eabb5',align:'center',mono:true});
+      });
+      dot(g,x+52,y+374,LIME,5); U.text(g,'豆包 38.7%',x+66,y+380,{size:17,weight:700,color:'#cfd9df'});
+      dot(g,x+228,y+374,BLUE,5); U.text(g,'火山方舟 61.3%',x+242,y+380,{size:17,weight:700,color:'#cfd9df'});
+      U.text(g,'峰值 12.16 · 202.1k',x+w-28,y+380,{size:17,weight:700,color:AMBER,align:'right'});
+      g.restore();
+    }
+    /* right agents */
+    var pp2=U.easeOut(U.ramp(sc,.7,.9)); if(pp2>0){
+      var x2=886,y2=510,w2=924,h2=402;
+      g.save(); g.globalAlpha=pp2;
+      U.panel(g,x2,y2,w2,h2,{r:16,fill0:'rgba(12,18,21,.93)',fill1:'rgba(6,9,12,.9)',stroke:'rgba(255,255,255,.085)'});
+      U.text(g,'四个贡献主体',x2+28,y2+48,{size:23,weight:850,color:INK});
+      U.text(g,'模型 / 耗时 / Tokens / 来源分开记录',x2+w2-28,y2+48,{size:16,weight:600,color:'#7f8c96',align:'right'});
+      var agents=[
+        {c:LIME,name:'豆包',role:'编排 · 协议 · 报告',val:'148,200 Tokens',src:'套餐 AFP',time:'96s'},
+        {c:BLUE,name:'火山方舟',role:'推理 · 反方审查 · 图像',val:'234,400 Tokens',src:'套餐 + 免费',time:'214s'},
+        {c:TEAL,name:'火山引擎',role:'取数 · 函数',val:'14 次取数',src:'免费额度',time:'4.2s'},
+        {c:VIOLET,name:'本地内核',role:'确定性计算 · 图表',val:'39,000 次计算',src:'本机 CPU · 0 Token',time:'3.6s'}
+      ];
+      agents.forEach(function(a,i){
+        var ap=U.easeOut(U.ramp(sc,.82+i*.11,.7));
+        var ay=y2+76+i*78;
+        g.save(); g.globalAlpha*=ap;
+        if(i>0){ g.fillStyle='rgba(255,255,255,.07)'; g.fillRect(x2+28,ay-8,w2-56,1); }
+        dot(g,x2+42,ay+26,a.c,6);
+        U.text(g,a.name,x2+62,ay+34,{size:23,weight:850,color:INK});
+        U.text(g,a.role,x2+200,ay+34,{size:17,weight:550,color:'#8f9ca6'});
+        U.text(g,a.val,x2+w2-28,ay+34,{size:22,weight:850,color:a.c,align:'right',mono:true});
+        U.text(g,a.src+' · 耗时 '+a.time,x2+w2-28,ay+58,{size:14,weight:550,color:'#6f7c86',align:'right'});
+        g.restore();
+      });
+      g.restore();
+    }
+    var pn=U.easeOut(U.ramp(sc,1.05,.75));
+    U.text(g,'示例账本：接入真实运行日志后自动回填；概念稿阶段为演示数据；不调用真实模型、不自动运行「新玩法」。',112,964,{size:20,weight:550,color:'#72808b',alpha:pn});
+  }
+
+  function sceneClose(g,sc){
+    bg05(g,sc+23.6);
+    g.save();
+    g.strokeStyle='rgba(242,181,107,.08)'; g.lineWidth=1.4;
+    for(var i=1;i<=4;i++){ g.beginPath(); g.arc(960,560,i*145,0,Math.PI*2); g.stroke(); }
+    g.restore();
+    var p0=U.easeOut(U.ramp(sc,.06,.75));
+    U.text(g,'05 · SOCIAL COMPUTING LAB',960,286,{size:21,weight:800,color:LIME,mono:true,letterSpacing:'3px',align:'center',alpha:p0});
+    var p1=U.easeOut(U.ramp(sc,.2,.85));
+    gradText(g,'只留下可复现的发现。',960,452+(1-p1)*22,72,900,'#fff0d8',LIME,'center',p1);
+    var p2=U.easeOut(U.ramp(sc,.45,.85));
+    U.text(g,'给一个模块、一个算法、一个变量，开一间小实验室。',960,544+(1-p2)*14,{size:32,weight:600,color:'#c1ccd3',align:'center',alpha:p2});
+    U.text(g,'9 在架实验 · 39,000 累计抽样 · 72h 轮值 · 0 未批准晋级',960,662,{size:27,weight:750,color:AMBER,align:'center',alpha:p2});
+    U.text(g,'本页为 UI 概念稿：实验台为浏览器内合成抽样，账本为示例数据；未获批准不改 kernels.js、不提交、不推送模拟器。',960,804,{size:21,weight:550,color:'#8a97a1',align:'center',alpha:p2});
+    U.text(g,'凌哥工作台 · 05 社会计算实验室 · 12.15 — 12.17',960,918,{size:22,weight:700,color:'#7f8c96',align:'center',alpha:p2});
+  }
+
+  function makeSpec(){
+    function draw(g,t,W,H,c){
+      bg05(g,t);
+      sceneWrap(g,t,0,4.4,function(sc){sceneOpen(g,sc);});
+      sceneWrap(g,t,4.4,9.6,function(sc){sceneReport(g,sc);});
+      sceneWrap(g,t,9.6,15.2,function(sc){sceneMatrix(g,sc);});
+      sceneWrap(g,t,15.2,19.6,function(sc){sceneFindings(g,sc);});
+      sceneWrap(g,t,19.6,23.6,function(sc){sceneLedger(g,sc);});
+      sceneWrap(g,t,23.6,26,function(sc){sceneClose(g,sc);});
+      U.frame(g,t,'凌哥工作台 / 05 · SOCIETAL COMPUTING LAB','72h 轮值 · 12.15 — 12.17','UI 概念稿 · 合成抽样 · 示例账本');
+    }
+    return {
+      duration:DUR,fps:FPS,bitrate:12000000,phase:'05 逐帧渲染',images:{},draw:draw,
+      fileName:'凌哥工作台_05_社会计算实验室_1080p60.mp4',
+      description:'26 秒 1080p60 逐帧影片：社会计算实验室开场、No.0417 最新报告、9 间在架实验、两个可复算发现、示例账本与边界声明。',
+      chips:['1920 × 1080','60 fps','26 秒','No.0417','概念稿'],
+      note:'页面为 UI 概念稿：实验台为浏览器内合成抽样，账本为示例数据，「新玩法」演示流程不调用真实模型。影片中所有数字来自 05.html 当前展示内容；全部在浏览器内逐帧渲染，不调用模型、不产生额度消耗，不改 kernels.js、不自动运行新玩法。'
+    };
+  }
+  var opening=false;
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest&&e.target.closest('#btnMovie');
+    if(!btn) return;
+    e.preventDefault(); e.stopPropagation();
+    if(opening) return; opening=true;
+    try{ E.open(makeSpec()); }
+    catch(err){ alert('导出模块加载失败：'+(err&&err.message||err)); }
+    finally{ opening=false; }
+  });
 })();
 </script>
 </body>
