@@ -5,6 +5,7 @@
 """
 import base64
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -251,6 +252,7 @@ import uuid
 
 PLAY_TEXT_MODEL = os.environ.get("EDITORIAL_PLAY_TEXT_MODEL", TEXT_MODEL)
 PLAY_IMAGE_MODEL = os.environ.get("EDITORIAL_PLAY_IMAGE_MODEL", IMAGE_MODEL)
+PLAY_PASS_SHA256 = os.environ.get("EDITORIAL_PLAY_PASS_SHA256", "53b041daec408324d69ffa5390857ca5b46fbae2f73dee5d6756c8ebbc0cf816")
 PLAY_SOURCE = "Agent Plan · 个人版套餐"
 PLAY_BLOCK_WORDS = [
     "带货", "直播卖货", "挂车", "选品", "电商卖货",
@@ -636,7 +638,14 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Play-Pass")
+
+    def _play_authorized(self):
+        supplied = (self.headers.get("X-Play-Pass") or "").strip()
+        if not supplied:
+            return False
+        digest = hashlib.sha256(supplied.encode("utf-8")).hexdigest()
+        return hmac.compare_digest(digest, PLAY_PASS_SHA256)
 
     def _json(self, code, obj):
         raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -655,6 +664,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.split("?")[0] in ("/api/play/health", "/api/editorial-play/health"):
+            if not self._play_authorized():
+                self._json(401, {"ok": False, "error": "需要新玩法访问密码"})
+                return
             self._json(200, play_health())
             return
         if self.path.split("?")[0] in ("/api/health", "/health"):
@@ -672,6 +684,9 @@ class Handler(BaseHTTPRequestHandler):
         ip = self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
         if not rate_ok(ip):
             self._json(429, {"ok": False, "error": "请求过于频繁，请稍后再试。"})
+            return
+        if path.startswith("/api/play/") and not self._play_authorized():
+            self._json(401, {"ok": False, "error": "需要新玩法访问密码"})
             return
         try:
             n = int(self.headers.get("Content-Length", "0"))

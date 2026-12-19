@@ -24,7 +24,7 @@
 | POST | `/api/play/script` | 04 新玩法第 2 步：推荐标题、60/90 秒口播、分镜、封面文案、红队终审与质检 |
 | POST | `/api/play/cover` | 04 新玩法第 3/4 步：Seedream 真实出图 3:4（1152×1536）与 16:9（1536×864），返回 base64 图片与真实元数据 |
 
-> 04 新玩法共用本函数线上地址，只走 Agent Plan 套餐、不自动切按量现金；前后端双边拦截带货与校园事务题眼。更新后端时：`ve vefaas fn push --id gzcdoiyx --yes` 后 `ve vefaas fn release --id gzcdoiyx --yes`。
+> 04 新玩法共用本函数线上地址，只走 Agent Plan 套餐、不自动切按量现金；前后端双边拦截带货与校园事务题眼。前端点击入口先验证访问密码（会话级），所有 `/api/play/*` 请求需带 `X-Play-Pass` 请求头，后端比对 `EDITORIAL_PLAY_PASS_SHA256`（代码只存 SHA-256 哈希，不存明文；可用环境变量覆盖哈希）；未带或错误返回 401。更新后端时：`ve vefaas fn push --id gzcdoiyx --yes` 后 `ve vefaas fn release --id gzcdoiyx --yes`。
 
 本地启动：
 

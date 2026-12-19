@@ -1152,6 +1152,37 @@ body.pm-lock{overflow:hidden}
 .pm-done-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
 .pm-saved{font-size:11px;color:#7f8b97;margin-left:2px}
 .pm-saved.ok{color:#96d9c8}
+/* ===== 新玩法密码门 ===== */
+body.play-gated #playLog{display:none!important}
+.play-lock-tag{display:none;align-items:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:#f2b56b;border:1px solid rgba(242,181,107,.4);padding:2px 6px;margin-left:4px;font-weight:500;line-height:1.2}
+body.play-gated .play-lock-tag{display:inline-flex}
+.plock{position:fixed;inset:0;z-index:260;display:none}
+.plock.open{display:block}
+.plock-backdrop{position:absolute;inset:0;background:rgba(2,4,7,.88);backdrop-filter:blur(16px)}
+.plock-shell{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,calc(100vw - 24px));background:#080b10;border:1px solid rgba(242,181,107,.32);box-shadow:0 42px 120px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.plock-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(18,15,11,.72),rgba(8,11,16,.2))}
+.plock-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.plock-mark{width:28px;height:28px;display:grid;place-items:center;background:#f2b56b;color:#160e05;flex:none}
+.plock-brand small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:#8f7f68;line-height:1.3}
+.plock-brand b{display:block;font-size:13px;font-weight:850;color:#f6f2eb;line-height:1.35}
+.plock-body{padding:28px 24px 24px}
+.plock-ico{width:42px;height:42px;border:1px solid rgba(242,181,107,.42);display:grid;place-items:center;color:#f2b56b;margin-bottom:16px;background:rgba(242,181,107,.05)}
+.plock-body h3{margin:0 0 8px;font-size:23px;line-height:1.2;letter-spacing:-.03em;color:#f7f4ed;font-weight:900}
+.plock-body h3 em{font-style:normal;color:#f2b56b}
+.plock-lede{margin:0 0 18px;color:#8f9ba7;font-size:12.5px;line-height:1.75}
+.plock-label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#8b96a2;margin-bottom:8px}
+.plock-row{display:flex;gap:8px}
+.plock-row input{flex:1;min-width:0;height:46px;background:#0c1117;border:1px solid rgba(255,255,255,.16);color:#f4f1ea;padding:0 13px;font-size:15px;font-weight:600;outline:none;font-family:var(--sans);letter-spacing:.04em;transition:border-color .2s}
+.plock-row input:focus{border-color:#f2b56b}
+.plock-row input.bad{border-color:#e8817b;animation:plock-shake .32s}
+.plock-row .pl-cta{height:46px;padding:0 16px}
+@keyframes plock-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.plock-err{display:none;margin-top:11px;padding:9px 11px;border:1px solid rgba(237,169,156,.45);background:rgba(237,169,156,.07);color:#f0c0b5;font-size:11.5px;line-height:1.6}
+.plock-err.show{display:block}
+.plock-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;color:#66727e;font-size:10.5px;line-height:1.55}
+.plock-foot button{border:1px solid rgba(255,255,255,.14);background:transparent;color:#b8c2cb;font-size:11px;padding:6px 11px;cursor:pointer;font-family:var(--sans);white-space:nowrap}
+.plock-foot button:hover{border-color:#f2b56b;color:#f2b56b}
+@media(max-width:560px){.plock-row{flex-direction:column}.plock-row .pl-cta{justify-content:center}.plock-body{padding:22px 17px 19px}}
 @media(max-width:900px){
   .pm-setup-grid,.pm-run-grid,.pm-done-grid,.pm-done-head{grid-template-columns:1fr;gap:20px}
   .pm-body{padding:0 16px 18px}
@@ -1404,7 +1435,7 @@ function mount(payload){
 
     <section class="play-band" id="playBand" aria-label="编辑部新玩法">
       <div>
-        <span class="pl-kicker"><i></i>NEW PLAY · 编辑部新玩法 · 真实模型实跑</span>
+        <span class="pl-kicker"><i></i>NEW PLAY · 编辑部新玩法 · 真实模型实跑 <span class="play-lock-tag" id="playLockTag">密码保护</span></span>
         <h2>扔一个题眼，<em>真开一场选题会</em></h2>
         <p>不是演示数据。语言模型拆题、写成片包、红队质检，Seedream 现场出 <b>3:4 + 16:9</b> 两张封面底图；模型名、耗时、Tokens、图片来源逐项记账，跑完落进真跑记录，可直接收入制作台。</p>
       </div>
@@ -2771,6 +2802,9 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     : 'https://submvbje5gbsmunmfopf1.apigateway-cn-beijing.volceapi.com';
   var RUNS_KEY = 'ling04.playRuns.v1';
   var DESK_KEY = 'ling.editorial.playDesk.v1';
+  var PASS_HASH = '53b041daec408324d69ffa5390857ca5b46fbae2f73dee5d6756c8ebbc0cf816';
+  var PASS_KEY = 'ling04.playPass.v1';
+  var UNLOCK_KEY = 'ling04.playUnlocked.v1';
   var MAX_LOCAL_RUNS = 8;
   var STEPS = [
     {key:'brief', no:'01', title:'拆题定位', sub:'核心判断 · 切入角度 · 红队第一刀', kind:'text'},
@@ -2778,11 +2812,32 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     {key:'cover34', no:'03', title:'3:4 主封面', sub:'Seedream 真实出图 · 3:4 竖版', kind:'image'},
     {key:'cover169', no:'04', title:'16:9 横版封面', sub:'Seedream 真实出图 · 16:9 横版', kind:'image'}
   ];
-  var state = {running:false, cancelled:false, abort:null, timer:null, t0:0, run:null, caps:null, oralMode:'oral_60', staticRuns:null, cacheRuns:[]};
+  var state = {running:false, cancelled:false, abort:null, timer:null, t0:0, run:null, caps:null, oralMode:'oral_60', staticRuns:null, cacheRuns:[], unlocked:false, gatePending:null};
 
   function $(s, r){ return (r||document).querySelector(s); }
   function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function sha256Hex(str){
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    function rotr(x,n){ return (x>>>n)|(x<<(32-n)); }
+    var bytes=(typeof TextEncoder!=='undefined')?new TextEncoder().encode(str):(function(){var u=unescape(encodeURIComponent(str)),a=new Uint8Array(u.length);for(var i=0;i<u.length;i++)a[i]=u.charCodeAt(i);return a;})();
+    var len=bytes.length,total=(((len+9+63)>>6)<<6),buf=new Uint8Array(total);buf.set(bytes);buf[len]=0x80;
+    var dv=new DataView(buf.buffer),bits=len*8;dv.setUint32(total-4,bits>>>0);dv.setUint32(total-8,Math.floor(bits/4294967296));
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    for(var off=0;off<total;off+=64){
+      var w=new Array(64),i;
+      for(i=0;i<16;i++) w[i]=dv.getUint32(off+i*4);
+      for(i=16;i<64;i++){ var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3),s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10); w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0; }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(i=0;i<64;i++){ var S1=rotr(e,6)^rotr(e,11)^rotr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=rotr(a,2)^rotr(a,13)^rotr(a,22),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)>>>0; h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0; }
+      H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+    }
+    return H.map(function(x){ return ('00000000'+x.toString(16)).slice(-8); }).join('');
+  }
+  var memPass='', memUnlocked=false;
+  function loadPass(){ var p=''; try{ p=sessionStorage.getItem(PASS_KEY)||''; }catch(e){} return p||memPass; }
+  function isUnlocked(){ var ok=false; try{ ok=sessionStorage.getItem(UNLOCK_KEY)==='1'; }catch(e){} if(!ok) ok=memUnlocked; return ok && sha256Hex(loadPass())===PASS_HASH; }
+  state.unlocked=isUnlocked();
   function pad(n){ return n<10?'0'+n:String(n); }
   function fmtTime(d){ return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }
   function fmtDate(iso){ if(!iso) return ''; var d=new Date(iso); if(isNaN(d.getTime())) return String(iso).slice(0,16); return (d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
@@ -2898,6 +2953,71 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
   if(!document.getElementById('pm')) document.body.insertAdjacentHTML('beforeend', MODAL_HTML);
   var pm = document.getElementById('pm');
 
+  var LOCK_HTML = [
+'<div class="plock" id="plock" role="dialog" aria-modal="true" aria-labelledby="plockTitle" aria-hidden="true">',
+'  <div class="plock-backdrop" data-plock-close></div>',
+'  <div class="plock-shell">',
+'    <div class="plock-head">',
+'      <div class="plock-brand"><span class="plock-mark"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3h1a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2h1zm2 0h6V7a3 3 0 00-6 0v3z" fill="currentColor"/></svg></span><div><small>04 · EDITORIAL NEW PLAY · LOCKED</small><b id="plockTitle">新玩法访问验证</b></div></div>',
+'      <button class="pm-x" type="button" data-plock-close aria-label="关闭">✕</button>',
+'    </div>',
+'    <div class="plock-body">',
+'      <div class="plock-ico"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3h1a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2h1zm2 0h6V7a3 3 0 00-6 0v3z" fill="currentColor"/></svg></div>',
+'      <h3>输入访问密码，<em>再开选题会</em></h3>',
+'      <p class="plock-lede">04 编辑部「新玩法」已设置访问密码。验证通过后，本页面会话内可直接使用真实模型选题会与真跑记录。</p>',
+'      <label class="plock-label" for="plPassInput">访问密码</label>',
+'      <div class="plock-row"><input id="plPassInput" type="password" maxlength="64" placeholder="请输入访问密码" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pl-cta" id="plUnlockBtn" type="button">验证并开启 <span>→</span></button></div>',
+'      <div class="plock-err" id="plPassErr" role="alert"></div>',
+'      <div class="plock-foot"><span>仅本页面会话有效，关闭浏览器标签后需重新验证。</span><button type="button" data-plock-close>取消</button></div>',
+'    </div>',
+'  </div>',
+'</div>'
+  ].join('\n');
+  if(!document.getElementById('plock')) document.body.insertAdjacentHTML('beforeend', LOCK_HTML);
+  var plock = document.getElementById('plock');
+
+  function applyGateState(){
+    var locked=!state.unlocked;
+    document.body.classList.toggle('play-gated', locked);
+    var log=$('#playLog'); if(log) log.hidden=locked;
+    var cta=$('#playBand .pl-cta');
+    if(cta) cta.innerHTML=locked?'输入访问密码 <span>→</span> <small>验证后开启 · 2 次文本 · 2 张图</small>':'开一场选题会 <span>→</span> <small>2 次文本 · 2 张图</small>';
+    if(state.unlocked) renderLog();
+  }
+  function showGate(next){
+    if(state.unlocked){ if(next) next(); return; }
+    state.gatePending=next||null;
+    if(!plock) return;
+    var err=$('#plPassErr'); if(err){ err.classList.remove('show'); err.textContent=''; }
+    var inp=$('#plPassInput'); if(inp){ inp.value=''; inp.classList.remove('bad'); }
+    plock.classList.add('open'); plock.setAttribute('aria-hidden','false'); document.body.classList.add('pm-lock');
+    setTimeout(function(){ var i=$('#plPassInput'); if(i) i.focus(); }, 60);
+  }
+  function closeGate(){
+    state.gatePending=null;
+    if(plock){ plock.classList.remove('open'); plock.setAttribute('aria-hidden','true'); }
+    if(!pm.classList.contains('open')) document.body.classList.remove('pm-lock');
+  }
+  function tryUnlock(){
+    var inp=$('#plPassInput'); var val=inp?inp.value:'';
+    var err=$('#plPassErr');
+    if(sha256Hex(val)!==PASS_HASH){
+      if(inp){ inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad'); inp.focus(); try{ inp.select(); }catch(e){} }
+      if(err){ err.textContent='密码不正确，请重新输入。'; err.classList.add('show'); }
+      return;
+    }
+    state.unlocked=true;
+    memPass=val; memUnlocked=true;
+    try{ sessionStorage.setItem(UNLOCK_KEY,'1'); sessionStorage.setItem(PASS_KEY,val); }catch(e){}
+    if(err){ err.classList.remove('show'); err.textContent=''; }
+    if(inp){ inp.value=''; inp.classList.remove('bad'); }
+    if(plock){ plock.classList.remove('open'); plock.setAttribute('aria-hidden','true'); }
+    if(!pm.classList.contains('open')) document.body.classList.remove('pm-lock');
+    applyGateState();
+    var next=state.gatePending; state.gatePending=null;
+    if(next) next();
+  }
+
   function isOpen(){ return pm.classList.contains('open'); }
   function switchView(v){
     var map={setup:'#pmSetup', run:'#pmRun', done:'#pmDone'};
@@ -2920,7 +3040,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     var el=$('#pmHealth'); if(!el) return;
     el.className='pm-badge'; el.textContent='正在连接实时服务…';
     try{
-      var r=await fetch(API+'/api/play/health',{cache:'no-store'});
+      var r=await fetch(API+'/api/play/health',{cache:'no-store',headers:{'X-Play-Pass':loadPass()}});
       var j=await r.json();
       if(!r.ok || !j || !j.ok || !j.ark) throw new Error((j&&j.error)||('HTTP '+r.status));
       state.caps=j;
@@ -2974,7 +3094,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     var ctl=new AbortController(); state.abort=ctl;
     var r;
     try{
-      r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal,cache:'no-store'});
+      r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json','X-Play-Pass':loadPass()},body:JSON.stringify(body),signal:ctl.signal,cache:'no-store'});
     }catch(err){
       if(err && err.name==='AbortError') throw err;
       throw new Error('实时服务连接失败：'+(err && err.message || err));
@@ -3139,7 +3259,9 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     return arr;
   }
   async function renderLog(){
+    if(!state.unlocked){ var logSec=$('#playLog'); if(logSec) logSec.hidden=true; return; }
     var grid=$('#playLogGrid'); if(!grid) return;
+    var logSec2=$('#playLog'); if(logSec2) logSec2.hidden=false;
     var runs=await allRuns();
     var sum=$('#playLogSummary');
     if(sum) sum.innerHTML=runs.length ? ('共 <b>'+runs.length+'</b> 场真跑 · 真实调用日志已留痕 · 点击任意一条打开制作包') : '还没开跑 · 点上方「开一场选题会」';
@@ -3232,7 +3354,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     if(!run){ var local=loadLocalRuns().filter(function(r){ return r.id===id; })[0]; run=local; }
     if(run) showDone(run);
   }
-  window.__lingPlayOpenRun=function(id){ openRunById(id); };
+  window.__lingPlayOpenRun=function(id){ showGate(function(){ openRunById(id); }); };
 
   /* ---------- 复制 / 制作台 / 下载 ---------- */
   function copyText(text, msg){
@@ -3326,8 +3448,11 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
 
   /* ---------- 事件 ---------- */
   document.addEventListener('click', function(e){
+    var lockClose=e.target.closest && e.target.closest('[data-plock-close]');
+    if(lockClose){ e.preventDefault(); closeGate(); return; }
+    if(e.target.closest && e.target.closest('#plUnlockBtn')){ e.preventDefault(); tryUnlock(); return; }
     var openBtn=e.target.closest && e.target.closest('[data-play-open]');
-    if(openBtn){ e.preventDefault(); openModal(); return; }
+    if(openBtn){ e.preventDefault(); showGate(function(){ openModal(); }); return; }
     var closeBtn=e.target.closest && e.target.closest('[data-pm-close]');
     if(closeBtn){ e.preventDefault(); closeModal(); return; }
     var sample=e.target.closest && e.target.closest('[data-sample]');
@@ -3348,16 +3473,28 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     var dl=e.target.closest && e.target.closest('[data-dl-cover]');
     if(dl){ downloadCover(dl.getAttribute('data-dl-cover')); return; }
     var logCard=e.target.closest && e.target.closest('#playLogGrid [data-run-id]');
-    if(logCard){ openRunById(logCard.getAttribute('data-run-id')); return; }
+    if(logCard){ var rid=logCard.getAttribute('data-run-id'); showGate(function(){ openRunById(rid); }); return; }
   });
   document.addEventListener('keydown', function(e){
+    if(plock && plock.classList.contains('open')){
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); closeGate(); return; }
+      if(e.key==='Enter' && document.activeElement && document.activeElement.id==='plPassInput'){ e.preventDefault(); e.stopPropagation(); tryUnlock(); return; }
+    }
     if(e.key==='Escape' && pm.classList.contains('open')){ e.preventDefault(); e.stopPropagation(); closeModal(); }
     if(e.key==='Enter' && pm.classList.contains('open') && document.activeElement && document.activeElement.id==='pmTopic'){ e.preventDefault(); startFromSetup(); }
   }, true);
-  window.addEventListener('storage', function(e){ if(e.key===RUNS_KEY || e.key===DESK_KEY) renderLog(); });
-  window.LingPlay={ open:openModal, close:closeModal, run:runPlay, openRun:openRunById, getRuns:allRuns, getState:function(){ return state; } };
-  window.__lingPlayAfterMount=renderLog;
-  setTimeout(renderLog, 300);
+  window.addEventListener('storage', function(e){ if((e.key===RUNS_KEY || e.key===DESK_KEY) && state.unlocked) renderLog(); });
+  window.LingPlay={
+    open:function(){ showGate(openModal); },
+    close:closeModal,
+    run:function(t){ showGate(function(){ runPlay(t); }); },
+    openRun:function(id){ showGate(function(){ openRunById(id); }); },
+    getRuns:allRuns,
+    getState:function(){ return state; },
+    isUnlocked:function(){ return !!state.unlocked; }
+  };
+  window.__lingPlayAfterMount=applyGateState;
+  applyGateState();
 })();
 </script>
 </body>
