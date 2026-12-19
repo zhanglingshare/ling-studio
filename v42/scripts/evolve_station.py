@@ -344,43 +344,48 @@ def build_04():
     gen = None
     if topics:
         gen = (topics[0].get("pack") or {}).get("generated_at")
-    local_rule = all("本地规则" in str((t.get("pack") or {}).get("rule", "")) for t in topics) if topics else False
+    rules = [str((t.get("pack") or {}).get("rule", "")) for t in topics]
+    local_rule = all("本地规则" in r for r in rules) if topics else False
+    seedream_covers = sum(1 for t in topics if "seedream" in (
+        str((t.get("pack") or {}).get("rule", "")) + " " +
+        str(((t.get("pack") or {}).get("cover34") or {}).get("notes", "")) + " " +
+        str(((t.get("pack") or {}).get("cover169") or {}).get("notes", ""))
+    ).lower())
+    fresh = age is not None and age <= 2
     checks = [
-        {"key": "edition_fresh", "ok": age is not None and age <= 2, "label": "日刊新鲜度", "detail": f"最新日刊 {date}，距今 {age} 天"},
+        {"key": "edition_fresh", "ok": fresh, "label": "日刊新鲜度", "detail": f"最新日刊 {date}，距今 {age} 天"},
         {"key": "slate_3_6", "ok": 3 <= len(topics) <= 6, "label": "题量 3–6", "detail": f"topics={len(topics)}，reserve={len(reserve)}"},
-        {"key": "pack_six_complete", "ok": pack_ok, "label": "六件套完整", "detail": "5 题全部通过" if pack_ok else "；".join(pack_issues)},
-        {"key": "pack_ai_cover", "ok": not local_rule, "label": "封面模型参与", "detail": "封面为本地 PIL 规则，不是 Seedream 场景图+代码排字" if local_rule else "含模型生成底图"},
+        {"key": "pack_six_complete", "ok": pack_ok, "label": "六件套完整", "detail": f"{len(topics)} 题全部通过" if pack_ok else "；".join(pack_issues)},
+        {"key": "pack_ai_cover", "ok": seedream_covers > 0, "label": "封面模型参与", "detail": f"{seedream_covers}/{len(topics)} 题封面为 Seedream 场景底图 + 代码排字；其余本地 PIL 兜底" if seedream_covers else "封面为本地 PIL 规则，不是 Seedream 场景图+代码排字"},
     ]
     issues = []
-    if age is not None and age > 2:
-        issues.append(f"12-17 后无新日刊：最新 edition 仍为 {date}（{age} 天前）")
-    if local_rule:
-        issues.append("六件套 pack 是本地规则重组（0 模型调用），封面为本地 PIL；符合铁律但未用 Plan 内 Seedream")
-    cands = [
-        candidate("04-manual-edition", "数据层", "先补一期 12-20 候选刊，并让“没出刊”可见",
+    if not fresh:
+        issues.append(f"最新日刊为 {date}（{age} 天前），超出 2 天新鲜窗口")
+    if not seedream_covers:
+        issues.append("六件套封面全部为本地 PIL，Plan 内 Seedream 未参与场景底图")
+    cands = []
+    if not fresh:
+        cands.append(candidate("04-manual-edition", "数据层", "补一期当日候选刊，并让“没出刊”可见",
                   "手动触发一次出刊（不走定时）：红线题材过滤 → 五条线各 1 题 + top3 → 红队 → 六件套 → 评分≥85 才进候选区；若方舟未接上，显示降级而不是假装出刊。",
-                  f"日刊停在 {date}；12-20 只有六件套补丁，没有新一期。",
-                  [f"latest.date={date}", f"pack.generated_at={gen}"],
-                  94, "M"),
-        candidate("04-seedream-covers", "规则层", "六件套封面 2.0：Seedream 场景底图 + 代码排字",
-                  "每个选题 3:4 与 16:9 各 1 张：Plan 内 Seedream 出无字场景/隐喻底图，PIL 叠凌哥真人半身像与 ≤2 行钩子；保留顶部/底部安全区。先做 1 题 A/B，胜过 PIL 版再扩到 5 题；每期最多 2×题量 张图并报数。",
-                  "当前 10 张封面全为本地 PIL 底图，Plan 内 Seedream 未参与；与“Seedream 负责场景/封面、代码负责精确排版”的分工不一致。",
-                  ["pack.rule=本地规则重组", "quota.plan_details.images_within_plan>0", "topics=5"],
-                  88, "M"),
-        candidate("04-feedback-loop", "规则层", "真实渠道反馈回流选题评分",
+                  f"日刊停在 {date}（{age} 天前），没有当日新一期。",
+                  [f"latest.date={date}", f"pack.generated_at={gen}"], 94, "M"))
+    if seedream_covers == 0:
+        cands.append(candidate("04-seedream-covers", "规则层", "六件套封面 2.0：Seedream 场景底图 + 代码排字",
+                  "每个选题 3:4 与 16:9 各 1 张：Plan 内 Seedream 出无字场景/隐喻底图，PIL 叠凌哥真人半身像与 ≤2 行钩子；保留顶部/底部安全区。",
+                  "当前封面全为本地 PIL 底图，Plan 内 Seedream 未参与；与“Seedream 负责场景/封面、代码负责精确排版”的分工不一致。",
+                  ["pack.rule=本地规则重组", "quota.plan_details.images_within_plan>0"], 88, "M"))
+    cands.append(candidate("04-feedback-loop", "规则层", "真实渠道反馈回流选题评分",
                   "只接收凌哥导出的真实数据（播放/收藏/评论/转发）或明确授权的数据源；每题记录 3/7 天表现，下一期选题评分里给“同类机制”小幅加权；没有数据就留空，不造假。",
                   "目前选题只靠内部红队/评分，没有真实分发反馈。",
-                  ["editorial-daily 选题有 line/series 标签，可聚合", "暂无渠道表现数据文件"],
-                  80, "M"),
-    ]
+                  ["editorial-daily 选题有 line/series 标签，可聚合", "暂无渠道表现数据文件"], 80, "M"))
     return {
         "id": "04", "name": "创作编辑部", "route": "04-observe.html", "data_file": "data/editorial-daily/latest.json",
-        "status": "stale" if (age is not None and age > 2) else "ok", "status_label": "六件套就绪 · 日刊待补",
+        "status": "ok" if fresh and pack_ok else "stale", "status_label": "方舟出刊 · 六件套就绪" if fresh and pack_ok else "六件套就绪 · 日刊待补",
         "freshness": {"latest": date, "days": age, "pack_generated_at": gen, "updated_at": d.get("updated_at")},
-        "metrics": {"topics": len(topics), "reserve": len(reserve), "pack_scores": scores, "pack_rule_local": local_rule},
+        "metrics": {"topics": len(topics), "reserve": len(reserve), "pack_scores": scores, "pack_rule_local": local_rule, "seedream_covers": seedream_covers},
         "checks": checks,
         "issues": issues,
-        "next_action": "手动补 12-20 候选刊；封面先做 1 题 Seedream 混合版 A/B；不碰现有 UI/导出视频。",
+        "next_action": "日刊与六件套已就绪；保留现有 UI 与导出视频，下一步只接真实渠道反馈做闭环。" if fresh and pack_ok else "手动补当日候选刊并复核六件套；不碰现有 UI/导出视频。",
         "candidates": cands,
         "evidence_files": ["v42/data/editorial-daily/latest.json", "v42/scripts/pack_station.py", "v42/04-observe.html"],
     }
@@ -402,47 +407,55 @@ def build_05():
             wired = True
             break
     opp_age = days_ago(o_date)
+    rec_items = len((rec or {}).get("items") or []) if isinstance(rec, dict) else 0
+    synced = (n_age is not None and n_age <= 2) and (opp_age is not None and opp_age <= 2) and rec_items > 0
     checks = [
-        {"key": "needs_fresh", "ok": n_age is not None and n_age <= 3, "label": "需求场新鲜度", "detail": f"needs05.json date={n_date}，距今 {n_age} 天"},
+        {"key": "needs_fresh", "ok": n_age is not None and n_age <= 2, "label": "需求场新鲜度", "detail": f"needs05.json date={n_date}，距今 {n_age} 天"},
         {"key": "opportunity_fresh", "ok": opp_age is not None and opp_age <= 2, "label": "机会信号新鲜度", "detail": f"opportunity-daily {o_date}（{len(opp.get('items') or [])} 条），距今 {opp_age} 天"},
-        {"key": "recommendations_present", "ok": isinstance(rec, dict) and bool(rec.get("items")), "label": "AI 推荐快照", "detail": "opportunity-recommendations.json 存在" if rec else "opportunity-recommendations.json 缺失"},
+        {"key": "recommendations_present", "ok": rec_items > 0, "label": "AI 推荐快照", "detail": f"opportunity-recommendations.json {rec_items} 条" if rec_items else "opportunity-recommendations.json 缺失"},
         {"key": "function_code", "ok": fn_code, "label": "veFaaS 机会函数代码", "detail": "functions/opportunity05/index.py 存在" if fn_code else "未找到函数代码"},
         {"key": "function_wired", "ok": wired, "label": "前端已接机会函数", "detail": "前端有调用路径" if wired else "前端只读静态 JSON，没有调用 opportunity05 函数"},
     ]
     issues = []
-    if n_age is not None and n_age > 3:
-        issues.append(f"needs05.json 停在 {n_date}（{n_age} 天前），与 12-19 的机会信号不同步")
-    if not (isinstance(rec, dict) and rec.get("items")):
-        issues.append("opportunity-recommendations.json 缺失，05 页看不到 AI 排序推荐")
+    if not synced:
+        if n_age is None or n_age > 2:
+            issues.append(f"needs05.json 停在 {n_date}（{n_age} 天前），与机会信号不同步")
+        if rec_items == 0:
+            issues.append("opportunity-recommendations.json 缺失，05 页看不到 AI 排序推荐")
     if fn_code and not wired:
-        issues.append("opportunity05 函数代码存在但前端未调用：有函数、没接线")
-    cands = [
-        candidate("05-sync-lines", "数据层", "05 两条数据线同步刷一次",
+        issues.append("opportunity05 函数代码存在但前端未调用：有函数、没接线；为不破坏现有 UI，留待凌哥确认入口")
+    cands = []
+    if not synced:
+        cands.append(candidate("05-sync-lines", "数据层", "05 两条数据线同步刷一次",
                   "手动跑 needs05_build.py / judge.py 生成最新需求场，再用 Plan 模型生成 opportunity-recommendations.json；两条数据都带 generated_at 与来源。",
                   f"needs05={n_date}，opportunity={o_date}，相差 {abs((parse_date(o_date) - parse_date(n_date)).days) if parse_date(o_date) and parse_date(n_date) else '?'} 天。",
-                  [f"needs05.date={n_date}", f"opportunity.date={o_date}"],
-                  90, "M"),
+                  [f"needs05.date={n_date}", f"opportunity.date={o_date}"], 90, "M"))
+    cands += [
         candidate("05-evidence-card", "规则层", "机会卡强制四栏：来源 / 反证 / 付费证据 / 下一步验证",
                   "在机会卡数据契约里加这四个字段；缺任一项的卡只能进候选池，不能上主推。生成脚本按真实链接校验，不编造。",
-                  "当前 opportunity-daily 有 85 条信号，但主推缺少统一的反证与付费证据栏。",
-                  ["opportunity-daily.items=85", "functions/opportunity05/index.py 已有 recommend 结构"],
-                  86, "M"),
+                  "当前 opportunity-daily 有 85 条信号，推荐卡已有 counterpoint 与 evidence，但付费证据与下一步验证未做统一强制栏。",
+                  ["opportunity-daily.items=85", "functions/opportunity05/index.py 已有 recommend 结构"], 86, "M"),
         candidate("05-wire-function", "能力层", "把 opportunity05 接成“实时问一问”，静态快照仍由离线生成",
                   "前端增加一个按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数只走 Agent Plan，不自动切现金。",
                   "函数已写但没接线，属于沉没能力。",
-                  ["functions/opportunity05/index.py: POST + Bearer 口令", "前端未调用"],
-                  78, "M"),
+                  ["functions/opportunity05/index.py: POST + Bearer 口令", "前端未调用"], 78, "M"),
     ]
+    if not wired and synced:
+        status, label = "partial", "双源同步 · 推荐已生成 · 函数待接"
+    elif synced:
+        status, label = "ok", "双源同步 · 推荐已生成 · 函数已接"
+    else:
+        status, label = "partial", "双源不同步 · 函数未接线"
     return {
         "id": "05", "name": "产业决策推演", "route": "research/05.html", "data_file": "data/needs05.json + opportunity-daily.json",
-        "status": "partial", "status_label": "双源不同步 · 函数未接线",
+        "status": status, "status_label": label,
         "freshness": {"latest": o_date, "days": opp_age, "needs_date": n_date, "needs_days": n_age},
-        "metrics": {"needs": len(needs.get("needs") or []), "opportunities": len(opp.get("items") or []), "recommendations": len((rec or {}).get("items") or []) if isinstance(rec, dict) else 0, "function_code": fn_code, "function_wired": wired},
+        "metrics": {"needs": len(needs.get("needs") or []), "opportunities": len(opp.get("items") or []), "recommendations": rec_items, "function_code": fn_code, "function_wired": wired},
         "checks": checks,
         "issues": issues,
-        "next_action": "先把两条数据线对齐并补 recommendations；函数可后接。",
+        "next_action": "两条数据线已对齐、推荐快照已生成；剩下只差在既有 05 页安全接上机会函数入口（不破坏现有 UI，需先过概念确认）。" if synced else "先把两条数据线对齐并补 recommendations；函数可后接。",
         "candidates": cands,
-        "evidence_files": ["v42/data/needs05.json", "v42/opportunity-daily.json", "functions/opportunity05/index.py", "v42/research/05.html"],
+        "evidence_files": ["v42/data/needs05.json", "v42/opportunity-daily.json", "v42/opportunity-recommendations.json", "functions/opportunity05/index.py", "v42/research/05.html"],
     }
 
 

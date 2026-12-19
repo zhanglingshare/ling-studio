@@ -7,7 +7,7 @@
   "status_label": "函数在线 · 缺沉淀",
   "freshness": {
     "latest": "实时",
-    "checked_at": "2026-12-20T04:09:39+08:00",
+    "checked_at": "2026-12-20T04:53:17+08:00",
     "api": "https://submvbje5gbsmunmfopf1.apigateway-cn-beijing.volceapi.com"
   },
   "metrics": {
@@ -19,7 +19,7 @@
       "vision_model": "doubao-seed-2-1-pro-260628",
       "image_model": "doubao-seedream-5.0-flash",
       "base": "https://ark.cn-beijing.volces.com/api/plan/v3",
-      "time": "2026-12-20 04:09:39"
+      "time": "2026-12-20 04:53:17"
     },
     "http": 200,
     "play_http": 401,

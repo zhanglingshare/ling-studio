@@ -4,26 +4,26 @@
   "route": "research/05.html",
   "data_file": "data/needs05.json + opportunity-daily.json",
   "status": "partial",
-  "status_label": "双源不同步 · 函数未接线",
+  "status_label": "双源同步 · 推荐已生成 · 函数待接",
   "freshness": {
     "latest": "2026-12-19",
     "days": 1,
-    "needs_date": "2026-12-13",
-    "needs_days": 7
+    "needs_date": "2026-12-20",
+    "needs_days": 0
   },
   "metrics": {
     "needs": 14,
     "opportunities": 85,
-    "recommendations": 0,
+    "recommendations": 8,
     "function_code": true,
     "function_wired": false
   },
   "checks": [
     {
       "key": "needs_fresh",
-      "ok": false,
+      "ok": true,
       "label": "需求场新鲜度",
-      "detail": "needs05.json date=2026-12-13，距今 7 天"
+      "detail": "needs05.json date=2026-12-20，距今 0 天"
     },
     {
       "key": "opportunity_fresh",
@@ -33,9 +33,9 @@
     },
     {
       "key": "recommendations_present",
-      "ok": false,
+      "ok": true,
       "label": "AI 推荐快照",
-      "detail": "opportunity-recommendations.json 缺失"
+      "detail": "opportunity-recommendations.json 8 条"
     },
     {
       "key": "function_code",
@@ -51,33 +51,16 @@
     }
   ],
   "issues": [
-    "needs05.json 停在 2026-12-13（7 天前），与 12-19 的机会信号不同步",
-    "opportunity-recommendations.json 缺失，05 页看不到 AI 排序推荐",
-    "opportunity05 函数代码存在但前端未调用：有函数、没接线"
+    "opportunity05 函数代码存在但前端未调用：有函数、没接线；为不破坏现有 UI，留待凌哥确认入口"
   ],
-  "next_action": "先把两条数据线对齐并补 recommendations；函数可后接。",
+  "next_action": "两条数据线已对齐、推荐快照已生成；剩下只差在既有 05 页安全接上机会函数入口（不破坏现有 UI，需先过概念确认）。",
   "candidates": [
-    {
-      "id": "05-sync-lines",
-      "layer": "数据层",
-      "title": "05 两条数据线同步刷一次",
-      "action": "手动跑 needs05_build.py / judge.py 生成最新需求场，再用 Plan 模型生成 opportunity-recommendations.json；两条数据都带 generated_at 与来源。",
-      "why": "needs05=2026-12-13，opportunity=2026-12-19，相差 6 天。",
-      "evidence": [
-        "needs05.date=2026-12-13",
-        "opportunity.date=2026-12-19"
-      ],
-      "score": 90,
-      "effort": "M",
-      "gate": "凌哥确认后执行",
-      "status": "candidate"
-    },
     {
       "id": "05-evidence-card",
       "layer": "规则层",
       "title": "机会卡强制四栏：来源 / 反证 / 付费证据 / 下一步验证",
       "action": "在机会卡数据契约里加这四个字段；缺任一项的卡只能进候选池，不能上主推。生成脚本按真实链接校验，不编造。",
-      "why": "当前 opportunity-daily 有 85 条信号，但主推缺少统一的反证与付费证据栏。",
+      "why": "当前 opportunity-daily 有 85 条信号，推荐卡已有 counterpoint 与 evidence，但付费证据与下一步验证未做统一强制栏。",
       "evidence": [
         "opportunity-daily.items=85",
         "functions/opportunity05/index.py 已有 recommend 结构"
@@ -106,6 +89,7 @@
   "evidence_files": [
     "v42/data/needs05.json",
     "v42/opportunity-daily.json",
+    "v42/opportunity-recommendations.json",
     "functions/opportunity05/index.py",
     "v42/research/05.html"
   ],

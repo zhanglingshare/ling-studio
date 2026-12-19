@@ -3,32 +3,33 @@
   "name": "创作编辑部",
   "route": "04-observe.html",
   "data_file": "data/editorial-daily/latest.json",
-  "status": "stale",
-  "status_label": "六件套就绪 · 日刊待补",
+  "status": "ok",
+  "status_label": "方舟出刊 · 六件套就绪",
   "freshness": {
-    "latest": "2026-12-16",
-    "days": 4,
-    "pack_generated_at": "2026-12-20T03:20:00+08:00",
-    "updated_at": "2026-12-16T19:34:35+08:00"
+    "latest": "2026-12-20",
+    "days": 0,
+    "pack_generated_at": "2026-12-20T04:52:48+08:00",
+    "updated_at": null
   },
   "metrics": {
     "topics": 5,
     "reserve": 4,
     "pack_scores": [
       85,
+      87,
+      87,
       85,
-      85,
-      85,
-      85
+      87
     ],
-    "pack_rule_local": true
+    "pack_rule_local": true,
+    "seedream_covers": 3
   },
   "checks": [
     {
       "key": "edition_fresh",
-      "ok": false,
+      "ok": true,
       "label": "日刊新鲜度",
-      "detail": "最新日刊 2026-12-16，距今 4 天"
+      "detail": "最新日刊 2026-12-20，距今 0 天"
     },
     {
       "key": "slate_3_6",
@@ -44,48 +45,14 @@
     },
     {
       "key": "pack_ai_cover",
-      "ok": false,
+      "ok": true,
       "label": "封面模型参与",
-      "detail": "封面为本地 PIL 规则，不是 Seedream 场景图+代码排字"
+      "detail": "3/5 题封面为 Seedream 场景底图 + 代码排字；其余本地 PIL 兜底"
     }
   ],
-  "issues": [
-    "12-17 后无新日刊：最新 edition 仍为 2026-12-16（4 天前）",
-    "六件套 pack 是本地规则重组（0 模型调用），封面为本地 PIL；符合铁律但未用 Plan 内 Seedream"
-  ],
-  "next_action": "手动补 12-20 候选刊；封面先做 1 题 Seedream 混合版 A/B；不碰现有 UI/导出视频。",
+  "issues": [],
+  "next_action": "日刊与六件套已就绪；保留现有 UI 与导出视频，下一步只接真实渠道反馈做闭环。",
   "candidates": [
-    {
-      "id": "04-manual-edition",
-      "layer": "数据层",
-      "title": "先补一期 12-20 候选刊，并让“没出刊”可见",
-      "action": "手动触发一次出刊（不走定时）：红线题材过滤 → 五条线各 1 题 + top3 → 红队 → 六件套 → 评分≥85 才进候选区；若方舟未接上，显示降级而不是假装出刊。",
-      "why": "日刊停在 2026-12-16；12-20 只有六件套补丁，没有新一期。",
-      "evidence": [
-        "latest.date=2026-12-16",
-        "pack.generated_at=2026-12-20T03:20:00+08:00"
-      ],
-      "score": 94,
-      "effort": "M",
-      "gate": "凌哥确认后执行",
-      "status": "candidate"
-    },
-    {
-      "id": "04-seedream-covers",
-      "layer": "规则层",
-      "title": "六件套封面 2.0：Seedream 场景底图 + 代码排字",
-      "action": "每个选题 3:4 与 16:9 各 1 张：Plan 内 Seedream 出无字场景/隐喻底图，PIL 叠凌哥真人半身像与 ≤2 行钩子；保留顶部/底部安全区。先做 1 题 A/B，胜过 PIL 版再扩到 5 题；每期最多 2×题量 张图并报数。",
-      "why": "当前 10 张封面全为本地 PIL 底图，Plan 内 Seedream 未参与；与“Seedream 负责场景/封面、代码负责精确排版”的分工不一致。",
-      "evidence": [
-        "pack.rule=本地规则重组",
-        "quota.plan_details.images_within_plan>0",
-        "topics=5"
-      ],
-      "score": 88,
-      "effort": "M",
-      "gate": "凌哥确认后执行",
-      "status": "candidate"
-    },
     {
       "id": "04-feedback-loop",
       "layer": "规则层",
@@ -107,5 +74,5 @@
     "v42/scripts/pack_station.py",
     "v42/04-observe.html"
   ],
-  "status_rank": 2
+  "status_rank": 5
 }

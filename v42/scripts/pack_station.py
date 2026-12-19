@@ -7,7 +7,8 @@
 原则：文字全部重组自现有模型产出（titles/hashtags/descriptions/mechanism_steps/pinned_comment），
 封面用凌哥真人半身像 + 本地 PIL 排版。0 新模型调用、0 图片模型、0 费用。
 """
-import os, re, json, sys
+import os
+import datetime, re, json, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
@@ -385,22 +386,38 @@ def main():
         lines = cover_lines(t)
         sub = os.path.join(pack_root, str(tid))
         os.makedirs(sub, exist_ok=True)
-        c34 = make_cover_34(os.path.join(sub, 'cover-3x4.jpg'), lines, lc)
-        c169 = make_cover_169(os.path.join(sub, 'cover-16x9.jpg'), lines, lc)
-        rel = 'data/editorial-daily/%s/packs/%s/' % (date_dir, tid)
+        # 优先复用当日编辑部由 Seedream 场景底图 + PIL 排字生成的精选封面；缺失时才本地 PIL 兜底
+        ed_dir = os.path.join(DATA_DIR, date_dir, 'covers', str(tid))
+        ed34 = os.path.join(ed_dir, 'cover-a-3x4.jpg')
+        ed169 = os.path.join(ed_dir, 'cover-a-16x9.jpg')
+        ed_src = 'seedream' in str((t.get('authors') or {}).get('cover_image') or '').lower()
+        if ed_src and os.path.exists(ed34) and os.path.exists(ed169):
+            rel_cover = 'data/editorial-daily/%s/covers/%s/' % (date_dir, tid)
+            cover34 = {'copy': lines, 'img': rel_cover + 'cover-a-3x4.jpg',
+                       'notes': 'Seedream 5.0 Flash 无字场景底图 + Pillow 代码排字（真人半身像、两行钩子、安全区）'}
+            cover169 = {'copy': lines, 'img': rel_cover + 'cover-a-16x9.jpg',
+                        'notes': 'Seedream 5.0 Flash 无字场景底图 + Pillow 代码排字（左文右人、品牌标与角标位）'}
+            rule = '凌哥内容分发铁律 v1.0 · 本地规则重组现有模型产出；精选封面为 Seedream 5.0 Flash 场景底图 + 代码排字'
+        else:
+            make_cover_34(os.path.join(sub, 'cover-3x4.jpg'), lines, lc)
+            make_cover_169(os.path.join(sub, 'cover-16x9.jpg'), lines, lc)
+            rel = 'data/editorial-daily/%s/packs/%s/' % (date_dir, tid)
+            cover34 = {'copy': lines, 'img': rel + 'cover-3x4.jpg',
+                       'notes': '凌哥真人半身像居中偏下、两行大字钩子、红色下划线；顶部≥8% 底部≥12% 安全区，无叠加信息'}
+            cover169 = {'copy': lines, 'img': rel + 'cover-16x9.jpg',
+                        'notes': '左文右人；左侧两行大字+品牌标，右侧真人半身像占 50%+，右下角留时长角标位'}
+            rule = '凌哥内容分发铁律 v1.0 · 本地规则重组现有模型产出，0 新模型调用'
         desc150, n = build_desc150(t)
         pack = {
-            'rule': '凌哥内容分发铁律 v1.0 · 本地规则重组现有模型产出，0 新模型调用',
-            'generated_at': '2026-12-20T03:20:00+08:00',
+            'rule': rule,
+            'generated_at': datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec='seconds'),
             'score': score_pack(t),
             'titles': pick_titles(t),
             'tags5': pick_tags5(t),
             'desc150': {'han': n, 'text': desc150},
             'comment': build_comment(t),
-            'cover34': {'copy': lines, 'img': rel + 'cover-3x4.jpg',
-                        'notes': '凌哥真人半身像居中偏下、两行大字钩子、红色下划线；顶部≥8% 底部≥12% 安全区，无叠加信息'},
-            'cover169': {'copy': lines, 'img': rel + 'cover-16x9.jpg',
-                         'notes': '左文右人；左侧两行大字+品牌标，右侧真人半身像占 50%+，右下角留时长角标位'},
+            'cover34': cover34,
+            'cover169': cover169,
         }
         t['pack'] = pack
         made += 1

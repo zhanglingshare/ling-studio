@@ -1,16 +1,15 @@
 {
- "date": "2026-12-13",
- "generated_at": "2026-12-13T01:04+08:00",
- "build": "v3 · 判定层校准（来源分层 / 支付未知 / 撤销无据推翻）",
+ "date": "2026-12-20",
+ "generated_at": "2026-12-20T04:24+08:00",
+ "build": "v2 · 今日重采 + 人工归因复核（实心需求逐条核原话）",
  "window": "近 10 天",
  "corpus": {
   "raw": 165,
   "unique": 165,
-  "review": 120,
-  "comment": 31,
+  "review": 115,
+  "comment": 36,
   "question": 4,
-  "issue": 10,
-  "note": "review 指应用商店产品评论；120 条是否全部来自 App Store 未逐条核验"
+  "issue": 10
  },
  "kpi": {
   "new_needs": 12,

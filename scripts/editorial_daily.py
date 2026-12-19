@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
+import traceback
 import json
 import os
 import pathlib
@@ -48,7 +50,7 @@ DISCOVERY = [
     ("mini", "doubao-seed-2.0-mini", "偏成长、认知与反常识"),
 ]
 TEXT_CHAINS = {
-    "chief": ["doubao-seed-2.0-mini", "glm-5.4", "deepseek-v4.1-flash"],
+    "chief": ["doubao-seed-2.0-mini", "deepseek-v4.1-flash", "glm-5.4"],
     "redteam": ["glm-5.4", "deepseek-v4.1-flash", "doubao-seed-2.0-mini"],
     "revise": ["doubao-seed-2.0-mini", "glm-5.4", "deepseek-v4.1-flash"],
     "copy": ["deepseek-v4.1-flash", "doubao-seed-2.0-mini", "glm-5.4"],
@@ -349,6 +351,7 @@ class Editor:
                                 break
                     except subprocess.TimeoutExpired:
                         self.fail_log(stage, model, "arkcli timeout")
+                        break
                     except Exception as e:
                         self.fail_log(stage, model, f"{type(e).__name__}: {e}")
                     time.sleep(2 + attempt * 3)
@@ -393,18 +396,40 @@ class Editor:
         raise EditorError(f"{stage}: 所有文本模型调用失败；详见 audit.failed_or_replaced_attempts")
 
     def validated_json(self, stage: str, role: str, prompt: str, models: list, validator,
-                       max_tokens: int = 4500, attempts: int = 2):
+                       max_tokens: int = 4500, attempts: int = 3):
+        # 成功结果落盘缓存：同一日期重跑时中断续跑，不重复消耗模型额度
+        cache_dir = OUT / self.date / ".cache"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        ckey = hashlib.sha1((stage + "|" + prompt + "|" + ",".join(models) + f"|{max_tokens}").encode("utf-8")).hexdigest()[:16]
+        cpath = cache_dir / f"{stage}-{ckey}.json"
+        if cpath.exists():
+            try:
+                cached = json.loads(cpath.read_text(encoding="utf-8"))
+                rec = dict(cached.get("rec") or {})
+                rec["cached"] = True
+                self.audit["total_text_tokens"] += int(rec.get("tokens") or (rec.get("usage") or {}).get("total_tokens") or 0)
+                self.audit["call_log"].append(rec)
+                self.models_used[stage] = rec.get("model") or self.models_used.get(stage) or (models[0] if models else "")
+                return cached["val"], rec
+            except Exception:
+                pass
         last = None
         for attempt in range(attempts):
-            p = prompt if attempt == 0 else prompt + f"\n\n【上次输出未通过校验】{last}。请严格按 JSON 结构重写，只输出合法 JSON。"
-            content, rec = self.text_call(stage, role, p, models, max_tokens=max_tokens)
+            # 同一模型连续产出坏 JSON 时，下一轮自动换链上的下一个模型（保持原有优先级）
+            chain = models[attempt % len(models):] + models[:attempt % len(models)] if models else models
+            p = prompt if attempt == 0 else prompt + f"\n\n【上次输出未通过校验】{last}。请严格按 JSON 结构重写，只输出合法 JSON，确保引号转义与逗号完整。"
+            content, rec = self.text_call(stage, role, p, chain, max_tokens=max_tokens)
             try:
                 obj = clean_json(content)
                 val = validator(obj)
+                try:
+                    cpath.write_text(json.dumps({"val": val, "rec": rec}, ensure_ascii=False), encoding="utf-8")
+                except Exception:
+                    pass
                 return val, rec
             except Exception as e:
                 last = str(e)[:220]
-                self.fail_log(stage, rec.get("model", models[0]), f"schema invalid: {last}")
+                self.fail_log(stage, rec.get("model", chain[0]), f"schema invalid: {last}")
         raise EditorError(f"{stage}: 连续 {attempts} 次输出未通过校验：{last}")
 
     # ---------------- 1. 三路独立找题 ----------------
@@ -1146,7 +1171,7 @@ __PAYLOAD__""".replace("__PAYLOAD__", payload)
             elif isinstance(v, dict):
                 for kk, vv in list(v.items()):
                     if isinstance(vv, str):
-                        v[k][kk] = fix_str(vv)
+                        v[kk] = fix_str(vv)
         return count
 
     # ---------------- 10. Seedream 底图 + Pillow 排版 ----------------
@@ -1353,9 +1378,11 @@ def validate_final_edition(data):
     """页面/审计双重校验：发布前拒绝坏数据。"""
     if not isinstance(data, dict):
         raise ValueError("edition not dict")
-    topics = data.get("topics") or []
+    published = data.get("topics") or []
+    reserve = data.get("reserve") or []
+    topics = published + reserve
     if len(topics) != 9:
-        raise ValueError(f"need 9 topics, got {len(topics)}")
+        raise ValueError(f"need 9 topics (published+reserve), got {len(topics)}")
     lc = {line: sum(1 for t in topics if t.get("line") == line) for line in LINE_ORDER}
     if lc != LINE_QUOTA:
         raise ValueError(f"line quota: {lc}")
@@ -1789,6 +1816,7 @@ def main():
         sys.exit(1)
     except Exception as e:
         print(f"[editorial] FATAL: {type(e).__name__}: {e}", file=sys.stderr)
+        traceback.print_exc()
         sys.exit(1)
 
 

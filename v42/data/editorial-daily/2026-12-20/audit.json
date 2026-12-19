@@ -1,0 +1,1217 @@
+{
+  "date": "2026-12-20",
+  "mode": "arkcli-plan",
+  "started_at": "2026-12-20T04:51:28+08:00",
+  "call_log": [
+    {
+      "stage": "discovery",
+      "role": "思想研究员 + 选题策划师",
+      "model": "glm-5-4-261123",
+      "requested_model": "glm-5.4",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1905,
+        "completion_tokens": 1559,
+        "total_tokens": 3464,
+        "cached_tokens": 1856
+      },
+      "tokens": 3464,
+      "elapsed_s": 59.88,
+      "prompt_chars": 2806,
+      "output_chars": 3490,
+      "cached": true
+    },
+    {
+      "stage": "discovery",
+      "role": "思想研究员 + 选题策划师",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1885,
+        "completion_tokens": 1637,
+        "total_tokens": 3522,
+        "cached_tokens": 1792
+      },
+      "tokens": 3522,
+      "elapsed_s": 13.13,
+      "prompt_chars": 2806,
+      "output_chars": 3483,
+      "cached": true
+    },
+    {
+      "stage": "discovery",
+      "role": "思想研究员 + 选题策划师",
+      "model": "doubao-seed-2-0-mini-260428",
+      "requested_model": "doubao-seed-2.0-mini",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 2145,
+        "completion_tokens": 1639,
+        "total_tokens": 3784
+      },
+      "tokens": 3784,
+      "elapsed_s": 17.6,
+      "prompt_chars": 2805,
+      "output_chars": 3329,
+      "cached": true
+    },
+    {
+      "stage": "chief",
+      "role": "内容总编",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 3112,
+        "completion_tokens": 2570,
+        "total_tokens": 5682
+      },
+      "tokens": 5682,
+      "elapsed_s": 18.06,
+      "prompt_chars": 5945,
+      "output_chars": 5081,
+      "cached": true
+    },
+    {
+      "stage": "redteam",
+      "role": "红队专家",
+      "model": "glm-5-4-261123",
+      "requested_model": "glm-5.4",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 2105,
+        "completion_tokens": 1360,
+        "total_tokens": 3465
+      },
+      "tokens": 3465,
+      "elapsed_s": 26.27,
+      "prompt_chars": 3961,
+      "output_chars": 2674,
+      "cached": true
+    },
+    {
+      "stage": "revise",
+      "role": "内容总编",
+      "model": "doubao-seed-2-0-mini-260428",
+      "requested_model": "doubao-seed-2.0-mini",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 7075,
+        "completion_tokens": 2743,
+        "total_tokens": 9818
+      },
+      "tokens": 9818,
+      "elapsed_s": 24.78,
+      "prompt_chars": 13310,
+      "output_chars": 6278,
+      "cached": true
+    },
+    {
+      "stage": "copy",
+      "role": "话术/标题/SEO专家",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1239,
+        "completion_tokens": 1973,
+        "total_tokens": 3212
+      },
+      "tokens": 3212,
+      "elapsed_s": 14.13,
+      "prompt_chars": 2124,
+      "output_chars": 3734,
+      "cached": true
+    },
+    {
+      "stage": "copy",
+      "role": "话术/标题/SEO专家",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1229,
+        "completion_tokens": 2008,
+        "total_tokens": 3237
+      },
+      "tokens": 3237,
+      "elapsed_s": 14.88,
+      "prompt_chars": 2116,
+      "output_chars": 3746,
+      "cached": true
+    },
+    {
+      "stage": "copy",
+      "role": "话术/标题/SEO专家",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1229,
+        "completion_tokens": 1898,
+        "total_tokens": 3127
+      },
+      "tokens": 3127,
+      "elapsed_s": 14.01,
+      "prompt_chars": 2104,
+      "output_chars": 3691,
+      "cached": true
+    },
+    {
+      "stage": "copy",
+      "role": "话术/标题/SEO专家",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1203,
+        "completion_tokens": 1964,
+        "total_tokens": 3167
+      },
+      "tokens": 3167,
+      "elapsed_s": 16.32,
+      "prompt_chars": 2099,
+      "output_chars": 3831,
+      "cached": true
+    },
+    {
+      "stage": "copy",
+      "role": "话术/标题/SEO专家",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1192,
+        "completion_tokens": 2092,
+        "total_tokens": 3284
+      },
+      "tokens": 3284,
+      "elapsed_s": 15.96,
+      "prompt_chars": 2082,
+      "output_chars": 4101,
+      "cached": true
+    },
+    {
+      "stage": "copy",
+      "role": "话术/标题/SEO专家",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1212,
+        "completion_tokens": 1895,
+        "total_tokens": 3107
+      },
+      "tokens": 3107,
+      "elapsed_s": 12.72,
+      "prompt_chars": 2094,
+      "output_chars": 3603,
+      "cached": true
+    },
+    {
+      "stage": "copy",
+      "role": "话术/标题/SEO专家",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1201,
+        "completion_tokens": 1843,
+        "total_tokens": 3044
+      },
+      "tokens": 3044,
+      "elapsed_s": 12.41,
+      "prompt_chars": 2091,
+      "output_chars": 3433,
+      "cached": true
+    },
+    {
+      "stage": "copy",
+      "role": "话术/标题/SEO专家",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1207,
+        "completion_tokens": 1864,
+        "total_tokens": 3071
+      },
+      "tokens": 3071,
+      "elapsed_s": 14.85,
+      "prompt_chars": 2078,
+      "output_chars": 3501,
+      "cached": true
+    },
+    {
+      "stage": "copy",
+      "role": "话术/标题/SEO专家",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1205,
+        "completion_tokens": 2009,
+        "total_tokens": 3214
+      },
+      "tokens": 3214,
+      "elapsed_s": 13.57,
+      "prompt_chars": 2084,
+      "output_chars": 3849,
+      "cached": true
+    },
+    {
+      "stage": "oral",
+      "role": "配音导演",
+      "model": "doubao-seed-2-0-mini-260428",
+      "requested_model": "doubao-seed-2.0-mini",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 2827,
+        "completion_tokens": 1721,
+        "total_tokens": 4548
+      },
+      "tokens": 4548,
+      "elapsed_s": 12.44,
+      "prompt_chars": 4194,
+      "output_chars": 2542,
+      "cached": true
+    },
+    {
+      "stage": "oral",
+      "role": "配音导演",
+      "model": "doubao-seed-2-0-mini-260428",
+      "requested_model": "doubao-seed-2.0-mini",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 2830,
+        "completion_tokens": 1777,
+        "total_tokens": 4607
+      },
+      "tokens": 4607,
+      "elapsed_s": 13.83,
+      "prompt_chars": 4170,
+      "output_chars": 2622,
+      "cached": true
+    },
+    {
+      "stage": "oral",
+      "role": "配音导演",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 2545,
+        "completion_tokens": 1739,
+        "total_tokens": 4284
+      },
+      "tokens": 4284,
+      "elapsed_s": 10.24,
+      "prompt_chars": 3886,
+      "output_chars": 2573,
+      "cached": true
+    },
+    {
+      "stage": "visual",
+      "role": "视觉/配音导演",
+      "model": "glm-5-4-261123",
+      "requested_model": "glm-5.4",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1193,
+        "completion_tokens": 1153,
+        "total_tokens": 2346
+      },
+      "tokens": 2346,
+      "elapsed_s": 21.76,
+      "prompt_chars": 2090,
+      "output_chars": 2145,
+      "cached": true
+    },
+    {
+      "stage": "visual",
+      "role": "视觉/配音导演",
+      "model": "glm-5-4-261123",
+      "requested_model": "glm-5.4",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1134,
+        "completion_tokens": 1236,
+        "total_tokens": 2370
+      },
+      "tokens": 2370,
+      "elapsed_s": 20.46,
+      "prompt_chars": 2055,
+      "output_chars": 2260,
+      "cached": true
+    },
+    {
+      "stage": "visual",
+      "role": "视觉/配音导演",
+      "model": "glm-5-4-261123",
+      "requested_model": "glm-5.4",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 1195,
+        "completion_tokens": 1310,
+        "total_tokens": 2505
+      },
+      "tokens": 2505,
+      "elapsed_s": 22.74,
+      "prompt_chars": 2075,
+      "output_chars": 2348,
+      "cached": true
+    },
+    {
+      "stage": "qc",
+      "role": "质量审查员",
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "source": "agent-plan",
+      "usage": {
+        "prompt_tokens": 2650,
+        "completion_tokens": 528,
+        "total_tokens": 3178
+      },
+      "tokens": 3178,
+      "elapsed_s": 6.05,
+      "prompt_chars": 4512,
+      "output_chars": 1067,
+      "cached": true
+    }
+  ],
+  "image_log": [
+    {
+      "index": 1,
+      "model": "doubao-seedream-5.0-flash",
+      "source": "agent-plan",
+      "prompt_chars": 179,
+      "elapsed_s": 19.9,
+      "output_url": "https://ark-acg-cn-beijing.tos-cn-beijing.volces.com/[redacted-signed-url]"
+    },
+    {
+      "index": 3,
+      "model": "doubao-seedream-5.0-flash",
+      "source": "agent-plan",
+      "prompt_chars": 180,
+      "elapsed_s": 17.1,
+      "output_url": "https://ark-acg-cn-beijing.tos-cn-beijing.volces.com/[redacted-signed-url]"
+    },
+    {
+      "index": 5,
+      "model": "doubao-seedream-5.0-flash",
+      "source": "agent-plan",
+      "prompt_chars": 169,
+      "elapsed_s": 13.9,
+      "output_url": "https://ark-acg-cn-beijing.tos-cn-beijing.volces.com/[redacted-signed-url]"
+    }
+  ],
+  "failed_or_replaced_attempts": [],
+  "total_text_tokens": 82036,
+  "source_scan": {
+    "platform": "抖音",
+    "works_scanned": 32,
+    "purpose": "避重、标出可深化或可推翻的旧观点",
+    "works_file": "source/existing-works.txt",
+    "works_fetch": {
+      "live": false,
+      "source": "snapshot",
+      "fetched": 34,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    }
+  },
+  "candidates36": [
+    {
+      "line": "人生",
+      "title": "你的人生不是选错路，是路太少了吗",
+      "mind_break": "很多纠结不是判断力问题，是选项存量问题；先扩路再选路，往往比反复比较更重要。",
+      "mechanism": "当可选项少于三个，人会反复比较同质选项，越比越焦虑。决策质量的上限由选项数量和质量决定，而不是由分析深度决定。",
+      "ordinary_hook": "换工作时只在两家公司里纠结，却从没想过第三条路可能根本不在招聘网站上。",
+      "relation": "深化《一个决定，为什么越想越乱》",
+      "_model": "glm-5.4",
+      "_id": "glm-1"
+    },
+    {
+      "line": "人生",
+      "title": "为什么稳定的工作反而加大了人生风险",
+      "mind_break": "收入来源越单一，系统越脆弱；稳定感会让人停止搭建备选结构，风险在看不见处累积。",
+      "mechanism": "稳定岗位让人把所有技能、人脉、收入押在同一个节点上。一旦节点变化，没有冗余可切换。抗风险靠的是结构冗余，不是当下安全。",
+      "ordinary_hook": "干了十年的岗位突然调整，才发现自己所有的能力只在这家公司有用。",
+      "relation": "深化《请你第一次计算你的人生网络》",
+      "_model": "glm-5.4",
+      "_id": "glm-2"
+    },
+    {
+      "line": "人生",
+      "title": "三十岁后最重要的决定，是砍掉什么",
+      "mind_break": "人到中年，加法已经自动发生，减法才需要决策；不主动砍，系统会替你乱砍。",
+      "mechanism": "事务和关系会自然增殖，挤占关键路径的资源。主动砍掉低价值承诺，等于把有限时间和注意力重新分配到高杠杆节点上。",
+      "ordinary_hook": "每周日程排满了，但没有一件事和三年后想成为的自己有关。",
+      "relation": "深化《中年人断舍离》",
+      "_model": "glm-5.4",
+      "_id": "glm-3"
+    },
+    {
+      "line": "产业",
+      "title": "为什么产业越成功的地方越难转型",
+      "mind_break": "过去的成功会固化利益结构和思维惯性，让整个系统在最该变的时候最没有能力变。",
+      "mechanism": "成功产业培养了配套的岗位、资本和组织习惯，各方都倾向维护现状。转型收益在未来，代价在现在，所以系统天然拖延。",
+      "ordinary_hook": "很多老牌工厂不是没看见新技术，是没人愿意先动自己的饭碗。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-4"
+    },
+    {
+      "line": "产业",
+      "title": "一个产业带能撑多久，看谁在接第二棒",
+      "mind_break": "产业兴衰不看当下产值，看有没有第二梯队愿意接手；接班人断层的产业带必然衰落。",
+      "mechanism": "产业持续需要新企业、新人不断进入补充。如果利润和机会被存量占满，新人不愿进场，产业表面繁荣，实际在透支未来。",
+      "ordinary_hook": "一条老商业街生意还行，但十年没有一家新店是年轻人开的。",
+      "relation": "深化《博罗破千亿，但它的下一棒，谁来接》",
+      "_model": "glm-5.4",
+      "_id": "glm-5"
+    },
+    {
+      "line": "历史",
+      "title": "为什么运河城市会输给铁路城市",
+      "mind_break": "运输方式一换，城市的命运就重排；决定城市兴衰的不是位置，是它依附的那张网络。",
+      "mechanism": "城市繁荣来自它所在网络的节点价值。运河时代的枢纽在铁路时代变成旁路。节点价值取决于网络，不取决于城市自身努力。",
+      "ordinary_hook": "就像老城区商圈因为一条新地铁线改道，三年内人气完全转移。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-6"
+    },
+    {
+      "line": "历史",
+      "title": "标准化为什么比发明更改变世界",
+      "mind_break": "真正让技术普及的往往不是发明那一刻，而是统一规格、降低门槛的那一步。",
+      "mechanism": "发明解决能不能做，标准解决能不能便宜地大规模做。统一规格后，零件可互换、人人可参与，成本骤降，技术才真正扩散。",
+      "ordinary_hook": "智能手机真正爆发，不是触摸屏发明时，而是充电口和软件生态统一之后。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-7"
+    },
+    {
+      "line": "成长",
+      "title": "为什么学得越多越不敢动手",
+      "mind_break": "知识积累会放大对风险的想象，让人误以为还需要更多准备；能力是在行动中长出来的。",
+      "mechanism": "学得多看得见坑，坑越清晰越容易拖延。但很多坑只有做了才知道深浅。行动提供真实反馈，反馈才能校准知识。",
+      "ordinary_hook": "收藏了几十篇教程，项目却一行代码没写。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-8"
+    },
+    {
+      "line": "成长",
+      "title": "普通人的成长，为什么要先造反馈系统",
+      "mind_break": "努力不必然带来进步，进步来自反馈回路；没有复盘机制的努力只是在重复旧动作。",
+      "mechanism": "技能提升的本质是错误被纠正的速度。有清晰反馈的人每次行动都在迭代，没反馈的人练十年还是老样子。",
+      "ordinary_hook": "每天开车的人开车十年，技术水平可能和第二年一模一样。",
+      "relation": "深化《个人工作台:思考、实践、反思》",
+      "_model": "glm-5.4",
+      "_id": "glm-9"
+    },
+    {
+      "line": "成长",
+      "title": "为什么换环境比坚持更有效",
+      "mind_break": "很多成长卡点不是意志力不够，是环境不再提供挑战；换场域比硬撑更能激活成长。",
+      "mechanism": "成长需要难度略高于当前能力的任务。旧环境里任务难度逐渐饱和，努力边际收益趋零。新环境重置难度曲线，重新制造成长空间。",
+      "ordinary_hook": "在原岗位怎么努力都是原地踏步，换个团队半年突飞猛进。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-10"
+    },
+    {
+      "line": "思考",
+      "title": "你的判断对不对，先看你输错了什么",
+      "mind_break": "大多数判断失误不是推理错了，而是输入的事实错了；先校验输入，再讨论逻辑。",
+      "mechanism": "人习惯在推理层面争论，但结论是输入事实乘以推理过程。输入有一处失真，推理再严密结论也失真。",
+      "ordinary_hook": "和朋友争论半天，最后发现两人听到的消息版本根本不一样。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-11"
+    },
+    {
+      "line": "思考",
+      "title": "为什么专家也会在陌生领域栽跟头",
+      "mind_break": "经验是特定条件下的规律总结，条件一换经验就失效；专家的坑在于忘了自己经验的适用边界。",
+      "mechanism": "专业能力包含大量默认前提。换到新领域，前提变了但直觉还在自动运行，就会系统性地误判。",
+      "ordinary_hook": "开惯自动挡的人开手动挡，第一脚刹车踩下去还是在找离合。",
+      "relation": "深化《沙盘里拿第一，上岗就翻车》",
+      "_model": "glm-5.4",
+      "_id": "glm-12"
+    },
+    {
+      "line": "人生",
+      "title": "为什么你越想改变，越被锁在原地",
+      "mind_break": "不是缺乏决心，而是你每做一次改变尝试，都在加固原有系统的反馈回路。",
+      "mechanism": "人的行为嵌套在关系、惯例和角色期待里。你单点改变，系统会用其他部分把你拉回原位，于是越努力改变，系统反作用越强。",
+      "ordinary_hook": "说好早睡，结果刷手机到半夜，第二天更累，又更想改变。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-1"
+    },
+    {
+      "line": "人生",
+      "title": "关键时刻，你的选择其实三年前就定了",
+      "mind_break": "你以为自己在关键路口做决定，其实决定权在那些你从没注意过的日常小节点里。",
+      "mechanism": "重大选择只是把长期积累的默认状态显性化。平时不调整结构，关键刻只能按旧惯性走，事后才误以为是自己临时选错。",
+      "ordinary_hook": "换工作、分手、搬城市，回头一看，其实早就有信号，只是当时没接。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-2"
+    },
+    {
+      "line": "人生",
+      "title": "你的安全感，来自你认识了谁吗",
+      "mind_break": "人脉数量不能给你安全感，真正托底的是结构位置：别人绕不过你时，你才稳。",
+      "mechanism": "社会网络里，安全感不取决于认识多少人，而取决于有多少条路必须经过你。换个圈子不可怕，怕的是你在圈子里可有可无。",
+      "ordinary_hook": "公司里最稳的人，往往不是最能干的，而是大家办事都得先找他。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-3"
+    },
+    {
+      "line": "产业",
+      "title": "产业转移，为什么总先转移老板的胆子",
+      "mind_break": "产业迁移不是设备搬家，而是老板先对自己的旧生意失去耐心，资本才跟着流动。",
+      "mechanism": "迁移的真正起点是预期租金下降。当老板觉得旧赛道不再值得追加投入，他会先调钱、再调人、最后才搬厂，厂房只是最后一步。",
+      "ordinary_hook": "你所在行业突然招人变少、老板总在开会，其实盘子已经在悄悄挪。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-4"
+    },
+    {
+      "line": "产业",
+      "title": "越依赖补贴的产业，为什么越怕补贴停",
+      "mind_break": "补贴不是免费的钱，而是把企业长期押注的方向锁死，越依赖越不敢换方向。",
+      "mechanism": "持续补贴会压低企业自己判断市场的动力，形成路径依赖。一旦补贴退出，不是少赚，而是整条能力链都没练出来。",
+      "ordinary_hook": "小厂靠一个稳定政策单子做了十年，政策一变，连怎么找客户都忘了。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-5"
+    },
+    {
+      "line": "历史",
+      "title": "为什么旧王朝修个桥都慢，新势力却快",
+      "mind_break": "不是新势力更聪明，而是旧组织里每个人都要负责，结果谁都不敢拍板。",
+      "mechanism": "成熟组织的每一步都被流程、问责和利益分配绑住，决策成本极高。新组织没有历史包袱，能把责任压到一个人身上，所以动作快。",
+      "ordinary_hook": "大公司改个流程要开八次会，小团队一句话今天就能试。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-6"
+    },
+    {
+      "line": "历史",
+      "title": "城市兴衰，看的不是位置是分工",
+      "mind_break": "位置好只能决定城市起点，真正决定它能不能活久的是在更大网络里有没有不可替代的分工。",
+      "mechanism": "交通、资源会变，只有嵌入的区域分工变不了。城市一旦在供应链里占住一个别人绕不开的环节，衰落就慢；只靠过路财，很快被替代。",
+      "ordinary_hook": "有些老工业城地段不差，但主干产业一撤，整座城就像被抽走骨架。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-7"
+    },
+    {
+      "line": "成长",
+      "title": "为什么你学了很多，却推不动一件真事",
+      "mind_break": "学习解决的是知道，做事解决的是承担。只会学，没有承担，能力永远停在纸面。",
+      "mechanism": "真正的成长来自在真实约束下做决定并承受后果。没有约束的练习只是信息输入，不给反馈，也不逼你整合零散知识。",
+      "ordinary_hook": "收藏了几百个干货，一遇到真人真事要拍板，还是原地发呆。",
+      "relation": "深化《沙盘里拿第一》",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-8"
+    },
+    {
+      "line": "成长",
+      "title": "别急着补短板，先找到你的不可替代位",
+      "mind_break": "短板决定你不被淘汰，长板决定你被需要。时间和精力有限，先把自己放进别人绕不开的位置。",
+      "mechanism": "能力市场看的是替代难度。把短板补到及格即可，把长板叠加在真实场景里，形成别人难以复制的一小块结构，回报远高于通才式补课。",
+      "ordinary_hook": "什么都会一点的人最难被想起，有一件事只有你会的人才稳。",
+      "relation": "深化《做对所有事》",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-9"
+    },
+    {
+      "line": "成长",
+      "title": "为什么你越努力记录，反而越看不清自己",
+      "mind_break": "记录不是越多越好，未经整理的记录只会把旧判断重复一遍，让你更确信错误的自己。",
+      "mechanism": "人的记忆本来就爱找证据。如果记录不设置反例和复盘的入口，它只是把偏见写进档案，越看越顺眼，越难改。",
+      "ordinary_hook": "日记写了一年，翻回去全是同类抱怨，真正该改的事一个字没写。",
+      "relation": "深化《个人工作台》",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-10"
+    },
+    {
+      "line": "思考",
+      "title": "为什么你越想算清楚，越算错了重点",
+      "mind_break": "算得清的部分往往最不重要，真正决定结果的变量常常一开始就没被放进表里。",
+      "mechanism": "人习惯算可量化的成本收益，却漏掉不可见的关系、时机和连锁反应。模型越精细，越容易在错误的边界里精确地错下去。",
+      "ordinary_hook": "换工作算遍工资通勤，结果没算最要命的一条：新领导到底能不能处。",
+      "relation": "深化《一个决定，为什么越想越乱》",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-11"
+    },
+    {
+      "line": "思考",
+      "title": "你的判断，有多少其实是别人的排序",
+      "mind_break": "你以为自己在独立思考，其实只在别人的选项顺序里做选择，连题目都没自己出过。",
+      "mechanism": "信息环境会先替你筛好问题和答案区间，你只负责排序。要跳出，不是更努力想，而是先追问：这事为什么会摆在我面前。",
+      "ordinary_hook": "每次热点一出来你都有态度，但很少问一句，谁希望我现在看这个。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-12"
+    },
+    {
+      "line": "人生",
+      "title": "攒十年人脉不如锚定一个核心链接",
+      "mind_break": "盲目扩展人脉没用，锚定一个高适配核心链接，比攒十年泛人脉更有用",
+      "mechanism": "人脉网络的抗风险和增益值，不是节点数量，而是核心节点的适配度和链接强度",
+      "ordinary_hook": "总加没用的局，却没和某个人深交，不如选个能帮你的人处好关系",
+      "relation": "深化《真正拉开人与人差距的，是这个0.284》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-1"
+    },
+    {
+      "line": "人生",
+      "title": "求全所有选项不如盯着关键变量",
+      "mind_break": "想做对所有事反而成功率低，只抓一个关键变量就能大幅提升成事概率",
+      "mechanism": "决策的核心不是覆盖所有选项，而是找到影响结果的单一核心变量，集中资源撬动整体",
+      "ordinary_hook": "攒够所有资料却迟迟不行动，不如找到那件决定成败的小事先做",
+      "relation": "深化《做对所有事，为什么成功率才55%?》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-2"
+    },
+    {
+      "line": "人生",
+      "title": "人生抗风险，算十年比过好当下有用",
+      "mind_break": "只看眼前舒服，不如用推演算十年的风险，能帮你避开大半意外坑",
+      "mechanism": "人生的抗风险能力，不是靠当下的收入，而是用模拟推演提前布局，匹配未来的不确定",
+      "ordinary_hook": "只顾当下躺平，没算过三五年可能失业，早布局早避免困境",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-3"
+    },
+    {
+      "line": "产业",
+      "title": "产业拉投资不如留住本地劳动者",
+      "mind_break": "砸钱拉外部投资没用，留住本地产业工人，能让产业自然转动起来",
+      "mechanism": "产业的现金流和长期活力，核心是本地消费的闭环，劳动者留存是闭环的关键节点",
+      "ordinary_hook": "光盯着招大项目，却没考虑工人花钱的地方，本地消费撑不起产业",
+      "relation": "深化《第四张牌，5万工人的钱，能留在本地吗？》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-4"
+    },
+    {
+      "line": "产业",
+      "title": "追风口不如优化现有节点的缺口",
+      "mind_break": "盲目追热门风口难成事，补现有产业节点的小缺口，能拿到稳定的长期收益",
+      "mechanism": "产业发展不是靠新概念，而是靠现有节点的效率优化，小缺口的填补能撬动整个链条的运转",
+      "ordinary_hook": "看见热门行业就跟风，不如把手里的现有业务的小漏洞补好",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-5"
+    },
+    {
+      "line": "历史",
+      "title": "古代抗倭胜因不是兵力是决策算法",
+      "mind_break": "戚继光抗倭不是靠兵力优势，而是把作战编成算法化，让小队伍赢了大仗",
+      "mechanism": "历史上的军事胜利，核心是决策算法的迭代，固定的作战单元比临时凑的大部队效率更高",
+      "ordinary_hook": "只看古代仗的兵力对比，没注意到队伍编成和作战流程的设计才是关键",
+      "relation": "深化《0.7%→97.4%：戚继光用算法逆转抗倭》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-6"
+    },
+    {
+      "line": "历史",
+      "title": "小镇产业崛起不靠政策靠节点布局",
+      "mind_break": "过去以为小镇靠政策扶持发展，实际是选对了产业节点的布局才破千亿",
+      "mechanism": "县域产业突破的核心，不是外部政策补贴，而是找准了产业链里的适配节点，形成了本地闭环",
+      "ordinary_hook": "看别人说政策扶了小镇，其实是小镇自己选对了产业链里的位置",
+      "relation": "推翻《博罗破千亿，但它的下一棒，谁来接？》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-7"
+    },
+    {
+      "line": "成长",
+      "title": "刷学习资料不如练决策推演能力",
+      "mind_break": "刷很多学习资料没用，练决策推演的能力，比攒知识点更能提升未来竞争力",
+      "mechanism": "成长的核心不是积累知识点，而是用推演能力模拟不同选择的结果，快速修正行动方向",
+      "ordinary_hook": "攒了一柜子学习资料，却不会选适合自己的路，不如练推演选方向",
+      "relation": "深化《决定孩子未来30年的，是决策商》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-8"
+    },
+    {
+      "line": "成长",
+      "title": "拼天赋不如练破局的单一决策点",
+      "mind_break": "普通孩子拼不过学霸天赋，练准单一破局决策点，就能拉开和旁人的差距",
+      "mechanism": "个人成长的关键不是全面发展，而是找到影响阶段结果的单一决策点，集中突破就能快速进阶",
+      "ordinary_hook": "羡慕学霸天赋，不如找到自己现阶段最该做的一件关键事",
+      "relation": "深化《普通本科生｜决策商·感知真实世界01》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-9"
+    },
+    {
+      "line": "成长",
+      "title": "攒经验不如模拟不同选择的结果",
+      "mind_break": "走弯路攒经验太慢，用决策模拟推演不同选择的结果，能少走八成没用的弯路",
+      "mechanism": "成长的效率，不是靠实际犯错攒经验，而是靠模拟推演预判选择的代价，提前避开无用的试错",
+      "ordinary_hook": "换工作前先试错碰壁，不如用推演算算不同选择的好坏，少踩坑",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-10"
+    },
+    {
+      "line": "思考",
+      "title": "想事情乱不是缺答案是缺推演工具",
+      "mind_break": "想问题越想越乱，不是没找到答案，是缺了一套能推演的工具来理清楚逻辑",
+      "mechanism": "思考的混乱，不是因为信息量少，而是因为没用到可复算的推演工具，把零散信息串成清晰逻辑",
+      "ordinary_hook": "对着一个问题纠结好久没头绪，不如拿张纸列几个可能性推演下结果",
+      "relation": "深化《一个决定，为什么越想越乱？》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-11"
+    },
+    {
+      "line": "思考",
+      "title": "信现成结论不如推演验证的过程",
+      "mind_break": "别人说的结论未必有用，自己推演验证的过程，才是能帮到你的真思考",
+      "mechanism": "认知提升的核心不是接收结论，而是自己用推演过程验证信息，形成属于自己的可靠判断",
+      "ordinary_hook": "总信别人的经验结论，不如自己拿小事推演下，看看结论是不是适合自己",
+      "relation": "全新",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-12"
+    }
+  ],
+  "shortlist20": [
+    {
+      "line": "人生",
+      "title": "你的人生不是选错路，是路太少了吗",
+      "mind_break": "很多纠结不是判断力问题，是选项存量问题；先扩路再选路，往往比反复比较更重要。",
+      "mechanism": "当可选项少于三个，人会反复比较同质选项，越比越焦虑。决策质量的上限由选项数量和质量决定，而不是由分析深度决定。",
+      "ordinary_hook": "换工作时只在两家公司里纠结，却从没想过第三条路可能根本不在招聘网站上。",
+      "relation": "深化《一个决定，为什么越想越乱》",
+      "_model": "glm-5.4",
+      "_id": "glm-1"
+    },
+    {
+      "line": "人生",
+      "title": "为什么稳定的工作反而加大了人生风险",
+      "mind_break": "收入来源越单一，系统越脆弱；稳定感会让人停止搭建备选结构，风险在看不见处累积。",
+      "mechanism": "稳定岗位让人把所有技能、人脉、收入押在同一个节点上。一旦节点变化，没有冗余可切换。抗风险靠的是结构冗余，不是当下安全。",
+      "ordinary_hook": "干了十年的岗位突然调整，才发现自己所有的能力只在这家公司有用。",
+      "relation": "深化《请你第一次计算你的人生网络》",
+      "_model": "glm-5.4",
+      "_id": "glm-2"
+    },
+    {
+      "line": "人生",
+      "title": "攒十年人脉不如锚定一个核心链接",
+      "mind_break": "盲目扩展人脉没用，锚定一个高适配核心链接，比攒十年泛人脉更有用",
+      "mechanism": "人脉网络的抗风险和增益值，不是节点数量，而是核心节点的适配度和链接强度",
+      "ordinary_hook": "总加没用的局，却没和某个人深交，不如选个能帮你的人处好关系",
+      "relation": "深化《真正拉开人与人差距的，是这个0.284》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-1"
+    },
+    {
+      "line": "人生",
+      "title": "为什么你越想改变，越被锁在原地",
+      "mind_break": "不是缺乏决心，而是你每做一次改变尝试，都在加固原有系统的反馈回路。",
+      "mechanism": "人的行为嵌套在关系、惯例和角色期待里。你单点改变，系统会用其他部分把你拉回原位，于是越努力改变，系统反作用越强。",
+      "ordinary_hook": "说好早睡，结果刷手机到半夜，第二天更累，又更想改变。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-1"
+    },
+    {
+      "line": "产业",
+      "title": "一个产业带能撑多久，看谁在接第二棒",
+      "mind_break": "产业兴衰不看当下产值，看有没有第二梯队愿意接手；接班人断层的产业带必然衰落。",
+      "mechanism": "产业持续需要新企业、新人不断进入补充。如果利润和机会被存量占满，新人不愿进场，产业表面繁荣，实际在透支未来。",
+      "ordinary_hook": "一条老商业街生意还行，但十年没有一家新店是年轻人开的。",
+      "relation": "深化《博罗破千亿，但它的下一棒，谁来接》",
+      "_model": "glm-5.4",
+      "_id": "glm-5"
+    },
+    {
+      "line": "产业",
+      "title": "产业拉投资不如留住本地劳动者",
+      "mind_break": "砸钱拉外部投资没用，留住本地产业工人，能让产业自然转动起来",
+      "mechanism": "产业的现金流和长期活力，核心是本地消费的闭环，劳动者留存是闭环的关键节点",
+      "ordinary_hook": "光盯着招大项目，却没考虑工人花钱的地方，本地消费撑不起产业",
+      "relation": "深化《第四张牌，5万工人的钱，能留在本地吗？》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-4"
+    },
+    {
+      "line": "产业",
+      "title": "为什么产业越成功的地方越难转型",
+      "mind_break": "过去的成功会固化利益结构和思维惯性，让整个系统在最该变的时候最没有能力变。",
+      "mechanism": "成功产业培养了配套的岗位、资本和组织习惯，各方都倾向维护现状。转型收益在未来，代价在现在，所以系统天然拖延。",
+      "ordinary_hook": "很多老牌工厂不是没看见新技术，是没人愿意先动自己的饭碗。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-4"
+    },
+    {
+      "line": "产业",
+      "title": "产业转移，为什么总先转移老板的胆子",
+      "mind_break": "产业迁移不是设备搬家，而是老板先对自己的旧生意失去耐心，资本才跟着流动。",
+      "mechanism": "迁移的真正起点是预期租金下降。当老板觉得旧赛道不再值得追加投入，他会先调钱、再调人、最后才搬厂，厂房只是最后一步。",
+      "ordinary_hook": "你所在行业突然招人变少、老板总在开会，其实盘子已经在悄悄挪。",
+      "relation": "全新",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-4"
+    },
+    {
+      "line": "历史",
+      "title": "古代抗倭胜因不是兵力是决策算法",
+      "mind_break": "戚继光抗倭不是靠兵力优势，而是把作战编成算法化，让小队伍赢了大仗",
+      "mechanism": "历史上的军事胜利，核心是决策算法的迭代，固定的作战单元比临时凑的大部队效率更高",
+      "ordinary_hook": "只看古代仗的兵力对比，没注意到队伍编成和作战流程的设计才是关键",
+      "relation": "深化《0.7%→97.4%：戚继光用算法逆转抗倭》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-6"
+    },
+    {
+      "line": "历史",
+      "title": "小镇产业崛起不靠政策靠节点布局",
+      "mind_break": "过去以为小镇靠政策扶持发展，实际是选对了产业节点的布局才破千亿",
+      "mechanism": "县域产业突破的核心，不是外部政策补贴，而是找准了产业链里的适配节点，形成了本地闭环",
+      "ordinary_hook": "看别人说政策扶了小镇，其实是小镇自己选对了产业链里的位置",
+      "relation": "推翻《博罗破千亿，但它的下一棒，谁来接？》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-7"
+    },
+    {
+      "line": "历史",
+      "title": "为什么运河城市会输给铁路城市",
+      "mind_break": "运输方式一换，城市的命运就重排；决定城市兴衰的不是位置，是它依附的那张网络。",
+      "mechanism": "城市繁荣来自它所在网络的节点价值。运河时代的枢纽在铁路时代变成旁路。节点价值取决于网络，不取决于城市自身努力。",
+      "ordinary_hook": "就像老城区商圈因为一条新地铁线改道，三年内人气完全转移。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-6"
+    },
+    {
+      "line": "成长",
+      "title": "普通人的成长，为什么要先造反馈系统",
+      "mind_break": "努力不必然带来进步，进步来自反馈回路；没有复盘机制的努力只是在重复旧动作。",
+      "mechanism": "技能提升的本质是错误被纠正的速度。有清晰反馈的人每次行动都在迭代，没反馈的人练十年还是老样子。",
+      "ordinary_hook": "每天开车的人开车十年，技术水平可能和第二年一模一样。",
+      "relation": "深化《个人工作台:思考、实践、反思》",
+      "_model": "glm-5.4",
+      "_id": "glm-9"
+    },
+    {
+      "line": "成长",
+      "title": "为什么你学了很多，却推不动一件真事",
+      "mind_break": "学习解决的是知道，做事解决的是承担。只会学，没有承担，能力永远停在纸面。",
+      "mechanism": "真正的成长来自在真实约束下做决定并承受后果。没有约束的练习只是信息输入，不给反馈，也不逼你整合零散知识。",
+      "ordinary_hook": "收藏了几百个干货，一遇到真人真事要拍板，还是原地发呆。",
+      "relation": "深化《沙盘里拿第一》",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-8"
+    },
+    {
+      "line": "成长",
+      "title": "为什么你越努力记录，反而越看不清自己",
+      "mind_break": "记录不是越多越好，未经整理的记录只会把旧判断重复一遍，让你更确信错误的自己。",
+      "mechanism": "人的记忆本来就爱找证据。如果记录不设置反例和复盘的入口，它只是把偏见写进档案，越看越顺眼，越难改。",
+      "ordinary_hook": "日记写了一年，翻回去全是同类抱怨，真正该改的事一个字没写。",
+      "relation": "深化《个人工作台》",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-10"
+    },
+    {
+      "line": "成长",
+      "title": "刷学习资料不如练决策推演能力",
+      "mind_break": "刷很多学习资料没用，练决策推演的能力，比攒知识点更能提升未来竞争力",
+      "mechanism": "成长的核心不是积累知识点，而是用推演能力模拟不同选择的结果，快速修正行动方向",
+      "ordinary_hook": "攒了一柜子学习资料，却不会选适合自己的路，不如练推演选方向",
+      "relation": "深化《决定孩子未来30年的，是决策商》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-8"
+    },
+    {
+      "line": "成长",
+      "title": "拼天赋不如练破局的单一决策点",
+      "mind_break": "普通孩子拼不过学霸天赋，练准单一破局决策点，就能拉开和旁人的差距",
+      "mechanism": "个人成长的关键不是全面发展，而是找到影响阶段结果的单一决策点，集中突破就能快速进阶",
+      "ordinary_hook": "羡慕学霸天赋，不如找到自己现阶段最该做的一件关键事",
+      "relation": "深化《普通本科生｜决策商·感知真实世界01》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-9"
+    },
+    {
+      "line": "思考",
+      "title": "为什么专家也会在陌生领域栽跟头",
+      "mind_break": "经验是特定条件下的规律总结，条件一换经验就失效；专家的坑在于忘了自己经验的适用边界。",
+      "mechanism": "专业能力包含大量默认前提。换到新领域，前提变了但直觉还在自动运行，就会系统性地误判。",
+      "ordinary_hook": "开惯自动挡的人开手动挡，第一脚刹车踩下去还是在找离合。",
+      "relation": "深化《沙盘里拿第一，上岗就翻车》",
+      "_model": "glm-5.4",
+      "_id": "glm-12"
+    },
+    {
+      "line": "思考",
+      "title": "为什么你越想算清楚，越算错了重点",
+      "mind_break": "算得清的部分往往最不重要，真正决定结果的变量常常一开始就没被放进表里。",
+      "mechanism": "人习惯算可量化的成本收益，却漏掉不可见的关系、时机和连锁反应。模型越精细，越容易在错误的边界里精确地错下去。",
+      "ordinary_hook": "换工作算遍工资通勤，结果没算最要命的一条：新领导到底能不能处。",
+      "relation": "深化《一个决定，为什么越想越乱》",
+      "_model": "deepseek-v4.1-flash",
+      "_id": "deepseek-11"
+    },
+    {
+      "line": "思考",
+      "title": "想事情乱不是缺答案是缺推演工具",
+      "mind_break": "想问题越想越乱，不是没找到答案，是缺了一套能推演的工具来理清楚逻辑",
+      "mechanism": "思考的混乱，不是因为信息量少，而是因为没用到可复算的推演工具，把零散信息串成清晰逻辑",
+      "ordinary_hook": "对着一个问题纠结好久没头绪，不如拿张纸列几个可能性推演下结果",
+      "relation": "深化《一个决定，为什么越想越乱？》",
+      "_model": "doubao-seed-2.0-mini",
+      "_id": "mini-11"
+    },
+    {
+      "line": "思考",
+      "title": "你的判断对不对，先看你输错了什么",
+      "mind_break": "大多数判断失误不是推理错了，而是输入的事实错了；先校验输入，再讨论逻辑。",
+      "mechanism": "人习惯在推理层面争论，但结论是输入事实乘以推理过程。输入有一处失真，推理再严密结论也失真。",
+      "ordinary_hook": "和朋友争论半天，最后发现两人听到的消息版本根本不一样。",
+      "relation": "全新",
+      "_model": "glm-5.4",
+      "_id": "glm-11"
+    }
+  ],
+  "shortlist_rejected_sample": [],
+  "redteam": {
+    "systemic_risks": [
+      "九个选题中有四个（1、9、11、deepseek-11）都在讲'方法错了所以结果错'，连续推送会让观众觉得换汤不换药。",
+      "多数反例停留在'也有例外'的表态，缺少可操作的判断条件，容易被观众当作事后补丁而非真边界。"
+    ],
+    "reviews": [
+      {
+        "seed_id": "glm-1",
+        "title": "你的人生不是选错路，是路太少了吗",
+        "challenge": "很多人不是路少，而是不敢走或走不起；把问题归为选项不足，会掩盖执行和勇气的问题。",
+        "logical_gap": "'选项少于三条就反复比较'是断言，未说明三条这个阈值从哪来。",
+        "counterexample": "一个人明明有五条路，但每条都要放弃既有积累，真正的瓶颈是切换成本不是数量。",
+        "verdict": "需修改",
+        "fix": "弱化'三条'这类具体数字，改为'可选项明显不足时'；并补一句：扩选项前先确认不是不敢选。"
+      },
+      {
+        "seed_id": "glm-2",
+        "title": "为什么稳定的工作反而加大了人生风险",
+        "challenge": "按此逻辑，任何专注深耕都是风险；现实中长期稳定恰恰常带来深度积累和议价能力。",
+        "logical_gap": "把'单点押注'和'稳定工作'暗中画了等号，稳定性与冗余并不互斥。",
+        "counterexample": "一个在稳定岗位持续学习、维护外部人脉的人，既稳定又有冗余，风险并未累积。",
+        "verdict": "需修改",
+        "fix": "标题去掉对'稳定工作'的整体定性，改为'单一收入来源'；与glm-1的'扩选项'内核部分重叠，注意区分角度。"
+      },
+      {
+        "seed_id": "glm-5",
+        "title": "一个产业带能撑多久，看谁在接第二棒",
+        "challenge": "很多健康产业本来就是寡头结构，新企业少不代表衰退，可能代表成熟和效率。",
+        "logical_gap": "'没人进场=透支未来'在自然垄断行业不成立，存在把局部观察普遍化的风险。",
+        "counterexample": "芯片代工等行业新进入者极少，但靠着大企业内部迭代和人才流动依然健康。",
+        "verdict": "需修改",
+        "fix": "明确限定在'竞争充分、门槛不高的传统产业带'；把判断指标从新企业数量扩到人才流入和内部迭代。"
+      },
+      {
+        "seed_id": "glm-4",
+        "title": "为什么产业越成功的地方越难转型",
+        "challenge": "越成功的地区资源越多，恰恰最有条件转型；说'越成功越难转'与现实中的领先地区转型案例相悖。",
+        "logical_gap": "'越成功越难'是单调关系断言，实际可能是倒U型：太穷转不动，太富转得起。",
+        "counterexample": "一些制造业重镇正是靠存量利润投入新赛道完成升级，成功是转型的资本而非阻力。",
+        "verdict": "需修改",
+        "fix": "标题去掉'越成功越难'的绝对表述，改为'为什么成功产业会拖延转型'；强调是拖延倾向而非不可能。"
+      },
+      {
+        "seed_id": "glm-6",
+        "title": "为什么运河城市会输给铁路城市",
+        "challenge": "不少运河城市至今依然繁荣，'输给'一词预设了结局，容易被举出大量反例。",
+        "logical_gap": "把城市兴衰主因归于运输网络单一变量，忽略行政、产业等共存因素。",
+        "counterexample": "许多历史运河城市靠行政地位和产业升级延续繁荣，网络改线并非判决书。",
+        "verdict": "需修改",
+        "fix": "标题改为'运输网络一换，城市命运为什么会重排'；正文只讲机制，不点名具体城市以免史实争议。"
+      },
+      {
+        "seed_id": "glm-9",
+        "title": "普通人的成长，为什么要先造反馈系统",
+        "challenge": "'先造系统'听起来像新一种拖延形式；多数人缺的不是系统，是开始的行动和坚持。",
+        "logical_gap": "'努力不必然带来进步'正确但接近常识，'先造反馈系统'的优先级缺乏论证。",
+        "counterexample": "初学阶段最好的反馈就是直接做，花时间搭建记录对照系统反而降低启动速度。",
+        "verdict": "需修改",
+        "fix": "把'先造反馈系统'降级为'在重复练习前先确认有纠错通道'；强调最小反馈即可，不必搭大系统。"
+      },
+      {
+        "seed_id": "deepseek-8",
+        "title": "为什么你学了很多却推不动一件真事",
+        "challenge": "'知识要靠实践整合'是老生常谈，观众听完可能觉得是'纸上得来终觉浅'的白话翻译。",
+        "logical_gap": "'承担一次，知识就整合'过于跳跃，承担后果也可能只带来挫败而非整合。",
+        "counterexample": "有人第一次真做就惨败离场，后果压力过大反而摧毁学习意愿，说明剂量很关键。",
+        "verdict": "需修改",
+        "fix": "保留'真实后果'内核，但补上后果剂量的讨论：小责任先行，避免把'真做'说成孤注一掷。"
+      },
+      {
+        "seed_id": "glm-11",
+        "title": "你的判断对不对，先看你输错了什么",
+        "challenge": "'先核对事实再争论'是常识，标题生造'输错'一词，观众第一眼可能看不懂。",
+        "logical_gap": "'多数判断失误源于输入错误'是未经验证的比例断言，无数据支撑。",
+        "counterexample": "很多失误恰恰是事实无误但推理跳步、情绪代入，输入校验并不能救。",
+        "verdict": "需修改",
+        "fix": "删掉'多数'这类比例断言；标题改为'先对事实，再吵道理'这类直白说法；与deepseek-11注意区分。"
+      },
+      {
+        "seed_id": "deepseek-11",
+        "title": "为什么你越想算清楚，越算错了重点",
+        "challenge": "'重要的事算不出来'近乎正确而无用；观众会问：那我到底该怎么把不可算的放进来？",
+        "logical_gap": "指出问题但机制止于'要讨论不可算变量'，缺可操作的处理方式。",
+        "counterexample": "买房等决策中，把可算部分算清恰恰能排除焦虑，让人有余力处理不可算部分。",
+        "verdict": "需修改",
+        "fix": "补一个处理不可算变量的具体做法，如给未知项设最坏情况底线；避免全盘否定量化。"
+      }
+    ]
+  },
+  "qc": {
+    "overall": "多数可发；3条需收紧绝对化表述与年份风险。",
+    "items": [
+      {
+        "id": "glm-1",
+        "verdict": "建议微调",
+        "issues": [
+          "三条是经验说法，标题略绝对，限定多数场景更稳"
+        ],
+        "target": "可选项少于三条时，人易陷重复比较",
+        "fix": "多数人可选项少于三条时，容易反复比较"
+      },
+      {
+        "id": "mini-1",
+        "verdict": "建议微调",
+        "issues": [
+          "攒十年不如锚一个偏口号，也漏掉长期攒人脉的作用"
+        ],
+        "target": "攒十年不如锚一个",
+        "fix": "少攒一些 先锚一个"
+      },
+      {
+        "id": "glm-5",
+        "verdict": "通过",
+        "issues": [],
+        "target": "",
+        "fix": ""
+      },
+      {
+        "id": "deepseek-4",
+        "verdict": "建议微调",
+        "issues": [
+          "迁移时机看老板决策说得过满，政策与成本同样起作用"
+        ],
+        "target": "迁移时机看老板决策，非行业政策",
+        "fix": "迁移时机常看老板决策，政策和成本也起作用"
+      },
+      {
+        "id": "mini-7",
+        "verdict": "建议微调",
+        "issues": [
+          "破千亿无具体地名年份，无法核实，像爽文数字"
+        ],
+        "target": "一个没特殊政策的小镇，几年破千亿",
+        "fix": "有个小镇没给特殊政策，靠卡住关键环节起来了"
+      },
+      {
+        "id": "deepseek-8",
+        "verdict": "建议微调",
+        "issues": [
+          "孤注一掷偏负面，反例表述略绕"
+        ],
+        "target": "小责任先行，比孤注一掷更稳",
+        "fix": "先接小责任，比一次押上全部更稳"
+      },
+      {
+        "id": "deepseek-10",
+        "verdict": "建议微调",
+        "issues": [
+          "标题反查栏是自造词，普通观众第一眼听不懂"
+        ],
+        "target": "越记越乱，缺的是反查栏",
+        "fix": "越记越乱，缺的是一栏反查"
+      },
+      {
+        "id": "mini-11",
+        "verdict": "建议微调",
+        "issues": [
+          "推演工具偏术语，口播出现太多次，需换成动作描述"
+        ],
+        "target": "你缺的不是答案，是推演工具",
+        "fix": "你缺的不是答案，是把事画出来"
+      },
+      {
+        "id": "glm-12",
+        "verdict": "建议微调",
+        "issues": [
+          "刹车踩错与离合经验关联弱，例子容易被懂车的人挑错"
+        ],
+        "target": "换手动挡，第一脚刹车就可能踩错",
+        "fix": "换手动挡，脚还会下意识去找离合"
+      }
+    ],
+    "applied_replacements": 7,
+    "flagged": 8,
+    "history_year_rewrites": 0
+  },
+  "quota_snapshots": {
+    "before": {
+      "profile": "agent-plan_cn-beijing_personal",
+      "periods": {
+        "5h": {
+          "used": 68.3671,
+          "total": 2000,
+          "percent": 3.42,
+          "reset_at": "2026-12-20T08:50:39+08:00"
+        },
+        "weekly": {
+          "used": 157.6811,
+          "total": 7000,
+          "percent": 2.25,
+          "reset_at": "2026-12-21T00:00:00+08:00"
+        },
+        "monthly": {
+          "used": 8066.1956,
+          "total": 20000,
+          "percent": 40.33,
+          "reset_at": "2027-01-06T23:59:59+08:00"
+        }
+      }
+    },
+    "after": {
+      "profile": "agent-plan_cn-beijing_personal",
+      "periods": {
+        "5h": {
+          "used": 68.3671,
+          "total": 2000,
+          "percent": 3.42,
+          "reset_at": "2026-12-20T08:50:39+08:00"
+        },
+        "weekly": {
+          "used": 157.6811,
+          "total": 7000,
+          "percent": 2.25,
+          "reset_at": "2026-12-21T00:00:00+08:00"
+        },
+        "monthly": {
+          "used": 8246.1956,
+          "total": 20000,
+          "percent": 41.23,
+          "reset_at": "2027-01-06T23:59:59+08:00"
+        }
+      }
+    },
+    "free_before": {},
+    "free_after": {}
+  },
+  "finished_at": "2026-12-20T04:52:30+08:00",
+  "resumed_from_cache": true,
+  "note": "本日刊经中断续跑：已成功的文本调用从 .cache 复用，不重复计费；tokens 为当日实际文本调用汇总（含重试）。图片 3 张为 Seedream 5.0 Flash 场景底图（Plan 内）。 已脱敏：图片临时签名 URL 仅保留域名，不入库。"
+}

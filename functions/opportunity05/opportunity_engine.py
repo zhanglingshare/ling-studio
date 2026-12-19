@@ -47,6 +47,12 @@ def recommend(items,n=8,exclude=None):
         original_ids=original.get("ids",[])
         if not isinstance(original_ids,list) or any(v not in original_ids for v in ids):
             continue
+        # 回填阶段二生成的结构化字段（反向审查常只返回精简字段；不补回则前端只能显示“尚未确认”）
+        for k in ["region","summary","audience","obstacle","components","application","reach","payment","alternative","framework","test"]:
+            if x.get(k) in (None,"",[]) and original.get(k) not in (None,"",[]):
+                x[k]=original[k]
+        if not x.get("region"):
+            x["region"]=byid[ids[0]].get("region") or "跨领域"
         x["handoffs"]=[
             {"role":"线索侦察","method":"采集去重","output":{"count":len(rows),"matched":len(ids)}},
             {"role":"需求分析","method":MODELS[0][1],"output":{"signals":related[:5]},"trace":t1},

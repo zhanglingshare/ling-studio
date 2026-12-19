@@ -1,0 +1,1641 @@
+{
+  "generated": "2026-12-19T20:27:14.742430+00:00",
+  "items": [
+    {
+      "title": "AI订阅用量与限制可视化对比面板",
+      "ids": [
+        3,
+        19,
+        25
+      ],
+      "counterpoint": "证据未显示续费行为与付费意愿，模板复用的持续性需验证",
+      "decision": "尝试",
+      "review": "需观察首批访谈用户的模板使用频率，确认需求普遍性",
+      "evidence": [
+        {
+          "id": 3,
+          "title": "Ask HN: ChatGPT vs. Claude – which has a better way of presenting usage limits?",
+          "summary": "I give another try on codex after pause for half a year and hit credits limit. The ChatGPT's way of presenting usage is really confusing to me. Here is how ChatGPT dashboard look like 5-hour limit #################--- 83% left Weekly limit -------------------- 0% left On Claude the dashboard for the same information will look like this. which is much more natural to me 5-hour limit ####---------------- 17% Weekly limit #################### 100% I'm curious what do you think of ChatGPT's vs. Clau",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50963547"
+        },
+        {
+          "id": 19,
+          "title": "Ask HN: What's the best $20/month AI plan out there?",
+          "summary": "For personal use, I barely hit the usage limits on ChatGPT Plus ($20/month) plan for general productivity work. This Christmas I'll have more time for side projects and I'm curious if folks have a perspective on the best $20/month plan out there right now? People on Twitter/X seem to have unlimited budget and constantly oscillate between various providers AND also burst budget on tokens with OpenCode, OpenRouter, etc. for open models. ...for my situation, I just want to experiment with a few ide",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50957706"
+        },
+        {
+          "id": 25,
+          "title": "Ask HN: Which models are you using lately?",
+          "summary": "There've been so many models out there and many capable ones. What are you guys using? Why? What is the best model currently according to you?",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50956558"
+        }
+      ],
+      "category": 2,
+      "analysis": [
+        {
+          "stage": "需求识别",
+          "method": "JTBD / 用户任务",
+          "model": "glm-5-4-261123",
+          "requested_model": "glm-5.4",
+          "elapsed_ms": 20011,
+          "usage": {
+            "prompt_tokens": 10471,
+            "completion_tokens": 1068,
+            "total_tokens": 11539
+          },
+          "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "机会组合",
+          "method": "形态分析 / 技术组合",
+          "model": "deepseek-v4-1-flash-261214",
+          "requested_model": "deepseek-v4.1-flash",
+          "elapsed_ms": 18268,
+          "usage": {
+            "prompt_tokens": 1473,
+            "completion_tokens": 3118,
+            "total_tokens": 4591
+          },
+          "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "反向检验",
+          "method": "反证 / 替代品 / 获客验证",
+          "model": "doubao-seed-2-0-mini-260428",
+          "requested_model": "doubao-seed-2.0-mini",
+          "elapsed_ms": 7000,
+          "usage": {
+            "prompt_tokens": 3452,
+            "completion_tokens": 619,
+            "total_tokens": 4071
+          },
+          "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+          "source": "agent-plan/arkcli"
+        }
+      ],
+      "handoffs": [
+        {
+          "role": "线索侦察",
+          "method": "采集去重",
+          "output": {
+            "count": 85,
+            "matched": 3
+          }
+        },
+        {
+          "role": "需求分析",
+          "method": "JTBD / 用户任务",
+          "output": {
+            "signals": [
+              {
+                "ids": [
+                  3,
+                  19,
+                  25
+                ],
+                "audience": "个人开发者/AI重度用户",
+                "job": "在预算内选择并管理AI订阅，清晰了解用量与限制",
+                "obstacle": "用量限制展示混乱；模型和套餐选择过多难以比较",
+                "alternative": "试用多个$20档订阅、社区口碑比较",
+                "evidence_gap": "价格敏感程度与续费行为未核验"
+              }
+            ]
+          },
+          "trace": {
+            "model": "glm-5-4-261123",
+            "requested_model": "glm-5.4",
+            "elapsed_ms": 20011,
+            "usage": {
+              "prompt_tokens": 10471,
+              "completion_tokens": 1068,
+              "total_tokens": 11539
+            },
+            "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "技术组合",
+          "method": "形态分析 / 技术组合",
+          "output": {
+            "audience": "个人开发者、AI重度用户",
+            "obstacle": "用量限制展示混乱、套餐选择过多难以比较；价格敏感度与续费行为未核验",
+            "components": [
+              "套餐参数结构化对比表",
+              "用量上限与限制说明汇总",
+              "续费节点提醒（用户手动录入）"
+            ],
+            "application": "用户自选2-3个订阅后录入关键限制，生成可导出的对比卡；不抓取个人账户数据。",
+            "reach": "在AI开发者社区与个人博客发布可复制对比模板，首批面向评论区自述“同时订多个AI服务”的用户做访谈邀请。",
+            "payment": "未知；当前证据未显示付费意愿，仅可先验证模板使用频率。",
+            "alternative": "社区口碑比较、试用多个$20档订阅",
+            "framework": "形态分析组合需求（订阅管理）、技术（参数抓取与对比模板）、触达（开发者社区内容分发）",
+            "test": "招募10名同时使用2个以上AI订阅的开发者，提供模板观察是否在续费前使用。"
+          },
+          "trace": {
+            "model": "deepseek-v4-1-flash-261214",
+            "requested_model": "deepseek-v4.1-flash",
+            "elapsed_ms": 18268,
+            "usage": {
+              "prompt_tokens": 1473,
+              "completion_tokens": 3118,
+              "total_tokens": 4591
+            },
+            "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "反向审查",
+          "method": "反证 / 替代品 / 获客验证",
+          "output": {
+            "counterpoint": "证据未显示续费行为与付费意愿，模板复用的持续性需验证",
+            "review": "需观察首批访谈用户的模板使用频率，确认需求普遍性",
+            "decision": "尝试"
+          },
+          "trace": {
+            "model": "doubao-seed-2-0-mini-260428",
+            "requested_model": "doubao-seed-2.0-mini",
+            "elapsed_ms": 7000,
+            "usage": {
+              "prompt_tokens": 3452,
+              "completion_tokens": 619,
+              "total_tokens": 4071
+            },
+            "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "推荐台",
+          "method": "编号及去重校验",
+          "output": {
+            "decision": "尝试",
+            "test": null,
+            "matched": 3
+          }
+        }
+      ],
+      "signal_count": 85,
+      "status": "候选机会",
+      "audience": "个人开发者、AI重度用户",
+      "obstacle": "用量限制展示混乱、套餐选择过多难以比较；价格敏感度与续费行为未核验",
+      "components": [
+        "套餐参数结构化对比表",
+        "用量上限与限制说明汇总",
+        "续费节点提醒（用户手动录入）"
+      ],
+      "application": "用户自选2-3个订阅后录入关键限制，生成可导出的对比卡；不抓取个人账户数据。",
+      "reach": "在AI开发者社区与个人博客发布可复制对比模板，首批面向评论区自述“同时订多个AI服务”的用户做访谈邀请。",
+      "payment": "未知；当前证据未显示付费意愿，仅可先验证模板使用频率。",
+      "alternative": "社区口碑比较、试用多个$20档订阅",
+      "framework": "形态分析组合需求（订阅管理）、技术（参数抓取与对比模板）、触达（开发者社区内容分发）",
+      "test": "招募10名同时使用2个以上AI订阅的开发者，提供模板观察是否在续费前使用。",
+      "region": "美国"
+    },
+    {
+      "title": "美国个人报税PDF字段辅助整理清单",
+      "ids": [
+        14
+      ],
+      "counterpoint": "仅基于单条讨论，需求普遍性不足，未验证用户实际使用后的效率提升",
+      "decision": "暂缓",
+      "review": "需先收集更多报税季社区用户的使用反馈，判断需求真实度",
+      "evidence": [
+        {
+          "id": 14,
+          "title": "Ask HN: When will AI be able to do my taxes?",
+          "summary": "I just want AI to do my (U.S.) taxes. I buy turbo tax each year but my situation doesn’t change much so it’s mostly busy work copying from PDFs to TurboTax fields. Is anyone planning to use AI for their taxes in 2027? If so what tools are you planning to use and how will you file it?",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50958981"
+        }
+      ],
+      "category": 2,
+      "analysis": [
+        {
+          "stage": "需求识别",
+          "method": "JTBD / 用户任务",
+          "model": "glm-5-4-261123",
+          "requested_model": "glm-5.4",
+          "elapsed_ms": 20011,
+          "usage": {
+            "prompt_tokens": 10471,
+            "completion_tokens": 1068,
+            "total_tokens": 11539
+          },
+          "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "机会组合",
+          "method": "形态分析 / 技术组合",
+          "model": "deepseek-v4-1-flash-261214",
+          "requested_model": "deepseek-v4.1-flash",
+          "elapsed_ms": 18268,
+          "usage": {
+            "prompt_tokens": 1473,
+            "completion_tokens": 3118,
+            "total_tokens": 4591
+          },
+          "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "反向检验",
+          "method": "反证 / 替代品 / 获客验证",
+          "model": "doubao-seed-2-0-mini-260428",
+          "requested_model": "doubao-seed-2.0-mini",
+          "elapsed_ms": 7000,
+          "usage": {
+            "prompt_tokens": 3452,
+            "completion_tokens": 619,
+            "total_tokens": 4071
+          },
+          "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+          "source": "agent-plan/arkcli"
+        }
+      ],
+      "handoffs": [
+        {
+          "role": "线索侦察",
+          "method": "采集去重",
+          "output": {
+            "count": 85,
+            "matched": 1
+          }
+        },
+        {
+          "role": "需求分析",
+          "method": "JTBD / 用户任务",
+          "output": {
+            "signals": [
+              {
+                "ids": [
+                  14
+                ],
+                "audience": "美国个人纳税人",
+                "job": "把税务表格数据自动整理进报税软件",
+                "obstacle": "每年重复从PDF复制到TurboTax字段，耗时",
+                "alternative": "每年购买TurboTax手工填写",
+                "evidence_gap": "单条讨论，需求普遍性未知"
+              }
+            ]
+          },
+          "trace": {
+            "model": "glm-5-4-261123",
+            "requested_model": "glm-5.4",
+            "elapsed_ms": 20011,
+            "usage": {
+              "prompt_tokens": 10471,
+              "completion_tokens": 1068,
+              "total_tokens": 11539
+            },
+            "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "技术组合",
+          "method": "形态分析 / 技术组合",
+          "output": {
+            "audience": "美国个人纳税人",
+            "obstacle": "每年重复从PDF复制到报税软件字段；单条讨论，普遍性未知",
+            "components": [
+              "常见税表字段与软件输入项对照表",
+              "人工核对清单",
+              "文件命名与归档模板"
+            ],
+            "application": "用户在报税前按清单整理PDF中的关键数字，再手动录入软件，减少来回查找。",
+            "reach": "先在报税季节的Reddit个人理财版块发布可下载清单，收集使用反馈而非直接销售。",
+            "payment": "未知；单条讨论不足以判断付费意愿。",
+            "alternative": "每年购买TurboTax手工填写",
+            "framework": "形态分析组合需求（重复录入）、技术（字段对照清单）、触达（报税季社区内容）",
+            "test": "发布清单后统计下载量与自述节省时间的反馈，目标20份有效反馈。"
+          },
+          "trace": {
+            "model": "deepseek-v4-1-flash-261214",
+            "requested_model": "deepseek-v4.1-flash",
+            "elapsed_ms": 18268,
+            "usage": {
+              "prompt_tokens": 1473,
+              "completion_tokens": 3118,
+              "total_tokens": 4591
+            },
+            "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "反向审查",
+          "method": "反证 / 替代品 / 获客验证",
+          "output": {
+            "counterpoint": "仅基于单条讨论，需求普遍性不足，未验证用户实际使用后的效率提升",
+            "review": "需先收集更多报税季社区用户的使用反馈，判断需求真实度",
+            "decision": "暂缓"
+          },
+          "trace": {
+            "model": "doubao-seed-2-0-mini-260428",
+            "requested_model": "doubao-seed-2.0-mini",
+            "elapsed_ms": 7000,
+            "usage": {
+              "prompt_tokens": 3452,
+              "completion_tokens": 619,
+              "total_tokens": 4071
+            },
+            "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "推荐台",
+          "method": "编号及去重校验",
+          "output": {
+            "decision": "暂缓",
+            "test": null,
+            "matched": 1
+          }
+        }
+      ],
+      "signal_count": 85,
+      "status": "候选机会",
+      "audience": "美国个人纳税人",
+      "obstacle": "每年重复从PDF复制到报税软件字段；单条讨论，普遍性未知",
+      "components": [
+        "常见税表字段与软件输入项对照表",
+        "人工核对清单",
+        "文件命名与归档模板"
+      ],
+      "application": "用户在报税前按清单整理PDF中的关键数字，再手动录入软件，减少来回查找。",
+      "reach": "先在报税季节的Reddit个人理财版块发布可下载清单，收集使用反馈而非直接销售。",
+      "payment": "未知；单条讨论不足以判断付费意愿。",
+      "alternative": "每年购买TurboTax手工填写",
+      "framework": "形态分析组合需求（重复录入）、技术（字段对照清单）、触达（报税季社区内容）",
+      "test": "发布清单后统计下载量与自述节省时间的反馈，目标20份有效反馈。",
+      "region": "美国"
+    },
+    {
+      "title": "AI agent参与开发后的PR审查流程复盘模板",
+      "ids": [
+        22,
+        31,
+        18
+      ],
+      "counterpoint": "团队规模与付费意愿未知，复盘时间投入的可行性待验证",
+      "decision": "尝试",
+      "review": "需观察3个团队的试填效果，确认是否能形成可执行规则",
+      "evidence": [
+        {
+          "id": 22,
+          "title": "Ask HN: How is your team working together?",
+          "summary": "How is everyone working together, or not, heading into 2027? Basically it's boiled down to Slack for us. We're starting to embrace Claude Tag, But it's cheaper to give users their own subscriptions as well as diversity in terms of what they're able to do on their desktops right now. - We sort of use linear as a system of record, But it and the process has become very laggard to how we work. - We have little interest in sharing chat sessions Interested to hear what others think multiplayer AI loo",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50956906"
+        },
+        {
+          "id": 31,
+          "title": "Ask HN: Are PRs Pointless Now?",
+          "summary": "Genuinely curious, does anyone read them anymore? Have you fully automated PRs and if so, how did that go?",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50953666"
+        },
+        {
+          "id": 18,
+          "title": "Claude Code is killing the Clean Code star",
+          "summary": "I have not seen anyone here say they are still reading books on clean code, code quality, software engineering principles or talk about their favorite architectural patterns that they use to build robust high quality software. That is now a prompt; done by an agent. If you have made this specific topic your entire career and livelihood to go by, you might need to reconsider focusing on other things. The authors of some of those books have moved on. For example, Robert C. Martin (author of Clean ",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50957745"
+        }
+      ],
+      "category": 2,
+      "analysis": [
+        {
+          "stage": "需求识别",
+          "method": "JTBD / 用户任务",
+          "model": "glm-5-4-261123",
+          "requested_model": "glm-5.4",
+          "elapsed_ms": 20011,
+          "usage": {
+            "prompt_tokens": 10471,
+            "completion_tokens": 1068,
+            "total_tokens": 11539
+          },
+          "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "机会组合",
+          "method": "形态分析 / 技术组合",
+          "model": "deepseek-v4-1-flash-261214",
+          "requested_model": "deepseek-v4.1-flash",
+          "elapsed_ms": 18268,
+          "usage": {
+            "prompt_tokens": 1473,
+            "completion_tokens": 3118,
+            "total_tokens": 4591
+          },
+          "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "反向检验",
+          "method": "反证 / 替代品 / 获客验证",
+          "model": "doubao-seed-2-0-mini-260428",
+          "requested_model": "doubao-seed-2.0-mini",
+          "elapsed_ms": 7000,
+          "usage": {
+            "prompt_tokens": 3452,
+            "completion_tokens": 619,
+            "total_tokens": 4071
+          },
+          "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+          "source": "agent-plan/arkcli"
+        }
+      ],
+      "handoffs": [
+        {
+          "role": "线索侦察",
+          "method": "采集去重",
+          "output": {
+            "count": 85,
+            "matched": 3
+          }
+        },
+        {
+          "role": "需求分析",
+          "method": "JTBD / 用户任务",
+          "output": {
+            "signals": [
+              {
+                "ids": [
+                  22,
+                  31,
+                  18
+                ],
+                "audience": "软件团队/工程负责人",
+                "job": "在AI agent参与开发后重新设计协作流程与代码审查",
+                "obstacle": "传统工具（Linear、PR流程）与AI工作节奏不匹配；PR阅读价值下降",
+                "alternative": "Slack+个人AI订阅；自动化PR",
+                "evidence_gap": "团队规模与付费意愿未知"
+              }
+            ]
+          },
+          "trace": {
+            "model": "glm-5-4-261123",
+            "requested_model": "glm-5.4",
+            "elapsed_ms": 20011,
+            "usage": {
+              "prompt_tokens": 10471,
+              "completion_tokens": 1068,
+              "total_tokens": 11539
+            },
+            "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "技术组合",
+          "method": "形态分析 / 技术组合",
+          "output": {
+            "audience": "软件团队、工程负责人",
+            "obstacle": "传统工具与AI工作节奏不匹配、PR阅读价值下降；团队规模与付费意愿未知",
+            "components": [
+              "变更类型标签（生成/重构/配置）",
+              "人工审查触发条件清单",
+              "团队协作节奏复盘表"
+            ],
+            "application": "团队在迭代回顾中填写模板，识别哪些AI生成变更需要更严格审查。",
+            "reach": "在工程管理社区发布模板样例，邀请自述“已用AI agent提交PR”的团队做1小时复盘工作坊。",
+            "payment": "未知；先验证团队是否愿意投入复盘时间。",
+            "alternative": "Slack+个人AI订阅、自动化PR",
+            "framework": "形态分析组合需求（协作流程重设计）、技术（流程模板与标签体系）、触达（工程社区工作坊）",
+            "test": "与3个团队做模板试填，观察是否形成可执行的审查触发规则。"
+          },
+          "trace": {
+            "model": "deepseek-v4-1-flash-261214",
+            "requested_model": "deepseek-v4.1-flash",
+            "elapsed_ms": 18268,
+            "usage": {
+              "prompt_tokens": 1473,
+              "completion_tokens": 3118,
+              "total_tokens": 4591
+            },
+            "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "反向审查",
+          "method": "反证 / 替代品 / 获客验证",
+          "output": {
+            "counterpoint": "团队规模与付费意愿未知，复盘时间投入的可行性待验证",
+            "review": "需观察3个团队的试填效果，确认是否能形成可执行规则",
+            "decision": "尝试"
+          },
+          "trace": {
+            "model": "doubao-seed-2-0-mini-260428",
+            "requested_model": "doubao-seed-2.0-mini",
+            "elapsed_ms": 7000,
+            "usage": {
+              "prompt_tokens": 3452,
+              "completion_tokens": 619,
+              "total_tokens": 4071
+            },
+            "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "推荐台",
+          "method": "编号及去重校验",
+          "output": {
+            "decision": "尝试",
+            "test": null,
+            "matched": 3
+          }
+        }
+      ],
+      "signal_count": 85,
+      "status": "候选机会",
+      "audience": "软件团队、工程负责人",
+      "obstacle": "传统工具与AI工作节奏不匹配、PR阅读价值下降；团队规模与付费意愿未知",
+      "components": [
+        "变更类型标签（生成/重构/配置）",
+        "人工审查触发条件清单",
+        "团队协作节奏复盘表"
+      ],
+      "application": "团队在迭代回顾中填写模板，识别哪些AI生成变更需要更严格审查。",
+      "reach": "在工程管理社区发布模板样例，邀请自述“已用AI agent提交PR”的团队做1小时复盘工作坊。",
+      "payment": "未知；先验证团队是否愿意投入复盘时间。",
+      "alternative": "Slack+个人AI订阅、自动化PR",
+      "framework": "形态分析组合需求（协作流程重设计）、技术（流程模板与标签体系）、触达（工程社区工作坊）",
+      "test": "与3个团队做模板试填，观察是否形成可执行的审查触发规则。",
+      "region": "美国"
+    },
+    {
+      "title": "LLM账号可用性与能力波动记录工具",
+      "ids": [
+        15,
+        53,
+        43
+      ],
+      "counterpoint": "未验证用户是否会主动记录日志，申诉材料的实际使用场景待确认",
+      "decision": "尝试",
+      "review": "需收集用户日志样本，检查其是否能支撑申诉需求",
+      "evidence": [
+        {
+          "id": 15,
+          "title": "Ask HN: Do frontier labs make their AI more stupid before relaeses? If yes how?",
+          "summary": "I am a masters student in Data Science currently working on my thesis. I use LLMs during the whole process. Meaning I plan experiments to evaluate my methods and also let the AI write analysis tools in order to analyze it. The model I mostly used in the last 6 weeks was Opis 5.5. From my perspective it was really on point in the first weeks of usage while it recently dropped significantly in ability (understanding tasks, understand research direction, setup of experiments). Further it was misund",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50958895"
+        },
+        {
+          "id": 53,
+          "title": "[Google Gemini] gemini 不能指定模型了吗？会自动切换到“根据需求调整回答”",
+          "summary": "测试了好几个问题，指定了 Neon，思考等级选择“高”。回复速度很快，回复完后输入框旁边的模型就变成了“自动”。是刚刚发现的，今天上午还没有这样。 指定其他模型也一样，回复完了也会变成“自动”。 以前虽然偶尔繁忙的时候会自动调整模型，但只会从 Neon 调整为“Hydrogen+思考等级高”。而且再次选择 Neon 模型后重新生成往往能用 Neon 生成。",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265937#reply1"
+        },
+        {
+          "id": 43,
+          "title": "[OpenAI] OAI 还是做人的",
+          "summary": "前天周四下午，正用 codex 写代码呢，一个任务跑完发下下一条消息发不出去了，突然心里一惊完了，果真同时收到两封邮件 然后完犊子，心想我这个号从 23 年就在付费，怎么莫名其妙给 ban 了 然后就找了申诉，填了表格 本来都不抱期望准备 Apple 申请退款了，结果今天下午就收到了解封的邮件了",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265952#reply0"
+        }
+      ],
+      "category": 2,
+      "analysis": [
+        {
+          "stage": "需求识别",
+          "method": "JTBD / 用户任务",
+          "model": "glm-5-4-261123",
+          "requested_model": "glm-5.4",
+          "elapsed_ms": 20011,
+          "usage": {
+            "prompt_tokens": 10471,
+            "completion_tokens": 1068,
+            "total_tokens": 11539
+          },
+          "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "机会组合",
+          "method": "形态分析 / 技术组合",
+          "model": "deepseek-v4-1-flash-261214",
+          "requested_model": "deepseek-v4.1-flash",
+          "elapsed_ms": 18268,
+          "usage": {
+            "prompt_tokens": 1473,
+            "completion_tokens": 3118,
+            "total_tokens": 4591
+          },
+          "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "反向检验",
+          "method": "反证 / 替代品 / 获客验证",
+          "model": "doubao-seed-2-0-mini-260428",
+          "requested_model": "doubao-seed-2.0-mini",
+          "elapsed_ms": 7000,
+          "usage": {
+            "prompt_tokens": 3452,
+            "completion_tokens": 619,
+            "total_tokens": 4071
+          },
+          "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+          "source": "agent-plan/arkcli"
+        }
+      ],
+      "handoffs": [
+        {
+          "role": "线索侦察",
+          "method": "采集去重",
+          "output": {
+            "count": 85,
+            "matched": 3
+          }
+        },
+        {
+          "role": "需求分析",
+          "method": "JTBD / 用户任务",
+          "output": {
+            "signals": [
+              {
+                "ids": [
+                  15,
+                  53,
+                  43
+                ],
+                "audience": "依赖LLM的研究者/开发者",
+                "job": "获得稳定、可预期的模型能力与账号可用性",
+                "obstacle": "模型能力波动、静默降级、账号误封且申诉路径不明",
+                "alternative": "切换模型供应商、申诉",
+                "evidence_gap": "能力下降是否普遍未知"
+              },
+              {
+                "ids": [
+                  6,
+                  26,
+                  24,
+                  43
+                ],
+                "audience": "数字资产持有者",
+                "job": "保住对域名、游戏账号、付费账号的所有权与访问权",
+                "obstacle": "平台单方面封禁、KYC流程不安全、申诉困难",
+                "alternative": "申诉、退款、换平台",
+                "evidence_gap": "跨平台普遍性未知，但美国与中国均有信号"
+              }
+            ]
+          },
+          "trace": {
+            "model": "glm-5-4-261123",
+            "requested_model": "glm-5.4",
+            "elapsed_ms": 20011,
+            "usage": {
+              "prompt_tokens": 10471,
+              "completion_tokens": 1068,
+              "total_tokens": 11539
+            },
+            "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "技术组合",
+          "method": "形态分析 / 技术组合",
+          "output": {
+            "audience": "依赖LLM的研究者、开发者",
+            "obstacle": "模型能力波动、静默降级、账号误封且申诉路径不明；普遍性未知",
+            "components": [
+              "自记录能力观察日志模板",
+              "申诉材料整理清单",
+              "供应商切换核对表"
+            ],
+            "application": "用户在遇到异常时记录时间、任务、输出差异，形成可提交的申诉材料。",
+            "reach": "在LLM开发者论坛发布日志模板，面向自述“遇到账号误封或输出异常”的用户征集样例。",
+            "payment": "未知；工具本身免费模板，付费点未验证。",
+            "alternative": "切换模型供应商、申诉",
+            "framework": "形态分析组合需求（稳定预期）、技术（自记录与申诉材料模板）、触达（开发者论坛）",
+            "test": "收集10份用户自记录日志，检查是否足以支撑一份申诉材料。"
+          },
+          "trace": {
+            "model": "deepseek-v4-1-flash-261214",
+            "requested_model": "deepseek-v4.1-flash",
+            "elapsed_ms": 18268,
+            "usage": {
+              "prompt_tokens": 1473,
+              "completion_tokens": 3118,
+              "total_tokens": 4591
+            },
+            "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "反向审查",
+          "method": "反证 / 替代品 / 获客验证",
+          "output": {
+            "counterpoint": "未验证用户是否会主动记录日志，申诉材料的实际使用场景待确认",
+            "review": "需收集用户日志样本，检查其是否能支撑申诉需求",
+            "decision": "尝试"
+          },
+          "trace": {
+            "model": "doubao-seed-2-0-mini-260428",
+            "requested_model": "doubao-seed-2.0-mini",
+            "elapsed_ms": 7000,
+            "usage": {
+              "prompt_tokens": 3452,
+              "completion_tokens": 619,
+              "total_tokens": 4071
+            },
+            "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "推荐台",
+          "method": "编号及去重校验",
+          "output": {
+            "decision": "尝试",
+            "test": null,
+            "matched": 3
+          }
+        }
+      ],
+      "signal_count": 85,
+      "status": "候选机会",
+      "audience": "依赖LLM的研究者、开发者",
+      "obstacle": "模型能力波动、静默降级、账号误封且申诉路径不明；普遍性未知",
+      "components": [
+        "自记录能力观察日志模板",
+        "申诉材料整理清单",
+        "供应商切换核对表"
+      ],
+      "application": "用户在遇到异常时记录时间、任务、输出差异，形成可提交的申诉材料。",
+      "reach": "在LLM开发者论坛发布日志模板，面向自述“遇到账号误封或输出异常”的用户征集样例。",
+      "payment": "未知；工具本身免费模板，付费点未验证。",
+      "alternative": "切换模型供应商、申诉",
+      "framework": "形态分析组合需求（稳定预期）、技术（自记录与申诉材料模板）、触达（开发者论坛）",
+      "test": "收集10份用户自记录日志，检查是否足以支撑一份申诉材料。",
+      "region": "美国"
+    },
+    {
+      "title": "本地大模型硬件适配自检清单",
+      "ids": [
+        40,
+        85,
+        66,
+        84
+      ],
+      "counterpoint": "受众规模未知，社区用户补充硬件组合案例的意愿待验证",
+      "decision": "尝试",
+      "review": "需收集20条硬件反馈，确认清单覆盖卡点的有效性",
+      "evidence": [
+        {
+          "id": 40,
+          "title": "[问与答] 大家跑本地模型吗？",
+          "summary": "都用啥配置机器，我有一台 64G 的 MBP M4PRO 可以吗？",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265956#reply1"
+        },
+        {
+          "id": 85,
+          "title": "Show HN: Local AI terminal tools over llama.cpp and Markdown knowledge",
+          "summary": "Comments",
+          "region": "美国",
+          "url": "https://github.com/Dmytroportianka/local-ai-toolkit"
+        },
+        {
+          "id": 66,
+          "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+          "summary": "Comments",
+          "region": "美国",
+          "url": "https://github.com/V3sr/chonk.cpp"
+        },
+        {
+          "id": 84,
+          "title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
+          "summary": "Comments",
+          "region": "美国",
+          "url": "https://github.com/cleett/amda"
+        }
+      ],
+      "category": 2,
+      "analysis": [
+        {
+          "stage": "需求识别",
+          "method": "JTBD / 用户任务",
+          "model": "glm-5-4-261123",
+          "requested_model": "glm-5.4",
+          "elapsed_ms": 20011,
+          "usage": {
+            "prompt_tokens": 10471,
+            "completion_tokens": 1068,
+            "total_tokens": 11539
+          },
+          "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "机会组合",
+          "method": "形态分析 / 技术组合",
+          "model": "deepseek-v4-1-flash-261214",
+          "requested_model": "deepseek-v4.1-flash",
+          "elapsed_ms": 18268,
+          "usage": {
+            "prompt_tokens": 1473,
+            "completion_tokens": 3118,
+            "total_tokens": 4591
+          },
+          "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "反向检验",
+          "method": "反证 / 替代品 / 获客验证",
+          "model": "doubao-seed-2-0-mini-260428",
+          "requested_model": "doubao-seed-2.0-mini",
+          "elapsed_ms": 7000,
+          "usage": {
+            "prompt_tokens": 3452,
+            "completion_tokens": 619,
+            "total_tokens": 4071
+          },
+          "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+          "source": "agent-plan/arkcli"
+        }
+      ],
+      "handoffs": [
+        {
+          "role": "线索侦察",
+          "method": "采集去重",
+          "output": {
+            "count": 85,
+            "matched": 4
+          }
+        },
+        {
+          "role": "需求分析",
+          "method": "JTBD / 用户任务",
+          "output": {
+            "signals": [
+              {
+                "ids": [
+                  40,
+                  85,
+                  66,
+                  84
+                ],
+                "audience": "本地模型爱好者",
+                "job": "在自有硬件上低成本运行可用的大模型",
+                "obstacle": "硬件门槛、CUDA生态限制（AMD支持差）、性能调优",
+                "alternative": "llama.cpp、消费级GPU",
+                "evidence_gap": "中文与英文社区均有信号，但规模未知"
+              }
+            ]
+          },
+          "trace": {
+            "model": "glm-5-4-261123",
+            "requested_model": "glm-5.4",
+            "elapsed_ms": 20011,
+            "usage": {
+              "prompt_tokens": 10471,
+              "completion_tokens": 1068,
+              "total_tokens": 11539
+            },
+            "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "技术组合",
+          "method": "形态分析 / 技术组合",
+          "output": {
+            "audience": "本地模型爱好者",
+            "obstacle": "硬件门槛、CUDA生态限制、性能调优；规模未知",
+            "components": [
+              "硬件与推理框架兼容性自检表",
+              "常见参数调优说明",
+              "社区经验链接索引"
+            ],
+            "application": "用户在购买或配置前按清单核对显卡、内存与框架支持情况。",
+            "reach": "在中文与英文本地模型社区发布自检表，收集用户补充的硬件组合案例。",
+            "payment": "未知；先验证清单使用率与补充意愿。",
+            "alternative": "llama.cpp、消费级GPU",
+            "framework": "形态分析组合需求（低成本本地运行）、技术（兼容性自检与调优说明）、触达（双语社区索引）",
+            "test": "发布后收集20条硬件组合反馈，检查清单是否覆盖主要卡点。"
+          },
+          "trace": {
+            "model": "deepseek-v4-1-flash-261214",
+            "requested_model": "deepseek-v4.1-flash",
+            "elapsed_ms": 18268,
+            "usage": {
+              "prompt_tokens": 1473,
+              "completion_tokens": 3118,
+              "total_tokens": 4591
+            },
+            "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "反向审查",
+          "method": "反证 / 替代品 / 获客验证",
+          "output": {
+            "counterpoint": "受众规模未知，社区用户补充硬件组合案例的意愿待验证",
+            "review": "需收集20条硬件反馈，确认清单覆盖卡点的有效性",
+            "decision": "尝试"
+          },
+          "trace": {
+            "model": "doubao-seed-2-0-mini-260428",
+            "requested_model": "doubao-seed-2.0-mini",
+            "elapsed_ms": 7000,
+            "usage": {
+              "prompt_tokens": 3452,
+              "completion_tokens": 619,
+              "total_tokens": 4071
+            },
+            "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "推荐台",
+          "method": "编号及去重校验",
+          "output": {
+            "decision": "尝试",
+            "test": null,
+            "matched": 4
+          }
+        }
+      ],
+      "signal_count": 85,
+      "status": "候选机会",
+      "audience": "本地模型爱好者",
+      "obstacle": "硬件门槛、CUDA生态限制、性能调优；规模未知",
+      "components": [
+        "硬件与推理框架兼容性自检表",
+        "常见参数调优说明",
+        "社区经验链接索引"
+      ],
+      "application": "用户在购买或配置前按清单核对显卡、内存与框架支持情况。",
+      "reach": "在中文与英文本地模型社区发布自检表，收集用户补充的硬件组合案例。",
+      "payment": "未知；先验证清单使用率与补充意愿。",
+      "alternative": "llama.cpp、消费级GPU",
+      "framework": "形态分析组合需求（低成本本地运行）、技术（兼容性自检与调优说明）、触达（双语社区索引）",
+      "test": "发布后收集20条硬件组合反馈，检查清单是否覆盖主要卡点。",
+      "region": "中国"
+    },
+    {
+      "title": "小红书图文AI工作流拆解卡",
+      "ids": [
+        37,
+        48,
+        64
+      ],
+      "counterpoint": "付费意愿与留存未知，多步骤流程拆分后的效率提升待验证",
+      "decision": "尝试",
+      "review": "需跟踪20份拆解卡用户的执行情况，判断步骤复用性",
+      "evidence": [
+        {
+          "id": 37,
+          "title": "[分享创造] 做了一个叫「墨河」的 AI 图文创作工具，想让做小红书图文这件事简单一点",
+          "summary": "大家好，最近一直在折腾一个自己的产品，叫墨河（InkRiver），今天想拿出来给大家看看。 地址： https://inkriver.app 起初有一个很简单的想法。 现在 AI 写文章已经挺厉害了，AI 生成图片也越来越好了，但真要用它们做出一篇自己愿意发出去的小红书图文，还是挺折腾的。 有时候脑子里明明有一个不错的想法，等到真正开始做的时候，却要考虑一堆事情。 标题怎么起？内容怎么组织？哪些内容放在封面上？一篇笔记拆成几张图比较合适？每张图分别讲什么？怎么让这几张图看起来像是同一个人做的？ 好不容易生成了几张图，发现其中一张不太满意，又得回去改提示词。 我就在想，这些事情能不能放在一个工具里完成？ 于是就有了墨河。 墨河能做什么？ 你可以丢给它一句想法、一段笔记，或者一份已经整理好的资料。 比如： 我想写一篇给刚开始独立开发的人看的小红书笔记，聊聊做第一个产品时容易踩的坑，结合自己的经历，做成 5 张图。 接下来，墨河会和你一起把这件事做完。 帮你梳理想表达的内容，确定目标读者和选题方向。 根据内容推荐几种不同的视觉风格。 把内容拆成故事板，规划每一页的文字和画面。 先生成一张封面",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265959#reply0"
+        },
+        {
+          "id": 48,
+          "title": "[分享创造] 自己做了个生肉漫画 AI 翻译工具 Rawless，支持整话 CBZ/ZIP/PDF 与韩漫长条漫",
+          "summary": "平时追日漫和韩漫生肉的时候，用过不少现成的漫画翻译工具，但一直有几个挺难受的痛点： 要么一上来就强迫注册、弹图形验证码； 要么擦字太粗暴，把韩漫的发光系统框、背景网点甚至纯插画上的拟声词（SFX）糊成一团； 要么字嵌回去直接越界挡画面，或者翻一整话下来，主角名字和技能名每页都不一样； 还有不少工具只做按月自动续费，偶尔看几话的话性价比很低。 于是自己抽空做了 Rawless（名字取自 Raw 生肉 + less），自己用了一段时间了效果还不错，刷生肉方便多了，刚把 MVP 推上线，发来 V 站请大家体验和拍砖，有任务体验问题欢迎留言～～ 网址： https://rawless.app",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265947#reply0"
+        },
+        {
+          "id": 64,
+          "title": "淘宝开店两年多，我开始用 AI 打理自己的生意",
+          "summary": "夫妻兼职开店的第三年，我们不仅对经营有了更成熟的理解，也开始借助 AI 更从容地应对各种困难。 查看全文",
+          "region": "中国",
+          "url": "https://sspai.com/post/120090"
+        }
+      ],
+      "category": 2,
+      "analysis": [
+        {
+          "stage": "需求识别",
+          "method": "JTBD / 用户任务",
+          "model": "glm-5-4-261123",
+          "requested_model": "glm-5.4",
+          "elapsed_ms": 20011,
+          "usage": {
+            "prompt_tokens": 10471,
+            "completion_tokens": 1068,
+            "total_tokens": 11539
+          },
+          "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "机会组合",
+          "method": "形态分析 / 技术组合",
+          "model": "deepseek-v4-1-flash-261214",
+          "requested_model": "deepseek-v4.1-flash",
+          "elapsed_ms": 18268,
+          "usage": {
+            "prompt_tokens": 1473,
+            "completion_tokens": 3118,
+            "total_tokens": 4591
+          },
+          "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "反向检验",
+          "method": "反证 / 替代品 / 获客验证",
+          "model": "doubao-seed-2-0-mini-260428",
+          "requested_model": "doubao-seed-2.0-mini",
+          "elapsed_ms": 7000,
+          "usage": {
+            "prompt_tokens": 3452,
+            "completion_tokens": 619,
+            "total_tokens": 4071
+          },
+          "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+          "source": "agent-plan/arkcli"
+        }
+      ],
+      "handoffs": [
+        {
+          "role": "线索侦察",
+          "method": "采集去重",
+          "output": {
+            "count": 85,
+            "matched": 3
+          }
+        },
+        {
+          "role": "需求分析",
+          "method": "JTBD / 用户任务",
+          "output": {
+            "signals": [
+              {
+                "ids": [
+                  37,
+                  48,
+                  64
+                ],
+                "audience": "内容创作者/小商家（中国）",
+                "job": "用AI高效产出可发布的图文内容（小红书、漫画翻译、店铺经营）",
+                "obstacle": "多步骤流程割裂：选题、拆图、风格一致性、排版需反复调整",
+                "alternative": "手动组合多个AI工具、现有翻译/排版工具",
+                "evidence_gap": "付费意愿与留存未知"
+              }
+            ]
+          },
+          "trace": {
+            "model": "glm-5-4-261123",
+            "requested_model": "glm-5.4",
+            "elapsed_ms": 20011,
+            "usage": {
+              "prompt_tokens": 10471,
+              "completion_tokens": 1068,
+              "total_tokens": 11539
+            },
+            "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "技术组合",
+          "method": "形态分析 / 技术组合",
+          "output": {
+            "audience": "内容创作者、小商家（中国）",
+            "obstacle": "多步骤流程割裂、风格一致性需反复调整；付费意愿与留存未知",
+            "components": [
+              "选题到排版的步骤拆解卡",
+              "风格一致性检查点",
+              "工具组合示例（不绑定单一供应商）"
+            ],
+            "application": "创作者按卡片逐步骤执行，减少在多个AI工具间反复切换。",
+            "reach": "在小红书发布工作流拆解样例，邀请评论区自述“多工具反复调整”的创作者试用。",
+            "payment": "未知；先验证是否愿意为模板或社群付费。",
+            "alternative": "手动组合多个AI工具、现有翻译/排版工具",
+            "framework": "形态分析组合需求（图文产出效率）、技术（工作流拆解卡）、触达（小红书内容分发）",
+            "test": "发放20份拆解卡，跟踪1周内是否按步骤完成一篇图文。"
+          },
+          "trace": {
+            "model": "deepseek-v4-1-flash-261214",
+            "requested_model": "deepseek-v4.1-flash",
+            "elapsed_ms": 18268,
+            "usage": {
+              "prompt_tokens": 1473,
+              "completion_tokens": 3118,
+              "total_tokens": 4591
+            },
+            "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "反向审查",
+          "method": "反证 / 替代品 / 获客验证",
+          "output": {
+            "counterpoint": "付费意愿与留存未知，多步骤流程拆分后的效率提升待验证",
+            "review": "需跟踪20份拆解卡用户的执行情况，判断步骤复用性",
+            "decision": "尝试"
+          },
+          "trace": {
+            "model": "doubao-seed-2-0-mini-260428",
+            "requested_model": "doubao-seed-2.0-mini",
+            "elapsed_ms": 7000,
+            "usage": {
+              "prompt_tokens": 3452,
+              "completion_tokens": 619,
+              "total_tokens": 4071
+            },
+            "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "推荐台",
+          "method": "编号及去重校验",
+          "output": {
+            "decision": "尝试",
+            "test": null,
+            "matched": 3
+          }
+        }
+      ],
+      "signal_count": 85,
+      "status": "候选机会",
+      "audience": "内容创作者、小商家（中国）",
+      "obstacle": "多步骤流程割裂、风格一致性需反复调整；付费意愿与留存未知",
+      "components": [
+        "选题到排版的步骤拆解卡",
+        "风格一致性检查点",
+        "工具组合示例（不绑定单一供应商）"
+      ],
+      "application": "创作者按卡片逐步骤执行，减少在多个AI工具间反复切换。",
+      "reach": "在小红书发布工作流拆解样例，邀请评论区自述“多工具反复调整”的创作者试用。",
+      "payment": "未知；先验证是否愿意为模板或社群付费。",
+      "alternative": "手动组合多个AI工具、现有翻译/排版工具",
+      "framework": "形态分析组合需求（图文产出效率）、技术（工作流拆解卡）、触达（小红书内容分发）",
+      "test": "发放20份拆解卡，跟踪1周内是否按步骤完成一篇图文。",
+      "region": "中国"
+    },
+    {
+      "title": "海外模型API调用成本透明记录表",
+      "ids": [
+        42,
+        46,
+        50,
+        36
+      ],
+      "counterpoint": "推广帖占比高，真实痛点用户的筛选难度大，付费信号未明确",
+      "decision": "尝试",
+      "review": "需访谈10名非推广用户，确认记录表是否能揭示隐性成本",
+      "evidence": [
+        {
+          "id": 42,
+          "title": "[推广] 你们的 Claude API 成本最近涨了吗？",
+          "summary": "元启 AI | 2026-12-19 这两天有个用户问我：他们 Claude 账单从 $300 跳到 $450，业务量根本没增加，问是怎么回事。 我看了下日志数据，发现问题不在 Claude，而在 超时重试 。 什么意思 当 API 超时时，应用会自动重试。重试次数增加 → 额外的 token 消耗。 这个用户的情况大概是： 超时率约 15% 每次超时重试几次 结果账单多了 $150 关键是：账单上看不出哪些是\"业务\"哪些是\"重试\"。 看起来就像\"这个月业务增长了\"。 我怎么发现这个 我们这边有个观察：最近来咨询的用户，Claude 账单涨幅比较大的，大多数原因都在超时重试上，而不是因为业务量真的增加了。 问了几个用户，确实有这个问题。 这东西怎么解决 自己搭代理 成本高（服务器 + 多地区部署） 时间长 有风险 用聚合平台 我们就是做这个的 改一行代码 超时率能显著降低 client = Anthropic(base_url=\"https://api.yqiai.ai\", api_key=\"sk-yqi-xxx\") 数据 这是我们在自己的平台上看到的数据对比： 指标 官方 通过我们 ",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265953#reply0"
+        },
+        {
+          "id": 46,
+          "title": "[推广] [茉莉 API] 注册免费送两美刀，276 个模型一个 Key，稳定的官方企业级渠道，36 个月稳定运营",
+          "summary": "站点： https://moliapi.com 充值：最低 1 美元起，按 token 计费，倍率全部公开；充得多折扣更多 常用模型（同一个 Key，改 base_url 就能用） gpt-6.3-astra / gpt-6.1-sol claude-opus-5-5 / claude-fable-5-2 gemini-3.8-flash gpt-image-2.5-sunburst / deepseek-v4.1-flash 全站 276 个模型，24 家上游，对话 145 / 图像 48 / 音视频 76 协议：OpenAI、Anthropic、Gemini 三种都原生支持。Claude Code、Codex、Cursor 直接换 base_url，不用套转换层；模型名前加 new- 能调到客户端下拉里没有的新模型 1、注册 moliapi.com 2、本帖回你的 UID（个人设置那一串 id） 3、看到都会送两美刀额度（充完会 @你） 一个账号限领一次，额度有效期一个月 低价分组高峰会排队，急用的选标准组",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265949#reply1"
+        },
+        {
+          "id": 50,
+          "title": "[推广] 限时特惠, CCMAX 0.6x, gemini ultra 0.4x, 满血 0 注入高缓存",
+          "summary": "claude 99%缓存, gemini ultra 95%缓存, 全都是满血 0 注入, 不挂梯子即可使用 自研桌面 coding agent 客户端, 下载即用无需手动配置 支持自定义各种插件以及 mcp 新账户内置 2 刀体验金, 无手续费, 在帖子下方留下你的 qq 号或者进入 qq 群联系找售后可以再领取 3 刀体验金 填写邀请码可得 5%返现 qq 交流群: 1136907999 官网: https://www.myharnessai.com/ 支持从第三方客户端一键迁移对话, 项目, 项目提示词, 项目记忆全局记忆, 插件, skill, mcp 支持的客户端如下: dsh, zcode, codex, claude code, antigravity, hermes, cherry studio",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265943#reply0"
+        },
+        {
+          "id": 36,
+          "title": "[推广] 最新 deepseek 1214 免费薅",
+          "summary": "商汤小浣熊送 12000 积分，约等于 9600 万 token 的 DeepSeek 用量 先说结论：通过邀请链接注册商汤小浣熊，新用户最高能拿 12000 积分。不付费也能拿满 10000 分，积分有效期 1 年。 这积分到底值多少？ 小浣熊官方界面不露模型名，但它的模型网关是 OpenAI 兼容接口，社区已经实测把登录态包成本地 API 网关，接进 Claude Code / Codex 使用，模型目录里有 DeepSeek V4.1 Flash。 按社区实测的扣费口径： DeepSeek V4.1 Flash 倍率 x0.25，约 0.125 分 / 千 token 10000 分 ≈ 8000 万 token 12000 分 ≈ 9600 万 token 就算按官方积分充值价折算，12000 分也约值 ¥68~79 之后每天还能手动领 300 积分，相当于每天白送约 240 万 token 积分怎么拿满： ✅ 通过邀请链接注册：+3000 ✅ 下载桌面端登录：+3000 ✅ 下载移动端 App 登录：+3000 ✅ 7 天内活跃 3 天：+1000 ✅ 30 天内首次付费：+",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265960#reply0"
+        }
+      ],
+      "category": 2,
+      "analysis": [
+        {
+          "stage": "需求识别",
+          "method": "JTBD / 用户任务",
+          "model": "glm-5-4-261123",
+          "requested_model": "glm-5.4",
+          "elapsed_ms": 20011,
+          "usage": {
+            "prompt_tokens": 10471,
+            "completion_tokens": 1068,
+            "total_tokens": 11539
+          },
+          "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "机会组合",
+          "method": "形态分析 / 技术组合",
+          "model": "deepseek-v4-1-flash-261214",
+          "requested_model": "deepseek-v4.1-flash",
+          "elapsed_ms": 18268,
+          "usage": {
+            "prompt_tokens": 1473,
+            "completion_tokens": 3118,
+            "total_tokens": 4591
+          },
+          "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "反向检验",
+          "method": "反证 / 替代品 / 获客验证",
+          "model": "doubao-seed-2-0-mini-260428",
+          "requested_model": "doubao-seed-2.0-mini",
+          "elapsed_ms": 7000,
+          "usage": {
+            "prompt_tokens": 3452,
+            "completion_tokens": 619,
+            "total_tokens": 4071
+          },
+          "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+          "source": "agent-plan/arkcli"
+        }
+      ],
+      "handoffs": [
+        {
+          "role": "线索侦察",
+          "method": "采集去重",
+          "output": {
+            "count": 85,
+            "matched": 4
+          }
+        },
+        {
+          "role": "需求分析",
+          "method": "JTBD / 用户任务",
+          "output": {
+            "signals": [
+              {
+                "ids": [
+                  42,
+                  46,
+                  50,
+                  36
+                ],
+                "audience": "AI API使用者（中国）",
+                "job": "以低成本、稳定地调用海外模型API",
+                "obstacle": "官方渠道访问难、超时重试导致隐性成本、账单不透明",
+                "alternative": "API聚合/中转平台、免费积分薅取",
+                "evidence_gap": "推广帖居多，真实用户痛点比例需剥离验证"
+              }
+            ]
+          },
+          "trace": {
+            "model": "glm-5-4-261123",
+            "requested_model": "glm-5.4",
+            "elapsed_ms": 20011,
+            "usage": {
+              "prompt_tokens": 10471,
+              "completion_tokens": 1068,
+              "total_tokens": 11539
+            },
+            "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "技术组合",
+          "method": "形态分析 / 技术组合",
+          "output": {
+            "audience": "AI API使用者（中国）",
+            "obstacle": "官方渠道访问难、超时重试导致隐性成本、账单不透明；推广帖居多需剥离验证",
+            "components": [
+              "调用与重试日志模板",
+              "隐性成本估算表",
+              "账单核对清单"
+            ],
+            "application": "用户手动记录调用与重试次数，估算超时带来的额外成本并与账单核对。",
+            "reach": "在API使用者社群发布记录表，先筛选非推广帖中的自述痛点用户进行访谈。",
+            "payment": "未知；推广帖比例高，付费信号需单独验证。",
+            "alternative": "API聚合/中转平台、免费积分薅取",
+            "framework": "形态分析组合需求（低成本稳定调用）、技术（调用日志与成本估算）、触达（社群筛选非推广用户）",
+            "test": "访谈10名非推广帖自述用户，检查记录表是否揭示其未察觉的重试成本。"
+          },
+          "trace": {
+            "model": "deepseek-v4-1-flash-261214",
+            "requested_model": "deepseek-v4.1-flash",
+            "elapsed_ms": 18268,
+            "usage": {
+              "prompt_tokens": 1473,
+              "completion_tokens": 3118,
+              "total_tokens": 4591
+            },
+            "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "反向审查",
+          "method": "反证 / 替代品 / 获客验证",
+          "output": {
+            "counterpoint": "推广帖占比高，真实痛点用户的筛选难度大，付费信号未明确",
+            "review": "需访谈10名非推广用户，确认记录表是否能揭示隐性成本",
+            "decision": "尝试"
+          },
+          "trace": {
+            "model": "doubao-seed-2-0-mini-260428",
+            "requested_model": "doubao-seed-2.0-mini",
+            "elapsed_ms": 7000,
+            "usage": {
+              "prompt_tokens": 3452,
+              "completion_tokens": 619,
+              "total_tokens": 4071
+            },
+            "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "推荐台",
+          "method": "编号及去重校验",
+          "output": {
+            "decision": "尝试",
+            "test": null,
+            "matched": 4
+          }
+        }
+      ],
+      "signal_count": 85,
+      "status": "候选机会",
+      "audience": "AI API使用者（中国）",
+      "obstacle": "官方渠道访问难、超时重试导致隐性成本、账单不透明；推广帖居多需剥离验证",
+      "components": [
+        "调用与重试日志模板",
+        "隐性成本估算表",
+        "账单核对清单"
+      ],
+      "application": "用户手动记录调用与重试次数，估算超时带来的额外成本并与账单核对。",
+      "reach": "在API使用者社群发布记录表，先筛选非推广帖中的自述痛点用户进行访谈。",
+      "payment": "未知；推广帖比例高，付费信号需单独验证。",
+      "alternative": "API聚合/中转平台、免费积分薅取",
+      "framework": "形态分析组合需求（低成本稳定调用）、技术（调用日志与成本估算）、触达（社群筛选非推广用户）",
+      "test": "访谈10名非推广帖自述用户，检查记录表是否揭示其未察觉的重试成本。",
+      "region": "中国"
+    },
+    {
+      "title": "离线隐私工具选型对照卡",
+      "ids": [
+        47,
+        60
+      ],
+      "counterpoint": "受众规模与商业化可行性未知，自评模板的实用性待验证",
+      "decision": "尝试",
+      "review": "需收集15份自评模板，观察是否帮助用户缩小工具范围",
+      "evidence": [
+        {
+          "id": 47,
+          "title": "[分享创造] [开源] 跨端原生 Rust 启动器 Lumen 发了 v0.13.0（60s 演示片）：双击 Ctrl、局域网模型、剪贴板多选连贴",
+          "summary": "业余时间用 Rust + 原生系统壳（macOS AppKit / Windows Win32 + WebView2）写的开源启动器 Lumen（MIT，完全免费无订阅）正式发了 v0.13.0（build 85），顺手做了一支 60 秒中英双语宣传片串了一遍核心用法： B 站中文横屏： https://www.bilibili.com/video/BV1F8ULzUENy/ GitHub 仓库： https://github.com/Surfire/Lumen 交代两个透明口径（免得被极客朋友误会）： 片头 0.536 ms（P95 0.644 ms / P99 0.771 ms）是 M5 Max 上 100 万合成测试文件、预热后常驻服务 JSONL 文件名查询的结果，不含首次建库、窗口唤起和渲染，也不是竞品排名； 片中操作卡片为了手机看得清楚做了简化重绘，真正的 120fps 同机黑盒 GUI 横评（对标 Spotlight / Raycast / Alfred 5，用仓库里的 benchmarks/launcher-bench 实跑）还在排队出炉。 v0.13.0 最值得升级的",
+          "region": "中国",
+          "url": "https://www.v2ex.com/t/1265948#reply0"
+        },
+        {
+          "id": 60,
+          "title": "受够了在隐私和手感之间做选择，我自己做了款 iOS 输入法：Lokey",
+          "summary": "Lokey 是一款主打离线输入的 iOS 中文输入法，在尽可能还原原生键盘手感的同时，支持自定义词库、本地纠错和多种拼音输入方案。 查看全文",
+          "region": "中国",
+          "url": "https://sspai.com/post/119798"
+        }
+      ],
+      "category": 2,
+      "analysis": [
+        {
+          "stage": "需求识别",
+          "method": "JTBD / 用户任务",
+          "model": "glm-5-4-261123",
+          "requested_model": "glm-5.4",
+          "elapsed_ms": 20011,
+          "usage": {
+            "prompt_tokens": 10471,
+            "completion_tokens": 1068,
+            "total_tokens": 11539
+          },
+          "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "机会组合",
+          "method": "形态分析 / 技术组合",
+          "model": "deepseek-v4-1-flash-261214",
+          "requested_model": "deepseek-v4.1-flash",
+          "elapsed_ms": 18268,
+          "usage": {
+            "prompt_tokens": 1473,
+            "completion_tokens": 3118,
+            "total_tokens": 4591
+          },
+          "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+          "source": "agent-plan/arkcli"
+        },
+        {
+          "stage": "反向检验",
+          "method": "反证 / 替代品 / 获客验证",
+          "model": "doubao-seed-2-0-mini-260428",
+          "requested_model": "doubao-seed-2.0-mini",
+          "elapsed_ms": 7000,
+          "usage": {
+            "prompt_tokens": 3452,
+            "completion_tokens": 619,
+            "total_tokens": 4071
+          },
+          "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+          "source": "agent-plan/arkcli"
+        }
+      ],
+      "handoffs": [
+        {
+          "role": "线索侦察",
+          "method": "采集去重",
+          "output": {
+            "count": 85,
+            "matched": 2
+          }
+        },
+        {
+          "role": "需求分析",
+          "method": "JTBD / 用户任务",
+          "output": {
+            "signals": [
+              {
+                "ids": [
+                  47,
+                  60
+                ],
+                "audience": "注重效率与隐私的中国用户",
+                "job": "获得快速、离线、隐私友好的本地效率工具（启动器、输入法）",
+                "obstacle": "现有工具在隐私与手感间难两全",
+                "alternative": "系统自带工具、Raycast等",
+                "evidence_gap": "受众规模与商业化可行性未知"
+              }
+            ]
+          },
+          "trace": {
+            "model": "glm-5-4-261123",
+            "requested_model": "glm-5.4",
+            "elapsed_ms": 20011,
+            "usage": {
+              "prompt_tokens": 10471,
+              "completion_tokens": 1068,
+              "total_tokens": 11539
+            },
+            "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "技术组合",
+          "method": "形态分析 / 技术组合",
+          "output": {
+            "audience": "注重效率与隐私的中国用户",
+            "obstacle": "现有工具隐私与手感难两全；受众规模与商业化未知",
+            "components": [
+              "权限与联网行为对照卡",
+              "离线能力检查表",
+              "个人手感自评模板"
+            ],
+            "application": "用户在选择启动器或输入法前按卡片核对权限与离线能力。",
+            "reach": "在隐私工具讨论社区发布对照卡，邀请自述“想要离线但怕难用”的用户填写自评。",
+            "payment": "未知；先验证对照卡是否被实际使用。",
+            "alternative": "系统自带工具、Raycast等",
+            "framework": "形态分析组合需求（离线隐私效率）、技术（权限对照与自评模板）、触达（隐私工具社区）",
+            "test": "收集15份自评模板，观察是否帮助用户缩小候选工具范围。"
+          },
+          "trace": {
+            "model": "deepseek-v4-1-flash-261214",
+            "requested_model": "deepseek-v4.1-flash",
+            "elapsed_ms": 18268,
+            "usage": {
+              "prompt_tokens": 1473,
+              "completion_tokens": 3118,
+              "total_tokens": 4591
+            },
+            "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "反向审查",
+          "method": "反证 / 替代品 / 获客验证",
+          "output": {
+            "counterpoint": "受众规模与商业化可行性未知，自评模板的实用性待验证",
+            "review": "需收集15份自评模板，观察是否帮助用户缩小工具范围",
+            "decision": "尝试"
+          },
+          "trace": {
+            "model": "doubao-seed-2-0-mini-260428",
+            "requested_model": "doubao-seed-2.0-mini",
+            "elapsed_ms": 7000,
+            "usage": {
+              "prompt_tokens": 3452,
+              "completion_tokens": 619,
+              "total_tokens": 4071
+            },
+            "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+            "source": "agent-plan/arkcli"
+          }
+        },
+        {
+          "role": "推荐台",
+          "method": "编号及去重校验",
+          "output": {
+            "decision": "尝试",
+            "test": null,
+            "matched": 2
+          }
+        }
+      ],
+      "signal_count": 85,
+      "status": "候选机会",
+      "audience": "注重效率与隐私的中国用户",
+      "obstacle": "现有工具隐私与手感难两全；受众规模与商业化未知",
+      "components": [
+        "权限与联网行为对照卡",
+        "离线能力检查表",
+        "个人手感自评模板"
+      ],
+      "application": "用户在选择启动器或输入法前按卡片核对权限与离线能力。",
+      "reach": "在隐私工具讨论社区发布对照卡，邀请自述“想要离线但怕难用”的用户填写自评。",
+      "payment": "未知；先验证对照卡是否被实际使用。",
+      "alternative": "系统自带工具、Raycast等",
+      "framework": "形态分析组合需求（离线隐私效率）、技术（权限对照与自评模板）、触达（隐私工具社区）",
+      "test": "收集15份自评模板，观察是否帮助用户缩小候选工具范围。",
+      "region": "中国"
+    }
+  ],
+  "stats": {
+    "input": 85,
+    "deduplicated": 85,
+    "regions": {
+      "美国": 55,
+      "中国": 30
+    },
+    "candidates": 10,
+    "selected": 8
+  },
+  "trace": [
+    {
+      "model": "glm-5-4-261123",
+      "requested_model": "glm-5.4",
+      "elapsed_ms": 20011,
+      "usage": {
+        "prompt_tokens": 10471,
+        "completion_tokens": 1068,
+        "total_tokens": 11539
+      },
+      "request_id": "resp_021797711991667b41cdf8444809c3dc7e829c918a03a803776db",
+      "source": "agent-plan/arkcli"
+    },
+    {
+      "model": "deepseek-v4-1-flash-261214",
+      "requested_model": "deepseek-v4.1-flash",
+      "elapsed_ms": 18268,
+      "usage": {
+        "prompt_tokens": 1473,
+        "completion_tokens": 3118,
+        "total_tokens": 4591
+      },
+      "request_id": "resp_021797712011524cd2cfaf2275915feb63370f28ffb18cb87bcca",
+      "source": "agent-plan/arkcli"
+    },
+    {
+      "model": "doubao-seed-2-0-mini-260428",
+      "requested_model": "doubao-seed-2.0-mini",
+      "elapsed_ms": 7000,
+      "usage": {
+        "prompt_tokens": 3452,
+        "completion_tokens": 619,
+        "total_tokens": 4071
+      },
+      "request_id": "resp_03AaKP_KjgrBVaywAAAAB_BUZHAQLfmwZY4IJ8cgCLawr4qwiRUKM",
+      "source": "agent-plan/arkcli"
+    }
+  ]
+}
