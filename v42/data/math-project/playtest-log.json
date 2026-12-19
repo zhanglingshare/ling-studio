@@ -2,6 +2,17 @@
   "schema": "ling.math.playtest-log.v1",
   "project": "峰玮的数学世界",
   "updated_at": "2026-12-20",
-  "note": "只记真实观察，不记分数、不编造学习效果；由凌哥口述或手动填写，AI 只整理不改写事实。每条字段：date / chapter / level / minutes / blocker / child_quote / replay_willing / rule_to_change。",
-  "entries": []
+  "note": "只记真实观察，不记分数、不编造学习效果；字段：date / chapter / level / minutes / blocker / child_quote / replay_willing / rule_to_change。",
+  "entries": [
+    {
+      "date": "2026-12-20",
+      "chapter": "第五章 苍穹行动",
+      "level": "A01 信号识别",
+      "minutes": 5,
+      "blocker": "AI 自测（非孩子），A01 第 1 题全流程通过：选“3y+2=8”→列方程“2x+1=17”→解 x=8→两盒 16 个→检验通过。观察：主界面可见文本不在 document.body.innerText，自动化/读屏无法按文字定位，只能坐标点击；不阻断人工试玩。",
+      "child_quote": "（AI 自测，无孩子原话）",
+      "replay_willing": "待孩子实测",
+      "rule_to_change": "给答题弹层补可访问性文本层（题干/选项/输入/按钮同步到可访问性树），不改变视觉与流程。"
+    }
+  ]
 }

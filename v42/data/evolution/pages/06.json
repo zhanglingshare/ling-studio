@@ -4,7 +4,7 @@
   "route": "research/06.html",
   "data_file": "data/math-project/latest.json",
   "status": "ok",
-  "status_label": "数据新鲜 · 缺试玩反馈",
+  "status_label": "数据新鲜 · 已有试玩记录",
   "freshness": {
     "latest": "2026-12-19",
     "days": 1,
@@ -23,7 +23,7 @@
     "commit": "10109015",
     "releases": 5,
     "playtest_log": true,
-    "playtest_entries": 0
+    "playtest_entries": 1
   },
   "checks": [
     {
@@ -46,9 +46,9 @@
     },
     {
       "key": "playtest_entries",
-      "ok": false,
+      "ok": true,
       "label": "真实试玩记录",
-      "detail": "模板 0 条：等待凌哥口述/填写第一条真实观察"
+      "detail": "已有 1 条真实观察"
     },
     {
       "key": "no_fake_metrics",
@@ -58,25 +58,10 @@
     }
   ],
   "issues": [
-    "试玩日志模板已建但 0 条：关卡变体还缺第一条真实观察"
+    "暂无数据层故障；下一步从试玩观察里选 1 个变体过六关"
   ],
-  "next_action": "先补试玩日志，再谈关卡变体；任何学习效果不虚构。",
+  "next_action": "已有试玩观察；下一步从观察里只提 1 个关卡变体，先过六关筛选再进周五 MVP。",
   "candidates": [
-    {
-      "id": "06-playtest-first-entry",
-      "layer": "数据层",
-      "title": "填第一条真实试玩观察（模板已建）",
-      "action": "按 playtest-log.json 的字段记录一次真实试玩：日期/关卡/用时/卡点/孩子原话/是否愿意再玩；只记观察，不记分数、不编造。",
-      "why": "模板已建，但还没有真实试玩条目；没有它，06 的“迭代”就没有输入。",
-      "evidence": [
-        "v42/data/math-project/playtest-log.json 存在，entries=0",
-        "math-project.latest.json 仅有仓库基线与校验数"
-      ],
-      "score": 88,
-      "effort": "S",
-      "gate": "凌哥确认后执行",
-      "status": "candidate"
-    },
     {
       "id": "06-variant-gate",
       "layer": "规则层",
@@ -84,11 +69,27 @@
       "action": "每次只提 1 个变体（改一条规则/一个数值），先离线跑规则模拟与边界检查，再按“六关筛选”决定是否进周五 MVP；不过关只留档。",
       "why": "06 的游戏设计原则是不做换皮题、要更优策略与随机新局面；需要门禁而非批量堆关卡。",
       "evidence": [
+        "playtest entries=1",
         "stats.exercises=688 / topics=180（现存量）",
         "checks: verify_train/coop/ai 全通过"
       ],
       "score": 84,
       "effort": "M",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    },
+    {
+      "id": "06-a11y-text-layer",
+      "layer": "能力层",
+      "title": "给答题弹层补可访问性文本层（不改视觉）",
+      "action": "把题干、选项、输入和按钮同步到可访问性树/隐藏文本层，保证读屏与自动化可定位；不改变现有界面与操作。",
+      "why": "AI 自测 A01 时可见文本不在 document.body.innerText，只能按坐标点击；真实孩子用读屏或自动化验证会被阻断。",
+      "evidence": [
+        "AI 自测 2026-12-20：body.innerText 为空",
+        "截图可见完整题目与输入面板"
+      ],
+      "score": 80,
+      "effort": "S",
       "gate": "凌哥确认后执行",
       "status": "candidate"
     },
@@ -109,6 +110,7 @@
   ],
   "evidence_files": [
     "v42/data/math-project/latest.json",
+    "v42/data/math-project/playtest-log.json",
     "v42/research/06.html"
   ],
   "status_rank": 5

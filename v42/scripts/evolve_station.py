@@ -222,26 +222,41 @@ def build_02():
         issues.append("海报降级为本地渲染：本轮没有使用 Plan 内 Seedream")
     if age is not None and age > 2:
         issues.append(f"value-daily 停在 {date}（{age} 天前）")
-    cands = [
-        candidate("02-reconnect-ark", "数据层", "把 02 从本地兜底切回真实方舟链路",
+    all_ok = all(c["ok"] for c in checks)
+    if all_ok:
+        status, status_label = "ok", "方舟真接入 · 数据对齐"
+        next_action = "保持日更；下一步做跨日预判对账（只记发生/未发生/仍未知，不虚构命中率）。"
+    elif not ark_ok:
+        status, status_label = "degraded", "降级：方舟未接入"
+        next_action = "先修真实方舟接入，并把“降级”显示出来；其余候选等接入恢复后再排。"
+    elif not image_ok:
+        status, status_label = "degraded", "降级：海报未用 Seedream"
+        next_action = "恢复 Plan 内 Seedream 背景（每期 1 张），失败则显式标红并保留上一版。"
+    else:
+        status, status_label = "stale", "数据过期"
+        next_action = "先恢复数据新鲜度，再排队其他候选。"
+    cands = []
+    if not ark_ok:
+        cands.append(candidate("02-reconnect-ark", "数据层", "把 02 从本地兜底切回真实方舟链路",
                   "查清 GitHub Actions 未接入原因（ARK_API_KEY / ARK_FREE_ONLY_CONFIRMED / 模型名），修复后只跑一次手动刷新；失败时页面明确显示“降级”，不再静默。",
-                  "12-17~12-19 连续 3 天 analysis.source=fallback；用户看到的是本地规则而非 AI 日报。",
+                  f"{date} analysis.source={src}，文本判断不是 AI 产出。",
                   [f"value-daily.{date}.analysis.source={src}", f"image.model={image.get('model') or '—'}", "audit in repo history"],
-                  96, "S"),
-        candidate("02-prediction-ledger", "规则层", "把价值日报做成“预判 → 次日对账”",
+                  96, "S"))
+    if not image_ok:
+        cands.append(candidate("02-seedream-hybrid", "能力层", "Seedream 背景 + 代码数据层（保留现有页面与导出影片）",
+                  "恢复 Plan 内 doubao-seedream-5.0-flash 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
+                  f"{date} image.model={image.get('model') or '—'}，海报降级为本地渲染。",
+                  [f"image.source={image.get('source') or 'fallback'}", "quota.plan_details.images_within_plan>0"],
+                  78, "M"))
+    if ark_ok and image_ok:
+        cands.append(candidate("02-prediction-ledger", "规则层", "把价值日报做成“预判 → 次日对账”",
                   "把每日 watch 写成可核验观察项；下一次运行读取前一日 watch，逐条标注“发生/未发生/仍未知”，只做事实对账，不吹命中率。",
                   "当前只有当日判断，没有跨日闭环；无法验证判断质量。",
                   ["value-daily.watch 字段存在", "scan.repos_seen / changes_today 可复算"],
-                  84, "M"),
-        candidate("02-seedream-hybrid", "能力层", "Seedream 背景 + 代码数据层（保留现有页面与导出影片）",
-                  "恢复 Plan 内 doubao-seedream-5.0-flash 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
-                  "当前海报为本地渲染；Plan 明细显示 Seedream 在 Plan 内且本月尚有余量，但先控量为 1 张/期。",
-                  [f"image.source={image.get('source') or 'fallback'}", "quota.plan_details.images_within_plan>0"],
-                  78, "M"),
-    ]
+                  84, "M"))
     return {
         "id": "02", "name": "价值势能", "route": "02-editorial.html", "data_file": "data/value-daily.json",
-        "status": "degraded", "status_label": "降级：方舟未接入",
+        "status": status, "status_label": status_label,
         "freshness": {"latest": date, "days": age, "generated_at": latest.get("generated_at")},
         "metrics": {
             "repos_seen": scan.get("repos_seen"), "changes_today": scan.get("changes_today"),
@@ -251,7 +266,7 @@ def build_02():
         },
         "checks": checks,
         "issues": issues,
-        "next_action": "先修真实方舟接入，并把“降级”显示出来；其余候选等接入恢复后再排。",
+        "next_action": next_action,
         "candidates": cands,
         "evidence_files": ["v42/data/value-daily.json", f"v42/data/value-daily/{date}.json", "scripts/value_daily.py"],
     }
@@ -449,35 +464,43 @@ def build_06():
         {"key": "no_fake_metrics", "ok": True, "label": "不编造学习效果", "detail": "只记录校验通过数与试玩观察，不生成分数/提分承诺"},
     ]
     issues = []
+    cands = []
     if not play_entries:
         issues.append("试玩日志模板已建但 0 条：关卡变体还缺第一条真实观察")
-    cands = [
-        candidate("06-playtest-first-entry", "数据层", "填第一条真实试玩观察（模板已建）",
+        next_action = "先补试玩日志，再谈关卡变体；任何学习效果不虚构。"
+        cands.append(candidate("06-playtest-first-entry", "数据层", "填第一条真实试玩观察（模板已建）",
                   "按 playtest-log.json 的字段记录一次真实试玩：日期/关卡/用时/卡点/孩子原话/是否愿意再玩；只记观察，不记分数、不编造。",
                   "模板已建，但还没有真实试玩条目；没有它，06 的“迭代”就没有输入。",
                   ["v42/data/math-project/playtest-log.json 存在，entries=0", "math-project.latest.json 仅有仓库基线与校验数"],
-                  88, "S"),
-        candidate("06-variant-gate", "规则层", "用试玩日志生成关卡变体，但先过六关筛选",
+                  88, "S"))
+    else:
+        next_action = "已有试玩观察；下一步从观察里只提 1 个关卡变体，先过六关筛选再进周五 MVP。"
+        cands.append(candidate("06-variant-gate", "规则层", "用试玩日志生成关卡变体，但先过六关筛选",
                   "每次只提 1 个变体（改一条规则/一个数值），先离线跑规则模拟与边界检查，再按“六关筛选”决定是否进周五 MVP；不过关只留档。",
                   "06 的游戏设计原则是不做换皮题、要更优策略与随机新局面；需要门禁而非批量堆关卡。",
-                  ["stats.exercises=688 / topics=180（现存量）", "checks: verify_train/coop/ai 全通过"],
-                  84, "M"),
-        candidate("06-visual-concept", "能力层", "下一章视觉先出概念图，不直接写页",
+                  [f"playtest entries={len(play_entries)}", "stats.exercises=688 / topics=180（现存量）", "checks: verify_train/coop/ai 全通过"],
+                  84, "M"))
+    if play_entries:
+        cands.append(candidate("06-a11y-text-layer", "能力层", "给答题弹层补可访问性文本层（不改视觉）",
+                  "把题干、选项、输入和按钮同步到可访问性树/隐藏文本层，保证读屏与自动化可定位；不改变现有界面与操作。",
+                  "AI 自测 A01 时可见文本不在 document.body.innerText，只能按坐标点击；真实孩子用读屏或自动化验证会被阻断。",
+                  ["AI 自测 2026-12-20：body.innerText 为空", "截图可见完整题目与输入面板"],
+                  80, "S"))
+    cands.append(candidate("06-visual-concept", "能力层", "下一章视觉先出概念图，不直接写页",
                   "让 07 或 Seedream 出 1 张下一章场景概念图 + 1 张 UI 分层示意；确认方向后再写游戏代码。",
                   "06 页面已是成熟控制台，不能凭空换皮；先概念后工程。",
                   ["06 当前基线 12-19，UI 稳定"],
-                  72, "L"),
-    ]
+                  72, "L"))
     return {
         "id": "06", "name": "让儿子爱上数学", "route": "research/06.html", "data_file": "data/math-project/latest.json",
-        "status": "ok", "status_label": "数据新鲜 · 缺试玩反馈",
+        "status": "ok", "status_label": "数据新鲜 · 已有试玩记录" if play_entries else "数据新鲜 · 缺试玩反馈",
         "freshness": {"latest": str(updated or "")[:10], "days": age, "baseline_time": baseline.get("time")},
         "metrics": {"stats": stats, "commit": baseline.get("commit"), "releases": len(m.get("releases") or []), "playtest_log": playtest.is_file(), "playtest_entries": len(play_entries)},
         "checks": checks,
-        "issues": issues or ["暂无数据层故障；主要缺口是真实试玩反馈未进入迭代"],
-        "next_action": "先补试玩日志，再谈关卡变体；任何学习效果不虚构。",
+        "issues": issues or ["暂无数据层故障；下一步从试玩观察里选 1 个变体过六关"],
+        "next_action": next_action,
         "candidates": cands,
-        "evidence_files": ["v42/data/math-project/latest.json", "v42/research/06.html"],
+        "evidence_files": ["v42/data/math-project/latest.json", "v42/data/math-project/playtest-log.json", "v42/research/06.html"],
     }
 
 
