@@ -1977,7 +1977,7 @@ function renderCoverArea(){
 }
 function renderDetailTabs(){
   const t=currentTopic(); const root=$('#detailTabs'); if(!t||!root) return;
-  const tabs=[['idea','思想'],['hook','开头结构'],['voice','口播与标题'],['seo','SEO 与分发'],['board','分镜与动画'],['source','红队与来源']];
+  const tabs=[['idea','思想'],['hook','开头结构'],['voice','口播与标题'],['seo','SEO 与分发'],['pack','包装六件套'],['board','分镜与动画'],['source','红队与来源']];
   root.innerHTML=tabs.map(([k,l])=>`<button class="dtab ${state.tab===k?'active':''}" role="tab" aria-selected="${state.tab===k}" data-tab="${k}">${l}</button>`).join('');
 }
 function renderFooter(){
@@ -1990,7 +1990,7 @@ function renderFooter(){
 }
 function renderDetailBody(){
   const t=currentTopic(), el=$('#detailBody'); if(!t||!el) return;
-  const map={idea:buildIdeaTab, hook:buildHookTab, voice:buildVoiceTab, seo:buildSeoTab, board:buildBoardTab, source:buildSourceTab};
+  const map={idea:buildIdeaTab, hook:buildHookTab, voice:buildVoiceTab, seo:buildSeoTab, pack:buildPackTab, board:buildBoardTab, source:buildSourceTab};
   el.innerHTML=(map[state.tab]||buildIdeaTab)(t);
 }
 
@@ -2157,6 +2157,57 @@ function buildSeoTab(t){
     <div class="tag-line">${(t.hashtags||[]).map(x=>`<span class="hashtag">#${esc(x)}</span>`).join('')}<button class="copy-btn" data-copy="${esc((t.hashtags||[]).map(x=>'#'+x).join(' '))}" data-copy-label="已复制全部标签">复制全部</button></div>
     <div class="block-label">置顶评论</div>
     <div class="pinned-card"><div style="flex:1;min-width:0"><span>引导讨论，不喊“点赞关注”</span><p>${esc(t.pinned_comment)}</p></div><button class="copy-btn" data-copy="${esc(t.pinned_comment)}" data-copy-label="已复制置顶评论">复制</button></div>`;
+}
+/* ---- tab: pack（分发包装 · 六件套，按内容分发铁律 v1.0） ---- */
+function buildPackTab(t){
+  const p=t.pack;
+  if(!p) return `<div class="boundary-card" style="margin-top:0"><div class="block-label warm">本期未生成分发包</div><p>该选题归档于分发铁律启用前。可在新玩法中重新跑一次题眼会，或等待下一期出刊自动携带六件套。</p></div>`;
+  const titleCard=(x)=>`
+    <div class="oral-card" style="margin-bottom:10px">
+      <div class="oral-head"><div class="block-label" style="margin:0">${esc(x.tag)}</div><button class="copy-btn" data-copy="${esc(x.text)}" data-copy-label="已复制标题">复制</button></div>
+      <p style="margin:0;font-size:15.5px;line-height:1.55;color:#eef4fa;font-weight:800">${esc(x.text)}</p>
+    </div>`;
+  const titlesHtml=(p.titles||[]).map(titleCard).join('');
+  const tagsHtml=(p.tags5||[]).map(x=>`<span class="kchip" style="border-color:color-mix(in srgb,var(--gold) 40%,transparent)">${esc(x.tag)}<em style="font-style:normal;color:var(--gold);margin-left:5px;font-size:9.5px;opacity:.85">${esc(x.layer)}</em></span>`).join('');
+  const commentHtml=`
+    <div class="pinned-card" style="margin-bottom:8px"><div style="flex:1;min-width:0"><span>置顶首评 · 主推（可站队）</span><p>${esc(p.comment.main)}</p></div><button class="copy-btn" data-copy="${esc(p.comment.main)}" data-copy-label="已复制首评">复制</button></div>
+    <div class="pinned-card"><div style="flex:1;min-width:0"><span>备选 · 自测清单</span><p>${esc(p.comment.alt_selfcheck)}</p></div><button class="copy-btn" data-copy="${esc(p.comment.alt_selfcheck)}" data-copy-label="已复制自测清单">复制</button></div>`;
+  const coverCard=(c,label,platform)=>`
+    <div class="meta-box" style="padding:12px">
+      <span>${esc(label)} · ${esc(platform)}</span>
+      <a href="${esc(c.img)}" target="_blank" rel="noopener" style="display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:8px 0">
+        <img src="${esc(c.img)}" alt="${esc(label)}" style="display:block;width:100%;height:auto;aspect-ratio:${label==='3:4 封面'?'3/4':'16/9'};object-fit:cover" loading="lazy">
+      </a>
+      <p style="font-size:11px;line-height:1.6;color:#8fa3b8">${esc(c.copy.join(' / '))}｜${esc(c.notes)}</p>
+      <a class="mini-btn" href="${esc(c.img)}" download="${esc(t.id+'-'+label.replace(/ /g,'-')+'.jpg')}">下载原图</a>
+    </div>`;
+  const coversHtml=`
+    <div class="meta-grid" style="margin-top:10px">
+      ${coverCard(p.cover34,'3:4 封面','抖音 / 视频号')}
+      ${coverCard(p.cover169,'16:9 封面','YouTube / 横版头图')}
+    </div>`;
+  return `
+    <div class="desc-card">
+      <div class="desc-head">
+        <div class="block-label" style="margin:0">分发铁律 v1.0 · 本地规则重组，0 新模型调用</div>
+        <span class="qchip gold">评分 ${esc(p.score)} / 100</span>
+      </div>
+      <p class="desc-text" style="margin:10px 0 0">${esc(p.rule)}</p>
+    </div>
+    <div class="block-label">① 标题 3 版（A 主推 / B 自检 / C 追问）</div>
+    ${titlesHtml}
+    <div class="block-label">② 5 个分层标签</div>
+    <div class="chip-line">${tagsHtml}</div>
+    <div class="block-label">③ 150 字视频描述（三段式 · 恰 150 汉字）</div>
+    <div class="desc-card">
+      <div class="desc-head"><span style="font-size:10.5px;color:var(--dim);letter-spacing:.08em">结论前置 · 机制证据 · 钩子动作</span><button class="copy-btn" data-copy="${esc(p.desc150.text)}" data-copy-label="已复制 150 字描述">复制</button></div>
+      <p class="desc-text" style="margin-top:10px">${esc(p.desc150.text)}</p>
+      <div class="desc-foot"><span>${p.desc150.han} 汉字</span><span>抖音 / 视频号 / YouTube 通用</span></div>
+    </div>
+    <div class="block-label">④ 置顶首评（二次开场）</div>
+    ${commentHtml}
+    <div class="block-label">⑤⑥ 封面方案与成图（凌哥真人半身像 · 无信息过载）</div>
+    ${coversHtml}`;
 }
 function updateDescView(){
   const t=currentTopic(); if(!t) return;
