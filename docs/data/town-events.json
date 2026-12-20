@@ -1,6 +1,6 @@
 {
   "schema": "ling-town.events/v1",
-  "generated_at": "2026-12-19T12:59:37+00:00",
+  "generated_at": "2026-12-20T13:06:07+00:00",
   "source": "public/data/changes.json + github-snapshot.json",
   "note": "只包含已有角色的公开仓库变动。simulated 全为 false。SHA 变化不是部署成功，也不是功能验收。未映射仓库列在 unmapped，不生成人物。",
   "unmapped": [],
@@ -716,6 +716,40 @@
         {
           "label": "原始提交（不等于功能验收）",
           "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/ec4dfa480396da9b21304910c82107b14d570c56"
+        }
+      ]
+    },
+    {
+      "id": "gh-grade7-math-visualized-18fbd079969e1d22f55ecf4b4a651d927adfe643",
+      "project_id": "math",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-20T13:05:54+00:00",
+      "title": "代码更新：看得见的初一数学",
+      "summary": "默认分支 SHA 由 1010901 变为 18fbd07。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/grade7-math-visualized/commit/18fbd079969e1d22f55ecf4b4a651d927adfe643"
+        }
+      ]
+    },
+    {
+      "id": "gh-huizhou-radar-7bd0fb3d3d215953d8c5da40c4028b22948a6b0d",
+      "project_id": "hz",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-20T13:05:54+00:00",
+      "title": "代码更新：八区情报雷达",
+      "summary": "默认分支 SHA 由 ec4dfa4 变为 7bd0fb3。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/7bd0fb3d3d215953d8c5da40c4028b22948a6b0d"
         }
       ]
     }
