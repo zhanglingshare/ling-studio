@@ -168,7 +168,7 @@ a{color:inherit;text-decoration:none}
 <main class="wrap">
   <div class="page-head">
     <h1 class="page-title"><span>02</span><em>价值势能</em></h1>
-    <div class="page-meta">AI 生产引擎舱 · 12.18–12.20 官方用量 07:31 + 抖音检索新增 1 条</div>
+    <div class="page-meta">AI 生产引擎舱 · 12.18–12.20 官方用量 07:31（12.21 查询失败保留）+ 抖音检索新增 1 条</div>
   </div>
   <div class="title-rule"></div>
   <section class="hero">
@@ -189,12 +189,12 @@ a{color:inherit;text-decoration:none}
         <button data-day="2026-12-19">12.19</button>
         <button data-day="2026-12-20">12.20</button>
       </div>
-      <div class="source-pill">Ark 用量查询至 12.20 07:31；12.20 平台统计因 root 登录不支持 --mine 未取，12.18–12.19 沿用旧查询值<br>本地：value-daily（12.19）+ editorial-daily（12.20）+ observe-daily（12.20）</div>
+      <div class="source-pill">Ark 12.21 07:05 查询失败（SSO refresh_token 失效），保留 12.20 07:31 真实值；12.20 平台统计因 root 登录不支持 --mine 未取<br>本地：value-daily（12.20 21:50）+ editorial-daily（12.20）+ observe-daily（12.21）</div>
     </div>
   </section>
 
   <section class="kpis">
-    <article class="kpi" style="--kc:var(--gold)"><div class="lab"><i></i>AGENT PLAN 文本</div><b><span id="kpiTokens" data-count="442010">0</span></b><span>12.18：25,873；12.19：27,929；12.20：388,208 Tokens（07:31 查询，聚合有延迟）</span></article>
+    <article class="kpi" style="--kc:var(--gold)"><div class="lab"><i></i>AGENT PLAN 文本</div><b><span id="kpiTokens" data-count="442010">0</span></b><span>12.18：25,873；12.19：27,929；12.20：388,208 Tokens（12.20 07:31 查询，聚合有延迟）</span></article>
     <article class="kpi" style="--kc:var(--cyan)"><div class="lab"><i></i>图像生成</div><b><span id="kpiImages" data-count="59">0</span><small>张</small></b><span>Seedream Flash 49 张 · Pro 8 张 · 5.5 2 张，均在套餐内</span></article>
     <article class="kpi" style="--kc:var(--teal)"><div class="lab"><i></i>语音合成</div><b><span id="kpiVoice" data-count="0">0</span><small>字符</small></b><span>窗口内未返回 TTS 字符；ASR 2.0 记录 0 小时</span></article>
     <article class="kpi" style="--kc:var(--blue)"><div class="lab"><i></i>月度套餐额度</div><b>42.14<small>%</small></b><span>8,428.10 / 20,000；2027-01-06 重置</span></article>
@@ -202,7 +202,7 @@ a{color:inherit;text-decoration:none}
 
   <div class="secondary">
     <span>平台推理统计（旧查询已有值）：<b>308,313 Tokens</b> / <b>228 次请求</b></span><span class="sep"></span>
-    <span>12.18：16,476 / 5 次（旧查）；12.19：291,837 / 223 次（12.19 07:04 旧查）；12.20：未取（root 登录不支持 --mine）</span><span class="sep"></span>
+    <span>12.18：16,476 / 5 次（旧查）；12.19：291,837 / 223 次（12.19 07:04 旧查）；12.20：未取（root 登录不支持 --mine）；12.21：查询失败（SSO refresh_token 失效）</span><span class="sep"></span>
     <span>该口径不与 Agent Plan 明细直接相加，计费归属以账单为准。</span>
   </div>
 
@@ -221,7 +221,7 @@ a{color:inherit;text-decoration:none}
     </article>
 
     <article class="panel">
-      <div class="head"><div class="title" style="--pc:var(--gold)"><i></i>套餐额度舱</div><div class="note">当前订阅：Agent Plan Small</div></div>
+      <div class="head"><div class="title" style="--pc:var(--gold)"><i></i>套餐额度舱</div><div class="note">当前订阅：Agent Plan Small · 12.20 07:31 快照</div></div>
       <div class="body">
         <div class="quota-grid">
           <div class="donut">
@@ -258,9 +258,9 @@ a{color:inherit;text-decoration:none}
     <article class="panel">
       <div class="head"><div class="title" style="--pc:var(--blue)"><i></i>消耗到本仓产出的可归因覆盖</div><div class="note">仅按本地审计文件</div></div>
       <div class="body attrib">
-        <div class="abig"><b>19.1%</b><span>本窗口套餐文本消耗已对应 04/02 本仓留痕 84,595 Tokens</span></div>
-        <div class="attrib-bar"><i data-w="19.1"></i><i class="other" data-w="80.9"></i></div>
-        <div class="legend2"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--cyan);margin-right:5px"></i>本仓审计 <b>84,595</b></span><span>其他调用/未逐笔归因 <b>357,415</b></span></div>
+        <div class="abig"><b>18.6%</b><span>本窗口套餐文本消耗已对应 04/02 本仓留痕 82,036 Tokens</span></div>
+        <div class="attrib-bar"><i data-w="18.6"></i><i class="other" data-w="81.4"></i></div>
+        <div class="legend2"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--cyan);margin-right:5px"></i>本仓审计 <b>82,036</b></span><span>其他调用/未逐笔归因 <b>359,974</b></span></div>
         <div class="audit-card" style="--ac:var(--cyan);margin-top:4px">
           <div class="ac-head"><div><b>04 精准表达与传播</b><span>12.20 出刊 · 第02期《决策真相》</span></div><span class="ac-tag">22 次文本 · 82,036 Tokens</span></div>
           <div class="funnel">
@@ -270,13 +270,13 @@ a{color:inherit;text-decoration:none}
           </div>
           <div class="metrics">
             <span class="pill"><b>82,036</b> Tokens</span><span class="pill"><b>3</b> 张底图</span><span class="pill"><b>6</b> 张精选封面</span><span class="pill">红队替换 <b>4</b></span><span class="pill">收窄 <b>9</b></span><span class="pill">QC调整 <b>7</b></span>
-            <span class="pill">observe-daily <b>1,183</b> Tokens · 3 张封面</span>
+            <span class="pill">observe-daily 12.21：本地规则 <b>0</b> Tokens · 3 张封面</span>
           </div>
         </div>
         <div class="audit-card" style="--ac:var(--gold)">
-          <div class="ac-head"><div><b>02 价值日报生产链</b><span>12.19 · value-daily（12.20 03:53 生成）</span></div><span class="ac-tag">Seed 2.1 Pro 文案 + Flash 海报 + 本地短片</span></div>
+          <div class="ac-head"><div><b>02 价值日报生产链</b><span>12.20 · value-daily（12.20 21:50 生成）</span></div><span class="ac-tag">本地规则 文案 + 本地海报 + 本地短片</span></div>
           <div class="metrics">
-            <span class="pill"><b>1,376</b> Tokens</span><span class="pill">海报 <b>1 张 Flash</b></span><span class="pill">短片 <b>本地 7.5s</b></span><span class="pill">仓库 <b>24</b></span><span class="pill">新提交 <b>3</b></span><span class="pill">线索 <b>85</b></span>
+            <span class="pill"><b>本地规则</b> 分析</span><span class="pill">海报 <b>本地</b></span><span class="pill">短片 <b>本地 7.5s</b></span><span class="pill">仓库 <b>24</b></span><span class="pill">新提交 <b>3</b></span><span class="pill">线索 <b>85</b></span>
           </div>
         </div>
       </div>
@@ -290,7 +290,7 @@ a{color:inherit;text-decoration:none}
         <div class="timeline">
           <div class="trow">
             <span class="date">12.20</span>
-            <div><b>截至 07:31：Agent Plan 388,208 Tokens、7 张图像；04 第02期《决策真相》出刊（22 次 / 82,036 Tokens、3 张底图 / 6 张封面）；observe-daily 核验 1 条新作品</b><small>Seed 2.1 Pro 6,957、DeepSeek V4.1 Flash 121,990、GLM 5.4 157,676、Seed 2.0 Mini 101,585；图像 Seedream Flash 7 张。平台统计因 root 登录不支持 --mine 本轮未取，不补造。抖音公开作品列表接口返回空响应，1 条 12.19 新作品由检索 / 视频解析 / 分享页核验，其余沿用快照。</small></div>
+            <div><b>12.21 07:05 查询失败，保留 12.20 07:31：Agent Plan 388,208 Tokens、7 张图像；04 第02期《决策真相》出刊（22 次 / 82,036 Tokens、3 张底图 / 6 张封面）；12.21 observe-daily 核验 1 条 12.20 新作品</b><small>Seed 2.1 Pro 6,957、DeepSeek V4.1 Flash 121,990、GLM 5.4 157,676、Seed 2.0 Mini 101,585；图像 Seedream Flash 7 张。12.21 Ark 查询失败（SSO refresh_token 失效），平台/套餐均保留旧值，不补造。抖音公开作品列表接口返回空响应，1 条 12.20 新作品由检索 / 视频解析 / 分享页核验，其余沿用快照。</small></div>
             <div class="tval"><span class="auto-count">388.2k</span><small>套餐 Tokens</small></div>
           </div>
           <div class="trow">
@@ -311,19 +311,19 @@ a{color:inherit;text-decoration:none}
       <div class="head"><div class="title" style="--pc:var(--coral)"><i></i>发布与反馈适配器</div><div class="note">抖音检索 / 视频解析 / 公开分享页只读核验</div></div>
       <div class="body">
         <div class="distribute">
-          <div><b>12.19 已核验 1 条新作品（12.20 检索新增）</b><p>《别人的工作台摆工具，我的工作台跑推演》36 秒：公开分享页 3 赞、0 评、1 藏、0 转；未取得创作者中心播放 / 涨粉，不补造。逐字 ASR 与时长来自 extract_video，作者 unique_id=LingGeAI 经分享页核验。</p></div>
+          <div><b>12.20 已核验 1 条新作品（12.21 检索新增）</b><p>《AI 越用越顺手，人越废越快》18 分 42 秒：公开分享页 43 赞、2 评、49 藏、2 转；未取得创作者中心播放 / 涨粉，不补造。逐字 ASR 与时长来自 extract_video，作者 unique_id=LingGeAI 经分享页核验。</p></div>
           <span class="dist-state">1 条新增</span>
         </div>
         <div class="metric-chips" style="grid-template-columns:1fr 1fr 1fr">
           <div class="mchip" style="--mc:var(--coral)"><b>1</b><span>近3日新作品</span></div>
           <div class="mchip" style="--mc:var(--blue)"><b>—</b><span>播放（未取）</span></div>
-          <div class="mchip" style="--mc:var(--cyan)"><b>4</b><span>赞评藏转</span></div>
+          <div class="mchip" style="--mc:var(--cyan)"><b>96</b><span>赞评藏转</span></div>
         </div>
       </div>
     </article>
   </section>
 
-  <p class="foot">口径说明：Agent Plan 数据来自 Ark CLI <code>usage plan-details</code>（2026-12-20 07:31 查询，窗口 12.18–12.20；12.20 存在 5–30 分钟聚合延迟，非全天最终值），单位为 Tokens / Images / 小时，全部记录为 WithinPlan；套餐额度来自 <code>usage plan</code>（07:31 查询：月 42.14% / 8,428.10 / 20,000；周 2.28%；5 小时 3.51%）。平台数据 <code>usage stats --mine</code> 因 root 登录不支持子用户过滤而失败，本轮未取 12.20 值；12.18/12.19 沿用既有真实查询值（12.19 为 12.19 07:04 旧查），不补零、不冒充新查询。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。本地档案：value-daily 12.19 于 12.20 03:53 生成（1,376 Tokens、1 张 Flash 海报、本地 7.5 秒短片）；editorial-daily 最新 12.20 第02期《决策真相》（5 主推 + 4 备选，22 次文本 / 82,036 Tokens，3 张底图 / 6 张精选封面，6 张均本地排版）；observe-daily 12.20 由抖音检索 + extract_video + 公开分享页核验 12.19 新作品 1 条（1 次 GLM 5.4 / 1,183 Tokens、3 张 Seedream Flash、3 次本地封面排版），视频列表 API 返回空响应并回退快照，不把旧快照写成当日实时抓取。本次新增模型调用均走 Agent Plan 套餐路径，未产生按量现金付费。</p>
+  <p class="foot">口径说明：Agent Plan 数据来自 Ark CLI <code>usage plan-details</code>（2026-12-20 07:31 查询，窗口 12.18–12.20；12.20 存在 5–30 分钟聚合延迟，非全天最终值），单位为 Tokens / Images / 小时，全部记录为 WithinPlan；套餐额度来自 <code>usage plan</code>（12.20 07:31 查询：月 42.14% / 8,428.10 / 20,000；周 2.28%；5 小时 3.51%）。2026-12-21 07:05 复查时 SSO refresh_token 失效、Agent Plan 身份协议校验失败，<code>usage plan</code> / <code>plan-details</code> / <code>usage stats --mine</code> 均未取得新结果，故保留 12.20 07:31 真实值，不补零、不冒充新查询；平台 12.20 因 root 登录不支持 --mine 未取，12.18/12.19 沿用既有真实查询值（12.19 为 12.19 07:04 旧查）。未查询现金账单，不估算费用、能耗或视频模型消耗；模型名按返回 ID 做展示归一。本地档案：value-daily 12.20 于 12.20 21:50 生成（本地规则分析、1 张本地海报、本地 7.5 秒短片；24 个仓库、3 个新提交、85 条线索，0 模型 Tokens）；editorial-daily 最新 12.20 第02期《决策真相》（5 主推 + 4 备选，22 次文本 / 82,036 Tokens，3 张底图 / 6 张精选封面，6 张均本地排版）；observe-daily 12.21 由抖音检索 + extract_video + 公开分享页核验 12.20 新作品 1 条（1122.685 秒，43 赞 / 2 评 / 2 转 / 49 藏）；文本与图像模型因同一 Ark 登录/协议问题不可用，改用本地规则文案与 3 张本地排版封面（0 模型 Tokens、0 生成图像），视频列表 API 返回空响应并回退快照，不把旧快照写成当日实时抓取。本次刷新未新增模型调用，未产生按量现金付费。</p>
 </main>
 
 <script src="./movie-kit.js"></script>
@@ -656,7 +656,7 @@ playAll("all");
       var w=U.pill(g,s,px,py,{size:18,h:42,padX:16,color:'#cfe3f5',stroke:'rgba(150,190,230,.28)',fill:'rgba(10,25,42,.72)'});
       g.restore(); px+=w+12;
     });
-    U.text(g,'2026-12-20 07:31 查询 · 数据窗口 12.18—12.20',x+4,916,{size:20,weight:600,color:'#6a809b',alpha:p1});
+    U.text(g,'2026-12-20 07:31 查询（12.21 失败保留）· 12.18—12.20',x+4,916,{size:20,weight:600,color:'#6a809b',alpha:p1});
   }
 
   function sceneKpi(g,t,W,H){
@@ -709,7 +709,7 @@ playAll("all");
     U.rr(g,110,856,1700,74,14); g.fillStyle='rgba(10,24,40,.68)'; g.fill(); g.strokeStyle='rgba(126,170,214,.18)'; g.lineWidth=1.3; g.stroke();
     U.text(g,'WINDOW',138,902,{size:16,weight:800,color:CYAN,mono:true,letterSpacing:'1.6px'});
     U.text(g,'12.18 — 12.20',240,902,{size:23,weight:750,color:INK});
-    U.text(g,'12.20 当日 388,208 Tokens / 7 张图像；平台统计 12.20 未取（root 登录不支持 --mine），沿用旧查值',520,902,{size:19,weight:500,color:'#8fa6c0'});
+    U.text(g,'12.20 当日 388,208 Tokens / 7 张图像；12.21 查询失败（SSO refresh_token 失效），保留 12.20 07:31 值',520,902,{size:19,weight:500,color:'#8fa6c0'});
     g.restore();
   }
 
@@ -789,7 +789,7 @@ playAll("all");
     g.save(); U.font(g,112,900); var rw=g.measureText(rtxt).width; g.restore();
     U.text(g,'次请求',1050+rw+16,426,{size:34,weight:750,color:'#9fb7d1'});
     g.restore();
-    U.text(g,'12.18—12.19 已有记录 · 12.20 未取（root 登录不支持 --mine）',112,474,{size:22,weight:500,color:MUTED});
+    U.text(g,'12.18—12.19 已有记录 · 12.20 未取（root）· 12.21 查询失败',112,474,{size:22,weight:500,color:MUTED});
     /* rows */
     var maxV=Math.max.apply(null,DAYS.map(function(d){return d.platform||0;}))||1;
     var bx=330, maxW=980;
@@ -816,7 +816,7 @@ playAll("all");
     });
     var pn=U.easeOut(U.ramp(sc,1.0,.8));
     U.text(g,'账号聚合口径，不等于本仓产出；不与 Agent Plan 套餐明细直接相加，计费归属以账单为准。',112,962,{size:21,weight:500,color:'#7c93ae',alpha:pn});
-    U.text(g,'12.18 / 12.19 为既有真实查询值（12.19 为 12.19 07:04 旧查）；12.20 本轮未取，不补零。',112,998,{size:21,weight:500,color:'#6a809b',alpha:pn});
+    U.text(g,'12.18 / 12.19 为既有真实查询值（12.19 为 12.19 07:04 旧查）；12.20 未取、12.21 查询失败，不补零。',112,998,{size:21,weight:500,color:'#6a809b',alpha:pn});
   }
 
   function sceneModels(g,t,W,H){
@@ -878,8 +878,8 @@ playAll("all");
     var p=U.easeOut(U.ramp(sc,.1,.8));
     U.text(g,'真实用量 · 分开记录 · 不混口径',110,280+(1-p)*18,{size:58,weight:900,color:INK,alpha:p});
     var cards=[
-      {t:'查询时点',v:'2026-12-20 07:31',s:['窗口 12.18—12.20','12.20 值含聚合延迟，不等同全天最终'],c:CYAN},
-      {t:'本地档案',v:'value-daily',s:['12.19 档 · 12.20 03:53 生成（模型文案/海报 + 本地短片）','editorial-daily 12.20 · observe-daily 12.20'],c:GOLD},
+      {t:'查询时点',v:'2026-12-20 07:31',s:['窗口 12.18—12.20；12.21 查询失败保留旧值','12.20 值含聚合延迟，不等同全天最终'],c:CYAN},
+      {t:'本地档案',v:'value-daily 12.20',s:['12.20 21:50 生成（本地规则 / 海报 / 短片）','editorial-daily 12.20 · observe-daily 12.21'],c:GOLD},
       {t:'记录边界',v:'不估算费用',s:['平台 12.20 因 root 登录限制未取；不补零','平台统计与套餐明细独立口径，不直接相加'],c:TEAL}
     ];
     var gap=22, cw=(1920-220-gap*2)/3, y=376, ch=352;
@@ -899,7 +899,7 @@ playAll("all");
       g.restore();
     });
     var pn=U.easeOut(U.ramp(sc,.95,.8));
-    U.text(g,'凌哥工作台 · 02 价值势能 · 12.18—12.20 · 数据查询 2026-12-20 07:31',960,900,{size:22,weight:600,color:'#7c93ae',align:'center',alpha:pn});
+    U.text(g,'凌哥工作台 · 02 价值势能 · 12.18—12.20 · 查询 2026-12-20 07:31',960,900,{size:22,weight:600,color:'#7c93ae',align:'center',alpha:pn});
     U.text(g,'LING STUDIO / AI PRODUCTION TELEMETRY',960,944,{size:17,weight:700,color:'#5f7590',mono:true,letterSpacing:'2.2px',align:'center',alpha:pn});
   }
 
@@ -923,7 +923,7 @@ playAll("all");
     fileName:'凌哥工作台_02_价值势能_1080p60.mp4',
     description:'28 秒 1080p60 逐帧影片：三日总览、Agent Plan 套餐脉冲、月度额度、独立平台统计、模型能量谱与口径出处。所有数字来自当前页面真实记录，套餐与平台口径分开显示。',
     chips:['1920 × 1080','60 fps','28 秒','真实数据','无配音'],
-    note:'数字与页面当前数据一致（查询时点 2026-12-20 07:31）。平台推理统计与 Agent Plan 套餐明细为独立口径，不直接相加；平台 12.20 因 root 登录不支持 --mine 未取，12.18/12.19 沿用既有真实查询值。未估算现金费用、能耗或视频模型消耗。全部在浏览器内逐帧渲染，不调用模型、不产生额度消耗。'
+    note:'数字与页面当前数据一致（查询时点 2026-12-20 07:31；2026-12-21 07:05 复查因 SSO refresh_token 失效失败，保留旧值）。平台推理统计与 Agent Plan 套餐明细为独立口径，不直接相加；平台 12.20 因 root 登录不支持 --mine 未取，12.18/12.19 沿用既有真实查询值。未估算现金费用、能耗或视频模型消耗。全部在浏览器内逐帧渲染，不调用模型、不产生额度消耗。'
   };
   var btn=document.getElementById('btnMovie');
   if(btn) btn.addEventListener('click',function(){ E.open(spec); });
