@@ -3,20 +3,20 @@
   "name": "价值势能",
   "route": "02-editorial.html",
   "data_file": "data/value-daily.json",
-  "status": "ok",
-  "status_label": "方舟真接入 · 数据对齐",
+  "status": "degraded",
+  "status_label": "降级：方舟未接入",
   "freshness": {
-    "latest": "2026-12-19",
-    "days": 1,
-    "generated_at": "2026-12-20T03:53:00.882601+08:00"
+    "latest": "2026-12-20",
+    "days": 0,
+    "generated_at": "2026-12-20T21:50:44.176548+08:00"
   },
   "metrics": {
     "repos_seen": 24,
     "changes_today": 3,
-    "analysis_source": "arkcli",
-    "analysis_model": "doubao-seed-2-1-pro-260915",
-    "image_source": "arkcli",
-    "image_model": "doubao-seedream-5.0-flash",
+    "analysis_source": "fallback",
+    "analysis_model": null,
+    "image_source": "fallback",
+    "image_model": "本地数据海报",
     "video_source": "local"
   },
   "checks": [
@@ -24,19 +24,19 @@
       "key": "data_fresh",
       "ok": true,
       "label": "数据新鲜度",
-      "detail": "最新 2026-12-19，距今 1 天"
+      "detail": "最新 2026-12-20，距今 0 天"
     },
     {
       "key": "ark_connected",
-      "ok": true,
+      "ok": false,
       "label": "方舟真实接入",
-      "detail": "analysis.source = arkcli；engine = 火山方舟 · doubao-seed-2-1-pro-260915"
+      "detail": "analysis.source = fallback；engine = 本地规则（方舟未接入）"
     },
     {
       "key": "seedream_image",
-      "ok": true,
+      "ok": false,
       "label": "Seedream 海报",
-      "detail": "image.model = doubao-seedream-5.0-flash"
+      "detail": "image.model = 本地数据海报"
     },
     {
       "key": "page_snapshot",
@@ -45,20 +45,39 @@
       "detail": "02-editorial.html 含当前日期文本"
     }
   ],
-  "issues": [],
-  "next_action": "保持日更；下一步做跨日预判对账（只记发生/未发生/仍未知，不虚构命中率）。",
+  "issues": [
+    "日报已降级为本地规则：analysis.source=fallback，文本判断不是 AI 产出",
+    "海报降级为本地渲染：本轮没有使用 Plan 内 Seedream"
+  ],
+  "next_action": "先修真实方舟接入，并把“降级”显示出来；其余候选等接入恢复后再排。",
   "candidates": [
     {
-      "id": "02-prediction-ledger",
-      "layer": "规则层",
-      "title": "把价值日报做成“预判 → 次日对账”",
-      "action": "把每日 watch 写成可核验观察项；下一次运行读取前一日 watch，逐条标注“发生/未发生/仍未知”，只做事实对账，不吹命中率。",
-      "why": "当前只有当日判断，没有跨日闭环；无法验证判断质量。",
+      "id": "02-reconnect-ark",
+      "layer": "数据层",
+      "title": "把 02 从本地兜底切回真实方舟链路",
+      "action": "查清 GitHub Actions 未接入原因（ARK_API_KEY / ARK_FREE_ONLY_CONFIRMED / 模型名），修复后只跑一次手动刷新；失败时页面明确显示“降级”，不再静默。",
+      "why": "2026-12-20 analysis.source=fallback，文本判断不是 AI 产出。",
       "evidence": [
-        "value-daily.watch 字段存在",
-        "scan.repos_seen / changes_today 可复算"
+        "value-daily.2026-12-20.analysis.source=fallback",
+        "image.model=本地数据海报",
+        "audit in repo history"
       ],
-      "score": 84,
+      "score": 96,
+      "effort": "S",
+      "gate": "凌哥确认后执行",
+      "status": "candidate"
+    },
+    {
+      "id": "02-seedream-hybrid",
+      "layer": "能力层",
+      "title": "Seedream 背景 + 代码数据层（保留现有页面与导出影片）",
+      "action": "恢复 Plan 内 doubao-seedream-5.0-flash 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
+      "why": "2026-12-20 image.model=本地数据海报，海报降级为本地渲染。",
+      "evidence": [
+        "image.source=fallback",
+        "quota.plan_details.images_within_plan>0"
+      ],
+      "score": 78,
       "effort": "M",
       "gate": "凌哥确认后执行",
       "status": "candidate"
@@ -66,8 +85,8 @@
   ],
   "evidence_files": [
     "v42/data/value-daily.json",
-    "v42/data/value-daily/2026-12-19.json",
+    "v42/data/value-daily/2026-12-20.json",
     "scripts/value_daily.py"
   ],
-  "status_rank": 5
+  "status_rank": 0
 }

@@ -1,13 +1,13 @@
 {
   "schema": "ling-studio.value-daily.v1",
-  "date": "2026-12-19",
-  "generated_at": "2026-12-20T03:53:00.882601+08:00",
-  "generated_at_display": "2026-12-20 03:53",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T21:50:44.176548+08:00",
+  "generated_at_display": "2026-12-20 21:50",
   "timezone": "Asia/Shanghai",
   "scan": {
-    "scan_at": "2026-12-19T12:59:24+00:00",
-    "scan_time": "20:59",
-    "scans_total": 18,
+    "scan_at": "2026-12-20T13:05:54+00:00",
+    "scan_time": "21:05",
+    "scans_total": 19,
     "repos_seen": 24,
     "changes_today": 3,
     "changes_recorded": 3,
@@ -20,7 +20,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "20:59",
+        "time": "21:05",
         "url": "https://github.com/zhanglingshare/grade7-math-visualized"
       },
       {
@@ -30,7 +30,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "20:59",
+        "time": "21:05",
         "url": "https://github.com/zhanglingshare/huizhou-radar"
       },
       {
@@ -40,18 +40,11 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "20:59",
+        "time": "21:05",
         "url": "https://github.com/zhanglingshare/ling-studio"
       }
     ],
     "history": [
-      {
-        "date": "2026-12-07",
-        "label": "12.07",
-        "changes": 3,
-        "repos": 24,
-        "at": "00:13"
-      },
       {
         "date": "2026-12-08",
         "label": "12.08",
@@ -142,13 +135,20 @@
         "changes": 3,
         "repos": 24,
         "at": "20:59"
+      },
+      {
+        "date": "2026-12-20",
+        "label": "12.20",
+        "changes": 3,
+        "repos": 24,
+        "at": "21:05"
       }
     ],
     "pushes_today": 0
   },
   "signals": {
     "total": 85,
-    "generated": "2026-12-19T12:54:36.279679+00:00",
+    "generated": "2026-12-20T12:59:49.779925+00:00",
     "sources": {
       "HN求助": {
         "ok": true,
@@ -169,110 +169,106 @@
     },
     "top": [
       {
-        "title": "Octorun: Run in AI agents in cloud on your hardware",
+        "title": "Ask HN: How has the ability to create games changed your gaming habits?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50963686",
+        "url": "https://news.ycombinator.com/item?id=50976023",
+        "summary": "The latest crop of models is clearly really good at creating the building blocks of great games, but it remains to be seen whether that’s enough to create fun e"
+      },
+      {
+        "title": "Ask HN: What are the most pressing scientific issues facing the world today?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50976013",
+        "summary": "I’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN. Link to the question on [edge.org](https://www."
+      },
+      {
+        "title": "Well-Organized AI Plot – Anthropic",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50975815",
+        "summary": "Am I the only one who thinks Anthropic is making a dangerous move to worsen the situation and force the government to acquire it to clean up the mess? A Well-or"
+      },
+      {
+        "title": "Test",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50975748",
+        "summary": "hi"
+      },
+      {
+        "title": "Ask HN: Is x.com currently a bubble of AI hype?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50975670",
         "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
       },
       {
-        "title": "In a future where content could be \"perfectly\" AI generated, how would we cope?",
+        "title": "PromptLayer AI provider API keys exposed and abused",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50963622",
-        "summary": "We are not quite there yet. But AI is coming for everything digital. For some stuff, in a sense it matter s little. Code written by AI can still be judged on it"
-      },
-      {
-        "title": "Ask HN: ChatGPT vs. Claude – which has a better way of presenting usage limits?",
-        "source": "Hacker News / Ask HN",
-        "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50963547",
-        "summary": "I give another try on codex after pause for half a year and hit credits limit. The ChatGPT's way of presenting usage is really confusing to me. Here is how Chat"
-      },
-      {
-        "title": "Ask HN: Position of AI use disclosure text",
-        "source": "Hacker News / Ask HN",
-        "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50963535",
-        "summary": "Hello! (This post was made without AI.) Isn't common sense to disclose the use of AI at the start of a post, not at the end?!"
-      },
-      {
-        "title": "Ask HN: LLM are quite good at producing short technical \"war stories\" fiction",
-        "source": "Hacker News / Ask HN",
-        "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50962878",
-        "summary": "LLMs are super competent coder and can do some prose, that fact combined make them good warstories teller. I was fascinated by stories such as the Randar/Nocom "
-      },
-      {
-        "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
-        "source": "Hacker News / Ask HN",
-        "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50962809",
-        "summary": "I transferred a domain I have owned for many years from another registrar to Wix. After the transfer, Wix refunded the transaction and blocked my new and only a"
+        "url": "https://news.ycombinator.com/item?id=50975620",
+        "summary": "Yesterday I received an email from OpenAI that they had noticed suspicious activity on one of my API keys. This turned out to be a key that I used with PromptLa"
       }
     ]
   },
   "analysis": {
-    "headline": "扫描十八轮，三处代码亮灯",
-    "summary": "今天扫了24个公开仓库，发现3个项目有新提交，分别是数学教室、情报雷达和工作台。这说明三条线都在继续动手推进，但提交只代表代码在更新，还不能说明功能已经跑通或有人用。另有85条机会线索，海外求助和新项目占比较多。",
-    "verdict": "稳中有动",
+    "headline": "3 个项目今天都有新动作",
+    "summary": "24 个公开仓库完成扫描，3 个出现新提交：林老师数学教室、惠州情报雷达、凌哥工作台。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
     "moves": [
       {
         "repo": "林老师数学教室",
-        "label": "默认分支新提交",
-        "meaning": "初一数学可视化内容还在继续改"
+        "label": "默认分支有新提交",
+        "meaning": "初一数学可视化，今天往前推进了一步"
       },
       {
         "repo": "惠州情报雷达",
-        "label": "默认分支新提交",
-        "meaning": "八区数据总控仍在往前推进"
+        "label": "默认分支有新提交",
+        "meaning": "八区数据总控，今天往前推进了一步"
       },
       {
         "repo": "凌哥工作台",
-        "label": "默认分支新提交",
-        "meaning": "工作台和页面系统今天有更新"
+        "label": "默认分支有新提交",
+        "meaning": "工作台与页面系统，今天往前推进了一步"
       }
     ],
     "watch": [
-      "明天三个项目是否继续有提交",
-      "85条线索里是否出现具体需求",
-      "公开推送事件明天能否破零"
+      "新提交是否对应能打开查看的更新",
+      "同一项目明天是否继续推进",
+      "机会线索里是否有可验证的新需求"
     ],
-    "source": "arkcli",
-    "engine": "火山方舟 · doubao-seed-2-1-pro-260915",
-    "model": "doubao-seed-2-1-pro-260915",
-    "quota": "agent-plan",
-    "usage": {
-      "prompt_tokens": 830,
-      "completion_tokens": 546,
-      "total_tokens": 1376
-    },
-    "elapsed_ms": 10890
+    "verdict": "势能信号：持续推进",
+    "source": "fallback",
+    "engine": "本地规则（方舟未接入）",
+    "model": null,
+    "quota": null,
+    "usage": null,
+    "elapsed_ms": 0
   },
   "image": {
-    "src": "./data/value-daily/2026-12-19.jpeg",
-    "file": "2026-12-19.jpeg",
-    "model": "doubao-seedream-5.0-flash",
-    "engine": "火山方舟 · Seedream",
-    "quota": "agent-plan",
-    "generated_at": "2026-12-20T03:52:45.557351+08:00",
-    "elapsed_ms": 23001,
-    "prompt": "深色现代数据产品主视觉，无文字，无水印，16:9横版。主题：扫描十八轮，三处代码亮灯，围绕 林老师数学教室、惠州情报雷达、凌哥工作台 等数字作品同时推进。深蓝黑背景，左侧有抽象的城市与工业轮廓微光，一条青蓝色到金色的上升光流从左下延伸到右上，发光数据节点与网格，粒子轨迹，电影级景深，克制、高级、有冲击力。不要出现任何文字、字母、数字或logo。",
-    "source": "arkcli"
+    "src": "./data/value-daily/2026-12-20-poster.jpg",
+    "file": "2026-12-20-poster.jpg",
+    "model": "本地数据海报",
+    "engine": "本地渲染",
+    "quota": null,
+    "generated_at": "2026-12-20T21:50:41.145008+08:00",
+    "elapsed_ms": 0,
+    "prompt": "fallback poster",
+    "source": "fallback"
   },
   "video": {
-    "src": "./data/value-daily/2026-12-19.mp4",
-    "poster": "./data/value-daily/2026-12-19-video-poster.jpg",
-    "file": "2026-12-19.mp4",
+    "src": "./data/value-daily/2026-12-20.mp4",
+    "poster": "./data/value-daily/2026-12-20-video-poster.jpg",
+    "file": "2026-12-20.mp4",
     "duration": 7.5,
     "engine": "程序生成数据短片",
-    "generated_at": "2026-12-20T03:53:00.879636+08:00",
+    "generated_at": "2026-12-20T21:50:44.176215+08:00",
     "source": "local"
   },
   "function": {
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 143086
+    "elapsed_ms": 3063
   }
 }

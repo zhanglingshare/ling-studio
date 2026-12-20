@@ -1,0 +1,274 @@
+{
+  "schema": "ling-studio.value-daily.v1",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T21:50:44.176548+08:00",
+  "generated_at_display": "2026-12-20 21:50",
+  "timezone": "Asia/Shanghai",
+  "scan": {
+    "scan_at": "2026-12-20T13:05:54+00:00",
+    "scan_time": "21:05",
+    "scans_total": 19,
+    "repos_seen": 24,
+    "changes_today": 3,
+    "changes_recorded": 3,
+    "unchanged": 21,
+    "active": [
+      {
+        "repo": "grade7-math-visualized",
+        "name": "林老师数学教室",
+        "desc": "初一数学可视化",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "21:05",
+        "url": "https://github.com/zhanglingshare/grade7-math-visualized"
+      },
+      {
+        "repo": "huizhou-radar",
+        "name": "惠州情报雷达",
+        "desc": "八区数据总控",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "21:05",
+        "url": "https://github.com/zhanglingshare/huizhou-radar"
+      },
+      {
+        "repo": "ling-studio",
+        "name": "凌哥工作台",
+        "desc": "工作台与页面系统",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "21:05",
+        "url": "https://github.com/zhanglingshare/ling-studio"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-08",
+        "label": "12.08",
+        "changes": 2,
+        "repos": 24,
+        "at": "04:36"
+      },
+      {
+        "date": "2026-12-09",
+        "label": "12.09",
+        "changes": 2,
+        "repos": 24,
+        "at": "03:23"
+      },
+      {
+        "date": "2026-12-10",
+        "label": "12.10",
+        "changes": 7,
+        "repos": 24,
+        "at": "06:11"
+      },
+      {
+        "date": "2026-12-11",
+        "label": "12.11",
+        "changes": 2,
+        "repos": 24,
+        "at": "07:50"
+      },
+      {
+        "date": "2026-12-12",
+        "label": "12.12",
+        "changes": 4,
+        "repos": 24,
+        "at": "08:16"
+      },
+      {
+        "date": "2026-12-13",
+        "label": "12.13",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:57"
+      },
+      {
+        "date": "2026-12-14",
+        "label": "12.14",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:41"
+      },
+      {
+        "date": "2026-12-15",
+        "label": "12.15",
+        "changes": 3,
+        "repos": 24,
+        "at": "11:19"
+      },
+      {
+        "date": "2026-12-16",
+        "label": "12.16",
+        "changes": 8,
+        "repos": 24,
+        "at": "10:51"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "12.17",
+        "changes": 3,
+        "repos": 24,
+        "at": "01:50"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "12.17",
+        "changes": 3,
+        "repos": 24,
+        "at": "22:01"
+      },
+      {
+        "date": "2026-12-18",
+        "label": "12.18",
+        "changes": 3,
+        "repos": 24,
+        "at": "21:41"
+      },
+      {
+        "date": "2026-12-19",
+        "label": "12.19",
+        "changes": 3,
+        "repos": 24,
+        "at": "20:59"
+      },
+      {
+        "date": "2026-12-20",
+        "label": "12.20",
+        "changes": 3,
+        "repos": 24,
+        "at": "21:05"
+      }
+    ],
+    "pushes_today": 0
+  },
+  "signals": {
+    "total": 85,
+    "generated": "2026-12-20T12:59:49.779925+00:00",
+    "sources": {
+      "HN求助": {
+        "ok": true,
+        "count": 35
+      },
+      "V2EX": {
+        "ok": true,
+        "count": 20
+      },
+      "少数派": {
+        "ok": true,
+        "count": 10
+      },
+      "HN新项目": {
+        "ok": true,
+        "count": 20
+      }
+    },
+    "top": [
+      {
+        "title": "Ask HN: How has the ability to create games changed your gaming habits?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50976023",
+        "summary": "The latest crop of models is clearly really good at creating the building blocks of great games, but it remains to be seen whether that’s enough to create fun e"
+      },
+      {
+        "title": "Ask HN: What are the most pressing scientific issues facing the world today?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50976013",
+        "summary": "I’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN. Link to the question on [edge.org](https://www."
+      },
+      {
+        "title": "Well-Organized AI Plot – Anthropic",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50975815",
+        "summary": "Am I the only one who thinks Anthropic is making a dangerous move to worsen the situation and force the government to acquire it to clean up the mess? A Well-or"
+      },
+      {
+        "title": "Test",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50975748",
+        "summary": "hi"
+      },
+      {
+        "title": "Ask HN: Is x.com currently a bubble of AI hype?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50975670",
+        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
+      },
+      {
+        "title": "PromptLayer AI provider API keys exposed and abused",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50975620",
+        "summary": "Yesterday I received an email from OpenAI that they had noticed suspicious activity on one of my API keys. This turned out to be a key that I used with PromptLa"
+      }
+    ]
+  },
+  "analysis": {
+    "headline": "3 个项目今天都有新动作",
+    "summary": "24 个公开仓库完成扫描，3 个出现新提交：林老师数学教室、惠州情报雷达、凌哥工作台。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
+    "moves": [
+      {
+        "repo": "林老师数学教室",
+        "label": "默认分支有新提交",
+        "meaning": "初一数学可视化，今天往前推进了一步"
+      },
+      {
+        "repo": "惠州情报雷达",
+        "label": "默认分支有新提交",
+        "meaning": "八区数据总控，今天往前推进了一步"
+      },
+      {
+        "repo": "凌哥工作台",
+        "label": "默认分支有新提交",
+        "meaning": "工作台与页面系统，今天往前推进了一步"
+      }
+    ],
+    "watch": [
+      "新提交是否对应能打开查看的更新",
+      "同一项目明天是否继续推进",
+      "机会线索里是否有可验证的新需求"
+    ],
+    "verdict": "势能信号：持续推进",
+    "source": "fallback",
+    "engine": "本地规则（方舟未接入）",
+    "model": null,
+    "quota": null,
+    "usage": null,
+    "elapsed_ms": 0
+  },
+  "image": {
+    "src": "./data/value-daily/2026-12-20-poster.jpg",
+    "file": "2026-12-20-poster.jpg",
+    "model": "本地数据海报",
+    "engine": "本地渲染",
+    "quota": null,
+    "generated_at": "2026-12-20T21:50:41.145008+08:00",
+    "elapsed_ms": 0,
+    "prompt": "fallback poster",
+    "source": "fallback"
+  },
+  "video": {
+    "src": "./data/value-daily/2026-12-20.mp4",
+    "poster": "./data/value-daily/2026-12-20-video-poster.jpg",
+    "file": "2026-12-20.mp4",
+    "duration": 7.5,
+    "engine": "程序生成数据短片",
+    "generated_at": "2026-12-20T21:50:44.176215+08:00",
+    "source": "local"
+  },
+  "function": {
+    "name": "scripts/value_daily.py",
+    "engine": "GitHub Actions · 每日 15:50",
+    "status": "ok",
+    "elapsed_ms": 3063
+  }
+}
