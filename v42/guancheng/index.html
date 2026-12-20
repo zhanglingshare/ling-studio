@@ -3,1025 +3,1217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080907">
-<title>观城 · 第一季 封邑</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%238e3025'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23f3dcb5' font-family='serif'%3E%E8%A7%82%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#050605">
+<title>观城 · 今夜</title>
+<meta name="description" content="观城·今夜：一个现代人穿越到王制初定的边邑朔邑，在四个更次里做出四次决断。约十五分钟，一次判断断裂。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%238e3025'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23f3dcb5' font-family='serif'%3E观%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
-  --bg:#070806; --bg2:#0d0e0b; --ink:#e9dfc9; --ink-dim:#a79d89; --ink-faint:#756c5d;
-  --bronze:#c4a268; --gold:#e2c486; --jade:#759e8e; --cinnabar:#b74e38; --line:rgba(205,175,116,.2);
-  --line2:rgba(205,175,116,.38); --panel:rgba(15,15,12,.78); --panel-solid:#12120e;
+  --bg:#050605; --bg2:#0b0c0a; --ink:#efe6d3; --ink-dim:#b3a892; --ink-faint:#7d7465;
+  --gold:#e2c486; --bronze:#b9925c; --cinnabar:#b44a35; --cinnabar2:#8e3025;
+  --line:rgba(226,196,134,.17); --line2:rgba(226,196,134,.34);
+  --panel:rgba(9,10,8,.86); --panel-solid:#0e0f0c;
   --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-  --shadow:0 24px 80px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.68;overflow-x:hidden}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
+html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 a{color:inherit;text-decoration:none}
 .hidden{display:none!important}
-::selection{background:rgba(196,162,104,.35);color:#fff}
+::selection{background:rgba(226,196,134,.32);color:#fff}
 .screen{min-height:100svh}
-.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--line2);border-radius:999px;background:rgba(15,14,11,.5);color:var(--ink);font-size:14px;letter-spacing:.08em;transition:.25s ease;backdrop-filter:blur(12px)}
-.btn:hover{border-color:var(--gold);transform:translateY(-1px);background:rgba(196,162,104,.12)}
-.btn.primary{background:linear-gradient(135deg,#d4b071,#a27d42);border-color:#d9b97b;color:#17130c;font-weight:700;box-shadow:0 12px 36px rgba(196,162,104,.25)}
-.btn.primary:hover{background:linear-gradient(135deg,#e4c386,#b18b4d);color:#120f0a}
-.btn.ghost{background:rgba(10,10,8,.35)}
-.btn.small{min-height:34px;padding:0 13px;font-size:12px;letter-spacing:.04em}
-.btn.text{border-color:transparent;background:transparent;color:var(--ink-dim);padding:0 8px}
-.btn.text:hover{color:var(--gold);background:transparent}
-.topbar{height:58px;position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 22px;background:rgba(7,8,6,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand .seal{width:32px;height:32px;border-radius:5px;display:grid;place-items:center;background:linear-gradient(145deg,#9e3729,#6e251d);color:#f3dcb5;font-family:var(--serif);font-size:20px;font-weight:900;box-shadow:inset 0 0 0 1px rgba(255,230,180,.25),0 6px 18px rgba(0,0,0,.4);flex:none}
-.brand-name{display:flex;align-items:baseline;gap:9px;min-width:0}
-.brand-name b{font-family:var(--serif);font-size:20px;letter-spacing:.16em;font-weight:700;white-space:nowrap}
-.brand-name small{font-size:10px;letter-spacing:.2em;color:var(--ink-dim);white-space:nowrap}
-.top-actions{display:flex;align-items:center;gap:8px;flex:none}
-.top-actions .btn{min-height:34px;padding:0 12px;font-size:12px;letter-spacing:.04em}
-.only-mobile{display:none}
 
-/* ===== Opening ===== */
-.opening{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#0a0b08}
-.opening-bg{position:absolute;inset:0;background:url('assets/shuo-city.jpg') center 54%/cover no-repeat;filter:saturate(.78) contrast(1.04) brightness(.72);transform:scale(1.02)}
-.opening-bg:after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(5,6,5,.9) 0%,rgba(5,6,5,.62) 38%,rgba(5,6,5,.14) 72%,rgba(5,6,5,.5) 100%),
-  linear-gradient(180deg,rgba(5,6,5,.68) 0%,transparent 25%,transparent 58%,rgba(5,6,5,.95) 100%)}
-.opening-rain{position:absolute;inset:-20%;pointer-events:none;opacity:.22;background-image:repeating-linear-gradient(102deg,transparent 0 34px,rgba(222,207,177,.34) 35px,transparent 36px 86px);background-size:170px 170px;animation:rain 7s linear infinite;filter:blur(.15px)}
-@keyframes rain{to{transform:translate3d(-80px,130px,0)}}
-.opening-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 28px}
-.workbench-link{font-size:11px;letter-spacing:.16em;color:rgba(233,223,201,.62);border-bottom:1px solid rgba(233,223,201,.22);padding-bottom:3px}
-.workbench-link:hover{color:var(--gold);border-color:var(--gold)}
-.opening-main{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:6vh 28px 12vh}
-.opening-copy{max-width:620px}
-.opening-copy .eyebrow{margin-bottom:14px;display:flex;align-items:center;gap:12px}
-.opening-copy .eyebrow:before{content:"";width:34px;height:1px;background:var(--gold);display:block}
-.opening h1{font-family:var(--serif);font-weight:900;font-size:clamp(72px,12vw,148px);line-height:.92;margin:0 0 20px;letter-spacing:.12em;text-shadow:0 18px 60px rgba(0,0,0,.55)}
-.opening h1 em{font-style:normal;color:var(--gold)}
-.opening-sub{font-family:var(--serif);font-size:clamp(18px,2.2vw,27px);line-height:1.6;margin:0 0 14px;color:#e9dfca}
-.opening-line{color:var(--ink-dim);font-size:14px;letter-spacing:.08em;margin:0 0 30px}
-.opening-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.opening-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 28px 26px;color:rgba(233,223,201,.55);font-size:11px;letter-spacing:.12em}
-.opening-facts{display:flex;gap:22px;flex-wrap:wrap}
-.opening-facts span{display:flex;align-items:center;gap:7px}
-.opening-facts i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:block}
-.opening-stamp{writing-mode:vertical-rl;font-family:var(--serif);font-size:12px;letter-spacing:.35em;color:rgba(226,196,134,.7);border-right:1px solid rgba(226,196,134,.3);padding-right:12px}
+/* topbar */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 22px;background:rgba(6,7,6,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:background .4s,border-color .4s}
+.topbar.cover-mode{background:linear-gradient(180deg,rgba(4,5,4,.8),rgba(4,5,4,0));border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.topbar.ending-mode{background:rgba(5,6,5,.55);border-color:transparent}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:none}
+.seal{width:32px;height:32px;border-radius:4px;display:grid;place-items:center;background:linear-gradient(145deg,#a53c2c,#6f251c);color:#f4ddb7;font-family:var(--serif);font-size:20px;font-weight:900;box-shadow:inset 0 0 0 1px rgba(255,220,170,.22),0 6px 18px rgba(0,0,0,.35);flex:none}
+.brand-name{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+.brand-name b{font-family:var(--serif);font-size:19px;letter-spacing:.16em;font-weight:700}
+.brand-name small{font-size:10px;letter-spacing:.18em;color:var(--ink-dim)}
+.top-progress{display:flex;align-items:center;gap:0;flex:1;justify-content:center;max-width:560px}
+.pstep{display:flex;align-items:center;gap:7px;color:var(--ink-faint);font-size:11px;letter-spacing:.1em;white-space:nowrap;transition:color .3s}
+.pstep i{width:7px;height:7px;border-radius:50%;border:1px solid currentColor;display:block;transition:background .3s,box-shadow .3s}
+.pstep:not(:last-child):after{content:"";width:34px;height:1px;background:var(--line2);margin:0 11px;display:block}
+.pstep.done{color:var(--bronze)}
+.pstep.done i{background:var(--bronze)}
+.pstep.active{color:var(--gold)}
+.pstep.active i{background:var(--gold);box-shadow:0 0 12px rgba(226,196,134,.7)}
+.top-actions{display:flex;align-items:center;gap:5px;flex:none}
+.tbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border:1px solid transparent;border-radius:4px;color:var(--ink-dim);font-size:11.5px;letter-spacing:.08em;transition:.2s}
+.tbtn:hover{color:var(--gold);border-color:var(--line2);background:rgba(226,196,134,.06)}
+.tbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tbtn.wb{color:rgba(239,230,211,.66)}
+.tbtn.muted{color:var(--ink-faint)}
 
-/* ===== Game ===== */
-.game-wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(430px,.92fr);min-height:calc(100svh - 58px)}
-.city-pane{position:sticky;top:58px;height:calc(100svh - 58px);overflow:hidden;background:#0b0c09}
-.city-pane>img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.78) contrast(1.03) brightness(.72);transform:scale(1.015);animation:cityBreath 26s ease-in-out infinite alternate}
-@keyframes cityBreath{to{transform:scale(1.075)}}
-.city-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,5,.6),transparent 28%,transparent 55%,rgba(5,6,5,.92) 100%),linear-gradient(90deg,rgba(5,6,5,.18),transparent 40%,rgba(5,6,5,.5))}
-.city-top{position:absolute;top:24px;left:24px;right:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.chapter-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(226,196,134,.35);border-radius:999px;background:rgba(8,9,7,.62);backdrop-filter:blur(12px);font-size:11px;letter-spacing:.18em;color:var(--gold)}
-.city-name{font-family:var(--serif);font-size:26px;letter-spacing:.12em;text-align:right;text-shadow:0 2px 20px rgba(0,0,0,.7)}
-.city-name small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.17em;color:rgba(233,223,201,.6);margin-top:3px}
-.road{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:8px;background:rgba(8,9,7,.48);border:1px solid rgba(226,196,134,.18);backdrop-filter:blur(8px);font-size:11px;letter-spacing:.12em;color:rgba(233,223,201,.84);text-align:center;white-space:nowrap;line-height:1.35}
-.road small{font-size:9px;letter-spacing:.06em;color:rgba(233,223,201,.48)}
-.road:before{font-size:11px;color:var(--gold);line-height:1}
-.road.n{top:86px;left:50%;transform:translateX(-50%)}
-.road.n:before{content:"▲"}
-.road.s{bottom:72px;left:50%;transform:translateX(-50%)}
-.road.s:before{content:"▼"}
-.road.w{top:44%;left:22px}
-.road.w:before{content:"◀"}
-.road.e{top:44%;right:22px}
-.road.e:before{content:"▶"}
-.city-bottom{position:absolute;left:24px;right:24px;bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.08em;color:rgba(233,223,201,.64)}
-.city-bottom .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:7px;box-shadow:0 0 0 4px rgba(226,196,134,.12)}
-.city-quote{font-family:var(--serif);color:rgba(233,223,201,.5);font-size:12px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border:1px solid var(--line2);border-radius:5px;background:rgba(12,13,11,.46);color:var(--ink);font-size:13.5px;letter-spacing:.1em;transition:transform .2s,background .25s,border-color .25s,color .25s;text-align:center}
+.btn:hover{transform:translateY(-1px);border-color:var(--gold);background:rgba(226,196,134,.1)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible,.choice:focus-visible,.tbtn:focus-visible,.linkbtn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.primary{background:linear-gradient(135deg,#dfbf80,#ab8649);border-color:#e2c486;color:#17130c;font-weight:700;box-shadow:0 14px 44px rgba(185,146,92,.22)}
+.btn.primary:hover{background:linear-gradient(135deg,#efd092,#b89250);color:#120f0a}
+.btn.ghost{background:rgba(8,9,7,.35)}
+.btn.small{min-height:36px;padding:0 14px;font-size:12px;letter-spacing:.06em}
+.btn .arrow{font-family:var(--sans);font-size:15px;line-height:1;transform:translateY(-1px)}
+.linkbtn{color:var(--ink-dim);font-size:12px;letter-spacing:.1em;border-bottom:1px solid rgba(226,196,134,.22);padding-bottom:3px;transition:.2s}
+.linkbtn:hover{color:var(--gold);border-color:var(--gold)}
 
-.console-pane{padding:22px 32px 40px;background:linear-gradient(180deg,#0d0e0b 0%,#090a08 100%);overflow-y:auto;max-height:calc(100svh - 58px);position:relative}
-.console-pane:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");z-index:0}
-.console-pane>*{position:relative;z-index:1}
-.progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.progress-label{font-size:11px;letter-spacing:.16em;color:var(--ink-dim)}
-.progress-dots{display:flex;gap:7px;align-items:center}
-.progress-dots i{width:22px;height:2px;background:rgba(233,223,201,.14);display:block;transition:.3s}
-.progress-dots i.done{background:var(--bronze)}
-.progress-dots i.current{background:var(--gold);box-shadow:0 0 12px rgba(226,196,134,.45)}
-.ledger-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:10px}
-.ledger-card{position:relative;padding:9px 8px 8px;border:1px solid rgba(205,175,116,.18);border-radius:10px;background:rgba(20,19,15,.7);text-align:left;transition:.22s ease;overflow:hidden}
-.ledger-card:hover,.ledger-card.active{border-color:rgba(226,196,134,.55);background:rgba(40,33,22,.55);transform:translateY(-1px)}
-.ledger-card .k{display:flex;align-items:center;justify-content:flex-start;gap:3px;font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:.05em;font-weight:700;line-height:1}
-.ledger-card .v{font-size:18px;font-weight:700;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
-.ledger-card .v small{font-size:9px;color:var(--ink-faint);font-weight:400;margin-left:2px}
-.ledger-card .bar{height:2px;background:rgba(233,223,201,.1);border-radius:2px;margin-top:7px;overflow:hidden}
-.ledger-card .bar i{display:block;height:100%;background:linear-gradient(90deg,#8c6e3d,#e2c486);transition:width .7s cubic-bezier(.2,.7,.2,1)}
-.ledger-card.low .v{color:#d67b63}
-.ledger-card.low .bar i{background:linear-gradient(90deg,#7c3022,#d67b63)}
-.ledger-detail{margin:0 0 14px;padding:11px 13px;border:1px solid rgba(205,175,116,.2);border-radius:9px;background:rgba(24,21,15,.72);font-size:12px;line-height:1.65;color:var(--ink-dim);animation:fadeUp .25s ease}
-.ledger-detail b{color:var(--gold);font-weight:500}
-.ledger-detail .close-detail{float:right;color:var(--ink-faint);font-size:11px;padding:0 2px}
-.ledger-detail .hidden-line{margin-top:6px;color:#cda987;border-top:1px dashed rgba(205,175,116,.16);padding-top:6px}
-.event-head{display:flex;align-items:center;gap:10px;margin:13px 0 7px;color:var(--ink-dim);font-size:11px;letter-spacing:.16em}
-.event-head:before{content:"";width:20px;height:1px;background:var(--bronze);display:block}
-#actTitle{font-family:var(--serif);font-weight:700;font-size:clamp(27px,3vw,37px);line-height:1.24;margin:0 0 10px;letter-spacing:.03em}
-.act-narrative{margin:0 0 13px;color:#d4cab6;font-size:14px;line-height:1.78;text-wrap:pretty}
-.act-narrative em{font-style:normal;color:var(--gold)}
-.scribe{display:flex;align-items:flex-start;gap:12px;padding:10px 13px;border:1px solid rgba(226,196,134,.22);border-left:2px solid var(--bronze);background:linear-gradient(90deg,rgba(196,162,104,.09),rgba(196,162,104,.025));margin:0 0 11px;border-radius:0 9px 9px 0}
-.scribe-tag{flex:none;font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:var(--gold);border:1px solid rgba(226,196,134,.35);padding:2px 7px;border-radius:4px;margin-top:2px;white-space:nowrap}
-.scribe p{margin:0;font-family:var(--serif);font-size:15px;line-height:1.75;color:#e3d7bf}
-.three-q{margin:0 0 9px;font-size:12px;color:var(--ink-dim)}
-.three-q summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;color:#bfa878;user-select:none}
-.three-q summary::-webkit-details-marker{display:none}
-.three-q summary:before{content:"+";font-size:14px;color:var(--gold);line-height:1}
-.three-q[open] summary:before{content:"−"}
-.three-q ol{margin:9px 0 2px;padding-left:19px;line-height:1.9;color:#bbae96}
-.reason-wrap{margin:0 0 10px}
-.reason-wrap input{width:100%;background:rgba(17,16,13,.65);border:1px solid rgba(205,175,116,.18);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--ink);outline:none;transition:.2s}
-.reason-wrap input:focus{border-color:rgba(226,196,134,.5);background:rgba(24,22,16,.85)}
-.reason-wrap input::placeholder{color:#655d4f}
-.choices{display:flex;flex-direction:column;gap:7px}
-.choice{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:10px 12px;border:1px solid rgba(205,175,116,.19);border-radius:11px;background:rgba(19,18,14,.62);transition:.22s ease;position:relative;overflow:hidden}
-.choice:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:.22s}
-.choice:hover{border-color:rgba(226,196,134,.6);background:rgba(37,31,21,.72);transform:translateX(3px)}
-.choice:hover:before{background:var(--gold)}
-.choice .letter{width:32px;height:32px;border:1px solid rgba(226,196,134,.28);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:15px;color:var(--gold);background:rgba(226,196,134,.05)}
-.choice .c-title{font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.45;color:#efe3cc;margin-bottom:2px}
-.choice .c-desc{font-size:11.5px;line-height:1.55;color:var(--ink-dim);text-wrap:pretty}
-.choice .c-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.chip{display:inline-flex;align-items:center;gap:3px;font-size:10px;line-height:1.4;padding:2px 6px;border-radius:4px;background:rgba(233,223,201,.06);color:#c7bca6;border:1px solid rgba(233,223,201,.08);white-space:nowrap}
-.chip.up{color:#9fc6b5;border-color:rgba(117,158,142,.25);background:rgba(117,158,142,.09)}
-.chip.down{color:#d68a78;border-color:rgba(183,78,56,.25);background:rgba(183,78,56,.09)}
-.choice .arrow{font-family:var(--serif);font-size:18px;color:rgba(226,196,134,.55);transition:.22s}
-.choice:hover .arrow{color:var(--gold);transform:translateX(3px)}
-.console-foot{margin-top:22px;padding-top:14px;border-top:1px solid rgba(205,175,116,.12);display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.06em;color:#6f6758}
+/* rain layers */
+.rain{position:absolute;inset:-30%;pointer-events:none;z-index:2}
+.rain.r1{background-image:repeating-linear-gradient(103deg,transparent 0 46px,rgba(221,229,240,.22) 47px,transparent 48px 108px);background-size:260px 260px;opacity:.38;animation:rainA 1.25s linear infinite}
+.rain.r2{background-image:repeating-linear-gradient(101deg,transparent 0 60px,rgba(221,229,240,.12) 61px,transparent 62px 150px);background-size:310px 310px;opacity:.26;animation:rainB 2.1s linear infinite}
+@keyframes rainA{to{transform:translate3d(-90px,210px,0)}}
+@keyframes rainB{to{transform:translate3d(-60px,300px,0)}}
 
-/* ===== Outcome overlay ===== */
-.outcome-wrap{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,4,.78);backdrop-filter:blur(8px);animation:fadeIn .25s ease}
-.outcome{width:min(680px,100%);max-height:88svh;overflow-y:auto;background:linear-gradient(160deg,#17150f 0%,#0d0d0a 100%);border:1px solid rgba(226,196,134,.3);border-radius:16px;padding:26px 28px 24px;box-shadow:var(--shadow);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
-.outcome-kicker{font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:7px}
-.outcome h3{font-family:var(--serif);font-size:25px;line-height:1.4;margin:0 0 16px;font-weight:700;letter-spacing:.02em}
-.outcome-block{margin:0 0 13px;padding-left:12px;border-left:1px solid rgba(226,196,134,.25)}
-.outcome-block .label{font-size:10px;letter-spacing:.14em;color:var(--ink-faint);margin-bottom:3px}
-.outcome-block p{margin:0;font-size:13.5px;line-height:1.8;color:#d3c8b3}
-.outcome-block.hidden-line{border-left-color:rgba(183,78,56,.58)}
-.outcome-block.hidden-line .label{color:#cf917f}
-.outcome-block.hidden-line p{color:#dfbca8;font-family:var(--serif)}
-.delta-row{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px;padding-top:13px;border-top:1px dashed rgba(205,175,116,.18)}
-.delta-row .chip{font-size:11px;padding:3px 8px}
-.outcome-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px}
-.outcome-note{font-size:10px;color:var(--ink-faint);margin-right:auto}
+/* ================= cover ================= */
+.cover{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:#050605;isolation:isolate}
+.cover-bg{position:absolute;inset:0;background:url("assets/shuo-night.jpg") center 56%/cover no-repeat;filter:saturate(.92) contrast(1.06) brightness(.82);transform:scale(1.03);animation:coverBreath 32s ease-in-out infinite alternate;z-index:-2}
+@keyframes coverBreath{to{transform:scale(1.09)}}
+.cover:before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(4,5,4,.94) 0%,rgba(4,5,4,.72) 34%,rgba(4,5,4,.22) 64%,rgba(4,5,4,.42) 100%),
+  linear-gradient(180deg,rgba(4,5,4,.58) 0%,rgba(4,5,4,.06) 30%,rgba(4,5,4,.42) 62%,rgba(4,5,4,.96) 100%)}
+.cover-inner{position:relative;z-index:3;width:100%;max-width:1280px;margin:0 auto;padding:96px 48px 44px}
+.cover-copy{max-width:730px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.28em;color:var(--gold);margin-bottom:18px}
+.eyebrow:before{content:"";width:36px;height:1px;background:var(--gold);display:block}
+.cover-title-wrap{display:flex;align-items:flex-start;gap:22px}
+.cover h1{font-family:var(--serif);font-size:clamp(112px,17.5vw,252px);line-height:.86;letter-spacing:.08em;font-weight:900;margin:0 0 24px -8px;text-shadow:0 24px 80px rgba(0,0,0,.7)}
+.cover h1 em{font-style:normal;color:var(--gold)}
+.cover-seal{writing-mode:vertical-rl;margin-top:10px;font-family:var(--serif);font-size:14px;letter-spacing:.26em;color:#f1d8b2;background:linear-gradient(160deg,#a63e2e,#75281e);border:1px solid rgba(255,220,170,.3);padding:11px 7px;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.4);line-height:1.3}
+.cover-lede{font-family:var(--serif);font-size:clamp(19px,2.05vw,28px);line-height:1.62;margin:0 0 14px;color:#f2e9d6;max-width:780px}
+.cover-line{font-size:14px;line-height:1.9;color:var(--ink-dim);max-width:680px;margin:0 0 30px}
+.cover-line b{color:var(--gold);font-weight:500}
+.cover-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.cover-actions .btn{min-height:50px;padding:0 26px}
+.cover-continue{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:12.5px;letter-spacing:.08em;border-bottom:1px solid rgba(226,196,134,.3);padding-bottom:4px;margin-left:4px}
+.cover-continue:hover{border-color:var(--gold)}
+.cover-foot{position:relative;z-index:3;border-top:1px solid rgba(226,196,134,.14);background:linear-gradient(180deg,rgba(4,5,4,.2),rgba(4,5,4,.7))}
+.cover-foot-in{max-width:1280px;margin:0 auto;padding:16px 48px 20px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;color:rgba(239,230,211,.58);font-size:11px;letter-spacing:.12em}
+.cover-facts{display:flex;gap:26px;flex-wrap:wrap}
+.cover-facts span{display:flex;align-items:center;gap:8px}
+.cover-facts i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:block}
+.cover-note{max-width:420px;line-height:1.7;color:rgba(239,230,211,.4)}
+.vertical-note{position:absolute;right:38px;top:150px;writing-mode:vertical-rl;font-family:var(--serif);font-size:12px;letter-spacing:.38em;color:rgba(226,196,134,.55);z-index:3;border-left:1px solid rgba(226,196,134,.22);padding-left:13px}
 
-/* ===== Ending ===== */
-.ending-wrap{max-width:1180px;margin:0 auto;padding:36px 22px 70px}
-.ending-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:36px 38px;background:linear-gradient(120deg,rgba(19,17,12,.94),rgba(11,12,9,.9));box-shadow:var(--shadow);margin-bottom:16px}
-.ending-hero:before{content:"";position:absolute;right:-80px;top:-110px;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,rgba(226,196,134,.16),transparent 68%);pointer-events:none}
-.ending-hero .eyebrow{margin-bottom:12px}
-.ending-seal{position:absolute;right:34px;top:32px;width:54px;height:54px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(145deg,#9e3729,#6e251d);color:#f3dcb5;font-family:var(--serif);font-size:28px;font-weight:900;box-shadow:inset 0 0 0 1px rgba(255,230,180,.25)}
-.ending-hero h1{font-family:var(--serif);font-size:clamp(38px,5vw,64px);line-height:1.15;margin:0 0 12px;letter-spacing:.08em;font-weight:900}
-.ending-hero .ending-lead{max-width:720px;font-family:var(--serif);font-size:18px;line-height:1.85;color:#d8ccb6;margin:0 0 20px}
-.inscription{max-width:720px;padding:13px 16px;border-left:2px solid var(--bronze);background:rgba(196,162,104,.07);font-size:12.5px;line-height:1.8;color:#c2b193}
-.inscription b{color:var(--gold);font-weight:500;letter-spacing:.12em;margin-right:8px}
-.ending-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-bottom:16px}
-.panel{border:1px solid var(--line);border-radius:14px;background:rgba(14,14,11,.75);padding:22px 24px}
-.panel h2{font-family:var(--serif);font-size:20px;letter-spacing:.08em;margin:0 0 4px;font-weight:700}
-.panel .panel-sub{font-size:11px;color:var(--ink-faint);letter-spacing:.06em;margin-bottom:16px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat-item{padding:10px;border:1px solid rgba(205,175,116,.14);border-radius:8px;background:rgba(22,20,15,.6)}
-.stat-item .top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--ink-dim)}
-.stat-item .top b{font-family:var(--serif);font-size:16px;color:var(--gold);font-weight:700}
-.stat-item .num{font-size:21px;font-weight:700;line-height:1.2}
-.stat-item .bar{height:3px;background:rgba(233,223,201,.1);border-radius:2px;margin-top:7px;overflow:hidden}
-.stat-item .bar i{display:block;height:100%;background:linear-gradient(90deg,#8c6e3d,#e2c486)}
-.stat-item.low .num{color:#d67b63}
-.loop-list{display:flex;flex-direction:column;gap:10px}
-.loop-card{padding:12px 13px;border:1px solid rgba(205,175,116,.16);border-radius:9px;background:rgba(22,20,15,.55)}
-.loop-card b{display:block;font-family:var(--serif);font-size:15px;color:#e4d6ba;margin-bottom:4px;letter-spacing:.02em}
-.loop-card p{margin:0;font-size:12.5px;line-height:1.72;color:var(--ink-dim)}
-.mirror-list{display:grid;gap:10px}
-.mirror-item{display:grid;grid-template-columns:8px 1fr;gap:11px;align-items:start}
-.mirror-item i{width:6px;height:6px;border-radius:50%;background:var(--bronze);margin-top:8px}
-.mirror-item p{margin:0;font-size:13px;line-height:1.78;color:#d2c7b2}
-.mirror-item p b{color:var(--gold);font-weight:500}
-.log-list{display:grid;gap:12px}
-.log-item{display:grid;grid-template-columns:32px 1fr;gap:11px;align-items:start}
-.log-item .n{width:26px;height:26px;border-radius:50%;border:1px solid rgba(226,196,134,.26);display:grid;place-items:center;font-size:11px;color:var(--gold);font-family:var(--serif)}
-.log-item b{display:block;font-size:13px;font-weight:500;color:#e5d8c0}
-.log-item small{display:block;font-size:11px;color:var(--ink-faint);margin-top:2px;line-height:1.6}
-.ending-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
-.mirror-disclaimer{margin-top:14px;font-size:10.5px;color:#665e50;line-height:1.7}
-
-/* ===== Modals ===== */
-.modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,4,.76);backdrop-filter:blur(8px);animation:fadeIn .2s ease}
-.modal-box{width:min(820px,100%);max-height:88svh;overflow-y:auto;background:linear-gradient(160deg,#17150f,#0d0d0a);border:1px solid rgba(226,196,134,.26);border-radius:16px;box-shadow:var(--shadow);padding:24px 26px 26px}
-.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
-.modal-head h2{font-family:var(--serif);font-size:24px;margin:0;letter-spacing:.06em}
-.modal-head p{margin:5px 0 0;font-size:12px;color:var(--ink-dim)}
-.modal-close{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--ink-dim);font-size:18px;line-height:1;display:grid;place-items:center;flex:none}
-.modal-close:hover{border-color:var(--gold);color:var(--gold)}
-.map-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:12.5px}
-.map-table th{text-align:left;font-size:10px;letter-spacing:.12em;color:var(--ink-faint);font-weight:400;padding:0 10px 8px;border-bottom:1px solid var(--line)}
-.map-table td{padding:10px;border-bottom:1px solid rgba(205,175,116,.1);vertical-align:top;line-height:1.7;color:#c9bda8}
-.map-table td:first-child{color:#e3d5b9;font-family:var(--serif);font-size:14px;white-space:nowrap}
-.map-table td:nth-child(2){color:var(--gold)}
-.modal-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.copy-block{border:1px solid rgba(205,175,116,.16);border-radius:10px;padding:12px 14px;margin:10px 0;background:rgba(22,20,15,.54)}
-.copy-block .cb-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:5px}
-.copy-block .cb-head b{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:500}
-.copy-block p{margin:0;font-size:12.5px;line-height:1.75;color:#cfc4af;white-space:pre-line}
-.copy-btn{font-size:10px;color:var(--ink-dim);border:1px solid var(--line);border-radius:999px;padding:2px 8px;transition:.2s}
-.copy-btn:hover{border-color:var(--gold);color:var(--gold)}
-.cover-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin:12px 0 16px;align-items:start}
-.cover-card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a0b08}
-.cover-card img{display:block;width:100%;height:auto}
-.cover-card figcaption{font-size:10px;color:var(--ink-faint);padding:7px 9px;letter-spacing:.08em}
-.log-modal-list{display:grid;gap:12px;margin-top:8px}
-.log-modal-item{padding:11px 13px;border:1px solid rgba(205,175,116,.15);border-radius:9px;background:rgba(22,20,15,.55)}
-.log-modal-item .lm-title{font-family:var(--serif);font-size:14px;color:#eadcc2;margin-bottom:3px}
-.log-modal-item .lm-choice{font-size:12px;color:var(--gold);margin-bottom:3px}
-.log-modal-item .lm-reason{font-size:12px;color:var(--ink-dim);line-height:1.7}
-.log-modal-item .lm-reason b{color:#bfa878;font-weight:400}
-.empty-note{font-size:13px;color:var(--ink-dim);padding:10px 0}
-
-/* ===== Animations ===== */
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
-.flash{animation:flash .55s ease}
-@keyframes flash{0%{background:rgba(226,196,134,.22)}100%{background:rgba(20,19,15,.7)}}
-
-/* ===== Responsive ===== */
-@media(max-width:980px){
-  .game-wrap{display:block}
-  .city-pane{position:relative;top:0;height:34svh;min-height:240px;max-height:330px}
-  .city-top{top:14px;left:14px;right:14px}
-  .city-name{font-size:20px}
-  .chapter-chip{padding:5px 9px;font-size:10px}
-  .road{padding:4px 6px;font-size:9px;letter-spacing:.04em}
-  .road small{display:none}
-  .road.n{top:62px}.road.w{left:8px}.road.e{right:8px}.road.s{bottom:36px}
-  .city-bottom{left:14px;right:14px;bottom:9px;font-size:10px}
-  .city-quote{display:none}
-  .console-pane{max-height:none;padding:16px 15px 46px;overflow:visible}
-  .ledger-grid{grid-template-columns:repeat(3,1fr);gap:6px}
-  .ledger-card{padding:7px 8px}
-  .ledger-card .v{font-size:16px}
-  .topbar{padding:0 14px;gap:8px}
-  .brand-name small{display:none}
-  .brand-name b{font-size:18px}
-  .top-actions{gap:5px}
-  .top-actions .btn{min-height:32px;padding:0 9px;font-size:11px}
-  .only-mobile{display:inline-flex}
-  .hide-mobile{display:none!important}
-  .ending-grid{grid-template-columns:1fr}
-  .ending-hero{padding:26px 20px}
-  .ending-seal{right:18px;top:18px;width:44px;height:44px;font-size:23px}
-  .panel{padding:18px 16px}
-  .cover-grid{grid-template-columns:1fr}
-  .opening-main{padding:4vh 20px 10vh}
-  .opening-top{padding:16px 20px}
-  .opening-foot{padding:0 20px 18px;flex-direction:column;align-items:flex-start;gap:10px}
-  .opening-stamp{display:none}
-  .choice{grid-template-columns:32px minmax(0,1fr) auto;gap:9px;padding:12px 11px}
-  .choice .c-title{font-size:15px}
-  .choice .letter{width:28px;height:28px;font-size:14px}
-  .outcome{padding:21px 18px}
+/* ================= game ================= */
+.game{position:relative;background:var(--bg);padding-top:56px}
+@media(min-width:960px){
+  body.game-mode{overflow:hidden}
+  .game{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);height:100svh;min-height:0;overflow:hidden}
 }
-@media(max-width:420px){
-  .top-actions .btn{padding:0 8px}
-  .opening h1{letter-spacing:.08em}
-  .stat-grid{grid-template-columns:repeat(2,1fr)}
+.stage{position:relative;overflow:hidden;background:#070807;min-height:210px;isolation:isolate}
+@media(min-width:960px){.stage{height:calc(100svh - 56px)}}
+.stage-bg{position:absolute;inset:-2%;background:url("assets/shuo-night.jpg") center 58%/cover no-repeat;filter:saturate(.9) contrast(1.04) brightness(.72);transition:background-position 1.2s ease,filter 1.2s ease,transform 14s ease;transform:scale(1.02);z-index:-3}
+.stage[data-scene="gate"] .stage-bg{background-position:50% 64%}
+.stage[data-scene="granary"] .stage-bg{background-position:18% 74%;filter:saturate(.72) contrast(1.08) brightness(.56)}
+.stage[data-scene="shrine"] .stage-bg{background-position:76% 62%;filter:saturate(.88) contrast(1.05) brightness(.68)}
+.stage[data-scene="dawn"] .stage-bg{background-position:50% 26%;filter:saturate(1.02) contrast(1.02) brightness(.9);transform:scale(1.06)}
+.stage:after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(4,5,4,.36) 0%,transparent 22%,transparent 56%,rgba(4,5,4,.92) 100%),
+  linear-gradient(90deg,rgba(4,5,4,.5) 0%,transparent 38%,rgba(4,5,4,.22) 100%)}
+.stage-glow{position:absolute;border-radius:50%;pointer-events:none;z-index:0;filter:blur(12px);animation:flicker 3.6s ease-in-out infinite alternate}
+.stage-glow.g1{left:8%;bottom:24%;width:220px;height:160px;background:radial-gradient(circle,rgba(255,167,84,.3),transparent 68%)}
+.stage-glow.g2{right:18%;bottom:34%;width:180px;height:140px;background:radial-gradient(circle,rgba(255,140,60,.22),transparent 70%);animation-duration:4.8s;animation-direction:alternate-reverse}
+@keyframes flicker{0%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}100%{opacity:.68;transform:scale(.98)}}
+.stage[data-scene="dawn"] .stage-glow{opacity:.25}
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.embers span{position:absolute;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#f0aa61;box-shadow:0 0 7px rgba(240,170,97,.9);opacity:0;animation:ember linear infinite}
+@keyframes ember{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}12%{opacity:.9}100%{transform:translate3d(34px,-58vh,0) scale(.2);opacity:0}}
+.stage-caption{position:absolute;left:30px;bottom:30px;z-index:3;display:flex;align-items:flex-end;gap:14px;color:var(--ink)}
+.stage-caption .no{font-family:var(--serif);font-size:58px;line-height:.85;font-weight:900;color:rgba(239,230,211,.9);letter-spacing:.02em;text-shadow:0 10px 30px rgba(0,0,0,.55)}
+.stage-caption .place{padding-bottom:5px}
+.stage-caption .place b{display:block;font-family:var(--serif);font-size:19px;letter-spacing:.2em;font-weight:600}
+.stage-caption .place em{display:block;font-style:normal;font-size:10px;letter-spacing:.24em;color:var(--gold);margin-top:3px}
+.stage-vertical{position:absolute;right:26px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--serif);font-size:12px;letter-spacing:.34em;color:rgba(239,230,211,.5);z-index:3;border-right:1px solid rgba(226,196,134,.22);padding-right:12px}
+.stage-mark{position:absolute;left:30px;top:26px;z-index:3;font-size:10px;letter-spacing:.24em;color:rgba(226,196,134,.7);display:flex;align-items:center;gap:8px}
+.stage-mark:before{content:"";width:20px;height:1px;background:var(--gold);display:block}
+
+@media(max-width:959px){
+  .stage{height:25svh;min-height:190px;max-height:260px}
+  .stage-caption{left:20px;bottom:18px}
+  .stage-caption .no{font-size:42px}
+  .stage-caption .place b{font-size:16px}
+  .stage-vertical{right:16px;font-size:10px}
+  .stage-mark{left:20px;top:16px}
+}
+.panel{position:relative;background:linear-gradient(180deg,rgba(13,14,11,.96),rgba(7,8,6,.98));overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:960px){
+  .panel{height:calc(100svh - 56px);border-left:1px solid var(--line)}
+}
+.panel-inner{max-width:760px;margin:0 auto;padding:26px 44px 72px}
+@media(max-width:959px){.panel-inner{padding:20px 18px 60px}}
+
+/* ledgers */
+.ledgers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);background:rgba(3,4,3,.42);margin-bottom:14px}
+.ledger{position:relative;padding:9px 8px 11px;text-align:center;border-right:1px solid var(--line);overflow:hidden;transition:background .4s}
+.ledger:last-child{border-right:0}
+.ledger span{display:block;font-size:10px;letter-spacing:.18em;color:var(--ink-faint);margin-bottom:1px}
+.ledger b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.2;color:var(--ink);transition:color .3s}
+.ledger i{position:absolute;left:0;bottom:0;height:2px;width:var(--v);background:linear-gradient(90deg,rgba(185,146,92,.45),var(--gold));transition:width .6s cubic-bezier(.2,.7,.2,1);display:block;opacity:.8}
+.ledger.hit{background:rgba(226,196,134,.09)}
+.ledger.hit b{color:var(--gold)}
+@media(max-width:520px){
+  .ledger{padding:7px 4px 9px}
+  .ledger span{font-size:9px;letter-spacing:.1em}
+  .ledger b{font-size:18px}
+}
+.premises{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:24px;font-size:10.5px;letter-spacing:.06em}
+.premise-label{color:var(--ink-faint);letter-spacing:.16em;margin-right:2px}
+.premise{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border:1px solid rgba(226,196,134,.18);border-radius:2px;color:var(--ink-dim);background:rgba(226,196,134,.03);transition:.4s}
+.premise i{font-style:normal;font-family:var(--serif);font-size:9px;color:var(--gold);border:1px solid rgba(226,196,134,.34);border-radius:50%;width:16px;height:16px;display:grid;place-items:center;flex:none}
+.premise.broken{color:#c88b7c;border-color:rgba(180,74,53,.6);background:rgba(180,74,53,.09);text-decoration:line-through;text-decoration-thickness:1px}
+.premise.broken i{color:#e1a391;border-color:rgba(180,74,53,.6)}
+.premise.broken:after{content:"裂";text-decoration:none;font-family:var(--serif);font-size:9px;color:#e1a391;margin-left:1px;border:1px solid rgba(180,74,53,.5);padding:0 2px;line-height:1.3}
+
+/* scene */
+.scene-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10.5px;letter-spacing:.24em;color:var(--gold);margin-bottom:9px}
+.scene-kicker span{color:var(--ink-faint);letter-spacing:.14em}
+.scene-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,3.1vw,42px);line-height:1.28;letter-spacing:.04em;margin:0 0 20px;color:#f4ecda}
+.scene-head{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.prose{font-family:var(--serif);font-size:15.5px;line-height:2;color:#cfc4ae;letter-spacing:.01em}
+.prose p{margin:0 0 15px}
+.prose p:last-child{margin-bottom:0}
+.prose .voice{border-left:2px solid var(--gold);padding:2px 0 2px 14px;color:#e8d6b7;margin:18px 0;font-family:var(--sans);font-size:13.5px;line-height:1.9;background:linear-gradient(90deg,rgba(226,196,134,.07),transparent 75%)}
+.prose .whisper{color:var(--ink-dim);font-size:14.5px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* choices */
+.choices{display:flex;flex-direction:column;gap:9px;margin-top:26px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;border:1px solid var(--line);border-left:2px solid rgba(226,196,134,.22);border-radius:3px;background:linear-gradient(90deg,rgba(226,196,134,.055),rgba(255,255,255,.012) 55%,rgba(0,0,0,.14));transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.choice:nth-child(2){animation-delay:.05s}.choice:nth-child(3){animation-delay:.1s}.choice:nth-child(4){animation-delay:.15s}
+.choice:hover{transform:translateX(4px);border-color:rgba(226,196,134,.46);border-left-color:var(--gold);background:linear-gradient(90deg,rgba(226,196,134,.11),rgba(255,255,255,.018) 60%,rgba(0,0,0,.12));box-shadow:0 10px 28px rgba(0,0,0,.24)}
+.choice-no{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.08em;flex:none;width:24px}
+.choice-body{flex:1;min-width:0}
+.choice-body b{display:block;font-family:var(--serif);font-size:17.5px;font-weight:600;letter-spacing:.03em;line-height:1.5;color:#f1e7d4}
+.choice-body em{display:block;font-style:normal;font-size:12px;color:var(--ink-dim);letter-spacing:.03em;margin-top:3px;line-height:1.6}
+.choice .arrow{font-size:16px;color:rgba(226,196,134,.6);flex:none;transition:transform .2s,color .2s}
+.choice:hover .arrow{transform:translateX(3px);color:var(--gold)}
+.choice.locked{opacity:.4;cursor:not-allowed;border-left-color:rgba(125,116,101,.4);background:rgba(0,0,0,.12);animation:none}
+.choice.locked:hover{transform:none;border-color:var(--line);border-left-color:rgba(125,116,101,.4);box-shadow:none}
+.choice.locked .lock{font-size:9.5px;letter-spacing:.08em;color:var(--ink-faint);border:1px solid rgba(125,116,101,.35);padding:2px 5px;border-radius:2px;flex:none}
+.locked-note{margin-top:26px;padding:16px;border:1px dashed var(--line2);color:var(--ink-faint);font-size:12px;letter-spacing:.08em;text-align:center}
+
+/* outcome */
+.outcome{margin-top:26px;padding:22px 22px 20px;border:1px solid rgba(226,196,134,.3);border-left:2px solid var(--gold);background:linear-gradient(135deg,rgba(226,196,134,.075),rgba(7,8,6,.7) 65%);animation:rise .55s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.outcome-kicker{font-size:10px;letter-spacing:.3em;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.outcome-kicker:before{content:"";width:22px;height:1px;background:var(--gold);display:block}
+.outcome-text{font-family:var(--serif);font-size:15.5px;line-height:2;color:#d6c9b2}
+.outcome-text p{margin:0 0 13px}
+.outcome-text p:last-child{margin:0}
+.outcome-deltas{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px}
+.pill{font-size:11px;letter-spacing:.06em;padding:3px 8px;border-radius:2px;border:1px solid rgba(226,196,134,.25);background:rgba(226,196,134,.07);color:var(--gold)}
+.pill.down{border-color:rgba(180,74,53,.38);background:rgba(180,74,53,.09);color:#e3a794}
+.outcome .btn{width:100%}
+
+/* break overlay */
+.overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:28px 18px;background:rgba(4,5,4,.9);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);overflow-y:auto}
+.break-box{position:relative;width:min(720px,100%);margin:auto;padding:34px 38px 30px;border:1px solid rgba(180,74,53,.42);background:linear-gradient(160deg,rgba(35,17,13,.92),rgba(10,9,7,.96) 55%);box-shadow:0 40px 120px rgba(0,0,0,.65);overflow:hidden;animation:breakIn .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes breakIn{0%{opacity:0;transform:translateY(16px) scale(.985)}100%{opacity:1;transform:none}}
+.break-box:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,rgba(180,74,53,.2),transparent 46%);pointer-events:none}
+.break-glyph{position:absolute;right:24px;top:-30px;font-family:var(--serif);font-weight:900;font-size:190px;line-height:1;color:rgba(180,74,53,.12);pointer-events:none;user-select:none}
+.break-kicker{position:relative;font-size:10.5px;letter-spacing:.32em;color:#d98f79;margin-bottom:16px}
+.break-box h2{position:relative;font-family:var(--serif);font-size:clamp(30px,4.6vw,48px);line-height:1.25;margin:0 0 24px;color:#f5e7d1;letter-spacing:.05em}
+.break-cards{position:relative;display:flex;align-items:stretch;gap:0;margin-bottom:24px}
+.bc{flex:1;padding:15px 16px;border:1px solid rgba(226,196,134,.24);background:rgba(0,0,0,.25);min-width:0}
+.bc span{display:block;font-size:10px;letter-spacing:.22em;color:var(--ink-faint);margin-bottom:5px}
+.bc b{font-family:var(--serif);font-size:clamp(18px,2.2vw,24px);font-weight:600;color:var(--ink);letter-spacing:.05em;line-height:1.4;display:block}
+.bc-old{transform:rotate(-1.1deg);opacity:.78;position:relative}
+.bc-old b{text-decoration:line-through;text-decoration-color:rgba(180,74,53,.85);text-decoration-thickness:2px}
+.bc-old:after{content:"";position:absolute;left:8%;right:4%;top:48%;height:1px;background:linear-gradient(90deg,transparent,rgba(180,74,53,.8),transparent);transform:rotate(-4deg)}
+.bc-crack{flex:none;width:38px;position:relative}
+.bc-crack:before{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:1px;background:repeating-linear-gradient(180deg,#b44a35 0 8px,transparent 8px 13px);transform:translateX(-50%) rotate(7deg);opacity:.75}
+.bc-new{border-color:rgba(180,74,53,.6);background:rgba(180,74,53,.1);transform:rotate(.8deg)}
+.bc-new b{color:#f2cdb9}
+.break-text{position:relative;font-family:var(--serif);font-size:15.5px;line-height:2;color:#d9c9b2;margin:0 0 24px}
+.break-box .btn{width:100%}
+.break-hint{position:relative;margin-top:13px;text-align:center;font-size:11px;letter-spacing:.16em;color:var(--ink-faint)}
+@media(max-width:560px){
+  .break-box{padding:26px 20px 22px}
+  .bc{padding:11px 10px}
+  .bc-crack{width:20px}
+  .break-glyph{font-size:130px;right:8px;top:-16px}
+}
+
+/* ================= ending ================= */
+.ending{position:relative;overflow:hidden;background:#050605;padding-top:56px;isolation:isolate}
+.ending-bg{position:fixed;inset:0;background:url("assets/shuo-night.jpg") center 28%/cover no-repeat;filter:saturate(.96) contrast(1.03) brightness(.58);z-index:-3}
+.ending:before{content:"";position:fixed;inset:0;z-index:-2;background:
+  linear-gradient(180deg,rgba(5,6,5,.74) 0%,rgba(5,6,5,.42) 28%,rgba(5,6,5,.86) 72%,rgba(5,6,5,.98) 100%),
+  radial-gradient(circle at 72% 12%,rgba(226,168,105,.19),transparent 48%)}
+.ending-rain{position:fixed;inset:-30%;z-index:-1;background-image:repeating-linear-gradient(103deg,transparent 0 50px,rgba(221,229,240,.14) 51px,transparent 52px 120px);background-size:280px 280px;animation:rainA 1.7s linear infinite;opacity:.35;pointer-events:none}
+.ending-inner{max-width:940px;margin:0 auto;padding:66px 28px 84px}
+.ending-kicker{font-size:11px;letter-spacing:.34em;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.ending-kicker:before{content:"";width:34px;height:1px;background:var(--gold);display:block}
+.ending h1{font-family:var(--serif);font-size:clamp(72px,11vw,150px);line-height:.98;font-weight:900;letter-spacing:.12em;margin:0 0 16px;color:#f6ecd8;text-shadow:0 20px 70px rgba(0,0,0,.6);animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.ending-sub{font-family:var(--serif);font-size:clamp(18px,2.2vw,26px);line-height:1.65;color:var(--gold);margin:0 0 28px;letter-spacing:.03em;animation:rise .8s .1s cubic-bezier(.2,.7,.2,1) both}
+.ending-body{font-family:var(--serif);font-size:16px;line-height:2.05;color:#d6c8b1;max-width:800px;animation:rise .8s .18s cubic-bezier(.2,.7,.2,1) both}
+.ending-body p{margin:0 0 16px}
+.ending-hint{margin:22px 0 0;padding:12px 15px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(226,196,134,.08),transparent);font-size:12.5px;line-height:1.8;color:#d9c7a6;letter-spacing:.03em}
+.ending-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px;margin-top:30px}
+@media(max-width:760px){.ending-grid{grid-template-columns:1fr}}
+.end-card{border:1px solid var(--line);background:rgba(8,9,7,.66);padding:20px 20px 18px;backdrop-filter:blur(6px)}
+.end-card h3{font-size:10.5px;letter-spacing:.22em;color:var(--gold);font-weight:500;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.end-card h3:before{content:"";width:18px;height:1px;background:var(--gold);display:block}
+.brow{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(226,196,134,.1);font-size:12.5px;line-height:1.65}
+.brow:last-child{border-bottom:0;padding-bottom:0}
+.brow .bno{font-family:var(--serif);font-size:11px;color:var(--ink-faint);flex:none;width:20px;padding-top:1px}
+.brow b{display:block;font-family:var(--serif);font-size:14px;color:var(--ink);font-weight:600;letter-spacing:.04em;margin-bottom:2px}
+.brow.broken b{color:#e6b4a1}
+.brow.broken b:after{content:"裂";font-size:9px;border:1px solid rgba(180,74,53,.55);color:#e6b4a1;padding:0 3px;margin-left:6px;vertical-align:2px;font-weight:400}
+.brow span{color:var(--ink-dim);font-size:12px}
+.path-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(226,196,134,.1);font-size:12.5px;align-items:baseline}
+.path-row:last-child{border-bottom:0}
+.path-row i{font-style:normal;font-family:var(--serif);font-size:10.5px;color:var(--gold);flex:none;width:66px;letter-spacing:.02em;white-space:nowrap}
+.path-row b{font-family:var(--serif);font-size:13.5px;font-weight:500;color:var(--ink);letter-spacing:.02em}
+.end-arch{margin-top:14px;padding:20px 22px;border:1px solid rgba(226,196,134,.16);background:rgba(8,9,7,.55);position:relative}
+.end-arch:before{content:"三千年后 · 考古笔记";display:block;font-size:10px;letter-spacing:.24em;color:var(--gold);margin-bottom:9px}
+.end-arch p{margin:0;font-family:var(--serif);font-size:14px;line-height:1.95;color:var(--ink-dim)}
+.share-card{margin-top:22px;border:1px solid var(--line);background:rgba(8,9,7,.66);padding:20px 22px}
+.share-card h3{font-size:10.5px;letter-spacing:.22em;color:var(--gold);font-weight:500;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.share-card h3:before{content:"";width:18px;height:1px;background:var(--gold);display:block}
+.share-text{white-space:pre-wrap;font-size:12.5px;line-height:1.9;color:#cbbfa9;font-family:var(--sans);margin-bottom:15px}
+.share-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ending-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+.ending-actions .spacer{flex:1}
+.ending-actions .linkbtn{white-space:nowrap}
+@media(max-width:600px){
+  .ending-inner{padding:42px 18px 62px}
+  .ending h1{font-size:clamp(58px,17vw,96px)}
+  .end-card,.share-card,.end-arch{padding:16px}
+  .ending-actions .spacer{display:none}
+  .ending-actions .btn{flex:1 1 100%}
+}
+
+/* history modal */
+.modal-box{width:min(600px,100%);margin:auto;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(18,19,15,.98),rgba(8,9,7,.99));padding:28px 28px 24px;box-shadow:0 30px 100px rgba(0,0,0,.65);position:relative}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}
+.modal-head h2{font-family:var(--serif);font-size:30px;letter-spacing:.08em;margin:0}
+.modal-close{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink-dim);font-size:20px;line-height:1;flex:none;transition:.2s}
+.modal-close:hover{color:var(--gold);border-color:var(--gold);transform:rotate(90deg)}
+.modal-sub{font-size:12px;color:var(--ink-dim);margin:0 0 18px;line-height:1.7}
+.hist-row{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(226,196,134,.11)}
+.hist-row:last-child{border-bottom:0}
+.hist-no{font-family:var(--serif);color:var(--ink-faint);font-size:11px;flex:none;width:22px}
+.hist-body b{display:block;font-family:var(--serif);font-size:17px;letter-spacing:.06em;font-weight:600;color:var(--ink);margin-bottom:2px}
+.hist-body span{font-size:12px;color:var(--ink-dim);line-height:1.6}
+.hist-row.locked{opacity:.38}
+.hist-row.locked b{letter-spacing:.2em}
+@media(max-width:560px){.modal-box{padding:22px 18px 18px}.modal-head h2{font-size:25px}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,16px);z-index:200;padding:11px 18px;border:1px solid var(--line2);background:rgba(12,13,10,.94);color:var(--ink);font-size:12.5px;letter-spacing:.05em;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(90vw,460px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive topbar */
+@media(max-width:980px){
+  .brand-name small{display:none}
+  .pstep span{display:none}
+  .pstep:not(:last-child):after{width:22px;margin:0 8px}
+}
+@media(max-width:700px){
+  .topbar{padding:0 12px;gap:8px;height:52px}
+  .brand-name{display:none}
+  .seal{width:29px;height:29px;font-size:18px}
+  .tbtn{padding:0 8px;font-size:10.5px}
+  .tbtn.wb{padding:0 6px;white-space:nowrap}
+  .top-progress{max-width:none}
+  .pstep:not(:last-child):after{width:16px;margin:0 6px}
+  .game,.ending{padding-top:52px}
+  .game .stage{height:22svh;min-height:168px}
+  .stage-vertical{display:none}
+  .cover-inner{padding:86px 20px 26px}
+  .cover h1{font-size:clamp(96px,28vw,150px);margin-left:-4px}
+  .cover-seal{font-size:11px;padding:8px 5px;margin-top:4px}
+  .cover-lede{font-size:19px}
+  .cover-line{font-size:13px;margin-bottom:22px}
+  .cover-actions{gap:9px}
+  .cover-actions .btn{flex:1 1 100%;min-height:48px}
+  .cover-continue{margin-left:0}
+  .vertical-note{display:none}
+  .cover-foot-in{padding:14px 20px 18px;gap:10px}
+  .cover-facts{gap:14px}
+  .cover-note{font-size:10px}
+  .premises{gap:5px;margin-bottom:18px}
+  .premise-label{flex:1 1 100%;margin-bottom:2px}
+  .choice{padding:13px 12px;gap:10px}
+  .choice-body b{font-size:16px}
+  .choice-body em{font-size:11.5px}
+  .choice .lock{display:none}
+  .outcome{padding:17px 15px 15px}
+  .prose{font-size:15px;line-height:1.95}
+  .outcome-text{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 <body>
-<div id="app">
 
-  <!-- ===== Opening ===== -->
-  <section id="opening" class="screen opening">
-    <div class="opening-bg"></div>
-    <div class="opening-rain"></div>
-    <div class="opening-top">
-      <div class="brand">
-        <span class="seal">观</span>
-        <span class="brand-name"><b>观城</b><small>判断力训练场</small></span>
-      </div>
-      <a class="workbench-link" href="../index.html">回凌哥工作台 ↗</a>
-    </div>
-    <div class="opening-main">
-      <div class="opening-copy">
-        <div class="eyebrow">第一季 · 封邑</div>
-        <h1>观<em>城</em></h1>
-        <p class="opening-sub">一个现代人，一座西周型边邑，<br>三十年判断力试炼。</p>
-        <p class="opening-line">没有系统面板 · 没有金手指 · 没有标准答案</p>
-        <div class="opening-actions">
-          <button class="btn primary" id="btnStart">入城 · 接下册命</button>
-          <button class="btn ghost hidden" id="btnResume">继续上次</button>
+<header class="topbar cover-mode" id="topbar">
+  <a class="brand" href="./index.html" aria-label="观城">
+    <span class="seal">观</span>
+    <span class="brand-name"><b>观城</b><small>今夜 · 第一季 封邑</small></span>
+  </a>
+  <div class="top-progress hidden" id="topProgress" aria-label="四更进度">
+    <span class="pstep" data-step="0"><i></i><span>一更 城下</span></span>
+    <span class="pstep" data-step="1"><i></i><span>二更 仓中</span></span>
+    <span class="pstep" data-step="2"><i></i><span>三更 庙前</span></span>
+    <span class="pstep" data-step="3"><i></i><span>四更 黎明</span></span>
+  </div>
+  <div class="top-actions">
+    <button class="tbtn" id="soundBtn" title="雨夜声场" aria-label="开关雨夜声场">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11"/></svg><span>声</span>
+    </button>
+    <button class="tbtn" id="historyBtn" title="已见城志" aria-label="打开城志史册">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7M8 15h4"/></svg><span>史册</span>
+    </button>
+    <a class="tbtn wb" href="../index.html" title="回到凌哥工作台"><span>工作台 ↗</span></a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= COVER ================= -->
+  <section id="screen-cover" class="screen cover">
+    <div class="cover-bg" aria-hidden="true"></div>
+    <div class="rain r1" aria-hidden="true"></div>
+    <div class="rain r2" aria-hidden="true"></div>
+    <div class="vertical-note">王畿东北 · 四道交汇 · 朔邑</div>
+    <div class="cover-inner">
+      <div class="cover-copy">
+        <div class="eyebrow">观城 · 第一季 封邑</div>
+        <div class="cover-title-wrap">
+          <h1><em>今</em>夜</h1>
+          <div class="cover-seal">垂直切片<br>判断力训练场</div>
+        </div>
+        <p class="cover-lede">你醒在朔邑的城墙上。雨很大，城外站着三百个人。</p>
+        <p class="cover-line">四更之后，王使到城。没有系统面板，没有金手指，只有<b>四次决断</b>——以及一次，你当场断掉的判断。<br>约 15 分钟。每一步，都会在同一个夜晚回来找你。</p>
+        <div class="cover-actions">
+          <button class="btn primary" id="startBtn">入城 · 开始今夜 <span class="arrow">→</span></button>
+          <button class="cover-continue hidden" id="continueBtn">继续上次</button>
+          <a class="btn ghost" href="full.html">完整版 · 封邑四决</a>
         </div>
       </div>
     </div>
-    <div class="opening-foot">
-      <div class="opening-facts">
-        <span><i></i>借西周骨架</span>
-        <span><i></i>不映射现实</span>
-        <span><i></i>AI 不替你判断</span>
+    <div class="cover-foot">
+      <div class="cover-foot-in">
+        <div class="cover-facts">
+          <span><i></i>约 15 分钟</span>
+          <span><i></i>四个决断</span>
+          <span><i></i>六本账</span>
+          <span><i></i>六种天亮</span>
+        </div>
+        <div class="cover-note">本作是历史结构推演游戏：朝代骨架与地缘关系为虚构化处理，人物、国邑、事件均为架空。推演值不冒充实测。</div>
       </div>
-      <div class="opening-stamp">以史为骨 · 以判断为核</div>
     </div>
   </section>
 
-  <!-- ===== Game ===== -->
-  <section id="game" class="screen hidden">
-    <header class="topbar">
-      <a class="brand" href="../index.html">
-        <span class="seal">观</span>
-        <span class="brand-name"><b>观城</b><small>第一季 · 封邑</small></span>
-      </a>
-      <div class="top-actions">
-        <button class="btn" data-open="log"><span>史册</span></button>
-        <button class="btn" data-open="modern"><span class="hide-mobile">现代</span><span class="only-mobile">对照</span></button>
-        <button class="btn" data-open="pack"><span class="hide-mobile">内容六件套</span><span class="only-mobile">分发</span></button>
-        <button class="btn" id="btnRestartSmall">重开</button>
+  <!-- ================= GAME ================= -->
+  <section id="screen-game" class="screen game hidden">
+    <div class="stage" id="stage" data-scene="gate" aria-hidden="true">
+      <div class="stage-bg"></div>
+      <div class="stage-glow g1"></div>
+      <div class="stage-glow g2"></div>
+      <div class="rain r1"></div>
+      <div class="rain r2"></div>
+      <div class="embers" id="embers"></div>
+      <div class="stage-mark">朔邑 · 王制初定</div>
+      <div class="stage-caption">
+        <span class="no" id="stageNo">一更</span>
+        <span class="place"><b id="stagePlace">城下</b><em id="stageSub">西垣 · 雨夜</em></span>
       </div>
-    </header>
-    <main class="game-wrap">
-      <aside class="city-pane">
-        <img src="assets/shuo-city.jpg" alt="朔邑古城全景概念图">
-        <div class="city-vignette"></div>
-        <div class="city-top">
-          <div class="chapter-chip" id="chapterChip">卷一 · 立邑</div>
-          <div class="city-name">朔邑<small>王畿东北 · 四道交汇</small></div>
-        </div>
-        <div class="road n">北马道<small>北原诸部</small></div>
-        <div class="road s">南粮道<small>南泽诸邦</small></div>
-        <div class="road w">西铜道<small>西走廊商邦</small></div>
-        <div class="road e">东盐道<small>东盐海邦</small></div>
-        <div class="city-bottom">
-          <span><span class="dot"></span>明账可查 · 暗账难辨</span>
-          <span class="city-quote">城不是地图上的点，是六条线的交叉口。</span>
-        </div>
-      </aside>
-      <section class="console-pane" id="consolePane">
-        <div class="progress-row">
-          <span class="progress-label" id="progressLabel">第 1 / 4 决断</span>
-          <div class="progress-dots" id="progressDots"></div>
-        </div>
-        <div class="ledger-grid" id="ledgerGrid"></div>
-        <div class="ledger-detail hidden" id="ledgerDetail"></div>
-        <div class="event-head" id="eventHead">第一决断 · 春汛</div>
-        <h2 id="actTitle"></h2>
-        <p class="act-narrative" id="actNarrative"></p>
-        <div class="scribe">
-          <span class="scribe-tag">作册问</span>
-          <p id="actQuestion"></p>
-        </div>
-        <details class="three-q">
-          <summary>作册提醒：判断前先问三句</summary>
-          <ol>
-            <li>我现在看到的是事实，还是别人想让我看到的事？</li>
-            <li>这个动作的代价由谁承担，多久以后出现？</li>
-            <li>出现什么信号时，我应该改变主意？</li>
-          </ol>
-        </details>
-        <div class="reason-wrap">
-          <input id="reasonInput" maxlength="80" placeholder="一句话记下你的判断依据（可选，复盘时回看）">
-        </div>
-        <div class="choices" id="choiceList"></div>
-        <div class="console-foot">
-          <span>六本账为虚构推演值 · 不冒充实测数据</span>
-          <span>第 <b id="yearStep">1</b> 步</span>
-        </div>
-      </section>
-    </main>
+      <div class="stage-vertical" id="stageVertical">雨夜 · 城下三百口</div>
+    </div>
+    <div class="panel" id="panel">
+      <div class="panel-inner">
+        <div class="ledgers" id="ledgers" aria-label="六本账"></div>
+        <div class="premises" id="premises"></div>
+        <div id="sceneContent"></div>
+      </div>
+    </div>
   </section>
 
-  <!-- ===== Ending ===== -->
-  <section id="ending" class="screen hidden">
-    <header class="topbar">
-      <a class="brand" href="../index.html">
-        <span class="seal">观</span>
-        <span class="brand-name"><b>观城</b><small>第一季 · 封邑</small></span>
-      </a>
-      <div class="top-actions">
-        <button class="btn" data-open="log"><span>史册</span></button>
-        <button class="btn" data-open="modern"><span>现代对照</span></button>
-        <button class="btn" data-open="pack"><span class="hide-mobile">内容六件套</span><span class="only-mobile">分发</span></button>
-      </div>
-    </header>
-    <main class="ending-wrap">
-      <section class="ending-hero">
-        <div class="ending-seal">邑</div>
-        <div class="eyebrow">三十年 · 城志</div>
-        <h1 id="endingTitle"></h1>
-        <p class="ending-lead" id="endingLead"></p>
-        <div class="inscription" id="inscription"></div>
-      </section>
-      <div class="ending-grid">
-        <section class="panel">
-          <h2>六本账</h2>
-          <div class="panel-sub">三十年后的城势 · 推演值 0–100</div>
-          <div class="stat-grid" id="endingStats"></div>
-        </section>
-        <section class="panel">
-          <h2>你亲手转动的回路</h2>
-          <div class="panel-sub">因果不判断对错，只显示条件与后果</div>
-          <div class="loop-list" id="endingLoops"></div>
-        </section>
-      </div>
-      <section class="panel" style="margin-bottom:16px">
-        <h2>判断力镜像</h2>
-        <div class="panel-sub">不是评分，是一面镜子。你可以不同意，也可以下一局换一种判断。</div>
-        <div class="mirror-list" id="endingMirror"></div>
-        <div class="mirror-disclaimer">本页不评价聪明或愚笨，只根据你在本局的选择，回看你如何分配注意力、代价与时间。</div>
-      </section>
-      <section class="panel" style="margin-bottom:16px">
-        <h2>你的判断记录</h2>
-        <div class="panel-sub">四次决断 · 选择与当时的理由</div>
-        <div class="log-list" id="endingLog"></div>
-      </section>
-      <div class="ending-actions">
-        <button class="btn primary" id="btnReplay">重走一局</button>
-        <button class="btn" data-open="modern">看现代迁移</button>
-        <button class="btn" data-open="pack">看内容六件套</button>
-        <a class="btn ghost" href="../index.html#decompose">进产业决策推演 →</a>
-      </div>
-    </main>
+  <!-- ================= ENDING ================= -->
+  <section id="screen-ending" class="screen ending hidden">
+    <div class="ending-bg" aria-hidden="true"></div>
+    <div class="ending-rain" aria-hidden="true"></div>
+    <div class="ending-inner" id="endingInner"></div>
   </section>
+</main>
 
-</div>
-
-<!-- ===== Modals ===== -->
-<div class="modal hidden" id="modalModern">
-  <div class="modal-box">
-    <div class="modal-head">
-      <div><h2>从朔邑到现实县域</h2><p>古代城邑是训练场，真实现代推演在凌哥工作台。</p></div>
-      <button class="modal-close" data-close="modalModern">×</button>
+<!-- break overlay -->
+<div class="overlay hidden" id="breakOverlay" role="dialog" aria-modal="true" aria-labelledby="breakTitle">
+  <div class="break-box">
+    <div class="break-glyph" aria-hidden="true">断</div>
+    <div class="break-kicker">判 断 断 点 · 0 1</div>
+    <h2 id="breakTitle">你的一更，失效了。</h2>
+    <div class="break-cards" aria-hidden="true">
+      <div class="bc bc-old"><span>你以为的</span><b>仓里有粮</b></div>
+      <div class="bc-crack"></div>
+      <div class="bc bc-new"><span>实际的</span><b>仓里是账</b></div>
     </div>
-    <table class="map-table">
-      <thead><tr><th>朔邑的决断</th><th>现代对应</th><th>共同结构</th></tr></thead>
-      <tbody>
-        <tr><td>流民三百至城下</td><td>产业转移人口 / 就业安置</td><td>人口是劳力也是支出；接纳与承压同时发生</td></tr>
-        <tr><td>宗庙、仓廪、水渠先修哪个</td><td>品牌、现金流、长期基础设施</td><td>资源有限时，先立名分还是先保生存</td></tr>
-        <tr><td>北原商队求开边市</td><td>园区开放 / 跨区产业协同</td><td>开放带来收益，也带来依赖与安全风险</td></tr>
-        <tr><td>王使索贡与征兵</td><td>上级任务、考核与区域分工</td><td>外部指标会改变内部资源配置</td></tr>
-      </tbody>
-    </table>
-    <div class="inscription"><b>同一套三问</b>这是事实还是推断？代价由谁承担、多久后出现？什么信号出现时，我应该改变决定？</div>
-    <div class="modal-cta">
-      <a class="btn primary" href="../research/05.html">进入 05 产业决策推演 →</a>
-      <a class="btn ghost" href="../index.html#explore">回探索空间</a>
-    </div>
+    <p class="break-text" id="breakText"></p>
+    <button class="btn primary" id="breakBtn">带着这条裂缝，继续今夜</button>
+    <div class="break-hint">前提错了，后面的聪明都没有用。</div>
   </div>
 </div>
 
-<div class="modal hidden" id="modalPack">
+<!-- history modal -->
+<div class="overlay hidden" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="histTitle">
   <div class="modal-box">
     <div class="modal-head">
-      <div><h2>内容六件套</h2><p>标题 3 版 · 5 个分层标签 · 150 字描述 · 置顶首评 · 3:4 / 16:9 封面</p></div>
-      <button class="modal-close" data-close="modalPack">×</button>
+      <h2 id="histTitle">城志史册</h2>
+      <button class="modal-close" id="histClose" aria-label="关闭">×</button>
     </div>
-    <div class="cover-grid">
-      <figure class="cover-card"><img src="pack/cover-3x4.jpg" alt="3:4 封面"><figcaption>3:4 竖版 · 手机端</figcaption></figure>
-      <figure class="cover-card"><img src="pack/cover-16x9.jpg" alt="16:9 封面"><figcaption>16:9 横版 · 文章 / 视频号</figcaption></figure>
-    </div>
-    <div class="copy-block">
-      <div class="cb-head"><b>标题 3 版</b><button class="copy-btn" data-copy="titles">复制</button></div>
-      <p id="packTitles">1. 现代人穿越西周当邑长：没有金手指，只有判断力
-2. 一城三十年：开仓、修庙、开关，哪一步会把城拖进深渊？
-3. 我把西周边邑做成了判断力沙盘：没有标准答案</p>
-    </div>
-    <div class="copy-block">
-      <div class="cb-head"><b>5 个分层标签</b><button class="copy-btn" data-copy="tags">复制</button></div>
-      <p id="packTags">#系统思维  #中国古代城市  #策略游戏  #判断力  #凌哥工作台</p>
-    </div>
-    <div class="copy-block">
-      <div class="cb-head"><b>150 字描述</b><button class="copy-btn" data-copy="desc">复制</button></div>
-      <p id="packDesc">一个现代人穿越到西周型边邑，成为刚受册命的小宗。仓廪只够六十日，王使三日后到，北原商队停在城外。没有系统面板，没有金手指，只有四次关键决断。开仓、修庙、开关、朝贡，每个选择都有即时代价和延迟后果。六本账互相拉扯，没有标准答案。这不是种田爽游，而是一座城的判断力试炼：你走的每一步，三年后都会回来找你。</p>
-    </div>
-    <div class="copy-block">
-      <div class="cb-head"><b>置顶首评</b><button class="copy-btn" data-copy="comment">复制</button></div>
-      <p id="packComment">如果是你，第一件事是开仓，还是保粮？说说你的判断，以及你认为三年后会发生什么。</p>
-    </div>
+    <p class="modal-sub" id="histSub"></p>
+    <div id="histList"></div>
   </div>
 </div>
 
-<div class="modal hidden" id="modalLog">
-  <div class="modal-box">
-    <div class="modal-head">
-      <div><h2>史册</h2><p>你在这座城里做过的决定，都会留下痕迹。</p></div>
-      <button class="modal-close" data-close="modalLog">×</button>
-    </div>
-    <div class="log-modal-list" id="logModalList"></div>
-  </div>
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ===== Data ===== */
-const MAX = 100;
-const INIT = { people:42, grain:58, wealth:34, craft:28, arms:24, trust:47 };
-const META = {
-  people:{label:'人', sub:'邑人 · 野人 · 流民', note:'在册邑人一百二十户，野人、流民未计。人既是劳力，也是口粮。'},
-  grain:{label:'粮', sub:'仓廪 · 在田 · 种子', note:'仓廪明账六百石，运粮队已迟到三日。账上有粮，不等于运得进来。'},
-  wealth:{label:'财', sub:'贝 · 铜 · 贡赋', note:'贝与铜料见底，宗庙器皿尚可熔。财不是钱，是调动资源的能力。'},
-  craft:{label:'工', sub:'工匠 · 铜范 · 营造', note:'工匠二十七人，铜范三套，陶窑两座。工匠是资产，也会被别处挖走。'},
-  arms:{label:'兵', sub:'族兵 · 邑卒 · 边备', note:'邑卒八十，戈矛不足，戍堡两处。兵能保城，也会吃掉粮和人心。'},
-  trust:{label:'信', sub:'天命 · 宗法 · 盟誓', note:'册命初下，宗族观望，野人未服。信不是口号，是别人愿不愿意跟你走。'}
-};
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const clamp = (n,a=0,b=100) => Math.max(a, Math.min(b, n));
 
-const ACTS = [
-  {
-    id:1, chapter:'卷一 · 立邑', kicker:'第一决断 · 春汛', year:1, timeLabel:'一季之后',
-    title:'三百流民至城下',
-    narrative:'暴雨连着下了三夜。你上一秒还在现代改一份县域规划，下一秒被雨水浇醒在朔邑的夯土宗庙前。手里攥着一卷刚刻好的册命：你是朔邑新任邑长，一个刚受封的小宗。<br><br>南门外来了三百流民。仓廪明账只够<em>六十日</em>，北原商队昨夜停在西道口，王使三日后到。作册站在你身后，笔尖悬在竹简上，等你开口。',
-    question:'君上，流民是负担，也是人。粮只有这些。您看见的是灾，还是机会？',
-    choices:[
-      { key:'open', letter:'甲', title:'开仓施粥，编户授田', desc:'先把人留下。粮会少，但流民会成为邑人、劳力，也是未来的兵源与税基。', orient:'保人',
-        known:[['粮',-14],['信',+8],['人',+12]], tags:['保人','长期'],
-        now:{grain:-14,trust:8,people:12}, later:{people:4,grain:-4,craft:2},
-        immediate:'粥棚在雨中支起来。三百流民喝下第一口热粥，有人跪在泥里哭。南门外的骚动暂时压住了。',
-        delayed:'两季后，留下的人开始翻垦城东荒地，有两个人会编草席、一个会制陶。但仓廪的账更薄了，宗伯看你的眼神多了一层担忧。',
-        hidden:'流民中混着一个北原逃卒。他悄悄告诉你：北原今年也缺粮，商队不只是来做生意的。', flag:'heardNorthDrought'
-      },
-      { key:'horse', letter:'乙', title:'以粮换马，整编邑卒', desc:'北原商队缺粮，你缺马。把粮换成马和皮革，先让邑卒有腿、有甲、有刀。', orient:'控制',
-        known:[['粮',-10],['兵',+10],['信',-5]], tags:['强兵','交易'],
-        now:{grain:-10,arms:10,wealth:-2,trust:-5}, later:{grain:-5,arms:3,trust:2},
-        immediate:'商队首领掂了掂粮袋，笑着把十匹马牵进城门。邑卒第一次骑上马背，宗伯却冷着脸说：仓廪是邑人的，不是邑长的。',
-        delayed:'一季后，邑卒的巡边范围扩到了北道。流民却在你身后低声议论：这个新邑长，先买马，不买粥。',
-        hidden:'马是好马，但鞍具上有王畿工坊的记号——这支商队并不全是北原人。', flag:'sawRoyalSaddle'
-      },
-      { key:'skilled', letter:'丙', title:'择技留人，其余劝返', desc:'只留有手艺、能造器、会种地的人。粮省下了，但被劝走的人会记住这座城。', orient:'效率',
-        known:[['粮',-4],['工',+8],['信',-3]], tags:['效率','工匠'],
-        now:{grain:-4,craft:8,people:4,trust:-3}, later:{craft:4,wealth:3,people:-2},
-        immediate:'你让作册按手艺分册。木匠、陶工、会看水势的人被留下。其余的人领了一升粟，被卒士送出南门。',
-        delayed:'两季后，工坊多出两只陶窑、一套铜范。但野人开始叫你“挑人的邑长”，这个称呼不好听。',
-        hidden:'留下的工匠中，有人会铸铜范；这是你后面手里为数不多的一张牌。', flag:'keptCraftsmen'
-      },
-      { key:'royal', letter:'丁', title:'请王使先借粮，秋后加倍', desc:'先活过这个春天。代价是欠王室一笔粮债，也把朔邑的账递到了王使手里。', orient:'权变',
-        known:[['粮',+12],['信',-2],['财',-4]], tags:['借力','风险'],
-        now:{grain:12,trust:-2}, later:{grain:-16,wealth:-4,trust:-3},
-        immediate:'王使在驿站里听完你的话，笑了一下：“边邑敢借王室的粮，胆子不小。”他提笔写了借据。',
-        delayed:'秋收后，王室的催粮文书准时到了。你才发现，借来的粮比想象中贵。',
-        hidden:'借据被记进了王室的账册。往后每次朝贡，王使都会先翻到这一页。', flag:'royalDebt'
-      }
-    ]
-  },
-  {
-    id:2, chapter:'卷一 · 立邑', kicker:'第二决断 · 春耕', year:1, timeLabel:'两年之后',
-    title:'宗庙、仓廪、水渠，先修哪个？',
-    narrative:'春耕就在眼前。宗庙的屋顶漏了，雨水滴在祖先牌位上；仓廪的土墙返潮，底下已经发了霉；南边水渠淤了三里，再不疏，夏汛会把半个邑淹掉。<br><br>府库的贝只够动一处。宗伯说先修宗庙，司徒说先修仓廪，工师蹲在水渠边抓了一把泥，没说话。',
-    question:'君上，名分、口粮、水利，都说是急事。可钱只有一份。您打算先修哪一处？',
-    choices:[
-      { key:'temple', letter:'甲', title:'先修宗庙，行藉田礼', desc:'先立名分。宗族、国人、王使都会看见你在乎礼制。但水渠和仓廪要继续等。', orient:'名分',
-        known:[['信',+10],['财',-8],['粮',-4]], tags:['名分','宗族'],
-        now:{wealth:-8,trust:10,people:2}, later:{craft:-2,grain:-4,trust:3},
-        immediate:'宗庙修好了。你亲手扶犁，行藉田礼。宗伯第一次称你为“吾宗”，围观的野人也安静下来。',
-        delayed:'入夏后水渠没疏，南边三成田受了淹。宗族说这是天命考验，野人却在田埂上骂娘。',
-        hidden:'宗族开始把你当自己人。这意味着他们会替你说话，也会要求你替他们办事。', flag:'templeFirst'
-      },
-      { key:'granary', letter:'乙', title:'先修仓廪，补漏防潮', desc:'先保口粮。粮在，人就在；人就在，名分才守得住。宗族会觉得你不够敬祖。', orient:'保粮',
-        known:[['粮',+10],['财',-6],['信',+2]], tags:['保粮','务实'],
-        now:{wealth:-6,craft:-1,grain:10,trust:2}, later:{grain:4,trust:-2},
-        immediate:'仓廪补好了，旧墙重夯，新泥还带着潮气。你让人把发霉的粟挑出来，单独记账。',
-        delayed:'这一季的损耗少了两成。可宗伯在祭礼上故意缺席，国人开始议论你“重仓廪、轻宗庙”。',
-        hidden:'清仓时，你发现旧账里有一批粮早被虫蛀。账上的数字，从一开始就不是真的。', flag:'foundRottenGrain'
-      },
-      { key:'water', letter:'丙', title:'先疏水渠，抢春耕', desc:'先保长期产出。水渠通了，田才有收成；但宗庙漏雨、仓廪发潮，短期会很难看。', orient:'长期',
-        known:[['粮',+15],['人',+5],['财',-5]], tags:['长期','水利'],
-        now:{wealth:-5,craft:-3,people:2,trust:1}, later:{grain:15,people:3,trust:2},
-        immediate:'你带人下了水渠。泥水没过膝盖，工师一边挖一边骂，却越干越有劲。三条支渠在春耕前通了。',
-        delayed:'两年后，南边稻田的收成多了两成。南邦的商人也来问：你们的水，是怎么管的？',
-        hidden:'清淤时，挖出一段旧河道，直通南邦方向。上游那边，确实有人在看着你的水。', flag:'waterFirst'
-      },
-      { key:'split', letter:'丁', title:'三处分修，各动一半', desc:'谁也不得罪，但哪一处都修不透。适合稳住局面，不适合扛大灾。', orient:'均衡',
-        known:[['财',-12],['信',+4],['粮',+7]], tags:['均衡','拖延'],
-        now:{wealth:-12,craft:-5,grain:4,trust:4}, later:{grain:3,trust:-3,craft:-1},
-        immediate:'宗庙补了瓦，仓廪抹了泥，水渠挖了一半。三处都动了工，三处都还留着口子。',
-        delayed:'夏汛来得比往年早。新补的屋顶撑住了，水渠却在半夜决了一个口子。没人能怪你，也没人能夸你。',
-        hidden:'均衡不是错，但均衡有代价：当所有地方都只修了一半，你就没有一处能扛住真正的冲击。', flag:'splitFirst'
-      }
-    ]
-  },
-  {
-    id:3, chapter:'卷二 · 定界', kicker:'第三决断 · 边市', year:5, timeLabel:'三年之后',
-    title:'北原商队求开边市',
-    narrative:'北原商队又来了。这一次，他们带了三十匹马、成捆的皮革，还有一小袋青盐。首领说，北原今冬雪大，牲畜冻死不少，愿以马换粮，请朔邑开边市。<br><br>宗伯反对：“非我族类，其心必异。”戍将却盯着马群，低声说：如果打起来，这些马就是敌人的腿。',
-    question:'君上，开门，是贸易；关门，是防备。您觉得这道门，应该怎么开？',
-    choices:[
-      { key:'open', letter:'甲', title:'开边市，以粮易马，设官市', desc:'把边市握在邑衙手里：抽税、验货、登记。粮会流出，但马、皮革、铜料和消息会进来。', orient:'交易',
-        known:[['粮',-10],['财',+8],['兵',+8]], tags:['开放','互市'],
-        now:{grain:-10,wealth:8,arms:8,craft:3,trust:-3}, later:{wealth:6,craft:2,trust:-4,people:2},
-        immediate:'边市在城西开了。官市旗一挂，商队的马匹、皮革、盐袋摆了一地。宗伯拂袖而去，戍将却第一次对你点头。',
-        delayed:'三年后，朔邑成了北道上的一个落脚点。可王使经过时，盯着边市的账册看了很久，问了一句：这些马，最后会落到谁手里？',
-        hidden:'北原缺粮是真的。但他们愿以马换粮，也是在试探：你能不能压住自己城里的宗族。', flag:'openedMarket'
-      },
-      { key:'limited', letter:'乙', title:'限额哨市，只换皮革与盐', desc:'开一道窄门：粮不出口，只换皮革、盐和少量马匹。风险小，收益也小。', orient:'风控',
-        known:[['财',+4],['粮',+2],['信',+2]], tags:['限额','风控'],
-        now:{grain:2,wealth:4,craft:2,trust:2}, later:{wealth:3,trust:-2,arms:2},
-        immediate:'你在城西设了哨市，只准换皮革、盐和病马。商队首领皱着眉，还是把货卸了。',
-        delayed:'北原的马价第二天涨了两成。商队没有翻脸，但走的时候说了一句：朔邑的门，开得比针眼还小。',
-        hidden:'限额没有立刻得罪人，也没有换来真正的信任。你赢得了时间，却没有赢得通道。', flag:'limitedMarket'
-      },
-      { key:'close', letter:'丙', title:'闭关驱离，增修烽燧', desc:'把门关上，先保安全。商路会断，财会紧，但王使会认为你立场坚定。', orient:'控制',
-        known:[['财',-8],['兵',+5],['信',+2]], tags:['控制','边防'],
-        now:{wealth:-8,arms:5,grain:-2,trust:2}, later:{arms:3,wealth:-2,people:-2,trust:2},
-        immediate:'戍将关上边市的门，把商队赶出十里。烽燧连夜加高了半丈。宗伯在宗庙里长长舒了一口气。',
-        delayed:'商队改道去了别的邑。朔邑的贝和铜料都紧了，边市那块空地长出了荒草。但北原的马蹄声，确实远了。',
-        hidden:'商队离开后，边境安静了三天。安静得不像好事。', flag:'closedMarket'
-      },
-      { key:'alliance', letter:'丁', title:'以粮结盟，换铜道通行与互不犯边', desc:'不占马，不设关，和北原首领立盟：每年给一批粮，换铜道通行与边地平安。', orient:'盟约',
-        known:[['粮',-12],['信',+6],['工',+4]], tags:['盟约','长期'],
-        now:{grain:-8,wealth:6,craft:4,trust:4}, later:{grain:-4,arms:2,wealth:4,trust:2},
-        immediate:'盟誓在宗庙前举行。青铜契券一分为二，北原首领把其中一半塞进你手里，说：“我们缺粮，你们缺路。”',
-        delayed:'三年后，铜道上的商队开始给朔邑交过路税。北原的马匪绕开了你的田。但盟誓每一年都要用粮去续。',
-        hidden:'盟约不是白纸。北原首领记得你给过粮，也记得你给过多少。', flag:'northAlliance'
-      }
-    ]
-  },
-  {
-    id:4, chapter:'卷三 · 承命', kicker:'第四决断 · 王使', year:9, timeLabel:'五年之后',
-    title:'王使索贡，王师征兵',
-    narrative:'王使在邑衙住了三天。第四天清晨，他把诏书摊在案上：王室将征北原，朔邑需贡铜三十钧、粮二百石，并选五十名邑卒随王师出征。<br><br>他语气不重，却一直看着你案头那卷册命。宗伯不说话，司徒在算粮，戍将的手按在刀柄上。',
-    question:'君上，王命是名分，也是抽血。给多少、怎么给、给完之后这座城还活不活得下去，您得自己定。',
-    choices:[
-      { key:'full', letter:'甲', title:'足额贡赋，派卒从王师', desc:'先保册命与王室信任。粮、铜、兵都会紧，宗族与国人却会看见你的立场。', orient:'名分',
-        known:[['粮',-12],['财',-10],['信',+12]], tags:['名分','朝贡'],
-        now:{grain:-12,wealth:-10,arms:-6,trust:12,people:-2}, later:{trust:4,grain:-2},
-        immediate:'铜料装了车，粮袋码上船，五十名邑卒在城门口跪别。王使把诏书收进袖中，对你说了一句：“朔邑，可托。”',
-        delayed:'五年后，王室的诏书里多了朔邑的名字。可邑里的粮价涨了，野人开始把“王命”两个字咬得很重。',
-        hidden:'王使满意了。但王室的满意，不等于朔邑的余粮。', flag:'tributeFull'
-      },
-      { key:'copper', letter:'乙', title:'以铜料与工匠代粮，请王使减免', desc:'保口粮，拿工匠和铜料去顶。王室要的是青铜，你交的是未来造器的能力。', orient:'技术',
-        known:[['工',-8],['财',-6],['粮',-2]], tags:['工匠','置换'],
-        now:{craft:-8,wealth:-6,grain:-2,trust:2}, later:{craft:-3,grain:4,trust:-2,wealth:2},
-        immediate:'你把工师和两套铜范交了出去。王使绕着铜范看了一圈，说：“边邑的手艺，比我想的好。”',
-        delayed:'五年后，朔邑的铜器越来越少，王畿却多了一批刻着朔邑纹样的鼎。工匠走了，手艺也跟着走了。',
-        hidden:'王使记住了你的工匠。下一次，他要的就不只是铜料了。', flag:'sentCraftsmen'
-      },
-      { key:'delay', letter:'丙', title:'拖延贡期，联合南邦周旋', desc:'把粮留给邑人，借南邦的水路拖一拖。风险很高，王使不会看不出来。', orient:'权变',
-        known:[['粮',+6],['信',-12],['财',-4]], tags:['拖延','风险'],
-        now:{grain:4,wealth:2,trust:-8}, later:{grain:2,wealth:-6,trust:-4,arms:-2},
-        immediate:'你以“河水上涨、粮船难行”为由，把贡期拖后一个月。王使没有发怒，只在临走前问了一句：“南邦的水，真能替你挡王命？”',
-        delayed:'两个月后，南邦果然替你说了话。但王使的奏报里，多了“朔邑观望”四个字。',
-        hidden:'拖延替你省下了眼前的粮，也在王室的账上留下了一笔，迟早要算。', flag:'delayedTribute'
-      },
-      { key:'envoy', letter:'丁', title:'请王使巡视边市，以税分成换减贡', desc:'把边市的税分给王室，换减贡赋。前提是，你得先有一座真正开起来的边市。', orient:'交易',
-        known:[['信',+6],['财',+4],['粮',-4]], tags:['交易','条件'],
-        now:{grain:-4,wealth:2,trust:6,arms:2}, later:{grain:-2,wealth:6,trust:4},
-        immediate:'你请王使去看边市。官市的旗在风里响，商队的马匹挤满了栅栏。王使站了很久，问的不是税，而是：“这些马，最终会落在谁手里？”',
-        delayed:'王使接受了税分成的方案。但他要求王室每年派一名“监市”来查账。朔邑的门，从此多了一双眼睛。',
-        hidden:'你用一个边市换来了减贡。代价是，王室的视线从此留在了朔邑的商路上。', flag:'envoyDeal'
-      }
-    ]
-  }
-];
-
-/* ===== State ===== */
-const SAVE_KEY = 'ling_guancheng_v1';
-let state = {...INIT};
-let actIndex = 0;
-let flags = {};
-let log = [];
-let currentChoice = null;
-let result = null;
-let busy = false;
-
-function clamp(n){ return Math.max(0, Math.min(MAX, Math.round(n))); }
-function cloneState(s){ return {...s}; }
-function applyDelta(target, delta){ Object.keys(delta||{}).forEach(k => { target[k] = clamp(target[k] + delta[k]); }); }
-
-function initNew(){
-  state = {...INIT}; actIndex = 0; flags = {}; log = []; result = null; busy = false;
-}
-function save(){
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({state, actIndex, flags, log, finished: actIndex >= ACTS.length})); } catch(e){}
-}
-function loadSave(){
-  try {
-    const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-    if(!d || !d.state || typeof d.actIndex !== 'number') return null;
-    return d;
-  } catch(e){ return null; }
-}
-function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
-
-/* ===== Elements ===== */
-const $ = id => document.getElementById(id);
-const screenIds = ['opening','game','ending'];
-function showScreen(id){
-  screenIds.forEach(x => $(x).classList.toggle('hidden', x !== id));
-  window.scrollTo({top:0, behavior:'auto'});
-}
-function openModal(id){ $(id).classList.remove('hidden'); document.body.style.overflow='hidden'; }
-function closeModal(id){ $(id).classList.add('hidden'); document.body.style.overflow=''; }
-document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
-document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); }));
-document.addEventListener('keydown', e => { if(e.key === 'Escape') document.querySelectorAll('.modal:not(.hidden)').forEach(m => closeModal(m.id)); });
-
-/* ===== Render ===== */
-function renderProgress(){
-  const total = ACTS.length;
-  $('progressLabel').textContent = `第 ${Math.min(actIndex + 1, total)} / ${total} 决断`;
-  $('progressDots').innerHTML = ACTS.map((a, i) => `<i class="${i < actIndex ? 'done' : (i === actIndex ? 'current' : '')}"></i>`).join('');
-  $('yearStep').textContent = Math.min(actIndex + 1, total);
-}
-function renderLedgers(){
-  const grid = $('ledgerGrid');
-  grid.innerHTML = Object.keys(META).map(k => {
-    const m = META[k], v = state[k];
-    return `<button class="ledger-card ${v < 30 ? 'low' : ''}" data-ledger="${k}" type="button">
-      <div class="k"><span>${m.label}</span></div>
-      <div class="v">${v}<small>/100</small></div>
-      <div class="bar"><i style="width:${v}%"></i></div>
-    </button>`;
-  }).join('');
-  grid.querySelectorAll('[data-ledger]').forEach(btn => btn.addEventListener('click', () => toggleLedger(btn.dataset.ledger)));
-}
-function toggleLedger(key){
-  const panel = $('ledgerDetail');
-  if(!panel.classList.contains('hidden') && panel.dataset.key === key){
-    panel.classList.add('hidden'); panel.dataset.key = '';
-    document.querySelectorAll('.ledger-card').forEach(c => c.classList.remove('active'));
-    return;
-  }
-  panel.dataset.key = key;
-  const m = META[key];
-  let hidden = '';
-  if(key === 'grain' && flags.foundRottenGrain) hidden = '你已经知道：旧账里的粮早就被虫蛀过，明账不能全信。';
-  if(key === 'people' && flags.heardNorthDrought) hidden = '北原逃卒的话仍在耳边：北原也缺粮。流民不是唯一在找饭的人。';
-  if(key === 'craft' && flags.keptCraftsmen) hidden = '你留下了会铸铜范的工匠。这是朔邑少数能拿得出手的牌。';
-  if(key === 'arms' && flags.sawRoyalSaddle) hidden = '北原商队的鞍具上有王畿工坊的记号。边地的事，从来不只边地的人在管。';
-  if(key === 'trust' && flags.royalDebt) hidden = '王室的账册上，朔邑的借据还翻得到。';
-  panel.innerHTML = `<button class="close-detail" type="button">收起 ×</button><b>${m.label} · 第 ${state[key]} / 100</b><br>${m.note}${hidden ? `<div class="hidden-line">${hidden}</div>` : ''}`;
-  panel.classList.remove('hidden');
-  document.querySelectorAll('.ledger-card').forEach(c => c.classList.toggle('active', c.dataset.ledger === key));
-  panel.querySelector('.close-detail').addEventListener('click', () => toggleLedger(key));
-}
-function renderAct(){
-  const act = ACTS[actIndex];
-  if(!act){ showEnding(); return; }
-  currentChoice = null;
-  $('chapterChip').textContent = act.chapter;
-  $('eventHead').textContent = act.kicker;
-  $('actTitle').textContent = act.title;
-  $('actNarrative').innerHTML = act.narrative;
-  $('actQuestion').textContent = act.question;
-  $('reasonInput').value = '';
-  renderProgress();
-  renderLedgers();
-  $('ledgerDetail').classList.add('hidden');
-  const list = $('choiceList');
-  list.innerHTML = act.choices.map(c => {
-    const chips = c.known.map(([k, v]) => `<span class="chip ${v > 0 ? 'up' : 'down'}">${META[k] ? META[k].label : k} ${v > 0 ? '+' : ''}${v}</span>`).join('');
-    return `<button class="choice" data-choice="${c.key}" type="button">
-      <span class="letter">${c.letter}</span>
-      <span>
-        <div class="c-title">${c.title}</div>
-        <div class="c-desc">${c.desc}</div>
-        <div class="c-tags">${chips}${c.tags.map(t => `<span class="chip">${t}</span>`).join('')}<span class="chip">延迟后果未知</span></div>
-      </span>
-      <span class="arrow">›</span>
-    </button>`;
-  }).join('');
-  list.querySelectorAll('[data-choice]').forEach(btn => btn.addEventListener('click', () => choose(btn.dataset.choice)));
-  $('consolePane').scrollTop = 0;
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-/* ===== Choice & outcome ===== */
-function choose(key){
-  if(busy) return;
-  const act = ACTS[actIndex];
-  const choice = act.choices.find(c => c.key === key);
-  if(!choice) return;
-  busy = true;
-  const before = cloneState(state);
-  // special condition: act4 envoy requires an open market or alliance
-  const hasMarket = !!(flags.openedMarket || flags.limitedMarket || flags.northAlliance);
-  let choiceUsed = choice;
-  if(act.id === 4 && key === 'envoy' && !hasMarket){
-    choiceUsed = {
-      ...choice,
-      title:'请王使巡视边市，以税分成换减贡（但边市未开）',
-      now:{grain:-6,wealth:-4,trust:-2}, later:{grain:0,wealth:-2,trust:-4},
-      immediate:'你请王使去边市。可城西只有一片长了荒草的空地，旗杆早就倒了。王使站在原地看了一会儿，什么都没说。',
-      delayed:'王使认为你在试探他。减贡没有谈成，反而多了一句“边邑无信”。',
-      hidden:'没有真实存在的边市，就没有可分的税。条件不成立时，聪明的话术只会变成空话。',
-      flag:null
-    };
-  }
-  applyDelta(state, choiceUsed.now);
-  applyDelta(state, choiceUsed.later);
-  const deltas = Object.keys(META).map(k => ({k, v: state[k] - before[k]})).filter(x => x.v !== 0);
-  const reason = ($('reasonInput').value || '').trim();
-  const entry = {act: act.id, actTitle: act.title, choice: choiceUsed.title, key: choiceUsed.key, reason, deltas, state: cloneState(state)};
-  log.push(entry);
-  if(choiceUsed.flag) flags[choiceUsed.flag] = true;
-  actIndex += 1;
-  save();
-  currentChoice = choiceUsed;
-  renderOutcome(act, choiceUsed, deltas);
-  renderLedgers();
-}
-function renderOutcome(act, choice, deltas){
-  const overlay = document.createElement('div');
-  overlay.className = 'outcome-wrap';
-  overlay.id = 'outcomeOverlay';
-  const deltaHtml = deltas.map(d => {
-    const m = META[d.k];
-    return `<span class="chip ${d.v > 0 ? 'up' : 'down'}">${m ? m.label : d.k} ${d.v > 0 ? '+' : ''}${d.v}</span>`;
-  }).join('');
-  overlay.innerHTML = `<div class="outcome">
-    <div class="outcome-kicker">传导 · ${act.timeLabel}</div>
-    <h3>${choice.title}</h3>
-    <div class="outcome-block"><div class="label">即时</div><p>${choice.immediate}</p></div>
-    <div class="outcome-block"><div class="label">延迟 · ${act.timeLabel}</div><p>${choice.delayed}</p></div>
-    ${choice.hidden ? `<div class="outcome-block hidden-line"><div class="label">暗线浮现</div><p>${choice.hidden}</p></div>` : ''}
-    <div class="delta-row">${deltaHtml}</div>
-    <div class="outcome-actions">
-      <span class="outcome-note">六本账为推演值，不是实测统计</span>
-      <button class="btn primary" id="btnContinue">${actIndex >= ACTS.length ? '看三十年后的城' : '继续 · 下一决断'} →</button>
-    </div>
-  </div>`;
-  document.body.appendChild(overlay);
-  $('btnContinue').addEventListener('click', () => {
-    overlay.remove();
-    busy = false;
-    if(actIndex >= ACTS.length) showEnding(); else renderAct();
-  });
-}
-
-/* ===== Ending ===== */
-function computeEnding(){
-  const lowCount = Object.keys(META).filter(k => state[k] < 30).length;
-  const f = flags;
-  if(lowCount >= 4 || state.grain < 15 || (lowCount >= 3 && state.trust < 60)){
-    return {
-      key:'storm', title:'风雨飘摇',
-      lead:'朔邑并没有亡。它只是变得很轻，轻到王室的舆图上只剩一个小点。你做过很多决定，每一个都有当时的理由；但几个理由叠在一起，城就撑不住了。',
-      inscription:'铭文（残）：……王命某作朔邑，……岁饥，民散，……其器不存。',
-      ruin:'三千年后，考古队在这里挖出薄薄的夯土层、几枚铜镞和一只开裂的陶仓。没有鼎，也没有长篇铭文。'
-    };
-  }
-  if(f.templeFirst && state.trust >= 60){
-    return {
-      key:'ritual', title:'礼乐宗邦',
-      lead:'朔邑没有变成最富的城，却成了北道上有名的“有礼之城”。宗庙的钟声一响，商队会停下，邻邑的使者会整理衣冠。你用名分把人聚在了一起，也用名分绑住了自己的手脚。',
-      inscription:'铭文：王命某作朔邑，克慎厥德，宗庙既成，边氓来附。',
-      ruin:'三千年后，考古队在宗庙遗址里挖出一组编钟和带铭文的青铜鼎。铭文记载了你的功绩；灶坑里的粟壳却告诉你，这里的人也经历过很长一段紧日子。'
-    };
-  }
-  if((f.openedMarket || f.envoyDeal) && state.wealth >= 40){
-    return {
-      key:'trade', title:'边贸枢纽',
-      lead:'朔邑成了四道交汇的一处关口。铜料、马匹、盐、贝在这里换手，城门每天开得比鸡早，关得比星晚。你让一座边邑学会了交易，也让它从此很难再关上门。',
-      inscription:'铭文：朔邑通四方之货，边市既开，商旅不绝。',
-      ruin:'三千年后，考古队在这里发现了来自四个方向的陶片、马骨、铜渣和一串异域珠饰。这座城市没有留下最漂亮的鼎，却留下了最密的脚印。'
-    };
-  }
-  if(state.arms >= 36 && (f.closedMarket || f.tributeFull)){
-    return {
-      key:'fort', title:'边塞重镇',
-      lead:'朔邑的城墙加高了三尺，烽燧从两座变成了五座。北原的马蹄声绕开了你的田，王使称你“可托”。但粮仓的底子越来越薄，邑人的歌里开始有了怨气。',
-      inscription:'铭文：朔邑缮甲兵，修烽燧，王命倚为重镇。',
-      ruin:'三千年后，考古队在这里发现了层层夯土、铜镞、车马坑和烧黑的粮仓。城墙很高，城里的陶罐却越来越小。'
-    };
-  }
-  if(state.grain >= 55 && state.people >= 55 && state.wealth < 42){
-    return {
-      key:'farm', title:'田园邑聚',
-      lead:'朔邑没有太多贝，也没有太多铜。但田埂是齐的，水渠是通的，仓廪里总有粮。逃过灾年的人陆续回来，野人开始把孩子送到邑里的宗庙门口认字。',
-      inscription:'铭文：朔邑务农重谷，仓廪实，野人来归。',
-      ruin:'三千年后，考古队在这里挖出成排的粮窖、石镰、水渠和炭化稻粟。没有惊天动地的铭文，只有一层又一层安静的土。'
-    };
-  }
-  return {
-    key:'balanced', title:'守成之邑',
-    lead:'三十年过去，朔邑没有大富，也没有大乱。你在名分、口粮、财货、兵备之间来回找平衡，每一次都只走半步。有人说你谨慎，有人说你错过了机会。城还在，人还在。',
-    inscription:'铭文：朔邑守其常，四时不失，民亦安之。',
-    ruin:'三千年后，考古队在这里发现了一座普普通通的边邑：城墙不高，器物不精，粮窖也不满。但每一层土里，都有人认真生活过的痕迹。'
+  const META = {
+    people:{label:'人', desc:'邑人、流民与丁口'},
+    grain:{label:'粮', desc:'仓廪里能吃到嘴里的东西'},
+    wealth:{label:'财', desc:'铜料、贝与能调动的资源'},
+    craft:{label:'工', desc:'工匠、工具与后劲'},
+    arms:{label:'兵', desc:'甲士、城门与站着的人'},
+    trust:{label:'信', desc:'邑人还愿不愿意听你的'}
   };
-}
-function buildLoops(){
-  const f = flags;
-  const loops = [];
-  if(f.openedMarket || f.northAlliance || f.limitedMarket){
-    loops.push({title:'边市 → 财货 → 兵备 → 王室注意', text:'开放带来马、铜料和税收，也把朔邑放进了更多人的视线。收益是真实的，风险也是真实的。'});
-  }
-  if(f.templeFirst){
-    loops.push({title:'宗庙 → 名分 → 宗族归附 → 动员能力', text:'你先修了宗庙，宗族开始替你说话。名分降低了协作成本，也让你欠下了宗族的人情。'});
-  }
-  if(f.waterFirst || f.granary || f.foundRottenGrain){
-    loops.push({title:'粮仓 / 水渠 → 口粮 → 人口 → 工匠与税基', text:'先保住粮和水，人口才留得住。但土地的回报要等一季、两季，甚至更久。'});
-  }
-  if(f.closedMarket || f.tributeFull){
-    loops.push({title:'边防 → 贡赋 → 王室信任 → 邑内抽出', text:'安全与名分都需要资源。抽得越多，城里的缓冲越薄；缓冲越薄，下一次冲击越疼。'});
-  }
-  if(f.delayedTribute || f.royalDebt){
-    loops.push({title:'拖延 / 借力 → 短期喘息 → 未来条件收紧', text:'今天借来的时间不是免费的。它会在下一次朝贡、下一封诏书里回来找你。'});
-  }
-  if(f.sentCraftsmen || f.keptCraftsmen){
-    loops.push({title:'工匠 → 器物 → 财货与军备', text:'工匠是能生蛋的鹅。杀掉或送走它，短期能换东西，长期会削弱一座城的造器能力。'});
-  }
-  if(loops.length < 2){
-    loops.push({title:'粮 → 人 → 工 → 财', text:'一座城最基础的增强回路：有粮才有人，有人才有工，有工才有财。'});
-    loops.push({title:'信 → 协作 → 秩序', text:'信任不能直接变成粮，但它能让别人愿意按你的安排行动。'});
-  }
-  return loops.slice(0,4);
-}
-function buildMirror(){
-  const list = [];
-  const keys = log.map(l => l.key);
-  const has = (...ks) => ks.some(k => keys.includes(k));
-  if(has('open','skilled','granary','water')){
-    list.push('<b>你先看底盘。</b>你更愿意先保人、保粮、保水，再谈扩张。这让你不容易被短期的名分和面子带走，但要小心：底盘保得太久，也可能错过窗口。');
-  }
-  if(has('temple','royal','full')){
-    list.push('<b>你愿意用资源换秩序。</b>朝贡、修庙、借粮，本质上都是用今天的资源换明天的确定性。它有效，但前提是城里还有东西可以抽。');
-  }
-  if(has('open','alliance','limited','horse')){
-    list.push('<b>你相信交换能创造空间。</b>你愿意和外部做交易，而不是一味关门。但交易会带来依赖，也会让更多双眼睛看见你的城。');
-  }
-  if(has('close','delay','skilled')){
-    list.push('<b>你对风险很敏感。</b>你倾向先关门、先筛查、先保留退路。这能减少突发损失，但也可能把本来能变成盟友的人推远。');
-  }
-  if(has('split')){
-    list.push('<b>你会照顾多方感受。</b>三处分修让所有人都看见你在做事，但均衡的代价是：没有一处能扛住真正的冲击。');
-  }
-  // Blindspot
-  let blind = '';
-  if(has('open','alliance') && !has('granary','water')) blind = '你最该警惕的盲点：一直在向外交换，却忘了先补自己的仓廪与水渠。';
-  else if(has('temple','full') && !has('granary','water')) blind = '你最该警惕的盲点：用名分和朝贡换来了安全感，但城里的粮与水可能正在透支。';
-  else if(has('close','delay') && !has('open','alliance','limited')) blind = '你最该警惕的盲点：把门关得太早，可能低估了外部通道带来的财货与消息。';
-  else if(has('split')) blind = '你最该警惕的盲点：均衡不是把资源切成三份，而是要知道哪一处必须先修透。';
-  else blind = '你最该警惕的盲点：你已经在做权衡，但还要继续问自己——什么信号出现时，我愿意改变判断？';
-  list.push(blind);
-  return list.slice(0,4);
-}
-function showEnding(){
-  result = computeEnding();
-  showScreen('ending');
-  $('endingTitle').textContent = result.title;
-  $('endingLead').textContent = result.lead;
-  $('inscription').innerHTML = `<b>青铜铭文</b>${result.inscription}<br><span style="color:#9a8e79">${result.ruin}</span>`;
-  $('endingStats').innerHTML = Object.keys(META).map(k => {
-    const v = state[k];
-    return `<div class="stat-item ${v < 30 ? 'low' : ''}"><div class="top"><span>${META[k].label}</span><span>${v}<small>/100</small></span></div><div class="bar"><i style="width:${v}%"></i></div></div>`;
-  }).join('');
-  $('endingLoops').innerHTML = buildLoops().map(l => `<div class="loop-card"><b>${l.title}</b><p>${l.text}</p></div>`).join('');
-  $('endingMirror').innerHTML = buildMirror().map(t => `<div class="mirror-item"><i></i><p>${t}</p></div>`).join('');
-  $('endingLog').innerHTML = log.length ? log.map((l, i) => `<div class="log-item"><span class="n">${i+1}</span><div><b>${l.actTitle}</b><small>你的选择：${l.choice}${l.reason ? `<br>你的理由：${escapeHtml(l.reason)}` : ''}</small></div></div>`).join('') : '<div class="empty-note">还没有留下判断记录。</div>';
-  renderLogModal();
-  save();
-}
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function renderLogModal(){
-  const el = $('logModalList');
-  if(!log.length){ el.innerHTML = '<div class="empty-note">还没有留下判断记录。入城后，每一次选择都会被作册记下。</div>'; return; }
-  el.innerHTML = log.map((l, i) => `<div class="log-modal-item"><div class="lm-title">${i+1}. ${l.actTitle}</div><div class="lm-choice">选择：${l.choice}</div>${l.reason ? `<div class="lm-reason"><b>你的理由：</b>${escapeHtml(l.reason)}</div>` : '<div class="lm-reason">没有写下理由。下一次，试着记一句判断依据。</div>'}</div>`).join('');
-}
+  const INIT = {people:42, grain:58, wealth:34, craft:28, arms:24, trust:47};
+  const SAVE_KEY = 'ling_guancheng_night_v1';
+  const FOUND_KEY = 'ling_guancheng_night_endings';
 
-/* ===== Flow ===== */
-function startNew(){
-  initNew(); clearSave(); showScreen('game'); renderAct();
-}
-function resume(){
-  const d = loadSave();
-  if(!d){ startNew(); return; }
-  state = {...INIT, ...d.state}; actIndex = d.actIndex || 0; flags = d.flags || {}; log = d.log || [];
-  if(actIndex >= ACTS.length){ showEnding(); } else { showScreen('game'); renderAct(); }
-}
-function showGameFromIntro(){
-  initNew(); clearSave(); showScreen('game'); renderAct();
-}
-$('btnStart').addEventListener('click', showGameFromIntro);
-$('btnResume').addEventListener('click', resume);
-$('btnReplay').addEventListener('click', () => { initNew(); clearSave(); showScreen('game'); renderAct(); });
-$('btnRestartSmall').addEventListener('click', () => { initNew(); clearSave(); showScreen('opening'); refreshResumeButton(); });
+  const PREMISES = [
+    {id:'grain', no:'01', text:'仓里有粮'},
+    {id:'coin', no:'02', text:'铜贝能换粮'},
+    {id:'people', no:'03', text:'人多是好事'}
+  ];
 
-document.querySelectorAll('[data-open]').forEach(btn => btn.addEventListener('click', () => {
-  const id = btn.dataset.open;
-  if(id === 'log') renderLogModal();
-  openModal('modal' + id.charAt(0).toUpperCase() + id.slice(1));
-}));
+  const BREAK_TEXT = {
+    open:'你以为你在拿公粮救急。现在你知道了：公仓里没有公粮。你放进来的三百口，今夜吃掉的每一口，都是别人明年的种子，或者上一任留下来的窟窿。你的一更判断，建立在错误的前提上。',
+    close:'你以为你不开仓，就保住了粮。现在你知道了：你守着的仓里，一半是别人留下的烂账；而你关在门外的那些人里，有八十七个本来就是朔邑的旧户。你的一更判断，建立在错误的前提上。',
+    screen:'你以为你在按规矩筛人。现在你知道了：规矩本身是假的。账上有粮，仓里没有；册上有人，人已经逃了。你的一更判断，建立在错误的前提上。',
+    borrow:'你以为你找到了一个不用动官仓的聪明办法。现在你知道了：北原商队手里那批粮，本来就是你朔邑的。你赊来的每一口粥，都可能是在买回自己被盗的粮。你的一更判断，建立在错误的前提上。'
+  };
 
-/* copy buttons */
-const COPY_TEXT = {
-  titles: () => $('packTitles').innerText,
-  tags: () => $('packTags').innerText,
-  desc: () => $('packDesc').innerText,
-  comment: () => $('packComment').innerText
-};
-document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
-  const text = COPY_TEXT[btn.dataset.copy] ? COPY_TEXT[btn.dataset.copy]() : '';
-  try { await navigator.clipboard.writeText(text); btn.textContent = '已复制'; }
-  catch(e){ btn.textContent = '复制失败'; }
-  setTimeout(() => { btn.textContent = '复制'; }, 1500);
-}));
+  /* ======================= text data ======================= */
+  const S1 = [
+    {
+      id:'open', label:'开西垣，尽数放入', sub:'先让人活过今夜。',
+      deltas:{people:10, grain:-8, trust:6, arms:-2}, flags:{gateOpen:true},
+      out:'你下令移开拒马。西垣的城门在雨里发出很闷的一声，门轴像一头老牛。三百人涌进来，先是孩子，然后是老人，最后是抬着病人的男人。有人跪下来磕头，也有人直接往仓廪的方向走。老庾没有拦，只在你耳边说了一句：“主人，他们今夜吃的，是账上的粮。” 你看着他们的背影，忽然意识到自己连他们叫什么都不知道。'
+    },
+    {
+      id:'close', label:'闭门，只递粥于墙外', sub:'城门是城的底线。',
+      deltas:{people:-6, grain:-3, trust:-5, arms:2}, flags:{gateClosed:true},
+      out:'你让人把粥抬到墙头，一勺一勺往下递。粥很稀，落到碗里还能看见雨。人群没有闹，只是安静得吓人。那个抱孩子的女人抬起头，看了你一眼，又低下头。老庾说：“他们今夜不会死。但过了今夜，他们就是别人的人了。” 城外的火把一支一支灭下去。'
+    },
+    {
+      id:'screen', label:'验籍，只放有保的人', sub:'规矩不是冷血，是筛子。',
+      deltas:{people:5, grain:-4, trust:1, craft:2}, flags:{gateSelective:true},
+      out:'你让里正把有保人、有田契、有旧籍的人先放进来，其余的在墙根搭棚。人群里起了争吵，但很快被雨压下去。一个老农挤到前面，把一块发黑的木牌举到你面前——上面刻着朔邑的旧户号。他叫禾伯，三年前逃荒出去的。三百人里，竟有八十七个本就是你朔邑的人。老庾低声骂了一句：“前头那位，把人都逼走了。”'
+    },
+    {
+      id:'borrow', label:'向商队赊粮，不动官仓', sub:'粮先分下去，账以后再算。',
+      deltas:{people:4, wealth:-6, trust:2}, flags:{merchantDeal:true},
+      out:'你没有开官仓。你让阿姒举着你的印，去北门外找那支躲雨的北原商队。商队首领乌氏傒隔着车帘看了你很久，最后让人卸下十二石粟，换走你一句承诺：天亮之后，朔邑的北门要对他开一条缝。粥分下去了，流民在墙外搭起了棚。只有老庾盯着商队的车辙，说：“他们不做亏本的买卖。”'
+    }
+  ];
 
-/* resume button */
-function refreshResumeButton(){
-  const d = loadSave();
-  const show = !!(d && d.actIndex > 0);
-  $('btnResume').classList.toggle('hidden', !show);
-}
-refreshResumeButton();
+  const S2 = [
+    {
+      id:'protectSeed', label:'封存种粮，只发陈粮', sub:'今夜可以饿一顿，明春不能没有种。',
+      deltas:{grain:-8, people:5, trust:2, craft:1}, flags:{seedProtected:true},
+      out:'你用铜斧把种粮那一垛重新钉了封，又让人把仅剩的陈粮煮成稀粥。粥分到每个人碗里，能照见脸。老庾松了口气，阿姒却把竹简合上，说：“主人，账上还是六百石。天亮时王使若要看仓，我们只有四百石。” 你听懂了她的意思：你只是把今夜对付过去了。'
+    },
+    {
+      id:'eatSeed', label:'破王封，动种粮', sub:'先活过今夜，明春的事明春再说。',
+      deltas:{grain:-14, people:11, trust:6}, flags:{seedEaten:true},
+      out:'你让人撬开王封。印泥裂开的时候，老庾跪在地上，没有拦。种粮下了锅，仓里第一次有了真正的饭香。有人笑，有人哭。阿姒在账册上添了一笔，笔尖停了很久：“主人，这一百五十石，记在谁的名下？” 你没有回答。雨还在下，你听见城外有人唱起了东原的歌。'
+    },
+    {
+      id:'buyBack', label:'去商队，把那批粮赎回来', sub:'铜料换粮，把窟窿填上一点。',
+      deltas:{grain:8, wealth:-14, trust:-2, craft:1}, flags:{merchantDeal:true, recoveredGrain:true},
+      out:'你让阿姒带着印和最后一点铜料去北门。乌氏傒没有为难她，只把车帘掀开，露出码得整整齐齐的朔邑麻袋——袋口还留着朔邑仓印。他用三车铜料加一句“边市”的承诺，换回六十石粮。阿姒回来时浑身湿透，把简递给你：“粮是回来了。可他要的，不只是一条门缝。” 你看着仓里重新满起来的一角，知道自己欠下的不只是粮。'
+    },
+    {
+      id:'coverUp', label:'连夜补账，封仓待使', sub:'王使看见的，只能是账上的数。',
+      deltas:{grain:-3, people:-4, trust:-3, craft:1}, flags:{coverUp:true},
+      out:'你没有动种粮，也没有开仓。你让阿姒重抄了一遍账册，把亏空摊进入库、损耗、鼠耗，又让人把仓门钉死，贴上封条。做完这一切，天已经快亮了。老庾看着新账，笑了一下，比哭还难看：“主人，账是平了。可仓不会因为账平了而变满。” 你吹灭火把，仓里一片黑。'
+    }
+  ];
+
+  const S3 = [
+    {
+      id:'harsh', label:'按旧律，断其手', sub:'今夜不立威，明天没人听你的。',
+      deltas:{trust:2, people:-6, arms:1}, flags:{harshLaw:true},
+      out:'甲士抬起铜刀。阿石的惨叫声被雨吞了一半，他妹妹扑上去，被两个妇人死死抱住。人群安静了。有人低下头，有人往后退。里正朝你拱了拱手：“主人明断。” 老庾却没有看你，只看着地上那摊被雨水冲淡的血。你知道自己立了威；你也知道，今夜之后，这座城里会有很多人不再跟你说真话。'
+    },
+    {
+      id:'mercy', label:'赦其罪，命他今夜守仓', sub:'让他用一夜，还这一袋粟。',
+      deltas:{trust:5, people:4, arms:-1}, flags:{mercy:true, aShiLoyal:true, evidence:true},
+      out:'你让人松开阿石，把那只破麻袋捡起来，交回他手里。“今夜你去守仓。少一粒，断手。” 阿石愣了很久，忽然趴在地上磕了三个头。人群里有人松了口气。阿石爬起来时，压低声音对你说：“主人，后仓的墙根有个洞。前任仓吏常半夜从那儿往外搬粮。我看见了。” 你没有说话，只把他的名字记在心里。'
+    },
+    {
+      id:'publicTrial', label:'当众审问：谁教你偷的', sub:'一袋粟背后，可能有另一本账。',
+      deltas:{craft:2, trust:1, people:-2}, flags:{evidence:true},
+      out:'你让甲士把阿石架起来，当着所有人的面问：“粟是谁让你偷的？” 少年起初咬着牙，后来被里正一吓，断断续续说出了一个名字：前任仓吏。人群一下子炸了。有人骂，有人哭，有人问那仓里的粮到底去了哪。你得到了想要的口供，也把朔邑的烂账第一次摊在了宗庙前。阿姒飞快地在竹简上记着，手指发抖。'
+    },
+    {
+      id:'sacrifice', label:'开庙门，分祭粮', sub:'祖宗今夜也饿着，不如一起分。',
+      deltas:{grain:-4, trust:9, people:5, wealth:-2}, flags:{ateSacrifice:true, crowdWithYou:true},
+      out:'你让人打开宗庙的侧门，把供台上的祭粮搬下来，倒进大釜。老祝史扑上来抱住你的腿，说这是给祖宗的，动了要遭天罚。你没有看他，只看着人群：“祖宗若真有灵，不会看着自己的邑人饿死。” 那一夜，宗庙前第一次飘起了饭香。有人吃着吃着就哭了。老祝史跪在雨里，一句话也不说。'
+    }
+  ];
+
+  const S4 = [
+    {
+      id:'payFull', label:'足额纳贡：二百石，三十丁', sub:'先保住册命，再想明春。',
+      deltas:{grain:-20, people:-8, trust:-2, wealth:-2}, flags:{paidTribute:true, gavePeople:true},
+      out:() => (flags.gateOpen || flags.gateSelective || flags.merchantDeal)
+        ? '你点了头。三十个丁，从昨夜进城的人里点。禾伯第一个站了出来，把破木牌插回腰带里。他没有回头。剩下的二百石粮被一袋袋搬上王使的车，仓廪的门敞着，风卷着谷壳打转。子服在册上按了印，说：“朔邑，守住了。” 你看着空下去的粮垛，不知道他说的“守住”是什么意思。'
+        : '你点了头。三十个丁，从朔邑自己的户里点。名字念到谁，谁的母亲就往前扑一步，又被甲士挡回去。二百石粮搬上车时，老庾一直低着头。子服按了印，说：“朔邑，守住了。” 城门口很安静，只有车轮压过积水的声音。'
+    },
+    {
+      id:'marketCharter', label:'以边市换粮：请王使见证，商队补足贡额', sub:'粮不够，就让粮流动起来。', req:'merchantDeal', reqLabel:'你与北原商队，还没有这份交情。',
+      deltas:{grain:-10, wealth:4, trust:2, craft:2}, flags:{marketCharter:true, paidTribute:true},
+      out:'你没有让人搬空粮仓，而是把子服请到案前，摊开一张湿漉漉的羊皮：北原商队愿补一百石，换朔邑北门一市；王使在场见证，市税三成归王畿。乌氏傒站在阶下，笑着拱了拱手。子服看了他很久，又看了看你，忽然也笑了：“你倒会借别人的粮，做自己的面子。” 天亮时，二百石贡粮一粒不少地装上了车；商队的车辙，第一次光明正大地压进了朔邑的城门。'
+    },
+    {
+      id:'tellTruth', label:'摊开旧账，请王使先查前任', sub:'把窟窿放在光底下，赌他讲不讲理。', req:'evidence', reqLabel:'你手里没有能摆上案头的证据。',
+      deltas:{grain:-12, wealth:-4, trust:4, people:-2}, flags:{toldTruth:true, paidTribute:true},
+      out:'你没有让人搬粮，而是把阿石的口供、老庾的证词、仓里那垛被王封的种粮，一样一样摆在子服面前。宗庙前的人越聚越多，雨停了，天边那道灰白越来越宽。子服听完，很久没有说话。最后他伸手把旧账合上：“前任的事，我会报回王畿。二百石，今日先交一百二十；余下的，秋后补。” 他看了你一眼，“但你记住，王畿的册上，朔邑从今天起，多了一个问号。”'
+    },
+    {
+      id:'refuse', label:'闭城，拒王使', sub:'不交粮，也不交人。',
+      deltas:{arms:4, trust:-4, grain:-6, people:-2}, flags:{refusedEnvoy:true},
+      out:() => flags.refuseStrong
+        ? '你说：“不开仓，不交人。” 城门在你身后合上。子服的卫士把手按在剑上，人群却没有散。你听见身后有人喊了一声“邑主”，然后是第二声、第三声。子服在门外站了很久，最后拂袖上车，只留下一句话：“朔邑，好自为之。” 车铃往东去了。雨停了，天边却始终没有亮透。'
+        : '你说：“不开仓，不交人。” 可你听见身后的声音稀稀落落。有人往后退，有人去开城门。子服的卫士走进宗庙时，你才发现自己手里只剩那枚铜印。城门没有关严，风从门缝里灌进来，把宗庙前的火把吹得东倒西歪。'
+    }
+  ];
+
+  const SCENES = [
+    {
+      key:'gate', no:'一更', place:'城下', sub:'西垣 · 雨夜', vertical:'雨夜 · 城下三百口', title:'三百个人站在雨里',
+      prose:[
+        '你上一秒还在改一份没人看的方案。下一秒，雨水打在脸上，你站在一座夯土城墙上，手里攥着一枚刚铸好的青铜印，印钮还是热的。',
+        '老庾把火把举低了些。他是朔邑的老仓吏，脸上的皱纹像被雨水泡过的树皮。他说话很慢：“主人，东原决了堤。城外三百口，无一人带兵器。仓里账上六百石，吃到明春还有余。放，还是不放？”',
+        '城墙下，火把照出一片湿透的麻衣。一个抱孩子的女人蹲在泥里，孩子没哭。人群最前面站着一个老人，手里举着一块破木牌，木牌上刻着两个字：东原。',
+        {voice:'你脑子里冒出的第一个念头很现代：先让人进来，别出人命。可老庾还在等。城门口二十个甲士也在等。'},
+        '你只有这一夜。第一更，城门。'
+      ],
+      choices:S1
+    },
+    {
+      key:'granary', no:'二更', place:'仓中', sub:'仓廪 · 账上六百石', vertical:'仓廪 · 账上六百石', title:'仓里没有六百石',
+      prose:[
+        '你跟着老庾进了仓廪。雨声被土墙隔在外头，只剩火把噼啪响。',
+        '仓里比你想的干净，也太干净了。靠墙的粮垛码得整整齐齐，每垛上插着竹签，写着入仓的月日。你伸手往最上面一袋按下去——硬的，但不对，是沙。再往下一袋，还是沙。老庾停在一排贴着王封的袋子前，声音低得几乎听不见：',
+        {whisper:'“账上六百石。实际四百石。其中一百五十石是种粮，封着王印，动不得。前任邑主把新粮卖给了北原商队，换了一车铜料。入秋前，他死了。”'},
+        '你的手停在麻袋上。雨水顺着你的袖口滴进粮堆，很快就看不见了。',
+        '你忽然明白，王使为什么比原定早了一个更次。'
+      ],
+      choices:S2
+    },
+    {
+      key:'shrine', no:'三更', place:'庙前', sub:'宗庙 · 三更鼓', vertical:'宗庙 · 三更鼓', title:'有人偷了一袋粟',
+      prose:[
+        '三更的鼓刚敲过，宗庙前已经站满了人。火把把雨水照成一根根金线。人群中间，一个十七八岁的少年被甲士按在泥里，怀里还抱着一只撕破的麻袋，粟米撒了一地。他叫阿石，是仓廪的杂役。他妹妹缩在廊柱后面，饿得连哭的力气都没有。',
+        '里正高声说：“盗仓者，断其手。这是旧律。”',
+        '人群没有散。有人喊“按律”，也有人喊“他才十七”。更多的人不出声，只是看着你——看这个新来的邑主，今夜到底按谁的规矩办。',
+        '阿姒在你身后小声说：“王使的人已经过了东原。比天亮早了一个更次。”'
+      ],
+      choices:S3
+    },
+    {
+      key:'dawn', no:'四更', place:'黎明前', sub:'东天 · 将明未明', vertical:'东天 · 将明未明', title:'王使来得比天早',
+      prose:[
+        '雨小了。东边的天还是一块湿透的黑布，只在地平线上裂开一道灰白。城门外传来车铃的声音，不紧不慢，一共三响——王使到了。',
+        '子服没有穿甲。他披着一件深色的麻袍，头发梳得一丝不乱，身后只跟了六个卫士。他站在宗庙前，目光扫过人群，扫过仓廪的方向，最后落在你手里的印上。',
+        '“朔邑新邑主，恭喜。”他的声音很平，“王畿修东都，每邑出粮二百石、丁三十人。前任报仓六百石。今我奉王命验仓。” 他顿了顿，看着你的眼睛，“邑主，仓里还有多少？”'
+      ],
+      choices:S4
+    }
+  ];
+
+  const ENDINGS = {
+    collapse:{
+      title:'未及天明', sub:'你没有输给王使。你输给了昨夜。',
+      body:[
+        '城门还没有关严，人群已经涌到了宗庙前。有人砸开仓门，有人把你刚立起来的旗扯下来踩进泥里。你听见老庾在喊什么，却被人声淹没了。',
+        '子服的马车停在城外，车帘没有掀开。他等了一会儿，调头走了。王畿的册上，朔邑的“邑主”两个字，很快会被一块新的木牌盖住。天亮了，但这座城没有等到它的新主人。'
+      ],
+      arch:'三千年后，考古队在这里发现了一层烧土、几枚被砸弯的铜印，还有一只装满雨水的陶罐。没有人知道那个雨夜发生了什么。',
+      hint:'你差一步：三更的宗庙前，人群本来可以站在你身后。'
+    },
+    closedCity:{
+      title:'无王之邑', sub:'你赢了一夜。不知赢不赢得了明年。',
+      body:[
+        '城门在你身后合上。子服的车铃一路往东，消失在天亮前的最后一段黑里。城里的粮还够吃到秋后，宗庙前的火堆也没有灭。人们围着你，喊你的名字，喊得你耳朵发烫。',
+        '可你知道，王畿的册上，朔邑的名字已经被圈了起来。明年，也许不用等到明年，就会有另一支车马从东边来，带着更多的甲士和更冷的铁。你抬起头，天边那道灰白终于变成了光。你守住了今夜。也只剩下今夜。'
+      ],
+      arch:'三千年后，这里的夯土城墙比周围任何一座城都厚。史书里没有朔邑的名字，只在一条残缺的铭文里写着：“王师东归，一座小邑，闭门不纳。”',
+      hint:'你赢了今夜。如果开一条边市，也许不用只赢今夜。'
+    },
+    borderMarket:{
+      title:'边市', sub:'你没有多打一粒粮。你只是让粮开始流动。',
+      body:[
+        '第一缕天光亮起来时，北原商队的车辙已经压过西门的泥。王使的贡车走在前头，商队的粮车跟在后头，两列车马在晨曦里拉成一条很长的线。',
+        '朔邑没有变富，粮仓也没有变满。但天亮之后，北门的市开了：北原的马、西走廊的铜、南泽的鱼盐，都开始在这里换手。老庾站在仓门口，看了很久，说：“我活了一辈子，头一回见粮不用从地里长出来，也能流进仓。” 你笑了笑，没有纠正他。你知道，他只是没见过市场。你也知道，市场不是善人——它只是让明天的粮，可以今天先到。'
+      ],
+      arch:'三千年后，考古队在这里挖出大量不同产地的陶片、铜贝和车辙痕。这里没有王侯大墓，只有一条被踩得很硬的土路。铭文称这里为“朔市”。',
+      hint:'你看见了：粮可以流动，判断也可以。下次试试：只靠仓里的粮，能不能守住明春。'
+    },
+    noSeed:{
+      title:'无种', sub:'你救下了所有人。除了明年。',
+      body:[
+        '王使的贡车碾过城门时，没有一个人笑得出来。二百石粮装走了，仓里只剩下薄薄一层谷壳。老庾蹲在空了的种粮垛前，用手把散落的几粒粟米一粒一粒捡起来，放进嘴里嚼。你问他：“还够种吗？” 他没有回答。',
+        '宗庙前的人群还没有散，他们活过了今夜，活过了雨，活过了王使。可你看着仓廪后头那片空了一角的架子，忽然想起老庾说过的那句话：种粮一开，明春就没有朔邑了。你救下了三百条命。朔邑没有明年。'
+      ],
+      arch:'三千年后，这里的土层里有一层异常整齐的灰坑——没有种子，没有农具，只有大量被砸碎的陶器和一枚小小的青铜印。印上刻着两个字：朔邑。',
+      hint:'你差一步：种粮的封，其实可以不动。可不动种粮，今夜就得有人少吃一口。'
+    },
+    spring:{
+      title:'明春', sub:'仓里还剩一垛贴着王封的种粮。',
+      body:[
+        '王使的车马走远之后，你让人重新打开了仓门。晨光斜斜地照进来，落在墙角那一垛贴着王封的麻袋上。老庾走过去，伸手摸了摸封泥，像摸一个刚出生的孩子。还剩多少？不多。但够明春把地种下去。',
+        '你站在仓门口，看着城外被雨洗过的井田，第一次觉得“明年”不是一个账册上的词，而是一件很具体的事：它要人活着，要种粮还在，要有人愿意在春天弯腰。子服走的时候说，明年他来验仓的时候，希望还能看见这个封。你说，你来验吧。'
+      ],
+      arch:'三千年后，考古队在朔邑的仓廪遗址里发现了一只密封的陶瓮，瓮中保存着少量碳化的粟种。检测显示，这些种子在入瓮前被精心挑过，颗粒饱满，没有霉变。瓮底刻着一行小字：“明春，种。”',
+      hint:'你保住了明年。下次试试：不靠省，靠让粮流动。'
+    },
+    emptyGranary:{
+      title:'空仓', sub:'城还在，人还在。只是明年春天没有种子了。',
+      body:[
+        '王使的车马走远之后，你让人把仓门关上。风从门缝里钻进去，卷起几片谷壳，绕着空了的粮垛打转。老庾把最后的账册递给你：账平了，粮没了，种粮也没保住。城还在，人还在，昨夜的火把也还插在城头。',
+        '可你知道，真正的账单要等到明年春天才送来——那时候，别人家的田里会重新长出绿的东西，而朔邑的田里只有风。你想起自己刚醒来时，以为这只是一道“怎么分粮”的题。现在你知道了：分粮只是第一笔，后面还有整整一年。'
+      ],
+      arch:'三千年后，考古队在这里发现了完整的城墙、成排的房基和一口枯井。没有种子的痕迹。史书没有记载这座城是怎么消失的，只留下四个字：朔邑，无后。',
+      hint:'你差一步：如果二更保住种粮，四更也许还能看见明春。'
+    }
+  };
+
+  const ENDING_ORDER = ['emptyGranary','noSeed','spring','borderMarket','closedCity','collapse'];
+
+  /* ======================= state ======================= */
+  let state = {...INIT};
+  let flags = {};
+  let history = [];
+  let sceneIndex = 0;
+  let breakSeen = false;
+  let pendingChoice = null;
+  let completed = false;
+  let lastEnding = null;
+  let soundOn = true;
+  let audio = null;
+
+  /* ======================= audio ======================= */
+  function initAudio(){
+    if(audio) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    try{
+      const ctx = new AC();
+      const master = ctx.createGain();
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for(let i=0;i<data.length;i++) data[i] = Math.random()*2-1;
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=850; lp.Q.value=0.35;
+      const rg = ctx.createGain(); rg.gain.value=0.075;
+      src.connect(lp).connect(rg).connect(master); src.start();
+      [55, 82.5, 110].forEach((f,i)=>{
+        const o = ctx.createOscillator(); o.type='sine'; o.frequency.value=f;
+        const g = ctx.createGain(); g.gain.value=[0.022,0.014,0.008][i];
+        o.connect(g).connect(master); o.start();
+      });
+      master.gain.linearRampToValueAtTime(soundOn ? 1 : 0, ctx.currentTime + 1.4);
+      audio = {ctx, master};
+    }catch(e){ audio = null; }
+  }
+  function syncSound(){
+    if(audio && audio.ctx){
+      const now = audio.ctx.currentTime;
+      audio.master.gain.cancelScheduledValues(now);
+      audio.master.gain.linearRampToValueAtTime(soundOn ? 1 : 0, now + .35);
+      if(audio.ctx.state === 'suspended' && soundOn) audio.ctx.resume().catch(()=>{});
+    }
+    const btn = $('#soundBtn');
+    btn.querySelectorAll('.wave').forEach(w=>w.style.opacity = soundOn ? '1' : '.2');
+    btn.classList.toggle('muted', !soundOn);
+    btn.setAttribute('aria-pressed', String(soundOn));
+  }
+  function thump(){
+    if(!audio || !audio.ctx || !soundOn) return;
+    const ctx = audio.ctx, t = ctx.currentTime;
+    const o = ctx.createOscillator(); o.type='sine';
+    o.frequency.setValueAtTime(74, t); o.frequency.exponentialRampToValueAtTime(36, t + .85);
+    const g = ctx.createGain(); g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.25);
+    o.connect(g).connect(audio.master); o.start(t); o.stop(t + 1.3);
+  }
+
+  /* ======================= storage ======================= */
+  function save(){
+    try{
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        state, flags, history, sceneIndex, breakSeen, pendingChoice, completed, lastEnding
+      }));
+    }catch(e){}
+  }
+  function readSave(){
+    try{
+      const raw = localStorage.getItem(SAVE_KEY);
+      if(!raw) return null;
+      const d = JSON.parse(raw);
+      if(!d || !d.state) return null;
+      return d;
+    }catch(e){ return null; }
+  }
+  function getFound(){
+    try{
+      const raw = localStorage.getItem(FOUND_KEY);
+      const a = raw ? JSON.parse(raw) : [];
+      return Array.isArray(a) ? a.filter(x => ENDINGS[x]) : [];
+    }catch(e){ return []; }
+  }
+  function addFound(id){
+    const a = getFound();
+    if(!a.includes(id)){
+      a.push(id);
+      try{ localStorage.setItem(FOUND_KEY, JSON.stringify(a)); }catch(e){}
+      return true;
+    }
+    return false;
+  }
+
+  /* ======================= helpers ======================= */
+  function paragraphs(text){
+    return String(text).split(/\n\s*\n/).map(p => `<p>${p.trim()}</p>`).join('');
+  }
+  function renderProse(p){
+    if(typeof p === 'string') return `<p>${p}</p>`;
+    if(p.voice) return `<p class="voice">${p.voice}</p>`;
+    if(p.whisper) return `<p class="whisper">${p.whisper}</p>`;
+    return `<p>${p.text || ''}</p>`;
+  }
+  function applyDelta(deltas){
+    const actual = {};
+    Object.keys(deltas || {}).forEach(k=>{
+      if(!(k in state)) return;
+      const before = state[k];
+      state[k] = clamp(before + deltas[k]);
+      const diff = state[k] - before;
+      if(diff !== 0) actual[k] = diff;
+    });
+    return actual;
+  }
+  function echoLine(){
+    if(flags.seedEaten) return '你听见身后老庾的呼吸停了一拍。种粮的封泥，此刻还沾在你袖口上。';
+    if(flags.coverUp) return '你身后，那本连夜补出来的账册就放在案上，墨迹还没干透。';
+    if(flags.ateSacrifice) return '人群没有散。他们站在你身后，比任何时候都安静。';
+    if(flags.harshLaw) return '人群站得很远。你能感觉到那种整齐的沉默。';
+    if(flags.gateClosed) return '城外的火把，今天夜里一盏也看不见。';
+    return '雨从檐角落下来，一滴一滴砸在石阶上。';
+  }
+  function shrineEcho(){
+    if(flags.seedEaten) return '有人闻见你袖口上的种粮味，低声嘀咕了一句什么。';
+    if(flags.coverUp) return '有人盯着仓廪的封条，眼神像在看一个刚撒过的谎。';
+    if(flags.gateOpen || flags.gateSelective || flags.merchantDeal) return '人群里混着昨夜进城的面孔。他们站在你身后，比邑人更靠前。';
+    return '人群里没有一张城外人的脸。城外的火把，今夜一盏也看不见了。';
+  }
+  function currentProse(){
+    const sc = SCENES[sceneIndex];
+    if(sc.key === 'dawn'){
+      return [...sc.prose, {voice: echoLine()}];
+    }
+    if(sc.key === 'shrine'){
+      return [sc.prose[0], {voice: shrineEcho()}, ...sc.prose.slice(1)];
+    }
+    return sc.prose;
+  }
+
+  /* ======================= rendering ======================= */
+  function updateTopbar(){
+    $$('.pstep').forEach((el,i)=>{
+      el.classList.toggle('active', i === sceneIndex);
+      el.classList.toggle('done', i < sceneIndex);
+    });
+  }
+  function updateStage(){
+    const sc = SCENES[sceneIndex];
+    $('#stage').dataset.scene = sc.key;
+    $('#stageNo').textContent = sc.no;
+    $('#stagePlace').textContent = sc.place;
+    $('#stageSub').textContent = sc.sub;
+    $('#stageVertical').textContent = sc.vertical;
+  }
+  function renderLedgers(hitKeys=[]){
+    $('#ledgers').innerHTML = Object.keys(META).map(k=>`
+      <div class="ledger ${hitKeys.includes(k)?'hit':''}" title="${META[k].desc}">
+        <span>${META[k].label}</span>
+        <b>${state[k]}</b>
+        <i style="--v:${state[k]}%"></i>
+      </div>`).join('');
+  }
+  function renderPremises(){
+    $('#premises').innerHTML = `<span class="premise-label">入城时的三个前提</span>` + PREMISES.map(p=>{
+      const broken = p.id === 'grain' && breakSeen;
+      return `<span class="premise ${broken?'broken':''}" title="${broken?'二更已断：仓里没有六百石，仓里是账。':'你入城时默认成立的前提'}"><i>${p.no}</i>${p.text}</span>`;
+    }).join('');
+  }
+  function renderScene(){
+    updateTopbar();
+    updateStage();
+    renderLedgers();
+    renderPremises();
+    const sc = SCENES[sceneIndex];
+    const content = $('#sceneContent');
+    content.innerHTML = `
+      <div class="scene-head">
+        <div class="scene-kicker">${sc.no} · ${sc.place}<span>距天亮还有 ${['四更','三更','二更','一更'][sceneIndex]}</span></div>
+        <h2>${sc.title}</h2>
+      </div>
+      <div class="prose">${currentProse().map(renderProse).join('')}</div>
+      <div id="choiceArea"></div>`;
+    if(pendingChoice){
+      renderOutcome(pendingChoice);
+    }else if(sceneIndex === 1 && !breakSeen){
+      $('#choiceArea').innerHTML = '<div class="locked-note">先看清这间仓廪。</div>';
+      showBreak();
+    }else{
+      renderChoices();
+    }
+    $('#panel').scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+  function renderChoices(){
+    const sc = SCENES[sceneIndex];
+    const area = $('#choiceArea');
+    area.innerHTML = '<div class="choices">' + sc.choices.map((c,i)=>{
+      const locked = !!(c.req && !flags[c.req]);
+      const sub = locked ? c.reqLabel : c.sub;
+      return `<button class="choice ${locked?'locked':''}" data-id="${c.id}" ${locked?'disabled':''} aria-disabled="${locked}">
+        <span class="choice-no">0${i+1}</span>
+        <span class="choice-body"><b>${c.label}</b><em>${sub}</em></span>
+        ${locked ? '<span class="lock">未解锁</span>' : '<span class="arrow" aria-hidden="true">→</span>'}
+      </button>`;
+    }).join('') + '</div>';
+    area.querySelectorAll('.choice:not([disabled])').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const c = sc.choices.find(x=>x.id === btn.dataset.id);
+        if(c) pickChoice(c);
+      });
+    });
+  }
+  function pickChoice(c){
+    if(c.req && !flags[c.req]) return;
+    const actual = applyDelta(c.deltas);
+    if(c.flags) Object.assign(flags, c.flags);
+    if(c.id === 'refuse'){
+      flags.refuseStrong = !!(state.trust >= 55 && (state.arms >= 26 || flags.crowdWithYou));
+    }
+    const text = typeof c.out === 'function' ? c.out() : c.out;
+    history.push({scene: sceneIndex, choiceId: c.id, label: c.label, deltas: actual});
+    pendingChoice = {scene: sceneIndex, choiceId: c.id, label: c.label, deltas: actual, text};
+    renderLedgers(Object.keys(actual));
+    renderOutcome(pendingChoice);
+    save();
+  }
+  function renderOutcome(p){
+    const area = $('#choiceArea');
+    if(!area) return;
+    const pills = Object.keys(p.deltas || {}).filter(k=>p.deltas[k] !== 0).map(k=>{
+      const v = p.deltas[k];
+      return `<span class="pill ${v < 0 ? 'down' : ''}">${META[k].label} ${v > 0 ? '+' : ''}${v}</span>`;
+    }).join('');
+    area.innerHTML = `
+      <div class="outcome" id="outcomeCard">
+        <div class="outcome-kicker">此 刻</div>
+        <div class="outcome-text">${paragraphs(p.text)}</div>
+        ${pills ? `<div class="outcome-deltas">${pills}</div>` : ''}
+        <button class="btn primary" id="nextBtn">${sceneIndex === SCENES.length - 1 ? '天亮了 · 看城志' : '继续 · ' + SCENES[sceneIndex + 1].no} <span class="arrow">→</span></button>
+      </div>`;
+    $('#nextBtn').addEventListener('click', nextStep);
+    requestAnimationFrame(()=>{
+      const card = $('#outcomeCard');
+      if(card) card.scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+  }
+  function nextStep(){
+    pendingChoice = null;
+    if(sceneIndex === SCENES.length - 1){
+      showEnding();
+      return;
+    }
+    sceneIndex++;
+    save();
+    renderScene();
+  }
+
+  /* ======================= break ======================= */
+  function showBreak(){
+    const first = (history[0] && history[0].choiceId) || 'open';
+    $('#breakText').textContent = BREAK_TEXT[first] || BREAK_TEXT.open;
+    $('#breakOverlay').classList.remove('hidden');
+    thump();
+    setTimeout(()=>$('#breakBtn').focus(), 80);
+  }
+  function closeBreak(){
+    breakSeen = true;
+    flags.grainPremiseBroken = true;
+    $('#breakOverlay').classList.add('hidden');
+    renderPremises();
+    renderChoices();
+    save();
+  }
+
+  /* ======================= ending ======================= */
+  function computeEnding(){
+    const strongRefuse = flags.refusedEnvoy && flags.refuseStrong;
+    if(state.trust < 28 || state.people < 28) return 'collapse';
+    if(flags.refusedEnvoy) return strongRefuse ? 'closedCity' : 'collapse';
+    if(flags.marketCharter) return 'borderMarket';
+    if(flags.seedEaten) return 'noSeed';
+    if(flags.seedProtected) return 'spring';
+    return 'emptyGranary';
+  }
+  function breakReviewHTML(){
+    const coinBroke = !!(flags.merchantDeal || flags.recoveredGrain || flags.marketCharter);
+    const peopleBroke = !!(flags.gateOpen || flags.gateSelective || flags.merchantDeal);
+    const rows = [
+      {no:'01', name:'仓里有粮', broken:true, text:'断于二更。仓里没有六百石，只有一本别人留下的账。'},
+      {no:'02', name:'铜贝能换粮', broken:coinBroke, text:coinBroke ? '断于二更。铜料能换回粮，却换不来一条路。粮价里，一半是关系，一半是政治。' : '没来得及用上。你连手里的铜料都没能花出去。'},
+      {no:'03', name:'人多是好事', broken:peopleBroke, text:peopleBroke ? '断于四更。多一口人，在王使的册上就多一份贡赋；你收进来的人，也可能是他要带走的人。' : '断于四更。你关上了门，王使就从你的旧户里点走了三十丁。'}
+    ];
+    return `<h3>你这夜的判断断点</h3>` + rows.map(r=>`
+      <div class="brow ${r.broken?'broken':''}">
+        <span class="bno">${r.no}</span>
+        <div><b>${r.name}</b><span>${r.text}</span></div>
+      </div>`).join('');
+  }
+  function pathHTML(){
+    const names = ['一更 城下','二更 仓中','三更 庙前','四更 黎明'];
+    return `<h3>四更的选择</h3>` + history.map((h,i)=>`
+      <div class="path-row"><i>${names[i] || ''}</i><b>${h.label}</b></div>`).join('');
+  }
+  function shareText(end){
+    const path = history.map(h=>h.label).join(' → ');
+    return `我在《观城·今夜》里守了朔邑一夜。\n\n我的结局：${end.title}\n我的路径：${path}\n最扎心的一条：你以为仓里有粮，其实仓里是账；你以为人多是好事，其实多一口人，多一份贡赋。\n\n换你：仓里只剩一百五十石种粮，城外三百口，王使天亮要二百石。你开仓，还是闭门？\n\n#观城 #判断力 #凌哥工作台`;
+  }
+  function endingMarkup(end, isNew){
+    const found = getFound();
+    return `
+      <div class="ending-kicker">天 亮 了 · 你 的 城 志 ${isNew ? '· 新结局入册' : ''}</div>
+      <h1>${end.title}</h1>
+      <div class="ending-sub">${end.sub}</div>
+      <div class="ending-body">${end.body.map(p=>`<p>${p}</p>`).join('')}</div>
+      <div class="ending-hint">${end.hint}</div>
+      <div class="ending-grid">
+        <div class="end-card">${breakReviewHTML()}</div>
+        <div class="end-card">${pathHTML()}</div>
+      </div>
+      <div class="end-arch"><p>${end.arch}</p></div>
+      <div class="share-card">
+        <h3>把今夜转述给别人</h3>
+        <div class="share-text" id="shareText">${shareText(end)}</div>
+        <div class="share-actions">
+          <button class="btn small primary" id="copyBtn">复制转述卡</button>
+          <span style="font-size:11px;color:var(--ink-faint);letter-spacing:.08em">已见结局 ${found.length} / ${ENDING_ORDER.length}</span>
+        </div>
+      </div>
+      <div class="ending-actions">
+        <button class="btn primary" id="againBtn">带着记忆，再走一夜 <span class="arrow">→</span></button>
+        <button class="btn ghost" id="coverBtn">回到封面</button>
+        <span class="spacer"></span>
+        <a class="linkbtn" href="full.html">完整版 · 封邑四决 →</a>
+      </div>`;
+  }
+  function mountEnding(id, isNew){
+    const end = ENDINGS[id];
+    if(!end) return;
+    $('#endingInner').innerHTML = endingMarkup(end, isNew);
+    $('#copyBtn').addEventListener('click', copyShare);
+    $('#againBtn').addEventListener('click', ()=>{ newGame(); switchScreen('game'); renderScene(); toast('这次，你已经知道仓里有什么了。'); });
+    $('#coverBtn').addEventListener('click', ()=>{ switchScreen('cover'); refreshCover(); });
+    switchScreen('ending');
+    window.scrollTo(0,0);
+  }
+  function showEnding(){
+    const id = computeEnding();
+    const isNew = addFound(id);
+    completed = true;
+    lastEnding = id;
+    pendingChoice = null;
+    save();
+    mountEnding(id, isNew);
+  }
+  function showEndingFromSaved(){
+    const d = readSave();
+    if(!d || !d.lastEnding || !ENDINGS[d.lastEnding]) return;
+    state = {...INIT, ...d.state};
+    flags = d.flags || {};
+    history = Array.isArray(d.history) ? d.history : [];
+    sceneIndex = SCENES.length - 1;
+    breakSeen = true;
+    pendingChoice = null;
+    completed = true;
+    mountEnding(d.lastEnding, false);
+  }
+  function copyShare(){
+    const text = $('#shareText') ? $('#shareText').textContent : '';
+    const done = ()=>toast('已复制。发给朋友，看看他会怎么选。');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+    }else{
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb){
+    try{
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy'); ta.remove(); cb();
+    }catch(e){ toast('复制失败，请长按转述卡手动复制。'); }
+  }
+
+  /* ======================= history modal ======================= */
+  function openHistory(){
+    const found = getFound();
+    $('#histSub').textContent = `六种天亮，你已经见过 ${found.length} 种。每一种都不是“正确答案”，只是你在四个更次里做过的判断。`;
+    $('#histList').innerHTML = ENDING_ORDER.map((id,i)=>{
+      const e = ENDINGS[id];
+      const got = found.includes(id);
+      return `<div class="hist-row ${got?'':'locked'}">
+        <span class="hist-no">0${i+1}</span>
+        <div class="hist-body"><b>${got ? e.title : '未 至'}</b><span>${got ? e.sub : '还在某个没有选过的岔路后面。'}</span></div>
+      </div>`;
+    }).join('');
+    $('#historyModal').classList.remove('hidden');
+    $('#histClose').focus();
+  }
+  function closeHistory(){ $('#historyModal').classList.add('hidden'); }
+
+  /* ======================= navigation & init ======================= */
+  function switchScreen(name){
+    ['cover','game','ending'].forEach(id=>{
+      $('#screen-' + id).classList.toggle('hidden', id !== name);
+    });
+    $('#topbar').classList.toggle('cover-mode', name === 'cover');
+    $('#topbar').classList.toggle('ending-mode', name === 'ending');
+    $('#topProgress').classList.toggle('hidden', name !== 'game');
+    $('body').classList.toggle('game-mode', name === 'game');
+  }
+  function newGame(){
+    state = {...INIT}; flags = {}; history = []; sceneIndex = 0; breakSeen = false; pendingChoice = null; completed = false; lastEnding = null;
+    renderLedgers(); renderPremises(); save();
+  }
+  function continueGame(){
+    const d = readSave();
+    if(!d) return;
+    state = {...INIT, ...d.state};
+    flags = d.flags || {};
+    history = Array.isArray(d.history) ? d.history : [];
+    sceneIndex = Math.max(0, Math.min(SCENES.length - 1, Number(d.sceneIndex) || 0));
+    breakSeen = !!d.breakSeen;
+    pendingChoice = d.pendingChoice || null;
+    completed = !!d.completed;
+    lastEnding = d.lastEnding || null;
+    if(completed && !pendingChoice){ switchScreen('cover'); refreshCover(); return; }
+    switchScreen('game');
+    renderScene();
+  }
+  function refreshCover(){
+    const d = readSave();
+    const btn = $('#continueBtn');
+    const start = $('#startBtn');
+    if(d && !d.completed && d.state){
+      const sc = SCENES[Math.max(0, Math.min(SCENES.length - 1, Number(d.sceneIndex) || 0))];
+      btn.classList.remove('hidden');
+      const step = d.pendingChoice ? '查看此刻' : (sc.no + ' · ' + sc.place);
+      btn.textContent = '继续上次（' + step + '）';
+      btn.onclick = ()=>{ initAudio(); syncSound(); continueGame(); };
+      start.innerHTML = '重新入城 · 开始今夜 <span class="arrow">→</span>';
+    }else{
+      btn.classList.add('hidden');
+      btn.onclick = null;
+      if(d && d.completed && d.lastEnding && ENDINGS[d.lastEnding]){
+        start.innerHTML = '再入城 · 再来一夜 <span class="arrow">→</span>';
+        btn.classList.remove('hidden');
+        btn.textContent = '上次你走到了：' + ENDINGS[d.lastEnding].title + '（看完整城志）';
+        btn.onclick = showEndingFromSaved;
+      }else{
+        start.innerHTML = '入城 · 开始今夜 <span class="arrow">→</span>';
+      }
+    }
+  }
+  let toastTimer = null;
+  function toast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+  }
+  function makeEmbers(){
+    const box = $('#embers');
+    for(let i=0;i<9;i++){
+      const s = document.createElement('span');
+      s.style.left = (8 + Math.random()*84) + '%';
+      s.style.animationDuration = (5.5 + Math.random()*5) + 's';
+      s.style.animationDelay = (-Math.random()*8) + 's';
+      box.appendChild(s);
+    }
+  }
+
+  function bind(){
+    $('#startBtn').addEventListener('click', ()=>{
+      initAudio(); syncSound();
+      newGame();
+      switchScreen('game');
+      renderScene();
+    });
+    $('#soundBtn').addEventListener('click', ()=>{
+      soundOn = !soundOn;
+      if(soundOn) initAudio();
+      syncSound();
+      toast(soundOn ? '雨夜声场：开' : '雨夜声场：关');
+    });
+    $('#historyBtn').addEventListener('click', openHistory);
+    $('#histClose').addEventListener('click', closeHistory);
+    $('#historyModal').addEventListener('click', e=>{ if(e.target === $('#historyModal')) closeHistory(); });
+    $('#breakBtn').addEventListener('click', closeBreak);
+    document.addEventListener('keydown', e=>{
+      if(e.key === 'Escape' && !$('#historyModal').classList.contains('hidden')) closeHistory();
+    });
+  }
+
+  /* init */
+  state = {...INIT};
+  renderLedgers();
+  renderPremises();
+  makeEmbers();
+  bind();
+  refreshCover();
+  syncSound();
+})();
 </script>
 </body>
 </html>
