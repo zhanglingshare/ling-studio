@@ -702,71 +702,90 @@ body{background:#05070b;color:#f4f1ea;overflow-x:hidden}
 }
 </style>
 <link rel="stylesheet" href="../opportunity05.css">
+<link rel="stylesheet" href="../assets/master00/master00.css">
+<style id="m00-05">
+html,body{background:#060b14!important}
+.m00-05-main{max-width:none!important}
+.m00-05,.m00-05 body{background:#060b14}
+.m00-05-main > .hero{display:none!important}
+.m00-05-main > .ribbon{padding:24px 64px 0;margin:0;background:transparent!important;border:0!important}
+.m00-05 .ribbon-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:none!important;padding:0!important;border:0!important;background:none!important}
+.m00-05 .ribbon .stat{position:relative;min-height:150px;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:linear-gradient(145deg,#0b1729 0%,#08111e 60%,#070e18 100%);box-shadow:0 18px 42px rgba(0,0,0,.34);display:flex;flex-direction:column;justify-content:flex-start}
+.m00-05 .ribbon .stat:before{content:attr(data-idx);position:absolute;top:22px;right:22px;left:auto;width:auto;height:auto;background:none;white-space:nowrap;font:500 9.5px var(--m00-mono);letter-spacing:.11em;color:#889db4}
+.m00-05 .ribbon .stat:nth-child(1):before{content:"01 / SIMULATORS"}
+.m00-05 .ribbon .stat:nth-child(2):before{content:"02 / SAMPLES"}
+.m00-05 .ribbon .stat:nth-child(3):before{content:"03 / CYCLE"}
+.m00-05 .ribbon .stat:nth-child(4):before{content:"04 / PROMOTION"}
+.m00-05 .ribbon .stat small{display:flex;align-items:center;gap:8px;color:#a9bdd2;font:600 12px var(--m00-sans);letter-spacing:.06em;margin-top:2px}
+.m00-05 .ribbon .stat small:before{content:"";width:5px;height:5px;border-radius:50%;background:#ff8a3a;box-shadow:0 0 8px rgba(255,125,50,.7)}
+.m00-05 .ribbon .stat:nth-child(2) small:before{background:#74ddff;box-shadow:0 0 8px rgba(116,221,255,.6)}
+.m00-05 .ribbon .stat:nth-child(3) small:before{background:#b9a9ff;box-shadow:0 0 8px rgba(154,134,255,.6)}
+.m00-05 .ribbon .stat b{margin:12px 0 6px;font:600 44px/1.05 var(--m00-mono);letter-spacing:-.05em;color:#ffb15e;display:flex;align-items:baseline;gap:4px}
+.m00-05 .ribbon .stat b em{font:500 13px var(--m00-mono);font-style:normal;color:#9db0c5}
+.m00-05 .ribbon .stat:nth-child(2) b{color:#9ee9ff}
+.m00-05 .ribbon .stat:nth-child(3) b{color:#f7f9fc}
+.m00-05 .ribbon .stat:nth-child(4) b{color:#cdbfff}
+.m00-05 .ribbon .stat > span{font-size:11.5px;line-height:1.6;color:#8ea3b9}
+.m00-05-main > .sec{width:100%;max-width:1600px!important;margin:0 auto!important;padding:54px 64px 48px!important;background:transparent!important}
+.m00-05-main > .sec > .wrap,.m00-05-main > .sec .sec-in{width:min(1472px,calc(100% - 48px));max-width:none!important;margin-left:auto;margin-right:auto}
+.m00-05-main > .sec h2{font-weight:900;letter-spacing:-.02em}
+.m00-05-main > .sec .kicker,.m00-05-main > .sec .eyebrow{color:#ff9a52!important}
+.m00-05-main > .sec .grad{background-image:linear-gradient(94deg,#fff 4%,#ffb15e 45%,#ff8a3a 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent}
+.m00-05 .m00-headbtn{height:40px;padding:0 16px;font-size:12px;border-radius:999px;font-weight:650}
+@media(max-width:1380px){.m00-05 .m00-headbtn{display:none}}
+@media(max-width:1120px){
+  .m00-05-main > .ribbon{padding:20px 24px 0}
+  .m00-05-main > .sec{padding:36px 24px 32px!important}
+  .m00-05 .ribbon-in{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){.m00-05 .ribbon-in{grid-template-columns:1fr}}
+</style>
 </head>
-<body>
+<body class="m00-05">
 <div class="bg" aria-hidden="true"></div>
 
-<header class="top">
-  <div class="top-in">
-    <button class="brand" id="brandBtn" aria-label="回到实验室总览">
-      <span class="mark">凌</span><b>凌哥工作台</b><span class="ver">V42 · 05</span>
-    </button>
-    <nav class="xnav" aria-label="工作台导航">
-      <a href="../index.html"><i>00</i>门户</a>
-      <a href="../01.html"><i>01</i>画像</a>
-      <a href="../02-editorial.html"><i>02</i>价值势能</a>
-      <a href="../index.html#explore"><i>03</i>探索</a>
-      <a href="../04-observe.html"><i>04</i>精准表达与传播</a>
-      <a class="active" href="./05.html" aria-current="page"><i>05</i>产业决策推演</a>
-      <a href="./06.html"><i>06</i>让儿子爱上数学</a>
-    </nav>
-    <nav class="topnav" aria-label="页内导航">
-      <button data-scroll="matrix">实验矩阵</button>
-      <button data-scroll="report">最新报告</button>
-      <button data-scroll="ledger">贡献账本</button>
-    </nav>
-    <div class="topright">
-      <span class="cycle"><i></i>72h 轮值 · 12.15 — 12.17</span>
-      <button class="btn-ghost btn-top" id="btnMovie" type="button" title="导出 05 产业决策推演短片">▷ 导出视频</button>
-      <button class="btn-gold btn-top" data-play><span>新玩法</span></button>
-    </div>
+<header class="m00-top">
+  <a class="m00-brand" href="../index.html"><span class="m00-logo"><i></i><i></i></span>凌哥工作台</a>
+  <nav class="m00-nav" aria-label="工作台主导航">
+    <a href="../index.html">首页</a>
+    <a href="../01.html">个人画像</a>
+    <a href="../02-editorial.html">价值势能</a>
+    <a href="../index.html#explore">探索空间</a>
+    <a href="../04-observe.html">精准表达与传播</a>
+    <a class="active" aria-current="page" href="./05.html">产业决策</a>
+    <a href="./06.html">数学馆</a>
+    <a href="../design07/index.html">设计局</a>
+    <a href="../dispatch.html">调度中心</a>
+  </nav>
+  <div class="m00-topright">
+    <span class="m00-pill"><i></i>72H 轮值 · 12.15 — 12.17</span>
+    <button class="m00-btn m00-gh m00-headbtn" id="btnMovie" type="button" title="导出 05 产业决策推演短片">导出视频 ↗</button>
+    <span class="m00-pagenum">05</span>
   </div>
 </header>
 
-<main id="homeView">
+<main id="homeView" class="m00-05-main">
 
   <!-- ===== HERO ===== -->
-  <section class="hero cine-lab">
-    <div class="lab-atmos" aria-hidden="true"><i class="beam"></i><i class="halo"></i></div>
-    <div class="hero-copy">
-      <div class="kicker">05 · 产业决策推演</div>
-      <h1>产业决策<br><span class="grad">推演</span></h1>
-      <p class="lede">给一个模块、一个算法、一个变量，开一间小实验室。<br><b>只留下可复现的发现。</b></p>
-      <div class="cta">
-        <button class="btn-gold btn-play" data-play>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-          <span>新玩法</span><em>输入口令，立即运行</em>
-        </button>
-        <button class="btn-ghost" data-scroll="matrix">浏览实验矩阵 <span>↓</span></button>
+  <section class="m00-hero m00-05-hero" aria-label="05 产业决策推演">
+    <div class="m00-hero-visual" id="heroVisual" aria-hidden="true"><img src="../assets/master00/city-sim.webp" alt=""></div>
+    <div class="m00-hero-copy">
+      <div class="m00-kicker"><span class="kbar"></span>05 INDUSTRY LAB<span class="cn">产业决策推演</span><span class="slash">/</span><span class="en">72H 轮值 · 12.15 – 12.17</span></div>
+      <h1>产业决策<span class="accent">推演</span><span class="m00-enddot">。</span></h1>
+      <p class="m00-sub"><span class="l1">给一个模块、一个算法、一个变量，开一间小实验室。</span><span class="l2">只留下可复现的发现。</span></p>
+      <div class="m00-ctarow">
+        <button class="m00-btn m00-pri" type="button" data-play>新玩法 · 输入口令</button>
+        <button class="m00-btn m00-gh" type="button" data-scroll="matrix">浏览实验矩阵 <span aria-hidden="true">↓</span></button>
       </div>
-      <p class="hero-note">口令解锁 · 只写本地 <code>lab-runs/</code> · 未批准不改 GitHub 模拟器</p>
+      <div class="m00-metalline"><span class="mlabel">MATRIX</span><span><b>9</b> EXPERIMENTS</span><span class="sep"></span><span><b>39,000</b> 抽样</span><span class="sep"></span><span><b>0</b> 未批准晋级</span><span class="sep"></span><span>口令解锁 · 只写本地 lab-runs/</span></div>
     </div>
-    <div class="hero-visual lab-stage" id="heroVisual" aria-label="最新实验记录：越线概率更高，不等于更安全">
-      <div class="lab-stage-inner">
-        <div class="lab-cap"><span>最新实验记录 · No. 0417</span><span class="lab-live">● 72H 轮值中</span></div>
-        <div class="lab-q">越线概率更高，<br><em>不等于更安全。</em></div>
-        <svg class="lab-curve" viewBox="0 0 560 116" preserveAspectRatio="none" aria-hidden="true">
-          <path class="lg" d="M0 102H560M0 66H560M0 30H560"/>
-          <path class="lc a" d="M0 98 C86 96 152 88 224 68 S390 24 560 10"/>
-          <path class="lc b" d="M0 102 C102 102 170 99 252 88 S416 60 560 44"/>
-        </svg>
-        <div class="lab-num"><b data-hero-to="39000" id="labHeroNum">39,000</b><span>累计抽样 · 次</span></div>
-        <div class="lab-meta"><span>9 在架实验</span><span>72h 轮值</span><span>0 未批准晋级</span></div>
-      </div>
-    </div>
+    <div class="m00-floating-tag"><i></i>LATEST RECORD · NO.0417</div>
+    <div class="m00-hero-badge">72H 轮值中 · 12.15 — 12.17</div>
+    <button class="m00-hero-play" type="button" data-play aria-label="打开新玩法">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.6v12.8L16 10z"/></svg>
+    </button>
   </section>
 
-  <!-- ===== RIBBON ===== -->
   <section class="ribbon">
     <div class="ribbon-in">
       <div class="stat"><small>在架实验</small><b><span class="count" data-to="9" data-dec="0">0</span></b><span>3 张旗舰台 · 6 张灵感台</span></div>

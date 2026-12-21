@@ -398,79 +398,85 @@ h1{font-size:clamp(54px,7vw,98px);line-height:.98;letter-spacing:-.055em;font-we
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="../assets/master00/master00.css">
+<style id="m00-06">
+html,body{background:#060b14!important}
+.m00-06-main{display:block}
+.m00-06 .m00-hero{height:600px}
+.m00-06 .m00-hero-copy{top:106px}
+.m00-06 .m00-hero-visual:before{background:linear-gradient(90deg,#060b14 0%,#060b14 27%,rgba(6,11,20,.92) 36%,rgba(6,11,20,.52) 46%,rgba(6,11,20,.12) 56%,transparent 66%),linear-gradient(180deg,#050a13 0%,#050a13 6%,rgba(5,10,19,.6) 12%,rgba(5,10,19,.15) 19%,transparent 27%,rgba(5,10,19,.34) 72%,#060b14 100%)}
+.m00-06-main > .sec{padding:64px 0 52px!important;border-top:1px solid rgba(255,255,255,.07)!important;background:transparent!important}
+.m00-06-main > .sec:first-of-type{border-top:0!important}
+.m00-06 .wrap{width:min(1472px,calc(100% - 48px))!important}
+.m00-06 .sec-head .kicker{color:#ff9a52!important}
+.m00-06 .sec-head h2{font-weight:900;letter-spacing:-.02em}
+.m00-06 .sec-head h2 .grad{background-image:linear-gradient(94deg,#fff 4%,#ffb15e 42%,#ff8a3a 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent;-webkit-text-fill-color:transparent}
+.m00-06 .sec-head p{color:#93a5ba}
+.m00-06 .sec-meta{color:#7e92a8;border-color:rgba(255,255,255,.12)!important}
+.m00-06 .sec-meta b{color:#ff9a52}
+.m00-06 .showcase-grid{gap:16px}
+.m00-06 .showcase-grid .shot,.m00-06 .showcase-grid article,.m00-06 .showcase-grid > *{border-radius:8px}
+.m00-06 .m00-06-ticker{position:absolute;left:0;right:0;bottom:0;z-index:14;height:36px;padding:0 64px;background:linear-gradient(180deg,rgba(5,10,18,.1),rgba(5,10,18,.86) 55%,#060b14);border-top:1px solid rgba(255,255,255,.09)}
+.m00-06 .m00-06-ticker .ticker-label{color:#ff9a52;font-family:var(--m00-mono)}
+.m00-06 .m00-06-ticker .ticker-window{color:#a8bacd}
+.m00-06 .m00-hero-badge b{color:#f0f6fc}
+.m00-06 .foot{background:transparent!important;border-top:1px solid rgba(255,255,255,.07);color:#73879d}
+@media(max-width:1120px){
+  .m00-06-main > .sec{padding:40px 0 36px!important}
+  .m00-06 .m00-hero.m00-hero{height:auto!important;padding-bottom:0!important;overflow:visible!important}
+  .m00-06 .m00-hero .m00-hero-copy{padding-bottom:18px}
+  .m00-06 .m00-hero .m00-06-ticker{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin-top:0!important;padding:0 24px!important}
+  .m00-06 .m00-hero .m00-hero-visual{margin-bottom:12px}
+}
+@media(max-width:640px){
+  .m00-06 .m00-hero.m00-hero .m00-hero-copy{padding-top:8px!important}
+  .m00-06 .m00-hero.m00-hero .m00-06-ticker{margin-top:6px!important}
+}
+</style>
 </head>
-<body>
+<body class="m00-06">
 <div id="scrollBar" aria-hidden="true"></div>
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="../index.html" aria-label="返回凌哥工作台">
-      <span class="brand-mark"><b>凌</b></span>
-      <span class="brand-txt"><b>凌哥工作台 · 06</b><small>让儿子爱上数学</small></span>
-    </a>
-    <nav class="xnav" aria-label="工作台导航">
-      <a href="../index.html"><i>00</i>门户</a>
-      <a href="../01.html"><i>01</i>画像</a>
-      <a href="../02-editorial.html"><i>02</i>价值势能</a>
-      <a href="../index.html#explore"><i>03</i>探索</a>
-      <a href="../04-observe.html"><i>04</i>精准表达与传播</a>
-      <a href="./05.html"><i>05</i>产业决策推演</a>
-      <a class="active" href="./06.html" aria-current="page"><i>06</i>让儿子爱上数学</a>
-      <a href="../07.html"><i>07</i>设计局</a>
-    </nav>
-    <nav class="pnav" aria-label="页内导航">
-      <a href="#showcase">上线展厅</a>
-      <a href="#radar">项目雷达</a>
-      <a href="#evidence">研究证据</a>
-      <a href="#growth">成长飞轮</a>
-    </nav>
-    <div class="top-actions">
-      <span class="sync-pill" id="syncPill"><i></i><span id="syncPillText">实时同步中</span></span>
-      <button class="tb" id="movieBtn" type="button" title="导出 06 让儿子爱上数学 1080p60 影片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>导出视频</button>
-      <button class="tb gold" id="liveBtn" type="button" title="输入访问密码，打开实时更新控制台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>实时更新</button>
-    </div>
+<header class="m00-top">
+  <a class="m00-brand" href="../index.html"><span class="m00-logo"><i></i><i></i></span>凌哥工作台</a>
+  <nav class="m00-nav" aria-label="工作台主导航">
+    <a href="../index.html">首页</a>
+    <a href="../01.html">个人画像</a>
+    <a href="../02-editorial.html">价值势能</a>
+    <a href="../index.html#explore">探索空间</a>
+    <a href="../04-observe.html">精准表达与传播</a>
+    <a href="./05.html">产业决策</a>
+    <a class="active" aria-current="page" href="./06.html">数学馆</a>
+    <a href="../design07/index.html">设计局</a>
+    <a href="../dispatch.html">调度中心</a>
+  </nav>
+  <div class="m00-topright">
+    <span class="m00-pill" id="syncPill"><i></i><span id="syncPillText">实时同步中</span></span>
+    <button class="m00-pagenum btn-reset" id="liveBtn" type="button" title="实时更新 · 输入访问口令" aria-label="打开实时更新控制台">06</button>
   </div>
 </header>
 
-<main>
-  <section class="hero" id="top">
-    <canvas id="field" aria-hidden="true"></canvas>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow"><i></i><span>06 / MATH PROJECT CONTROL ROOM</span></div>
-        <h1>让儿子<br><span class="grad">爱上数学</span></h1>
-        <p class="lead">给爸爸看的项目作战室：最新上线实拍、研究证据、父子玩法与成长信号，都在这里持续更新。<br><b>孩子只进入三岛门户，不进入 06。</b></p>
-        <div class="hero-cta">
-          <a class="btn primary" href="https://zhanglingshare.github.io/grade7-math-visualized/" target="_blank" rel="noopener">打开峰玮的数学世界 <span>↗</span></a>
-          <a class="btn" href="#showcase">看最新上线实拍</a>
-          <button class="btn gold" id="heroMovieBtn" type="button">▷ 导出影片</button>
-        </div>
-        <div class="hero-meta">
-          <span><i></i>线上基线 <b class="mono" id="baseCommit">10109015</b></span>
-          <span><i></i><b id="baseTime">2026-12-19 15:12</b> 已部署</span>
-          <span><i></i>静态快照 <b id="snapTime">读取中…</b></span>
-        </div>
-        <div class="metrics" aria-label="数学项目核心数据">
-          <div class="metric"><div class="num" data-count="26">26</div><div class="lbl">单人行动 06–31</div><div class="sub">苍穹行动 + 空间工程 + 补完计划</div></div>
-          <div class="metric"><div class="num g" data-count="14">14</div><div class="lbl">第五章训练</div><div class="sub">当前主线 · 一元一次方程</div></div>
-          <div class="metric"><div class="num g" data-count="3" data-suffix="波">3波</div><div class="lbl">好友双人联机</div><div class="sub">角色分工 · 服务器结算</div></div>
-          <div class="metric"><div class="num txt" data-count="688" data-suffix=" 题">688 题</div><div class="lbl">180 个数学主题</div><div class="sub">实时 AI 林老师 · 语音 · 复测</div></div>
-        </div>
+<main class="m00-06-main">
+  <section class="m00-hero" id="top" aria-label="06 让儿子爱上数学">
+    <div class="m00-hero-visual" aria-hidden="true"><img src="./06-assets/engine-home.jpg" alt=""></div>
+    <div class="m00-hero-copy">
+      <div class="m00-kicker"><span class="kbar"></span>06 MATH PROJECT<span class="cn">项目作战室</span><span class="slash">/</span><span class="en">2026.12.19 已同步</span></div>
+      <h1 class="sm">让儿子<span class="accent">爱上数学</span><span class="m00-enddot">。</span></h1>
+      <p class="m00-sub"><span class="l1">给爸爸看的项目作战室：真实上线实拍、研究证据、玩法与成长信号。</span><span class="l2">孩子只进入三岛学习门户，不进入 06。</span></p>
+      <div class="m00-ctarow">
+        <a class="m00-btn m00-pri" href="https://zhanglingshare.github.io/grade7-math-visualized/" rel="noopener" target="_blank">打开数学世界 <span aria-hidden="true">↗</span></a>
+        <button class="m00-btn m00-gh" id="heroMovieBtn" type="button">导出影片 <span aria-hidden="true">↗</span></button>
       </div>
-      <div class="hero-visual">
-        <div class="hero-orbit" aria-hidden="true"></div>
-        <div class="shot-shell">
-          <div class="shot-top"><span>LIVE FEED · 三岛学习门户</span><b>● 真实上线实拍</b></div>
-          <div class="shot-frame">
-            <img id="heroShot" src="./06-assets/portal.jpg" alt="峰玮的数学世界最新三岛门户实拍" loading="eager">
-          </div>
-          <div class="float-tag t1"><i></i>第五章 14 行动</div>
-          <div class="float-tag t2"><i></i>行动 26–31 已上线</div>
-          <button class="shot-open" type="button" data-lightbox="0">查看实拍 ↗</button>
-        </div>
+      <div class="m00-metalline">
+        <span class="mlabel">PROJECT</span><span><b>26</b> 单人行动</span><span class="sep"></span><span><b>14</b> 第五章训练</span><span class="sep"></span><span><b>688</b> 题 / <b>180</b> 主题</span><span class="sep"></span><span>基线 <b id="baseCommit">10109015</b> · <b id="baseTime">2026-12-19 15:12</b></span>
       </div>
     </div>
-    <div class="ticker" aria-label="项目动态">
+    <div class="m00-floating-tag"><i></i>LIVE FEED · 第五章 14 行动</div>
+    <div class="m00-hero-badge">静态快照 · <span id="snapTime">读取中…</span></div>
+    <button class="m00-hero-play" type="button" data-lightbox="0" aria-label="查看最新实拍">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.6v12.8L16 10z"/></svg>
+    </button>
+    <img id="heroShot" src="./06-assets/portal.jpg" alt="峰玮的数学世界最新三岛门户实拍" hidden>
+    <div aria-label="项目动态" class="ticker m00-06-ticker">
       <div class="ticker-label">LIVE FEED</div>
       <div class="ticker-window"><div class="ticker-track" id="tickerTrack"></div></div>
     </div>

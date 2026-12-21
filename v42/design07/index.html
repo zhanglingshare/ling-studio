@@ -199,25 +199,108 @@ main.wrap{position:relative}
  body.nav-open #wbNav a{font-size:13px;padding:9px 10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/master00/master00.css">
+<style id="m00-07">
+html,body{background:#060b14!important}
+.m00-07{--art:#ff9a52;--motion:#74ddff;--bg:#060b14}
+.m00-07-main{width:100%!important;max-width:none!important;margin:0!important;padding:0 0 48px!important}
+.m00-07-hero .m00-hero-copy{top:106px}
+.m00-07 .m00-duo-visual{display:block}
+.m00-duo{position:absolute;inset:0;display:flex}
+.m00-duo .half{position:relative;width:52%;height:100%;overflow:hidden}
+.m00-duo .half:first-child{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.m00-duo .half:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);margin-left:-4%}
+.m00-duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.m00-duo .h1 img{object-position:50% 20%;transform:scale(1.16);transform-origin:55% 25%;filter:saturate(1.02) contrast(1.03)}
+.m00-duo .h2 img{object-position:56% 18%;transform:scale(1.14);transform-origin:55% 25%;filter:saturate(1.02) contrast(1.03)}
+.m00-duo-visual:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,#060b14 0%,rgba(6,11,20,.94) 9%,rgba(6,11,20,.62) 26%,rgba(6,11,20,.18) 44%,transparent 58%),linear-gradient(180deg,rgba(5,10,19,.2) 0%,transparent 30%,rgba(5,10,19,.42) 68%,#060b14 99%)}
+.m00-duo-visual:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(100,115,255,.08) 62%,rgba(255,126,48,.11) 100%);mix-blend-mode:soft-light}
+.m00-duo-label{position:absolute;z-index:9;left:48%;top:44px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(5,10,18,.68);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);font:600 9.5px var(--m00-mono);letter-spacing:.1em;color:#edf4fb;white-space:nowrap}
+.m00-duo-label i{width:4px;height:4px;border-radius:50%;background:var(--m00-orange);align-self:center}
+.m00-07 .m00-hero #serviceStatus{position:absolute!important;right:152px!important;top:auto!important;bottom:120px!important;z-index:9;display:inline-flex;align-items:center;gap:8px;max-width:520px;padding:7px 13px;border-radius:999px;background:rgba(5,10,18,.62);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);font:500 10.5px var(--m00-mono);letter-spacing:.04em;color:#dbe6f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m00-07 .m00-hero #serviceStatus .dot{width:6px;height:6px;border-radius:50%;background:#ff9a52;box-shadow:0 0 8px rgba(255,125,50,.75);flex:none}
+.m00-07 .m00-hero #serviceStatus.online .dot{background:#7fe0b0;box-shadow:0 0 8px rgba(127,224,176,.7)}
+.m00-07 .m00-hero #serviceStatus span:last-child{overflow:hidden;text-overflow:ellipsis}
+/* compact director selector under hero */
+.m00-07 .directors{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:24px 64px 0;margin:0 0 20px;max-width:none}
+.m00-07 .director{height:110px;position:relative;overflow:hidden;display:block;text-align:left;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:14px 22px;background:linear-gradient(145deg,#0b1729 0%,#08111e 65%,#070e18 100%);box-shadow:0 14px 34px rgba(0,0,0,.28);cursor:pointer;transition:border-color .25s,opacity .25s}
+.m00-07 .director[aria-pressed="true"]{border-color:rgba(255,138,58,.82);box-shadow:0 0 0 1px rgba(255,138,58,.24),0 14px 34px rgba(0,0,0,.3)}
+.m00-07 .director[aria-pressed="false"]{opacity:.72}
+.m00-07 .director .portrait-wrap{position:absolute;right:0;top:0;width:168px;height:100%;display:block;overflow:hidden;pointer-events:none;opacity:.68;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+.m00-07 .director .portrait-wrap img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.m00-07 .director#motionRole .portrait-wrap img{object-position:56% 18%}
+.m00-07 .director .num{position:absolute;left:auto!important;right:22px;top:16px;z-index:2;font:500 9px var(--m00-mono);letter-spacing:.1em;color:#8ea3b9}
+.m00-07 .director .copy{position:relative;z-index:2;display:block;max-width:calc(100% - 170px)}
+.m00-07 .director .eng{display:inline-flex;align-items:center;gap:7px;margin-top:0;font:600 9.5px var(--m00-mono);letter-spacing:.1em;color:#ff9a52}
+.m00-07 .director .eng i{width:5px;height:5px;border-radius:50%;background:#ff9a52}
+.m00-07 .director h2{margin:4px 0 3px;font-size:19px;line-height:1.25;font-weight:800;color:#f5f9fd;letter-spacing:.01em}
+.m00-07 .director p{margin:0;font-size:11.5px;color:#8ea3b9}
+.m00-07 .director .state{display:block;margin-top:5px;font-size:10.5px;color:#b7c8da}
+/* studio & method strip */
+.m00-07 #studio{padding:0 64px;margin-top:6px;scroll-margin-top:24px}
+.m00-07 .theatre-top{padding:0 2px}
+.m00-07 .theatre-top .section-name{color:#f4f8fd;font-weight:700}
+.m00-07 .theatre-top .section-name:before{content:"// ";color:#ff8a3a;font-family:var(--m00-mono);letter-spacing:-.08em;margin-right:4px}
+.m00-07 .filmstrip{gap:10px;border-bottom:0;padding:2px 0 10px}
+.m00-07 .film{border:1px solid rgba(255,255,255,.12);border-radius:6px;background:linear-gradient(145deg,#0b1729,#08111e);flex:1 0 130px}
+.m00-07 .film[aria-pressed=true]{border-color:rgba(255,138,58,.78);background:linear-gradient(145deg,#101d31,#0a1321)}
+.m00-07 .film strong{color:#eef4fb}
+@media(max-width:1120px){
+  .m00-07 .directors{padding:18px 24px 0;grid-template-columns:1fr}
+  .m00-07 #studio{padding:0 24px}
+  .m00-07 .m00-hero-visual.m00-duo-visual{display:block}
+  .m00-duo-label{display:none}
+  .m00-07 .m00-hero #serviceStatus{position:relative!important;right:auto!important;top:auto!important;bottom:auto!important;margin:0 24px 14px}
+}
+</style>
+<style id="m00-07-mobile">
+@media(max-width:640px){.m00-07 .m00-hero #serviceStatus{display:none!important}.m00-07 .m00-hero .m00-hero-copy{padding-bottom:6px}}
+</style>
 </head>
-<body>
-<header class="top" id="wbHeader">
-  <a class="brand" href="../index.html#portal"><span class="mark"><b>凌</b></span><span class="bname">凌哥工作台<small>CREATIVE DIVISION</small></span></a>
-  <nav id="wbNav" aria-label="工作台主导航"><a href="../index.html#portal">首页</a><a href="../index.html#home">个人画像</a><a href="../index.html#report">价值势能</a><a href="../index.html#explore">探索空间</a><a href="../index.html#observe">精准表达与传播</a><a href="../index.html#decompose">产业决策推演</a><a href="../index.html#fusion">让儿子爱上数学</a><a href="./index.html" class="active" aria-current="page">创意设计局</a><a href="../index.html#audience">战略决策风洞</a><a href="../index.html#cases">案例库</a><a href="../index.html#settings">系统设置</a><a href="../future/index.html">关于未来的思考</a></nav>
-  <button type="button" id="wbNavBtn" class="wb-menu-btn" aria-controls="wbNav" aria-expanded="false" aria-label="打开导航"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>菜单</span></button>
-</header>
-<main class="wrap">
-  <span class="status float" id="serviceStatus"><i class="dot"></i><span>正在连接方舟实时服务…</span></span>
-  <div class="head">
-    <div>
-      <div class="eyebrow">ART &amp; MOTION</div>
-      <h1>创意设计局</h1>
-    </div>
-    <div class="head-right">
-      <p>先体验效果，再调用方法。两个独立总监，为每次创作提供可插拔的美术与交互能力。</p>
-      <div class="rule"><span>中央画布是主角</span><span>提示词即插即用</span><span>单次任务 · 用完卸载</span></div>
-    </div>
+<body class="m00-07">
+<header class="m00-top">
+  <a class="m00-brand" href="../index.html"><span class="m00-logo"><i></i><i></i></span>凌哥工作台</a>
+  <nav class="m00-nav" aria-label="工作台主导航">
+    <a href="../index.html">首页</a>
+    <a href="../01.html">个人画像</a>
+    <a href="../02-editorial.html">价值势能</a>
+    <a href="../index.html#explore">探索空间</a>
+    <a href="../04-observe.html">精准表达与传播</a>
+    <a href="../research/05.html">产业决策</a>
+    <a href="../research/06.html">数学馆</a>
+    <a class="active" aria-current="page" href="./index.html">设计局</a>
+    <a href="../dispatch.html">调度中心</a>
+  </nav>
+  <div class="m00-topright">
+    <span class="m00-pill"><i></i>方法库 · 可插拔</span>
+    <span class="m00-pagenum">07</span>
   </div>
+</header>
+<main class="wrap m00-07-main">
+  <section class="m00-hero m00-07-hero" aria-label="07 创意设计局">
+    <div class="m00-hero-visual m00-duo-visual" aria-hidden="true">
+      <div class="m00-duo">
+        <div class="half h1"><img src="assets/director-art.webp" alt=""></div>
+        <div class="half h2"><img src="assets/director-motion.webp" alt=""></div>
+      </div>
+    </div>
+    <div class="m00-hero-copy">
+      <div class="m00-kicker"><span class="kbar"></span>07 CREATIVE DIVISION<span class="cn">创意设计局</span><span class="slash">/</span><span class="en">ART × MOTION</span></div>
+      <h1>创意<span class="accent">设计局</span><span class="m00-enddot">。</span></h1>
+      <p class="m00-sub"><span class="l1">两位总监：数字产品美术总监 + 动态交互创意总监。</span><span class="l2">先体验效果，再调用方法；单次任务，用完卸载。</span></p>
+      <div class="m00-ctarow">
+        <a class="m00-btn m00-pri" href="#studio">召唤总监 <span aria-hidden="true">↓</span></a>
+        <a class="m00-btn m00-gh" href="#studio">翻方法库 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="m00-metalline"><span class="mlabel">STUDIO</span><span><b>2</b> DIRECTORS</span><span class="sep"></span><span><b>5</b> METHODS</span><span class="sep"></span><span>单次任务 · 用完卸载</span></div>
+    </div>
+    <div class="m00-duo-label"><i></i>ART DIRECTOR · MOTION DIRECTOR</div>
+    <div class="m00-floating-tag"><i></i>METHOD LIBRARY · 可插拔</div>
+    <span class="status offline" id="serviceStatus"><i class="dot"></i><span>正在连接方舟实时服务…</span></span>
+    <a class="m00-hero-play" href="#studio" aria-label="进入总监工作台">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.6v12.8L16 10z"/></svg>
+    </a>
+  </section>
 
   <div class="directors" aria-label="选择总监">
     <button class="director" id="artRole" aria-pressed="true">

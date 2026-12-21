@@ -475,8 +475,147 @@
     *{scroll-behavior:auto!important}
   }
 </style>
+<link rel="stylesheet" href="./assets/master00/master00.css">
+<style id="m00-dispatch">
+/* ===== 调度中心 · 00 母版落地首屏（不触碰原传导舞台） ===== */
+.m00-dispatch,.m00-dispatch body{background:#060b14!important}
+.m00-dispatch body{overflow-x:hidden!important}
+.m00-dispatch-land,.m00-dispatch-stagehead{font-family:var(--m00-sans);color:var(--m00-ink)}
+.m00-dispatch-land{position:relative;z-index:3;background:#060b14}
+.m00-dispatch .m00-top{position:relative;z-index:60}
+.m00-dsp-hero{height:600px}
+.m00-dsp-hero .m00-hero-copy{top:86px;width:760px}
+.m00-dsp-hero h1.two{font-size:72px;line-height:1.15;letter-spacing:-2.4px;margin-left:-3px}
+.m00-dsp-hero h1 .accent{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#ff9a4c!important;filter:none}
+.m00-dsp-hero .m00-hero-visual > img{object-position:center 48%}
+.m00-dsp-hero .m00-floating-tag{top:44px;right:64px}
+.m00-dsp-hero .m00-hero-play{bottom:98px;right:86px}
+.m00-dsp-hero .m00-hero-badge{bottom:114px;right:164px}
+.m00-dsp-hero .m00-metalline{margin-top:24px}
+/* 三张传导数据卡 */
+.m00-dsp-cards{padding:26px 64px 0;background:
+  radial-gradient(900px 360px at 14% 0%,rgba(70,96,220,.08),transparent 65%),
+  linear-gradient(180deg,#060b14 0%,#05090f 100%)}
+.m00-dsp-cards .m00-workhead{margin-bottom:14px}
+.m00-dsp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.m00-dsp-card{
+  position:relative;height:236px;padding:19px 24px 18px;border-radius:8px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(145deg,#0c182a 0%,#07111e 56%,#050b13 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;
+}
+.m00-dsp-card:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,138,58,.5),rgba(255,255,255,.05) 32%,transparent 70%);pointer-events:none}
+.m00-dsp-card .row1{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 9.5px var(--m00-mono);letter-spacing:.11em;color:#ff9a52}
+.m00-dsp-card .row1 .st{color:#8093a8;letter-spacing:.12em}
+.m00-dsp-card .row2{display:flex;align-items:center;gap:8px;margin-top:20px;font:500 12px var(--m00-sans);color:#9fb0c5}
+.m00-dsp-card .row2 i{width:5px;height:5px;border-radius:50%;background:#ff9a52;box-shadow:0 0 8px rgba(255,130,60,.8)}
+.m00-dsp-card .big{display:flex;align-items:baseline;gap:10px;margin-top:5px;min-height:54px;white-space:nowrap}
+.m00-dsp-card .big .num{font:800 36px/1.15 var(--m00-sans);letter-spacing:-.02em;color:#f5f9fd}
+.m00-dsp-card.c1 .big .num{font-family:var(--m00-mono);font-size:32px;letter-spacing:-.03em}
+.m00-dsp-card.c2 .big .num{font:800 48px/1.05 var(--m00-mono);color:#74ddff;letter-spacing:-.04em;text-shadow:0 0 22px rgba(116,221,255,.22)}
+.m00-dsp-card.c3 .big .num{font:700 48px/1.05 var(--m00-mono);color:#9a86ff;letter-spacing:.01em;text-shadow:0 0 22px rgba(154,134,255,.22)}
+.m00-dsp-card .big .unit{font:500 13px var(--m00-mono);color:#879bb2;letter-spacing:.02em}
+.m00-dsp-card .desc{margin-top:6px;font-size:15px;line-height:1.6;color:#eef4fb;font-weight:500}
+.m00-dsp-card .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:7px}
+.m00-dsp-card .tags span{padding:4px 9px;border-radius:4px;border:1px solid rgba(255,255,255,.17);font:500 9.5px var(--m00-mono);color:#9fb2c6;letter-spacing:.02em;white-space:nowrap}
+.m00-dsp-card .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.09);margin-top:auto;overflow:hidden}
+.m00-dsp-card .bar i{display:block;height:100%;width:72%;border-radius:2px;background:linear-gradient(90deg,#5db8ff,#8fdcff)}
+.m00-dsp-card .bline{margin-top:9px;font:500 10px var(--m00-mono);color:#8195ab;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 衔接原舞台 */
+.m00-dispatch-stagehead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:34px 64px 16px;background:#05090f;border-top:1px solid rgba(255,255,255,.06);margin-top:26px}
+.m00-dispatch-stagehead h2{margin:0;font-size:24px;font-weight:800;letter-spacing:.02em;color:#f4f8fd;display:flex;align-items:center;gap:10px}
+.m00-dispatch-stagehead h2 .sl{color:#ff8a3a;font:800 24px var(--m00-mono);letter-spacing:-.12em}
+.m00-dispatch-stagehead .hint{font:500 10.5px var(--m00-mono);letter-spacing:.1em;color:#8194aa;white-space:nowrap}
+.m00-dispatch-stagehead .hint b{color:#c8d6e5;font-weight:500}
+@media(max-width:1380px){
+  .m00-dsp-cards{padding-left:40px;padding-right:40px}
+  .m00-dsp-card{padding-left:20px;padding-right:20px}
+  .m00-dsp-card .big .num{font-size:29px}
+  .m00-dsp-card.c2 .big .num,.m00-dsp-card.c3 .big .num{font-size:42px}
+  .m00-dispatch-stagehead{padding-left:40px;padding-right:40px}
+}
+@media(max-width:1100px){
+  .m00-dispatch-land,.m00-dispatch-stagehead{display:none!important}
+}
+</style>
 </head>
-<body>
+<body class="m00-dispatch">
+
+<div class="m00-dispatch-land">
+<header class="m00-top">
+  <a class="m00-brand" href="./index.html"><span class="m00-logo"><i></i><i></i></span>凌哥工作台</a>
+  <nav class="m00-nav" aria-label="工作台主导航">
+    <a href="./index.html">首页</a>
+    <a href="./01.html">个人画像</a>
+    <a href="./02-editorial.html">价值势能</a>
+    <a href="./index.html#explore">探索空间</a>
+    <a href="./04-observe.html">精准表达与传播</a>
+    <a href="./research/05.html">产业决策</a>
+    <a href="./research/06.html">数学馆</a>
+    <a href="./design07/index.html">设计局</a>
+    <a class="active" aria-current="page" href="./dispatch.html">调度中心</a>
+  </nav>
+  <div class="m00-topright">
+    <span class="m00-pill"><i></i>闸门在线 · 0 Tokens</span>
+    <span class="m00-pagenum" title="调度中心">总</span>
+  </div>
+</header>
+
+<section class="m00-hero m00-dsp-hero">
+  <div class="m00-hero-visual" aria-hidden="true"><img src="./assets/dispatch-gate.webp" alt=""></div>
+  <div class="m00-hero-copy">
+    <div class="m00-kicker"><span class="kbar"></span>SCHEDULING CONTROL<span class="slash">/</span><span class="cn">总闸 · 传导网络</span><span class="slash">/</span><span class="en">12.22</span></div>
+    <h1 class="two">AI 各自开工，<br><span class="accent">一闸统一收口</span><span class="m00-enddot">。</span></h1>
+    <p class="m00-sub"><span class="l1">四路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。</span><span class="l2">三道规矩红线正在生效；全部套餐内，本地导出 <b>0 Tokens</b>。</span></p>
+    <div class="m00-ctarow">
+      <a class="m00-btn m00-pri" href="#m00DispatchStage" data-m00-stage>打开传导网络 <span aria-hidden="true">↓</span></a>
+      <button class="m00-btn m00-gh" type="button" data-action="export">导出视频 <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="m00-metalline">
+      <span class="mlabel">GATE</span>
+      <span class="m00-minishots" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
+      <b>4 条工作流</b><span class="sep"></span><b id="m00DspRuleCount">3 道红线</b><span class="sep"></span><b>2 / 2 节点在线</b><span class="sep"></span><b>¥0</b>
+    </div>
+  </div>
+  <div class="m00-floating-tag"><i></i>GATE 01 · <span id="m00DspRuleTag">3 道红线生效</span></div>
+  <div class="m00-hero-badge">动态回放 · 30 秒 · 1080p60</div>
+  <button class="m00-hero-play" type="button" data-action="export" aria-label="导出调度回放视频" title="导出调度回放视频"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+</section>
+
+<section class="m00-dsp-cards" aria-label="当前传导快照">
+  <div class="m00-workhead"><h2><span class="sl">//</span>传导节点</h2><span class="date" id="m00DspUpdated">GATE TELEMETRY · LIVE SNAPSHOT · 3 / 3 红线校验</span></div>
+  <div class="m00-dsp-grid">
+    <article class="m00-dsp-card c1">
+      <div class="row1"><span>01 / 04 创作编辑部</span><span class="st">SEALED</span></div>
+      <div class="row2"><i></i>内容流水线</div>
+      <div class="big"><span class="num" id="m00DspReceiptId">#DSP-1221-06</span></div>
+      <div class="desc" id="m00DspReceiptDesc">回执已封存，待凌哥验收。</div>
+      <div class="tags"><span>手动 · 更新保留</span><span>每日出刊</span><span>已封存</span></div>
+    </article>
+    <article class="m00-dsp-card c2">
+      <div class="row1"><span>02 / 06 数学馆</span><span class="st">STREAMING</span></div>
+      <div class="row2"><i></i>传导中</div>
+      <div class="big"><span class="num">06</span><span class="unit">项目上线检查</span></div>
+      <div class="desc" id="m00DspNodeDesc">新提交触发，待验收。</div>
+      <div class="bar"><i></i></div>
+      <div class="bline" id="m00DspNodeLine">新提交触发 · 项目上线检查 · 待验收</div>
+    </article>
+    <article class="m00-dsp-card c3">
+      <div class="row1"><span>03 / GATE 01</span><span class="st">ONLINE</span></div>
+      <div class="row2"><i></i>凌哥总闸</div>
+      <div class="big"><span class="num" id="m00DspPass">3 / 3</span><span class="unit">红线通过</span></div>
+      <div class="desc" id="m00DspGateDesc">硬拦截 0 次；规矩、鉴权、统一回执。</div>
+      <div class="tags"><span>4 条工作流接入</span><span>2 / 2 节点在线</span><span>全部套餐内 · ¥0</span></div>
+    </article>
+  </div>
+</section>
+</div>
+
+<div class="m00-dispatch-stagehead" id="m00DispatchStage">
+  <h2><span class="sl">//</span>总闸传导网络</h2>
+  <span class="hint">INTERACTIVE CANVAS · 1600 × 1000 · <b>点击节点查看规矩、回执与派活</b></span>
+</div>
 
 <div class="stage-wrap" id="stageWrap">
 <div class="app" id="app">
@@ -2197,6 +2336,42 @@ function init(){
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 window.addEventListener('load',fitStage);
+})();
+</script>
+
+<script>
+/* 00 母版首屏：从原调度台 DOM 同步实时快照，不接触业务状态 */
+(function(){
+  function syncLanding(){
+    try{
+      var ns=(document.getElementById('nsReceipt')||{}).textContent||'';
+      var parts=ns.replace(/^#/,'').split('·').map(function(s){return s.trim();}).filter(Boolean);
+      var rid=document.getElementById('m00DspReceiptId'), rdesc=document.getElementById('m00DspReceiptDesc');
+      if(rid&&parts[0]) rid.textContent='#'+parts[0];
+      if(rdesc&&parts[1]) rdesc.textContent=parts[1].indexOf('待')===0?'回执已封存，'+parts[1]+'。':parts[1]+'。';
+      var n6=((document.getElementById('ns06')||{}).textContent||'').trim();
+      var nd=document.getElementById('m00DspNodeDesc'), nl=document.getElementById('m00DspNodeLine');
+      if(nd&&n6){ var p6=n6.split('·').map(function(x){return x.trim();}).filter(Boolean); nd.textContent=(p6.length>=2?p6[0]+'，'+p6[p6.length-1]:n6)+'。'; }
+      if(nl&&n6) nl.textContent=n6.split('·').map(function(s){return s.trim();}).join(' · ');
+      var pass=((document.getElementById('gateTagPass')||{}).textContent||'').trim();
+      var blocked=((document.getElementById('gateTagBlocked')||{}).textContent||'').trim();
+      var rules=((document.getElementById('gateTagRules')||{}).textContent||'').trim();
+      var el;
+      if(pass&&(el=document.getElementById('m00DspPass'))) el.textContent=pass;
+      if(blocked!==''&&(el=document.getElementById('m00DspGateDesc'))) el.textContent='硬拦截 '+blocked+' 次；规矩、鉴权、统一回执。';
+      if(rules){ if(el=document.getElementById('m00DspRuleTag')) el.textContent=rules; var m=rules.match(/\d+/); if(m&&(el=document.getElementById('m00DspRuleCount'))) el.textContent=m[0]+' 道红线'; }
+      if(pass&&(el=document.getElementById('m00DspUpdated'))) el.textContent='GATE TELEMETRY · LIVE SNAPSHOT · '+pass+' 红线校验';
+    }catch(e){}
+  }
+  function boot(){
+    syncLanding();
+    var app=document.getElementById('app');
+    if(app&&window.MutationObserver){ new MutationObserver(syncLanding).observe(app,{subtree:true,childList:true,characterData:true}); }
+    document.querySelectorAll('[data-m00-stage]').forEach(function(a){
+      a.addEventListener('click',function(e){ e.preventDefault(); var t=document.getElementById('m00DispatchStage'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,60); }); else setTimeout(boot,60);
 })();
 </script>
 </body>
