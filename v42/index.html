@@ -891,7 +891,7 @@ function lib18All(){
  const out=[],P=window.POTATO_CASE||window.POTATO||{},CN=window.POTATO_CN||{};
  const PKW={start:'入门 开场 目标 起名 头像',daily:'日常 高频 口播 人话 写作 文案',proof:'实证 验收 测试 证据 验证',rules:'规则 瘦身 精简 token 上下文'};
  const MKW=['动效 动画 交互 设计 UI 前端 响应 过渡','美术 设计 UI 视觉 审查 截图 审美','需求 追问 提问 目标 假设 方案 规划','实验 研究 A/B 测试 基线 评估 指标 变量','测试 TDD 回归 红绿 开发 工程','测试 浏览器 验收 交互 移动端 真实环境','验收 验证 测试 交付 工程 多AI 协作','前端 UI 设计 网页 界面 视觉 原型 可访问性','创新 反例 边界 方案 实验 突破 决策'];
- (P.items||[]).forEach(it=>{const zh=CN[it.no]||it.zh||'';out.push({id:'pt-'+it.no,kind:'prompt',source:'土豆姐 · Grok Bot',author:'Lauren Tan（@poteto）',title:it.t,summary:it.when,zh,en:it.en||'',kw:'提示词 prompt 土豆姐 grok bot lauren tan 复制 对话 写作 文案 '+(PKW[it.cat]||''),tags:[(P.catName&&P.catName[it.cat])||it.cat,'提示词','一键复制']})});
+ (P.items||[]).forEach(it=>{const zh=CN[it.no]||it.zh||'';out.push({id:'pt-'+it.no,kind:'prompt',source:'土豆姐 · Grok Bot',author:'Lauren Tan（@poteto）',title:it.t,summary:it.when,zh,en:it.en||'',kw:'提示词 prompt 土豆姐 grok bot lauren tan 复制 对话 '+(PKW[it.cat]||''),tags:[(P.catName&&P.catName[it.cat])||it.cat,'提示词','一键复制']})});
  LIB_METHODS.forEach((x,i)=>out.push({id:'ai-'+i,kind:'prompt',source:'AI高手方法库',author:x[0],title:x[2],summary:x[5],zh:x[6],en:x[7],apply:x[8],check:x[9],sourceLink:x[3],sourceType:x[4],kw:'提示词 prompt 方法 大神 '+(MKW[i]||'')+' '+x[1]+' '+x[2],tags:[x[1],'提示词','一键复制'],link:'./cases/ai-methods/index.html',linkLabel:'打开 AI 高手方法库 ↗'}));
  highlights41.forEach((a,i)=>out.push({id:'dan-'+i,kind:'play',source:'Dan Koe · 一人创意团队',author:'Dan Koe',title:a[0],summary:a[1],detail:a[2],kw:'玩法 一人团队 一人创意团队 Dan Koe 内容经营 个人品牌 写作 文案 内容 创作 商业 选题 定位 地图 品牌 生产 发布',tags:[(groups42[group42(i)]&&groups42[group42(i)][0])||'内容经营','玩法']}));
  out.push({id:'yt-3d',kind:'play',source:'3D 园区',author:'凌哥工作台',title:'用两张效果图核对五栋楼，做成可旋转 3D 园区',summary:parkCase.insight,detail:'从鸟瞰图和沿街图核对楼栋数量、相对位置与立面高低差，先让熟悉现场的人核对模型，再渲染 36 秒建造短片；可以进入 3D 自由旋转、切俯视核对五栋楼。',kw:'玩法 3D 园区 建筑 可视化 五栋楼 惠州 宇泰 短片 建模 俯瞰 旋转 建造',tags:['3D','建筑可视化','玩法'],links:[{label:'进入 3D 园区 ↗',href:parkCase.model},{label:'看 36 秒建造短片 ↗',href:parkCase.film},{label:'查看白天全景图 ↗',href:parkCase.dayPoster||parkCase.poster}]});
@@ -901,17 +901,47 @@ function lib18All(){
  lib18Entries=mixed;return lib18Entries;
 }
 function lib18Norm(s){return String(s??'').toLowerCase().replace(/[\u3000\s]+/g,' ').trim()}
+const LIB18_SYN=[
+ {re:/写代码|编程|代码|开发|工程|靠谱|质量/i,t:['代码','开发','工程','测试','验收','审查','回归','前端','网页']},
+ {re:/文案|写作|口播|脚本|文章/,t:['文案','写作','口播']},
+ {re:/视频|短视频|拍视频|做视频|涨粉|流量/,t:['视频','短视频','口播','内容','创作','发布']},
+ {re:/网页|网站|页面|界面|做图|设计|美术|动效|交互|前端/,t:['网页','前端','UI','设计','美术','动效','交互','视觉']},
+ {re:/一人公司|一人团队|个人品牌|个人IP|自媒体|内容经营/i,t:['一人团队','个人品牌','内容经营']},
+ {re:/验收|测试|检查|验证|审查/,t:['验收','测试','验证','审查','回归']},
+ {re:/优化|改进|精简|瘦身|迭代/,t:['优化','瘦身','精简','改进','迭代','追问']},
+ {re:/需求|追问|拷问/,t:['需求','追问','拷问']},
+ {re:/选题|内容规划|做什么内容/,t:['选题','内容地图','定位','品牌']},
+ {re:/提示词|prompt/i,t:['提示词','prompt']}
+];
+let lib18Expanded=false;
+function lib18Fallback(list,q){
+ const hits=LIB18_SYN.filter(g=>g.re.test(q));let targets=[];hits.forEach(g=>targets.push(...g.t));
+ if(hits.length>1)targets=targets.filter(v=>v!=='提示词'&&v.toLowerCase()!=='prompt');
+ if(!targets.length){const clean=q.replace(/怎么|如何|怎样|怎么样|请问|我想|我要|想要|帮我|可以|有没有|什么|一下|到底|让|的|吗|呢|啊/g,' ').replace(/[^\u4e00-\u9fffA-Za-z0-9]+/g,' ').trim();clean.split(' ').filter(x=>x.length>=2).forEach(x=>targets.push(x))}
+ targets=[...new Set(targets.map(x=>lib18Norm(x)))];
+ if(!targets.length)return[];
+ const score=e=>{const t=lib18Norm(e.title),g=lib18Norm((e.tags||[]).join(' ')+' '+e.kw),m=lib18Norm(e.summary);let s=0;if(targets.some(w=>t.includes(w)))s+=10;if(targets.some(w=>g.includes(w)))s+=4;if(targets.some(w=>m.includes(w)))s+=2;return s};
+ return list.map((e,i)=>({e,i,s:score(e)})).filter(x=>x.s>=2).sort((a,b)=>b.s-a.s||a.i-b.i).map(x=>x.e);
+}
 function lib18Filtered(){
- const toks=lib18Norm(lib18State.q).split(' ').filter(Boolean);
+ const raw=lib18Norm(lib18State.q);
+ const spaced=raw.replace(/([a-z0-9+#.-])(?=[\u4e00-\u9fff])/g,'$1 ').replace(/([\u4e00-\u9fff])(?=[a-z0-9+#.-])/g,'$1 ');
+ const toks=spaced.split(' ').filter(Boolean);
+ const base=lib18All().map((e,i)=>({e,i})).filter(x=>{
+  if(lib18State.kind!=='all'&&x.e.kind!==lib18State.kind)return false;
+  if(lib18State.source!=='all'&&x.e.source!==lib18State.source)return false;
+  return true;
+ });
+ lib18Expanded=false;
+ if(!toks.length)return base.map(x=>x.e);
  const match=e=>{
-  if(lib18State.kind!=='all'&&e.kind!==lib18State.kind)return false;
-  if(lib18State.source!=='all'&&e.source!==lib18State.source)return false;
-  if(!toks.length)return true;
   const hay=lib18Norm([e.title,e.summary,e.author,e.source,e.detail,e.apply,e.check,e.note,e.kw,...(e.tags||[]),e.zh,e.en].join(' '));
   return toks.every(t=>{if(/^[a-z0-9+#.-]{1,2}$/.test(t)){const x=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('(^|[^a-z0-9])'+x+'([^a-z0-9]|$)').test(hay)}return hay.includes(t)});
  };
- const score=e=>{if(!toks.length)return 0;const t=lib18Norm(e.title),g=lib18Norm((e.tags||[]).join(' ')+' '+e.kw),m=lib18Norm(e.summary);let s=0;for(const w of toks){if(t.includes(w))s+=8;if(g.includes(w))s+=3;if(m.includes(w))s+=2}return s};
- return lib18All().map((e,i)=>({e,i})).filter(x=>match(x.e)).sort((a,b)=>score(b.e)-score(a.e)||a.i-b.i).map(x=>x.e);
+ const score=e=>{const t=lib18Norm(e.title),g=lib18Norm((e.tags||[]).join(' ')+' '+e.kw),m=lib18Norm(e.summary);let s=0;for(const w of toks){if(t.includes(w))s+=8;if(g.includes(w))s+=3;if(m.includes(w))s+=2}return s};
+ const strict=base.filter(x=>match(x.e));
+ if(strict.length)return strict.sort((a,b)=>score(b.e)-score(a.e)||a.i-b.i).map(x=>x.e);
+ const fb=lib18Fallback(base.map(x=>x.e),raw);if(fb.length)lib18Expanded=true;return fb;
 }
 function lib18Hl(text,q){
  const s=String(text??''), k=String(q||'').trim();
@@ -936,7 +966,7 @@ function paintLib18(){
  const grid=E('lib18Grid');if(!grid)return;
  const list=lib18Filtered(),total=lib18All().length,q=lib18State.q.trim();
  grid.innerHTML=list.length?list.map(e=>lib18Card(e,q)).join(''):`<div class="lib18-empty"><b>没有匹配的玩法或提示词</b><p>换个关键词，或清空筛选看全部 ${total} 条。</p><button type="button" class="lib18-btn primary" data-lib-act="reset">清空搜索与筛选</button></div>`;
- const c=E('lib18Count');if(c)c.textContent=(q||lib18State.kind!=='all'||lib18State.source!=='all')?`找到 ${list.length} 条 · 共 ${total} 条`:`共 ${total} 条`;
+ const c=E('lib18Count');if(c)c.textContent=(q||lib18State.kind!=='all'||lib18State.source!=='all')?`找到 ${list.length} 条${lib18Expanded?'（按相关词扩展）':''} · 共 ${total} 条`:`共 ${total} 条`;
  document.querySelectorAll('#cases [data-lib-kind]').forEach(b=>{const on=b.dataset.libKind===lib18State.kind;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
  const clear=E('lib18Clear');if(clear)clear.hidden=!q;
  const sel=E('lib18Source');if(sel)sel.value=lib18State.source;
@@ -977,7 +1007,7 @@ function render18(){
  const sources=[...new Set(all.map(e=>e.source))];
  el.innerHTML=`<div class="lib18">
   <header class="lib18-head"><div><div class="lib18-kicker">LIBRARY · 18</div><h2>玩法与提示词库</h2><p>搜玩家新玩法、大神提示词。点开看全文，复制就能用。</p></div></header>
-  <div class="lib18-search"><span class="lib18-searchicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg></span><input id="lib18Search" type="search" autocomplete="off" value="${esc(lib18State.q)}" placeholder="搜玩法、提示词、作者，如：动效 / 需求拷问" aria-label="搜索玩法与提示词"><button type="button" id="lib18Clear" class="lib18-clear" data-lib-act="clearq" aria-label="清空搜索" hidden>✕</button></div>
+  <div class="lib18-search"><span class="lib18-searchicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg></span><input id="lib18Search" type="search" autocomplete="off" value="${esc(lib18State.q)}" placeholder="搜玩法、提示词、作者，如：动效 / 验收 / 写代码" aria-label="搜索玩法与提示词"><button type="button" id="lib18Clear" class="lib18-clear" data-lib-act="clearq" aria-label="清空搜索" hidden>✕</button></div>
   <div class="lib18-bar">
    <div class="lib18-kinds" role="group" aria-label="类型筛选">
     <button type="button" data-lib-act="kind" data-v="all" data-lib-kind="all" class="on" aria-pressed="true">全部 <b>${nAll}</b></button>
