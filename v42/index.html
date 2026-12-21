@@ -864,7 +864,7 @@ function potatoPanel(){
   +'<section class="pt-heart"><h3>心法 · 纠错「倒金字塔」</h3><p>AI 反复犯同一个错时，优先往上面几层加硬约束，别动不动就往规则文档里堆字（投入产出比从高到低）：</p><div class="pt-pyramid">'+pyr+'</div><p class="pt-motto">'+esc(D.motto)+'</p><p class="pt-src">'+esc(D.src)+'</p></section>'
   +'</div></article>';
 }
-function render18(){
+function render18Old(){
 const park=caseActive===parkCase.id,potato=caseActive===POTATO_CASE.id;
 const existingRepo=E('tplRepo18');
 E('ytFilm')?.pause();
@@ -881,6 +881,138 @@ E('cases').addEventListener('click',e=>{let b=e.target.closest('[data-case]');if
 E('cases').addEventListener('input',e=>{if(e.target.id.startsWith('c39'))calc39()});E('cases').addEventListener('change',e=>{if(e.target.id==='chapterSelect40'){chapter39=Number(e.target.value);render18();document.querySelector('.c40-title')?.scrollIntoView({block:'start',behavior:'instant'})}});
 E('cases').addEventListener('submit',e=>{if(e.target.id!=='caseAnalysis39')return;e.preventDefault();let c=caseExtra.find(x=>x.id===caseActive);if(!c)return;let f=new FormData(e.target);c.highlight=String(f.get('highlight')||'').trim();c.application=String(f.get('application')||'').trim();c.analysis=Object.fromEntries(analysisFields39.map(([k])=>[k,String(f.get(k)||'').trim()]));c.status=analysisFields39.every(([k])=>c.analysis[k])?'待复核':'待拆解';let ok=true;try{localStorage.setItem(caseKey,JSON.stringify(caseExtra))}catch{ok=false}render18();caseFeedback(ok?'分析已保存；填写完成不代表验证通过。':'本机存储不可用，请导出。')});
 E('caseCancel38').onclick=()=>E('caseAdd38').close();E('caseForm38').onsubmit=e=>{e.preventDefault();let t=E('caseTitle38').value.trim(),r=E('caseRaw38').value.trim();if(!t||!r)return;let c={id:'case-'+uid(),title:t,source:E('caseSource38').value.trim(),raw:r,status:'待拆解'};caseExtra.push(c);let ok=true;try{localStorage.setItem(caseKey,JSON.stringify(caseExtra))}catch{ok=false}caseActive=c.id;E('caseAdd38').close();E('caseForm38').reset();render18();caseFeedback(ok?'已收录原始素材，等待拆解。':'未能持久化，请导出案例。')};
+
+/* 18 玩法与提示词库：搜索、筛选、查看与一键复制 */
+const LIB_METHODS=[["Emil Kowalski", "交互美术", "设计工程与动效", "https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md", "原始 Skill", "拖动、按压、释放与状态过渡应有一致的响应逻辑。", "审查所有点击、拖动、切换、展开和数据变化。为每次运动指定起终状态、持续时间、缓动、打断规则；保持视觉对象连续性。先运行旧版，再验证桌面、手机和减少动态效果模式。无意义循环动画删除。", "Audit every interaction. Define initial and final states, duration, easing and interruption behavior. Preserve object identity across transitions. Verify on desktop, mobile and with reduced motion. Remove decorative loops.", "01/02/05/06：雷达图与时间轴联动、几何约束。", "检查快速反向拖动、连续点击、移动端触摸，不得跳变或改变真实数值。"], ["Paul Bakaus", "交互美术", "Impeccable 美术审查", "https://github.com/pbakaus/impeccable", "原始项目", "使用设计批评和审计，避免通用模板及视觉噪声。", "以美术总监身份检查当前页面截图。明确唯一视觉重心，识别重复卡片、过量渐变、无意义边框、字体混乱。保留旧版优秀素材，提出三种局部改造方向并实际渲染对比。不得仅凭主观赞美覆盖旧版。", "Critique rendered screenshots as an art director. Establish a clear visual hierarchy. Identify generic cards, excessive gradients, ornamental borders and typography problems. Compare three scoped alternatives against the baseline. Do not replace the baseline without evidence.", "01/02/03：以00页为审美基准，局部实验。", "盲评截图、检查信息可读性和任务完成；不把自动评分当真实偏好。"], ["Matt Pocock", "需求与思维", "Grill-me 需求拷问", "https://github.com/mattpocock/skills", "原始技能仓库", "先追问决策依赖与隐含假设，避免错误方向的高效开发。", "先不要编程。逐项挑战我的目标、用户、约束、边界与隐含假设。每次提出一个最影响方案的问题，并给出你推荐的答案及理由。能从仓库确认的问题先自行查证。核心逻辑成立后再写实施方案。", "Do not implement yet. Stress-test goals, users, constraints and assumptions. Ask the most consequential unresolved question at a time, offering your recommended answer and rationale. Inspect the repository before asking about discoverable facts.", "04/05/06/10：选题、玩法与战略假设。", "列出被否决的假设和改变决策的证据；不要把无关追问当进步。"], ["Andrej Karpathy", "科学实验", "Autoresearch 自主实验", "https://github.com/karpathy/autoresearch/blob/master/program.md", "原始实验协议", "固定评价条件与预算，在受控范围内迭代并保留有效实验。", "建立可复现基线，固定评价指标、数据集、实验预算和不可改变的约束。每轮只改变明确变量，实际运行并记录结果。优于基线且通过约束才保留，否则回滚。提交实验台账、最佳方案、失败方案与复现步骤。到达预算即停止。", "Establish a reproducible baseline. Freeze the evaluator, data, budget and constraints. Change a defined variable per experiment, run it, record the outcome, keep improvements and revert regressions. Stop at the agreed budget and report reproducible results.", "数学教学与模拟器：控制变量，测试学习迁移或模型表现。", "冻结评价器；留出独立测试；避免用代理指标冒充真实教学效果。"], ["Simon Willison", "工程验证", "Red/green TDD", "https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/", "作者原文", "先让测试因预期问题失败，再实施修复并确认测试通过。", "采用红绿测试驱动开发。先写能复现问题的测试，确认它因预期原因失败。实施最小修复，确认新测试通过，再运行已有测试，记录命令及真实结果。不能复现时说明原因，不宣称已经修复。", "Use red/green TDD. Write a test reproducing the problem, observe the expected failure, implement a minimal fix, then confirm the new and existing tests pass. Report actual commands and outcomes; disclose anything not reproduced.", "数学题型、语音控制、数据接口、交互状态。", "失败测试必须真实触发；检查边界值、符号、回归。"], ["Simon Willison", "工程验证", "Agentic manual testing", "https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/", "作者原文", "让代理在真实运行环境探索行为，而非只审查源代码。", "启动真实页面并完成核心用户任务。使用浏览器逐项测试点击、触屏、拖动、回退、网络失败、窄屏及重复操作。保存实际截图和失败记录；发现问题后增加回归测试。不得把静态代码检查描述为浏览器验收。", "Run the application and exercise realistic user tasks in a browser. Test touch, dragging, navigation, network failures, narrow viewports and repeated actions. Capture evidence, add regression tests for failures, and distinguish static inspection from runtime verification.", "全工作台、林老师数学教室。", "报告浏览器、视口、测试任务、失败和未测试范围。"], ["Boris Cherny", "工程验证", "验证闭环", "https://www.youtube.com/watch?v=Hth_tLaC2j8", "本人参与访谈", "给代理独立验证结果的工具，将反复发生的问题沉淀成约束。", "为任务建立独立的验收手段。运行检查与测试，保留实际输出。将重复错误提炼为小而明确的约束或自动测试。区分已验证、未验证和无法验证；未经许可不得覆盖正式版本。", "Provide independent verification for each task. Run tests and checks and retain actual evidence. Convert recurring failures into concise constraints or automated tests. Distinguish verified from unverified work and do not overwrite production without authorization.", "多AI协作、交付审核、发布。", "验证日志必须与实际版本绑定；没有执行权限就明确标注。"], ["Anthropic 官方团队", "交互美术", "Frontend Design", "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md", "官方 Skill", "先明确产品目的与独特视觉语言，再实现生产级界面。", "先明确用户、页面责任、信息层次与视觉方向。选择适合任务的字体、色彩、构图、素材和动态表达。继承00页真实感与克制的科技感，但不要机械复制布局。建立可交互原型，比较旧版，检查可访问性与移动端。", "Define audience, purpose, information hierarchy and a distinctive visual direction first. Choose typography, color, composition, assets and motion to fit the task. Build an interactive prototype, compare against the baseline, and verify accessibility and mobile layouts.", "工作台01–06页，美术资产与工程分离。", "不允许无意义卡片堆叠；必须展示真实渲染与操作结果。"], ["凌哥 · 综合改编", "需求与思维", "突破边界与反例", "https://github.com/karpathy/autoresearch", "方法参考 · 非名人原话", "大胆目标需要成本、约束和可验证的成功标准。", "不要默认现有设计正确。提出三个能够改变结果的方案，说明各自机制、成本、风险与反例。定义可观察的成功条件，用真实作品或实验验证；没有证据不宣布突破，未优于旧版不覆盖。", "Challenge the current baseline. Propose three materially different approaches with mechanisms, costs, risks and counterexamples. Define observable success criteria and verify using real artifacts or experiments. Do not claim a breakthrough without evidence.", "工作台、区域模拟器、企业AI。", "优先测试最有可能推翻方案的反例；设定停止条件。"]];
+const lib18State={q:'',kind:'all',source:'all',lang:'zh',current:''};
+let lib18Entries=null;
+function lib18All(){
+ if(lib18Entries)return lib18Entries;
+ const out=[],P=window.POTATO_CASE||window.POTATO||{},CN=window.POTATO_CN||{};
+ const PKW={start:'入门 开场 目标 起名 头像',daily:'日常 高频 口播 人话 写作 文案',proof:'实证 验收 测试 证据 验证',rules:'规则 瘦身 精简 token 上下文'};
+ const MKW=['动效 动画 交互 设计 UI 前端 响应 过渡','美术 设计 UI 视觉 审查 截图 审美','需求 追问 提问 目标 假设 方案 规划','实验 研究 A/B 测试 基线 评估 指标 变量','测试 TDD 回归 红绿 开发 工程','测试 浏览器 验收 交互 移动端 真实环境','验收 验证 测试 交付 工程 多AI 协作','前端 UI 设计 网页 界面 视觉 原型 可访问性','创新 反例 边界 方案 实验 突破 决策'];
+ (P.items||[]).forEach(it=>{const zh=CN[it.no]||it.zh||'';out.push({id:'pt-'+it.no,kind:'prompt',source:'土豆姐 · Grok Bot',author:'Lauren Tan（@poteto）',title:it.t,summary:it.when,zh,en:it.en||'',kw:'提示词 prompt 土豆姐 grok bot lauren tan 复制 对话 写作 文案 '+(PKW[it.cat]||''),tags:[(P.catName&&P.catName[it.cat])||it.cat,'提示词','一键复制']})});
+ LIB_METHODS.forEach((x,i)=>out.push({id:'ai-'+i,kind:'prompt',source:'AI高手方法库',author:x[0],title:x[2],summary:x[5],zh:x[6],en:x[7],apply:x[8],check:x[9],sourceLink:x[3],sourceType:x[4],kw:'提示词 prompt 方法 大神 '+(MKW[i]||'')+' '+x[1]+' '+x[2],tags:[x[1],'提示词','一键复制'],link:'./cases/ai-methods/index.html',linkLabel:'打开 AI 高手方法库 ↗'}));
+ highlights41.forEach((a,i)=>out.push({id:'dan-'+i,kind:'play',source:'Dan Koe · 一人创意团队',author:'Dan Koe',title:a[0],summary:a[1],detail:a[2],kw:'玩法 一人团队 一人创意团队 Dan Koe 内容经营 个人品牌 写作 文案 内容 创作 商业 选题 定位 地图 品牌 生产 发布',tags:[(groups42[group42(i)]&&groups42[group42(i)][0])||'内容经营','玩法']}));
+ out.push({id:'yt-3d',kind:'play',source:'3D 园区',author:'凌哥工作台',title:'用两张效果图核对五栋楼，做成可旋转 3D 园区',summary:parkCase.insight,detail:'从鸟瞰图和沿街图核对楼栋数量、相对位置与立面高低差，先让熟悉现场的人核对模型，再渲染 36 秒建造短片；可以进入 3D 自由旋转、切俯视核对五栋楼。',kw:'玩法 3D 园区 建筑 可视化 五栋楼 惠州 宇泰 短片 建模 俯瞰 旋转 建造',tags:['3D','建筑可视化','玩法'],links:[{label:'进入 3D 园区 ↗',href:parkCase.model},{label:'看 36 秒建造短片 ↗',href:parkCase.film},{label:'查看白天全景图 ↗',href:parkCase.dayPoster||parkCase.poster}]});
+ const plays=out.filter(e=>e.kind==='play'),prompts=out.filter(e=>e.kind==='prompt');
+ plays.sort((a,b)=>a.id==='yt-3d'?-1:b.id==='yt-3d'?1:0);
+ const mixed=[];for(let i=0;i<Math.max(plays.length,prompts.length);i++){if(plays[i])mixed.push(plays[i]);if(prompts[i])mixed.push(prompts[i])}
+ lib18Entries=mixed;return lib18Entries;
+}
+function lib18Norm(s){return String(s??'').toLowerCase().replace(/[\u3000\s]+/g,' ').trim()}
+function lib18Filtered(){
+ const toks=lib18Norm(lib18State.q).split(' ').filter(Boolean);
+ const match=e=>{
+  if(lib18State.kind!=='all'&&e.kind!==lib18State.kind)return false;
+  if(lib18State.source!=='all'&&e.source!==lib18State.source)return false;
+  if(!toks.length)return true;
+  const hay=lib18Norm([e.title,e.summary,e.author,e.source,e.detail,e.apply,e.check,e.note,e.kw,...(e.tags||[]),e.zh,e.en].join(' '));
+  return toks.every(t=>{if(/^[a-z0-9+#.-]{1,2}$/.test(t)){const x=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('(^|[^a-z0-9])'+x+'([^a-z0-9]|$)').test(hay)}return hay.includes(t)});
+ };
+ const score=e=>{if(!toks.length)return 0;const t=lib18Norm(e.title),g=lib18Norm((e.tags||[]).join(' ')+' '+e.kw),m=lib18Norm(e.summary);let s=0;for(const w of toks){if(t.includes(w))s+=8;if(g.includes(w))s+=3;if(m.includes(w))s+=2}return s};
+ return lib18All().map((e,i)=>({e,i})).filter(x=>match(x.e)).sort((a,b)=>score(b.e)-score(a.e)||a.i-b.i).map(x=>x.e);
+}
+function lib18Hl(text,q){
+ const s=String(text??''), k=String(q||'').trim();
+ if(!k)return esc(s);
+ const first=k.split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length)[0];
+ if(!first)return esc(s);
+ const i=s.toLowerCase().indexOf(first.toLowerCase());
+ if(i<0)return esc(s);
+ return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+first.length))+'</mark>'+esc(s.slice(i+first.length));
+}
+function lib18Card(e,q){
+ const tags=(e.tags||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('');
+ return `<article class="lib18-card" data-id="${e.id}">
+  <div class="lib18-cardtop"><span class="lib18-type ${e.kind}">${e.kind==='prompt'?'提示词':'玩法'}</span><span class="lib18-source">${esc(e.source)}</span></div>
+  <h3><button type="button" class="lib18-title" data-lib-act="open" data-id="${e.id}">${lib18Hl(e.title,q)}</button></h3>
+  <p class="lib18-sum">${lib18Hl(e.summary,q)}</p>
+  <div class="lib18-tags">${tags}</div>
+  <div class="lib18-cardfoot"><span class="lib18-author">${esc(e.author)}</span><span class="lib18-actions">${e.kind==='prompt'?'<button type="button" class="lib18-btn lib18-copy" data-lib-act="copy" data-id="'+e.id+'">复制</button>':''}<button type="button" class="lib18-btn lib18-view" data-lib-act="open" data-id="${e.id}">查看</button></span></div>
+ </article>`;
+}
+function paintLib18(){
+ const grid=E('lib18Grid');if(!grid)return;
+ const list=lib18Filtered(),total=lib18All().length,q=lib18State.q.trim();
+ grid.innerHTML=list.length?list.map(e=>lib18Card(e,q)).join(''):`<div class="lib18-empty"><b>没有匹配的玩法或提示词</b><p>换个关键词，或清空筛选看全部 ${total} 条。</p><button type="button" class="lib18-btn primary" data-lib-act="reset">清空搜索与筛选</button></div>`;
+ const c=E('lib18Count');if(c)c.textContent=(q||lib18State.kind!=='all'||lib18State.source!=='all')?`找到 ${list.length} 条 · 共 ${total} 条`:`共 ${total} 条`;
+ document.querySelectorAll('#cases [data-lib-kind]').forEach(b=>{const on=b.dataset.libKind===lib18State.kind;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+ const clear=E('lib18Clear');if(clear)clear.hidden=!q;
+ const sel=E('lib18Source');if(sel)sel.value=lib18State.source;
+}
+function lib18Copy(text,okMsg,btn){
+ const done=ok=>{if(btn){const old=btn.dataset.label||btn.textContent;btn.dataset.label=old;btn.textContent=ok?'已复制 ✓':old;clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=old},1600)}const t=E('lib18Toast');if(t){t.textContent=ok?okMsg:'复制失败，请手动选中文本复制';t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1900)}};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>done(true)).catch(()=>done(false))}
+ else{try{const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();done(ok)}catch{done(false)}}
+}
+function lib18Entry(id){return lib18All().find(x=>x.id===id)}
+function lib18Open(id){
+ const e=lib18Entry(id),dlg=E('lib18Dialog');if(!e||!dlg)return;
+ lib18State.current=id;lib18State.lang='zh';
+ let inner='';
+ if(e.kind==='prompt'){
+  inner=`<button type="button" class="lib18-x" data-lib-act="close" aria-label="关闭">✕</button>
+   <div class="lib18-kicker"><span class="lib18-type prompt">提示词</span><span>${esc(e.source)}</span></div>
+   <h2>${esc(e.title)}</h2><p class="lib18-detail-sum">${esc(e.summary)}</p>
+   <div class="lib18-meta">${esc(e.author)}${e.sourceType?' · '+esc(e.sourceType):''}</div>
+   <div class="lib18-lang"><button type="button" data-lib-act="lang" data-v="zh" class="on">中文</button><button type="button" data-lib-act="lang" data-v="en">English</button></div>
+   <pre class="lib18-pre" id="lib18Pre">${esc(e.zh)}</pre>
+   <div class="lib18-sheet-actions"><button type="button" class="lib18-btn primary" data-lib-act="copy-modal">复制中文提示词</button><span id="lib18CopyState" class="lib18-state" role="status" aria-live="polite"></span></div>
+   ${e.apply?`<p class="lib18-note"><b>应用参考</b> ${esc(e.apply)}</p>`:''}${e.check?`<p class="lib18-note"><b>验收与反例</b> ${esc(e.check)}</p>`:''}
+   <div class="lib18-links">${e.sourceLink?`<a href="${esc(e.sourceLink)}" target="_blank" rel="noopener">查看原始来源 ↗</a>`:''}${e.link?`<a href="${esc(e.link)}">${esc(e.linkLabel||'打开完整内容 ↗')}</a>`:''}</div>`;
+ }else{
+  inner=`<button type="button" class="lib18-x" data-lib-act="close" aria-label="关闭">✕</button>
+   <div class="lib18-kicker"><span class="lib18-type play">玩法</span><span>${esc(e.source)}</span></div>
+   <h2>${esc(e.title)}</h2><p class="lib18-detail-sum">${esc(e.summary)}</p>
+   <div class="lib18-meta">${esc(e.author)}${e.tags?.length?' · '+e.tags.map(esc).join(' / '):''}</div>
+   ${e.detail?`<div class="lib18-play"><b>怎么做</b><p>${esc(e.detail)}</p></div>`:''}
+   ${e.links?`<div class="lib18-links lib18-links-btns">${e.links.map(x=>`<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('')}</div>`:''}`;
+ }
+ dlg.innerHTML=`<div class="lib18-sheet">${inner}</div>`;dlg.showModal();
+}
+function render18(){
+ const el=E('cases');if(!el)return;el.classList.add('lib18-on');lib18Entries=null;
+ const all=lib18All(),nAll=all.length,nPlay=all.filter(e=>e.kind==='play').length,nPrompt=all.filter(e=>e.kind==='prompt').length;
+ const sources=[...new Set(all.map(e=>e.source))];
+ el.innerHTML=`<div class="lib18">
+  <header class="lib18-head"><div><div class="lib18-kicker">LIBRARY · 18</div><h2>玩法与提示词库</h2><p>搜玩家新玩法、大神提示词。点开看全文，复制就能用。</p></div></header>
+  <div class="lib18-search"><span class="lib18-searchicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg></span><input id="lib18Search" type="search" autocomplete="off" value="${esc(lib18State.q)}" placeholder="搜玩法、提示词、作者，如：动效 / 需求拷问" aria-label="搜索玩法与提示词"><button type="button" id="lib18Clear" class="lib18-clear" data-lib-act="clearq" aria-label="清空搜索" hidden>✕</button></div>
+  <div class="lib18-bar">
+   <div class="lib18-kinds" role="group" aria-label="类型筛选">
+    <button type="button" data-lib-act="kind" data-v="all" data-lib-kind="all" class="on" aria-pressed="true">全部 <b>${nAll}</b></button>
+    <button type="button" data-lib-act="kind" data-v="play" data-lib-kind="play" aria-pressed="false">玩法 <b>${nPlay}</b></button>
+    <button type="button" data-lib-act="kind" data-v="prompt" data-lib-kind="prompt" aria-pressed="false">提示词 <b>${nPrompt}</b></button>
+   </div>
+   <label class="lib18-sourcesel"><span>来源</span><select id="lib18Source" aria-label="来源筛选"><option value="all">全部来源</option>${sources.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label>
+  </div>
+  <div id="lib18Count" class="lib18-count" aria-live="polite"></div>
+  <div id="lib18Grid" class="lib18-grid"></div>
+  <noscript><p>需要启用 JavaScript 才能搜索与复制提示词。</p></noscript>
+ </div>
+ <dialog id="lib18Dialog" class="lib18-dialog" aria-label="玩法与提示词详情"></dialog>
+ <div id="lib18Toast" class="lib18-toast" role="status" aria-live="polite"></div>`;
+ paintLib18();
+}
+(()=>{
+ const root=E('cases');if(!root)return;
+ root.addEventListener('input',e=>{if(e.target.id==='lib18Search'){lib18State.q=e.target.value;paintLib18()}});
+ root.addEventListener('change',e=>{if(e.target.id==='lib18Source'){lib18State.source=e.target.value;paintLib18()}});
+ root.addEventListener('click',e=>{
+  if(e.target.id==='lib18Dialog'){e.target.close();return}
+  const b=e.target.closest('[data-lib-act]');if(!b)return;
+  const act=b.dataset.libAct;
+  if(act==='kind'){lib18State.kind=b.dataset.v;paintLib18();return}
+  if(act==='clearq'){lib18State.q='';const i=E('lib18Search');if(i){i.value='';i.focus()}paintLib18();return}
+  if(act==='reset'){lib18State.q='';lib18State.kind='all';lib18State.source='all';const i=E('lib18Search');if(i)i.value='';paintLib18();return}
+  if(act==='open'){lib18Open(b.dataset.id);return}
+  if(act==='close'){E('lib18Dialog')?.close();return}
+  if(act==='copy'){const e=lib18Entry(b.dataset.id);if(e)lib18Copy(e.zh||e.en,'已复制中文提示词：'+e.title,b);return}
+  if(act==='lang'){lib18State.lang=b.dataset.v;const e=lib18Entry(lib18State.current);if(!e)return;const pre=E('lib18Pre');if(pre)pre.textContent=lib18State.lang==='en'?e.en:e.zh;const cs=E('lib18CopyState');if(cs)cs.textContent='';document.querySelectorAll('#lib18Dialog [data-lib-act="lang"]').forEach(x=>x.classList.toggle('on',x.dataset.v===lib18State.lang));const cb=document.querySelector('#lib18Dialog [data-lib-act="copy-modal"]');if(cb)cb.textContent='复制'+(lib18State.lang==='en'?'英文':'中文')+'提示词';return}
+  if(act==='copy-modal'){const e=lib18Entry(lib18State.current);if(!e)return;const txt=lib18State.lang==='en'?e.en:e.zh;lib18Copy(txt,'已复制'+(lib18State.lang==='en'?'英文':'中文')+'提示词',b);const cs=E('lib18CopyState');if(cs)cs.textContent='已复制，可直接粘贴';return}
+ });
+ document.addEventListener('keydown',e=>{if(e.key!=='/'||current()!==18)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;const i=E('lib18Search');if(i){e.preventDefault();i.focus();i.select()}});
+})();
 
 const renders={18:render18,5:render5,6:render6,7:render7,8:render8,9:render9,10:render10,11:render11,12:render12,13:render13,14:render14,15:render15,16:render16,17:render17};
 function render(){let n=current();const qs=new URLSearchParams(location.search);if(n===10&&!qs.has('legacy')){const root=document.getElementById('audience');if(!root)return;root.onclick=null;root.onkeydown=null;root.oninput=null;root.onchange=null;if(!root.querySelector('#ling10Frame')){root.innerHTML='<div id="ling10Host"><iframe id="ling10Frame" title="10 战略决策风洞" src="./tunnel/ceo.html?embed=1&v=20261216-gate" allowfullscreen style="display:block;width:100%;min-height:760px;border:0;background:#05101b;border-radius:8px"></iframe><p style="margin:8px 0;font-size:11px;color:#98a7b8;text-align:right"><a href="./tunnel/ceo.html?v=20261216-gate" style="color:#77c9ee">独立打开10 ↗</a></p></div>';const frame=root.querySelector('#ling10Frame');frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;let raf=0,last=0;const resize=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const h=Math.max(doc.documentElement.scrollHeight,doc.body?doc.body.scrollHeight:0);if(Math.abs(h-last)>4){last=h;frame.style.height=Math.max(720,Math.ceil(h+8))+'px'}})};if(typeof ResizeObserver==='function'){const obs=new ResizeObserver(resize);obs.observe(doc.documentElement);if(doc.body)obs.observe(doc.body);frame.contentWindow.addEventListener('pagehide',()=>obs.disconnect(),{once:true})}frame.contentWindow.addEventListener('resize',resize);resize()}catch(e){console.warn('10 embedded fallback',e);frame.style.height='82vh'}})}return}if(n===7&&!qs.has('legacy')){const root=document.getElementById('knowledge');if(!root)return;root.onclick=null;root.onkeydown=null;root.oninput=null;root.onchange=null;if(!root.querySelector('#ling07Frame')){root.innerHTML='<div id="ling07Host"><iframe id="ling07Frame" title="07 认知武器库" src="./07.html?v=20261215-map2" allowfullscreen style="display:block;width:100%;min-height:650px;border:0;background:#0b1017;border-radius:8px"></iframe><p style="margin:8px 0;font-size:11px;color:#98a7b8;text-align:right"><a href="./07.html?v=20261215-map2" style="color:#77c9ee">独立打开07 ↗</a></p></div>';const frame=root.querySelector('#ling07Frame');frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;const resize=()=>{const main=doc.querySelector('main');if(main)frame.style.height=Math.max(540,Math.ceil(main.getBoundingClientRect().bottom+12))+'px'};if(typeof ResizeObserver==='function'){const obs=new ResizeObserver(resize);obs.observe(doc.querySelector('main')||doc.body);frame.contentWindow.addEventListener('pagehide',()=>obs.disconnect(),{once:true})}resize()}catch(e){console.warn('07 embedded fallback',e)}})}return}if(n===6&&!qs.has('legacy')&&!qs.has('cases')){window.mountCity42?.();return}if(n>=6&&n<=8&&window.LingFront678&&!new URLSearchParams(location.search).has('legacy')){window.LingFront678.mount(n,{works:D.works,needs:D.needs,data:S,demo:DEMO,caseMain:C38,extra:caseExtra});return}if(renders[n])renders[n]()}
@@ -942,7 +1074,7 @@ function panelHTML(pid){
   return `<div id="tplRepo${pid}" style="margin-top:14px;border:1px solid #6a4f86;background:linear-gradient(150deg,#1e1530,#120e1c 80%);padding:12px;font-size:13px;color:#e3d8ee"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="color:#e8c88d;letter-spacing:.05em">精品案例库 · 仓库正本</b></div><p style="color:#a99bc0;margin:6px 0 0">入库流程：你发素材 → 我解读 → 你点头 → 建案例 → push。只收真正优秀的内容，宁缺毋滥。</p><div id="tplRepoList${pid}"></div></div>`;}
 function fill(pid){const box=document.getElementById('tplRepoList'+pid);if(box)box.innerHTML=pid==='18'?listHTML18():listHTML();}
 function loadCases(){const paint=()=>{document.querySelectorAll('[id^="tplRepoList"]').forEach(b=>b.innerHTML=b.id==='tplRepoList18'?listHTML18():listHTML())};fetch('data/templates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(j&&Array.isArray(j.cases)){cache=j;paint()}}).catch(()=>{paint()});}
-function ensure(){[['templates','11'],['cases','18']].forEach(([page,pid])=>{const sec=document.getElementById(page);if(!sec)return;if(sec.classList.contains('hidden'))return;if(!document.getElementById('tplRepo'+pid)){sec.insertAdjacentHTML('beforeend',panelHTML(pid));fill(pid)}})}
+function ensure(){[['templates','11']].forEach(([page,pid])=>{const sec=document.getElementById(page);if(!sec)return;if(sec.classList.contains('hidden'))return;if(!document.getElementById('tplRepo'+pid)){sec.insertAdjacentHTML('beforeend',panelHTML(pid));fill(pid)}})}
 window.addEventListener('hashchange',()=>setTimeout(ensure,60));
 window.addEventListener('load',()=>setTimeout(ensure,150));
 loadCases();
@@ -2006,4 +2138,115 @@ body.studio-scenes42:has(#cases:not(.hidden)) #cases{width:100%;max-width:none;m
 #cases .potato-case .yt-heading>div{max-width:none}
 #cases .potato-case .yt-heading h2{font-size:clamp(24px,2.8vw,38px);text-shadow:none}
 @media(max-width:820px){#cases .potato-case .yt-heading{padding:15px 14px}}
+</style>
+<style id="library18">
+/* 18 玩法与提示词库 · 搜索优先，去装饰，回归工具 */
+body.studio-scenes42:has(#cases.lib18-on:not(.hidden)){background:#06090f!important}
+body.studio-scenes42:has(#cases.lib18-on:not(.hidden)) main{padding:0!important}
+#cases.lib18-on{padding:30px 18px 64px!important;max-width:none!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#e8eef5!important}
+#cases.lib18-on:before{display:none!important}
+#cases.lib18-on>*{position:static}
+#cases.lib18-on .lib18{max-width:1220px;margin:0 auto;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#cases.lib18-on .lib18-head{position:static!important;display:block!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;min-height:0!important;padding:0!important;margin:0 0 20px!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;color:#e8eef5}
+#cases.lib18-on .lib18-head:before,#cases.lib18-on .lib18-head:after{display:none!important}
+#cases.lib18-on .lib18-kicker{font:700 10px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.2em;color:#d2ac70;display:flex;align-items:center;gap:9px}
+#cases.lib18-on .lib18-head h2{margin:9px 0 0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:760;color:#f4f7fb}
+#cases.lib18-on .lib18-head p{margin:9px 0 0;font-size:13.5px;line-height:1.7;color:#8ea2b7;letter-spacing:.01em}
+#cases.lib18-on .lib18-search{position:sticky;top:58px;z-index:12;display:flex;align-items:center;margin:0;padding:0}
+#cases.lib18-on .lib18-searchicon{position:absolute;left:15px;top:50%;transform:translateY(-50%);display:flex;align-items:center;color:#7a91a8;pointer-events:none}
+#cases.lib18-on #lib18Search{width:100%;height:48px;padding:0 44px 0 46px;font:inherit;font-size:14.5px;color:#eef4fa;background:#0b121b;border:1px solid #22354a;border-radius:4px;box-shadow:0 12px 34px #0008;outline:none;transition:border-color .18s,box-shadow .18s;appearance:none}
+#cases.lib18-on #lib18Search::placeholder{color:#5f748a}
+#cases.lib18-on #lib18Search:focus{border-color:#9d8358;box-shadow:0 12px 34px #000a,0 0 0 1px rgba(216,178,113,.35)}
+#cases.lib18-on #lib18Search::-webkit-search-cancel-button{display:none}
+#cases.lib18-on .lib18-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:#869bb0;font-size:13px;border-radius:3px;cursor:pointer}
+#cases.lib18-on .lib18-clear:hover{color:#fff;background:#152333}
+#cases.lib18-on .lib18-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 0;flex-wrap:wrap}
+#cases.lib18-on .lib18-kinds{display:inline-flex;gap:2px;padding:3px;background:#0a1119;border:1px solid #1c2c3d;border-radius:4px}
+#cases.lib18-on .lib18-kinds button{padding:8px 14px;border:0;border-radius:3px;background:transparent;color:#93a6ba;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .16s,color .16s}
+#cases.lib18-on .lib18-kinds button b{font:500 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-left:3px;opacity:.62}
+#cases.lib18-on .lib18-kinds button:hover{color:#e3edf6}
+#cases.lib18-on .lib18-kinds button.on{background:#d8b271;color:#16110a}
+#cases.lib18-on .lib18-kinds button.on b{opacity:.72}
+#cases.lib18-on .lib18-sourcesel{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:#70859a}
+#cases.lib18-on .lib18-sourcesel select{height:36px;padding:0 28px 0 11px;font:inherit;font-size:12px;color:#cddbe8;background:#0b121b;border:1px solid #22354a;border-radius:3px;outline:none;max-width:230px}
+#cases.lib18-on .lib18-sourcesel select:focus{border-color:#9d8358}
+#cases.lib18-on .lib18-count{margin:14px 2px 11px;font-size:11.5px;letter-spacing:.03em;color:#6f8499}
+#cases.lib18-on .lib18-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cases.lib18-on .lib18-card{display:flex;flex-direction:column;min-width:0;padding:16px 17px 13px;background:#0a121b;border:1px solid #1a2a3b;border-radius:4px;transition:border-color .18s,background .18s}
+#cases.lib18-on .lib18-card:hover{border-color:#36516a;background:#0b1520}
+#cases.lib18-on .lib18-cardtop{display:flex;align-items:center;gap:10px;min-width:0}
+#cases.lib18-on .lib18-type{display:inline-flex;align-items:center;padding:2px 7px;border:1px solid;border-radius:2px;font:700 10px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.09em;white-space:nowrap}
+#cases.lib18-on .lib18-type.play{color:#e7c48c;border-color:rgba(216,178,113,.42);background:rgba(216,178,113,.07)}
+#cases.lib18-on .lib18-type.prompt{color:#8fd3f0;border-color:rgba(127,228,255,.32);background:rgba(127,228,255,.06)}
+#cases.lib18-on .lib18-source{font-size:10.5px;color:#73899f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+#cases.lib18-on .lib18-card h3{margin:10px 0 0;padding:0;background:none;border:0;font-size:16.5px;line-height:1.42;font-weight:660;letter-spacing:-.005em}
+#cases.lib18-on .lib18-title{all:unset;display:block;cursor:pointer;color:#eef3f9;font:inherit;line-height:inherit}
+#cases.lib18-on .lib18-title:hover{color:#ffe0aa}
+#cases.lib18-on .lib18-title:focus-visible{outline:2px solid #d8b271;outline-offset:3px;border-radius:2px}
+#cases.lib18-on mark{padding:0 2px;border-radius:2px;background:rgba(216,178,113,.24);color:#ffe3ae}
+#cases.lib18-on .lib18-sum{margin:7px 0 10px;font-size:12.5px;line-height:1.68;color:#93a6ba;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
+#cases.lib18-on .lib18-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+#cases.lib18-on .lib18-tags span{padding:2px 7px;border:1px solid #1a2d3f;border-radius:2px;background:#0c1824;color:#7d93a9;font-size:10.5px;line-height:1.55}
+#cases.lib18-on .lib18-cardfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:11px;border-top:1px solid #142232}
+#cases.lib18-on .lib18-author{font-size:11px;color:#63788d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cases.lib18-on .lib18-actions{display:flex;align-items:center;gap:6px;flex:none}
+#cases.lib18-on .lib18-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 11px;font:inherit;font-size:11.5px;line-height:1.3;font-weight:600;color:#b8cadd;background:transparent;border:1px solid #2c4358;border-radius:3px;cursor:pointer;text-decoration:none;transition:border-color .16s,color .16s,background .16s;white-space:nowrap}
+#cases.lib18-on .lib18-btn:hover{border-color:#917548;color:#ffe1af;background:rgba(216,178,113,.06)}
+#cases.lib18-on .lib18-btn.primary{background:rgba(216,178,113,.14);border-color:rgba(216,178,113,.62);color:#ffe3b6}
+#cases.lib18-on .lib18-btn.primary:hover{background:rgba(216,178,113,.22);color:#fff1d8}
+#cases.lib18-on .lib18-empty{grid-column:1/-1;text-align:center;padding:46px 20px;border:1px dashed #263b50;border-radius:4px;background:#0a1119}
+#cases.lib18-on .lib18-empty b{display:block;font-size:16px;color:#dfe8f2;font-weight:650}
+#cases.lib18-on .lib18-empty p{margin:8px 0 16px;font-size:12.5px;color:#8094a9}
+
+#cases .lib18-dialog{width:min(92vw,760px);max-width:760px;max-height:88vh;margin:auto;padding:0;border:1px solid #2b4157;border-radius:6px;background:#0b121b;color:#e7eef6;box-shadow:0 32px 100px #000d;overflow:hidden}
+#cases .lib18-dialog::backdrop{background:rgba(2,5,9,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#cases .lib18-sheet{position:relative;max-height:calc(88vh - 2px);padding:28px 30px 26px;overflow:auto;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#cases .lib18-x{position:absolute;right:15px;top:15px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #263b50;border-radius:3px;background:#0a1119;color:#8ea2b7;font-size:13px;cursor:pointer}
+#cases .lib18-x:hover{color:#fff;border-color:#917548}
+#cases .lib18-kicker{display:flex;align-items:center;gap:10px;padding-right:38px;font-size:10.5px;color:#7a90a6;letter-spacing:.03em}
+#cases .lib18-dialog h2{margin:12px 40px 10px 0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;font-size:24px;line-height:1.32;letter-spacing:-.02em;font-weight:720;color:#f5f8fc}
+#cases .lib18-detail-sum{margin:0 0 10px;font-size:14px;line-height:1.78;color:#a7b9cc}
+#cases .lib18-meta{margin:0 0 18px;font-size:11.5px;color:#70869c;letter-spacing:.02em}
+#cases .lib18-lang{display:inline-flex;gap:2px;padding:3px;margin:0 0 2px;border:1px solid #1f3245;border-radius:4px;background:#080e16}
+#cases .lib18-lang button{padding:6px 13px;border:0;border-radius:3px;background:transparent;color:#8ea2b7;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+#cases .lib18-lang button.on{background:rgba(216,178,113,.17);color:#ffe0ab}
+#cases .lib18-pre{margin:12px 0 14px;padding:16px 17px;background:#050a11;border:1px solid #1b2d3f;border-left:2px solid #d8b271;border-radius:2px;color:#e6eef7;font:13.5px/1.85 ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#cases .lib18-sheet-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#cases .lib18-state{font-size:12px;color:#8dd0b4}
+#cases .lib18-note{margin:14px 0 0;font-size:12.5px;line-height:1.72;color:#8fa3b8}
+#cases .lib18-note b{display:block;margin-bottom:3px;font:700 10px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#d2ac70}
+#cases .lib18-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#cases .lib18-links a{display:inline-flex;align-items:center;padding:6px 0;color:#e0bf86;font-size:12px;text-decoration:none;border-bottom:1px solid rgba(216,178,113,.35)}
+#cases .lib18-links a:hover{color:#ffe6b8;border-color:#e0bf86}
+#cases .lib18-links-btns a{padding:8px 12px;border:1px solid #30485e;border-radius:3px;color:#c7d7e6}
+#cases .lib18-links-btns a:hover{border-color:#917548;color:#ffe1af}
+#cases .lib18-play{margin-top:18px;padding:16px 17px;background:#070e16;border:1px solid #1b2d3f;border-left:2px solid #d8b271;border-radius:2px}
+#cases .lib18-play b{display:block;margin-bottom:7px;font:700 10px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#d2ac70}
+#cases .lib18-play p{margin:0;font-size:13.5px;line-height:1.82;color:#b6c6d7}
+#cases .lib18-toast{position:fixed;left:50%;bottom:28px;z-index:9999;transform:translate(-50%,10px);padding:9px 15px;background:#162230;border:1px solid #3a5269;border-radius:4px;color:#edf4fb;font-size:12px;box-shadow:0 12px 34px #000a;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+#cases .lib18-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){
+ #cases.lib18-on{padding:20px 14px 48px!important}
+ #cases.lib18-on .lib18-head{margin-bottom:16px}
+ #cases.lib18-on .lib18-head h2{font-size:27px}
+ #cases.lib18-on .lib18-head p{font-size:12.5px}
+ #cases.lib18-on .lib18-search{top:58px}
+ #cases.lib18-on #lib18Search{height:46px;font-size:14px;padding-left:42px;padding-right:38px}
+ #cases.lib18-on .lib18-searchicon{left:13px}
+ #cases.lib18-on .lib18-bar{flex-direction:column;align-items:stretch;gap:9px}
+ #cases.lib18-on .lib18-kinds{width:100%}
+ #cases.lib18-on .lib18-kinds button{flex:1;padding:8px 6px;font-size:12px}
+ #cases.lib18-on .lib18-sourcesel span{flex:none}
+ #cases.lib18-on .lib18-sourcesel select{flex:1;max-width:none;width:100%}
+ #cases.lib18-on .lib18-grid{grid-template-columns:1fr;gap:10px}
+ #cases.lib18-on .lib18-card{padding:14px 14px 12px}
+ #cases.lib18-on .lib18-card h3{font-size:15.5px}
+ #cases.lib18-on .lib18-sum{min-height:0}
+ #cases .lib18-dialog{width:100vw!important;max-width:100vw!important;height:100dvh;max-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important}
+ #cases .lib18-sheet{height:100dvh;max-height:100dvh;padding:22px 16px 28px}
+ #cases .lib18-dialog h2{font-size:21px;margin-right:36px}
+ #cases .lib18-detail-sum{font-size:13.5px}
+ #cases .lib18-pre{font-size:12.5px;line-height:1.8;padding:13px 13px}
+ #cases .lib18-toast{bottom:20px}
+}
 </style>
