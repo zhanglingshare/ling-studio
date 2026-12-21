@@ -374,3 +374,16 @@ html.lg-locked{overflow:hidden}
   #portal29 .lg-contact-copy{height:36px;padding:0 10px;border-radius:9px;flex:none}
   #portal29 .lg-contact-copy span{display:none}
 }
+
+
+/* 00 homepage · SME workbench deployment conversion (2026-12-22) */
+#portal29 .lg-br-wide{display:none}
+@media(min-width:731px){#portal29 .lg-br-wide{display:block}}
+#portal29 .lg-actions .lg-deploy{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;height:clamp(52px,4vw,66px);padding:0 clamp(18px,1.65vw,30px);font-size:clamp(15px,1.12vw,19px);line-height:1;font-weight:650;color:#ffb072;border:1px solid #ff8a3e6b;background:#ff7d3214;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap;transition:transform .25s,background .25s,color .25s,box-shadow .25s,border-color .25s}
+#portal29 .lg-actions .lg-deploy:hover{transform:translateY(-3px);background:#ff893e;color:#1b1008;border-color:#ff893e;box-shadow:0 6px 28px #ff7d3240}
+#portal29 .lg-actions .lg-deploy .lg-icon{width:1.05em;height:1.05em}
+#portal29 .lg-contact-link{border-color:#ff8a3e52;background:#0b1220a6}
+#portal29 .lg-contact-link:hover{border-color:#ff8a3ec4;background:#141b2bd9}
+@media(max-width:1200px){#portal29 .lg-actions .lg-deploy{padding-inline:18px}}
+@media(max-width:940px){#portal29 .lg-actions .lg-deploy{font-size:15px;padding-inline:15px;gap:5px}}
+@media(max-width:730px){#portal29 .lg-actions .lg-deploy{display:none}}
