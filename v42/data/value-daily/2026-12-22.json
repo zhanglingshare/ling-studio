@@ -1,0 +1,284 @@
+{
+  "schema": "ling-studio.value-daily.v1",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T01:16:06.614020+08:00",
+  "generated_at_display": "2026-12-22 01:16",
+  "timezone": "Asia/Shanghai",
+  "scan": {
+    "scan_at": "2026-12-21T16:43:12+00:00",
+    "scan_time": "00:43",
+    "scans_total": 20,
+    "repos_seen": 24,
+    "changes_today": 4,
+    "changes_recorded": 4,
+    "unchanged": 20,
+    "active": [
+      {
+        "repo": "boluo-simulator",
+        "name": "博罗产业风洞",
+        "desc": "博罗决策模拟",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "00:43",
+        "url": "https://github.com/zhanglingshare/boluo-simulator"
+      },
+      {
+        "repo": "grade7-math-visualized",
+        "name": "林老师数学教室",
+        "desc": "初一数学可视化",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "00:43",
+        "url": "https://github.com/zhanglingshare/grade7-math-visualized"
+      },
+      {
+        "repo": "huizhou-radar",
+        "name": "惠州情报雷达",
+        "desc": "八区数据总控",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "00:43",
+        "url": "https://github.com/zhanglingshare/huizhou-radar"
+      },
+      {
+        "repo": "ling-studio",
+        "name": "凌哥工作台",
+        "desc": "工作台与页面系统",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "00:43",
+        "url": "https://github.com/zhanglingshare/ling-studio"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-09",
+        "label": "12.09",
+        "changes": 2,
+        "repos": 24,
+        "at": "03:23"
+      },
+      {
+        "date": "2026-12-10",
+        "label": "12.10",
+        "changes": 7,
+        "repos": 24,
+        "at": "06:11"
+      },
+      {
+        "date": "2026-12-11",
+        "label": "12.11",
+        "changes": 2,
+        "repos": 24,
+        "at": "07:50"
+      },
+      {
+        "date": "2026-12-12",
+        "label": "12.12",
+        "changes": 4,
+        "repos": 24,
+        "at": "08:16"
+      },
+      {
+        "date": "2026-12-13",
+        "label": "12.13",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:57"
+      },
+      {
+        "date": "2026-12-14",
+        "label": "12.14",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:41"
+      },
+      {
+        "date": "2026-12-15",
+        "label": "12.15",
+        "changes": 3,
+        "repos": 24,
+        "at": "11:19"
+      },
+      {
+        "date": "2026-12-16",
+        "label": "12.16",
+        "changes": 8,
+        "repos": 24,
+        "at": "10:51"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "12.17",
+        "changes": 3,
+        "repos": 24,
+        "at": "01:50"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "12.17",
+        "changes": 3,
+        "repos": 24,
+        "at": "22:01"
+      },
+      {
+        "date": "2026-12-18",
+        "label": "12.18",
+        "changes": 3,
+        "repos": 24,
+        "at": "21:41"
+      },
+      {
+        "date": "2026-12-19",
+        "label": "12.19",
+        "changes": 3,
+        "repos": 24,
+        "at": "20:59"
+      },
+      {
+        "date": "2026-12-20",
+        "label": "12.20",
+        "changes": 3,
+        "repos": 24,
+        "at": "21:05"
+      },
+      {
+        "date": "2026-12-22",
+        "label": "12.22",
+        "changes": 4,
+        "repos": 24,
+        "at": "00:43"
+      }
+    ],
+    "pushes_today": 0
+  },
+  "signals": {
+    "total": 85,
+    "generated": "2026-12-21T16:30:35.841392+00:00",
+    "sources": {
+      "HN求助": {
+        "ok": true,
+        "count": 35
+      },
+      "V2EX": {
+        "ok": true,
+        "count": 20
+      },
+      "少数派": {
+        "ok": true,
+        "count": 10
+      },
+      "HN新项目": {
+        "ok": true,
+        "count": 20
+      }
+    },
+    "top": [
+      {
+        "title": "Ask HN: What is your new year's resolution?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50992851",
+        "summary": "What do you plan to achieve in 2027?"
+      },
+      {
+        "title": "Shell.app by Shopify Labs",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50992799",
+        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
+      },
+      {
+        "title": "Ask HN: Apple Voice Control",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50991590",
+        "summary": "(macOS. Last version. Golden Gate 27.0.1) It has never worked perfectly, but I've always thought it was a promising feature with a lot of potential. Lately, how"
+      },
+      {
+        "title": "Olivares AI, a Linux server for all your AI",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50991552",
+        "summary": "I built Olivares AI, a single Go binary with an embedded web console that runs unmodified official AI coding tools (Claude Code, Codex, Antigravity, OpenCode, G"
+      },
+      {
+        "title": "Ask HN: AI-Made Predictions for 2027?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50991365",
+        "summary": "There's the usual \"Predictions For 2027\" thread (at https://news.ycombinator.com/item?id=50977627). Well, those are made by us - by humans. What if we asked AI "
+      },
+      {
+        "title": "Ask HN: What's the worst clause you've found in a terms of service?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=50991209",
+        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
+      }
+    ]
+  },
+  "analysis": {
+    "headline": "4 个项目今天都有新动作",
+    "summary": "24 个公开仓库完成扫描，4 个出现新提交：博罗产业风洞、林老师数学教室、惠州情报雷达等。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
+    "moves": [
+      {
+        "repo": "博罗产业风洞",
+        "label": "默认分支有新提交",
+        "meaning": "博罗决策模拟，今天往前推进了一步"
+      },
+      {
+        "repo": "林老师数学教室",
+        "label": "默认分支有新提交",
+        "meaning": "初一数学可视化，今天往前推进了一步"
+      },
+      {
+        "repo": "惠州情报雷达",
+        "label": "默认分支有新提交",
+        "meaning": "八区数据总控，今天往前推进了一步"
+      }
+    ],
+    "watch": [
+      "新提交是否对应能打开查看的更新",
+      "同一项目明天是否继续推进",
+      "机会线索里是否有可验证的新需求"
+    ],
+    "verdict": "势能信号：持续推进",
+    "source": "fallback",
+    "engine": "本地规则（方舟未接入）",
+    "model": null,
+    "quota": null,
+    "usage": null,
+    "elapsed_ms": 0
+  },
+  "image": {
+    "src": "./data/value-daily/2026-12-22-poster.jpg",
+    "file": "2026-12-22-poster.jpg",
+    "model": "本地数据海报",
+    "engine": "本地渲染",
+    "quota": null,
+    "generated_at": "2026-12-22T01:16:02.383536+08:00",
+    "elapsed_ms": 0,
+    "prompt": "fallback poster",
+    "source": "fallback"
+  },
+  "video": {
+    "src": "./data/value-daily/2026-12-22.mp4",
+    "poster": "./data/value-daily/2026-12-22-video-poster.jpg",
+    "file": "2026-12-22.mp4",
+    "duration": 7.5,
+    "engine": "程序生成数据短片",
+    "generated_at": "2026-12-22T01:16:06.613523+08:00",
+    "source": "local"
+  },
+  "function": {
+    "name": "scripts/value_daily.py",
+    "engine": "GitHub Actions · 每日 15:50",
+    "status": "ok",
+    "elapsed_ms": 4276
+  }
+}
