@@ -1,5 +1,44 @@
 [
   {
+    "date": "2026-12-20",
+    "folder": "weeks/2026-12-20",
+    "master": "week.mp4",
+    "format": "720p · 24 fps",
+    "project": "recent",
+    "works": [
+      {
+        "title": "烽火山河 · 峡谷伏击",
+        "label": "烽火山河",
+        "id": "battle",
+        "seconds": 16,
+        "desc": "两队斥候相向而行，半小时后相距 9 里，一小时后又相距 9 里。两城相隔多远？发两支响箭，跟着军报找答案。",
+        "action": "进战场",
+        "href": "https://zhanglingshare.github.io/grade7-math-visualized/learning-engine-fengwei/field/?q=1",
+        "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/e568e8b83873f03eafba4433e665063bee1f2a82"
+      },
+      {
+        "title": "金字塔 · 塔尖落下之后",
+        "label": "塔尖实验",
+        "id": "apex",
+        "seconds": 12,
+        "desc": "把塔尖抬高一点，再把整个正方形斜过来。转动蓝色网格，看看哪一次能贴住所有的点。",
+        "action": "动手试",
+        "href": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/one-plane.html",
+        "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/efc2ba27f5bb0cf708199c6daf07044f4d0cdbea"
+      },
+      {
+        "title": "空间折叠工厂 · 挪一格",
+        "label": "折叠工厂",
+        "id": "net",
+        "seconds": 12,
+        "desc": "六个方格排在一起，中间却藏着一个田字。只挪一格，能让六个面刚好合成正方体吗？",
+        "action": "试着折",
+        "href": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1217-fold-factory/",
+        "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/9eeabfb7173de940961f85a4f8ad76d496c632d4"
+      }
+    ]
+  },
+  {
     "date": "2026-12-18",
     "folder": "weeks/2026-12-18",
     "master": "week.mp4",
