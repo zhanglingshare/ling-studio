@@ -1,0 +1,2203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04080d">
+<link rel="icon" href="data:,">
+<title>调度中心 · 总闸传导网络 · 凌哥工作台</title>
+<meta name="description" content="凌哥工作台调度中心：一张会传导的总闸网络，统一收口四路工作流、规矩闸门、执行节点与回执账本。">
+<style>
+  :root{
+    --bg:#04080d; --text:#f2f7fc; --text-2:#b3c4d5; --text-3:#7b90a5;
+    --line:rgba(154,188,224,.17); --line-strong:rgba(166,199,233,.28);
+    --amber:#ff9f43; --amber-2:#f6ad4d; --cyan:#7bd1fa; --cyan-2:#57a9d2; --mint:#6fe3b6; --red:#ff8d7e;
+    --sans:"Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:"DejaVu Sans Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:var(--bg)}
+  body{font-family:var(--sans);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  a{color:inherit}
+  [hidden]{display:none!important}
+  ::selection{background:rgba(255,159,67,.35);color:#fff}
+  :focus-visible{outline:2px solid #ffbe76;outline-offset:3px;border-radius:4px}
+  .stage-wrap{position:relative;width:100%;overflow:hidden;background:#04080d}
+  .app{position:relative;width:1600px;height:1000px;transform-origin:top left;overflow:hidden;background:#04080d}
+  #mobileView{display:none}
+
+  /* ===== cinematic scene ===== */
+  .scene{position:absolute;inset:0;z-index:0;overflow:hidden;background:#04080d}
+  .scene-img{position:absolute;left:0;top:0;width:1600px;height:1000px;object-fit:cover;object-position:center;filter:saturate(1.1) contrast(1.05) brightness(.82)}
+  .scene-shade{position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(3,7,12,.94) 0%,rgba(3,8,13,.76) 22%,rgba(4,9,14,.32) 45%,rgba(4,9,14,.26) 66%,rgba(3,8,13,.7) 86%,rgba(3,7,12,.92) 100%),
+    linear-gradient(180deg,rgba(3,7,12,.78) 0%,rgba(4,9,14,.22) 18%,rgba(4,9,14,.03) 42%,rgba(4,8,13,.36) 68%,rgba(4,8,13,.85) 88%,#04080d 100%),
+    radial-gradient(620px 460px at 54% 48%,rgba(255,159,67,.07),transparent 72%)}
+  .scene-grain{position:absolute;inset:0;opacity:.22;pointer-events:none;background-image:radial-gradient(circle,rgba(195,224,255,.28) .6px,transparent .8px);background-size:27px 27px;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 30%,transparent 64%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 30%,transparent 64%)}
+  .watermark{position:absolute;left:34px;top:100px;z-index:1;pointer-events:none;user-select:none;font-family:var(--mono);font-size:154px;line-height:.8;font-weight:700;letter-spacing:.065em;color:rgba(178,214,247,.04)}
+
+  /* ===== top bar ===== */
+  .topbar{position:relative;z-index:9;height:58px;padding:0 30px;display:flex;align-items:center;border-bottom:1px solid rgba(164,197,232,.14);background:linear-gradient(180deg,rgba(4,8,13,.82),rgba(4,9,14,.42));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .brand{display:flex;align-items:center;gap:11px;min-width:330px}
+  .brand-mark{width:27px;height:27px;border-radius:7px;background:linear-gradient(145deg,#3d2a12,#1b150c);border:1px solid rgba(255,159,67,.62);display:grid;place-items:center;box-shadow:0 0 22px rgba(255,159,67,.22);flex:none}
+  .brand-name{font-size:14.5px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+  .brand-sub{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--text-3);margin-left:8px;padding-left:10px;border-left:1px solid var(--line-strong);white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:32px;margin-left:64px;height:58px}
+  .nav a{position:relative;color:#8396aa;text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.06em;height:58px;display:flex;align-items:center;cursor:pointer;transition:color .18s}
+  .nav a:hover{color:#dbe8f5}
+  .nav a.active{color:#fff;font-weight:700}
+  .nav a.active::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-1px;width:24px;height:2px;border-radius:2px;background:var(--amber);box-shadow:0 0 12px rgba(255,159,67,.85)}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+  .date{font-size:11.5px;color:var(--text-2);letter-spacing:.03em;white-space:nowrap}
+  .date b{color:var(--text);font-weight:600}
+  .top-sep{width:1px;height:17px;background:var(--line-strong)}
+  .admin-chip{display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 10px;border-radius:99px;border:1px solid rgba(160,195,231,.23);background:rgba(8,15,24,.58);color:#a7bbce;font-size:9.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap;transition:.18s}
+  .admin-chip:hover{border-color:rgba(255,159,67,.55);color:#ffd29c}
+  .admin-chip i{width:5px;height:5px;border-radius:50%;background:#7c92a8;flex:none}
+  .admin-chip.on{border-color:rgba(111,227,182,.45);color:#b9efdc;background:rgba(111,227,182,.07)}
+  .admin-chip.on i{background:var(--mint);box-shadow:0 0 7px rgba(111,227,182,.75)}
+  .identity{display:flex;align-items:center;gap:8px}
+  .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#354453,#18222d);border:1px solid rgba(180,211,242,.32);display:grid;place-items:center;font-size:11px;font-weight:700;color:#e4f1fd}
+  .identity span{font-size:11.5px;color:var(--text-2);white-space:nowrap}
+
+  /* ===== hero ===== */
+  .hero{position:relative;z-index:7;height:218px;padding:0 40px}
+  .hero::after{content:"";position:absolute;right:0;top:0;width:600px;height:218px;z-index:2;pointer-events:none;background:linear-gradient(270deg,rgba(3,7,12,.86) 0%,rgba(3,7,12,.58) 38%,rgba(3,7,12,0) 100%)}
+  .hero-copy{position:relative;z-index:3;padding-top:20px}
+  .hero-kicker{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:#8bc7e8}
+  .hero-kicker::before{content:"";width:18px;height:1px;background:#78c3e8}
+  .hero-kicker b{color:var(--amber);font-weight:700}
+  h1{margin-top:8px;font-size:46px;line-height:1.14;font-weight:900;letter-spacing:.022em;color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+  h1 .accent{color:var(--amber);text-shadow:0 0 34px rgba(255,159,67,.25)}
+  .hero-sub{margin-top:10px;font-size:12px;line-height:1.5;color:#bacbdc;letter-spacing:.035em;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+  .hero-stats{margin-top:7px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#7f95a9}
+  .hero-stats b{color:#ffce98;font-weight:600}
+  .hero-stats em{font-style:normal;color:#526980}
+  .hero-actions{position:absolute;right:40px;top:23px;z-index:5;display:flex;align-items:center;gap:10px}
+  .live-chip{display:flex;align-items:center;gap:7px;font-size:10.5px;color:#b7e8fb;letter-spacing:.04em;margin-right:4px}
+  .live-chip i{width:5px;height:5px;border-radius:50%;background:#7bd1fa;box-shadow:0 0 9px rgba(123,209,250,.9)}
+  .live-chip.paused{color:#8a9eb2}
+  .live-chip.paused i{background:#71879c;box-shadow:none}
+  .hbtn{height:34px;padding:0 14px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap;border:1px solid rgba(166,199,233,.25);color:#ccdbea;background:rgba(10,18,27,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .18s,color .18s,background .18s,transform .1s}
+  .hbtn:hover{border-color:rgba(166,199,233,.48);color:#fff}
+  .hbtn:active{transform:translateY(1px)}
+  .hbtn svg{flex:none}
+  .hbtn.export{border-color:rgba(255,159,67,.62);color:#ffc27d;background:rgba(255,159,67,.09);box-shadow:0 0 24px rgba(255,159,67,.10),inset 0 1px 0 rgba(255,226,186,.10)}
+  .hbtn.export:hover{border-color:rgba(255,159,67,.9);color:#fff;background:rgba(255,159,67,.16)}
+  .hbtn.primary{background:var(--amber);border-color:var(--amber);color:#1a1004;font-weight:800;box-shadow:0 8px 26px rgba(255,159,67,.28),inset 0 1px 0 rgba(255,255,255,.35);padding:0 17px}
+  .hbtn.primary:hover{filter:brightness(1.06);color:#160d03}
+  .hbtn.primary .plus{font-size:15px;font-weight:500;line-height:0;margin-top:-1px}
+  .export-note{position:absolute;right:40px;top:68px;z-index:5;font-family:var(--mono);font-size:8.5px;letter-spacing:.055em;color:#a7b9ca;text-align:right;text-shadow:0 1px 6px rgba(0,0,0,.9);white-space:nowrap}
+  .export-note b{color:#ffbf78;font-weight:700}
+  .export-note i{font-style:normal;color:#62798e;margin:0 4px}
+
+  /* ===== legend ===== */
+  .legend{position:absolute;right:40px;top:258px;z-index:8;display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:#8ea3b7;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+  .legend b{color:#c6d7e8;font-weight:600}
+  .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .legend i{width:5px;height:5px;border-radius:50%;display:inline-block}
+  .legend .a i{background:var(--amber);box-shadow:0 0 8px rgba(255,159,67,.8)}
+  .legend .m i{background:var(--mint);box-shadow:0 0 7px rgba(111,227,182,.55)}
+  .legend .c i{background:#6c8298}
+  .legend .l{width:16px;height:1px;background:linear-gradient(90deg,var(--amber),rgba(255,159,67,.2));display:inline-block}
+
+  /* ===== network svg ===== */
+  #network{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+  .wire{fill:none;stroke-linecap:round}
+  .wire-idle,.wf-wire.idle{stroke:rgba(138,169,199,.34);stroke-width:1.1;stroke-dasharray:4 7}
+  .wf-wire.mint{stroke:rgba(111,227,182,.32);stroke-width:1.15}
+  .wf-wire.active-dim{stroke:rgba(255,159,67,.26);stroke-width:1;stroke-dasharray:5 6}
+  .wire-cyan{stroke:rgba(123,209,250,.34);stroke-width:1.15}
+  .wire-amber{stroke:rgba(255,159,67,.42);stroke-width:1.25;stroke-dasharray:5 6}
+  .wire-active-soft{stroke:rgba(255,159,67,.3);stroke-width:8;filter:url(#blurGlow);transition:stroke .2s}
+  .wire-active{stroke:#ffa64d;stroke-width:2;filter:url(#lineGlow);transition:stroke .2s}
+  body.flow-sealed .wire-active{stroke:#6fe3b6}
+  body.flow-sealed .wire-active-soft{stroke:rgba(111,227,182,.24)}
+  body.flow-sealed .elabel .ek{color:#8ee4c8}
+  .port{fill:#0a131c;stroke-width:1.2}
+  .pulse{filter:url(#dotGlow)}
+  .wf-wire{transition:stroke .25s,stroke-dasharray .25s}
+
+  /* ===== nodes ===== */
+  .node{position:absolute;width:0;height:0;z-index:5;--s:58px}
+  .node.active{--s:66px}
+  .node.resource{--s:56px}
+  .node.ghost{--s:46px}
+  .node.receipt{--s:64px}
+  .orb{position:absolute;left:0;top:0;width:var(--s);height:var(--s);transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;color:#8bd3f7;background:radial-gradient(circle at 36% 28%,rgba(44,70,94,.96),rgba(7,15,23,.98) 68%);border:1px solid rgba(135,181,219,.46);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 0 0 6px rgba(123,209,250,.045),0 0 28px rgba(79,159,210,.16);font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.02em;transition:box-shadow .22s,border-color .22s,transform .22s}
+  .orb::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(123,209,250,.18);pointer-events:none}
+  .orb::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(157,193,226,.17);pointer-events:none}
+  .node.clickable .orb,.node.clickable .nt{cursor:pointer}
+  .node.clickable:hover .orb{transform:translate(-50%,-50%) scale(1.05);border-color:rgba(170,215,248,.8)}
+  .node.done .orb{color:#9aecd2;border-color:rgba(111,227,182,.68);background:radial-gradient(circle at 36% 28%,rgba(28,72,64,.94),rgba(8,22,22,.98) 68%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 6px rgba(111,227,182,.045),0 0 28px rgba(111,227,182,.18)}
+  .node.done .orb::before{border-color:rgba(111,227,182,.24)}
+  .node.done .orb::after{border-color:rgba(111,227,182,.15)}
+  .node.idle .orb{color:#94a8bb;border-color:rgba(137,161,185,.4);background:radial-gradient(circle at 36% 28%,rgba(34,51,66,.94),rgba(8,15,23,.98) 68%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 6px rgba(137,161,185,.03)}
+  .node.idle .orb::before{border-style:dashed;border-color:rgba(144,170,195,.28)}
+  .node.active .orb{font-size:19px;color:#ffd89c;border:1.5px solid rgba(255,159,67,.96);background:radial-gradient(circle at 36% 28%,#5a3d1e,#241c12 64%,#0d1115 100%);box-shadow:inset 0 0 24px rgba(255,159,67,.16),0 0 0 7px rgba(255,159,67,.09),0 0 48px rgba(255,159,67,.44)}
+  .node.active .orb::before{inset:-11px;border:1px solid rgba(255,159,67,.34)}
+  .node.active .orb::after{inset:8px;border-style:solid;border-color:rgba(255,159,67,.18)}
+  .node.active .ping,.node.receipt .ping{position:absolute;left:0;top:0;width:var(--s);height:var(--s);transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(255,159,67,.3);box-shadow:0 0 0 18px rgba(255,159,67,.025);z-index:-1;pointer-events:none}
+    .node.done .orb::after{animation:none}
+  .node.current.done .orb{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 6px rgba(111,227,182,.06),0 0 42px rgba(111,227,182,.34)}
+  .node.resource .orb{font-size:0}
+  .node.resource .orb::after{inset:6px;border-style:solid;border-color:rgba(123,209,250,.15)}
+  .node.resource.active-route .orb{color:#ffd79c;border-color:rgba(255,159,67,.9);background:radial-gradient(circle at 36% 28%,#52381d,#1d1912 64%,#0d1115 100%);box-shadow:inset 0 0 22px rgba(255,159,67,.14),0 0 0 7px rgba(255,159,67,.075),0 0 42px rgba(255,159,67,.36)}
+  .node.resource.active-route .orb::before{border-color:rgba(255,159,67,.3)}
+  .node.resource.active-route .orb::after{border-color:rgba(255,159,67,.16)}
+  .node.ghost .orb{border-style:dashed;border-color:rgba(255,159,67,.58);background:rgba(10,18,26,.62);color:#ffbf78;box-shadow:0 0 26px rgba(255,159,67,.1);font-size:20px;font-family:var(--sans);font-weight:400}
+  .node.ghost .orb::before,.node.ghost .orb::after{display:none}
+  .node.ghost:hover .orb{border-color:#ffc27d;background:rgba(255,159,67,.12)}
+  .node.receipt .orb{border:1.5px solid rgba(255,159,67,.92);color:#ffd79c;background:radial-gradient(circle at 36% 28%,#52381d,#1d1912 64%,#0d1115 100%);box-shadow:inset 0 0 22px rgba(255,159,67,.15),0 0 0 7px rgba(255,159,67,.08),0 0 44px rgba(255,159,67,.34)}
+  .node.receipt .orb::before{inset:-10px;border:1px solid rgba(255,159,67,.3)}
+  .node.receipt .orb::after{inset:7px;border-color:rgba(255,159,67,.16)}
+  .node.receipt.sealed .orb{border-color:rgba(111,227,182,.86);color:#a9efd8;background:radial-gradient(circle at 36% 28%,#23483e,#111e1c 64%,#0b1114 100%);box-shadow:inset 0 0 22px rgba(111,227,182,.12),0 0 0 7px rgba(111,227,182,.055),0 0 40px rgba(111,227,182,.25)}
+  .node.receipt.sealed .orb::before{border-color:rgba(111,227,182,.26)}
+  .node.receipt.rejected .orb{border-color:rgba(255,141,126,.8);color:#ffc3b9;background:radial-gradient(circle at 36% 28%,#4b2520,#201514 64%,#100f10 100%);box-shadow:inset 0 0 22px rgba(255,141,126,.1),0 0 0 6px rgba(255,141,126,.045),0 0 32px rgba(255,141,126,.18)}
+  .node.receipt.rejected .orb::before{border-color:rgba(255,141,126,.24)}
+  .nl{position:absolute;left:calc(var(--s)/2 + 14px);top:0;transform:translateY(-50%);white-space:nowrap;filter:drop-shadow(0 1px 5px rgba(0,0,0,.9))}
+  .nl.nl-left{left:auto;right:calc(var(--s)/2 + 14px);text-align:right}
+  .nk{font-family:var(--mono);font-size:7.5px;letter-spacing:.15em;color:#7f97ac;margin-bottom:3px}
+  .nt{font-size:17.5px;font-weight:800;letter-spacing:.045em;color:#edf6ff;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+  .ns{font-size:9.5px;color:#9ab0c4;letter-spacing:.03em;margin-top:4px;display:flex;align-items:center;gap:6px}
+  .nl-left .ns{justify-content:flex-end}
+  .ns::before{content:"";width:5px;height:5px;border-radius:50%;background:#72889c;flex:none;box-shadow:0 0 6px rgba(114,136,156,.4)}
+  .node.done .ns::before{background:var(--mint);box-shadow:0 0 6px rgba(111,227,182,.55)}
+  .node.active .ns::before,.node.receipt .ns::before,.node.resource.active-route .ns::before{background:var(--amber);box-shadow:0 0 7px rgba(255,159,67,.8)}
+  .node.receipt.sealed .ns::before{background:var(--mint);box-shadow:0 0 6px rgba(111,227,182,.55)}
+  .node.resource .ns::before{background:var(--cyan);box-shadow:0 0 6px rgba(123,209,250,.55)}
+  .node.active .nt,.node.receipt .nt{color:#ffe3bb}
+  .node.active .nk,.node.receipt .nk{color:#ffb864}
+  .node.receipt.sealed .nt{color:#d5f5e9}
+  .node.receipt.sealed .nk{color:#8ee4c8}
+  .node.receipt.rejected .nt{color:#ffd7d0}
+  .node.receipt.rejected .nk{color:#ffa79b}
+
+  /* central gate */
+  .gate-node{position:absolute;left:860px;top:482px;width:0;height:0;z-index:6}
+  .gate-core{position:absolute;left:0;top:0;width:156px;height:156px;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 32%,rgba(53,37,19,.97) 0%,rgba(20,22,25,.97) 58%,rgba(7,11,15,.99) 100%);border:1.5px solid rgba(255,159,67,.88);box-shadow:0 0 0 8px rgba(255,159,67,.055),0 0 76px rgba(255,159,67,.36),inset 0 0 32px rgba(255,159,67,.14)}
+  .gate-core::before{content:"";position:absolute;inset:-13px;border-radius:50%;border:1px dashed rgba(255,159,67,.34)}
+  .gate-core::after{content:"";position:absolute;inset:-27px;border-radius:50%;border:1px solid rgba(123,209,250,.17)}
+  .gc-k{font-family:var(--mono);font-size:7.5px;letter-spacing:.17em;color:#ffb561}
+  .gc-ic{margin-top:7px;filter:drop-shadow(0 0 10px rgba(255,159,67,.45))}
+  .gc-name{font-size:21px;font-weight:900;letter-spacing:.09em;color:#fff3df;margin-top:5px;text-shadow:0 0 18px rgba(255,159,67,.22)}
+  .gc-sub{font-size:8.5px;letter-spacing:.08em;color:#c5b296;margin-top:4px}
+  .gate-tag{position:absolute;left:730px;top:594px;width:260px;text-align:center;z-index:6;filter:drop-shadow(0 1px 6px rgba(0,0,0,.9))}
+  .gate-tag .gt1{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#bdf1df;letter-spacing:.05em}
+  .gate-tag .gt1 i{width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(111,227,182,.7)}
+  .gate-tag .gt2{font-family:var(--mono);font-size:8px;letter-spacing:.07em;color:#9db0c3;margin-top:4px}
+  .gate-tag .gt2 b{color:#ffd096;font-weight:600}
+
+  /* edge labels */
+  .elabel{position:absolute;z-index:6;filter:drop-shadow(0 2px 8px rgba(0,0,0,.95));white-space:nowrap;transition:color .2s}
+  .elabel.trigger{transform:translateX(-50%);text-align:center}
+  .elabel .ek{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:#ffb35f;margin-bottom:4px;transition:color .2s}
+  .elabel .et{font-size:11.5px;font-weight:600;color:#eaf4fe;letter-spacing:.025em}
+  .elabel .es{font-size:9px;color:#9bb0c4;margin-top:4px;letter-spacing:.02em}
+
+  /* bottom readout */
+  .bottom-fade{position:absolute;left:0;right:0;bottom:0;height:190px;z-index:7;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(4,8,13,.66) 26%,rgba(4,8,13,.94) 58%,#04080d 100%)}
+  .readout{position:absolute;left:40px;right:40px;top:846px;z-index:8;border-top:1px solid rgba(164,197,232,.2);padding-top:12px;display:grid;grid-template-columns:390px 386px 268px 1fr;gap:22px}
+  .ro-k{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:#69b7dd;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ro-k b{color:var(--amber);font-weight:700}
+  .ro-title-row{display:flex;align-items:center;gap:10px;margin-top:5px;flex-wrap:wrap}
+  .ro-title{font-size:22px;font-weight:900;letter-spacing:.045em;line-height:1.15;color:#fff}
+  .ro-status{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px;border-radius:99px;border:1px solid rgba(255,159,67,.5);background:rgba(255,159,67,.1);color:#ffd79e;font-size:9px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+  .ro-status i{width:4px;height:4px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px rgba(255,159,67,.8)}
+  .ro-status.done{border-color:rgba(111,227,182,.46);background:rgba(111,227,182,.075);color:#b9efdc}
+  .ro-status.done i{background:var(--mint);box-shadow:0 0 6px rgba(111,227,182,.7)}
+  .ro-status.red{border-color:rgba(255,141,126,.46);background:rgba(255,141,126,.075);color:#ffc0b7}
+  .ro-status.red i{background:var(--red);box-shadow:0 0 6px rgba(255,141,126,.6)}
+  .ro-status.idle{border-color:rgba(154,180,207,.42);background:rgba(154,180,207,.07);color:#c1d1e1}
+  .ro-status.idle i{background:#9ab0c4;box-shadow:none}
+  .ro-sub{font-size:9.5px;color:#9ab0c4;letter-spacing:.03em;margin-top:5px}
+  .ro-sub em{font-style:normal;color:#60778c;margin:0 5px}
+  .ro-note{font-size:9px;color:#8ea3b7;letter-spacing:.02em;margin-top:5px}
+  .ro-note a{color:#ffc27d;text-decoration:none;margin-left:7px}
+  .ro-note a:hover{text-decoration:underline}
+  .trace-k{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:#7d92a7;margin-bottom:7px}
+  .trace-line{display:flex;align-items:center;gap:7px;font-size:9.5px;line-height:1.7;white-space:nowrap;color:#c3d4e4}
+  .trace-line .tm{font-family:var(--mono);font-size:8px;color:#758ba0}
+  .trace-line .ar{color:#5f778d}
+  .trace-line .ok{color:#8ee4c8}
+  .trace-line .warm{color:#ffd096;font-weight:600}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .metric{padding-left:12px;border-left:1px solid rgba(164,197,232,.16)}
+  .metric:first-child{padding-left:0;border-left:none}
+  .m-k{font-size:8px;color:#7d92a7;letter-spacing:.05em}
+  .m-v{font-family:var(--mono);font-size:17px;font-weight:700;color:#f5faff;line-height:1.15;margin-top:4px;white-space:nowrap}
+  .m-v small{font-family:var(--sans);font-size:8.5px;color:#7d92a7;font-weight:400;margin-left:3px}
+  .m-s{font-size:8px;color:#7d92a7;margin-top:3px;white-space:nowrap}
+  .rules-inline{font-size:9px;color:#9ab0c4;margin-top:9px;letter-spacing:.02em;white-space:nowrap}
+  .rules-inline b{color:#8ee4c8;font-weight:600}
+  .dec-k{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:#7d92a7;text-align:right}
+  .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:9px;align-items:center}
+  .btn-ins{height:38px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;transition:filter .18s,border-color .18s,color .18s}
+  .btn-ins.approve{padding:0 18px;background:var(--amber);color:#1c1104;border:1px solid var(--amber);box-shadow:0 8px 26px rgba(255,159,67,.24),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-ins.approve:hover{filter:brightness(1.06)}
+  .btn-ins.reject{padding:0 14px;color:#cbd9e6;border:1px solid rgba(160,195,231,.25);background:rgba(113,148,181,.08);font-weight:500}
+  .btn-ins.reject:hover{border-color:rgba(255,159,67,.5);color:#fff}
+  .btn-ins.more{width:38px;border:1px solid rgba(160,195,231,.25);background:rgba(113,148,181,.08);color:#bdcfdf}
+  .btn-ins.more:hover{border-color:rgba(160,195,231,.5);color:#fff}
+  .btn-ins.ghost{padding:0 14px;color:#cbd9e6;border:1px solid rgba(160,195,231,.25);background:rgba(113,148,181,.08);font-weight:500}
+  .btn-ins.ghost:hover{border-color:rgba(255,159,67,.5);color:#fff}
+  .done-stamp{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 4px;font-size:11px;font-weight:700;color:#b9efdc;letter-spacing:.04em}
+  .done-stamp.red{color:#ffc0b7}
+  .dec-note{font-size:8.5px;color:#7d92a7;text-align:right;margin-top:7px;letter-spacing:.02em}
+  .foot{position:absolute;left:40px;right:40px;bottom:12px;z-index:9;display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.035em;color:#5d7287}
+  .foot .real{color:#8ea3b7}
+
+  /* ===== overlays : drawer + modal + toast ===== */
+  .overlay{position:fixed;inset:0;z-index:40;background:rgba(2,6,11,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .drawer{position:fixed;z-index:50;top:0;right:0;width:min(520px,100vw);height:100vh;background:linear-gradient(180deg,rgba(9,17,26,.985),rgba(5,10,16,.995));border-left:1px solid rgba(164,197,232,.2);box-shadow:-30px 0 90px rgba(0,0,0,.58);display:flex;flex-direction:column;overflow:hidden}
+  .drawer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--amber),rgba(123,209,250,.3) 45%,transparent)}
+  .drawer-body{flex:1;overflow-y:auto;padding:26px 26px 30px;scrollbar-width:thin;scrollbar-color:rgba(130,165,200,.3) transparent}
+  .dr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .dr-k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#69b7dd}
+  .dr-k b{color:var(--amber)}
+  .dr-title{font-size:25px;font-weight:900;letter-spacing:.04em;margin-top:7px;line-height:1.2}
+  .dr-sub{font-size:11px;line-height:1.7;color:#8fa4b8;margin-top:8px;letter-spacing:.02em}
+  .dr-close{width:32px;height:32px;border-radius:50%;border:1px solid rgba(160,195,231,.25);display:grid;place-items:center;color:#9ab0c4;font-size:13px;flex:none;transition:.18s}
+  .dr-close:hover{border-color:var(--amber);color:#ffc27d;background:rgba(255,159,67,.08)}
+  .dr-tool{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:13px 0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .dr-tool-meta{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:#8ea3b7}
+  .dr-tool-meta b{color:#ffcf99}
+  .mini-btn{height:30px;padding:0 11px;border-radius:8px;border:1px solid rgba(255,159,67,.45);color:#ffc98d;background:rgba(255,159,67,.08);font-size:10.5px;font-weight:700;letter-spacing:.03em;display:inline-flex;align-items:center;gap:5px;transition:.18s;white-space:nowrap}
+  .mini-btn:hover{border-color:rgba(255,159,67,.8);color:#fff;background:rgba(255,159,67,.15)}
+  .mini-btn.ghost{border-color:rgba(160,195,231,.24);color:#bfd0e2;background:rgba(113,148,181,.06)}
+  .mini-btn.ghost:hover{border-color:rgba(160,195,231,.5);color:#fff}
+  .mini-btn.red{border-color:rgba(255,141,126,.35);color:#ffb4a9;background:rgba(255,141,126,.06)}
+  .mini-btn.red:hover{border-color:rgba(255,141,126,.65);color:#fff}
+  .rule-row{display:flex;align-items:flex-start;gap:11px;padding:14px 0;border-bottom:1px solid rgba(154,188,224,.1)}
+  .rule-row:last-child{border-bottom:none}
+  .rule-state{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none;border:1.5px solid rgba(111,227,182,.65);background:rgba(111,227,182,.2);box-shadow:0 0 8px rgba(111,227,182,.3)}
+  .rule-row.off .rule-state{border-color:rgba(131,153,176,.5);background:transparent;box-shadow:none}
+  .rule-main{flex:1;min-width:0}
+  .rule-name{font-size:13px;font-weight:700;color:#eaf4fe;letter-spacing:.03em;line-height:1.45}
+  .rule-row.off .rule-name{color:#8fa4b8}
+  .rule-meta{font-size:9.5px;color:#879eb3;margin-top:4px;letter-spacing:.02em;line-height:1.55}
+  .rule-meta em{font-style:normal;color:#5f788f;margin:0 5px}
+  .rule-actions{display:flex;align-items:center;gap:8px;flex:none;padding-top:1px}
+  .tiny-link{font-size:9.5px;color:#9db2c6;letter-spacing:.02em;padding:3px 0;white-space:nowrap}
+  .tiny-link:hover{color:#ffc27d}
+  .tiny-link.red:hover{color:#ffb0a5}
+  .switch{width:32px;height:18px;border-radius:99px;border:1px solid rgba(140,168,198,.35);background:rgba(20,33,46,.8);position:relative;flex:none;transition:.18s}
+  .switch::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#8096aa;transition:.18s}
+  .switch.on{border-color:rgba(111,227,182,.55);background:rgba(111,227,182,.16)}
+  .switch.on::after{left:16px;background:#9aecd2;box-shadow:0 0 7px rgba(111,227,182,.55)}
+  .rule-form{margin-top:14px;padding:14px 0 15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:11px}
+  .field-label{display:block;font-size:9.5px;color:#93a9bd;letter-spacing:.05em;margin-bottom:5px}
+  .field-input,.field-select,.field-textarea{width:100%;height:36px;border-radius:8px;border:1px solid rgba(154,188,224,.22);background:rgba(7,14,22,.74);color:#eff7ff;padding:0 11px;font-size:12px;font-family:var(--sans);outline:none;transition:border-color .18s}
+  .field-textarea{height:70px;padding:9px 11px;resize:vertical;line-height:1.5}
+  .field-input:focus,.field-select:focus,.field-textarea:focus{border-color:rgba(255,159,67,.65)}
+  .field-input::placeholder{color:#5e758b}
+  .form-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  .ledger-tabs{display:flex;gap:15px;margin-top:18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .ledger-tabs::-webkit-scrollbar{display:none}
+  .ledger-tab{padding:9px 0 10px;font-size:10.5px;color:#8da3b8;letter-spacing:.03em;white-space:nowrap;border-bottom:2px solid transparent;position:relative;top:1px}
+  .ledger-tab.on{color:#fff;font-weight:700;border-bottom-color:var(--amber)}
+  .led-row{width:100%;text-align:left;display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:start;padding:14px 2px;border-bottom:1px solid rgba(154,188,224,.1);transition:background .18s}
+  .led-row:hover{background:rgba(123,209,250,.035)}
+  .led-row.current{background:linear-gradient(90deg,rgba(255,159,67,.07),transparent 62%);box-shadow:inset 2px 0 0 rgba(255,159,67,.8)}
+  .led-wf{font-family:var(--mono);font-size:9px;color:#72bfe5;letter-spacing:.03em;padding-top:2px}
+  .led-wf.amber{color:#ffb561}
+  .led-title{font-size:12.5px;font-weight:700;color:#eaf4fe;letter-spacing:.025em;line-height:1.4}
+  .led-sub{font-size:9.5px;color:#879eb3;margin-top:4px;letter-spacing:.02em;line-height:1.5}
+  .led-side{text-align:right}
+  .led-status{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px;border-radius:99px;border:1px solid rgba(255,159,67,.45);background:rgba(255,159,67,.075);color:#ffd29c;font-size:8.5px;font-weight:700;white-space:nowrap}
+  .led-status.done{border-color:rgba(111,227,182,.4);background:rgba(111,227,182,.06);color:#b9efdc}
+  .led-status.red{border-color:rgba(255,141,126,.4);background:rgba(255,141,126,.06);color:#ffc0b7}
+  .led-status.idle{border-color:rgba(154,180,207,.35);background:rgba(154,180,207,.06);color:#c1d1e1}
+  .led-id{font-family:var(--mono);font-size:8px;color:#687f94;margin-top:5px;display:block;white-space:nowrap}
+  .node-panel-sec{margin-top:20px}
+  .node-panel-k{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:#73bfe4;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .prow{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid rgba(154,188,224,.1)}
+  .pdot{width:9px;height:9px;border-radius:50%;flex:none;background:#7bd1fa;box-shadow:0 0 7px rgba(123,209,250,.5)}
+  .pdot.amber{background:var(--amber);box-shadow:0 0 8px rgba(255,159,67,.7)}
+  .pdot.mint{background:var(--mint);box-shadow:0 0 7px rgba(111,227,182,.55)}
+  .pdot.idle{background:#71879c;box-shadow:none}
+  .prow-main{flex:1;min-width:0}
+  .prow-t{font-size:12px;font-weight:700;color:#eaf4fe;letter-spacing:.03em}
+  .prow-s{font-size:9px;color:#879eb3;margin-top:3px;line-height:1.5}
+  .prow-link{font-size:9.5px;color:#ffc27d;text-decoration:none;white-space:nowrap}
+  .prow-link:hover{text-decoration:underline}
+  .info-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(154,188,224,.1);font-size:10.5px}
+  .info-row .ik{color:#879eb3;white-space:nowrap}
+  .info-row .iv{color:#d5e4f2;text-align:right;line-height:1.55}
+  .info-row .iv.mint{color:#9aecd2}
+  .info-row .iv.warm{color:#ffcf99}
+  .settings-block{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+  .settings-block h4{font-size:11px;letter-spacing:.08em;color:#c8d8e8;margin:0 0 10px;font-weight:700}
+  .settings-form{display:flex;gap:8px;align-items:flex-end}
+  .settings-form .field{flex:1}
+  .settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .note-small{font-size:9px;line-height:1.7;color:#71879d;margin-top:10px;letter-spacing:.02em}
+
+  .modal-wrap{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal-mask{position:absolute;inset:0;background:rgba(2,6,11,.76);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .modal-box{position:relative;z-index:1;width:min(460px,100%);max-height:88vh;overflow-y:auto;background:linear-gradient(160deg,#0d1b2b,#07111d);border:1px solid rgba(160,195,231,.28);border-radius:18px;padding:24px;box-shadow:0 40px 120px rgba(0,0,0,.72)}
+  .modal-box.wide{width:min(560px,100%)}
+  .modal-box::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#ffc27a,#7fe4ff 55%,transparent)}
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .modal-k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#ffbd76;margin-bottom:7px}
+  .modal-title{font-size:22px;font-weight:900;letter-spacing:.035em;margin:0;line-height:1.25}
+  .modal-x{width:32px;height:32px;border-radius:50%;border:1px solid rgba(160,195,231,.25);color:#9ab0c4;font-size:13px;flex:none}
+  .modal-x:hover{border-color:var(--amber);color:#ffc27d}
+  .modal-desc{font-size:11.5px;line-height:1.75;color:#92a8bd;margin:12px 0 16px;letter-spacing:.02em}
+  .modal-body{display:grid;gap:14px}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .wf-opt{display:flex;align-items:center;gap:9px;border:1px solid rgba(154,188,224,.2);border-radius:9px;padding:9px 10px;background:rgba(8,16,25,.5);font-size:11.5px;font-weight:600;color:#c6d6e6;text-align:left;transition:.18s}
+  .wf-opt:hover{border-color:rgba(255,159,67,.5);color:#fff}
+  .wf-opt.on{border-color:rgba(255,159,67,.72);background:rgba(255,159,67,.1);color:#ffe1b6;box-shadow:0 0 18px rgba(255,159,67,.08)}
+  .wf-opt .num{font-family:var(--mono);font-size:9px;color:#72bfe5;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(123,209,250,.3);flex:none}
+  .wf-opt.on .num{color:#ffd094;border-color:rgba(255,159,67,.55)}
+  .check-list{display:grid;gap:5px;margin-top:2px}
+  .check-item{display:flex;align-items:center;gap:7px;font-size:10px;color:#b7cada}
+  .check-item::before{content:"✓";color:#8ee4c8;font-size:10px;font-weight:700}
+  .modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+  .mbtn{height:40px;border-radius:10px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.04em;transition:.18s;white-space:nowrap}
+  .mbtn.primary{background:var(--amber);color:#1c1104;border:1px solid var(--amber);box-shadow:0 8px 26px rgba(255,159,67,.2)}
+  .mbtn.primary:hover{filter:brightness(1.06)}
+  .mbtn.ghost{background:rgba(113,148,181,.08);border:1px solid rgba(160,195,231,.25);color:#cbd9e6;font-weight:500}
+  .mbtn.ghost:hover{border-color:rgba(160,195,231,.5);color:#fff}
+  .form-error{font-size:10px;color:#ff9f90;min-height:14px;line-height:1.5}
+  .unlock-input{width:100%;height:42px;border-radius:10px;border:1px solid rgba(154,188,224,.25);background:rgba(6,13,21,.8);color:#fff;padding:0 13px;font-size:14px;letter-spacing:.12em;font-family:var(--mono);outline:none}
+  .unlock-input:focus{border-color:rgba(255,159,67,.68)}
+  .toast{position:fixed;left:50%;bottom:82px;transform:translate(-50%,14px);z-index:90;padding:11px 16px;border-radius:10px;border:1px solid rgba(160,195,231,.26);background:rgba(8,16,25,.96);color:#eaf4fe;font-size:11.5px;letter-spacing:.03em;box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:min(92vw,520px);text-align:center;line-height:1.5}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== mobile layout ===== */
+  .m-bg{display:none}
+  @media (max-width:1100px){
+    html,body{height:auto!important;min-height:100%}
+    body{overflow-y:auto;background:var(--bg)}
+    .stage-wrap{display:none!important}
+    #mobileView{display:block;position:relative;max-width:640px;margin:0 auto;padding-bottom:28px;z-index:2}
+    .m-bg{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#04080d}
+    .m-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.08) brightness(.64)}
+    .m-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,13,.82) 0%,rgba(4,9,14,.58) 28%,rgba(4,8,13,.92) 68%,#04080d 100%)}
+    .m-top{position:sticky;top:0;z-index:25;height:54px;padding:0 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(164,197,232,.15);background:rgba(4,8,13,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+    .m-top .brand{min-width:0;gap:9px}
+    .m-top .brand-mark{width:25px;height:25px}
+    .m-top .brand-name{font-size:13.5px}
+    .m-top .brand-sub{display:none}
+    .m-top .admin-chip{margin-left:auto;height:26px;font-size:9px}
+    .m-tabs{display:flex;gap:18px;overflow-x:auto;padding:0 16px;border-bottom:1px solid rgba(164,197,232,.12);scrollbar-width:none;background:rgba(4,8,13,.55);position:sticky;top:54px;z-index:24;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    .m-tabs::-webkit-scrollbar{display:none}
+    .m-tabs a{height:40px;display:inline-flex;align-items:center;font-size:11.5px;color:#8da2b7;text-decoration:none;white-space:nowrap;position:relative;letter-spacing:.04em}
+    .m-tabs a.active{color:#fff;font-weight:700}
+    .m-tabs a.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--amber);box-shadow:0 0 10px rgba(255,159,67,.7)}
+    .m-hero{padding:18px 16px 10px;position:relative}
+    .m-hero .hero-kicker{font-size:8px;letter-spacing:.15em;gap:7px}
+    .m-hero .hero-kicker::before{width:13px}
+    .m-hero h1{font-size:31px;line-height:1.17;margin-top:9px;letter-spacing:.02em}
+    .m-hero .hero-sub{font-size:11.5px;line-height:1.7;margin-top:10px;color:#b6c7d8}
+    .m-hero .hero-stats{font-size:8px;flex-wrap:wrap;gap:6px;row-gap:5px;margin-top:9px;line-height:1.5}
+    .m-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:13px}
+    .m-actions .live-chip{font-size:9.5px;width:100%;margin-bottom:2px}
+    .m-actions .hbtn{height:32px;font-size:10.5px;padding:0 11px;gap:5px;background:rgba(8,15,24,.82)}
+    .m-actions .hbtn.export{background:rgba(255,159,67,.1)}
+    .m-actions .hbtn.primary{padding:0 14px;background:var(--amber);border-color:var(--amber);color:#1a1004;font-weight:800}
+    .m-actions .hbtn.primary:hover{background:var(--amber);color:#1a1004}
+    .m-export-note{font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;color:#9bb0c4;margin-top:9px;line-height:1.7}
+    .m-export-note b{color:#ffbf78}
+    .m-export-note i{font-style:normal;color:#5e768b;margin:0 4px}
+    .m-legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:10px 16px 4px;font-family:var(--mono);font-size:8px;color:#93a9bd;letter-spacing:.05em}
+    .m-legend span{display:inline-flex;align-items:center;gap:5px}
+    .m-legend i{width:5px;height:5px;border-radius:50%;display:inline-block}
+    .m-legend .a i{background:var(--amber);box-shadow:0 0 7px rgba(255,159,67,.75)}
+    .m-legend .m i{background:var(--mint);box-shadow:0 0 6px rgba(111,227,182,.5)}
+    .m-legend .c i{background:#6c8298}
+    .m-flow{padding:8px 16px 0}
+    .m-sec-k{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:#6db7db;padding:8px 0 6px;border-bottom:1px solid rgba(154,188,224,.13)}
+    .m-node{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(154,188,224,.1);text-decoration:none}
+    .m-node:last-child{border-bottom:none}
+    .m-orb{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;font-family:var(--mono);font-size:13px;font-weight:700;color:#8bd3f7;border:1px solid rgba(135,181,219,.46);background:radial-gradient(circle at 36% 28%,rgba(44,70,94,.96),rgba(7,15,23,.98) 68%);box-shadow:0 0 0 4px rgba(123,209,250,.04),0 0 22px rgba(79,159,210,.15)}
+    .m-node.done .m-orb{color:#9aecd2;border-color:rgba(111,227,182,.68);background:radial-gradient(circle at 36% 28%,rgba(28,72,64,.94),rgba(8,22,22,.98) 68%);box-shadow:0 0 0 4px rgba(111,227,182,.04),0 0 22px rgba(111,227,182,.16)}
+    .m-node.idle .m-orb{color:#94a8bb;border-color:rgba(137,161,185,.4);background:radial-gradient(circle at 36% 28%,rgba(34,51,66,.94),rgba(8,15,23,.98) 68%)}
+    .m-node.active .m-orb{color:#ffd89c;border:1.5px solid rgba(255,159,67,.96);background:radial-gradient(circle at 36% 28%,#5a3d1e,#241c12 64%,#0d1115 100%);box-shadow:0 0 0 5px rgba(255,159,67,.08),0 0 30px rgba(255,159,67,.4)}
+    .m-node-copy{flex:1;min-width:0}
+    .m-node-k{font-family:var(--mono);font-size:7px;letter-spacing:.13em;color:#7f97ac;margin-bottom:2px}
+    .m-node.active .m-node-k{color:#ffb864}
+    .m-node-t{font-size:14px;font-weight:800;color:#eef6ff;letter-spacing:.035em;line-height:1.3}
+    .m-node-s{font-size:9px;color:#95abbe;margin-top:3px;line-height:1.45}
+    .m-go{font-size:9px;color:#ffc27d;border:1px solid rgba(255,159,67,.3);border-radius:6px;padding:5px 7px;text-decoration:none;white-space:nowrap;flex:none}
+    .m-connector{width:1px;height:18px;margin-left:21px;background:rgba(154,188,224,.28);position:relative}
+    .m-connector.on{background:rgba(255,159,67,.75);box-shadow:0 0 9px rgba(255,159,67,.45)}
+    .m-connector::after{content:"";position:absolute;left:-1px;bottom:-2px;width:3px;height:3px;border-radius:50%;background:#76a4c6}
+    .m-connector.on::after{background:var(--amber);box-shadow:0 0 6px rgba(255,159,67,.8)}
+    .m-gate-wrap{display:flex;flex-direction:column;align-items:center;padding:14px 0 10px;position:relative}
+    .m-gate-orb{width:122px;height:122px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 32%,rgba(53,37,19,.98) 0%,rgba(20,22,25,.98) 58%,rgba(7,11,15,.99) 100%);border:1.5px solid rgba(255,159,67,.88);box-shadow:0 0 0 7px rgba(255,159,67,.055),0 0 56px rgba(255,159,67,.32),inset 0 0 24px rgba(255,159,67,.12);position:relative}
+    .m-gate-orb::before{content:"";position:absolute;inset:-11px;border-radius:50%;border:1px dashed rgba(255,159,67,.3)}
+    .m-gate-orb .gc-name{font-size:17px;margin-top:4px}
+    .m-gate-orb .gc-k{font-size:6.5px}
+    .m-gate-orb .gc-sub{font-size:7.5px;margin-top:4px}
+    .m-gate-tag{text-align:center;margin-top:13px}
+    .m-gate-tag .gt1{font-size:9px;color:#bdf1df;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+    .m-gate-tag .gt1 i{width:4px;height:4px;border-radius:50%;background:var(--mint);box-shadow:0 0 6px rgba(111,227,182,.7)}
+    .m-gate-tag .gt2{font-family:var(--mono);font-size:7.5px;color:#9db0c3;margin-top:4px}
+    .m-receipt{display:flex;align-items:center;gap:11px;padding:12px 0 2px}
+    .m-receipt-orb{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;border:1.4px solid rgba(255,159,67,.9);background:radial-gradient(circle at 36% 28%,#52381d,#1d1912 64%,#0d1115 100%);color:#ffd79c;box-shadow:0 0 28px rgba(255,159,67,.3)}
+    .m-receipt-orb.sealed{border-color:rgba(111,227,182,.8);color:#a9efd8;background:radial-gradient(circle at 36% 28%,#23483e,#111e1c 64%,#0b1114 100%);box-shadow:0 0 26px rgba(111,227,182,.22)}
+    .readout.m-readout{position:static;left:auto;right:auto;top:auto;display:block;margin:14px 16px 0;padding:13px 0 0;border-top:1px solid rgba(164,197,232,.2);background:none}
+    .readout.m-readout > div{margin-bottom:15px}
+    .readout.m-readout > div:last-child{margin-bottom:0}
+    .m-readout .dec-k{text-align:left}
+    .m-readout .dec-note{text-align:left}
+    .m-readout .actions{justify-content:flex-start;flex-wrap:wrap;margin-top:10px}
+    .m-readout .ro-title{font-size:22px}
+    .m-readout .trace-line{white-space:normal;flex-wrap:wrap;line-height:1.8;gap:4px 6px}
+    .m-readout .rules-inline{white-space:normal;line-height:1.65}
+    .m-readout .btn-ins{height:40px}
+    .m-readout .done-stamp{height:40px}
+    .m-foot{padding:18px 16px 0;display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:7.5px;line-height:1.6;color:#5d7287;letter-spacing:.03em}
+    .m-foot .real{color:#8ea3b7}
+    .toast{bottom:22px}
+    .drawer{top:8vh;left:0;right:0;width:auto;height:92vh;border-left:0;border-top:1px solid rgba(164,197,232,.22);border-radius:16px 16px 0 0;box-shadow:0 -30px 90px rgba(0,0,0,.55)}
+    .drawer::before{left:18px;right:18px;top:0;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,transparent,var(--amber),rgba(123,209,250,.35),transparent)}
+    .drawer-body{padding:20px 18px 26px}
+    .dr-title{font-size:22px}
+    .modal-box{padding:20px 17px 18px;border-radius:16px}
+    .modal-title{font-size:20px}
+    .opt-grid{gap:7px}
+    .modal-actions .mbtn{flex:1;padding:0 10px}
+    .led-row{grid-template-columns:58px 1fr auto;gap:9px}
+    .settings-form{flex-wrap:wrap}
+    .settings-form .field{min-width:100%}
+  }
+  @media (max-width:400px){
+    .m-hero h1{font-size:28px}
+    .m-actions .hbtn{font-size:10px;padding:0 9px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage-wrap" id="stageWrap">
+<div class="app" id="app">
+  <!-- ===== cinematic scene ===== -->
+  <div class="scene" aria-hidden="true">
+    <img class="scene-img" src="assets/dispatch-gate.webp" alt="">
+    <div class="scene-shade"></div>
+    <div class="scene-grain"></div>
+    <div class="watermark">DISPATCH</div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M2 4.2h6.2M2 8h9.2M2 11.8h4.2" stroke="#FF9F43" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="11.8" cy="4.2" r="1.45" fill="#FF9F43"/>
+          <path d="M11 10.2l1.5 1.5 2.2-3" stroke="#DDF2FF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-name">凌哥工作台</div>
+      <div class="brand-sub">LING WORKBENCH</div>
+    </div>
+    <nav class="nav" aria-label="调度中心视图">
+      <a href="#gate" class="active" data-panel="gate">总闸</a>
+      <a href="#rules" data-panel="rules">规矩</a>
+      <a href="#ledger" data-panel="ledger">回执账本</a>
+      <a href="#nodes" data-panel="nodes">节点</a>
+      <a href="#settings" data-panel="settings">设置</a>
+    </nav>
+    <div class="top-right">
+      <div class="date" id="topDate"><b>12月21日</b> 周一</div>
+      <div class="top-sep"></div>
+      <button class="admin-chip" type="button" data-action="admin" data-admin-chip><i></i><span data-admin-text>只读访客 · 点击解锁</span></button>
+      <div class="identity"><div class="avatar">凌</div><span>凌哥 · 指挥席</span></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-kicker"><b>SCHEDULING CONTROL</b> · 调度中心 / 传导网络 · <span data-today-short>12.21</span></div>
+      <h1>AI 各自开工，<br><span class="accent">一闸统一收口。</span></h1>
+      <div class="hero-sub">四路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。</div>
+      <div class="hero-stats"><span><b>4</b> 条工作流接入</span><em>/</em><span><b id="statRulesCount">3</b> 道规矩红线</span><em>/</em><span><b>2 / 2</b> 节点在线</span><em>/</em><span>全部套餐内 · <b>¥0</b></span></div>
+    </div>
+    <div class="hero-actions">
+      <button class="live-chip" type="button" id="replayToggle" data-action="replay-toggle" aria-pressed="true"><i></i><span>动态回放</span></button>
+      <button class="hbtn" type="button" data-action="replay-pulse"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M20 5v6h-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>重播脉冲</button>
+      <button class="hbtn export" type="button" data-action="export"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>导出视频</button>
+      <button class="hbtn primary" type="button" data-action="dispatch"><span class="plus">＋</span>派活</button>
+    </div>
+    <div class="export-note"><b>导出视频</b> · 调度回放逐帧渲染<i>/</i>1080p60<i>·</i>30 秒<i>·</i>本地导出<i>·</i>0 Tokens</div>
+  </section>
+
+  <div class="legend">
+    <b>PROPAGATION / 传导态</b>
+    <span class="a"><i></i><span id="legendActiveCount">传导中 1</span></span>
+    <span class="m"><i></i><span id="legendSealedCount">已封存 2</span></span>
+    <span class="c"><i></i><span id="legendIdleCount">待下令 1</span></span>
+    <span><i class="l"></i>当前回执链路</span>
+  </div>
+
+  <!-- ===== network graph ===== -->
+  <svg id="network" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" aria-hidden="true">
+    <defs>
+      <filter id="blurGlow" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="lineGlow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="1.2"/></filter>
+      <filter id="dotGlow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3"/></filter>
+      <radialGradient id="hubHalo" cx="50%" cy="50%" r="50%"><stop stop-color="#FF9F43" stop-opacity=".16"/><stop offset=".55" stop-color="#FF9F43" stop-opacity=".06"/><stop offset="1" stop-color="#FF9F43" stop-opacity="0"/></radialGradient>
+    </defs>
+
+    <circle cx="860" cy="482" r="248" stroke="#8BB4D6" stroke-opacity=".12" stroke-dasharray="1 9"/>
+    <circle cx="860" cy="482" r="178" stroke="#8BB4D6" stroke-opacity=".16"/>
+    <circle cx="860" cy="482" r="178" stroke="#FF9F43" stroke-opacity=".62" stroke-width="1.5" stroke-dasharray="210 908" stroke-dashoffset="-40" transform="rotate(-58 860 482)"/>
+    <circle cx="860" cy="482" r="118" stroke="#7BD1FA" stroke-opacity=".24" stroke-dasharray="3 7"/>
+    <circle cx="860" cy="482" r="248" stroke="#7BD1FA" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="96 1460" stroke-dashoffset="-100" transform="rotate(24 860 482)"/>
+    <circle cx="860" cy="482" r="295" fill="url(#hubHalo)"/>
+    <g stroke="#9EC6E7" stroke-opacity=".4" stroke-width="1">
+      <path d="M860 186v-20M860 797v-18M564 482h-22M1167 482h22"/>
+      <path d="M652 274l-13-12M1068 690l13 12M1068 274l13-12M652 690l-13 12"/>
+      <path d="M860 304v10M860 650v10M682 482h10M1028 482h10"/>
+    </g>
+    <g fill="#9FC7E7" fill-opacity=".62" font-family="'DejaVu Sans Mono',monospace" font-size="8" letter-spacing="1.4">
+      <text x="552" y="712">GATE TELEMETRY · 12.21</text>
+    </g>
+
+    <!-- 4 workflow wires (dim states, updated by JS) -->
+    <path class="wire wf-wire idle" data-wf="03" d="M339 310 C430 303 650 372 782 444"/>
+    <path class="wire wf-wire mint" data-wf="04" d="M309 452 C420 452 625 470 782 476"/>
+    <path class="wire wf-wire mint" data-wf="05" d="M344 590 C470 590 650 560 790 522"/>
+    <path class="wire wf-wire active-dim" data-wf="06" d="M413 720 C520 715 680 650 790 516"/>
+
+    <!-- inactive resource branches -->
+    <path class="wire wire-cyan" d="M927 444 C1040 420 1175 365 1276 352"/>
+    <path class="wire wire-cyan" d="M938 482 C1070 482 1195 490 1296 494"/>
+
+    <!-- selected receipt active chain -->
+    <path id="activeSrcGlow" class="wire wire-active-soft" d="M413 720 C520 715 680 650 790 516"/>
+    <path id="activeSrc" class="wire wire-active" d="M413 720 C520 715 680 650 790 516"/>
+    <path id="activeMainGlow" class="wire wire-active-soft" d="M931 515 C1040 560 1160 605 1267 635"/>
+    <path id="activeMain" class="wire wire-active" d="M931 515 C1040 560 1160 605 1267 635"/>
+    <path id="activeEndGlow" class="wire wire-active-soft" d="M1290 671 C1245 720 1170 748 1086 756"/>
+    <path id="activeEnd" class="wire wire-active" d="M1290 671 C1245 720 1170 748 1086 756"/>
+
+    <path id="arrowSrc" d="" stroke="#FFB765" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1240 619l15 8-17 5" stroke="#FFB765" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1106 752l-16 9 13 9" stroke="#FFB765" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g class="port" id="portLayer">
+      <circle cx="413" cy="720" r="3.2" stroke="#FF9F43"/>
+      <circle cx="790" cy="516" r="3.4" stroke="#FF9F43"/>
+      <circle cx="931" cy="515" r="3.4" stroke="#FF9F43"/>
+      <circle cx="1267" cy="635" r="3.2" stroke="#FF9F43"/>
+      <circle cx="1290" cy="671" r="3.2" stroke="#FF9F43"/>
+      <circle cx="1086" cy="756" r="3.2" stroke="#FF9F43"/>
+      <circle cx="782" cy="444" r="3" stroke="#7BD1FA"/><circle cx="782" cy="476" r="3" stroke="#6FE3B6"/>
+      <circle cx="790" cy="522" r="3" stroke="#6FE3B6"/><circle cx="838" cy="556" r="2.8" stroke="#FFB05E"/>
+      <circle cx="927" cy="444" r="3" stroke="#7BD1FA"/><circle cx="938" cy="482" r="3" stroke="#7BD1FA"/>
+    </g>
+    <g id="pulseLayer"></g>
+  </svg>
+
+  <!-- ===== workflow nodes ===== -->
+  <div class="node idle clickable" id="node03" data-wf="03" style="left:310px;top:310px">
+    <div class="orb">03</div>
+    <div class="nl nl-left">
+      <div class="nk" id="nk03">WORKFLOW / 03</div>
+      <div class="nt">探索空间</div>
+      <div class="ns" id="ns03">手动 · 今日更新待下令</div>
+    </div>
+  </div>
+  <div class="node done clickable" id="node04" data-wf="04" style="left:280px;top:452px">
+    <div class="orb">04</div>
+    <div class="nl nl-left">
+      <div class="nk" id="nk04">WORKFLOW / 04</div>
+      <div class="nt">创作编辑部</div>
+      <div class="ns" id="ns04">手动 · 回执已封存</div>
+    </div>
+  </div>
+  <div class="node done clickable" id="node05" data-wf="05" style="left:315px;top:590px">
+    <div class="orb">05</div>
+    <div class="nl nl-left">
+      <div class="nk" id="nk05">WORKFLOW / 05</div>
+      <div class="nt">产业决策推演</div>
+      <div class="ns" id="ns05">手动 · 回执已封存</div>
+    </div>
+  </div>
+  <div class="node active clickable" id="node06" data-wf="06" style="left:380px;top:730px">
+    <span class="ping"></span>
+    <div class="orb">06</div>
+    <div class="nl nl-left">
+      <div class="nk" id="nk06">WORKFLOW / 06 · 传导中</div>
+      <div class="nt">数学馆</div>
+      <div class="ns" id="ns06">新提交触发 · 项目上线检查待验收</div>
+    </div>
+  </div>
+
+  <!-- manual dispatch ghost node -->
+  <div class="node ghost clickable" id="manualNode" data-action="dispatch" style="left:570px;top:806px" role="button" tabindex="0" aria-label="手动派活">
+    <div class="orb">＋</div>
+    <div class="nl nl-left">
+      <div class="nk">MANUAL / ADHOC</div>
+      <div class="nt" style="font-size:15px">手动派活</div>
+      <div class="ns">随时发起 · 凌哥拍板</div>
+    </div>
+  </div>
+
+  <!-- central gate -->
+  <div class="gate-node">
+    <div class="gate-core">
+      <div class="gc-k">GATE 01 / 总闸</div>
+      <div class="gc-ic">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M7 5v18M21 5v18" stroke="#FF9F43" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7 10h14M7 18h14" stroke="#FFB561" stroke-opacity=".75" stroke-width="1.4"/>
+          <circle cx="14" cy="14" r="3" fill="#FFE0B5"/>
+          <circle cx="14" cy="14" r="6.2" stroke="#FF9F43" stroke-opacity=".5" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="gc-name">凌哥总闸</div>
+      <div class="gc-sub">规矩 · 鉴权 · 统一回执</div>
+    </div>
+  </div>
+  <div class="gate-tag">
+    <div class="gt1"><i></i>闸门在线 · <span id="gateTagRules">3 条红线生效</span></div>
+    <div class="gt2">当前回执校验 <b id="gateTagPass">3 / 3</b> · 硬拦截 <b id="gateTagBlocked">0</b> 次</div>
+  </div>
+
+  <!-- ===== resource nodes ===== -->
+  <div class="node resource" style="left:1305px;top:352px">
+    <div class="orb">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><circle cx="18.5" cy="18.5" r="1.6" fill="currentColor"/></svg>
+    </div>
+    <div class="nl">
+      <div class="nk">RESOURCE / MODEL</div>
+      <div class="nt">方舟模型</div>
+      <div class="ns">文本 · 图像生成</div>
+    </div>
+  </div>
+  <div class="node resource" style="left:1325px;top:494px">
+    <div class="orb">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 18.2h9.6a4 4 0 0 0 .7-7.9 5.7 5.7 0 0 0-10.9-1.6 4.8 4.8 0 0 0 .6 9.5z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="nl">
+      <div class="nk">RESOURCE / CLOUD</div>
+      <div class="nt">火山服务</div>
+      <div class="ns">APIG · 函数 · TOS</div>
+    </div>
+  </div>
+  <div class="node resource active-route" style="left:1295px;top:642px">
+    <span class="ping"></span>
+    <div class="orb">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4.5" width="16" height="6" rx="1.6" stroke="currentColor" stroke-width="1.35"/><rect x="4" y="13.5" width="16" height="6" rx="1.6" stroke="currentColor" stroke-width="1.35"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/><circle cx="7.5" cy="16.5" r="1" fill="currentColor"/></svg>
+    </div>
+    <div class="nl">
+      <div class="nk">RESOURCE / NODE · 接收执行</div>
+      <div class="nt">执行节点</div>
+      <div class="ns">本机 Windows · 云主机</div>
+    </div>
+  </div>
+
+  <!-- receipt node -->
+  <div class="node receipt clickable" id="receiptNode" style="left:1060px;top:776px" role="button" tabindex="0" aria-label="查看调度回执">
+    <span class="ping"></span>
+    <div class="orb">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h8.2L19 8.2V20.5H6V3.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.7 12h6.6M8.7 15.8h4.4" stroke="currentColor" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="nl nl-left">
+      <div class="nk" id="nkReceipt">RECEIPT / STEP 04</div>
+      <div class="nt" id="ntReceipt">回执已封存</div>
+      <div class="ns" id="nsReceipt">#DSP-1221-06 · 待凌哥验收</div>
+    </div>
+  </div>
+
+  <!-- edge labels -->
+  <div class="elabel trigger" id="edgeTrigger" style="left:560px;top:603px">
+    <div class="ek" id="ekTrigger">TRIGGER / 09:40:12</div>
+    <div class="et" id="etTrigger">新提交进入总闸</div>
+  </div>
+  <div class="elabel" id="edgePass" style="left:1010px;top:604px">
+    <div class="ek" id="ekPass">GATE PASS / 3 条规矩通过</div>
+    <div class="et" id="etPass">鉴权通过 · 放行执行</div>
+  </div>
+  <div class="elabel" id="edgeExec" style="left:1108px;top:682px">
+    <div class="ek" id="ekExec">EXECUTE / 只读检查</div>
+    <div class="et" id="etExec">18.4s · 0 AI 调用 · ¥0</div>
+  </div>
+
+  <!-- ===== bottom readout ===== -->
+  <div class="bottom-fade"></div>
+  <section class="readout" id="deskReadout" aria-live="polite"></section>
+
+  <div class="foot">
+    <span class="real">总闸 / 传导网络 / 统一回执 · 0 修改现有页面</span>
+    <span>本地台账 · 状态为当前快照，云端执行器待接入</span>
+  </div>
+</div>
+</div>
+
+<!-- ===== mobile view ===== -->
+<div id="mobileView">
+  <div class="m-bg" aria-hidden="true"><img src="assets/dispatch-gate.webp" alt=""></div>
+  <header class="m-top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 4.2h6.2M2 8h9.2M2 11.8h4.2" stroke="#FF9F43" stroke-width="1.5" stroke-linecap="round"/><circle cx="11.8" cy="4.2" r="1.45" fill="#FF9F43"/><path d="M11 10.2l1.5 1.5 2.2-3" stroke="#DDF2FF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="brand-name">凌哥工作台</div>
+    </div>
+    <button class="admin-chip" type="button" data-action="admin" data-admin-chip><i></i><span data-admin-text>只读访客 · 点击解锁</span></button>
+  </header>
+  <nav class="m-tabs" aria-label="调度中心视图">
+    <a href="#gate" class="active" data-panel="gate">总闸</a>
+    <a href="#rules" data-panel="rules">规矩</a>
+    <a href="#ledger" data-panel="ledger">回执账本</a>
+    <a href="#nodes" data-panel="nodes">节点</a>
+    <a href="#settings" data-panel="settings">设置</a>
+  </nav>
+  <section class="m-hero">
+    <div class="hero-kicker"><b>SCHEDULING CONTROL</b> · 传导网络 · <span data-today-short>12.21</span></div>
+    <h1>AI 各自开工，<br><span class="accent">一闸统一收口。</span></h1>
+    <div class="hero-sub">四路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。</div>
+    <div class="hero-stats"><span><b>4</b> 条工作流</span><em>/</em><span><b id="statRulesCountM">3</b> 道规矩</span><em>/</em><span><b>2 / 2</b> 节点在线</span><em>/</em><span>套餐内 · <b>¥0</b></span></div>
+    <div class="m-actions">
+      <span class="live-chip" id="mReplayState"><i></i><span>动态回放中</span></span>
+      <button class="hbtn" type="button" data-action="replay-pulse">重播脉冲</button>
+      <button class="hbtn export" type="button" data-action="export">▶ 导出视频</button>
+      <button class="hbtn primary" type="button" data-action="dispatch">＋ 派活</button>
+    </div>
+    <div class="m-export-note"><b>导出视频</b> · 调度回放逐帧渲染<i>/</i>1080p60<i>·</i>30 秒<i>·</i>本地导出<i>·</i>0 Tokens</div>
+  </section>
+  <div class="m-legend"><span class="a"><i></i>传导中</span><span class="m"><i></i>已封存</span><span class="c"><i></i>待下令</span><span>— 当前回执链路</span></div>
+  <div class="m-flow" id="mobileFlow"></div>
+  <section class="readout m-readout" id="mobileReadout" aria-live="polite"></section>
+  <div class="m-foot">
+    <span class="real">总闸 / 传导网络 / 统一回执 · 0 修改现有页面</span>
+    <span>本地台账 · 当前快照 · 云端执行器待接入</span>
+  </div>
+</div>
+
+<!-- ===== overlays ===== -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="调度中心面板">
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- 派活 modal -->
+<div class="modal-wrap" id="dispatchModal" hidden>
+  <div class="modal-mask" data-close="dispatchModal"></div>
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="dispatchTitle">
+    <div class="modal-head">
+      <div><div class="modal-k">DISPATCH / 派活</div><h2 class="modal-title" id="dispatchTitle">把活交给总闸</h2></div>
+      <button class="modal-x" type="button" data-close="dispatchModal" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-desc">选一条工作流，写清要做什么。总闸先校验规矩，再登记到回执账本等待执行节点领取。</p>
+    <form id="dispatchForm" novalidate>
+      <div class="modal-body">
+        <div>
+          <span class="field-label">交给哪条工作流</span>
+          <div class="opt-grid" id="dispatchWfOpts"></div>
+        </div>
+        <div>
+          <label class="field-label" for="dispatchTitleInput">要做什么</label>
+          <input class="field-input" id="dispatchTitleInput" type="text" maxlength="32" placeholder="例如：检查今日更新 / 整理一期选题" autocomplete="off">
+        </div>
+        <div>
+          <span class="field-label">过闸预检</span>
+          <div class="check-list" id="dispatchChecks"></div>
+        </div>
+        <div class="form-error" id="dispatchError"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="mbtn ghost" type="button" data-close="dispatchModal">取消</button>
+        <button class="mbtn primary" type="submit">提交到总闸</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 解锁 modal -->
+<div class="modal-wrap" id="unlockModal" hidden>
+  <div class="modal-mask" data-close="unlockModal"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+    <div class="modal-head">
+      <div><div class="modal-k">ADMIN / 管理解锁</div><h2 class="modal-title" id="unlockTitle">输入管理口令</h2></div>
+      <button class="modal-x" type="button" data-close="unlockModal" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-desc">只读访客可以查看全部网络与账本；派活、增删规矩和验收拍板需要解锁管理口令。</p>
+    <form id="unlockForm" novalidate>
+      <label class="field-label" for="unlockInput">管理口令</label>
+      <input class="unlock-input" id="unlockInput" type="password" autocomplete="current-password" placeholder="请输入口令">
+      <div class="form-error" id="unlockError" style="margin-top:8px"></div>
+      <div class="modal-actions">
+        <button class="mbtn ghost" type="button" data-close="unlockModal">取消</button>
+        <button class="mbtn primary" type="submit">解锁管理</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 确认 modal -->
+<div class="modal-wrap" id="confirmModal" hidden>
+  <div class="modal-mask" data-close="confirmModal"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <div><div class="modal-k">CONFIRM / 确认</div><h2 class="modal-title" id="confirmTitle">请确认</h2></div>
+      <button class="modal-x" type="button" data-close="confirmModal" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-desc" id="confirmText"></p>
+    <div class="modal-actions">
+      <button class="mbtn ghost" type="button" data-close="confirmModal">取消</button>
+      <button class="mbtn primary" type="button" id="confirmOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./movie-kit.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   0. 基础工具 / 存储 / 状态
+   ============================================================ */
+const STORAGE_KEY='ling_dispatch_state_v1';
+const PASS_KEY='ling_dispatch_pass_v1';
+const ADMIN_KEY='ling_dispatch_admin';
+const DEFAULT_PASS='zl888888';
+const BREAK=1100;
+const $=(s,r)=> (r||document).querySelector(s);
+const $$=(s,r)=> Array.from((r||document).querySelectorAll(s));
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const nowDate=()=>new Date();
+
+function dateBits(d){
+  d=d||nowDate();
+  const wd=['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+  const ymd=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  return {ymd, md:pad(d.getMonth()+1)+pad(d.getDate()), short:pad(d.getMonth()+1)+'.'+pad(d.getDate()), label:(d.getMonth()+1)+'月'+d.getDate()+'日 '+wd, hms:pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()), hm:pad(d.getHours())+':'+pad(d.getMinutes())};
+}
+function timeStamp(d){ const b=dateBits(d); return b.ymd+' '+b.hms; }
+
+const WF={
+  '03':{no:'03',name:'探索空间',url:'./realm03/weekly.html',trigger:'手动 · 用户下令'},
+  '04':{no:'04',name:'创作编辑部',url:'./04-observe.html',trigger:'手动 · 更新保留'},
+  '05':{no:'05',name:'产业决策推演',url:'./research/05.html',trigger:'手动 · 更新保留'},
+  '06':{no:'06',name:'数学馆',url:'./research/06.html',trigger:'新提交触发'}
+};
+const WF_PATHS={
+  '03':{d:'M339 310 C430 303 650 372 782 444',start:[339,310],c1:[430,303],c2:[650,372],end:[782,444],label:'今日更新进入总闸'},
+  '04':{d:'M309 452 C420 452 625 470 782 476',start:[309,452],c1:[420,452],c2:[625,470],end:[782,476],label:'派活进入总闸'},
+  '05':{d:'M344 590 C470 590 650 560 790 522',start:[344,590],c1:[470,590],c2:[650,560],end:[790,522],label:'派活进入总闸'},
+  '06':{d:'M413 720 C520 715 680 650 790 516',start:[413,720],c1:[520,715],c2:[680,650],end:[790,516],label:'新提交进入总闸'}
+};
+const WF_NODE_POS={'03':[310,310],'04':[280,452],'05':[315,590],'06':[380,730]};
+
+const RULE_DEFAULT=[
+  {id:'r1',name:'不碰现有页面',scope:'全局 · 只读检查',note:'派活只读取与校验，不改动已有页面代码与数据。',enabled:true},
+  {id:'r2',name:'无实拍不入馆',scope:'06 数学馆 · 验收红线',note:'数学馆首屏必须使用真实实拍与已确认素材。',enabled:true},
+  {id:'r3',name:'付费调用须批准',scope:'全局 · 成本红线',note:'套餐内额度优先；产生按量付费前必须经过凌哥批准。',enabled:true}
+];
+
+function seedState(){
+  const b=dateBits();
+  const tasks=[
+    {
+      id:'DSP-'+b.md+'-06', wf:'06', title:'项目上线检查', status:'待验收',
+      trigger:'新提交触发', sourceLabel:'数学馆 · 新提交触发',
+      created:b.ymd+' 09:40:12', sealed:b.ymd+' 09:40:30',
+      duration:'18.4s', aiCalls:0, cost:0, rulesPassed:3, rulesTotal:3,
+      phase:'只读检查', readout:{dur:'规则 + 读取', ai:'无模型调用', fee:'未发生按量付费', ok:true},
+      note:'自动读取与校验', trace:[
+        {tm:'09:40:12',tx:'新提交进入总闸',meta:'触发'},
+        {tm:'09:40:15',tx:'只读公开仓库与页面状态',meta:'执行'},
+        {tm:'09:40:24',tx:'3 条规矩全部通过',meta:'闸门'},
+        {tm:'09:40:30',tx:'回执封存，等凌哥验收',meta:'待拍板'}
+      ]
+    },
+    {
+      id:'DSP-'+b.md+'-04', wf:'04', title:'每日出刊', status:'已封存',
+      trigger:'手动派活', sourceLabel:'创作编辑部 · 手动派活',
+      created:b.ymd+' 07:30:08', sealed:b.ymd+' 07:32:25',
+      duration:null, aiCalls:null, cost:null, rulesPassed:null, rulesTotal:null,
+      phase:'回执摘要', readout:{dur:'',ai:'',fee:''},
+      note:'内容留在 04 创作编辑部，调度中心只保留封存回执与跳转。', trace:[
+        {tm:'07:30:08',tx:'派活进入总闸',meta:'触发'},
+        {tm:'07:32:25',tx:'回执已封存，内容留在原页面',meta:'封存'}
+      ]
+    },
+    {
+      id:'DSP-'+b.md+'-05', wf:'05', title:'机会观察', status:'已封存',
+      trigger:'手动派活', sourceLabel:'产业决策推演 · 手动派活',
+      created:b.ymd+' 08:10:22', sealed:b.ymd+' 08:11:06',
+      duration:null, aiCalls:null, cost:null, rulesPassed:null, rulesTotal:null,
+      phase:'回执摘要', readout:{dur:'',ai:'',fee:''},
+      note:'模拟器更新保持暂停，调度中心只保留封存回执与跳转。', trace:[
+        {tm:'08:10:22',tx:'派活进入总闸',meta:'触发'},
+        {tm:'08:11:06',tx:'回执已封存，内容留在原页面',meta:'封存'}
+      ]
+    }
+  ];
+  return {version:1, tasks, rules:clone(RULE_DEFAULT), selectedTaskId:tasks[0].id, panel:'gate', ledgerFilter:'全部'};
+}
+
+let state=loadState();
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw) return seedState();
+    const s=JSON.parse(raw);
+    if(!s || !Array.isArray(s.tasks) || !Array.isArray(s.rules)) return seedState();
+    if(!s.tasks.some(t=>t.id===s.selectedTaskId)) s.selectedTaskId=s.tasks[0]?s.tasks[0].id:null;
+    s.panel='gate'; s.ledgerFilter=s.ledgerFilter||'全部';
+    return s;
+  }catch(e){ return seedState(); }
+}
+function saveState(){ try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }catch(e){} }
+
+let adminUnlocked=false;
+try{ adminUnlocked=sessionStorage.getItem(ADMIN_KEY)==='1'; }catch(e){}
+function getPass(){ try{ return localStorage.getItem(PASS_KEY)||DEFAULT_PASS; }catch(e){ return DEFAULT_PASS; } }
+function setPass(v){ try{ localStorage.setItem(PASS_KEY,v); }catch(e){} }
+function setAdmin(v){
+  adminUnlocked=!!v;
+  try{ v?sessionStorage.setItem(ADMIN_KEY,'1'):sessionStorage.removeItem(ADMIN_KEY); }catch(e){}
+  updateAdminUI();
+}
+function requireAdmin(next){
+  if(adminUnlocked){ if(next) next(); return true; }
+  pendingAdminAction=typeof next==='function'?next:null;
+  openUnlock();
+  return false;
+}
+let pendingAdminAction=null;
+
+/* ============================================================
+   1. 派生状态
+   ============================================================ */
+function selectedTask(){
+  return state.tasks.find(t=>t.id===state.selectedTaskId) || state.tasks[0] || null;
+}
+function workflowStatus(wfId){
+  const list=state.tasks.filter(t=>t.wf===wfId);
+  const active=list.find(t=>t.status==='待验收'||t.status==='待执行');
+  if(active) return {kind:'active', task:active, label:active.title+' · '+(active.status==='待执行'?'排队中':'待验收')};
+  const closed=list.find(t=>t.status==='已封存'||t.status==='已通过');
+  if(closed) return {kind:'done', task:closed, label:closed.title+' · '+closed.status};
+  const latest=list[0];
+  return {kind:'idle', task:latest||null, label:latest?(latest.title+' · '+latest.status):'今日更新 · 待下令'};
+}
+function counts(){
+  let active=0,sealed=0,idle=0;
+  Object.keys(WF).forEach(k=>{
+    const s=workflowStatus(k).kind;
+    if(s==='active') active++; else if(s==='done') sealed++; else idle++;
+  });
+  return {active,sealed,idle};
+}
+function statusClass(st){
+  if(st==='待验收'||st==='待执行') return '';
+  if(st==='已封存'||st==='已通过') return 'done';
+  if(st==='已退回') return 'red';
+  return 'idle';
+}
+function activeRules(){ return state.rules.filter(r=>r.enabled); }
+function taskIsOpen(t){ return t && (t.status==='待验收'||t.status==='待执行'); }
+function metricsText(t,dur,ai,fee){
+  if(t.duration==null) return '内容留在原页面';
+  return [dur, ai, fee].filter(Boolean).join(' · ');
+}
+
+/* ============================================================
+   2. 桌面 UI 更新
+   ============================================================ */
+function updateAdminUI(){
+  $$('[data-admin-chip]').forEach(el=>{
+    el.classList.toggle('on',adminUnlocked);
+    const tx=el.querySelector('[data-admin-text]');
+    if(tx) tx.textContent=adminUnlocked?'管理员 · 凌哥':'只读访客 · 点击解锁';
+  });
+}
+function updateDates(){
+  const b=dateBits();
+  const td=$('#topDate'); if(td) td.innerHTML='<b>'+esc(b.label.split(' ')[0])+'</b> '+esc(b.label.split(' ')[1]);
+  $$('[data-today-short]').forEach(el=>el.textContent=b.short);
+}
+function renderAll(){
+  renderGraph();
+  renderReadout();
+  renderMobile();
+  updateAdminUI();
+  updateDates();
+  if(state.panel && state.panel!=='gate' && !$('#drawer').hidden) renderPanel();
+  saveState();
+}
+
+function renderGraph(){
+  const t=selectedTask();
+  const curWf=t?t.wf:'06';
+  const sealed=!!t && (t.status==='已封存'||t.status==='已通过');
+  document.body.classList.toggle('flow-sealed',sealed);
+
+  // workflow nodes
+  Object.keys(WF).forEach(wf=>{
+    const node=$('#node'+wf);
+    if(!node) return;
+    const st=workflowStatus(wf);
+    node.classList.remove('active','done','idle','current');
+    node.classList.add(st.kind);
+    if(t && t.wf===wf) node.classList.add('current');
+    const k=$('#nk'+wf), s=$('#ns'+wf);
+    const n=counts();
+    if(k){
+      if(st.kind==='active') k.textContent='WORKFLOW / '+wf+' · '+(st.task && st.task.status==='待执行'?'排队中':'传导中');
+      else if(st.kind==='done') k.textContent='WORKFLOW / '+wf;
+      else k.textContent='WORKFLOW / '+wf;
+    }
+    if(s){
+      if(st.kind==='active'||st.kind==='done') s.textContent=WF[wf].trigger+' · '+st.label;
+      else s.textContent=st.task?(WF[wf].trigger+' · '+st.label):'手动 · 今日更新待下令';
+    }
+    const path=$('#network .wf-wire[data-wf="'+wf+'"]');
+    if(path){
+      path.classList.remove('idle','mint','active-dim');
+      if(st.kind==='active') path.classList.add('active-dim');
+      else if(st.kind==='done') path.classList.add('mint');
+      else path.classList.add('idle');
+    }
+  });
+
+  // active source path
+  const geo=WF_PATHS[curWf]||WF_PATHS['06'];
+  ['#activeSrcGlow','#activeSrc'].forEach(sel=>{ const p=$(sel); if(p) p.setAttribute('d',geo.d); });
+  const activeSrc=$('#activeSrc');
+  if(activeSrc){
+    try{
+      const len=activeSrc.getTotalLength();
+      const p1=activeSrc.getPointAtLength(Math.max(0,len-26));
+      const p2=activeSrc.getPointAtLength(Math.max(0,len-6));
+      const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;
+      const ar=$('#arrowSrc');
+      if(ar) ar.setAttribute('d','M -9 -5 L 1 0 L -9 5');
+      if(ar){ ar.setAttribute('transform','translate('+p2.x.toFixed(1)+' '+p2.y.toFixed(1)+') rotate('+ang.toFixed(1)+')'); ar.setAttribute('stroke',sealed?'#8EE4C8':'#FFB765'); }
+    }catch(e){}
+  }
+
+  // labels
+  const ek=sealed?'#8ee4c8':'#ffb35f';
+  const timeShort=(t&&t.created)?t.created.split(' ')[1]:'--:--:--';
+  const ekT=$('#ekTrigger'), etT=$('#etTrigger');
+  if(ekT) ekT.textContent='TRIGGER / '+timeShort;
+  if(etT) etT.textContent=(t&&t.wf==='06'&&t.trigger==='新提交触发')?'新提交进入总闸':(geo.label||'派活进入总闸');
+  const triggerEl=$('#edgeTrigger');
+  if(triggerEl){
+    let pos=null;
+    if(activeSrc){ try{ pos=activeSrc.getPointAtLength(activeSrc.getTotalLength()*0.54); }catch(e){} }
+    if(pos){ triggerEl.style.left=pos.x.toFixed(1)+'px'; triggerEl.style.top=(pos.y-54).toFixed(1)+'px'; }
+    triggerEl.style.opacity=t?1:.45;
+  }
+  const rules=activeRules();
+  const passed=(t&&t.rulesTotal)?t.rulesPassed:t?rules.length:rules.length;
+  const total=(t&&t.rulesTotal)?t.rulesTotal:rules.length;
+  const ekP=$('#ekPass'), etP=$('#etPass');
+  if(ekP) ekP.textContent='GATE PASS / '+(t&&t.rulesTotal?t.rulesPassed:rules.length)+' 条规矩通过';
+  if(etP) etP.textContent=(t&&t.status==='已退回')?'退回修改 · 未放行':'鉴权通过 · 放行执行';
+  const ekE=$('#ekExec'), etE=$('#etExec');
+  if(ekE) ekE.textContent='EXECUTE / '+((t&&t.phase)||'执行');
+  if(etE){
+    if(!t) etE.textContent='等待派活';
+    else if(t.status==='待执行') etE.textContent='等待节点领取 · 尚未调用';
+    else if(t.status==='已退回' && t.duration==null) etE.textContent='已退回修改 · 未执行';
+    else if(t.duration==null) etE.textContent='封存回执 · 只读跳转';
+    else etE.textContent=(t.status==='已退回'?'已退回 · ':'')+t.duration+' · '+(t.aiCalls==null?'—':t.aiCalls)+' AI 调用 · '+(t.cost==null?'—':'¥'+t.cost);
+  }
+  $$('.elabel .ek').forEach(el=>{ el.style.color=ek; });
+
+  // gate tag
+  const gt=$('#gateTagRules'); if(gt) gt.textContent=rules.length+' 条红线生效';
+  const gp=$('#gateTagPass'); if(gp) gp.textContent=passed+' / '+total;
+  const gb=$('#gateTagBlocked'); if(gb) gb.textContent=String(t&&t.status==='已退回'?1:0);
+  const src=$('#statRulesCount'); if(src) src.textContent=String(rules.length);
+  const srcM=$('#statRulesCountM'); if(srcM) srcM.textContent=String(rules.length);
+
+  // legend
+  const n=counts();
+  const la=$('#legendActiveCount'); if(la) la.textContent='传导中 '+n.active;
+  const ls=$('#legendSealedCount'); if(ls) ls.textContent='已封存 '+n.sealed;
+  const li=$('#legendIdleCount'); if(li) li.textContent='待下令 '+n.idle;
+
+  // receipt node
+  const rn=$('#receiptNode');
+  if(rn){
+    rn.classList.toggle('sealed',sealed);
+    rn.classList.toggle('rejected',!!t && t.status==='已退回');
+    const nk=$('#nkReceipt'), nt=$('#ntReceipt'), ns=$('#nsReceipt');
+    if(nk) nk.textContent='RECEIPT / STEP 04';
+    if(nt) nt.textContent=!t?'暂无回执':sealed?'回执已归档':t.status==='待执行'?'派活已登记':t.status==='已退回'?'回执已退回':'回执已封存';
+    if(ns) ns.textContent=!t?'等待派活':('#'+t.id+' · '+(t.status==='待验收'?'待凌哥验收':t.status==='待执行'?'等待节点领取':t.status));
+  }
+  updateManualNode();
+  updatePulses();
+}
+
+function updateManualNode(){
+  // manual node always available; slight label based on open tasks? keep static
+}
+
+function readoutHTML(t){
+  if(!t) return '';
+  const sc=statusClass(t.status);
+  const wf=WF[t.wf]||{name:t.wf,url:'#'};
+  const rules=activeRules();
+  const rp=(t.rulesTotal!=null?t.rulesPassed:rules.length);
+  const rt=(t.rulesTotal!=null?t.rulesTotal:rules.length);
+  const createdTime=(t.created||'').split(' ')[1]||'--:--:--';
+  const subParts=[WF[t.wf]?t.wf+' '+WF[t.wf].name:t.wf, t.trigger, (t.sealed||'').split(' ')[1]?((t.sealed||'').split(' ')[1]+' 封存'):''].filter(Boolean);
+  const totalTraces=(t.trace||[]).length;
+  const traces=(t.trace||[]).slice(-4);
+  const tracePairs=[];
+  for(let i=0;i<traces.length;i+=2) tracePairs.push(traces.slice(i,i+2));
+  const traceHTML=tracePairs.map(pair=>'<div class="trace-line">'+pair.map((tr,idx)=>{
+    const cls=tr.meta==='闸门'?'ok':(tr.meta==='待拍板'||tr.meta==='封存'?'warm':'');
+    return '<span class="tm">'+esc(tr.tm)+'</span><span class="'+cls+'">'+esc(tr.tx)+'</span>'+(idx<pair.length-1?'<span class="ar">→</span>':'');
+  }).join(' ')+'</div>').join('');
+
+  let actions='';
+  if(t.status==='待验收'){
+    actions='<button class="btn-ins approve" type="button" data-action="approve" data-task="'+esc(t.id)+'">通过验收</button>'+
+      '<button class="btn-ins reject" type="button" data-action="reject" data-task="'+esc(t.id)+'">退回修改</button>'+
+      '<button class="btn-ins more" type="button" data-action="open-panel" data-panel="ledger" aria-label="打开回执账本">···</button>';
+  }else if(t.status==='待执行'){
+    actions='<button class="btn-ins ghost" type="button" data-action="withdraw" data-task="'+esc(t.id)+'">撤回派活</button>'+
+      '<button class="btn-ins more" type="button" data-action="open-panel" data-panel="ledger" aria-label="打开回执账本">···</button>';
+  }else{
+    const good=t.status==='已封存'||t.status==='已通过';
+    actions='<span class="done-stamp '+(good?'':'red')+'">'+(good?'✓ ':'↩ ')+esc(t.status)+'</span>';
+  }
+  const dur = t.duration==null?'—':t.duration;
+  const ai = t.aiCalls==null?'—':(t.aiCalls+'<small>次</small>');
+  const fee = t.cost==null?'—':'¥'+t.cost;
+  const durSub = t.readout&&t.readout.dur?t.readout.dur:(t.duration==null?'留在原页面':'自动读取与校验');
+  const aiSub = t.readout&&t.readout.ai?t.readout.ai:(t.aiCalls==null?'留在原页面':(t.aiCalls===0?'无模型调用':'模型调用'));
+  const feeSub = t.readout&&t.readout.fee?t.readout.fee:(t.cost==null?'留在原页面':(t.cost===0?'未发生按量付费':'按批准预算'));
+  const rulesLine = (t.rulesTotal!=null||t.status==='待执行')?'规矩 <b>'+rp+' / '+rt+' PASS</b>':'规矩 <b>随任务执行</b>';
+  const rulesSuffix = rules.length?rules.slice(0,3).map(r=>esc(r.name)).join(' · '):'当前未启用红线';
+  return ''+
+    '<div>'+
+      '<div class="ro-k"><b>RECEIPT</b> / 调度回执 · #'+esc(t.id)+'</div>'+
+      '<div class="ro-title-row"><div class="ro-title">'+esc(t.title)+'</div><span class="ro-status '+sc+'"><i></i>'+esc(t.status)+'</span></div>'+
+      '<div class="ro-sub">'+subParts.map(esc).join('<em>·</em>')+'</div>'+
+      '<div class="ro-note">'+esc(t.note||'页面内容留在原页面，只存回执与跳转。')+' <a href="'+esc(wf.url)+'" target="_blank" rel="noopener">前往 '+esc(t.wf)+' '+esc(wf.name)+' ↗</a></div>'+
+    '</div>'+
+    '<div>'+
+      '<div class="trace-k">TRACE / '+totalTraces+' 步留痕</div>'+
+      (traceHTML||'<div class="trace-line">等待链路记录</div>')+
+    '</div>'+
+    '<div>'+
+      '<div class="trace-k">READOUT / 本次读数</div>'+
+      '<div class="metrics">'+
+        '<div class="metric"><div class="m-k">总耗时</div><div class="m-v">'+dur+'</div><div class="m-s">'+esc(durSub)+'</div></div>'+
+        '<div class="metric"><div class="m-k">AI 调用</div><div class="m-v">'+ai+'</div><div class="m-s">'+esc(aiSub)+'</div></div>'+
+        '<div class="metric"><div class="m-k">本次费用</div><div class="m-v">'+fee+'</div><div class="m-s" '+(t.cost===0?'style="color:#8ee4c8"':'')+'>'+esc(feeSub)+'</div></div>'+
+      '</div>'+
+      '<div class="rules-inline">'+rulesLine+' · '+rulesSuffix+'</div>'+
+    '</div>'+
+    '<div>'+
+      '<div class="dec-k">DECISION / '+decisionLabel(t)+'</div>'+
+      '<div class="actions">'+actions+'</div>'+
+      '<div class="dec-note">'+decisionNote(t)+'</div>'+
+    '</div>';
+}
+function decisionLabel(t){
+  if(t.status==='待验收') return '待凌哥拍板';
+  if(t.status==='待执行') return '等待执行节点领取';
+  if(t.status==='已退回') return '已退回，可修改后重派';
+  return '回执归档';
+}
+function decisionNote(t){
+  if(t.status==='待验收') return '通过后只写入回执账本，不改变任何现有页面';
+  if(t.status==='待执行') return '已登记到本机台账；云端执行器接入后由节点领取';
+  if(t.status==='已退回') return '退回仅更新回执状态，原页面内容不受影响';
+  return '只保留回执与跳转，页面内容仍在原页面';
+}
+function renderReadout(){
+  const t=selectedTask();
+  const html=readoutHTML(t);
+  ['#deskReadout','#mobileReadout'].forEach(sel=>{ const el=$(sel); if(el) el.innerHTML=html; });
+}
+
+/* ============================================================
+   3. 脉冲动画
+   ============================================================ */
+const pulseState={playing:true, t0:performance.now(), parts:[], ready:false};
+function initPulses(){
+  const layer=$('#pulseLayer');
+  if(!layer) return;
+  pulseState.parts=[];
+  const specs=[
+    {path:'#activeSrc',count:5,cls:''},
+    {path:'#activeMain',count:5,cls:''},
+    {path:'#activeEnd',count:4,cls:''}
+  ];
+  specs.forEach(sp=>{
+    const p=$(sp.path);
+    if(!p) return;
+    for(let i=0;i<sp.count;i++){
+      const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('r',i%2?'1.5':'2.4');
+      c.setAttribute('fill','#FFE4BF');
+      c.setAttribute('class','pulse');
+      layer.appendChild(c);
+      pulseState.parts.push({el:c,path:p,phase:i/sp.count+0.06*(sp.count-i),speed:0.055+0.015*(i%3),big:i%2===0});
+    }
+  });
+  pulseState.ready=true;
+  requestAnimationFrame(pulseFrame);
+}
+function pulseFrame(now){
+  if(pulseState.playing && pulseState.ready){
+    const sec=(now-pulseState.t0)/1000;
+    const sealed=document.body.classList.contains('flow-sealed');
+    const bigColor=sealed?'#D6F8EC':'#FFE4BF';
+    const smallColor=sealed?'#6FE3B6':'#FF9F43';
+    pulseState.parts.forEach(p=>{
+      try{
+        const len=p.path.getTotalLength();
+        const f=((sec*p.speed+p.phase)%1+1)%1;
+        const pt=p.path.getPointAtLength(len*f);
+        p.el.setAttribute('cx',pt.x.toFixed(1));
+        p.el.setAttribute('cy',pt.y.toFixed(1));
+        p.el.setAttribute('fill',p.big?bigColor:smallColor);
+        const fade=Math.max(0,Math.min(1,Math.sin(Math.PI*f)*1.8));
+        p.el.setAttribute('opacity',(fade*(p.big?1:.85)).toFixed(2));
+      }catch(e){}
+    });
+  }
+  requestAnimationFrame(pulseFrame);
+}
+function updatePulses(){ /* paths updated above; CSS handles rest */ }
+function toggleReplay(){
+  pulseState.playing=!pulseState.playing;
+  const btn=$('#replayToggle');
+  if(btn){
+    btn.classList.toggle('paused',!pulseState.playing);
+    btn.setAttribute('aria-pressed',String(pulseState.playing));
+    const tx=btn.querySelector('span'); if(tx) tx.textContent=pulseState.playing?'动态回放':'已暂停';
+  }
+  const ms=$('#mReplayState');
+  if(ms){
+    ms.classList.toggle('paused',!pulseState.playing);
+    const tx=ms.querySelector('span'); if(tx) tx.textContent=pulseState.playing?'动态回放中':'动态回放已暂停';
+  }
+  toast(pulseState.playing?'动态回放已恢复':'动态回放已暂停');
+}
+function replayPulse(){
+  pulseState.t0=performance.now();
+  pulseState.playing=true;
+  const btn=$('#replayToggle');
+  if(btn){ btn.classList.remove('paused'); btn.setAttribute('aria-pressed','true'); const tx=btn.querySelector('span'); if(tx) tx.textContent='动态回放'; }
+  const ms=$('#mReplayState'); if(ms){ ms.classList.remove('paused'); const tx=ms.querySelector('span'); if(tx) tx.textContent='动态回放中'; }
+  // subtle flash on active wires
+  const a=$('#activeSrc'), m=$('#activeMain'), e=$('#activeEnd');
+  [a,m,e].forEach(p=>{ if(!p) return; p.style.transition='none'; p.style.strokeWidth='3'; setTimeout(()=>{ p.style.transition='stroke-width .55s ease-out'; p.style.strokeWidth=''; },30); });
+  toast('脉冲已从总闸重新发出');
+}
+
+/* ============================================================
+   4. 桌面缩放 / 响应式切换
+   ============================================================ */
+function fitStage(){
+  const vw=window.innerWidth;
+  const wrap=$('#stageWrap'), app=$('#app');
+  if(vw<=BREAK){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  const vh=window.innerHeight||1000;
+  const scale=Math.min(Math.max(Math.min(vw/1600,vh/1000),0.55),1.25);
+  wrap.style.height=(1000*scale)+'px';
+  app.style.transform='scale('+scale+')';
+  const w=1600*scale;
+  app.style.left=Math.max(0,(vw-w)/2)+'px';
+}
+window.addEventListener('resize',()=>{ fitStage(); });
+
+/* ============================================================
+   5. 浮层 / 抽屉 / 面板
+   ============================================================ */
+let pendingConfirm=null;
+function openModal(id){
+  const el=$('#'+id);
+  if(!el) return;
+  el.hidden=false;
+  document.body.style.overflow='hidden';
+  const f=el.querySelector('input:not([type=hidden]),textarea,select') || el.querySelector('.modal-x');
+  setTimeout(()=>{ if(f) try{f.focus();}catch(e){} },30);
+}
+function closeModal(id){
+  const el=$('#'+id); if(!el) return;
+  el.hidden=true;
+  if(!$$('.modal-wrap').some(m=>!m.hidden)) document.body.style.overflow='';
+}
+function closeAllModals(){ $$('.modal-wrap').forEach(m=>m.hidden=true); document.body.style.overflow=''; }
+function openConfirm(title,text,onOk,okLabel){
+  $('#confirmTitle').textContent=title;
+  $('#confirmText').textContent=text;
+  const ok=$('#confirmOk'); ok.textContent=okLabel||'确认';
+  pendingConfirm=onOk;
+  openModal('confirmModal');
+}
+function toast(msg){
+  const el=$('#toast'); if(!el) return;
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toast._tm);
+  toast._tm=setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+/* ----- 管理解锁 ----- */
+function openUnlock(){
+  $('#unlockError').textContent='';
+  $('#unlockInput').value='';
+  openModal('unlockModal');
+}
+$('#unlockForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const val=$('#unlockInput').value;
+  if(val===getPass()){
+    setAdmin(true);
+    closeModal('unlockModal');
+    toast('管理已解锁');
+    const fn=pendingAdminAction; pendingAdminAction=null;
+    if(typeof fn==='function') setTimeout(fn,30);
+  }else{
+    $('#unlockError').textContent='口令不正确，请再试一次。';
+    $('#unlockInput').select();
+  }
+});
+
+/* ----- 抽屉 ----- */
+function openPanel(tab){
+  if(tab==='gate'){ closePanel(); return; }
+  state.panel=tab;
+  $('#overlay').hidden=false;
+  $('#drawer').hidden=false;
+  document.body.style.overflow='hidden';
+  updateNavActive();
+  renderPanel();
+  $('#drawerBody').scrollTop=0;
+}
+function closePanel(){
+  state.panel='gate';
+  $('#overlay').hidden=true;
+  $('#drawer').hidden=true;
+  if(!$$('.modal-wrap').some(m=>!m.hidden)) document.body.style.overflow='';
+  updateNavActive();
+  if(location.hash && location.hash!=='#gate'){
+    try{ history.replaceState(null,'','#gate'); }catch(e){}
+  }
+}
+function updateNavActive(){
+  $$('nav [data-panel]').forEach(el=>{
+    const panel=el.getAttribute('data-panel');
+    el.classList.toggle('active',panel===state.panel || (state.panel==='gate' && panel==='gate'));
+  });
+}
+function drawerHead(kicker,title,sub){
+  return '<div class="dr-head"><div><div class="dr-k">'+kicker+'</div><h2 class="dr-title">'+esc(title)+'</h2><p class="dr-sub">'+sub+'</p></div><button class="dr-close" type="button" data-action="close-panel" aria-label="关闭">✕</button></div>';
+}
+let ruleEditId=null;
+function renderPanel(){
+  const body=$('#drawerBody'); if(!body) return;
+  if(state.panel==='rules') renderRulesPanel(body);
+  else if(state.panel==='ledger') renderLedgerPanel(body);
+  else if(state.panel==='nodes') renderNodesPanel(body);
+  else if(state.panel==='settings') renderSettingsPanel(body);
+}
+
+function renderRulesPanel(body){
+  const rules=state.rules;
+  let html=drawerHead('<b>RULES</b> / 规矩总闸','规矩','所有任务过闸前先校验这里的红线。增、删、改、停用都立即生效，并写入当前台账。');
+  html+='<div class="dr-tool"><div class="dr-tool-meta">启用 <b>'+rules.filter(r=>r.enabled).length+'</b> / '+rules.length+' 条红线'+(adminUnlocked?' · 管理员可编辑':' · 只读，需解锁')+'</div><button class="mini-btn" type="button" data-action="rule-add">＋ 新增规矩</button></div>';
+  if(ruleEditId==='new' || ruleEditId){
+    const editing=ruleEditId && ruleEditId!=='new' ? rules.find(r=>r.id===ruleEditId) : null;
+    html+='<form class="rule-form" id="ruleForm">'+
+      '<div><label class="field-label" for="ruleName">规矩名称</label><input class="field-input" id="ruleName" maxlength="24" placeholder="例如：禁止推主分支" value="'+esc(editing?editing.name:'')+'"></div>'+
+      '<div><label class="field-label" for="ruleScope">适用场景</label><input class="field-input" id="ruleScope" maxlength="28" placeholder="例如：全局 · 代码红线" value="'+esc(editing?editing.scope:'')+'"></div>'+
+      '<div><label class="field-label" for="ruleNote">说明</label><textarea class="field-textarea" id="ruleNote" maxlength="120" placeholder="用一句人话写清这条规矩要拦住什么">'+esc(editing?editing.note:'')+'</textarea></div>'+
+      '<div class="form-error" id="ruleError"></div>'+
+      '<div class="form-actions"><button class="mini-btn ghost" type="button" data-action="rule-cancel">取消</button><button class="mini-btn" type="submit">'+(editing?'保存修改':'保存规矩')+'</button></div>'+
+    '</form>';
+  }
+  html+='<div class="rule-list">';
+  if(!rules.length) html+='<div class="dr-sub" style="padding:18px 0">还没有规矩。点击“新增规矩”写下第一条红线。</div>';
+  rules.forEach(r=>{
+    html+='<div class="rule-row '+(r.enabled?'':'off')+'">'+
+      '<span class="rule-state"></span>'+
+      '<div class="rule-main"><div class="rule-name">'+esc(r.name)+'</div><div class="rule-meta">'+esc(r.scope)+'<em>·</em>'+(r.enabled?'生效中':'已停用')+(r.note?'<br>'+esc(r.note):'')+'</div></div>'+
+      '<div class="rule-actions">'+
+        '<button class="switch '+(r.enabled?'on':'')+'" type="button" role="switch" aria-checked="'+(r.enabled?'true':'false')+'" aria-label="启用或停用规矩" data-action="rule-toggle" data-rule="'+esc(r.id)+'"></button>'+
+        '<button class="tiny-link" type="button" data-action="rule-edit" data-rule="'+esc(r.id)+'">编辑</button>'+
+        '<button class="tiny-link red" type="button" data-action="rule-delete" data-rule="'+esc(r.id)+'">删除</button>'+
+      '</div>'+
+    '</div>';
+  });
+  html+='</div>';
+  html+='<p class="note-small">规矩保存在当前浏览器台账。接入云端执行器后，由总闸在派活与验收前强制校验。自动定时任务保持暂停，不主动触发。</p>';
+  body.innerHTML=html;
+  const form=$('#ruleForm');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      requireAdmin(()=>{
+        const name=$('#ruleName').value.trim();
+        const scope=$('#ruleScope').value.trim()||'全局';
+        const note=$('#ruleNote').value.trim();
+        if(!name){ const er=$('#ruleError'); if(er) er.textContent='请填写规矩名称。'; $('#ruleName').focus(); return; }
+        if(ruleEditId==='new'){
+          const id='r'+Date.now().toString(36);
+          state.rules.push({id,name,scope,note,enabled:true});
+          toast('已新增规矩：'+name);
+        }else{
+          const r=state.rules.find(x=>x.id===ruleEditId);
+          if(r){ r.name=name; r.scope=scope; r.note=note; toast('规矩已更新'); }
+        }
+        ruleEditId=null; saveState(); renderAll(); renderPanel();
+      });
+    });
+  }
+}
+function editRule(id){
+  requireAdmin(()=>{ ruleEditId=id; renderPanel(); const inp=$('#ruleName'); if(inp){ inp.focus(); inp.select(); } });
+}
+
+function renderLedgerPanel(body){
+  const filters=['全部','待验收','待执行','已封存','已通过','已退回'];
+  const cf=state.ledgerFilter||'全部';
+  const list=state.tasks.filter(t=>cf==='全部'||t.status===cf);
+  let html=drawerHead('<b>LEDGER</b> / 回执账本','回执账本','每一次派活、过闸、执行与验收都在这里留痕。点击任一条回执，回到总闸网络查看它的链路。');
+  html+='<div class="dr-tool"><div class="dr-tool-meta">共 <b>'+state.tasks.length+'</b> 条回执 · 当前显示 '+list.length+' 条</div><button class="mini-btn ghost" type="button" data-action="dispatch">＋ 派活</button></div>';
+  html+='<div class="ledger-tabs">'+filters.map(f=>{
+    const n=f==='全部'?state.tasks.length:state.tasks.filter(t=>t.status===f).length;
+    return '<button class="ledger-tab '+(f===cf?'on':'')+'" type="button" data-action="ledger-filter" data-filter="'+f+'">'+f+' '+n+'</button>';
+  }).join('')+'</div>';
+  if(!list.length) html+='<div class="dr-sub" style="padding:20px 0">这个状态下还没有回执。</div>';
+  list.forEach(t=>{
+    const wf=WF[t.wf]||{name:t.wf};
+    html+='<button class="led-row '+(t.id===state.selectedTaskId?'current':'')+'" type="button" data-action="select-task" data-task="'+esc(t.id)+'">'+
+      '<div class="led-wf '+(t.wf==='06'?'amber':'')+'">'+esc(t.wf)+'<br><span style="font-family:var(--sans);color:#7d92a7">'+esc(wf.name)+'</span></div>'+
+      '<div><div class="led-title">'+esc(t.title)+'</div><div class="led-sub">'+esc(t.trigger)+' · '+esc((t.sealed||t.created||'').split(' ')[0]||'')+'</div></div>'+
+      '<div class="led-side"><span class="led-status '+statusClass(t.status)+'">'+esc(t.status)+'</span><span class="led-id">#'+esc(t.id)+'</span></div>'+
+    '</button>';
+  });
+  html+='<p class="note-small">回执是调度层的索引，不是页面内容的副本；点开回执只存储摘要与指向原页面的跳转。</p>';
+  body.innerHTML=html;
+}
+
+function renderNodesPanel(body){
+  let html=drawerHead('<b>NODES</b> / 网络节点','节点','四路工作流汇入总闸，再分发到模型、云服务与执行节点。节点状态来自当前台账快照。');
+  html+='<div class="node-panel-sec"><div class="node-panel-k">WORKFLOW IN / 四条工作流</div>';
+  Object.keys(WF).forEach(k=>{
+    const st=workflowStatus(k);
+    const dot=st.kind==='active'?'amber':st.kind==='done'?'mint':'idle';
+    html+='<div class="prow"><span class="pdot '+dot+'"></span><div class="prow-main"><div class="prow-t">'+k+' '+esc(WF[k].name)+'</div><div class="prow-s">'+esc(WF[k].trigger)+' · '+esc(st.label)+'</div></div><a class="prow-link" href="'+esc(WF[k].url)+'" target="_blank" rel="noopener">打开页面 ↗</a></div>';
+  });
+  html+='</div>';
+  html+='<div class="node-panel-sec"><div class="node-panel-k">RESOURCE OUT / 模型 · 云服务 · 执行节点</div>';
+  html+='<div class="prow"><span class="pdot"></span><div class="prow-main"><div class="prow-t">方舟模型</div><div class="prow-s">文本 · 图像生成 · 套餐优先</div></div><span class="prow-link" style="color:#8ea3b7">已登记</span></div>';
+  html+='<div class="prow"><span class="pdot"></span><div class="prow-main"><div class="prow-t">火山服务</div><div class="prow-s">APIG · 函数 · TOS</div></div><span class="prow-link" style="color:#8ea3b7">已登记</span></div>';
+  html+='<div class="prow"><span class="pdot amber"></span><div class="prow-main"><div class="prow-t">执行节点</div><div class="prow-s">本机 Windows · 云主机 · 当前接收执行</div></div><span class="prow-link" style="color:#ffcf99">2 / 2 台账在线</span></div>';
+  html+='</div>';
+  html+='<div class="node-panel-sec"><div class="node-panel-k">GATEWAY / 总闸</div>';
+  html+='<div class="info-row"><span class="ik">闸门状态</span><span class="iv mint">在线 · '+activeRules().length+' 条红线生效</span></div>';
+  html+='<div class="info-row"><span class="ik">当前回执校验</span><span class="iv warm">3 / 3 通过 · 硬拦截 0 次</span></div>';
+  html+='<div class="info-row"><span class="ik">管理权限</span><span class="iv '+(adminUnlocked?'mint':'')+'">'+(adminUnlocked?'管理员 · 凌哥':'只读访客')+'</span></div>';
+  html+='</div>';
+  html+='<p class="note-small">节点“在线”为当前台账快照；实时心跳与执行领取状态待接入云端控制面后自动刷新。调度中心不会主动触发任何定时任务。</p>';
+  body.innerHTML=html;
+}
+
+function renderSettingsPanel(body){
+  let html=drawerHead('<b>SETTINGS</b> / 设置','设置','页面级管理口令、当前台账与接入状态。所有设置只作用于本调度中心，不改动任何现有页面。');
+  html+='<div class="node-panel-sec" style="margin-top:18px"><div class="node-panel-k">STATUS / 当前状态</div>'+
+    '<div class="info-row"><span class="ik">管理权限</span><span class="iv '+(adminUnlocked?'mint':'')+'">'+(adminUnlocked?'管理员 · 凌哥':'只读访客')+'</span></div>'+
+    '<div class="info-row"><span class="ik">页面口令</span><span class="iv">已启用 · 默认口令 zl888888</span></div>'+
+    '<div class="info-row"><span class="ik">台账保存</span><span class="iv">当前浏览器本地</span></div>'+
+    '<div class="info-row"><span class="ik">云端执行器</span><span class="iv warm">待接入 · 当前派活等待节点领取</span></div>'+
+    '<div class="info-row"><span class="ik">自动定时任务</span><span class="iv mint">全部暂停</span></div>'+
+    '<div class="info-row"><span class="ik">现有页面</span><span class="iv">0 改动 · 独立新页</span></div>'+
+  '</div>';
+  html+='<div class="settings-block"><h4>管理口令</h4><form class="settings-form" id="passForm">'+
+    '<div class="field"><label class="field-label" for="newPass">设置新的管理口令</label><input class="field-input" id="newPass" type="password" autocomplete="new-password" placeholder="至少 4 位（默认 zl888888）"></div>'+
+    '<button class="mini-btn" type="submit">更新口令</button></form>'+
+    '<div class="form-error" id="passError" style="margin-top:6px"></div>'+
+    '<p class="note-small">修改口令需先解锁管理。口令保存在当前浏览器，只保护本机控制面；云端权限接入后另行配置。</p>'+
+    '<div class="settings-actions">'+(adminUnlocked?'<button class="mini-btn ghost" type="button" data-action="lock-admin">锁定管理</button>':'<button class="mini-btn ghost" type="button" data-action="admin">解锁管理</button>')+'</div>'+
+  '</div>';
+  html+='<div class="settings-block"><h4>数据与台账</h4>'+
+    '<div class="settings-actions"><button class="mini-btn ghost" type="button" data-action="reset-ledger">恢复初始台账</button></div>'+
+    '<p class="note-small">恢复初始台账会清除本机新增的派活、回执修改与规矩改动（管理口令不会被重置）。</p>'+
+  '</div>';
+  html+='<p class="note-small">设计口径：调度中心只做总闸、传导与回执，不重复 03 / 04 / 05 / 06 页面内部的工作，也不搬运各页面内容。</p>';
+  body.innerHTML=html;
+  const pf=$('#passForm');
+  if(pf){
+    pf.addEventListener('submit',function(e){
+      e.preventDefault();
+      requireAdmin(()=>{
+        const v=$('#newPass').value.trim();
+        const er=$('#passError');
+        if(v.length<4){ if(er) er.textContent='管理口令至少 4 位。'; return; }
+        setPass(v); $('#newPass').value=''; if(er) er.textContent='';
+        toast('管理口令已更新');
+        renderPanel();
+      });
+    });
+  }
+}
+
+/* ============================================================
+   6. 派活 / 验收 / 撤回
+   ============================================================ */
+let dispatchWf='06';
+function openDispatchModal(){
+  $('#dispatchError').textContent='';
+  $('#dispatchTitleInput').value='';
+  dispatchWf='06';
+  renderDispatchOptions();
+  openModal('dispatchModal');
+}
+function renderDispatchOptions(){
+  const box=$('#dispatchWfOpts'); if(!box) return;
+  box.innerHTML=Object.keys(WF).map(k=>{
+    const w=WF[k];
+    return '<button type="button" class="wf-opt '+(k===dispatchWf?'on':'')+'" data-action="pick-wf" data-wf="'+k+'"><span class="num">'+k+'</span>'+esc(w.name)+'</button>';
+  }).join('');
+  const rules=activeRules();
+  const ck=$('#dispatchChecks');
+  if(ck){
+    ck.innerHTML=rules.length?rules.map(r=>'<div class="check-item">'+esc(r.name)+'</div>').join(''):'<div class="check-item" style="color:#9ab0c4">当前没有启用红线，提交前请在“规矩”中补充。</div>';
+  }
+}
+function dispatchRequired(next){
+  if(adminUnlocked){ if(next) next(); return true; }
+  pendingAdminAction=next;
+  openUnlock();
+  return false;
+}
+function submitDispatch(){
+  const title=$('#dispatchTitleInput')?$('#dispatchTitleInput').value.trim():'';
+  const er=$('#dispatchError');
+  if(!title){ if(er) er.textContent='请写清这次要做什么。'; const inp=$('#dispatchTitleInput'); if(inp) inp.focus(); return; }
+  const wf=WF[dispatchWf];
+  const d=nowDate(), b=dateBits(d);
+  const rules=activeRules();
+  const rp=rules.length;
+  let id='DSP-'+b.md+'-'+dispatchWf+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
+  if(state.tasks.some(x=>x.id===id)){ let n=2; const base=id; while(state.tasks.some(x=>x.id===id)) id=base+'-'+(n++); }
+  const task={
+    id, wf:dispatchWf, title, status:'待执行', trigger:'手动派活',
+    sourceLabel:wf.name+' · 手动派活',
+    created:timeStamp(d), sealed:null,
+    duration:null, aiCalls:null, cost:null, rulesPassed:rp, rulesTotal:rp,
+    phase:'等待领取', readout:{dur:'等待执行节点',ai:'尚未调用',fee:'尚未发生'},
+    note:'由凌哥手动派活；已登记到本机台账，等待执行节点领取。',
+    trace:[
+      {tm:b.hms,tx:'派活提交到总闸',meta:'触发'},
+      {tm:b.hms,tx:(rp?rp+' 条规矩预检通过':'未配置红线'),meta:'闸门'},
+      {tm:b.hms,tx:'已登记，等待执行节点领取',meta:'排队'}
+    ]
+  };
+  state.tasks.unshift(task);
+  state.selectedTaskId=id;
+  saveState();
+  closeModal('dispatchModal');
+  closePanel();
+  renderAll();
+  pulseState.t0=performance.now();
+  toast('已登记到总闸 · 等待节点领取');
+}
+function approveTask(id){
+  const t=state.tasks.find(x=>x.id===id); if(!t || t.status!=='待验收') return;
+  requireAdmin(()=>{
+    const b=dateBits();
+    t.status='已通过'; t.sealed=timeStamp();
+    t.trace=t.trace||[];
+    t.trace.push({tm:b.hms,tx:'凌哥验收通过，回执已归档',meta:'通过'});
+    saveState(); renderAll();
+    toast('已通过验收 · 写入回执账本');
+  });
+}
+function rejectTask(id){
+  const t=state.tasks.find(x=>x.id===id); if(!t || t.status!=='待验收') return;
+  requireAdmin(()=>{
+    const b=dateBits();
+    t.status='已退回';
+    t.trace=t.trace||[];
+    t.trace.push({tm:b.hms,tx:'凌哥退回修改',meta:'退回'});
+    saveState(); renderAll();
+    toast('已退回修改 · 原页面内容未受影响');
+  });
+}
+function withdrawTask(id){
+  const t=state.tasks.find(x=>x.id===id); if(!t || t.status!=='待执行') return;
+  requireAdmin(()=>{
+    openConfirm('撤回派活','确认撤回「'+t.title+'」？这条待执行回执会标记为已退回，原页面内容不受影响。',()=>{
+      const b=dateBits();
+      t.status='已退回';
+      t.trace=t.trace||[];
+      t.trace.push({tm:b.hms,tx:'凌哥撤回派活',meta:'退回'});
+      saveState(); renderAll();
+      toast('已撤回派活');
+    },'确认撤回');
+  });
+}
+function selectTask(id){
+  if(!state.tasks.some(t=>t.id===id)) return;
+  state.selectedTaskId=id;
+  saveState(); closePanel(); renderAll();
+  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){}
+  toast('已把链路切到这条回执');
+}
+function resetLedger(){
+  openConfirm('恢复初始台账','会清除当前浏览器里新增的派活、回执修改与规矩改动，并恢复初始快照。管理口令不会改变。',()=>{
+    const pass=getPass();
+    state=seedState();
+    saveState(); setPass(pass);
+    closePanel(); renderAll();
+    toast('已恢复初始台账');
+  },'恢复初始');
+}
+
+/* ============================================================
+   7. 移动端渲染
+   ============================================================ */
+function renderMobile(){
+  const flow=$('#mobileFlow'); if(!flow) return;
+  const t=selectedTask();
+  const curWf=t?t.wf:'06';
+  const sealed=!!t && (t.status==='已封存'||t.status==='已通过');
+  let html='<div class="m-sec-k">WORKFLOW IN / 四条工作流</div>';
+  Object.keys(WF).forEach(k=>{
+    const st=workflowStatus(k);
+    const w=WF[k];
+    const label=(st.kind==='active'||st.kind==='done')?w.trigger+' · '+st.label:(st.task?w.trigger+' · '+st.label:'手动 · 今日更新待下令');
+    html+='<a class="m-node '+st.kind+(k===curWf?' current':'')+'" href="'+esc(w.url)+'" target="_blank" rel="noopener">'+
+      '<span class="m-orb">'+k+'</span>'+
+      '<div class="m-node-copy"><div class="m-node-k">WORKFLOW / '+k+(st.kind==='active'?' · 传导中':'')+'</div><div class="m-node-t">'+esc(w.name)+'</div><div class="m-node-s">'+esc(label)+'</div></div>'+
+      '<span class="m-go">打开 ↗</span>'+
+    '</a>';
+    if(k==='06'){
+      html+='<div class="m-connector on"></div>'+
+        '<div class="m-gate-wrap">'+
+          '<div class="m-gate-orb"><div class="gc-k">GATE 01 / 总闸</div><div class="gc-ic"><svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M7 5v18M21 5v18" stroke="#FF9F43" stroke-width="1.8" stroke-linecap="round"/><path d="M7 10h14M7 18h14" stroke="#FFB561" stroke-opacity=".75" stroke-width="1.4"/><circle cx="14" cy="14" r="3" fill="#FFE0B5"/></svg></div><div class="gc-name">凌哥总闸</div><div class="gc-sub">规矩 · 鉴权 · 统一回执</div></div>'+
+          '<div class="m-gate-tag"><div class="gt1"><i></i>闸门在线 · '+activeRules().length+' 条红线生效</div><div class="gt2">当前回执校验 '+(t&&t.rulesTotal?t.rulesPassed:activeRules().length)+' / '+(t&&t.rulesTotal?t.rulesTotal:activeRules().length)+'</div></div>'+
+        '</div>';
+    }
+  });
+  html+='<div class="m-connector on"></div>';
+  html+='<div class="m-sec-k">RESOURCE OUT / 模型 · 云服务 · 执行节点</div>';
+  html+='<div class="m-node done"><span class="m-orb" style="font-size:0;color:#8bd3f7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" stroke="currentColor" stroke-width="1.35"/></svg></span><div class="m-node-copy"><div class="m-node-k">RESOURCE / MODEL</div><div class="m-node-t">方舟模型</div><div class="m-node-s">文本 · 图像生成</div></div></div>';
+  html+='<div class="m-node done"><span class="m-orb" style="font-size:0;color:#8bd3f7"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M7.2 18.2h9.6a4 4 0 0 0 .7-7.9 5.7 5.7 0 0 0-10.9-1.6 4.8 4.8 0 0 0 .6 9.5z" stroke="currentColor" stroke-width="1.35"/></svg></span><div class="m-node-copy"><div class="m-node-k">RESOURCE / CLOUD</div><div class="m-node-t">火山服务</div><div class="m-node-s">APIG · 函数 · TOS</div></div></div>';
+  html+='<div class="m-node active"><span class="m-orb" style="font-size:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4.5" width="16" height="6" rx="1.6" stroke="currentColor" stroke-width="1.35"/><rect x="4" y="13.5" width="16" height="6" rx="1.6" stroke="currentColor" stroke-width="1.35"/></svg></span><div class="m-node-copy"><div class="m-node-k">RESOURCE / NODE · 接收执行</div><div class="m-node-t">执行节点</div><div class="m-node-s">本机 Windows · 云主机</div></div></div>';
+  html+='<div class="m-connector on"></div>';
+  html+='<div class="m-sec-k">RECEIPT / 当前回执</div>';
+  html+='<div class="m-receipt"><span class="m-receipt-orb '+(sealed?'sealed':'')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8.2L19 8.2V20.5H6V3.5z" stroke="currentColor" stroke-width="1.4"/><path d="M8.7 12h6.6M8.7 15.8h4.4" stroke="currentColor" stroke-opacity=".8" stroke-width="1.2"/></svg></span><div class="m-node-copy"><div class="m-node-k">RECEIPT / STEP 04</div><div class="m-node-t">'+(t?esc(t.title):'等待派活')+'</div><div class="m-node-s">'+(t?esc(t.id)+' · '+esc(t.status==='待验收'?'待凌哥验收':t.status):'暂无回执')+'</div></div></div>';
+  flow.innerHTML=html;
+  renderReadout();
+}
+
+/* ============================================================
+   8. 导出视频（复用 movie-kit.js）
+   ============================================================ */
+function cubicPoint(a,b,c,d,t){
+  const u=1-t;
+  return [
+    u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],
+    u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]
+  ];
+}
+function drawBezier(g,geo,p){
+  p=Math.max(0,Math.min(1,p));
+  if(p<=0) return;
+  const steps=Math.max(2,Math.ceil(80*p));
+  g.beginPath();
+  for(let i=0;i<=steps;i++){
+    const tt=p*i/steps;
+    const pt=cubicPoint(geo.start,geo.c1,geo.c2,geo.end,tt);
+    if(i===0) g.moveTo(pt[0],pt[1]); else g.lineTo(pt[0],pt[1]);
+  }
+  g.stroke();
+}
+function cText(g,str,x,y,size,weight,color,opts){
+  opts=opts||{};
+  g.save();
+  g.globalAlpha*=(opts.alpha==null?1:opts.alpha);
+  g.font=(weight||600)+' '+(size||12)+'px '+(opts.mono?'"DejaVu Sans Mono",Menlo,Consolas,monospace':'"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif');
+  g.fillStyle=color||'#edf6ff';
+  g.textAlign=opts.align||'left';
+  g.textBaseline=opts.baseline||'alphabetic';
+  if(opts.shadow){ g.shadowColor=opts.shadow; g.shadowBlur=opts.shadowBlur||10; }
+  g.fillText(String(str),x,y);
+  g.restore();
+}
+function buildMovieSpec(snap){
+  const task=snap.tasks.find(t=>t.id===snap.selectedTaskId)||snap.tasks[0];
+  const curWf=task?task.wf:'06';
+  const sealed=!!task && (task.status==='已封存'||task.status==='已通过');
+  const rules=snap.rules.filter(r=>r.enabled);
+  const geo=WF_PATHS[curWf]||WF_PATHS['06'];
+  const main1={start:[931,515],c1:[1040,560],c2:[1160,605],end:[1267,635]};
+  const main2={start:[1290,671],c1:[1245,720],c2:[1170,748],end:[1086,756]};
+  const movieSnapDate=dateBits();
+  function snapWorkflowStatus(wfId){
+    const list=snap.tasks.filter(t=>t.wf===wfId);
+    const act=list.find(t=>t.status==='待验收'||t.status==='待执行');
+    if(act) return {kind:'active',task:act,label:act.title+' · '+(act.status==='待执行'?'排队中':'待验收')};
+    const closed=list.find(t=>t.status==='已封存'||t.status==='已通过');
+    if(closed) return {kind:'done',task:closed,label:closed.title+' · '+closed.status};
+    return {kind:'idle',task:list[0]||null,label:list[0]?(list[0].title+' · '+list[0].status):'今日更新 · 待下令'};
+  }
+  function draw(g,t,W,H,ctx){
+    const imgs=(ctx&&ctx.images)||{};
+    const k=Math.min(W/1600,H/1000);
+    const offX=(W-1600*k)/2, offY=(H-1000*k)/2;
+    // background photo
+    g.fillStyle='#04080d'; g.fillRect(0,0,W,H);
+    if(imgs.bg){
+      const iw=imgs.bg.naturalWidth||imgs.bg.width, ih=imgs.bg.naturalHeight||imgs.bg.height;
+      const s=Math.max(W/iw,H/ih); const dw=iw*s, dh=ih*s;
+      g.drawImage(imgs.bg,(W-dw)/2,(H-dh)/2,dw,dh);
+    }
+    const ov=g.createLinearGradient(0,0,W,0);
+    ov.addColorStop(0,'rgba(3,7,12,.94)'); ov.addColorStop(.22,'rgba(3,8,13,.76)'); ov.addColorStop(.45,'rgba(4,9,14,.32)'); ov.addColorStop(.66,'rgba(4,9,14,.26)'); ov.addColorStop(.86,'rgba(3,8,13,.7)'); ov.addColorStop(1,'rgba(3,7,12,.92)');
+    g.fillStyle=ov; g.fillRect(0,0,W,H);
+    const ov2=g.createLinearGradient(0,0,0,H);
+    ov2.addColorStop(0,'rgba(3,7,12,.78)'); ov2.addColorStop(.18,'rgba(4,9,14,.22)'); ov2.addColorStop(.42,'rgba(4,9,14,.03)'); ov2.addColorStop(.68,'rgba(4,8,13,.36)'); ov2.addColorStop(.88,'rgba(4,8,13,.85)'); ov2.addColorStop(1,'#04080d');
+    g.fillStyle=ov2; g.fillRect(0,0,W,H);
+    // full-bleed top bar strip for 16:9 framing
+    g.fillStyle='rgba(4,8,13,.74)'; g.fillRect(0,0,W,58*k+offY);
+    g.strokeStyle='rgba(164,197,232,.16)'; g.lineWidth=Math.max(1,k); g.beginPath(); g.moveTo(0,58*k+offY+.5); g.lineTo(W,58*k+offY+.5); g.stroke();
+    g.save(); g.translate(offX,offY); g.scale(k,k);
+    const activeColor=sealed?'#6fe3b6':'#ff9f43';
+    const intro=Math.min(1,t/1.2);
+    // watermark
+    cText(g,'DISPATCH',34,232,154,700,'rgba(178,214,247,.04)',{mono:true});
+    // topbar
+    g.fillStyle='rgba(4,8,13,.72)'; g.fillRect(0,0,1600,58);
+    g.strokeStyle='rgba(164,197,232,.16)'; g.beginPath(); g.moveTo(0,58.5); g.lineTo(1600,58.5); g.stroke();
+    g.fillStyle='rgba(61,42,18,.9)'; g.strokeStyle='rgba(255,159,67,.62)'; g.lineWidth=1;
+    g.beginPath(); g.rect(30.5,15.5,27,27); g.fill(); g.stroke();
+    cText(g,'凌哥工作台',69,35,14.5,700,'#f2f7fc');
+    cText(g,'LING WORKBENCH',166,34,8.5,500,'#7b90a5',{mono:true});
+    ['总闸','规矩','回执账本','节点','设置'].forEach((x,i)=>cText(g,x,484+i*76,35,i===0?12.5:12.5,i===0?700:500,i===0?'#ffffff':'#8396aa'));
+    g.fillStyle='#ff9f43'; g.fillRect(476,56,24,2);
+    const db=movieSnapDate;
+    cText(g,db.label,1560,34,11.5,500,'#b3c4d5',{align:'right'});
+    cText(g,'ADMIN / 当前台账',1560-130,34,9,600,adminUnlocked?'#b9efdc':'#8ea3b7',{mono:true,align:'right'});
+
+    // hero
+    g.globalAlpha=intro;
+    g.fillStyle='#8bc7e8'; g.fillRect(40,88,18,1);
+    cText(g,'SCHEDULING CONTROL · 调度中心 / 传导网络 · '+db.short,66,93,9.5,500,'#8bc7e8',{mono:true});
+    cText(g,'AI 各自开工，',40,155,46,900,'#ffffff',{shadow:'rgba(0,0,0,.6)',shadowBlur:20});
+    cText(g,'一闸统一收口。',40,208,46,900,'#ff9f43',{shadow:'rgba(255,159,67,.25)',shadowBlur:20});
+    cText(g,'四路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。',40,232,12,400,'#bacbdc');
+    cText(g,'4 条工作流接入  /  '+rules.length+' 道规矩红线  /  2 / 2 节点在线  /  全部套餐内 · ¥0',40,253,9,600,'#95aabd',{mono:true});
+    // actions (non-functional in film, visual)
+    const btn=(label,x,w,primary,orangeOutline)=>{
+      g.save(); g.lineWidth=1;
+      if(primary){ g.fillStyle='#ff9f43'; g.strokeStyle='#ff9f43'; }
+      else if(orangeOutline){ g.fillStyle='rgba(255,159,67,.09)'; g.strokeStyle='rgba(255,159,67,.62)'; }
+      else { g.fillStyle='rgba(10,18,27,.62)'; g.strokeStyle='rgba(166,199,233,.25)'; }
+      g.beginPath(); g.roundRect(x,81,w,34,9); g.fill(); g.stroke();
+      cText(g,label,x+w/2,103,11.5,700,primary?'#1a1004':orangeOutline?'#ffc27d':'#ccdbea',{align:'center'});
+      g.restore();
+    };
+    cText(g,'● 动态回放',1192,102,10.5,500,'#b7e8fb');
+    btn('重播脉冲',1260,94,false,false);
+    btn('▶ 导出视频',1364,98,false,true);
+    btn('＋ 派活',1472,88,true,false);
+    cText(g,'导出视频 · 调度回放逐帧渲染 / 1080p60 · 30 秒 · 本地导出 · 0 Tokens',1560,131,8.5,500,'#a7b9ca',{align:'right',mono:true});
+    g.globalAlpha=1;
+
+    // graph orbit
+    g.save();
+    g.strokeStyle='rgba(139,180,214,.14)'; g.lineWidth=1; g.setLineDash([1,9]);
+    g.beginPath(); g.arc(860,482,248,0,Math.PI*2); g.stroke(); g.setLineDash([]);
+    g.strokeStyle='rgba(139,180,214,.16)'; g.beginPath(); g.arc(860,482,178,0,Math.PI*2); g.stroke();
+    g.save(); g.translate(860,482); g.rotate(t*.22); g.strokeStyle=activeColor; g.globalAlpha=.58; g.lineWidth=1.5; g.beginPath(); g.arc(0,0,178,0,.78); g.stroke(); g.globalAlpha=1; g.restore();
+    g.strokeStyle='rgba(123,209,250,.22)'; g.setLineDash([3,7]); g.beginPath(); g.arc(860,482,118,0,Math.PI*2); g.stroke(); g.setLineDash([]);
+    g.fillStyle='rgba(159,199,231,.55)'; g.font='500 8px "DejaVu Sans Mono",monospace'; g.fillText('GATE TELEMETRY · '+db.short,552,712);
+    g.restore();
+
+    // inactive wires
+    g.strokeStyle='rgba(111,227,182,.28)'; g.lineWidth=1.15;
+    Object.keys(WF_PATHS).forEach(k=>{
+      if(k===curWf) return;
+      const gg=WF_PATHS[k];
+      g.save();
+      if(k==='03'){ g.strokeStyle='rgba(138,169,199,.3)'; g.setLineDash([4,7]); }
+      g.beginPath(); g.moveTo(gg.start[0],gg.start[1]); g.bezierCurveTo(gg.c1[0],gg.c1[1],gg.c2[0],gg.c2[1],gg.end[0],gg.end[1]); g.stroke();
+      g.restore();
+    });
+    g.strokeStyle='rgba(123,209,250,.3)'; g.lineWidth=1.15;
+    [{s:[927,444],c1:[1040,420],c2:[1175,365],e:[1276,352]},{s:[938,482],c1:[1070,482],c2:[1195,490],e:[1296,494]}].forEach(w=>{
+      g.beginPath(); g.moveTo(w.s[0],w.s[1]); g.bezierCurveTo(w.c1[0],w.c1[1],w.c2[0],w.c2[1],w.e[0],w.e[1]); g.stroke();
+    });
+
+    // progressive active chain
+    const srcP=Math.min(1,Math.max(0,(t-4.5)/3.2));
+    const mainP=Math.min(1,Math.max(0,(t-8.2)/3.0));
+    const endP=Math.min(1,Math.max(0,(t-11.4)/2.8));
+    function activePath(geo,p){
+      if(p<=0) return;
+      g.save(); g.lineCap='round';
+      g.strokeStyle=sealed?'rgba(111,227,182,.22)':'rgba(255,159,67,.26)'; g.lineWidth=8; g.shadowColor=sealed?'rgba(111,227,182,.3)':'rgba(255,159,67,.35)'; g.shadowBlur=14; drawBezier(g,geo,p);
+      g.shadowBlur=0; g.strokeStyle=activeColor; g.lineWidth=2.1; drawBezier(g,geo,p);
+      // pulses along drawn portion
+      const nP=4;
+      for(let i=0;i<nP;i++){
+        const f=((t*.14+i/nP)%1+1)%1;
+        if(f>p) continue;
+        const pt=cubicPoint(geo.start,geo.c1,geo.c2,geo.end,f);
+        g.fillStyle=sealed?'#d6f8ec':'#ffe4bf'; g.beginPath(); g.arc(pt[0],pt[1],2.2,0,Math.PI*2); g.fill();
+      }
+      g.restore();
+    }
+    activePath(geo,srcP);
+    activePath(main1,mainP);
+    activePath(main2,endP);
+
+    // gate node
+    const gateIn=Math.min(1,Math.max(0,(t-1.2)/1.4));
+    g.save(); g.globalAlpha=gateIn;
+    const gr=g.createRadialGradient(860,452,0,860,482,200);
+    gr.addColorStop(0,'rgba(255,159,67,.16)'); gr.addColorStop(1,'rgba(255,159,67,0)');
+    g.fillStyle=gr; g.beginPath(); g.arc(860,482,200,0,Math.PI*2); g.fill();
+    g.beginPath(); g.arc(860,482,78,0,Math.PI*2);
+    const cg=g.createRadialGradient(830,440,4,860,482,82);
+    cg.addColorStop(0,'rgba(65,45,22,.98)'); cg.addColorStop(.6,'rgba(20,22,25,.98)'); cg.addColorStop(1,'rgba(7,11,15,.99)');
+    g.fillStyle=cg; g.fill(); g.strokeStyle='rgba(255,159,67,.88)'; g.lineWidth=1.8; g.stroke();
+    g.strokeStyle='rgba(255,159,67,.32)'; g.setLineDash([3,7]); g.beginPath(); g.arc(860,482,91,0,Math.PI*2); g.stroke(); g.setLineDash([]);
+    g.strokeStyle='rgba(123,209,250,.17)'; g.beginPath(); g.arc(860,482,105,0,Math.PI*2); g.stroke();
+    cText(g,'GATE 01 / 总闸',860,450,7.5,700,'#ffb561',{align:'center',mono:true});
+    // gate glyph
+    g.save(); g.strokeStyle='#ff9f43'; g.lineWidth=1.8; g.beginPath(); g.moveTo(847,459); g.lineTo(847,475); g.moveTo(873,459); g.lineTo(873,475); g.stroke();
+    g.fillStyle='#ffe0b5'; g.beginPath(); g.arc(860,467,3,0,Math.PI*2); g.fill(); g.restore();
+    cText(g,'凌哥总闸',860,496,21,900,'#fff3df',{align:'center',shadow:'rgba(0,0,0,.8)',shadowBlur:10});
+    cText(g,'规矩 · 鉴权 · 统一回执',860,513,8.5,500,'#c5b296',{align:'center'});
+    cText(g,'● 闸门在线 · '+rules.length+' 条红线生效',860,610,10,700,'#bdf1df',{align:'center'});
+    cText(g,'当前回执校验 '+(task&&task.rulesTotal?task.rulesPassed:rules.length)+' / '+(task&&task.rulesTotal?task.rulesTotal:rules.length)+' · 硬拦截 '+(task&&task.status==='已退回'?1:0)+' 次',860,627,8,600,'#9db0c3',{align:'center',mono:true});
+    g.restore();
+
+    // nodes draw
+    function orb(x,y,r,label,kind,appear){
+      const a=Math.min(1,Math.max(0,(t-appear)/1.0));
+      if(a<=0) return;
+      g.save(); g.globalAlpha=a;
+      const colors={
+        idle:['rgba(34,51,66,.96)','rgba(8,15,23,.98)','#94a8bb','rgba(137,161,185,.42)'],
+        done:['rgba(28,72,64,.95)','rgba(8,22,22,.98)','#9aecd2','rgba(111,227,182,.65)'],
+        active:['#5a3d1e','#0d1115','#ffd89c','rgba(255,159,67,.95)'],
+        blue:['rgba(44,70,94,.96)','rgba(7,15,23,.98)','#8bd3f7','rgba(135,181,219,.46)']
+      }[kind]||['#1d2b39','#0b141e','#cfe3f5','rgba(140,180,215,.4)'];
+      const rg=g.createRadialGradient(x-r*.3,y-r*.35,2,x,y,r);
+      rg.addColorStop(0,colors[0]); rg.addColorStop(1,colors[1]);
+      g.fillStyle=rg; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill();
+      g.strokeStyle=colors[3]; g.lineWidth=kind==='active'?1.8:1.1; g.stroke();
+      if(kind==='active'){ g.strokeStyle='rgba(255,159,67,.3)'; g.setLineDash([2,5]); g.beginPath(); g.arc(x,y,r+8,0,Math.PI*2); g.stroke(); g.setLineDash([]); }
+      if(label==='icon'){}
+      else if(label){
+        g.fillStyle=colors[2]; g.font='700 '+(kind==='active'?19:15)+'px "DejaVu Sans Mono",monospace'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(label,x,y+1); g.textBaseline='alphabetic';
+      }
+      g.restore();
+    }
+    function drawMovieIcon(x,y,r,type,color){
+      g.save(); g.translate(x,y); g.strokeStyle=color; g.fillStyle=color; g.lineWidth=1.5; g.lineJoin='round'; g.lineCap='round';
+      const u=r/28*1.55;
+      if(type==='model'){
+        g.beginPath();
+        for(let i=0;i<8;i++){ const rr=(i%2===0?9:3.8)*u; const a=-Math.PI/2+i*Math.PI/4; const px=Math.cos(a)*rr, py=Math.sin(a)*rr; i?g.lineTo(px,py):g.moveTo(px,py); }
+        g.closePath(); g.stroke();
+        g.beginPath(); g.arc(8.5*u,8.5*u,1.7*u,0,Math.PI*2); g.fill();
+      }else if(type==='cloud'){
+        g.beginPath(); g.moveTo(-8*u,6*u); g.lineTo(7*u,6*u); g.bezierCurveTo(13*u,6*u,13*u,-2*u,7.5*u,-2.4*u); g.bezierCurveTo(6.5*u,-8.6*u,-3.8*u,-8.6*u,-5*u,-2.8*u); g.bezierCurveTo(-10.5*u,-2.6*u,-12*u,6*u,-8*u,6*u); g.closePath(); g.stroke();
+      }else if(type==='server'){
+        g.beginPath(); g.roundRect(-9*u,-9*u,18*u,7*u,1.6*u); g.stroke();
+        g.beginPath(); g.roundRect(-9*u,2*u,18*u,7*u,1.6*u); g.stroke();
+        g.beginPath(); g.arc(-6*u,-5.5*u,1.1*u,0,Math.PI*2); g.arc(-6*u,5.5*u,1.1*u,0,Math.PI*2); g.fill();
+      }else if(type==='doc'){
+        g.beginPath(); g.moveTo(-5.5*u,-9*u); g.lineTo(2.5*u,-9*u); g.lineTo(6.5*u,-5*u); g.lineTo(6.5*u,9*u); g.lineTo(-5.5*u,9*u); g.closePath(); g.stroke();
+        g.beginPath(); g.moveTo(2.5*u,-9*u); g.lineTo(2.5*u,-5*u); g.lineTo(6.5*u,-5*u); g.stroke();
+        g.beginPath(); g.moveTo(-2.6*u,1*u); g.lineTo(3.6*u,1*u); g.moveTo(-2.6*u,4.5*u); g.lineTo(1.6*u,4.5*u); g.stroke();
+      }
+      g.restore();
+    }
+    function labelBlock(x,y,title,sub,side,appear,amber){
+      const a=Math.min(1,Math.max(0,(t-appear)/1.0));
+      if(a<=0) return;
+      g.save(); g.globalAlpha=a;
+      const align=side==='left'?'right':'left';
+      cText(g,title,x,y,17.5,800,'#edf6ff',{align,shadow:'rgba(0,0,0,.8)',shadowBlur:10});
+      cText(g,'● '+sub,x,y+18,9.5,500,amber?'#ffd29c':'#9ab0c4',{align});
+      g.restore();
+    }
+    // workflow nodes
+    Object.keys(WF).forEach((k,i)=>{
+      const pos=WF_NODE_POS[k];
+      const stc=snapWorkflowStatus(k);
+      const kind=k===curWf?'active':stc.kind==='done'?'done':'idle';
+      const r=kind==='active'?33:29;
+      orb(pos[0],pos[1],r,k,kind,1.2+i*.45);
+      const stxt=(kind==='active'||kind==='done')?WF[k].trigger+' · '+stc.label:(stc.task?WF[k].trigger+' · '+stc.label:'手动 · 今日更新待下令');
+      labelBlock(pos[0]-r-14,pos[1]-10,WF[k].name,stxt,'left',1.5+i*.45,kind==='active');
+      g.save(); g.globalAlpha=Math.min(1,Math.max(0,(t-(1.1+i*.45))/1.0));
+      cText(g,'WORKFLOW / '+(kind==='active'&&k===curWf?'0'+k+' · 传导中':'0'+k),pos[0]-r-14,pos[1]-30,7.5,600,kind==='active'?'#ffb864':'#7f97ac',{align:'right',mono:true});
+      g.restore();
+    });
+    // manual ghost
+    g.save(); g.globalAlpha=Math.min(1,Math.max(0,(t-2.8)/1.0));
+    g.strokeStyle='rgba(255,159,67,.58)'; g.setLineDash([4,5]); g.lineWidth=1.2; g.beginPath(); g.arc(570,806,23,0,Math.PI*2); g.stroke(); g.setLineDash([]);
+    cText(g,'＋',570,813,20,400,'#ffbf78',{align:'center'});
+    cText(g,'手动派活',532,800,15,800,'#edf6ff',{align:'right'});
+    cText(g,'随时发起 · 凌哥拍板',532,818,9.5,500,'#9ab0c4',{align:'right'});
+    g.restore();
+    // resources
+    const resAppear=2.6;
+    orb(1305,352,28,'','blue',resAppear);
+    drawMovieIcon(1305,352,28,'model','#8bd3f7');
+    labelBlock(1347,344,'方舟模型','文本 · 图像生成','right',resAppear);
+    orb(1325,494,28,'','blue',resAppear+.3);
+    drawMovieIcon(1325,494,28,'cloud','#8bd3f7');
+    labelBlock(1367,486,'火山服务','APIG · 函数 · TOS','right',resAppear+.3);
+    orb(1295,642,28,'','active',resAppear+.6);
+    drawMovieIcon(1295,642,28,'server',sealed?'#9aecd2':'#ffd79c');
+    labelBlock(1337,634,'执行节点','本机 Windows · 云主机','right',resAppear+.6,true);
+    // receipt node
+    orb(1060,776,32,'',sealed?'done':'active',3.4);
+    drawMovieIcon(1060,776,32,'doc',sealed?'#9aecd2':'#ffd79c');
+    g.save(); g.globalAlpha=Math.min(1,Math.max(0,(t-3.4)/1.0));
+    const rrTitle=task?sealed?'回执已归档':'回执已封存':'等待派活';
+    cText(g,rrTitle,1014,764,17.5,800,sealed?'#d5f5e9':'#ffe3bb',{align:'right'});
+    cText(g,'● RECEIPT / STEP 04',1014,744,8,600,sealed?'#8ee4c8':'#ffb864',{align:'right',mono:true});
+    if(task) cText(g,'#'+task.id+' · '+task.status,1014,782,9.5,500,'#9ab0c4',{align:'right'});
+    g.restore();
+
+    // edge labels fade
+    const trigPt=cubicPoint(geo.start,geo.c1,geo.c2,geo.end,.54);
+    const trigA=Math.min(1,Math.max(0,(t-5.6)/1.0));
+    g.save(); g.globalAlpha=trigA;
+    cText(g,'TRIGGER / '+((task&&task.created)?task.created.split(' ')[1]:'--:--:--'),trigPt[0],trigPt[1]-44,8,700,sealed?'#8ee4c8':'#ffb35f',{align:'center',mono:true});
+    cText(g,'新提交进入总闸',trigPt[0],trigPt[1]-27,11.5,600,'#eaf4fe',{align:'center'});
+    g.restore();
+    const gpA=Math.min(1,Math.max(0,(t-9.8)/1.0));
+    g.save(); g.globalAlpha=gpA;
+    cText(g,'GATE PASS / '+((task&&task.rulesTotal)?task.rulesPassed:rules.length)+' 条规矩通过',1010,610,8,700,sealed?'#8ee4c8':'#ffb35f',{mono:true});
+    cText(g,'鉴权通过 · 放行执行',1010,628,11.5,600,'#eaf4fe');
+    g.restore();
+    const exA=Math.min(1,Math.max(0,(t-12.5)/1.0));
+    g.save(); g.globalAlpha=exA;
+    cText(g,'EXECUTE / '+((task&&task.phase)||'执行'),1108,688,8,700,sealed?'#8ee4c8':'#ffb35f',{mono:true});
+    const exText=!task?'等待派活':task.duration==null?'封存回执 · 只读跳转':task.duration+' · '+(task.aiCalls==null?'—':task.aiCalls)+' AI 调用 · '+(task.cost==null?'—':'¥'+task.cost);
+    cText(g,exText,1108,706,11.5,600,'#eaf4fe');
+    g.restore();
+
+    // bottom readout band appears 14s
+    const bandA=Math.min(1,Math.max(0,(t-14.2)/1.8));
+    if(bandA>0){
+      g.save(); g.globalAlpha=bandA;
+      const grad=g.createLinearGradient(0,820,0,1000);
+      grad.addColorStop(0,'rgba(4,8,13,0)'); grad.addColorStop(.45,'rgba(4,8,13,.85)'); grad.addColorStop(1,'#04080d');
+      g.fillStyle=grad; g.fillRect(0,820,1600,180);
+      g.strokeStyle='rgba(164,197,232,.2)'; g.lineWidth=1; g.beginPath(); g.moveTo(40,846.5); g.lineTo(1560,846.5); g.stroke();
+      if(task){
+        const stc=statusClass(task.status);
+        const col=stc==='done'?'#8ee4c8':stc==='red'?'#ff9f90':stc==='idle'?'#c1d1e1':'#ffd29c';
+        cText(g,'RECEIPT / 调度回执 · #'+task.id,40,861,8,600,'#69b7dd',{mono:true});
+        cText(g,task.title,40,886,22,900,'#ffffff');
+        cText(g,'● '+task.status,180,884,9,700,col);
+        cText(g,(task.wf+' '+(WF[task.wf]?WF[task.wf].name:'')+' · '+task.trigger+' · '+((task.sealed||task.created||'').split(' ')[1]||'')+' 封存'),40,903,9.5,500,'#9ab0c4');
+        cText(g,task.note||'页面内容留在原页面，只存回执与跳转。',40,920,9,500,'#8ea3b7');
+        cText(g,'TRACE / '+(task.trace||[]).length+' 步留痕',456,861,8,600,'#7d92a7',{mono:true});
+        (task.trace||[]).slice(-4).forEach((tr,i)=>{
+          const yy=878+i*14;
+          cText(g,tr.tm,456,yy,8,500,'#758ba0',{mono:true});
+          cText(g,tr.tx,519,yy,9.5,500,'#c3d4e4');
+        });
+        cText(g,'READOUT / 本次读数',849,861,8,600,'#7d92a7',{mono:true});
+        const dur=task.duration==null?'—':task.duration;
+        const ai=task.aiCalls==null?'—':task.aiCalls+' 次';
+        const fee=task.cost==null?'—':'¥'+task.cost;
+        cText(g,dur,849,886,17,700,'#f5faff',{mono:true});
+        cText(g,'总耗时',849,901,8,500,'#7d92a7');
+        cText(g,ai,915,886,17,700,'#f5faff',{mono:true});
+        cText(g,'AI 调用',915,901,8,500,'#7d92a7');
+        cText(g,fee,975,886,17,700,'#f5faff',{mono:true});
+        cText(g,'本次费用',975,901,8,500,'#7d92a7');
+        cText(g,'规矩 '+((task.rulesTotal?task.rulesPassed:rules.length))+' / '+((task.rulesTotal?task.rulesTotal:rules.length))+' PASS · '+rules.map(r=>r.name).join(' · '),849,920,9,500,'#9ab0c4');
+        cText(g,'DECISION / '+decisionLabel(task),1560,861,8,600,'#7d92a7',{align:'right',mono:true});
+        // buttons visual
+        const isPending=task.status==='待验收';
+        g.save();
+        if(isPending){
+          g.fillStyle='#ff9f43'; g.beginPath(); g.roundRect(1324,872,112,38,9); g.fill();
+          cText(g,'通过验收',1380,896,11.5,700,'#1c1104',{align:'center'});
+          g.strokeStyle='rgba(160,195,231,.25)'; g.lineWidth=1; g.beginPath(); g.roundRect(1444,872,96,38,9); g.stroke();
+          cText(g,'退回修改',1492,896,11.5,500,'#cbd9e6',{align:'center'});
+        }else{
+          cText(g,(task.status==='已封存'||task.status==='已通过'?'✓ ':'↩ ')+task.status,1560,893,12,700,col,{align:'right'});
+        }
+        g.restore();
+        cText(g,decisionNote(task),1560,924,8.5,500,'#7d92a7',{align:'right'});
+      }
+      g.restore();
+    }
+    // foot
+    cText(g,'总闸 / 传导网络 / 统一回执 · 0 修改现有页面',40,985,8,500,'#8ea3b7',{mono:true});
+    cText(g,'调度回放 · 当前台账生成 · 0 Tokens',1560,985,8,500,'#5d7287',{align:'right',mono:true});
+    g.restore();
+  }
+  return {
+    duration:30, fps:60, bitrate:12000000, phase:'调度网络 · 逐帧渲染',
+    images:{bg:'assets/dispatch-gate.webp'},
+    fileName:'凌哥工作台_调度中心_总闸传导_1080p60.mp4',
+    description:'30 秒 1080p60 逐帧影片：四路工作流汇入总闸，当前选中回执沿 06 / 04 / 05 / 03 传导至执行节点与回执账本。',
+    chips:['1920 × 1080','60 fps','30 秒','当前台账','无配音'],
+    note:'画面由当前调度网络与当前选中回执确定生成，全部在浏览器内逐帧渲染并封装为本地 H.264 MP4；不调用模型、不产生 Tokens 或额度消耗。若当前台账为初始演示数据，影片同样按当前台账展示。',
+    draw:draw
+  };
+}
+function openExport(){
+  if(!window.LingExport || !window.LingExport.open){ toast('视频导出引擎未加载，请刷新页面重试'); return; }
+  try{
+    const spec=buildMovieSpec(clone(state));
+    window.__lingDispatchMovie=spec;
+    window.LingExport.open(spec);
+  }catch(e){
+    console.error(e); toast('导出组件初始化失败：'+(e&&e.message||e));
+  }
+}
+
+/* ============================================================
+   9. 全局事件
+   ============================================================ */
+document.addEventListener('click',function(e){
+  const navEl=e.target.closest('nav [data-panel]');
+  if(navEl){
+    e.preventDefault();
+    openPanel(navEl.getAttribute('data-panel'));
+    return;
+  }
+  const closeEl=e.target.closest('[data-close]');
+  if(closeEl){ closeModal(closeEl.getAttribute('data-close')); if(closeEl.getAttribute('data-close')==='confirmModal') pendingConfirm=null; return; }
+  const chip=e.target.closest('[data-admin-chip]');
+  if(chip){ if(adminUnlocked) openPanel('settings'); else openUnlock(); return; }
+  const actEl=e.target.closest('[data-action]');
+  if(!actEl) return;
+  const act=actEl.getAttribute('data-action');
+  if(act==='replay-toggle'){ toggleReplay(); return; }
+  if(act==='replay-pulse'){ replayPulse(); return; }
+  if(act==='export'){ openExport(); return; }
+  if(act==='dispatch'){ openDispatchModal(); return; }
+  if(act==='admin'){ if(adminUnlocked) openPanel('settings'); else openUnlock(); return; }
+  if(act==='close-panel'){ closePanel(); return; }
+  if(act==='open-panel'){ openPanel(actEl.getAttribute('data-panel')); return; }
+  if(act==='pick-wf'){
+    dispatchWf=actEl.getAttribute('data-wf')||'06';
+    renderDispatchOptions();
+    return;
+  }
+  if(act==='approve'){ approveTask(actEl.getAttribute('data-task')); return; }
+  if(act==='reject'){ rejectTask(actEl.getAttribute('data-task')); return; }
+  if(act==='withdraw'){ withdrawTask(actEl.getAttribute('data-task')); return; }
+  if(act==='select-task'){ selectTask(actEl.getAttribute('data-task')); return; }
+  if(act==='ledger-filter'){ state.ledgerFilter=actEl.getAttribute('data-filter')||'全部'; renderPanel(); return; }
+  if(act==='rule-add'){ requireAdmin(()=>{ ruleEditId='new'; renderPanel(); const inp=$('#ruleName'); if(inp) inp.focus(); }); return; }
+  if(act==='rule-edit'){ editRule(actEl.getAttribute('data-rule')); return; }
+  if(act==='rule-cancel'){ ruleEditId=null; renderPanel(); return; }
+  if(act==='rule-toggle'){
+    const id=actEl.getAttribute('data-rule');
+    requireAdmin(()=>{ const r=state.rules.find(x=>x.id===id); if(r){ r.enabled=!r.enabled; saveState(); renderAll(); renderPanel(); toast(r.name+(r.enabled?' 已启用':' 已停用')); } });
+    return;
+  }
+  if(act==='rule-delete'){
+    const id=actEl.getAttribute('data-rule'); const r=state.rules.find(x=>x.id===id);
+    requireAdmin(()=>{ if(!r) return; openConfirm('删除规矩','确认删除「'+r.name+'」？删除后所有任务过闸时不再校验这条红线。',()=>{ state.rules=state.rules.filter(x=>x.id!==id); if(ruleEditId===id) ruleEditId=null; saveState(); renderAll(); renderPanel(); toast('已删除规矩：'+r.name); },'确认删除'); });
+    return;
+  }
+  if(act==='lock-admin'){ setAdmin(false); renderPanel(); toast('已锁定为只读访客'); return; }
+  if(act==='reset-ledger'){ resetLedger(); return; }
+});
+
+$('#overlay').addEventListener('click',closePanel);
+$('#drawer').addEventListener('click',function(e){
+  if(e.target===this) closePanel();
+});
+$('#confirmOk').addEventListener('click',function(){
+  const fn=pendingConfirm; pendingConfirm=null; closeModal('confirmModal');
+  if(typeof fn==='function') fn();
+});
+$('#dispatchForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  dispatchRequired(()=>submitDispatch());
+});
+$('#dispatchTitleInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){ e.preventDefault(); $('#dispatchForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})); }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    const openModals=$$('.modal-wrap').filter(m=>!m.hidden);
+    if(openModals.length){ const top=openModals[openModals.length-1]; const id=top.id; closeModal(id); if(id==='confirmModal') pendingConfirm=null; return; }
+    if(!$('#drawer').hidden){ closePanel(); return; }
+  }
+});
+// clickable workflow nodes / receipt node
+$$('.node[data-wf], .node.receipt').forEach(node=>{
+  node.addEventListener('click',function(){
+    if(window.innerWidth<=BREAK) return;
+    const wf=node.getAttribute('data-wf');
+    if(wf){
+      const list=state.tasks.filter(t=>t.wf===wf);
+      if(list.length){ selectTask(list[0].id); }
+      else{ window.open(WF[wf].url,'_blank','noopener'); }
+      return;
+    }
+    if(node.id==='receiptNode'){ openPanel('ledger'); }
+  });
+  node.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); node.click(); }
+  });
+});
+$('#manualNode').addEventListener('keydown',function(e){
+  if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openDispatchModal(); }
+});
+// close drawer when selecting task works after render
+window.addEventListener('hashchange',function(){
+  const h=(location.hash||'#gate').replace('#','');
+  if(['rules','ledger','nodes','settings','gate'].includes(h)) openPanel(h);
+});
+
+/* ============================================================
+   10. 初始化
+   ============================================================ */
+function init(){
+  updateDates();
+  updateAdminUI();
+  // initial d for active src
+  renderAll();
+  initPulses();
+  fitStage();
+  updateNavActive();
+  // deep link
+  const h=(location.hash||'#gate').replace('#','');
+  if(['rules','ledger','nodes','settings'].includes(h)) setTimeout(()=>openPanel(h),80);
+  else if(location.hash && location.hash!=='#gate'){ try{ history.replaceState(null,'','#gate'); }catch(e){} }
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+window.addEventListener('load',fitStage);
+})();
+</script>
+</body>
+</html>
