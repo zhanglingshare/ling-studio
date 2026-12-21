@@ -287,6 +287,11 @@
     } else if(!opts.keepMetrics){
       setMetrics(s);
     }
+    var m06a=$('#m06Actions'),m06c=$('#m06Chapter5'),m06e=$('#m06Exercises'),m06t=$('#m06Topics');
+    if(m06a&&s.actions!=null)m06a.textContent=s.actions;
+    if(m06c&&s.chapter5!=null)m06c.textContent=s.chapter5;
+    if(m06e&&s.exercises!=null)m06e.textContent=s.exercises;
+    if(m06t&&s.topics!=null)m06t.textContent=s.topics;
 
     // integrity strip labels from stats where available
     var integ = $$('.integrity');
@@ -1177,6 +1182,9 @@
     if(lb){
       lb.addEventListener('click', function(e){ if(e.target === lb) closeOverlay('lightbox'); });
     }
+    $$('[data-lightbox]').forEach(function(b){
+      b.addEventListener('click', function(){ openLightbox(parseInt(b.getAttribute('data-lightbox'),10) || 0); });
+    });
     var lp = $('#lbPrev'); if(lp) lp.addEventListener('click', function(){ lbStep(-1); });
     var ln = $('#lbNext'); if(ln) ln.addEventListener('click', function(){ lbStep(1); });
     $$('[data-close]').forEach(function(b){

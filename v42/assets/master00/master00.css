@@ -213,3 +213,89 @@
 @media(max-width:640px){
   .m00-hero .m00-kicker .cn + .slash{display:none!important}
 }
+
+/* ============================================================
+   00 Master · mobile full-bleed shell (02 / 04 / 06 · 2026-12)
+   Scoped to body.m00-02 / m00-04 / m00-06 only.
+   ============================================================ */
+@media (max-width:640px){
+  body.m00-02 .m00-top,
+  body.m00-04 .m00-top,
+  body.m00-06 .m00-top{
+    position:absolute!important;left:0;right:0;top:0;height:64px!important;
+    padding:10px 18px 0!important;background:transparent!important;z-index:80;
+    pointer-events:none;
+  }
+  body.m00-02 .m00-top > *,
+  body.m00-04 .m00-top > *,
+  body.m00-06 .m00-top > *{pointer-events:auto}
+  body.m00-02 .m00-top .m00-brand,
+  body.m00-04 .m00-top .m00-brand,
+  body.m00-06 .m00-top .m00-brand{
+    display:flex;align-items:center;gap:9px;font-size:21px!important;font-weight:800;letter-spacing:.01em;
+    color:#f8fbff;text-shadow:0 2px 16px rgba(0,0,0,.5);
+  }
+  body.m00-02 .m00-top .m00-logo,
+  body.m00-04 .m00-top .m00-logo,
+  body.m00-06 .m00-top .m00-logo{width:27px!important;height:22px!important;gap:2.5px!important}
+  body.m00-02 .m00-top .m00-logo i,
+  body.m00-04 .m00-top .m00-logo i,
+  body.m00-06 .m00-top .m00-logo i{width:8.5px!important;height:16.5px!important}
+  body.m00-02 .m00-top .m00-logo i:last-child,
+  body.m00-04 .m00-top .m00-logo i:last-child,
+  body.m00-06 .m00-top .m00-logo i:last-child{width:6.5px!important;height:22px!important}
+  body.m00-02 .m00-top .m00-topright,
+  body.m00-04 .m00-top .m00-topright,
+  body.m00-06 .m00-top .m00-topright{gap:8px!important}
+  body.m00-02 .m00-top .m00-pill,
+  body.m00-04 .m00-top .m00-pill,
+  body.m00-06 .m00-top .m00-pill{
+    display:inline-flex!important;align-items:center;gap:7px!important;height:34px!important;
+    padding:0 13px!important;border-radius:999px!important;border:1px solid rgba(255,255,255,.24)!important;
+    background:rgba(6,12,22,.56)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
+    font:600 10.5px var(--m00-sans)!important;letter-spacing:.02em!important;color:#e9f1fa!important;
+    white-space:nowrap;text-shadow:none;
+  }
+  body.m00-02 .m00-top .m00-pill > i,
+  body.m00-04 .m00-top .m00-pill > i,
+  body.m00-06 .m00-top .m00-pill > i{width:5px!important;height:5px!important}
+  body.m00-02 .m00-top .m00-pagenum,
+  body.m00-04 .m00-top .m00-pagenum,
+  body.m00-06 .m00-top .m00-pagenum{
+    width:34px!important;height:34px!important;border-radius:50%!important;padding:0!important;
+    border:1px solid rgba(255,255,255,.24)!important;background:rgba(6,12,22,.42)!important;
+    backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+    display:grid!important;place-items:center!important;
+    font:700 10.5px var(--m00-mono)!important;letter-spacing:.02em!important;color:#e8f0f9!important;
+  }
+  body.m00-02 .m00-floating-tag .cn,
+  body.m00-04 .m00-floating-tag .cn,
+  body.m00-06 .m00-floating-tag .cn{
+    font-family:var(--m00-sans);font-weight:600;font-size:10.5px;letter-spacing:.03em;color:inherit;
+  }
+}
+
+/* compact 360px-class phones: keep 00 shell header single-line */
+@media (max-width:380px){
+  body.m00-02 .m00-top,
+  body.m00-04 .m00-top,
+  body.m00-06 .m00-top{padding:10px 14px 0!important}
+  body.m00-02 .m00-top .m00-brand,
+  body.m00-04 .m00-top .m00-brand,
+  body.m00-06 .m00-top .m00-brand{font-size:19px!important;gap:7px!important}
+  body.m00-02 .m00-top .m00-logo,
+  body.m00-04 .m00-top .m00-logo,
+  body.m00-06 .m00-top .m00-logo{width:24px!important;height:20px!important}
+  body.m00-02 .m00-top .m00-logo i:last-child,
+  body.m00-04 .m00-top .m00-logo i:last-child,
+  body.m00-06 .m00-top .m00-logo i:last-child{height:20px!important}
+  body.m00-02 .m00-top .m00-pill,
+  body.m00-04 .m00-top .m00-pill,
+  body.m00-06 .m00-top .m00-pill{height:32px!important;padding:0 10px!important;font-size:9.5px!important;gap:5px!important}
+  body.m00-02 .m00-top .m00-pagenum,
+  body.m00-04 .m00-top .m00-pagenum,
+  body.m00-06 .m00-top .m00-pagenum{width:32px!important;height:32px!important;font-size:10px!important}
+  body.m00-02 .m00-top .m00-topright,
+  body.m00-04 .m00-top .m00-topright,
+  body.m00-06 .m00-top .m00-topright{gap:6px!important}
+}
