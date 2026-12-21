@@ -348,3 +348,29 @@ html.lg-locked{overflow:hidden}
  #lgDialog .lg-film-footer{padding:8px 16px}
  #lgDialog .lg-film-footer button{font-size:12px}
 }
+
+
+/* 00 homepage · investor / collaboration contact (2026-12-22) */
+#portal29 .lg-contact{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(14px,1.25vw,22px);position:relative;z-index:2;max-width:100%;animation-delay:.26s}
+#portal29 .lg-contact-link{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 13px;border-radius:10px;border:1px solid #aacdf638;background:#0610228c;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#dbe7f7;font-size:13px;white-space:nowrap;transition:border-color .22s,background .22s,transform .22s}
+#portal29 .lg-contact-link:hover{border-color:#ff8f449e;background:#0a182ec2;transform:translateY(-2px)}
+#portal29 .lg-contact-tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;letter-spacing:.09em;color:#ffb072}
+#portal29 .lg-contact-tag i{width:5px;height:5px;border-radius:50%;background:#ff8a3a;box-shadow:0 0 9px #ff7d32e6;flex:none}
+#portal29 .lg-contact-sep{width:1px;height:12px;background:#c5daf538;flex:none}
+#portal29 .lg-contact-link .lg-icon{width:14px;height:14px;flex:none}
+#portal29 .lg-contact-env{color:#9db4d1}
+#portal29 .lg-contact-arrow{color:#ff9d58;margin-left:1px}
+#portal29 .lg-contact-mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.015em;color:#eef5ff;font-weight:500}
+#portal29 .lg-contact-copy{display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 11px;border-radius:10px;border:1px solid #aacdf629;background:#0610226b;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#aebfd5;font-size:11.5px;white-space:nowrap;transition:border-color .22s,color .22s,background .22s}
+#portal29 .lg-contact-copy:hover{border-color:#aacdf66b;color:#eef5ff;background:#0a182ead}
+#portal29 .lg-contact-copy .lg-icon{width:14px;height:14px}
+#portal29 .lg-contact-copy.ok{color:#9ce7b0;border-color:#76dc9173}
+@media(max-width:730px){
+  #portal29 .lg-contact{display:flex;width:100%;gap:6px;margin-top:12px}
+  #portal29 .lg-contact-link{height:36px;padding:0 9px;gap:6px;border-radius:9px;flex:1 1 auto;min-width:0;justify-content:center}
+  #portal29 .lg-contact-tag{font-size:10px;gap:4px;letter-spacing:.02em}
+  #portal29 .lg-contact-env,#portal29 .lg-contact-arrow{display:none}
+  #portal29 .lg-contact-mail{font-size:11px;letter-spacing:0}
+  #portal29 .lg-contact-copy{height:36px;padding:0 10px;border-radius:9px;flex:none}
+  #portal29 .lg-contact-copy span{display:none}
+}
