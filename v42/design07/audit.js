@@ -616,7 +616,7 @@
       if (obs) { obs.textContent = x.observation || '—'; obs.title = x.observation || ''; }
       const sugs = Array.isArray(x.suggestions) ? x.suggestions : [];
       if (sugsEl) sugsEl.innerHTML = sugs.length ? sugs.map((sg, i) => {
-        const pg = sg.page ? '<button type="button" class="pg" data-page="' + esc(sg.page) + '">' + esc(sg.page) + ' ' + esc(pageName(sg.page)) + ' <i>↗</i></button>' : '';
+        const pg = sg.page ? '<button type="button" class="pg" data-page="' + esc(sg.page) + '" title="' + esc(sg.page) + ' ' + esc(pageName(sg.page)) + '">' + esc(sg.page) + ' <span class="pname">' + esc(pageName(sg.page)) + '</span> <i>↗</i></button>' : '';
         return '<div class="dr-act"><span class="no">' + String(i + 1).padStart(2, '0') + '</span><div class="txt"><b>' + esc(sg.action || '') + '</b>' + (sg.why ? '<p>' + esc(sg.why) + '</p>' : '') + '</div>' + pg + '</div>';
       }).join('') : '<div class="dr-act" style="grid-template-columns:1fr"><div class="txt"><b>今日暂无新建议</b></div></div>';
     });

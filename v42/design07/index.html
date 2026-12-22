@@ -563,12 +563,14 @@ html,body{background:#060b14!important}
   .dr-kicker em{display:none}
   .dr-headline{font-size:23px;line-height:1.26;margin:8px 0 5px}
   .dr-now{font-size:9.5px;white-space:normal;line-height:1.5}
-  .dr-obs{font-size:11.5px;line-height:1.62;margin-bottom:10px}
-  .dr-act{grid-template-columns:22px minmax(0,1fr);gap:7px 9px;padding:10px 0}
-  .dr-act .no{font-size:9px;padding-top:2px}
+  .dr-obs{display:none}
+  .dr-actions{margin-top:8px}
+  .dr-act{grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:9px 0}
+  .dr-act .no{font-size:9px;padding-top:3px}
   .dr-act .txt b{font-size:13px;line-height:1.45}
-  .dr-act .txt p{font-size:10.5px;line-height:1.5;-webkit-line-clamp:2}
-  .dr-act .pg{grid-column:2;justify-self:start;margin-top:1px;padding:5px 8px;min-height:30px;display:inline-flex;align-items:center}
+  .dr-act .txt p{display:none}
+  .dr-act .pg{grid-column:3;justify-self:end;align-self:center;margin-top:0;padding:4px 8px;min-height:30px;display:inline-flex;align-items:center;font-size:9.5px}
+  .dr-act .pg .pname{display:none}
   .dr-orbit summary{min-height:44px;font-size:9.5px;gap:8px}
   .dr-orbit summary em{font-size:8.5px}
   .dr-orbit-body{padding-bottom:10px}
