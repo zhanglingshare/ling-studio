@@ -41,7 +41,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add v42/design07/audit-daily.json v42/design07/audit-evidence
           if git diff --cached --quiet; then
             echo "No audit changes today."
@@ -49,4 +48,5 @@ jobs:
           fi
           DAY=$(TZ=Asia/Shanghai date +%F)
           git commit -m "chore(design07): daily visual audit ${DAY}"
+          git pull --rebase origin main
           git push origin HEAD:main
