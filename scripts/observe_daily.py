@@ -168,7 +168,7 @@ def fetch_comments(aweme_id):
 
 def classify(desc):
     t = desc or ""
-    if any(k in t for k in ("戚继光", "黄仁勋")):
+    if any(k in t for k in ("戚继光", "黄仁勋", "机器人", "特斯拉", "做市商", "量化交易", "XTX")):
         return "热点/历史量化"
     if any(k in t for k in ("惠州", "惠城", "博罗", "沥林", "中通", "全息版", "99%的未来", "一亿预算")):
         return "地方产业推演"

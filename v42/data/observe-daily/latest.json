@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T15:17:35+08:00",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T07:12:22+08:00",
   "account": {
     "name": "决策推演.博士凌哥",
     "platform": "抖音",
@@ -10,6 +10,60 @@
   "updated_note": "每天 08:05 抓取最新 3 条并重出封面与标题建议",
   "items": [
     {
+      "id": "7721552702077029673",
+      "date": "2026-12-21",
+      "duration_s": 510,
+      "likes": 541,
+      "comments": 36,
+      "original_title": "谁来买单？ 机器人还在炒量产，但真正的问题已经变成：谁来买单？",
+      "original_desc": "谁来买单？ 机器人还在炒量产，但真正的问题已经变成：谁来买单？#机器人  #物理ai  #人形机器人",
+      "diagnosis": "标题像下结论却没给画面感，'谁来买单'太抽象，刷到的人不知道和自己有什么关系。",
+      "recommended_title": "机器人天天上新闻，可钱到底从谁口袋出？",
+      "alt_titles": [
+        "机器人炒得这么火，为什么没人谈谁掏钱",
+        "人形机器人在量产，第一个客户还没影"
+      ],
+      "cover_text": {
+        "kicker": "机器人热潮的另一面",
+        "headline": "都在喊量产\n没人敢问一句",
+        "subline": "做出来的机器人，卖给谁？"
+      },
+      "cover_image": "./data/observe-daily/2026-12-23/cover-01.jpg",
+      "cover_size": [
+        1536,
+        2048
+      ],
+      "next_step": "开头前5秒直接抛问题：'一台机器人几十万，你猜谁来付钱？'先立悬念再分析，结尾给观众留一个问题引导评论。",
+      "url": "https://www.douyin.com/video/7721552702077029673"
+    },
+    {
+      "id": "7721444006172871946",
+      "date": "2026-12-21",
+      "duration_s": 1630,
+      "likes": 108,
+      "comments": 4,
+      "original_title": "俄数学博士登英国富豪榜，年赚640亿 看完你能收获三件事：一是股票卖出后到底卖给了谁，二是做市商靠4分钱价差怎么赚钱，三是库存、波动和逆向选择来了，公式怎么调价",
+      "original_desc": "俄数学博士登英国富豪榜，年赚640亿 看完你能收获三件事：一是股票卖出后到底卖给了谁，二是做市商靠4分钱价差怎么赚钱，三是库存、波动和逆向选择来了，公式怎么调价保命。数学博士格尔科和他的XTX，没有传统交易员，300多人每天成交2500亿美元。本视频不做任何投资建议，只为内容科普。\n#财经科普  #商业故事 #数学   #量化交易  #金融知识",
+      "diagnosis": "标题堆了太多信息，公式、价差、逆向选择全是行话，普通人一秒划走。",
+      "recommended_title": "不靠交易员，靠数学一年赚640亿？",
+      "alt_titles": [
+        "300个数学家，每天成交2500亿美元",
+        "一个数学博士，怎么悄悄赚走640亿"
+      ],
+      "cover_text": {
+        "kicker": "不请交易员的公司",
+        "headline": "一年赚640亿\n靠的全是数学",
+        "subline": "4分钱的生意，他做成了机器"
+      },
+      "cover_image": "./data/observe-daily/2026-12-23/cover-02.jpg",
+      "cover_size": [
+        1536,
+        2048
+      ],
+      "next_step": "视频近27分钟太长，剪成3条3分钟短版：第一条只讲'股票卖出后卖给了谁'这一个悬念，结尾引导看下一条。",
+      "url": "https://www.douyin.com/video/7721444006172871946"
+    },
+    {
       "id": "7721088976924891569",
       "date": "2026-12-20",
       "duration_s": 1122,
@@ -17,87 +71,33 @@
       "comments": 2,
       "original_title": "AI 越用越顺手，人越废越快",
       "original_desc": "AI 越用越顺手，人越废越快 #AI #AI工具 #认知升级 #职场干货 #个人成长\nAI 把执行成本降到地板，真正昂贵的只剩判断力。用得太顺手，思考肌肉会萎缩、底线会失守、视野会被「懂你」锁死，人还会陷进只看不做的精致内耗。守住三条规矩：保留底线校验权，重要方案先自己写 50 字；把 AI 当探针而不是客服，用反问逼出盲区，再用最小成本行动撞现实；戒掉精致内耗，只留三样硬约束，拿真反馈改判断。答案越来越廉价，能分清哪个真、哪个错，才敢迈出第一步。",
-      "diagnosis": "原标题像口号，没点出用AI会把人变废这个扎心后果，刷到的人没感觉跟自己有关。",
-      "recommended_title": "AI用得越顺手，人废得越快？三条规矩保住判断力",
+      "diagnosis": "'人越废越快'说了个观点但没具体后果，普通人感受不到疼，也没说要怎么做。",
+      "recommended_title": "AI用得越顺手，你可能废得越快",
       "alt_titles": [
-        "AI用得越爽，你越危险",
-        "越依赖AI，人越不会思考"
+        "AI帮你干活，也偷偷拿走一样东西",
+        "越依赖AI，你越不敢自己做决定"
       ],
       "cover_text": {
-        "kicker": "答案越来越便宜",
-        "headline": "AI越用越顺手\n人却越来越废",
-        "subline": "贵的是判断力，三条规矩守住它"
+        "kicker": "AI不是免费午餐",
+        "headline": "用得越顺手\n想得越少",
+        "subline": "三条规矩，别把判断力交出去"
       },
-      "cover_image": "./data/observe-daily/2026-12-21/cover-01.jpg",
+      "cover_image": "./data/observe-daily/2026-12-23/cover-03.jpg",
       "cover_size": [
         1536,
         2048
       ],
-      "next_step": "把标题改成有冲突的问句或断言，开头5秒直接说“AI用太顺手，你的思考肌肉会萎缩”，先吓一跳再讲三条规矩。",
+      "next_step": "开头先讲一个真实场景：'同事让AI写方案，被老板当场问倒'，用故事带入，再讲三条规矩，每条配一个具体动作。",
       "url": "https://www.douyin.com/video/7721088976924891569"
-    },
-    {
-      "id": "7720743551235458553",
-      "date": "2026-12-19",
-      "duration_s": 36,
-      "likes": 3,
-      "comments": 0,
-      "original_title": "别人的工作台摆工具，我的工作台跑推演 凌哥工作台｜先推演，再判断：把选题、实验、游戏和决策放进同一套系统",
-      "original_desc": "别人的工作台摆工具，我的工作台跑推演 凌哥工作台｜先推演，再判断：把选题、实验、游戏和决策放进同一套系统#凌哥工作台 #先推演再判断 #AI工作台 #个人系统 #战略决策风洞",
-      "diagnosis": "原标题全是自夸加话题标签，没说清“推演”对观众有什么用，36秒视频没人看得懂。",
-      "recommended_title": "别人用AI摆样子，我用它先推演再决定",
-      "alt_titles": [
-        "别人办公我在推演，差在哪",
-        "普通人也能有决策系统"
-      ],
-      "cover_text": {
-        "kicker": "同样用AI",
-        "headline": "别人的工作台摆工具\n我的在跑推演",
-        "subline": "选题、实验、决策放进一套系统"
-      },
-      "cover_image": "./data/observe-daily/2026-12-21/cover-02.jpg",
-      "cover_size": [
-        1536,
-        2048
-      ],
-      "next_step": "标题改成“普通人怎么把AI变成决策帮手”这类观众视角，视频里用一个具体例子演示推演怎么帮做选择。",
-      "url": "https://www.douyin.com/video/7720743551235458553"
-    },
-    {
-      "id": "7719978738578800873",
-      "date": "2026-12-17",
-      "duration_s": 443,
-      "likes": 3,
-      "comments": 2,
-      "original_title": "一个普通人关于 AI 时代的长期实验 真正的决策力不是算得准，而是事先想好什么时候该停。",
-      "original_desc": "一个普通人关于 AI 时代的长期实验 真正的决策力不是算得准，而是事先想好什么时候该停。#凌哥工作台#决策思维#人生选择#AI时代 #长期主义",
-      "diagnosis": "原标题说“长期实验”太抽象，观众不知道实验是什么、跟自己有什么关系，看完没留下记忆点。",
-      "recommended_title": "AI时代真正的本事，是提前想好什么时候停手",
-      "alt_titles": [
-        "会停手的人，才不会被AI坑",
-        "想好什么时候停，比算得准更值钱"
-      ],
-      "cover_text": {
-        "kicker": "AI时代最容易被忽略的",
-        "headline": "决策力不是算得准\n是知道何时停",
-        "subline": "一个普通人的长期实验记录"
-      },
-      "cover_image": "./data/observe-daily/2026-12-21/cover-03.jpg",
-      "cover_size": [
-        1536,
-        2048
-      ],
-      "next_step": "标题直接给出核心观点“会停手比算得准重要”，开头10秒先讲一个该停没停吃了亏的具体例子，再引出实验。",
-      "url": "https://www.douyin.com/video/7719978738578800873"
     }
   ],
   "stats": {
-    "verified_works": 36,
-    "total_likes": 1241,
-    "total_comments": 161,
+    "verified_works": 38,
+    "total_likes": 1890,
+    "total_comments": 201,
     "date_range": {
       "from": "2026-06-07",
-      "to": "2026-12-20"
+      "to": "2026-12-21"
     },
     "lines": [
       {
@@ -109,10 +109,10 @@
       },
       {
         "name": "热点/历史量化",
-        "count": 2,
-        "likes": 163,
-        "comments": 16,
-        "avg_likes": 81.5
+        "count": 4,
+        "likes": 812,
+        "comments": 56,
+        "avg_likes": 203.0
       },
       {
         "name": "1镇1案例/决策方法",
@@ -180,17 +180,17 @@
       {
         "month": "2026-12",
         "label": "12月",
-        "count": 9,
-        "likes": 78,
-        "comments": 16,
-        "avg_likes": 8.7
+        "count": 11,
+        "likes": 727,
+        "comments": 56,
+        "avg_likes": 66.1
       }
     ],
     "comments_sample": 54
   },
   "daily": {
     "schedule": "每天 08:05（北京时间）",
-    "next": "2026-12-22T08:05:00+08:00",
+    "next": "2026-12-24T08:05:00+08:00",
     "models": {
       "text": "doubao-seed-2.1-pro → glm-5.4",
       "image": "Seedream 5.0 Pro → 5.0 Flash"
@@ -198,58 +198,29 @@
     "source_log": {
       "fetch": {
         "live": false,
-        "source": "snapshot + 抖音检索 + extract_video + 公开分享页 HTML",
-        "scanned_at": "2026-12-21T07:10:00+08:00",
-        "account_verified": true,
-        "unique_id": "LingGeAI",
-        "recent_window": "2026-12-18 至 2026-12-21",
-        "new_work_ids": [
-          "7721088976924891569"
-        ],
-        "public_post_api_error": "旧公开作品列表接口 /web/api/v2/aweme/post/ 返回空响应（JSONDecodeError）；未冒充当日实时抓取。",
-        "verified_via": "抖音检索命中 + extract_video 返回逐字 ASR/时长 + 公开分享页 HTML 核验作者 unique_id=LingGeAI、发布时间、点赞/评论/分享/收藏；其余 35 条沿用已核验快照。",
-        "new_work_note": "1 条 12-20 新作品（7721088976924891569）；发布时间 2026-12-20 02:48:39 +08；公开互动 43 赞 / 2 评 / 2 转 / 49 藏；未取得创作者中心播放与涨粉。"
+        "source": "snapshot",
+        "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
       },
-      "live_works_checked": 36,
-      "recent_comments_fetched": 4,
+      "live_works_checked": 38,
+      "recent_comments_fetched": 18,
       "text_model": "glm-5-4-261123",
       "text_usage": {
-        "prompt_tokens": 1003,
-        "completion_tokens": 485,
-        "total_tokens": 1488
+        "prompt_tokens": 814,
+        "completion_tokens": 482,
+        "total_tokens": 1296
       },
-      "text_elapsed_s": 10.6,
+      "text_elapsed_s": 10.7,
       "image_model": "doubao-seedream-5.0-flash",
-      "image_elapsed_s": 48.5,
+      "image_elapsed_s": 51.0,
       "quota": "agent-plan",
-      "note": "文本模型 glm-5.4（严格 JSON Schema，1488 Tokens）与图像模型 Seedream 5.0 Flash（3 张）经 Agent Plan 套餐补跑；Seedream 5.0 Pro 返回 503 后自动降级；数据沿用 12-21 真实检索、视频解析与公开分享页核验，封面本地排版。",
+      "note": "旗舰模型 503 自动降级，全程套餐/免费路径",
       "text_attempts": [
         {
           "model": "doubao-seed-2.1-pro",
-          "error": "503 upstream invalid response (trace edc57a83c9f01900ed2dac3ad608f213)"
-        },
-        {
-          "model": "glm-5.4",
-          "error": "首轮非严格 JSON 输出解析失败；改用严格 JSON Schema 成功"
+          "error": "   \"type\": \"error\",\n    \"message\": \"arkruntime.create_responses: RequestError code: 503, err: invalid character 'u' looking for beginning of value, request_id: \",\n    \"trace_id\": \"2efa87552ce21f83a04ab63c3ba33396\"\n  }\n}\n"
         }
       ],
-      "image_attempts": [
-        {
-          "model": "doubao-seedream-5.0-pro",
-          "error": "503 upstream invalid response (3 次，自动降级 Seedream 5.0 Flash)"
-        }
-      ],
-      "asr": {
-        "status": "available",
-        "tool": "extract_video",
-        "detail": "新作品 7721088976924891569 已取得 1122.685 秒逐字 ASR；工具返回文本末尾停在句子中段，按原样保留，未补写。旧两条沿用既有归档，未重新解析。"
-      },
-      "local_compute": {
-        "cover_compose_calls": 3,
-        "fallback_bg_calls": 3,
-        "note": "PIL 本地渐变底图 3 张；封面本地排版 3 张（其中 2 张复用 12-20 已有 AI 底图）；未调用本地模型。"
-      },
-      "model_rerun_at": "2026-12-21T15:17:35+08:00"
+      "image_attempts": null
     }
   }
 }
