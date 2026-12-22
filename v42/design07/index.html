@@ -256,6 +256,138 @@ html,body{background:#060b14!important}
 <style id="m00-07-mobile">
 @media(max-width:640px){.m00-07 .m00-hero #serviceStatus{display:none!important}.m00-07 .m00-hero .m00-hero-copy{padding-bottom:6px}}
 </style>
+
+<style id="audit-style">
+/* 07 每日巡检 · 关系图 / 矩阵 / 拍板闸门（无卡片堆叠） */
+.auditsec{--ad-or:#ff9a52;--ad-cy:#74ddff;--ad-mt:#6fe3b6;--ad-rd:#ff8575;--ad-am:#ffc46b;--ad-ln:rgba(255,255,255,.1);--ad-dim:#5f7286;margin:46px 0 0;border-top:1px solid var(--ad-ln);padding:24px 64px 26px;position:relative}
+.ad-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
+.ad-kicker{font:500 9.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;color:var(--ad-or);display:flex;align-items:center;gap:9px}
+.ad-kicker i{width:24px;height:1px;background:var(--ad-or);display:inline-block}
+.ad-kicker em{font-style:normal;color:#b7c6d6;letter-spacing:.07em}
+.ad-kicker b{color:#51667c;font-weight:400}
+.ad-head h2{margin:8px 0 0;font-size:clamp(30px,3.8vw,50px);line-height:1.02;letter-spacing:-.052em;font-weight:760}
+.ad-head h2 span{color:var(--ad-or)}
+.ad-head p{margin:8px 0 0;font-size:12px;line-height:1.7;color:var(--muted);max-width:66em}
+.ad-head p b{color:#dfeaf5;font-weight:600}
+.ad-head p i{font-style:normal;color:#3b5066;margin:0 8px}
+.ad-stamp{text-align:right;flex:none;padding-bottom:3px}
+.ad-stamp .d{font:600 11px ui-monospace,monospace;letter-spacing:.08em;color:var(--ad-cy)}
+.ad-stamp .s{margin-top:6px;font:500 10px ui-monospace,monospace;color:var(--dim);letter-spacing:.04em}
+.ad-stamp .s b{font-weight:600;color:var(--ad-mt)}
+.ad-stamp .s b.warn{color:var(--ad-am)}
+.ad-grid{display:grid;grid-template-columns:262px minmax(0,1fr) 352px;gap:20px;align-items:stretch}
+.ad-col{min-width:0;border-top:1px solid var(--ad-ln);display:flex;flex-direction:column;position:relative}
+.ad-sechead{height:38px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--ad-ln);flex:none}
+.ad-sechead b{font-size:12px;font-weight:650;letter-spacing:.01em;display:flex;align-items:center;gap:7px}
+.ad-sechead b i{width:5px;height:5px;border-radius:50%;background:var(--ad-or)}
+.ad-sechead span{font:500 8.5px ui-monospace,monospace;letter-spacing:.12em;color:var(--dim);white-space:nowrap}
+.ad-filters{display:flex;gap:10px}
+.ad-filters button{font:500 9.5px ui-monospace,monospace;color:var(--dim);padding:2px 0;border-bottom:1px solid transparent;letter-spacing:.03em}
+.ad-filters button[aria-pressed="true"]{color:var(--ad-or);border-bottom-color:var(--ad-or)}
+/* left list */
+.ad-list{overflow:auto;max-height:572px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent;padding-right:2px}
+.afind{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px;padding:8px 0;border-bottom:1px solid var(--ad-ln);position:relative;transition:background .2s}
+.afind:hover{background:rgba(255,255,255,.022)}
+.afind.pick{background:linear-gradient(90deg,rgba(255,154,82,.07),transparent 68%)}
+.afind.pick:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;background:var(--ad-or)}
+.ad-check{width:44px;height:44px;margin:-7px 0 0 -10px;display:grid;place-items:center;border:0;background:none}
+.ad-check .bx{width:14px;height:14px;border:1px solid #445a70;display:grid;place-items:center;color:#130d08;font-size:10px;font-weight:900;line-height:1}
+.ad-check[aria-pressed="true"] .bx{background:var(--ad-or);border-color:var(--ad-or)}
+.ad-check svg{width:9px;height:9px}
+.afind-main{min-width:0;cursor:pointer}
+.afind .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.ad-sev{font:700 8px ui-monospace,monospace;letter-spacing:.05em;padding:1px 4px;border:1px solid}
+.ad-sev.P1{color:#ffaf9f;border-color:rgba(255,133,117,.42);background:rgba(255,133,117,.065)}
+.ad-sev.P2{color:#ffd392;border-color:rgba(255,196,107,.35);background:rgba(255,196,107,.05)}
+.ad-sev.P0{color:#ffd4cb;border-color:rgba(255,133,117,.65);background:rgba(255,133,117,.18)}
+.ad-dimtag{font:500 8.5px ui-monospace,monospace;color:#8fa2b6;letter-spacing:.02em}
+.ad-pg{font:500 8.5px ui-monospace,monospace;color:var(--ad-cy)}
+.afind h4{margin:0;font-size:12.3px;line-height:1.45;font-weight:600;color:#dbe6f1;letter-spacing:-.005em}
+.afind .sug{margin:4px 0 0;font-size:10.5px;line-height:1.5;color:#9fb2c4;display:flex;gap:6px}
+.afind .sug:before{content:"→";color:var(--ad-or);flex:none}
+.afind .det{display:none;margin-top:7px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.08);font-size:10px;line-height:1.6;color:var(--dim);overflow-wrap:anywhere}
+.afind.open .det{display:block}
+.afind .det b{color:#b5c7d8;font-weight:500}
+.afind .det a{color:var(--ad-cy);text-decoration:underline;text-underline-offset:2px}
+.ad-approved{font:500 8.5px ui-monospace,monospace;color:var(--ad-mt)!important}
+.ad-legend{flex:none;padding-top:10px;border-top:1px solid var(--ad-ln);display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.ad-legend span{display:flex;align-items:center;gap:7px;font:500 8.5px ui-monospace,monospace;letter-spacing:.02em;color:var(--dim)}
+.ad-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
+/* graph */
+.ad-graph-body{position:relative;flex:1;min-height:0;padding:2px 0 0}
+#auditGraph{width:100%;height:auto;display:block;max-height:574px}
+.ad-graph-note{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--ad-ln);font:500 8.5px ui-monospace,monospace;color:var(--dim);letter-spacing:.04em}
+.ad-graph-note b{color:#aabdd0;font-weight:500}
+.ad-graph-state{position:absolute;left:10px;top:10px;font:500 9px ui-monospace,monospace;letter-spacing:.08em;color:var(--ad-cy);pointer-events:none}
+#auditGraph [data-node]{cursor:pointer}
+/* right data */
+.ad-matrix{padding:11px 0 9px;border-bottom:1px solid var(--ad-ln)}
+.ad-minihead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.ad-minihead b{font-size:11px;font-weight:650;color:#dbe6f1}
+.ad-minihead span{font:500 8.5px ui-monospace,monospace;color:var(--dim);letter-spacing:.03em}
+.ad-matrix-scroll{overflow-x:auto;scrollbar-width:thin}
+.ad-mgrid{display:grid;grid-template-columns:102px repeat(8,1fr);gap:3px;min-width:350px;align-items:center}
+.ad-mlabel{font:500 9px ui-monospace,monospace;color:#9eb1c4;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-mlabel i{width:4px;height:4px;border-radius:50%;flex:none;background:#40556b}
+.ad-mlabel i.warn{background:var(--ad-rd)}
+.ad-mcol{font:500 7.5px ui-monospace,monospace;color:var(--dim);text-align:center;white-space:nowrap}
+.ad-cell{height:19px;display:grid;place-items:center;font:500 8.5px ui-monospace,monospace;color:#658094;background:rgba(255,255,255,.018);border:1px solid rgba(255,255,255,.035)}
+.ad-cell.pass{color:#3d7d6a;background:rgba(111,227,182,.055);border-color:rgba(111,227,182,.11)}
+.ad-cell.p2{color:#ffe0ad;background:rgba(255,196,107,.15);border-color:rgba(255,196,107,.3)}
+.ad-cell.p1{color:#ffd4cb;background:rgba(255,133,117,.2);border-color:rgba(255,133,117,.44)}
+.ad-mlegend{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font:500 8px ui-monospace,monospace;color:var(--dim)}
+.ad-mlegend span{display:inline-flex;align-items:center;gap:4px}
+.ad-mlegend i{width:7px;height:7px;display:inline-block}
+/* health strip */
+.ad-health{padding:10px 0 10px;border-bottom:1px solid var(--ad-ln)}
+.ad-hstrip{display:grid;grid-template-columns:36px 1fr 28px;gap:6px 8px;align-items:center}
+.ad-hname{font:500 9px ui-monospace,monospace;color:#9eb1c4}
+.ad-hbar{height:5px;background:rgba(255,255,255,.055);position:relative}
+.ad-hbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--ad-cy),var(--ad-mt))}
+.ad-hbar i.warn{background:linear-gradient(90deg,var(--ad-or),var(--ad-am))}
+.ad-hbar i.bad{background:linear-gradient(90deg,#ff6e5a,var(--ad-rd))}
+.ad-hnum{font:500 9px ui-monospace,monospace;color:#c8d8e7;text-align:right}
+/* chain */
+.ad-chain{padding-top:10px;margin-top:auto}
+.ad-flow{display:flex;align-items:center;gap:0;margin-bottom:11px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ad-fn{font:500 9px ui-monospace,monospace;color:#7e93a8;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.ad-fn b{width:16px;height:16px;border-radius:50%;border:1px solid #3b5065;display:grid;place-items:center;font-size:8px;font-weight:500;color:#7e93a8}
+.ad-fn.on{color:#e7f0f9}.ad-fn.on b{border-color:var(--ad-or);color:var(--ad-or);background:rgba(255,154,82,.08)}
+.ad-fn.done b{border-color:rgba(111,227,182,.55);color:var(--ad-mt);background:rgba(111,227,182,.06)}
+.ad-flink{flex:1;height:1px;margin:0 5px;min-width:8px;background:linear-gradient(90deg,rgba(255,154,82,.55),rgba(116,221,255,.5));position:relative}
+.ad-flink:after{content:"";position:absolute;right:-1px;top:-2px;border-left:4px solid rgba(116,221,255,.65);border-top:2.5px solid transparent;border-bottom:2.5px solid transparent}
+.ad-act{border-top:1px solid rgba(255,154,82,.35);border-bottom:1px solid rgba(255,154,82,.35);padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.ad-act .txt{font-size:11px;color:#b8c9da;line-height:1.45}
+.ad-act .txt b{display:block;font-size:13.5px;color:#fff;font-weight:650;letter-spacing:-.01em}
+.ad-act .txt em{font-style:normal;color:var(--ad-or);font-family:ui-monospace,monospace;font-size:14px}
+.ad-approve{background:var(--ad-or);color:#130d08;font-weight:760;font-size:11px;padding:0 13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border:0;flex:none;transition:filter .2s}
+.ad-approve:hover{filter:brightness(1.08)}
+.ad-approve[disabled]{opacity:.35;cursor:not-allowed;filter:none}
+.ad-approve.done{background:rgba(111,227,182,.15);border:1px solid rgba(111,227,182,.55);color:#c4f4e4}
+.ad-approve svg{width:12px;height:12px}
+.ad-note{display:flex;justify-content:space-between;gap:10px;font:500 8.5px ui-monospace,monospace;color:var(--dim);letter-spacing:.02em;line-height:1.5}
+.ad-note a{color:var(--ad-cy);text-decoration:none;border-bottom:1px solid rgba(116,221,255,.25)}
+.ad-dispatch{margin-top:8px;padding-top:8px;border-top:1px solid var(--ad-ln);display:flex;align-items:center;gap:8px}
+.ad-dn{width:22px;height:22px;border-radius:50%;border:1px solid rgba(111,227,182,.5);display:grid;place-items:center;font:600 8px ui-monospace,monospace;color:var(--ad-mt);flex:none}
+.ad-dispatch p{margin:0;font-size:9.5px;line-height:1.45;color:#aebfd0}
+.ad-dispatch p b{color:#e2edf6;font-weight:600}
+.ad-dispatch .id{margin-left:auto;font:500 8px ui-monospace,monospace;color:var(--dim);white-space:nowrap}
+/* footer ledger */
+.ad-foot{margin-top:10px;border-top:1px solid var(--ad-ln);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:8px 0 0}
+.ad-metrics{display:flex;align-items:center;flex-wrap:wrap;font:500 9px ui-monospace,monospace;color:var(--dim);letter-spacing:.02em}
+.ad-metrics span{padding:0 12px;border-right:1px solid var(--ad-ln)}
+.ad-metrics span:first-child{padding-left:0}
+.ad-metrics span:last-child{border-right:0}
+.ad-metrics b{color:#dbe7f2;font-weight:550}
+.ad-metrics .or{color:var(--ad-or)}.ad-metrics .cy{color:var(--ad-cy)}.ad-metrics .mt{color:var(--ad-mt)}
+.ad-foot .rt{font:500 8.5px ui-monospace,monospace;color:#53677c;letter-spacing:.02em;text-align:right}
+.ad-foot .rt b{color:var(--ad-am);font-weight:500}
+.ad-empty{padding:24px 0;color:var(--muted);font-size:12px;line-height:1.7}
+.ad-empty b{color:#e5eef7}
+@media(max-width:1240px){.auditsec{padding-left:32px;padding-right:32px}.ad-grid{grid-template-columns:236px minmax(0,1fr) 322px;gap:16px}.ad-list{max-height:520px}}
+@media(max-width:980px){.auditsec{padding-left:24px;padding-right:24px}.ad-grid{grid-template-columns:1fr;gap:20px}.ad-list{max-height:390px}.ad-graph-body{overflow-x:auto}#auditGraph{min-width:700px}.ad-chain{margin-top:0}.ad-foot{align-items:flex-start;flex-direction:column}}
+@media(max-width:640px){.auditsec{margin-top:34px;padding:18px 24px 20px}.ad-head{flex-direction:column;align-items:flex-start;gap:10px}.ad-head h2{font-size:31px}.ad-head p{font-size:11.5px}.ad-stamp{text-align:left}.ad-grid{gap:18px}.ad-graph-body{overflow-x:auto;width:100%}#auditGraph{min-width:660px;max-height:none}.ad-graph-note{flex-direction:column;gap:4px}.ad-mgrid{min-width:340px;grid-template-columns:96px repeat(8,1fr)}.ad-act{flex-wrap:wrap}.ad-approve{width:100%}.ad-metrics span{padding:0 8px}.ad-foot .rt{text-align:left}}
+</style>
 </head>
 <body class="m00-07">
 <header class="m00-top">
@@ -393,6 +525,87 @@ html,body{background:#060b14!important}
     </aside>
   </div>
 
+
+  <section class="auditsec" id="audit" aria-labelledby="auditTitle">
+    <div class="ad-head">
+      <div>
+        <div class="ad-kicker"><i></i>DAILY DESIGN AUDIT <b>/</b> <em>每日美术 · UI · 动效巡检</em></div>
+        <h2 id="auditTitle">把设计系统，<span>画成关系。</span></h2>
+        <p id="auditSub">正在读取真实巡检记录…</p>
+      </div>
+      <div class="ad-stamp">
+        <div class="d" id="auditDate">—</div>
+        <div class="s" id="auditStampLine"><b id="auditStatus">—</b> <span id="auditGen">—</span></div>
+      </div>
+    </div>
+    <div class="ad-grid">
+      <aside class="ad-col" aria-label="今日偏差">
+        <div class="ad-sechead">
+          <b>今日偏差</b>
+          <div class="ad-filters" id="auditFilters" role="group" aria-label="按严重度筛选">
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="P1" aria-pressed="false">P1</button>
+            <button type="button" data-filter="P2" aria-pressed="false">P2</button>
+          </div>
+        </div>
+        <div class="ad-list" id="auditList"><p class="ad-empty">正在读取巡检记录…</p></div>
+        <div class="ad-legend">
+          <span><i style="background:var(--ad-rd)"></i>P1 影响第一眼 / 核心操作</span>
+          <span><i style="background:var(--ad-am)"></i>P2 一致性与细节打磨</span>
+          <span>只出证据与建议 · 不自动改代码</span>
+        </div>
+      </aside>
+      <section class="ad-col" aria-label="设计系统关系图">
+        <div class="ad-sechead"><b><i></i>设计系统关系图</b><span id="auditGraphTag">RELATION MAP</span></div>
+        <div class="ad-graph-body">
+          <div class="ad-graph-state" id="auditGraphState">点击节点查看关系</div>
+          <svg id="auditGraph" viewBox="0 0 780 610" role="img" aria-label="设计系统关系图：页面与检查维度的偏差关系"></svg>
+        </div>
+        <div class="ad-graph-note"><span><b>节点</b> = 页面 · <b>边</b> = 偏差关系 · <b>内环</b> = 检查维度</span><span>点击页面节点聚焦 · 勾选进入待拍板队列</span></div>
+      </section>
+      <aside class="ad-col" aria-label="矩阵与拍板">
+        <div class="ad-sechead"><b>矩阵 · 健康 · 拍板</b><span>DATA / GATE</span></div>
+        <div class="ad-matrix">
+          <div class="ad-minihead"><b>一致性矩阵</b><span>页面 × 检查维度 · 数字 = 偏差</span></div>
+          <div class="ad-matrix-scroll"><div class="ad-mgrid" id="auditMatrix"></div></div>
+          <div class="ad-mlegend">
+            <span><i style="background:rgba(111,227,182,.14);border:1px solid rgba(111,227,182,.2)"></i>通过</span>
+            <span><i style="background:rgba(255,196,107,.24);border:1px solid rgba(255,196,107,.4)"></i>P2</span>
+            <span><i style="background:rgba(255,133,117,.32);border:1px solid rgba(255,133,117,.55)"></i>P1</span>
+            <span>行 = 页面 · 列 = 维度</span>
+          </div>
+        </div>
+        <div class="ad-health">
+          <div class="ad-minihead"><b>页面健康分</b><span>HEALTH / 100</span></div>
+          <div class="ad-hstrip" id="auditHealth"></div>
+        </div>
+        <div class="ad-chain">
+          <div class="ad-flow" aria-label="拍板传导链">
+            <span class="ad-fn done"><b>1</b>巡检</span><span class="ad-flink"></span>
+            <span class="ad-fn on"><b>2</b>建议</span><span class="ad-flink"></span>
+            <span class="ad-fn on"><b>3</b>凌哥拍板</span><span class="ad-flink"></span>
+            <span class="ad-fn"><b>4</b>调度 07</span><span class="ad-flink"></span>
+            <span class="ad-fn"><b>5</b>回执</span>
+          </div>
+          <div class="ad-act">
+            <div class="txt"><b id="auditPickLine">先勾选要修的问题</b><span id="auditPickHint">未同意前不进入调度中心</span></div>
+            <button type="button" class="ad-approve" id="auditApprove" disabled>同意所选 · 派活</button>
+          </div>
+          <div class="ad-note"><span>同意后写入调度中心 07 工作流 · 待执行</span><a href="../dispatch.html">打开调度中心 ↗</a></div>
+          <div class="ad-dispatch">
+            <span class="ad-dn">07</span>
+            <p id="auditDispatchNote"><b>等待拍板</b><br>同意后生成派活回执</p>
+            <span class="id" id="auditReceiptId">#—</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="ad-foot">
+      <div class="ad-metrics" id="auditMetrics"></div>
+      <div class="rt" id="auditFootnote">—</div>
+    </div>
+  </section>
+
   <section class="dispatch" aria-labelledby="dispatchTitle">
     <div class="dispatch-head">
       <div><h2 id="dispatchTitle">定时情报 · GPT负责</h2><p id="dateLabel">北京时间 / 自动任务读取区</p></div>
@@ -417,6 +630,7 @@ html,body{background:#060b14!important}
 </script>
 <script src="config.js?v=20261218-1408"></script>
 <script src="app.js"></script>
+<script src="audit.js"></script>
 <script src="../evolution-bridge.js" data-page="07" defer></script>
 </body>
 </html>

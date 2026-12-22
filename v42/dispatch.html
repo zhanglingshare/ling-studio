@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#04080d">
 <link rel="icon" href="data:,">
 <title>调度中心 · 总闸传导网络 · 凌哥工作台</title>
-<meta name="description" content="凌哥工作台调度中心：一张会传导的总闸网络，统一收口四路工作流、规矩闸门、执行节点与回执账本。">
+<meta name="description" content="凌哥工作台调度中心：一张会传导的总闸网络，统一收口五路工作流、规矩闸门、执行节点与回执账本。">
 <style>
   :root{
     --bg:#04080d; --text:#f2f7fc; --text-2:#b3c4d5; --text-3:#7b90a5;
@@ -567,7 +567,7 @@
   <div class="m00-hero-copy">
     <div class="m00-kicker"><span class="kbar"></span>SCHEDULING CONTROL<span class="slash">/</span><span class="cn">总闸 · 传导网络</span><span class="slash">/</span><span class="en">12.22</span></div>
     <h1 class="two">AI 各自开工，<br><span class="accent">一闸统一收口</span><span class="m00-enddot">。</span></h1>
-    <p class="m00-sub"><span class="l1">四路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。</span><span class="l2">三道规矩红线正在生效；全部套餐内，本地导出 <b>0 Tokens</b>。</span></p>
+    <p class="m00-sub"><span class="l1">五路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。</span><span class="l2">三道规矩红线正在生效；全部套餐内，本地导出 <b>0 Tokens</b>。</span></p>
     <div class="m00-ctarow">
       <a class="m00-btn m00-pri" href="#m00DispatchStage" data-m00-stage>打开传导网络 <span aria-hidden="true">↓</span></a>
       <button class="m00-btn m00-gh" type="button" data-action="export">导出视频 <span aria-hidden="true">↗</span></button>
@@ -575,7 +575,7 @@
     <div class="m00-metalline">
       <span class="mlabel">GATE</span>
       <span class="m00-minishots" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
-      <b>4 条工作流</b><span class="sep"></span><b id="m00DspRuleCount">3 道红线</b><span class="sep"></span><b>2 / 2 节点在线</b><span class="sep"></span><b>¥0</b>
+      <b>5 条工作流</b><span class="sep"></span><b id="m00DspRuleCount">3 道红线</b><span class="sep"></span><b>2 / 2 节点在线</b><span class="sep"></span><b>¥0</b>
     </div>
   </div>
   <div class="m00-floating-tag"><i></i>GATE 01 · <span id="m00DspRuleTag">3 道红线生效</span></div>
@@ -587,11 +587,11 @@
   <div class="m00-workhead"><h2><span class="sl">//</span>传导节点</h2><span class="date" id="m00DspUpdated">GATE TELEMETRY · LIVE SNAPSHOT · 3 / 3 红线校验</span></div>
   <div class="m00-dsp-grid">
     <article class="m00-dsp-card c1">
-      <div class="row1"><span>01 / 04 创作编辑部</span><span class="st">SEALED</span></div>
-      <div class="row2"><i></i>内容流水线</div>
+      <div class="row1"><span id="m00DspSelKicker">01 / 04 创作编辑部</span><span class="st" id="m00DspSelSt">SEALED</span></div>
+      <div class="row2"><i></i><span id="m00DspSelRow">当前回执</span></div>
       <div class="big"><span class="num" id="m00DspReceiptId">#DSP-1221-06</span></div>
-      <div class="desc" id="m00DspReceiptDesc">回执已封存，待凌哥验收。</div>
-      <div class="tags"><span>手动 · 更新保留</span><span>每日出刊</span><span>已封存</span></div>
+      <div class="desc" id="m00DspReceiptDesc">等待节点领取。</div>
+      <div class="tags" id="m00DspSelTags"><span>手动 · 更新保留</span><span>每日出刊</span><span>已封存</span></div>
     </article>
     <article class="m00-dsp-card c2">
       <div class="row1"><span>02 / 06 数学馆</span><span class="st">STREAMING</span></div>
@@ -606,7 +606,7 @@
       <div class="row2"><i></i>凌哥总闸</div>
       <div class="big"><span class="num" id="m00DspPass">3 / 3</span><span class="unit">红线通过</span></div>
       <div class="desc" id="m00DspGateDesc">硬拦截 0 次；规矩、鉴权、统一回执。</div>
-      <div class="tags"><span>4 条工作流接入</span><span>2 / 2 节点在线</span><span>全部套餐内 · ¥0</span></div>
+      <div class="tags"><span>5 条工作流接入</span><span>2 / 2 节点在线</span><span>全部套餐内 · ¥0</span></div>
     </article>
   </div>
 </section>
@@ -658,8 +658,8 @@
     <div class="hero-copy">
       <div class="hero-kicker"><b>SCHEDULING CONTROL</b> · 调度中心 / 传导网络 · <span data-today-short>12.21</span></div>
       <h1>AI 各自开工，<br><span class="accent">一闸统一收口。</span></h1>
-      <div class="hero-sub">四路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。</div>
-      <div class="hero-stats"><span><b>4</b> 条工作流接入</span><em>/</em><span><b id="statRulesCount">3</b> 道规矩红线</span><em>/</em><span><b>2 / 2</b> 节点在线</span><em>/</em><span>全部套餐内 · <b>¥0</b></span></div>
+      <div class="hero-sub">五路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。</div>
+      <div class="hero-stats"><span><b>5</b> 条工作流接入</span><em>/</em><span><b id="statRulesCount">3</b> 道规矩红线</span><em>/</em><span><b>2 / 2</b> 节点在线</span><em>/</em><span>全部套餐内 · <b>¥0</b></span></div>
     </div>
     <div class="hero-actions">
       <button class="live-chip" type="button" id="replayToggle" data-action="replay-toggle" aria-pressed="true"><i></i><span>动态回放</span></button>
@@ -704,17 +704,18 @@
 
     <!-- 4 workflow wires (dim states, updated by JS) -->
     <path class="wire wf-wire idle" data-wf="03" d="M339 310 C430 303 650 372 782 444"/>
-    <path class="wire wf-wire mint" data-wf="04" d="M309 452 C420 452 625 470 782 476"/>
-    <path class="wire wf-wire mint" data-wf="05" d="M344 590 C470 590 650 560 790 522"/>
-    <path class="wire wf-wire active-dim" data-wf="06" d="M413 720 C520 715 680 650 790 516"/>
+    <path class="wire wf-wire mint" data-wf="04" d="M309 420 C420 420 625 460 782 476"/>
+    <path class="wire wf-wire mint" data-wf="05" d="M344 530 C470 530 650 540 790 522"/>
+    <path class="wire wf-wire active-dim" data-wf="06" d="M409 640 C520 635 680 600 788 516"/>
+    <path class="wire wf-wire idle" data-wf="07" d="M399 750 C520 745 690 682 790 524"/>
 
     <!-- inactive resource branches -->
     <path class="wire wire-cyan" d="M927 444 C1040 420 1175 365 1276 352"/>
     <path class="wire wire-cyan" d="M938 482 C1070 482 1195 490 1296 494"/>
 
     <!-- selected receipt active chain -->
-    <path id="activeSrcGlow" class="wire wire-active-soft" d="M413 720 C520 715 680 650 790 516"/>
-    <path id="activeSrc" class="wire wire-active" d="M413 720 C520 715 680 650 790 516"/>
+    <path id="activeSrcGlow" class="wire wire-active-soft" d="M409 640 C520 635 680 600 788 516"/>
+    <path id="activeSrc" class="wire wire-active" d="M409 640 C520 635 680 600 788 516"/>
     <path id="activeMainGlow" class="wire wire-active-soft" d="M931 515 C1040 560 1160 605 1267 635"/>
     <path id="activeMain" class="wire wire-active" d="M931 515 C1040 560 1160 605 1267 635"/>
     <path id="activeEndGlow" class="wire wire-active-soft" d="M1290 671 C1245 720 1170 748 1086 756"/>
@@ -725,8 +726,10 @@
     <path d="M1106 752l-16 9 13 9" stroke="#FFB765" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 
     <g class="port" id="portLayer">
-      <circle cx="413" cy="720" r="3.2" stroke="#FF9F43"/>
-      <circle cx="790" cy="516" r="3.4" stroke="#FF9F43"/>
+      <circle cx="409" cy="640" r="3.2" stroke="#FF9F43"/>
+      <circle cx="399" cy="750" r="3.2" stroke="#FF9F43"/>
+      <circle cx="788" cy="516" r="3.4" stroke="#FF9F43"/>
+      <circle cx="790" cy="524" r="3.4" stroke="#FF9F43"/>
       <circle cx="931" cy="515" r="3.4" stroke="#FF9F43"/>
       <circle cx="1267" cy="635" r="3.2" stroke="#FF9F43"/>
       <circle cx="1290" cy="671" r="3.2" stroke="#FF9F43"/>
@@ -747,7 +750,7 @@
       <div class="ns" id="ns03">手动 · 今日更新待下令</div>
     </div>
   </div>
-  <div class="node done clickable" id="node04" data-wf="04" style="left:280px;top:452px">
+  <div class="node done clickable" id="node04" data-wf="04" style="left:280px;top:420px">
     <div class="orb">04</div>
     <div class="nl nl-left">
       <div class="nk" id="nk04">WORKFLOW / 04</div>
@@ -755,7 +758,7 @@
       <div class="ns" id="ns04">手动 · 回执已封存</div>
     </div>
   </div>
-  <div class="node done clickable" id="node05" data-wf="05" style="left:315px;top:590px">
+  <div class="node done clickable" id="node05" data-wf="05" style="left:315px;top:530px">
     <div class="orb">05</div>
     <div class="nl nl-left">
       <div class="nk" id="nk05">WORKFLOW / 05</div>
@@ -763,7 +766,7 @@
       <div class="ns" id="ns05">手动 · 回执已封存</div>
     </div>
   </div>
-  <div class="node active clickable" id="node06" data-wf="06" style="left:380px;top:730px">
+  <div class="node active clickable" id="node06" data-wf="06" style="left:380px;top:640px">
     <span class="ping"></span>
     <div class="orb">06</div>
     <div class="nl nl-left">
@@ -773,8 +776,17 @@
     </div>
   </div>
 
+  <div class="node idle clickable" id="node07" data-wf="07" style="left:370px;top:750px">
+    <div class="orb">07</div>
+    <div class="nl nl-left">
+      <div class="nk" id="nk07">WORKFLOW / 07</div>
+      <div class="nt">创意设计局</div>
+      <div class="ns" id="ns07">每日巡检 · 等待凌哥拍板</div>
+    </div>
+  </div>
+
   <!-- manual dispatch ghost node -->
-  <div class="node ghost clickable" id="manualNode" data-action="dispatch" style="left:570px;top:806px" role="button" tabindex="0" aria-label="手动派活">
+  <div class="node ghost clickable" id="manualNode" data-action="dispatch" style="left:620px;top:812px" role="button" tabindex="0" aria-label="手动派活">
     <div class="orb">＋</div>
     <div class="nl nl-left">
       <div class="nk">MANUAL / ADHOC</div>
@@ -896,8 +908,8 @@
   <section class="m-hero">
     <div class="hero-kicker"><b>SCHEDULING CONTROL</b> · 传导网络 · <span data-today-short>12.21</span></div>
     <h1>AI 各自开工，<br><span class="accent">一闸统一收口。</span></h1>
-    <div class="hero-sub">四路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。</div>
-    <div class="hero-stats"><span><b>4</b> 条工作流</span><em>/</em><span><b id="statRulesCountM">3</b> 道规矩</span><em>/</em><span><b>2 / 2</b> 节点在线</span><em>/</em><span>套餐内 · <b>¥0</b></span></div>
+    <div class="hero-sub">五路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。</div>
+    <div class="hero-stats"><span><b>5</b> 条工作流</span><em>/</em><span><b id="statRulesCountM">3</b> 道规矩</span><em>/</em><span><b>2 / 2</b> 节点在线</span><em>/</em><span>套餐内 · <b>¥0</b></span></div>
     <div class="m-actions">
       <span class="live-chip" id="mReplayState"><i></i><span>动态回放中</span></span>
       <button class="hbtn" type="button" data-action="replay-pulse">重播脉冲</button>
@@ -1003,6 +1015,7 @@
    ============================================================ */
 const STORAGE_KEY='ling_dispatch_state_v1';
 const PASS_KEY='ling_dispatch_pass_v1';
+const AUDIT_HANDOFF_KEY='ling_audit_handoff_v1';
 const ADMIN_KEY='ling_dispatch_admin';
 const DEFAULT_PASS='zl888888';
 const BREAK=1100;
@@ -1025,15 +1038,17 @@ const WF={
   '03':{no:'03',name:'探索空间',url:'./realm03/weekly.html',trigger:'手动 · 用户下令'},
   '04':{no:'04',name:'创作编辑部',url:'./04-observe.html',trigger:'手动 · 更新保留'},
   '05':{no:'05',name:'产业决策推演',url:'./research/05.html',trigger:'手动 · 更新保留'},
-  '06':{no:'06',name:'数学馆',url:'./research/06.html',trigger:'新提交触发'}
+  '06':{no:'06',name:'数学馆',url:'./research/06.html',trigger:'新提交触发'},
+  '07':{no:'07',name:'创意设计局',url:'./design07/index.html',trigger:'每日巡检 · 凌哥同意'}
 };
 const WF_PATHS={
   '03':{d:'M339 310 C430 303 650 372 782 444',start:[339,310],c1:[430,303],c2:[650,372],end:[782,444],label:'今日更新进入总闸'},
-  '04':{d:'M309 452 C420 452 625 470 782 476',start:[309,452],c1:[420,452],c2:[625,470],end:[782,476],label:'派活进入总闸'},
-  '05':{d:'M344 590 C470 590 650 560 790 522',start:[344,590],c1:[470,590],c2:[650,560],end:[790,522],label:'派活进入总闸'},
-  '06':{d:'M413 720 C520 715 680 650 790 516',start:[413,720],c1:[520,715],c2:[680,650],end:[790,516],label:'新提交进入总闸'}
+  '04':{d:'M309 420 C420 420 625 460 782 476',start:[309,420],c1:[420,420],c2:[625,460],end:[782,476],label:'派活进入总闸'},
+  '05':{d:'M344 530 C470 530 650 540 790 522',start:[344,530],c1:[470,530],c2:[650,540],end:[790,522],label:'派活进入总闸'},
+  '06':{d:'M409 640 C520 635 680 600 788 516',start:[409,640],c1:[520,635],c2:[680,600],end:[788,516],label:'新提交进入总闸'},
+  '07':{d:'M399 750 C520 745 690 682 790 524',start:[399,750],c1:[520,745],c2:[690,682],end:[790,524],label:'巡检派活进入总闸'}
 };
-const WF_NODE_POS={'03':[310,310],'04':[280,452],'05':[315,590],'06':[380,730]};
+const WF_NODE_POS={'03':[310,310],'04':[280,420],'05':[315,530],'06':[380,640],'07':[370,750]};
 
 const RULE_DEFAULT=[
   {id:'r1',name:'不碰现有页面',scope:'全局 · 只读检查',note:'派活只读取与校验，不改动已有页面代码与数据。',enabled:true},
@@ -1084,6 +1099,37 @@ function seedState(){
 }
 
 let state=loadState();
+const auditImported=importAuditHandoff();
+function importAuditHandoff(){
+  let list=[];
+  try{ list=JSON.parse(localStorage.getItem(AUDIT_HANDOFF_KEY)||'[]'); }catch(e){ return 0; }
+  if(!Array.isArray(list)) return 0;
+  let added=0, latest=null, changed=false;
+  list.forEach(item=>{
+    const task=item&&item.task;
+    if(!task||!task.id) return;
+    const existing=state.tasks.find(t=>t.id===task.id);
+    if(!existing){
+      state.tasks.unshift(task); added++; latest=task; changed=true;
+    }else if(task.audit && existing.audit){
+      const ids=new Set(existing.audit.finding_ids||[]);
+      const incoming=(task.audit.items||[]).filter(it=>it&&it.id&&!ids.has(it.id));
+      if(incoming.length){
+        existing.audit.items=(existing.audit.items||[]).concat(incoming);
+        incoming.forEach(it=>ids.add(it.id));
+        existing.audit.finding_ids=Array.from(ids);
+        existing.note=task.note||existing.note;
+        existing.sealed=task.sealed||existing.sealed;
+        existing.trace=(existing.trace||[]).concat([{tm:(task.trace&&task.trace[0]&&task.trace[0].tm)||'',tx:'追加同意 '+incoming.length+' 条巡检建议',meta:'拍板'}]);
+        added++; latest=existing; changed=true;
+      }
+    }
+    if(!item.imported){ item.imported=true; item.imported_at=timeStamp(); changed=true; }
+  });
+  if(added && latest){ state.selectedTaskId=latest.id; saveState(); }
+  if(changed){ try{ localStorage.setItem(AUDIT_HANDOFF_KEY,JSON.stringify(list)); }catch(e){} }
+  return added;
+}
 function loadState(){
   try{
     const raw=localStorage.getItem(STORAGE_KEY);
@@ -1197,7 +1243,14 @@ function renderGraph(){
       else k.textContent='WORKFLOW / '+wf;
     }
     if(s){
-      if(st.kind==='active'||st.kind==='done') s.textContent=WF[wf].trigger+' · '+st.label;
+      if(wf==='07'){
+        const list7=state.tasks.filter(t=>t.wf==='07');
+        const act7=list7.filter(t=>t.status==='待执行').length;
+        const rev7=list7.filter(t=>t.status==='待验收').length;
+        if(st.kind==='active') s.textContent=rev7?('每日巡检 · '+rev7+' 条待验收'):('每日巡检 · '+Math.max(1,act7)+' 条待执行');
+        else if(st.kind==='done') s.textContent='每日巡检 · 回执已封存';
+        else s.textContent='每日巡检 · 0 待派活';
+      }else if(st.kind==='active'||st.kind==='done') s.textContent=WF[wf].trigger+' · '+st.label;
       else s.textContent=st.task?(WF[wf].trigger+' · '+st.label):'手动 · 今日更新待下令';
     }
     const path=$('#network .wf-wire[data-wf="'+wf+'"]');
@@ -1635,8 +1688,8 @@ function renderLedgerPanel(body){
 }
 
 function renderNodesPanel(body){
-  let html=drawerHead('<b>NODES</b> / 网络节点','节点','四路工作流汇入总闸，再分发到模型、云服务与执行节点。节点状态来自当前台账快照。');
-  html+='<div class="node-panel-sec"><div class="node-panel-k">WORKFLOW IN / 四条工作流</div>';
+  let html=drawerHead('<b>NODES</b> / 网络节点','节点','五路工作流汇入总闸，再分发到模型、云服务与执行节点。节点状态来自当前台账快照。');
+  html+='<div class="node-panel-sec"><div class="node-panel-k">WORKFLOW IN / 五条工作流</div>';
   Object.keys(WF).forEach(k=>{
     const st=workflowStatus(k);
     const dot=st.kind==='active'?'amber':st.kind==='done'?'mint':'idle';
@@ -1817,17 +1870,23 @@ function renderMobile(){
   const t=selectedTask();
   const curWf=t?t.wf:'06';
   const sealed=!!t && (t.status==='已封存'||t.status==='已通过');
-  let html='<div class="m-sec-k">WORKFLOW IN / 四条工作流</div>';
+  let html='<div class="m-sec-k">WORKFLOW IN / 五条工作流</div>';
   Object.keys(WF).forEach(k=>{
     const st=workflowStatus(k);
     const w=WF[k];
-    const label=(st.kind==='active'||st.kind==='done')?w.trigger+' · '+st.label:(st.task?w.trigger+' · '+st.label:'手动 · 今日更新待下令');
+    let label=(st.kind==='active'||st.kind==='done')?w.trigger+' · '+st.label:(st.task?w.trigger+' · '+st.label:'手动 · 今日更新待下令');
+    if(k==='07'){
+      const list7=state.tasks.filter(t=>t.wf==='07');
+      const act7=list7.filter(t=>t.status==='待执行').length;
+      const rev7=list7.filter(t=>t.status==='待验收').length;
+      label='每日巡检 · '+(st.kind==='active'?(rev7?rev7+' 条待验收':Math.max(1,act7)+' 条待执行'):st.kind==='done'?'回执已封存':'0 待派活');
+    }
     html+='<a class="m-node '+st.kind+(k===curWf?' current':'')+'" href="'+esc(w.url)+'" target="_blank" rel="noopener">'+
       '<span class="m-orb">'+k+'</span>'+
       '<div class="m-node-copy"><div class="m-node-k">WORKFLOW / '+k+(st.kind==='active'?' · 传导中':'')+'</div><div class="m-node-t">'+esc(w.name)+'</div><div class="m-node-s">'+esc(label)+'</div></div>'+
       '<span class="m-go">打开 ↗</span>'+
     '</a>';
-    if(k==='06'){
+    if(k==='07'){
       html+='<div class="m-connector on"></div>'+
         '<div class="m-gate-wrap">'+
           '<div class="m-gate-orb"><div class="gc-k">GATE 01 / 总闸</div><div class="gc-ic"><svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M7 5v18M21 5v18" stroke="#FF9F43" stroke-width="1.8" stroke-linecap="round"/><path d="M7 10h14M7 18h14" stroke="#FFB561" stroke-opacity=".75" stroke-width="1.4"/><circle cx="14" cy="14" r="3" fill="#FFE0B5"/></svg></div><div class="gc-name">凌哥总闸</div><div class="gc-sub">规矩 · 鉴权 · 统一回执</div></div>'+
@@ -1942,8 +2001,8 @@ function buildMovieSpec(snap){
     cText(g,'SCHEDULING CONTROL · 调度中心 / 传导网络 · '+db.short,66,93,9.5,500,'#8bc7e8',{mono:true});
     cText(g,'AI 各自开工，',40,155,46,900,'#ffffff',{shadow:'rgba(0,0,0,.6)',shadowBlur:20});
     cText(g,'一闸统一收口。',40,208,46,900,'#ff9f43',{shadow:'rgba(255,159,67,.25)',shadowBlur:20});
-    cText(g,'四路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。',40,232,12,400,'#bacbdc');
-    cText(g,'4 条工作流接入  /  '+rules.length+' 道规矩红线  /  2 / 2 节点在线  /  全部套餐内 · ¥0',40,253,9,600,'#95aabd',{mono:true});
+    cText(g,'五路工作流汇入总闸；谁在跑、卡在哪、流向哪，一条链路看清。',40,232,12,400,'#bacbdc');
+    cText(g,'5 条工作流接入  /  '+rules.length+' 道规矩红线  /  2 / 2 节点在线  /  全部套餐内 · ¥0',40,253,9,600,'#95aabd',{mono:true});
     // actions (non-functional in film, visual)
     const btn=(label,x,w,primary,orangeOutline)=>{
       g.save(); g.lineWidth=1;
@@ -2090,7 +2149,8 @@ function buildMovieSpec(snap){
       const kind=k===curWf?'active':stc.kind==='done'?'done':'idle';
       const r=kind==='active'?33:29;
       orb(pos[0],pos[1],r,k,kind,1.2+i*.45);
-      const stxt=(kind==='active'||kind==='done')?WF[k].trigger+' · '+stc.label:(stc.task?WF[k].trigger+' · '+stc.label:'手动 · 今日更新待下令');
+      let stxt=(kind==='active'||kind==='done')?WF[k].trigger+' · '+stc.label:(stc.task?WF[k].trigger+' · '+stc.label:'手动 · 今日更新待下令');
+      if(k==='07') stxt=kind==='active'?'每日巡检 · 已同意 · 待执行':kind==='done'?'每日巡检 · 回执已封存':(stc.task?WF[k].trigger+' · '+stc.label:'每日巡检 · 0 待派活');
       labelBlock(pos[0]-r-14,pos[1]-10,WF[k].name,stxt,'left',1.5+i*.45,kind==='active');
       g.save(); g.globalAlpha=Math.min(1,Math.max(0,(t-(1.1+i*.45))/1.0));
       cText(g,'WORKFLOW / '+(kind==='active'&&k===curWf?'0'+k+' · 传导中':'0'+k),pos[0]-r-14,pos[1]-30,7.5,600,kind==='active'?'#ffb864':'#7f97ac',{align:'right',mono:true});
@@ -2098,10 +2158,10 @@ function buildMovieSpec(snap){
     });
     // manual ghost
     g.save(); g.globalAlpha=Math.min(1,Math.max(0,(t-2.8)/1.0));
-    g.strokeStyle='rgba(255,159,67,.58)'; g.setLineDash([4,5]); g.lineWidth=1.2; g.beginPath(); g.arc(570,806,23,0,Math.PI*2); g.stroke(); g.setLineDash([]);
-    cText(g,'＋',570,813,20,400,'#ffbf78',{align:'center'});
-    cText(g,'手动派活',532,800,15,800,'#edf6ff',{align:'right'});
-    cText(g,'随时发起 · 凌哥拍板',532,818,9.5,500,'#9ab0c4',{align:'right'});
+    g.strokeStyle='rgba(255,159,67,.58)'; g.setLineDash([4,5]); g.lineWidth=1.2; g.beginPath(); g.arc(620,812,23,0,Math.PI*2); g.stroke(); g.setLineDash([]);
+    cText(g,'＋',620,819,20,400,'#ffbf78',{align:'center'});
+    cText(g,'手动派活',582,806,15,800,'#edf6ff',{align:'right'});
+    cText(g,'随时发起 · 凌哥拍板',582,824,9.5,500,'#9ab0c4',{align:'right'});
     g.restore();
     // resources
     const resAppear=2.6;
@@ -2202,7 +2262,7 @@ function buildMovieSpec(snap){
     duration:30, fps:60, bitrate:12000000, phase:'调度网络 · 逐帧渲染',
     images:{bg:'assets/dispatch-gate.webp'},
     fileName:'凌哥工作台_调度中心_总闸传导_1080p60.mp4',
-    description:'30 秒 1080p60 逐帧影片：四路工作流汇入总闸，当前选中回执沿 06 / 04 / 05 / 03 传导至执行节点与回执账本。',
+    description:'30 秒 1080p60 逐帧影片：五路工作流汇入总闸，当前选中回执沿 06 / 07 / 04 / 05 / 03 传导至执行节点与回执账本。',
     chips:['1920 × 1080','60 fps','30 秒','当前台账','无配音'],
     note:'画面由当前调度网络与当前选中回执确定生成，全部在浏览器内逐帧渲染并封装为本地 H.264 MP4；不调用模型、不产生 Tokens 或额度消耗。若当前台账为初始演示数据，影片同样按当前台账展示。',
     draw:draw
@@ -2326,6 +2386,7 @@ function init(){
   updateAdminUI();
   // initial d for active src
   renderAll();
+  if(auditImported>0) setTimeout(()=>toast('已接收 07 创意设计局巡检派活 · '+auditImported+' 个任务待执行'),350);
   initPulses();
   fitStage();
   updateNavActive();
@@ -2348,7 +2409,28 @@ window.addEventListener('load',fitStage);
       var parts=ns.replace(/^#/,'').split('·').map(function(s){return s.trim();}).filter(Boolean);
       var rid=document.getElementById('m00DspReceiptId'), rdesc=document.getElementById('m00DspReceiptDesc');
       if(rid&&parts[0]) rid.textContent='#'+parts[0];
-      if(rdesc&&parts[1]) rdesc.textContent=parts[1].indexOf('待')===0?'回执已封存，'+parts[1]+'。':parts[1]+'。';
+      if(rdesc&&parts[1]){
+        var st=parts[1];
+        rdesc.textContent=st==='待执行'?'等待节点领取，尚未调用。':st==='待验收'?'待凌哥验收。':st==='已通过'?'已通过验收，回执已归档。':st==='已封存'?'回执已封存，已完成。':'状态：'+st+'。';
+      }
+      var wfMap={ '03':'探索空间','04':'创作编辑部','05':'产业决策推演','06':'数学馆','07':'创意设计局' };
+      var curNode=document.querySelector('#app .node.current[data-wf]');
+      var curWf=curNode?curNode.getAttribute('data-wf'):'';
+      var roTitle=((document.querySelector('#deskReadout .ro-title')||{}).textContent||'').trim();
+      var roStatus=((document.querySelector('#deskReadout .ro-status')||{}).textContent||'').trim();
+      var roSub=((document.querySelector('#deskReadout .ro-sub')||{}).textContent||'').trim();
+      var kick=document.getElementById('m00DspSelKicker'), selSt=document.getElementById('m00DspSelSt'), selRow=document.getElementById('m00DspSelRow'), selTags=document.getElementById('m00DspSelTags');
+      if(curWf&&wfMap[curWf]&&kick){
+        kick.textContent='01 / '+curWf+' '+wfMap[curWf];
+        var stEn=roStatus==='已封存'||roStatus==='已通过'?'SEALED':roStatus==='待执行'?'QUEUED':roStatus==='待验收'?'REVIEW':roStatus==='已退回'?'RETURNED':'LIVE';
+        if(selSt) selSt.textContent=stEn;
+        if(selRow) selRow.textContent=roTitle||'当前回执';
+        if(selTags){
+          var trg=(roSub.split(/[·]/).map(function(x){return x.trim();}).filter(Boolean)[1])||'';
+          selTags.textContent='';
+          [trg,roTitle.length>16?roTitle.slice(0,15)+'…':roTitle,roStatus].filter(Boolean).forEach(function(tx){var sp=document.createElement('span'); sp.textContent=tx; selTags.appendChild(sp);});
+        }
+      }
       var n6=((document.getElementById('ns06')||{}).textContent||'').trim();
       var nd=document.getElementById('m00DspNodeDesc'), nl=document.getElementById('m00DspNodeLine');
       if(nd&&n6){ var p6=n6.split('·').map(function(x){return x.trim();}).filter(Boolean); nd.textContent=(p6.length>=2?p6[0]+'，'+p6[p6.length-1]:n6)+'。'; }

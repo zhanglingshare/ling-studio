@@ -1,0 +1,440 @@
+'use strict';
+/* 07 每日巡检 · 真实巡检数据渲染（关系图 / 矩阵 / 健康分 / 拍板闸门）
+   数据来源：./audit-daily.json（scripts/design_audit.py 生成）。不伪造巡检结果。 */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const NS = 'http://www.w3.org/2000/svg';
+  const APPROVAL_KEY = 'ling_audit_approvals_v1';
+  const HANDOFF_KEY = 'ling_audit_handoff_v1';
+  const DIM_SHORT = { '稳定性': '稳定', '布局': '布局', '排版': '排版', '对比度': '对比', '移动触控': '触控', '可达性': '可达', '动效': '动效', '内容': '内容' };
+  const SEV_COLOR = { P0: '#ff6e5a', P1: '#ff8575', P2: '#ffc46b' };
+  const state = { data: null, filter: 'all', picked: new Set(), openId: null, focusPage: null, approved: loadApprovals(), tasks: loadHandoffs() };
+
+  function safeParse(raw, fallback) { try { const v = JSON.parse(raw || ''); return v == null ? fallback : v; } catch (e) { return fallback; } }
+  function loadApprovals() { try { return safeParse(localStorage.getItem(APPROVAL_KEY), {}); } catch (e) { return {}; } }
+  function loadHandoffs() { try { const a = safeParse(localStorage.getItem(HANDOFF_KEY), []); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function saveApprovals() { try { localStorage.setItem(APPROVAL_KEY, JSON.stringify(state.approved)); } catch (e) {} }
+  function saveHandoffs() { try { localStorage.setItem(HANDOFF_KEY, JSON.stringify(state.tasks)); } catch (e) {} }
+  function approvalKey(f) { return (state.data ? state.data.date : '') + ':' + f.id; }
+  function isApproved(f) { return !!state.approved[approvalKey(f)]; }
+  function toast(msg) {
+    const el = $('toast'); if (!el) return;
+    el.textContent = msg; el.hidden = false; clearTimeout(toast._t);
+    toast._t = setTimeout(() => { el.hidden = true; }, 3200);
+  }
+  function worstSev(list) { if (list.some(x => x.severity === 'P0')) return 'P0'; if (list.some(x => x.severity === 'P1')) return 'P1'; if (list.some(x => x.severity === 'P2')) return 'P2'; return ''; }
+  function nowStr() {
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  async function boot() {
+    const list = $('auditList'); if (!list) return;
+    try {
+      if (location.protocol === 'file:') throw new Error('local');
+      const r = await fetch('./audit-daily.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      if (!data || !Array.isArray(data.pages) || !Array.isArray(data.findings)) throw new Error('format');
+      state.data = data;
+      initFromData();
+    } catch (e) {
+      list.innerHTML = '<p class="ad-empty"><b>尚未收到真实巡检记录。</b><br>先运行 scripts/design_audit.py 生成 audit-daily.json；页面只展示真实记录，不伪造今日结果。已有方法库、12 个演示与实时咨询不受影响。</p>';
+      $('auditSub').textContent = '暂无巡检数据 · 等待首次巡检写入 audit-daily.json';
+      $('auditGraph').innerHTML = '';
+      $('auditApprove').disabled = true;
+    }
+  }
+
+  function initFromData() {
+    const d = state.data, s = d.summary || {};
+    const pages = d.pages, findings = d.findings;
+    const counts = s.counts || {};
+    const dateEl = $('auditDate');
+    dateEl.textContent = d.date + ' ' + (d.generated_at || '').slice(11, 16) + ' / ' + (d.is_sample ? '示例' : '真实巡检');
+    const st = $('auditStatus');
+    st.textContent = (s.status || '待修');
+    st.className = (s.status === '通过' ? '' : 'warn');
+    $('auditGen').textContent = '· 健康分 ' + (s.health == null ? '—' : s.health) + ' · 视觉复核 ' + (s.vision_review && s.vision_review.enabled ? '已启用' : '待接入');
+    $('auditSub').innerHTML = '<b>' + (s.pages_scanned || pages.length) + '</b> 个页面 <i>/</i> <b>' + ((s.views || 2) * (s.pages_scanned || pages.length)) + '</b> 张双端截图 <i>/</i> <b>' + (s.findings || findings.length) + '</b> 项偏差 <i>/</i> 勾选后由凌哥说<b>「同意」</b>，才沿传导链进调度中心派活。';
+    $('auditGraphTag').textContent = 'RELATION MAP / ' + pages.length + ' PAGES × ' + (d.dimensions || []).length + ' DIMS';
+    // keep only approvals for this audit date
+    const validKeys = new Set(findings.map(approvalKey));
+    Object.keys(state.approved).forEach(k => { if (!validKeys.has(k)) delete state.approved[k]; });
+
+    renderFilters();
+    renderList();
+    renderGraph();
+    renderMatrix();
+    renderHealth();
+    renderFooter();
+    updateGate();
+  }
+
+  function filteredFindings() {
+    const f = state.data.findings.filter(x => state.filter === 'all' || x.severity === state.filter);
+    return f.slice().sort((a, b) => {
+      const so = { P0: 0, P1: 1, P2: 2 };
+      return (so[a.severity] - so[b.severity]) || String(a.page_id).localeCompare(String(b.page_id)) || String(a.title).localeCompare(String(b.title));
+    });
+  }
+
+  function renderFilters() {
+    const wrap = $('auditFilters'); if (!wrap) return;
+    wrap.querySelectorAll('button').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.filter === state.filter));
+      btn.onclick = () => { state.filter = btn.dataset.filter; renderFilters(); renderList(); };
+    });
+  }
+
+  function renderList() {
+    const list = $('auditList'); if (!list) return;
+    const keptScroll = list.scrollTop;
+    const rows = filteredFindings();
+    if (!rows.length) { list.innerHTML = '<p class="ad-empty">该筛选条件下暂无偏差记录。</p>'; return; }
+    list.innerHTML = rows.map(f => {
+      const ap = isApproved(f);
+      const picked = state.picked.has(f.id);
+      const shot = f.screenshot ? '<a target="_blank" rel="noopener" href="' + esc(f.screenshot) + '">证据截图 ↗</a>' : '<span>无截图证据</span>';
+      const vp = f.viewport || '';
+      return '<article class="afind' + (picked ? ' pick' : '') + (ap ? ' approved' : '') + (state.openId === f.id ? ' open' : '') + '" data-id="' + esc(f.id) + '" data-page="' + esc(f.page_id) + '">' +
+        '<button type="button" class="ad-check" aria-pressed="' + (picked || ap) + '" aria-label="' + (ap ? '已同意' : '选择 ' + esc(f.title)) + '"' + (ap ? ' disabled' : '') + '><span class="bx">' + ((picked || ap) ? '<svg viewBox="0 0 10 10" fill="none"><path d="M1.7 5.2 4 7.5 8.4 2.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') + '</span></button>' +
+        '<div class="afind-main" data-toggle="1">' +
+          '<div class="meta"><span class="ad-sev ' + esc(f.severity) + '">' + esc(f.severity) + '</span><span class="ad-dimtag">' + esc(f.dimension) + '</span><span class="ad-pg">' + esc(f.page_id) + ' ' + esc(f.page_name) + (vp ? ' · ' + esc(vp) : '') + '</span>' + (ap ? '<span class="ad-approved">已同意</span>' : '') + '</div>' +
+          '<h4>' + esc(f.title) + '</h4>' +
+          '<p class="sug">' + esc(f.suggestion) + '</p>' +
+          '<div class="det"><div><b>实测：</b>' + esc(f.detail) + '</div><div style="margin-top:4px"><b>验收：</b>' + esc(f.acceptance) + '</div><div style="margin-top:5px">' + shot + '</div></div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    list.scrollTop = keptScroll;
+  }
+
+  function handleListClick(e) {
+    const btn = e.target.closest('.ad-check');
+    if (btn) {
+      e.stopPropagation();
+      const row = btn.closest('.afind'); if (!row) return;
+      const id = row.dataset.id;
+      const f = state.data.findings.find(x => x.id === id); if (!f || isApproved(f)) return;
+      if (state.picked.has(id)) state.picked.delete(id); else state.picked.add(id);
+      state.focusPage = f.page_id;
+      state.openId = state.picked.has(id) ? id : state.openId;
+      renderList(); renderGraph(); updateGate();
+      return;
+    }
+    const main = e.target.closest('[data-toggle]');
+    if (!main) return;
+    const row = main.closest('.afind'); if (!row) return;
+    const id = row.dataset.id;
+    state.openId = state.openId === id ? null : id;
+    const f = state.data.findings.find(x => x.id === id);
+    if (f) state.focusPage = f.page_id;
+    renderList(); renderGraph();
+  }
+
+  /* ---------- SVG relation graph ---------- */
+  function renderGraph() {
+    const svg = $('auditGraph'); if (!svg || !state.data) return;
+    svg.innerHTML = '';
+    const data = state.data, dims = data.dimensions || [], pages = data.pages, findings = data.findings;
+    const W = 780, H = 610, cx = 390, cy = 312;
+    const RX = 232, RY = 204, DRX = 118, DRY = 91;
+    const add = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); (parent || svg).appendChild(el); return el; };
+    const text = (x, y, t, size, fill, extra, parent) => { const a = Object.assign({ x, y, 'font-family': 'system-ui,-apple-system,"Noto Sans CJK SC","PingFang SC",sans-serif', 'font-size': size, fill }, extra || {}); const el = add('text', a, parent); el.textContent = t; return el; };
+    const mono = (x, y, t, size, fill, extra, parent) => { const a = Object.assign({ x, y, 'font-family': 'ui-monospace,SFMono-Regular,Menlo,monospace', 'font-size': size, fill }, extra || {}); const el = add('text', a, parent); el.textContent = t; return el; };
+    const defs = add('defs', {});
+    const glow = add('filter', { id: 'adNodeGlow', x: '-80%', y: '-80%', width: '260%', height: '260%' }, defs);
+    add('feGaussianBlur', { stdDeviation: '7', result: 'b' }, glow);
+    const merge = add('feMerge', {}, glow); add('feMergeNode', { in: 'b' }, merge); add('feMergeNode', { in: 'SourceGraphic' }, merge);
+
+    // concentric rings
+    [84, 154, 224, 288].forEach((r, i) => add('circle', { cx, cy, r, fill: 'none', stroke: 'rgba(255,255,255,' + (i === 3 ? '.06' : '.045') + ')', 'stroke-width': 1, 'stroke-dasharray': i === 2 ? '2 7' : 'none' }));
+    add('ellipse', { cx, cy, rx: RX, ry: RY, fill: 'none', stroke: 'rgba(255,255,255,.055)', 'stroke-width': 1, 'stroke-dasharray': '3 9' });
+    for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2, r1 = 292, r2 = i % 6 === 0 ? 300 : 296; add('line', { x1: cx + Math.cos(a) * r1, y1: cy + Math.sin(a) * r1, x2: cx + Math.cos(a) * r2, y2: cy + Math.sin(a) * r2, stroke: 'rgba(255,255,255,.12)', 'stroke-width': 1 }); }
+    // crosshair ticks
+    add('line', { x1: 18, y1: cy, x2: 28, y2: cy, stroke: 'rgba(255,255,255,.16)' });
+    add('line', { x1: W - 28, y1: cy, x2: W - 18, y2: cy, stroke: 'rgba(255,255,255,.16)' });
+
+    const pageBy = {}; pages.forEach((p, i) => { pageBy[p.id] = Object.assign({}, p, { idx: i }); });
+    const ppos = {}; const pList = pages.map((p, i) => {
+      const ang = (-90 + i * 360 / pages.length) * Math.PI / 180;
+      const x = cx + Math.cos(ang) * RX, y = cy + Math.sin(ang) * RY;
+      ppos[p.id] = [x, y, ang];
+      return { p, x, y, ang, i };
+    });
+    const dpos = {};
+    dims.forEach((d, i) => {
+      const ang = (-90 + i * 360 / Math.max(8, dims.length)) * Math.PI / 180;
+      dpos[d] = [cx + Math.cos(ang) * DRX, cy + Math.sin(ang) * DRY, ang];
+    });
+    // map page + dim -> findings aggregate
+    const edges = {};
+    findings.forEach(f => {
+      const k = f.page_id + '|' + f.dimension;
+      if (!edges[k]) edges[k] = { page: f.page_id, dim: f.dimension, sev: f.severity, n: 0 };
+      edges[k].n++;
+      if (({ P0: 0, P1: 1, P2: 2 }[f.severity]) < ({ P0: 0, P1: 1, P2: 2 }[edges[k].sev])) edges[k].sev = f.severity;
+    });
+    const focus = state.focusPage;
+
+    // dashed spokes hub -> pages (design system language)
+    pList.forEach(({ p, x, y }) => {
+      add('line', { x1: cx, y1: cy, x2: x, y2: y, stroke: 'rgba(140,164,190,.12)', 'stroke-width': 1, 'stroke-dasharray': '2 6' });
+    });
+    // hub -> dims
+    dims.forEach(d => { const [x, y] = dpos[d]; add('line', { x1: cx, y1: cy, x2: x, y2: y, stroke: 'rgba(255,154,82,.14)', 'stroke-width': 1, 'stroke-dasharray': '3 5' }); });
+
+    // page -> dimension edges
+    Object.values(edges).forEach(e => {
+      const p = ppos[e.page], d = dpos[e.dim]; if (!p || !d) return;
+      const dimmed = focus && focus !== e.page;
+      const col = SEV_COLOR[e.sev] || '#8899aa';
+      const sw = e.sev === 'P1' ? 2.2 : e.sev === 'P2' ? 1.4 : 2.7;
+      add('line', { x1: p[0], y1: p[1], x2: d[0], y2: d[1], stroke: col, 'stroke-width': sw, 'stroke-opacity': dimmed ? '.1' : (e.sev === 'P1' ? '.76' : '.55'), 'stroke-linecap': 'round' });
+      if (!dimmed) {
+        const t = 0.52;
+        add('circle', { cx: p[0] + (d[0] - p[0]) * t, cy: p[1] + (d[1] - p[1]) * t, r: e.sev === 'P1' ? 3.2 : 2.6, fill: col, filter: 'url(#adNodeGlow)' });
+      }
+    });
+
+    // center hub
+    add('circle', { cx, cy, r: 50, fill: 'rgba(8,16,28,.94)', stroke: 'rgba(255,154,82,.44)', 'stroke-width': 1 });
+    add('circle', { cx, cy, r: 60, fill: 'none', stroke: 'rgba(255,154,82,.14)', 'stroke-width': 1, 'stroke-dasharray': '2 5' });
+    mono(cx, cy - 18, '07 AUDIT', 8, '#ffb375', { 'text-anchor': 'middle', 'letter-spacing': '1.2' });
+    text(cx, cy - 1, '巡检中枢', 14, '#f2f6fa', { 'text-anchor': 'middle', 'font-weight': 700 });
+    mono(cx, cy + 15, (data.summary && data.summary.findings != null ? data.summary.findings : findings.length) + ' 偏差 / ' + pages.length + ' 页', 7.5, '#7a8fa4', { 'text-anchor': 'middle' });
+    mono(cx, cy + 28, '健康分 ' + ((data.summary && data.summary.health) || '—'), 8.2, '#ffb375', { 'text-anchor': 'middle' });
+
+    // inner dimension nodes
+    dims.forEach(d => {
+      const [x, y, ang] = dpos[d];
+      const count = findings.filter(f => f.dimension === d).length;
+      const active = count > 0;
+      add('circle', { cx: x, cy: y, r: active ? 5.3 : 3.5, fill: active ? '#ffc46b' : '#3f556a', stroke: active ? 'rgba(255,196,107,.35)' : 'none', 'stroke-width': 4 });
+      const cos = Math.cos(ang), sin = Math.sin(ang);
+      const lx = x + (cos > .35 ? 8 : cos < -.35 ? -8 : 0), ly = y + (sin > .35 ? 15 : sin < -.35 ? -9 : 3);
+      mono(lx, ly, DIM_SHORT[d] || d, 9.4, active ? '#ffe0b0' : '#6b8198', { 'text-anchor': cos > .35 ? 'start' : cos < -.35 ? 'end' : 'middle' });
+    });
+
+    // outer page nodes
+    pList.forEach(({ p, x, y, ang }) => {
+      const list = findings.filter(f => f.page_id === p.id);
+      const sev = worstSev(list);
+      const col = SEV_COLOR[sev] || '#5f7a92';
+      const r = 17 + Math.min(4, list.length) * 2;
+      const isFocus = focus === p.id;
+      const otherFocus = focus && focus !== p.id;
+      if (sev) {
+        add('circle', { cx: x, cy: y, r: r + 8, fill: 'none', stroke: col, 'stroke-opacity': isFocus ? '.72' : '.22', 'stroke-width': 1, 'stroke-dasharray': '2 4' });
+        add('circle', { cx: x, cy: y, r, fill: 'rgba(8,15,26,.96)', stroke: col, 'stroke-width': isFocus ? 2.4 : 1.5, filter: 'url(#adNodeGlow)', opacity: otherFocus ? .55 : 1 });
+      } else {
+        add('circle', { cx: x, cy: y, r, fill: 'rgba(8,15,26,.94)', stroke: 'rgba(130,152,176,.36)', 'stroke-width': 1, opacity: otherFocus ? .5 : 1 });
+      }
+      const g = add('g', { 'data-node': 'page:' + p.id, tabindex: '0', role: 'button', 'aria-label': p.id + ' ' + p.name + '，' + list.length + ' 项偏差' });
+      // make the whole group capture clicks by adding transparent hit circle
+      add('circle', { cx: x, cy: y, r: r + 6, fill: 'transparent' }, g);
+      mono(x, y + 3.5, p.id, sev ? 10.5 : 9.5, sev ? col : '#8ca0b4', { 'text-anchor': 'middle', 'font-weight': 600, opacity: otherFocus ? .55 : 1 }, g);
+      if (list.length) {
+        add('circle', { cx: x + r * .82, cy: y - r * .82, r: 7.2, fill: col }, g);
+        mono(x + r * .82, y - r * .82 + 2.8, String(list.length), 7.6, '#120c08', { 'text-anchor': 'middle', 'font-weight': 700 }, g);
+      }
+      // labels outward
+      const cos = Math.cos(ang), sin = Math.sin(ang);
+      let anchor = 'middle', lx = x, ly = y + r + 16;
+      if (cos > .35) { anchor = 'start'; lx = x + r + 8; ly = y + 4; }
+      else if (cos < -.35) { anchor = 'end'; lx = x - r - 8; ly = y + 4; }
+      else if (sin < -.35) { ly = y - r - 11; }
+      else { ly = y + r + 16; }
+      text(lx, ly, p.name, 12.5, sev ? '#eff5fb' : '#9fb3c6', { 'text-anchor': anchor, 'font-weight': sev ? 650 : 500, opacity: otherFocus ? .5 : 1 }, g);
+      mono(lx, ly + 14, list.length ? (sev + ' / ' + list.length + ' 项') : 'PASS', 8.4, sev ? col : '#5f7890', { 'text-anchor': anchor, 'letter-spacing': '.03em', opacity: otherFocus ? .5 : 1 }, g);
+      if (isFocus) add('circle', { cx: x, cy: y, r: r + 15, fill: 'none', stroke: 'rgba(255,154,82,.7)', 'stroke-width': 1, 'stroke-dasharray': '3 4' });
+    });
+
+    mono(18, 24, '07 / AUDIT GRAPH', 8.2, '#6a8096', { 'letter-spacing': '1.2' });
+    mono(18, 39, 'EDGE = FINDING · SIZE = COUNT', 7.2, '#43586d', { 'letter-spacing': '.7' });
+    mono(W - 18, 24, (data.date || '') + ' / SCAN', 8.2, '#6a8096', { 'text-anchor': 'end', 'letter-spacing': '.6' });
+    const f = pList.find(x => x.p.id === focus);
+    const narrow = window.innerWidth <= 640;
+    $('auditGraphState').textContent = focus && f ? ('聚焦 ' + f.p.id + ' ' + f.p.name + ' · 再点一次返回') : (narrow ? '左右滑动看全图 · 点击页面聚焦' : '点击节点聚焦 · 点击列表展开证据');
+
+    svg.querySelectorAll('[data-node]').forEach(g => {
+      const fn = () => {
+        const id = g.getAttribute('data-node').split(':')[1];
+        state.focusPage = state.focusPage === id ? null : id;
+        if (state.focusPage) state.openId = (state.data.findings.find(x => x.page_id === id) || {}).id || state.openId;
+        renderGraph();
+        if (state.focusPage) {
+          const row = document.querySelector('.afind[data-page="' + CSS.escape(id) + '"]');
+          if (row) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      };
+      g.addEventListener('click', fn);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+    });
+  }
+
+  function renderMatrix() {
+    const el = $('auditMatrix'); if (!el || !state.data) return;
+    const dims = state.data.dimensions || [];
+    const pages = state.data.pages;
+    const findBy = {};
+    state.data.findings.forEach(f => {
+      const k = f.page_id + '|' + f.dimension;
+      if (!findBy[k]) findBy[k] = [];
+      findBy[k].push(f);
+    });
+    el.innerHTML = '<span></span>' + dims.map(d => '<span class="ad-mcol">' + esc(DIM_SHORT[d] || d) + '</span>').join('') +
+      pages.map(p => {
+        const worst = p.counts && (p.counts.P1 > 0 || p.counts.P0 > 0);
+        return '<span class="ad-mlabel" title="' + esc(p.id + ' ' + p.name) + '"><i class="' + (worst ? 'warn' : '') + '"></i>' + esc(p.id) + ' ' + esc(p.name) + '</span>' +
+          dims.map(d => {
+            const arr = findBy[p.id + '|' + d] || [];
+            if (!arr.length) return '<span class="ad-cell pass" title="' + esc(p.name + ' · ' + d + '：通过') + '">·</span>';
+            const sev = worstSev(arr);
+            const cls = sev === 'P1' || sev === 'P0' ? 'p1' : 'p2';
+            return '<span class="ad-cell ' + cls + '" title="' + esc(p.name + ' · ' + d + '：' + arr.length + ' 项 ' + sev) + '">' + arr.length + '</span>';
+          }).join('');
+      }).join('');
+  }
+
+  function renderHealth() {
+    const el = $('auditHealth'); if (!el || !state.data) return;
+    const pages = state.data.pages.slice().sort((a, b) => (b.health || 0) - (a.health || 0));
+    el.innerHTML = pages.map(p => {
+      const h = Math.max(0, Math.min(100, Number(p.health || 0)));
+      const cls = p.counts && p.counts.P0 ? 'bad' : (p.counts && p.counts.P1 ? 'warn' : '');
+      return '<span class="ad-hname" title="' + esc(p.name) + '">' + esc(p.id) + '</span><span class="ad-hbar" title="' + esc(p.name + ' 健康分 ' + h) + '"><i class="' + cls + '" style="width:' + h + '%"></i></span><span class="ad-hnum">' + h + '</span>';
+    }).join('');
+  }
+
+  function renderFooter() {
+    const d = state.data, s = d.summary || {}, c = s.counts || {};
+    const shots = (s.pages_scanned || d.pages.length) * (s.views || 2);
+    $('auditMetrics').innerHTML =
+      '<span><b>' + shots + '</b> 截图 / 双端</span>' +
+      '<span><b class="cy">' + d.pages.length + '</b> 页面</span>' +
+      '<span><b class="or">' + (s.findings != null ? s.findings : d.findings.length) + '</b> 项偏差</span>' +
+      '<span><b class="or">P1 ' + (c.P1 || 0) + '</b> / <b>P2 ' + (c.P2 || 0) + '</b></span>' +
+      '<span><b class="mt">0</b> 模型调用</span>' +
+      '<span><b>¥0</b> 按量付费</span>' +
+      '<span><b>' + (s.health != null ? s.health : '—') + '</b> 平均健康分</span>';
+    $('auditFootnote').innerHTML = '真实巡检 · <b>' + esc((s.vision_review && s.vision_review.note) || '确定性检查') + '</b>';
+  }
+
+  /* ---------- approval gate ---------- */
+  function updateGate() {
+    const btn = $('auditApprove'), line = $('auditPickLine'), hint = $('auditPickHint'), note = $('auditDispatchNote'), rid = $('auditReceiptId');
+    if (!btn || !state.data) return;
+    const picked = Array.from(state.picked);
+    const approvedCount = state.data.findings.filter(isApproved).length;
+    if (approvedCount > 0 && picked.length === 0) {
+      const latest = latestApprovedTask();
+      btn.disabled = false; btn.classList.add('done');
+      btn.innerHTML = '已同意 ' + approvedCount + ' 项 · 打开调度中心 ↗';
+      btn.onclick = () => { location.href = '../dispatch.html'; };
+      line.textContent = '已同意 ' + approvedCount + ' 项';
+      hint.textContent = '已写入调度中心 07 工作流 · 待执行';
+      note.innerHTML = '<b>已派活 · 待执行</b><br>调度中心 07 创意设计局 · 等待领取';
+      rid.textContent = latest ? ('#' + latest.task.id) : '#—';
+    } else if (picked.length > 0) {
+      btn.disabled = false; btn.classList.remove('done');
+      btn.innerHTML = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 6.2 4.7 8.8 10 3.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>同意并派活 · ' + picked.length + ' 项';
+      btn.onclick = approveSelected;
+      line.textContent = '同意后，向调度中心派 ' + picked.length + ' 个活';
+      hint.textContent = '只派已勾选条目；未同意不进入调度中心';
+      note.innerHTML = '<b>待凌哥拍板</b><br>同意后生成调度 07 工作流任务';
+      rid.textContent = '#待生成';
+    } else if (approvedCount > 0) {
+      // mix: some approved + some picked, handled above; nothing here
+    } else {
+      btn.disabled = true; btn.classList.remove('done');
+      btn.innerHTML = '同意所选 · 派活';
+      btn.onclick = null;
+      line.textContent = '先勾选要修的问题';
+      hint.textContent = '未同意前不进入调度中心';
+      note.innerHTML = '<b>等待拍板</b><br>同意后生成派活回执';
+      rid.textContent = '#—';
+    }
+  }
+
+  function latestApprovedTask() {
+    const list = (state.tasks || []).filter(t => t && t.task && t.task.wf === '07');
+    return list.length ? list[list.length - 1] : null;
+  }
+
+  function approveSelected() {
+    if (!state.data) return;
+    const picked = Array.from(state.picked).map(id => state.data.findings.find(f => f.id === id)).filter(Boolean);
+    if (!picked.length) return;
+    const d = state.data, when = nowStr(), hm = when.slice(11, 16), md = when.slice(5, 10).replace('-', '');
+    const byPage = {};
+    picked.forEach(f => { (byPage[f.page_id] = byPage[f.page_id] || { name: f.page_name, route: f.route, items: [] }).items.push(f); });
+    const createdTasks = [];
+    Object.keys(byPage).forEach((pid) => {
+      const g = byPage[pid];
+      const taskId = 'DSP-' + md + '-A' + (pid === '总' ? 'GT' : pid);
+      state.tasks = state.tasks || [];
+      const itemObjs = g.items.map(x => ({ id: x.id, severity: x.severity, dimension: x.dimension, title: x.title, suggestion: x.suggestion, acceptance: x.acceptance, screenshot: x.screenshot }));
+      const existingEntry = state.tasks.find(x => x && x.task && x.task.id === taskId);
+      if (existingEntry) {
+        const t = existingEntry.task;
+        t.audit = t.audit || { date: d.date, page_id: pid, page_name: g.name, route: g.route, finding_ids: [], items: [] };
+        const ids = new Set(t.audit.finding_ids || []);
+        let added = 0;
+        itemObjs.forEach(it => { if (!ids.has(it.id)) { ids.add(it.id); (t.audit.items = t.audit.items || []).push(it); added++; } });
+        t.audit.finding_ids = Array.from(ids);
+        t.note = '来源：07 每日巡检 ' + d.date + ' · 同意 ' + t.audit.finding_ids.length + ' 条；证据、修改建议与验收口径见设计局巡检记录。';
+        t.sealed = when;
+        t.trace = t.trace || [];
+        t.trace.push({ tm: hm, tx: '追加同意 ' + added + ' 条巡检建议', meta: '拍板' });
+        existingEntry.imported = false; // 调度中心下次加载时合并追加项
+        picked.forEach(f => { if (f.page_id === pid) state.approved[approvalKey(f)] = { status: 'approved', task_id: taskId, approved_at: when }; });
+        createdTasks.push(t);
+        return;
+      }
+      const task = {
+        id: taskId,
+        wf: '07',
+        title: '美术 UI 巡检整改 · ' + g.name,
+        status: '待执行',
+        trigger: '每日巡检 · 凌哥同意',
+        sourceLabel: '创意设计局 · 每日巡检同意',
+        created: when,
+        sealed: when,
+        duration: null, aiCalls: null, cost: null, rulesPassed: null, rulesTotal: null,
+        phase: 'UI 巡检整改',
+        readout: { dur: '', ai: '', fee: '' },
+        note: '来源：07 每日巡检 ' + d.date + ' · 同意 ' + g.items.length + ' 条；证据、修改建议与验收口径见设计局巡检记录。',
+        trace: [
+          { tm: hm, tx: '凌哥同意 ' + g.items.length + ' 条巡检建议', meta: '拍板' },
+          { tm: hm, tx: '进入调度中心 07 工作流', meta: '派活' },
+          { tm: hm, tx: '待执行 · 不自动改代码', meta: '待执行' }
+        ],
+        audit: {
+          date: d.date,
+          page_id: pid,
+          page_name: g.name,
+          route: g.route,
+          finding_ids: itemObjs.map(x => x.id),
+          items: itemObjs
+        }
+      };
+      state.tasks.push({ task, imported: false, source: 'design07-audit' });
+      picked.forEach(f => { if (f.page_id === pid) state.approved[approvalKey(f)] = { status: 'approved', task_id: taskId, approved_at: when }; });
+      createdTasks.push(task);
+    });
+    saveHandoffs(); saveApprovals();
+    state.picked.clear();
+    renderList(); renderGraph(); renderMatrix(); renderFooter(); updateGate();
+    toast('已同意 ' + picked.length + ' 条，写入调度中心 07 工作流（' + createdTasks.map(t => t.id).join('、') + '）。打开调度中心接收任务。');
+  }
+
+  function bind() {
+    const list = $('auditList'); if (list) list.addEventListener('click', handleListClick);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { bind(); boot(); });
+  else { bind(); boot(); }
+})();

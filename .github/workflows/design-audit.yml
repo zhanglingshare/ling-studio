@@ -1,0 +1,52 @@
+# 07 创意设计局 · 每日视觉巡检（v2.1 标准）
+# 每天北京时间 06:40 = 前一日 22:40 UTC（中国无夏令时）。
+# 只做确定性检查并提交真实截图与 audit-daily.json：不改业务代码、不自动派活。
+# 凌哥在 07 页勾选并点「同意」后，才通过 localStorage 交接给调度中心 07 工作流。
+name: Daily design audit (page 07)
+
+on:
+  schedule:
+    - cron: "40 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: design-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CJK fonts and Playwright Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run daily visual audit (deterministic, 0 model calls)
+        run: python3 scripts/design_audit.py --serve-local --keep-days 7
+
+      - name: Commit audit record and screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add v42/design07/audit-daily.json v42/design07/audit-evidence
+          if git diff --cached --quiet; then
+            echo "No audit changes today."
+            exit 0
+          fi
+          DAY=$(TZ=Asia/Shanghai date +%F)
+          git commit -m "chore(design07): daily visual audit ${DAY}"
+          git push origin HEAD:main
