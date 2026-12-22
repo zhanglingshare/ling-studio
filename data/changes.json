@@ -667,6 +667,26 @@
       "after": "3ab028b40400e8e3f02c9fdcd8dd2cd50d959226",
       "grade": "A",
       "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-22T14:50:44+00:00",
+      "repo": "huizhou-radar",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "a17b0156dc2a8e52efeb092de36810329d198b51",
+      "after": "753eae73344df80ad6b6b5ff5f5f16f98c82e74b",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-22T14:50:44+00:00",
+      "repo": "ling-studio",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "3ab028b40400e8e3f02c9fdcd8dd2cd50d959226",
+      "after": "293b99bec3fe566fc4728e57dcc044fb8223f190",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
     }
   ]
 }

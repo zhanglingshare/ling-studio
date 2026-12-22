@@ -1,6 +1,6 @@
 {
   "schema": "ling-town.events/v1",
-  "generated_at": "2026-12-21T16:43:26+00:00",
+  "generated_at": "2026-12-22T14:50:55+00:00",
   "source": "public/data/changes.json + github-snapshot.json",
   "note": "只包含已有角色的公开仓库变动。simulated 全为 false。SHA 变化不是部署成功，也不是功能验收。未映射仓库列在 unmapped，不生成人物。",
   "unmapped": [],
@@ -801,6 +801,23 @@
         {
           "label": "原始提交（不等于功能验收）",
           "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/a17b0156dc2a8e52efeb092de36810329d198b51"
+        }
+      ]
+    },
+    {
+      "id": "gh-huizhou-radar-753eae73344df80ad6b6b5ff5f5f16f98c82e74b",
+      "project_id": "hz",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-22T14:50:44+00:00",
+      "title": "代码更新：八区情报雷达",
+      "summary": "默认分支 SHA 由 a17b015 变为 753eae7。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/753eae73344df80ad6b6b5ff5f5f16f98c82e74b"
         }
       ]
     }
