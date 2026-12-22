@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VANO · 000 品牌门户｜一个人，不止一个人的可能</title>
+<meta name="description" content="VANO 是一种新的个人智能系统：让经验不断积累，让判断接受检验，让专业能力随需调用，让创造突破已有的边界。七幕数字产品纪录片，从凌哥工作台开始。">
+<meta name="theme-color" content="#050a13">
+<link rel="canonical" href="https://zhanglingshare.github.io/ling-studio/v42/000.html">
+<meta property="og:title" content="VANO · 一个人，不止一个人的可能">
+<meta property="og:description" content="一种新的个人智能系统。七幕数字产品纪录片，从真实的首位客户凌哥工作台开始。">
+<meta property="og:image" content="https://zhanglingshare.github.io/ling-studio/v42/000-assets/og-cover.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zhanglingshare.github.io/ling-studio/v42/000.html">
+<meta property="og:site_name" content="VANO">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VANO · 一个人，不止一个人的可能">
+<meta name="twitter:description" content="一种新的个人智能系统。七幕数字产品纪录片，从真实的首位客户凌哥工作台开始。">
+<meta name="twitter:image" content="https://zhanglingshare.github.io/ling-studio/v42/000-assets/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a13'/%3E%3Cpath d='M16 18h9l10 23 10-23h7L38 50h-8L16 18z' fill='%23ff8a3a'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Brand","name":"VANO","url":"https://zhanglingshare.github.io/ling-studio/v42/000.html","description":"一种新的个人智能系统：让经验不断积累，让判断接受检验，让专业能力随需调用，让创造突破已有的边界。","founder":{"@type":"Person","name":"张凌","alternateName":"凌哥"}}</script>
+<style>
+:root{
+  --bg:#050a13;--bg2:#07101d;--ink:#f3f6fa;--orange:#ff8a3a;--orange2:#ffb66c;--dim:#9fb0c4;--dim2:#72869d;
+  --line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.2);
+  --sans:"Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"DejaVu Sans Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  --pad:64px;--maxw:1472px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:#ff8a3a;color:#1a0c03}
+.only-m{display:none}
+.skip{position:fixed;left:16px;top:-80px;z-index:200;background:#ff8a3a;color:#1a0c03;padding:10px 16px;border-radius:4px;font-size:13px;font-weight:700;text-decoration:none}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid #ffb15e;outline-offset:3px}
+.progress{position:fixed;left:0;top:0;right:0;height:2px;z-index:120;background:transparent;pointer-events:none}
+.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff9a4b,#ff7d32);box-shadow:0 0 12px rgba(255,138,58,.45);transition:width .08s linear}
+
+/* ===== header ===== */
+.site-head{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--line);background:rgba(5,10,19,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav-in{width:min(var(--maxw),calc(100% - var(--pad)*2));height:86px;margin:0 auto;display:flex;align-items:center;gap:0}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.mark{width:34px;height:27px;display:flex;gap:3px;align-items:flex-end}
+.mark i{display:block;width:10px;height:19px;background:linear-gradient(180deg,#ffb25d,#ff7d32);transform:skewX(-19deg);border-radius:2px}
+.mark i:last-child{height:27px;width:8px}
+.brandword{font-size:23px;font-weight:900;letter-spacing:.08em;line-height:1}
+.brandsub{margin-left:5px;padding-left:15px;border-left:1px solid rgba(255,255,255,.2);font:10px var(--mono);letter-spacing:.14em;color:#8194ac;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:31px;margin-left:76px;font-size:13.5px;color:#aebed2}
+.nav a{position:relative;text-decoration:none;padding:31px 0}
+.nav a:hover,.nav a.on{color:#f6f9fd}
+.nav a.on:after{content:"";position:absolute;left:0;right:0;bottom:22px;height:1px;background:var(--orange);box-shadow:0 0 8px rgba(255,138,58,.55)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.navnote{font:9.5px var(--mono);letter-spacing:.09em;color:#8194ac;white-space:nowrap}
+.contact{height:40px;padding:0 18px;border:1px solid rgba(255,255,255,.22);border-radius:999px;display:inline-flex;align-items:center;gap:9px;font-size:12.5px;color:#eef4fb;text-decoration:none;background:rgba(255,255,255,.025);white-space:nowrap;transition:border-color .25s,background .25s}
+.contact b{color:var(--orange2);font-weight:500}
+.contact:hover{border-color:rgba(255,177,94,.55);background:rgba(255,138,58,.08)}
+.menu{display:none;width:42px;height:40px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:#eaf1f8;cursor:pointer;align-items:center;justify-content:center}
+.menu span{width:16px;height:1px;background:currentColor;position:relative;display:block}
+.menu span:before,.menu span:after{content:"";position:absolute;left:0;width:16px;height:1px;background:currentColor;transition:transform .25s,top .25s}
+.menu span:before{top:-5px}.menu span:after{top:5px}
+.menu[aria-expanded="true"] span{background:transparent}
+.menu[aria-expanded="true"] span:before{top:0;transform:rotate(45deg)}
+.menu[aria-expanded="true"] span:after{top:0;transform:rotate(-45deg)}
+
+/* ===== shared ===== */
+.wrap{width:min(var(--maxw),calc(100% - var(--pad)*2));margin:0 auto;position:relative;z-index:5}
+.sec{position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:86px}
+.sec:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:80px 80px;mask-image:linear-gradient(180deg,black 0%,transparent 82%);-webkit-mask-image:linear-gradient(180deg,black 0%,transparent 82%)}
+.vline{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.06);z-index:2;pointer-events:none}
+.vl1{left:64px}.vl2{left:720px}.vl3{right:64px}
+.k{display:flex;align-items:center;gap:12px;font:10.5px var(--mono);letter-spacing:.15em;color:#ff9f56;margin-bottom:25px}
+.k:before{content:"";width:29px;height:1px;background:rgba(255,159,86,.75)}
+.k span{color:#8093aa}
+h2{font-size:clamp(38px,4.2vw,60px);line-height:1.16;letter-spacing:-.04em;font-weight:900;color:#f6f9fc}
+h2 em{font-style:normal;color:transparent;background:linear-gradient(180deg,#ffc786 0%,#ff9a4b 55%,#ff7d32 100%);-webkit-background-clip:text;background-clip:text}
+.sec p{font-size:16px;line-height:1.95;color:#9fb0c4}
+b{color:#eef4fb;font-weight:500}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:600px;height:calc(100vh - 86px - 210px);max-height:760px;overflow:hidden}
+.hero-bg{position:absolute;right:0;top:0;width:68%;height:100%;z-index:1;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 58%;filter:saturate(1.03) contrast(1.02) brightness(.9);transform:scale(1.03);transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.hero.loaded .hero-bg img{transform:scale(1)}
+.hero-bg:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#050a13 0%,rgba(5,10,19,.96) 8%,rgba(5,10,19,.72) 24%,rgba(5,10,19,.1) 48%,rgba(5,10,19,.06) 70%,rgba(5,10,19,.55) 100%)}
+.hero-bg:after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(5,10,19,.25) 0%,transparent 24%,transparent 70%,#050a13 100%)}
+.hero .wrap{height:100%}
+.horizon{position:absolute;left:44%;right:var(--pad);top:76%;height:1px;z-index:4;background:linear-gradient(90deg,transparent,rgba(255,177,94,.3) 22%,rgba(255,177,94,.12) 70%,transparent);pointer-events:none}
+.topline{position:absolute;right:var(--pad);top:26px;width:430px;height:1px;background:rgba(255,255,255,.16);z-index:5;pointer-events:none}
+.topline:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-radius:50%;background:#ffb15e;box-shadow:0 0 12px rgba(255,177,94,.7)}
+.hero-copy{position:relative;z-index:10;padding-top:clamp(48px,8vh,128px);width:min(720px,58%)}
+.eyebrow{display:flex;align-items:center;gap:13px;font:10.5px var(--mono);letter-spacing:.18em;color:#ff9f56;margin-bottom:30px}
+.eyebrow:before{content:"";width:30px;height:1px;background:rgba(255,159,86,.75)}
+.eyebrow span{color:#8fa3ba}
+h1{font-size:clamp(56px,6vw,84px);line-height:1.09;letter-spacing:-.045em;font-weight:900;color:#f7f9fc;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+h1 em{font-style:normal;color:transparent;background:linear-gradient(180deg,#ffc786 0%,#ff9a4b 55%,#ff7d32 100%);-webkit-background-clip:text;background-clip:text}
+.lede{margin-top:25px;font-size:clamp(15px,1.2vw,17px);line-height:1.9;color:#aab9cc;letter-spacing:.01em;max-width:590px}
+.lede b{color:#eef4fb;font-weight:500}
+.caps{display:flex;align-items:center;margin-top:27px;padding-top:17px;border-top:1px solid rgba(255,255,255,.15);width:min(560px,100%)}
+.caps .c{font-size:12px;color:#c1cfde;letter-spacing:.06em;padding:0 17px;border-left:1px solid rgba(255,255,255,.13);white-space:nowrap}
+.caps .c:first-child{padding-left:0;border-left:0}
+.caps .c i{font-style:normal;font:9.5px var(--mono);color:#ff9f56;margin-right:7px;letter-spacing:.06em}
+.cta{display:flex;align-items:center;gap:22px;margin-top:35px;flex-wrap:wrap}
+.btn{height:52px;padding:0 25px;border-radius:5px;display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-size:14.5px;font-weight:600;letter-spacing:.02em;border:0;cursor:pointer;transition:transform .2s,box-shadow .25s}
+.btn.primary{background:linear-gradient(180deg,#ff9a4b,#ff7d32);color:#1c0e04;box-shadow:0 9px 28px rgba(255,125,50,.23),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 13px 34px rgba(255,125,50,.32),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn svg{width:14px;height:14px}
+.link{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:#e7eff8;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:5px;transition:border-color .25s,color .25s}
+.link b{color:var(--orange2);font-weight:500}
+.link:hover{border-color:var(--orange);color:#fff}
+.note{margin-top:25px;display:flex;align-items:center;gap:9px;font:10px var(--mono);letter-spacing:.09em;color:#72859c}
+.note i{width:4px;height:4px;border-radius:50%;background:#ff9a4c;box-shadow:0 0 7px rgba(255,138,58,.8)}
+.note em{font-style:normal;color:#a6b7ca}
+.caption{position:absolute;left:58%;bottom:52px;z-index:11;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.caption .idx{font:10px var(--mono);letter-spacing:.14em;color:#ff9f56}
+.caption .txt{font-size:12px;letter-spacing:.04em;color:#e9f0f8}
+.caption .sep{width:28px;height:1px;background:rgba(255,255,255,.26)}
+.caption .sub{font:9.5px var(--mono);color:#8ca0b7;letter-spacing:.1em}
+.hero-copy>*{opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-copy>*:nth-child(1){animation-delay:.05s}.hero-copy>*:nth-child(2){animation-delay:.13s}.hero-copy>*:nth-child(3){animation-delay:.21s}.hero-copy>*:nth-child(4){animation-delay:.29s}.hero-copy>*:nth-child(5){animation-delay:.37s}.hero-copy>*:nth-child(6){animation-delay:.45s}
+@keyframes rise{to{opacity:1;transform:none}}
+.tick{position:absolute;width:7px;height:7px;z-index:35;border-color:rgba(255,255,255,.24);border-style:solid;pointer-events:none}
+.tick.tl{left:var(--pad);top:20px;border-width:1px 0 0 1px}.tick.tr{right:var(--pad);top:20px;border-width:1px 1px 0 0}
+.tick.bl{left:var(--pad);bottom:20px;border-width:0 0 1px 1px}.tick.br{right:var(--pad);bottom:20px;border-width:0 1px 1px 0}
+
+/* ===== seven acts index ===== */
+.acts{position:relative;z-index:20;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(5,10,19,.72),#050a13 44%);padding:36px 0 34px;scroll-margin-top:86px}
+.acts-head{display:flex;align-items:center;gap:12px;font:9.5px var(--mono);letter-spacing:.16em;color:#8fa3ba;margin-bottom:21px}
+.acts-head b{color:#ff9f56;font-weight:400}
+.acts-head:before{content:"";width:22px;height:1px;background:rgba(255,159,86,.7)}
+.actrow{display:grid;grid-template-columns:repeat(7,1fr)}
+.act{position:relative;display:block;text-decoration:none;padding:0 10px 6px 12px;border-left:1px solid rgba(255,255,255,.1);min-height:104px;transition:background .25s}
+.act:first-child{border-left:0;padding-left:12px}
+.act:before{content:"";position:absolute;left:12px;right:10px;top:-37px;height:2px;background:transparent;transition:background .25s,box-shadow .25s}
+.act:first-child:before,.act.active:before{background:linear-gradient(90deg,#ff9a4b,#ff7d32);box-shadow:0 0 12px rgba(255,138,58,.4)}
+.actn{font:9.5px var(--mono);letter-spacing:.13em;color:#667a91;margin-bottom:11px;transition:color .25s}
+.act:first-child .actn,.act.active .actn{color:#ff9f56}
+.actt{font-size:12px;font-weight:600;color:#c3d0df;letter-spacing:.01em;line-height:1.45;transition:color .25s}
+.act:first-child .actt,.act.active .actt{color:#f6f9fd}
+.actd{margin-top:8px;font-size:10px;line-height:1.7;color:#697d94;letter-spacing:.01em;transition:color .25s}
+.act:first-child .actd,.act.active .actd{color:#8fa3ba}
+.actarrow{position:absolute;right:10px;top:0;color:#5b6d83;font:11px var(--mono);transition:color .25s,transform .25s}
+.act:hover .actarrow,.act:first-child .actarrow,.act.active .actarrow{color:#ff9f56;transform:translate(2px,-2px)}
+
+/* ===== act 2 ===== */
+.act2{padding:112px 0 90px}
+.act2 .grid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,854px);gap:42px;align-items:start}
+.act2 h2{margin-bottom:26px}
+.act2 .copy p{max-width:515px}
+.quote2{display:flex;align-items:flex-start;gap:20px;margin-top:92px}
+.quote2:before{content:"";width:2px;height:88px;background:linear-gradient(180deg,#ffb15e,#ff7d32);margin-top:6px;flex:none}
+.quote2 .q{font-size:clamp(22px,2vw,27px);line-height:1.55;font-weight:600;color:#dce7f3;letter-spacing:-.015em}
+.quote2 .q em{font-style:normal;color:#ffb15e}
+.quote2 .s{margin-top:10px;font:9.5px var(--mono);letter-spacing:.13em;color:#63768d}
+.rlabel{display:flex;align-items:center;gap:12px;font:9.5px var(--mono);letter-spacing:.12em;color:#6f8399;margin-bottom:12px}
+.rlabel b{color:#ff9f56;font-weight:400}
+.rlabel:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.13),transparent)}
+.before{position:relative;height:346px;border:1px solid rgba(255,255,255,.1);border-radius:6px;background:linear-gradient(180deg,rgba(12,20,33,.66),rgba(7,13,22,.8));overflow:hidden}
+.before:before{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.14) .7px,transparent .7px);background-size:20px 20px;mask-image:linear-gradient(180deg,black,transparent);-webkit-mask-image:linear-gradient(180deg,black,transparent)}
+.win{position:absolute;height:34px;padding:0 12px;border:1px solid rgba(255,255,255,.17);border-radius:4px;background:rgba(6,11,20,.92);display:flex;align-items:center;gap:7px;font-size:11px;color:#b3c3d6;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.win:before{content:"";width:4px;height:4px;border-radius:50%;background:rgba(255,138,58,.72);flex:none}
+.w1{left:4%;top:33px;transform:rotate(-2deg)}.w2{left:29%;top:67px;transform:rotate(1.2deg)}
+.w3{left:55%;top:29px;transform:rotate(-1deg)}.w4{left:10%;top:142px;transform:rotate(1deg)}
+.w5{left:38%;top:170px;transform:rotate(-1.4deg)}.w6{left:69%;top:124px;transform:rotate(.8deg)}
+.w7{left:22%;top:238px;transform:rotate(-.7deg)}
+.beforefoot{position:absolute;right:18px;bottom:14px;font:8.5px var(--mono);letter-spacing:.11em;color:#53667c}
+.merge{height:46px;position:relative;display:flex;align-items:center;justify-content:center}
+.merge:before,.merge:after{content:"";position:absolute;top:50%;height:1px;width:36%;background:linear-gradient(90deg,transparent,rgba(255,177,94,.28))}
+.merge:before{left:4%}.merge:after{right:4%;background:linear-gradient(90deg,rgba(255,177,94,.28),transparent)}
+.merge span{font:8.5px var(--mono);letter-spacing:.14em;color:#9c7046;position:relative;z-index:2;background:#050a13;padding:0 14px}
+.after{position:relative;height:220px;border:1px solid rgba(255,255,255,.15);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.01));overflow:hidden}
+.after:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,159,86,.7),transparent)}
+.alin{position:absolute;left:10%;right:10%;top:108px;height:1px;background:linear-gradient(90deg,rgba(255,177,94,.22),rgba(255,177,94,.56),rgba(255,177,94,.22))}
+.alin i{position:absolute;left:50%;top:-3px;width:7px;height:7px;border-radius:50%;background:#ffb15e;transform:translateX(-50%);box-shadow:0 0 12px rgba(255,177,94,.7)}
+.goal{position:absolute;left:0;right:0;top:72px;text-align:center;font-size:22px;font-weight:700;color:#f6f9fc;letter-spacing:.02em}
+.goal small{display:block;margin-top:5px;font:8.5px var(--mono);letter-spacing:.16em;color:#798da4;font-weight:400}
+.aftercaps{position:absolute;left:9%;right:9%;top:133px;display:flex;justify-content:space-between}
+.aftercaps span{font-size:12.5px;color:#dbe6f2;padding:7px 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.02)}
+.aftercaps span:first-child{border-color:rgba(255,159,86,.45);color:#ffd9b4}
+.afterlabel{margin-top:24px}
+
+/* ===== act 3 ===== */
+.act3{padding:96px 0 84px}
+.act3 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.act3 .head{width:min(560px,50%)}
+.act3 h2{margin-bottom:25px}
+.act3 .head p{max-width:495px}
+.act3 .side{width:min(650px,44%);text-align:right;padding-top:8px}
+.act3 .side .line{font:10px var(--mono);letter-spacing:.15em;color:#ff9f56;margin-bottom:18px}
+.act3 .side .big{font-size:clamp(22px,2vw,28px);line-height:1.6;font-weight:500;color:#dbe6f2;letter-spacing:-.015em}
+.act3 .side .big em{font-style:normal;color:#ffb15e}
+.act3 .side .sub{margin-top:15px;font-size:12.5px;color:#7589a0;letter-spacing:.02em}
+.thread{position:relative;height:340px;margin-top:45px}
+.thread svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.thread .lab{position:absolute;top:14px;width:180px;margin-left:-90px;text-align:center;z-index:3}
+.thread .lab .n{font:9px var(--mono);letter-spacing:.14em;color:#ff9f56;margin-bottom:8px}
+.thread .lab .t{font-size:18px;font-weight:600;color:#eef4fb;letter-spacing:.02em}
+.thread .lab .d{margin-top:7px;font-size:10.5px;line-height:1.65;color:#788ca3}
+.thread .ret{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:9px var(--mono);letter-spacing:.15em;color:#6f8399}
+#threadPath{stroke-dasharray:1100;stroke-dashoffset:1100;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.1,.2,1)}
+#threadReturn{opacity:0;transition:opacity 1.2s ease 1.2s}
+.thread.drawn #threadPath{stroke-dashoffset:0}
+.thread.drawn #threadReturn{opacity:1}
+.thread .pt{opacity:0;transition:opacity .4s ease}
+.thread.drawn .pt{opacity:1}
+.thread.drawn .pt1{transition-delay:1.2s}.thread.drawn .pt2{transition-delay:1.55s}.thread.drawn .pt3{transition-delay:1.75s}.thread.drawn .pt4{transition-delay:1.95s}.thread.drawn .pt5{transition-delay:2.15s}
+
+/* ===== act 4 ===== */
+.act4{padding:82px 0 0}
+.act4 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.act4 .head .l{width:min(760px,56%)}
+.act4 .head p{width:min(470px,35%);font-size:13.5px;line-height:1.85;text-align:right;padding-bottom:7px}
+.works{margin-top:44px}
+.work{display:flex;align-items:center;min-height:206px;border-top:1px solid var(--line);padding:16px 16px;text-decoration:none;transition:background .3s}
+.work:last-child{border-bottom:1px solid var(--line)}
+.work:hover{background:rgba(255,255,255,.022)}
+.work .num{width:76px;flex:none;font:11px var(--mono);letter-spacing:.12em;color:#4e6279;align-self:flex-start;padding-top:52px}
+.work .txt{flex:1;min-width:0;padding-right:46px}
+.work .cat{display:flex;align-items:center;gap:10px;font:9.5px var(--mono);letter-spacing:.13em;color:#ff9f56;margin-bottom:12px}
+.work .cat span{color:#6e8299}
+.work .cat:before{content:"";width:18px;height:1px;background:rgba(255,159,86,.6)}
+.work h3{font-size:clamp(23px,2vw,29px);font-weight:700;letter-spacing:-.02em;color:#f4f7fb;line-height:1.3}
+.work p{margin-top:9px;font-size:12.5px;line-height:1.7;color:#8195ac;max-width:600px}
+.work .meta{margin-top:10px;font:8.5px var(--mono);letter-spacing:.11em;color:#566a80}
+.work .img{width:40%;max-width:590px;height:172px;flex:none;border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,.16);position:relative;background:#08111e}
+.work .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.work:hover .img img{transform:scale(1.035)}
+.work .img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(3,7,13,.55))}
+.work .go{width:36px;flex:none;text-align:right;color:#667b92;font:11px var(--mono);transition:color .25s,transform .25s}
+.work:hover .go{color:#ff9f56;transform:translate(2px,-2px)}
+
+/* ===== act 5 ===== */
+.act5{padding:110px 0 96px;background:radial-gradient(850px 520px at 75% 46%,rgba(255,126,48,.09),transparent 68%),radial-gradient(760px 560px at 0% 90%,rgba(46,70,150,.14),transparent 70%),#050a13}
+.act5 .grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,976px);gap:66px;align-items:start}
+.act5 .client{font:10px var(--mono);letter-spacing:.14em;color:#768aa1;margin-bottom:18px}
+.act5 .client b{color:#ff9f56;font-weight:400}
+.act5 h2{font-size:clamp(46px,4.6vw,66px);letter-spacing:-.03em;margin-bottom:15px}
+.act5 .roles{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:12px;color:#b7c6d8;letter-spacing:.03em;margin-bottom:29px}
+.act5 .roles i{width:3px;height:3px;border-radius:50%;background:#ff9a4c}
+.act5 .copy p{font-size:14.5px;line-height:1.9;max-width:385px}
+.act5 .cta{margin-top:34px}
+.act5 .note{margin-top:22px}
+.browser{width:100%}
+.bframe{width:100%;aspect-ratio:976/650;border:1px solid rgba(255,255,255,.2);border-radius:8px;overflow:hidden;background:#07101c;box-shadow:0 36px 80px rgba(0,0,0,.48);display:flex;flex-direction:column;position:relative}
+.bbar{height:42px;flex:none;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;padding:0 16px;gap:6px;background:#0a1421}
+.bbar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22)}
+.bbar .addr{margin-left:12px;height:24px;padding:0 12px;border:1px solid rgba(255,255,255,.11);border-radius:4px;display:flex;align-items:center;font:9.5px var(--mono);letter-spacing:.05em;color:#8498ae}
+.bbar .live{margin-left:auto;font:8.5px var(--mono);letter-spacing:.1em;color:#73879e}
+.bframe .shot{flex:1;overflow:hidden;position:relative}
+.bframe .shot picture{display:block;width:100%;height:100%}
+.bframe .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.bshadow{position:absolute;left:-1px;bottom:-1px;width:74px;height:2px;background:linear-gradient(90deg,#ff9a4b,#ff7d32);box-shadow:0 0 12px rgba(255,138,58,.5);z-index:3}
+.bmeta{display:flex;align-items:center;margin-top:16px;font:9.5px var(--mono);letter-spacing:.11em;color:#72869d}
+.bmeta .or{color:#ff9f56}
+.bmeta .sep{width:28px;height:1px;background:rgba(255,255,255,.24);margin:0 13px}
+.bmeta .r{margin-left:auto}
+
+/* ===== act 6 ===== */
+.act6{padding:86px 0 74px}
+.act6 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.act6 .head .l{width:min(650px,46%)}
+.act6 .head p{width:min(650px,46%);font-size:13.5px;line-height:1.85;text-align:right;padding-bottom:7px}
+.steps{margin-top:50px;display:grid;grid-template-columns:repeat(5,1fr)}
+.step{padding:21px 24px 0 22px;border-left:1px solid var(--line);min-height:200px;position:relative}
+.step:first-child{border-left:0;padding-left:16px}
+.step:first-child:before{content:"";position:absolute;left:16px;right:22px;top:0;height:2px;background:linear-gradient(90deg,#ff9a4b,#ff7d32);box-shadow:0 0 10px rgba(255,138,58,.35)}
+.step .n{font:10px var(--mono);letter-spacing:.13em;color:#65798f;margin-bottom:20px}
+.step:first-child .n{color:#ff9f56}
+.step .t{font-size:20px;font-weight:600;color:#eaf1f8;letter-spacing:-.01em;line-height:1.45}
+.step .t i{font-style:normal;color:#ff9f56;font-weight:400;padding:0 4px}
+.step .d{margin-top:11px;font-size:11.5px;line-height:1.75;color:#7f93aa}
+.loopvis{position:relative;height:170px;margin-top:16px}
+.loopvis svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loopvis .cap{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font:9.5px var(--mono);letter-spacing:.14em;color:#71859c;background:#050a13;padding:0 14px;white-space:nowrap}
+.loopvis .cap b{color:#ff9f56;font-weight:400}
+
+/* ===== act 7 ===== */
+.act7{padding:196px 0 42px;min-height:780px;background:#050a13;scroll-margin-top:86px}
+.act7 .bg{position:absolute;inset:0;overflow:hidden}
+.act7 .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:saturate(.9) brightness(.72);opacity:.7}
+.act7 .bg:after{content:"";position:absolute;inset:0;background:radial-gradient(760px 390px at 50% 42%,rgba(5,10,19,.18),rgba(5,10,19,.78) 82%),linear-gradient(180deg,#050a13 0%,rgba(5,10,19,.26) 35%,rgba(5,10,19,.62) 76%,#050a13 100%)}
+.act7 .center{position:relative;z-index:5;text-align:center}
+.act7 .k{justify-content:center;margin-bottom:25px}
+.act7 h2{font-size:clamp(46px,5.4vw,86px);letter-spacing:-.04em;margin-bottom:19px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.act7 .p{font-size:16px;color:#b3c2d4;letter-spacing:.04em}
+.act7 .ask{margin-top:33px;display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:#eef4fb;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.3);text-decoration:none;transition:border-color .25s}
+.act7 .ask b{color:#ffb66c;font-weight:500}
+.act7 .ask:hover{border-color:var(--orange)}
+.act7 .bottom{position:absolute;left:var(--pad);right:var(--pad);bottom:42px;display:flex;align-items:center;z-index:6;border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
+.act7 .bottom .b{font-size:17px;font-weight:900;letter-spacing:.1em;color:#f4f7fb}
+.act7 .bottom .mid{position:absolute;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.12em;color:#8ea1b6;white-space:nowrap}
+.act7 .bottom .r{margin-left:auto;font:9.5px var(--mono);letter-spacing:.12em;color:#788ca3}
+
+/* ===== responsive ===== */
+@media(max-width:1340px){
+  :root{--pad:44px}
+  .vl1{left:44px}.vl3{right:44px}.vl2{display:none}
+  .nav{margin-left:42px;gap:23px}
+  .navnote{display:none}
+  .actrow{grid-template-columns:repeat(4,1fr);row-gap:26px}
+  .act{padding-bottom:6px}
+  .act:nth-child(5){border-left:0;padding-left:16px}
+  .act:nth-child(5):before{left:16px}
+  .act:nth-child(-n+4):before{top:-35px}
+  .act:nth-child(n+5):before{top:-30px}
+  .act2 .grid{grid-template-columns:minmax(0,46%) minmax(0,54%);gap:32px}
+  .quote2{margin-top:60px}
+  .act5 .grid{grid-template-columns:minmax(0,38%) minmax(0,62%);gap:38px}
+  .work .txt{padding-right:28px}
+  .work .num{width:48px}
+}
+@media(max-width:920px){
+  :root{--pad:26px}
+  .nav-in{height:72px}
+  .brandword{font-size:20px}
+  .brandsub{font-size:9px;padding-left:11px;margin-left:1px}
+  .nav{position:absolute;left:0;right:0;top:100%;margin:0;padding:14px var(--pad) 20px;flex-direction:column;align-items:stretch;gap:0;background:#050a13;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.45);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:16px 0;font-size:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .nav a:last-child{border-bottom:0}
+  .nav a.on:after{display:none}
+  .menu{display:inline-flex;margin-left:10px}
+  .nav-right{gap:8px}
+  .contact{height:36px;padding:0 13px;font-size:11.5px}
+  .actrow{grid-template-columns:repeat(3,1fr)}
+  .act:nth-child(4),.act:nth-child(7){border-left:0;padding-left:16px}
+  .act:nth-child(4):before,.act:nth-child(7):before{left:16px}
+  .act:nth-child(n+4):before{top:-28px}
+  .act2,.act3,.act4,.act5,.act6{padding-top:72px;padding-bottom:64px}
+  .act2 .grid,.act5 .grid{grid-template-columns:1fr;gap:44px}
+  .act2 .copy p{max-width:640px}
+  .quote2{margin-top:36px}
+  .act3 .top{display:block}
+  .act3 .head{width:100%}
+  .act3 .side{width:100%;text-align:left;margin-top:34px}
+  .thread{margin-top:24px;height:320px}
+  .thread .lab{width:120px;margin-left:-60px}
+  .thread .lab .d{display:none}
+  .thread .lab .t{font-size:15px}
+  .act4 .head,.act6 .head{display:block}
+  .act4 .head .l,.act4 .head p,.act6 .head .l,.act6 .head p{width:100%;text-align:left}
+  .act4 .head p,.act6 .head p{margin-top:18px}
+  .work{display:grid;grid-template-columns:42px 1fr;gap:0 2px;padding:24px 0;min-height:0}
+  .work .num{padding-top:4px;width:auto}
+  .work .txt{padding-right:0;grid-column:2}
+  .work .img{grid-column:2;width:100%;max-width:none;height:200px;margin-top:18px;order:4}
+  .work .go{display:none}
+  .act5 .copy p{max-width:560px}
+  .browser{margin-top:6px}
+  .steps{grid-template-columns:1fr;margin-top:38px}
+  .step{border-left:0;border-top:1px solid var(--line);padding:20px 0 22px;min-height:0}
+  .step:first-child{border-top:0;padding-left:0}
+  .step:first-child:before{left:0;right:0;top:-1px}
+  .step .n{margin-bottom:10px}
+  .loopvis{height:110px}
+  .act7{min-height:700px;padding:150px 0 110px}
+  .act7 .bottom .mid{position:static;transform:none;margin-left:18px}
+  .act7 .bottom .r{display:none}
+  .vl1,.vl3{display:none}
+  .tick{display:none}
+}
+@media(max-width:640px){
+  :root{--pad:20px}
+  .nav-in{height:64px}
+  .brand{gap:10px}
+  .brandsub{display:none}
+  .contact span:last-child{display:none}
+  .contact{padding:0 12px}
+  .hero{min-height:0;height:auto;padding:58px 0 54px}
+  .hero-bg{width:100%;height:62%;top:auto;bottom:0}
+  .hero-bg img{object-position:62% 62%}
+  .hero-bg:before{background:linear-gradient(180deg,#050a13 0%,rgba(5,10,19,.86) 24%,rgba(5,10,19,.28) 62%,rgba(5,10,19,.86) 100%)}
+  .hero-bg:after{background:linear-gradient(180deg,rgba(5,10,19,.2),transparent 30%,#050a13 98%)}
+  .hero-copy{width:100%;padding-top:0}
+  .eyebrow{font-size:9px;margin-bottom:22px;letter-spacing:.12em}
+  h1{font-size:clamp(42px,12.5vw,58px);letter-spacing:-.05em}
+  .lede{margin-top:19px;font-size:14.5px;line-height:1.85;max-width:100%}
+  .lede br{display:none}
+  .caps{margin-top:23px;flex-wrap:wrap;row-gap:10px;padding-top:14px}
+  .caps .c{font-size:11px;padding:0 12px}.caps .c:nth-child(3){border-left:0;padding-left:0}
+  .cta{margin-top:27px;gap:17px}
+  .btn{height:48px;padding:0 19px;font-size:13.5px}
+  .link{font-size:12.5px}
+  .note{font-size:9px;letter-spacing:.04em}
+  .caption,.topline,.horizon,.tick{display:none}
+  .acts{padding:26px 0 26px}
+  .acts-head{font-size:8.5px;letter-spacing:.08em;line-height:1.6}
+  .actrow{display:flex;gap:0;overflow-x:auto;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .actrow::-webkit-scrollbar{display:none}
+  .act{flex:0 0 74vw;scroll-snap-align:start;border-left:0;border-top:1px solid rgba(255,255,255,.14);padding:19px 20px 8px 0;min-height:0}
+  .act:first-child,.act:nth-child(n){border-left:0;padding-left:0}
+  .act:before,.act:first-child:before,.act.active:before{left:0;right:20px;top:-1px}
+  .actt{font-size:15px}
+  .actd{font-size:11px;max-width:250px}
+  .actarrow{top:18px;right:20px}
+  .act2,.act3,.act4,.act5,.act6{padding-top:56px;padding-bottom:52px}
+  .k{font-size:9px;letter-spacing:.1em;margin-bottom:18px}
+  .sec p{font-size:14px;line-height:1.85}
+  h2{letter-spacing:-.035em}
+  .before{height:315px}
+  .win{height:30px;font-size:10px;padding:0 9px}
+  .w2,.w5{transform:rotate(0)}
+  .beforefoot{font-size:7.5px;bottom:10px;right:10px}
+  .after{height:200px}
+  .goal{top:58px;font-size:19px}
+  .alin{top:96px}
+  .aftercaps{top:118px;left:5%;right:5%}
+  .aftercaps span{font-size:10.5px;padding:5px 9px}
+  .merge span{font-size:7.5px}
+  .quote2{margin-top:30px;gap:14px}
+  .quote2:before{height:70px}
+  .quote2 .q{font-size:21px}
+  .act3 .side .big{font-size:21px}
+  .thread{height:205px;margin-top:16px}
+  .thread .lab{width:42px;margin-left:-21px;top:0}
+  .thread .lab .n{display:none}
+  .thread .lab .t{font-size:12.5px;letter-spacing:0;white-space:nowrap}
+  .thread .ret{font-size:7.5px;letter-spacing:.05em}
+  .act4 h2,.act6 h2{font-size:32px}
+  .act4 .head p,.act6 .head p{font-size:12.5px;text-align:left}
+  .works{margin-top:26px}
+  .work{grid-template-columns:33px 1fr;padding:20px 0}
+  .work .num{padding-top:2px;font-size:9px}
+  .work .cat{font-size:8px;margin-bottom:9px}
+  .work h3{font-size:23px}
+  .work p{font-size:12px}
+  .work .meta{font-size:7.5px;line-height:1.7}
+  .work .img{height:170px;margin-top:14px}
+  .act5 h2{font-size:44px}
+  .act5 .roles{font-size:11px;margin-bottom:20px}
+  .act5 .copy p{font-size:13.5px}
+  .bframe{aspect-ratio:auto;border-radius:6px}
+  .bframe .shot{height:560px;flex:none}
+  .bbar{height:32px;padding:0 10px}
+  .bbar .addr{height:20px;font-size:8px;margin-left:6px}
+  .bbar .live{font-size:7px}
+  .bmeta{font-size:8px;margin-top:12px;flex-wrap:wrap;row-gap:5px}
+  .bmeta .sep{width:14px;margin:0 8px}
+  .step{padding:18px 0 19px}
+  .step .t{font-size:18px}
+  .step .d{font-size:11px}
+  .loopvis{height:90px;margin-top:8px}
+  .loopvis .cap{font-size:7.5px;letter-spacing:.05em;padding:0 8px}
+  .act7{min-height:620px;padding:120px 0 110px}
+  .only-m{display:inline}
+  .act7 h2{font-size:48px;line-height:1.16}
+  .act7 .p{font-size:13.5px}
+  .act7 .bottom{left:var(--pad);right:var(--pad);bottom:28px}
+  .act7 .bottom .mid{display:none}
+  .act7 .bottom .r{display:block;font-size:8px}
+  .act7 .bg img{object-position:56% 60%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  #threadPath{stroke-dashoffset:0}
+  #threadReturn,.thread .pt{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="progress" aria-hidden="true"><i id="pbar"></i></div>
+
+<header class="site-head" id="top">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="VANO 000 品牌门户">
+      <span class="mark" aria-hidden="true"><i></i><i></i></span>
+      <span class="brandword">VANO</span>
+      <span class="brandsub">000 / 品牌门户</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#idea" class="on">理念</a>
+      <a href="#acts">七幕</a>
+      <a href="#workbench">凌哥工作台</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <div class="nav-right">
+      <span class="navnote">始于 2026 · 持续探索</span>
+      <a class="contact" href="mailto:zhangling2@tm.hzc.edu.cn?subject=VANO%20000%20%C2%B7%20%E6%9C%89%E5%85%B4%E8%B6%A3%EF%BC%8C%E6%89%BE%E5%87%8C%E5%93%A5">有兴趣，<b>找凌哥</b> <span>↗</span></a>
+      <button class="menu" id="menuBtn" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===== 第一幕 ===== -->
+  <section class="hero" id="idea">
+    <div class="hero-bg"><img src="./000-assets/studio.webp" alt="凌哥工作台窗外的广州塔、珠江新城落日与办公桌" fetchpriority="high"></div>
+    <div class="topline" aria-hidden="true"></div>
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">VANO <span>— 一种新的个人智能系统</span></div>
+        <h1>一个人，不止<br/>一个人的<em>可能。</em></h1>
+        <p class="lede">让经验不断积累，让判断接受检验，<b>让专业能力随需调用</b>，<br/>让创造突破已有的边界。</p>
+        <div class="caps" aria-label="四种能力">
+          <div class="c"><i>01</i>持续记忆</div>
+          <div class="c"><i>02</i>专业调用</div>
+          <div class="c"><i>03</i>判断推演</div>
+          <div class="c"><i>04</i>创造交付</div>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#acts">看七幕叙事
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="link" href="mailto:zhangling2@tm.hzc.edu.cn?subject=VANO%20000%20%C2%B7%20%E6%9C%89%E5%85%B4%E8%B6%A3%EF%BC%8C%E6%89%BE%E5%87%8C%E5%93%A5">有兴趣，<b>找凌哥</b> ↗</a>
+        </div>
+        <div class="note"><i></i>暂不公开销售 <em>· 仅以作品与兴趣交流</em></div>
+      </div>
+      <div class="caption">
+        <span class="idx">00 / 20260001</span><span class="sep"></span><span class="txt">凌哥工作台</span><span class="sep"></span><span class="sub">真实项目 · 真实探索 · 持续进化</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 七幕目录 ===== -->
+  <section class="acts" id="acts">
+    <div class="wrap">
+      <div class="acts-head"><b>七幕</b> / SEVEN ACTS — 一部可以滚动、可以交互的数字产品纪录片</div>
+      <div class="actrow" aria-label="七幕目录">
+        <a class="act active" href="#idea"><div class="actn">01</div><div class="actt">一个人，不止一个人的可能</div><div class="actd">主角始终是人，能力随空间展开</div><span class="actarrow">↗</span></a>
+        <a class="act" href="#act-2"><div class="actn">02</div><div class="actt">更多工具，反而更累？</div><div class="actd">问题不在智能本身，而在如何组织</div><span class="actarrow">↗</span></a>
+        <a class="act" href="#act-3"><div class="actn">03</div><div class="actt">让思考不再只是偶然</div><div class="actd">发现、判断、行动与反馈持续连接</div><span class="actarrow">↗</span></a>
+        <a class="act" href="#act-4"><div class="actn">04</div><div class="actt">突破原有的能力边界</div><div class="actd">用真实作品证明专业边界可变</div><span class="actarrow">↗</span></a>
+        <a class="act" href="#workbench"><div class="actn">05</div><div class="actt">首位客户</div><div class="actd">凌哥工作台 · 20260001</div><span class="actarrow">↗</span></a>
+        <a class="act" href="#act-6"><div class="actn">06</div><div class="actt">一个持续演化的系统</div><div class="actd">记录、探索、判断、创造、修正</div><span class="actarrow">↗</span></a>
+        <a class="act" href="#contact"><div class="actn">07</div><div class="actt">你的世界，不止于此</div><div class="actd">人的可能性，不止于今天的能力</div><span class="actarrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第二幕 ===== -->
+  <section class="sec act2" id="act-2">
+    <div class="vline vl1"></div><div class="vline vl2"></div><div class="vline vl3"></div>
+    <div class="wrap">
+      <div class="grid">
+        <div class="copy reveal">
+          <div class="k">02 <span>/ 第二幕</span></div>
+          <h2>更多人工智能，<br/>为什么反而<em>更累？</em></h2>
+          <p>工具越来越多，人的协调负担却未必减少。重复交代背景、复制文件、重新解释要求、检查结果、处理失败——<b>问题不在智能本身，而在能力没有围绕人的目标组织。</b></p>
+          <div class="quote2">
+            <div><div class="q">不是再多一个工具，<br/>而是让能力<em>围绕人组织。</em></div><div class="s">VANO / FROM TOOLS TO A SYSTEM</div></div>
+          </div>
+        </div>
+        <div class="visual reveal" style="--d:.12s">
+          <div class="rlabel"><b>BEFORE</b> 7 个工具，7 次切换</div>
+          <div class="before">
+            <div class="win w1">重复交代背景</div><div class="win w2">复制文件</div><div class="win w3">重新解释要求</div>
+            <div class="win w4">检查结果</div><div class="win w5">切换工具</div><div class="win w6">处理失败</div><div class="win w7">来回对照</div>
+            <div class="beforefoot">FRAGMENTED / 人的注意力被切成碎片</div>
+          </div>
+          <div class="merge"><span>重新组织</span></div>
+          <div class="after">
+            <div class="goal">你的目标<small>YOUR LONG-TERM GOAL</small></div>
+            <div class="alin"><i></i></div>
+            <div class="aftercaps"><span>记忆</span><span>专业</span><span>行动</span><span>工具</span></div>
+          </div>
+          <div class="rlabel afterlabel"><b>AFTER</b> 1 个目标，能力围绕目标组织</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第三幕 ===== -->
+  <section class="sec act3" id="act-3">
+    <div class="vline vl1"></div><div class="vline vl3"></div>
+    <div class="wrap">
+      <div class="top">
+        <div class="head reveal">
+          <div class="k">03 <span>/ 第三幕 · 持续认知</span></div>
+          <h2>让思考<br/>不再只是<em>偶然。</em></h2>
+          <p>人类并不缺少思考能力，缺少的可能是让重要思考持续发生、相互连接、接受检验的机制。<b>VANO 不替代人的思考，而是帮助人更充分地发挥它。</b></p>
+        </div>
+        <div class="side reveal" style="--d:.12s">
+          <div class="line">零散思考 / SCATTERED → 持续认知 / CONTINUOUS</div>
+          <div class="big">发现、判断、行动和反馈<br/>建立联系，让重要思考<em>持续演化</em>。</div>
+          <div class="sub">每一次反馈，都回到下一次判断。</div>
+        </div>
+      </div>
+      <div class="thread" id="thread" aria-label="发现、判断、行动、反馈、再认识的持续认知循环">
+        <svg viewBox="0 0 1472 340" fill="none" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="th" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1472" y2="0"><stop offset="0" stop-color="#ffb15e" stop-opacity="0"/><stop offset=".18" stop-color="#ffb15e" stop-opacity=".8"/><stop offset=".82" stop-color="#ff9a4b" stop-opacity=".9"/><stop offset="1" stop-color="#ff7d32" stop-opacity=".35"/></linearGradient>
+          </defs>
+          <g stroke="#8ea3b9" stroke-opacity=".24" stroke-width="1">
+            <path d="M8 168L34 154"/><path d="M30 212L66 192"/><path d="M62 134L96 148"/><path d="M94 180L132 166"/><path d="M120 226L158 208"/><path d="M168 150L204 158"/><path d="M208 204L240 188"/><path d="M252 168L282 156"/>
+          </g>
+          <g fill="#a9b9cb"><circle cx="34" cy="154" r="2" opacity=".4"/><circle cx="66" cy="192" r="2.4" opacity=".38"/><circle cx="96" cy="148" r="1.8" opacity=".34"/><circle cx="132" cy="166" r="2.2" opacity=".36"/><circle cx="158" cy="208" r="1.8" opacity=".3"/><circle cx="204" cy="158" r="2" opacity=".32"/><circle cx="240" cy="188" r="2.2" opacity=".28"/><circle cx="282" cy="156" r="1.7" opacity=".24"/></g>
+          <path d="M282 156C330 144 354 138 400 138" stroke="url(#th)" stroke-width="1.3" stroke-dasharray="2 6"/>
+          <path id="threadPath" d="M400 138C520 138 548 138 650 138S770 138 850 138 960 138 1030 138 1130 138 1190 138 1280 138 1350 138" stroke="url(#th)" stroke-width="1.7" vector-effect="non-scaling-stroke"/>
+          <g class="pt pt1"><circle cx="400" cy="138" r="4.5" fill="#ffb15e"/></g>
+          <g class="pt pt2"><circle cx="650" cy="138" r="13" stroke="#ffb15e" stroke-opacity=".28"/><circle cx="650" cy="138" r="4.5" fill="#ffb15e"/></g>
+          <g class="pt pt3"><circle cx="850" cy="138" r="13" stroke="#ffb15e" stroke-opacity=".2"/><circle cx="850" cy="138" r="4.5" fill="#ffb15e"/></g>
+          <g class="pt pt4"><circle cx="1030" cy="138" r="4.5" fill="#ffb15e"/></g>
+          <g class="pt pt5"><circle cx="1350" cy="138" r="4.5" fill="#ff7d32"/></g>
+          <g id="threadReturn">
+            <path d="M1350 150C1350 270 1220 296 1030 296S580 296 420 292C360 290 348 240 372 166" stroke="#ff9a4b" stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/>
+            <path d="M370 173L372 163L382 168" stroke="#ff9a4b" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <div class="lab" style="left:27.2%"><div class="n">01 / DISCOVER</div><div class="t">发现</div><div class="d">看见问题与新条件</div></div>
+        <div class="lab" style="left:44.2%"><div class="n">02 / JUDGE</div><div class="t">判断</div><div class="d">让证据进入判断</div></div>
+        <div class="lab" style="left:57.7%"><div class="n">03 / ACT</div><div class="t">行动</div><div class="d">把判断变成现实动作</div></div>
+        <div class="lab" style="left:70%"><div class="n">04 / FEEDBACK</div><div class="t">反馈</div><div class="d">接受现实结果的检验</div></div>
+        <div class="lab" style="left:91.7%"><div class="n">05 / REVISE</div><div class="t">再认识</div><div class="d">修正判断，进入下一轮</div></div>
+        <div class="ret">REALITY FEEDBACK → NEXT JUDGEMENT</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第四幕 ===== -->
+  <section class="sec act4" id="act-4">
+    <div class="vline vl1"></div><div class="vline vl3"></div>
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="l"><div class="k">04 <span>/ 第四幕 · 真实作品</span></div><h2>突破原有的<em>能力边界。</em></h2></div>
+        <p>不是四个固定业务模块，而是真实作品证明：<br/><b>一个人的专业边界并非一成不变。</b></p>
+      </div>
+      <div class="works">
+        <a class="work reveal" href="./index.html#decompose" aria-label="产业决策推演">
+          <div class="num">01</div>
+          <div class="txt"><div class="cat">企业智能化 <span>/ INDUSTRIAL</span></div><h3>产业决策推演</h3><p>理解产业、设备与组织的变化，把区域与产业问题放进可观察、可推演的实验矩阵。</p><div class="meta">05 / INDUSTRY LAB · 实验矩阵 · 区域推演</div></div>
+          <div class="img"><img src="./000-assets/cover-05-city.jpg" alt="产业决策推演：城市产业网络与实验矩阵"></div><div class="go">↗</div>
+        </a>
+        <a class="work reveal" href="./index.html#fusion" aria-label="林老师数学教室">
+          <div class="num">02</div>
+          <div class="txt"><div class="cat">未来教育 <span>/ EDUCATION</span></div><h3>林老师数学教室</h3><p>探索知识、兴趣与学习动力，把游戏机制与数学理解真正连在一起。</p><div class="meta">06 / MATH PROJECT · 数学馆 · 儿子学习世界</div></div>
+          <div class="img"><img src="./000-assets/cover-06-class.jpg" alt="林老师数学教室：数学项目作战室"></div><div class="go">↗</div>
+        </a>
+        <a class="work reveal" href="./design07/index.html" aria-label="创意设计局">
+          <div class="num">03</div>
+          <div class="txt"><div class="cat">创意表达 <span>/ CREATIVE</span></div><h3>创意设计局</h3><p>让思想获得更丰富的表达方式，用两位创意总监把审美、结构与视觉品质重新组织。</p><div class="meta">07 / CREATIVE DIVISION · 数字产品美术 · 动态交互</div></div>
+          <div class="img"><img src="./000-assets/cover-07-creative.jpg" alt="创意设计局：数字产品美术与动态交互总监"></div><div class="go">↗</div>
+        </a>
+        <a class="work reveal" href="./dispatch.html" aria-label="一人调度中心">
+          <div class="num">04</div>
+          <div class="txt"><div class="cat">系统协作 <span>/ ORCHESTRATION</span></div><h3>一人调度中心</h3><p>AI 各自开工，一闸统一收口。把多路工作流收进同一条链路，看得清、接得住、有回执。</p><div class="meta">08 / SCHEDULING CONTROL · 总闸 · 四路工作流</div></div>
+          <div class="img"><img src="./000-assets/cover-08-gate.jpg" alt="一人调度中心：总闸与四路工作流"></div><div class="go">↗</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第五幕 ===== -->
+  <section class="sec act5" id="workbench">
+    <div class="vline vl1"></div>
+    <div class="wrap">
+      <div class="grid">
+        <div class="copy reveal">
+          <div class="client"><b>05</b> / 第五幕 · 首位客户</div>
+          <h2>凌哥工作台</h2>
+          <div class="roles"><span>20260001</span><i></i><span>高校教师</span><i></i><span>博士</span><i></i><span>创造者</span><i></i><span>父亲</span></div>
+          <p>这不是一个虚构的产品演示，而是一个真实的人持续探索、思考与创造的实践。<br/><b>别人不必相信宏大理念，可以直接进入真实工作台，自己判断它有什么价值。</b></p>
+          <div class="cta"><a class="btn primary" href="./index.html">进入凌哥工作台
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a></div>
+          <div class="note"><i></i>真实项目 · 真实探索 · 持续进化</div>
+        </div>
+        <div class="browser reveal" style="--d:.12s">
+          <div class="bframe">
+            <div class="bbar"><i></i><i></i><i></i><div class="addr">20260001 / 凌哥工作台</div><div class="live">LIVE · 真实界面截图</div></div>
+            <div class="shot"><picture><source media="(max-width:640px)" srcset="./000-assets/00-home-mobile.png"><img src="./000-assets/00-home-desktop.png" alt="凌哥工作台首页真实截图：凌哥肖像、广州塔江景与精选作品"></picture></div>
+            <div class="bshadow"></div>
+          </div>
+          <div class="bmeta"><span class="or">00 / 首页</span><span class="sep"></span><span>凌哥工作台</span><span class="r">真实项目 · 真实界面</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第六幕 ===== -->
+  <section class="sec act6" id="act-6">
+    <div class="vline vl1"></div><div class="vline vl3"></div>
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="l"><div class="k">06 <span>/ 第六幕 · 持续演化</span></div><h2>一个持续演化的<em>系统。</em></h2></div>
+        <p>不展示版本号、提交次数与调用次数。只展示 VANO 在实践中正在探索什么。<br/><b>失败、放弃、推翻和改变判断，与成功同样重要。</b></p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="n">01</div><div class="t">记录 <i>→</i> 认识</div><div class="d">个人能力画像、经验积累与价值变化，留下可回看的轨迹。</div></div>
+        <div class="step reveal" style="--d:.06s"><div class="n">02</div><div class="t">认识 <i>→</i> 探索</div><div class="d">跨领域联系，发现新条件，尝试把可能性真正展开。</div></div>
+        <div class="step reveal" style="--d:.12s"><div class="n">03</div><div class="t">探索 <i>→</i> 判断</div><div class="d">战略情报、科学建模、反事实与压力测试，让判断接受检验。</div></div>
+        <div class="step reveal" style="--d:.18s"><div class="n">04</div><div class="t">判断 <i>→</i> 创造</div><div class="d">专业协作、设计、开发与作品交付，把判断推进到现实。</div></div>
+        <div class="step reveal" style="--d:.24s"><div class="n">05</div><div class="t">创造 <i>→</i> 认识</div><div class="d">现实反馈、失败、反思与认知修正，回到下一轮认识。</div></div>
+      </div>
+      <div class="loopvis reveal" aria-hidden="true">
+        <svg viewBox="0 0 1472 170" fill="none">
+          <path d="M124 18V56C124 118 230 130 420 130H1052C1242 130 1348 118 1348 56V18" stroke="rgba(255,177,94,.25)" stroke-width="1" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/>
+          <path d="M1342 25L1348 15L1354 25" stroke="rgba(255,159,86,.55)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M118 25L124 15L130 25" stroke="rgba(255,159,86,.45)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="124" cy="15" r="2.2" fill="#ffb15e"/><circle cx="1348" cy="15" r="2.2" fill="#ffb15e" opacity=".6"/>
+        </svg>
+        <div class="cap"><b>REALITY FEEDBACK</b> / 现实反馈，回到下一次认识</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 第七幕 ===== -->
+  <section class="sec act7" id="contact">
+    <div class="bg" aria-hidden="true"><img src="./000-assets/studio.webp" alt=""></div>
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="k">07 <span>/ 第七幕</span></div>
+        <h2>你的世界，<br class="only-m"><em>不止于此。</em></h2>
+        <p class="p">人的可能性，不应该由今天拥有的能力决定。</p>
+        <a class="ask" href="mailto:zhangling2@tm.hzc.edu.cn?subject=VANO%20000%20%C2%B7%20%E6%9C%89%E5%85%B4%E8%B6%A3%EF%BC%8C%E6%89%BE%E5%87%8C%E5%93%A5">有兴趣，<b>直接找凌哥</b> ↗</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="b">VANO</div>
+      <div class="mid">凌哥是起点，不是模板。</div>
+      <div class="r">始于 2026 · 持续探索</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s,c=document)=>c.querySelector(s);
+  const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+
+  // hero intro class
+  requestAnimationFrame(()=>$('.hero')?.classList.add('loaded'));
+
+  // scroll progress
+  const pbar = $('#pbar');
+  const onScroll = ()=>{
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const p = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
+    if(pbar) pbar.style.width = (p*100).toFixed(2)+'%';
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // reveal
+  if('IntersectionObserver' in window && !reduce){
+    const ro = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    $$('.reveal').forEach(el=>ro.observe(el));
+  } else {
+    $$('.reveal').forEach(el=>el.classList.add('in'));
+  }
+
+  // thread draw
+  const thread = $('#thread');
+  if(thread && !reduce && 'IntersectionObserver' in window){
+    const to = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ thread.classList.add('drawn'); to.disconnect(); } });
+    }, {threshold:.35});
+    to.observe(thread);
+  } else if(thread){ thread.classList.add('drawn'); }
+
+  // active act rail + nav
+  const actLinks = $$('.actrow .act');
+  const actIds = ['idea','act-2','act-3','act-4','workbench','act-6','contact'];
+  const sections = actIds.map(id=>document.getElementById(id)).filter(Boolean);
+  const navLinks = $$('.nav a');
+  const setActive = (idx)=>{
+    actLinks.forEach((a,i)=>a.classList.toggle('active', i===idx));
+    navLinks.forEach(a=>{
+      const href = a.getAttribute('href');
+      let on = false;
+      if(idx<=0) on = href==='#idea';
+      else if(idx<=3) on = href==='#acts';
+      else if(idx<=5) on = href==='#workbench';
+      else on = href==='#contact';
+      a.classList.toggle('on', on);
+    });
+  };
+  if('IntersectionObserver' in window){
+    let current = 0;
+    const so = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ current = sections.indexOf(e.target); if(current>=0) setActive(current); }
+      });
+    }, {rootMargin:'-38% 0px -55% 0px', threshold:0});
+    sections.forEach(s=>so.observe(s));
+  }
+
+  // mobile menu
+  const btn = $('#menuBtn'), nav = $('#nav');
+  const closeMenu = ()=>{ nav?.classList.remove('open'); btn?.setAttribute('aria-expanded','false'); btn?.setAttribute('aria-label','打开导航'); };
+  btn?.addEventListener('click', ()=>{
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    btn.setAttribute('aria-label', open?'关闭导航':'打开导航');
+  });
+  nav?.addEventListener('click', e=>{ if(e.target.closest('a')) closeMenu(); });
+  addEventListener('keydown', e=>{ if(e.key==='Escape') closeMenu(); });
+  document.addEventListener('click', e=>{
+    if(!nav?.classList.contains('open')) return;
+    if(e.target.closest('#nav') || e.target.closest('#menuBtn')) return;
+    closeMenu();
+  });
+
+  // subtle hero parallax
+  const heroImg = $('.hero-bg img');
+  if(heroImg && !reduce){
+    let raf = 0;
+    const move = ()=>{
+      raf = 0;
+      if(scrollY < innerHeight){
+        heroImg.style.transform = `scale(1.03) translateY(${Math.min(40, scrollY*0.06)}px)`;
+      }
+    };
+    addEventListener('scroll', ()=>{ if(!raf) raf = requestAnimationFrame(move); }, {passive:true});
+  }
+})();
+</script>
+</body>
+</html>
