@@ -1,17 +1,17 @@
 {
   "schema": "ling-studio.value-daily.v1",
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T01:16:06.614020+08:00",
-  "generated_at_display": "2026-12-22 01:16",
+  "generated_at": "2026-12-22T23:20:47.494418+08:00",
+  "generated_at_display": "2026-12-22 23:20",
   "timezone": "Asia/Shanghai",
   "scan": {
-    "scan_at": "2026-12-21T16:43:12+00:00",
-    "scan_time": "00:43",
-    "scans_total": 20,
+    "scan_at": "2026-12-22T14:50:44+00:00",
+    "scan_time": "22:50",
+    "scans_total": 21,
     "repos_seen": 24,
     "changes_today": 4,
-    "changes_recorded": 4,
-    "unchanged": 20,
+    "changes_recorded": 2,
+    "unchanged": 22,
     "active": [
       {
         "repo": "boluo-simulator",
@@ -40,7 +40,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "00:43",
+        "time": "22:50",
         "url": "https://github.com/zhanglingshare/huizhou-radar"
       },
       {
@@ -50,18 +50,11 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "00:43",
+        "time": "22:50",
         "url": "https://github.com/zhanglingshare/ling-studio"
       }
     ],
     "history": [
-      {
-        "date": "2026-12-09",
-        "label": "12.09",
-        "changes": 2,
-        "repos": 24,
-        "at": "03:23"
-      },
       {
         "date": "2026-12-10",
         "label": "12.10",
@@ -152,13 +145,20 @@
         "changes": 4,
         "repos": 24,
         "at": "00:43"
+      },
+      {
+        "date": "2026-12-22",
+        "label": "12.22",
+        "changes": 2,
+        "repos": 24,
+        "at": "22:50"
       }
     ],
     "pushes_today": 0
   },
   "signals": {
     "total": 85,
-    "generated": "2026-12-21T16:30:35.841392+00:00",
+    "generated": "2026-12-22T14:45:03.411791+00:00",
     "sources": {
       "HN求助": {
         "ok": true,
@@ -179,46 +179,46 @@
     },
     "top": [
       {
-        "title": "Ask HN: What is your new year's resolution?",
+        "title": "Ask HN: Anyone else using Claude Code worried about theft?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50992851",
-        "summary": "What do you plan to achieve in 2027?"
+        "url": "https://news.ycombinator.com/item?id=51007060",
+        "summary": "As an engineer, it's beyond my wheelhouse but are legal protections and agreements even enough against such large war chests? How would one even detect it, if t"
       },
       {
-        "title": "Shell.app by Shopify Labs",
+        "title": "Claude won't convert cm to inches for me",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50992799",
-        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
+        "url": "https://news.ycombinator.com/item?id=51006290",
+        "summary": "I recently asked Claude Haiku 5.5 - what is the standard waist size considered healthy. It was quick to summarise .. below 94 cm .. etc, but here's the problem."
       },
       {
-        "title": "Ask HN: Apple Voice Control",
+        "title": "I just wanted to share about recent events",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50991590",
-        "summary": "(macOS. Last version. Golden Gate 27.0.1) It has never worked perfectly, but I've always thought it was a promising feature with a lot of potential. Lately, how"
+        "url": "https://news.ycombinator.com/item?id=51006227",
+        "summary": "I have become what physicist are in 1945 and 1947 in one night. This makes me feel heavy. I just wanted to share ... no need to anything"
       },
       {
-        "title": "Olivares AI, a Linux server for all your AI",
+        "title": "Claude won't rub my crotch",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50991552",
-        "summary": "I built Olivares AI, a single Go binary with an embedded web console that runs unmodified official AI coding tools (Claude Code, Codex, Antigravity, OpenCode, G"
+        "url": "https://news.ycombinator.com/item?id=51006173",
+        "summary": "I've been in this country for six months. Every day I am paying for Claude, and still, Claude refuse to rub my crotch. Give me cheat code."
       },
       {
-        "title": "Ask HN: AI-Made Predictions for 2027?",
+        "title": "All I want for Christmas is for AI to stop using 'quiet' and 'quietly'",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50991365",
-        "summary": "There's the usual \"Predictions For 2027\" thread (at https://news.ycombinator.com/item?id=50977627). Well, those are made by us - by humans. What if we asked AI "
+        "url": "https://news.ycombinator.com/item?id=51006145",
+        "summary": "I feel AI has ruined them for me. They are perfectly good words, don't get me wrong. I don't understand why AI has fixated on them, especially when many times i"
       },
       {
-        "title": "Ask HN: What's the worst clause you've found in a terms of service?",
+        "title": "Ask HN: What do you believe is true even though you can't prove it?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=50991209",
-        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
+        "url": "https://news.ycombinator.com/item?id=51005919",
+        "summary": "I’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN. Link to the question on [edge.org](https://www."
       }
     ]
   },
@@ -261,7 +261,7 @@
     "model": "本地数据海报",
     "engine": "本地渲染",
     "quota": null,
-    "generated_at": "2026-12-22T01:16:02.383536+08:00",
+    "generated_at": "2026-12-22T23:20:43.996900+08:00",
     "elapsed_ms": 0,
     "prompt": "fallback poster",
     "source": "fallback"
@@ -272,13 +272,13 @@
     "file": "2026-12-22.mp4",
     "duration": 7.5,
     "engine": "程序生成数据短片",
-    "generated_at": "2026-12-22T01:16:06.613523+08:00",
+    "generated_at": "2026-12-22T23:20:47.493970+08:00",
     "source": "local"
   },
   "function": {
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 4276
+    "elapsed_ms": 3554
   }
 }

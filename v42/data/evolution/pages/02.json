@@ -8,7 +8,7 @@
   "freshness": {
     "latest": "2026-12-22",
     "days": 0,
-    "generated_at": "2026-12-22T01:16:06.614020+08:00"
+    "generated_at": "2026-12-22T23:20:47.494418+08:00"
   },
   "metrics": {
     "repos_seen": 24,
@@ -40,9 +40,9 @@
     },
     {
       "key": "page_snapshot",
-      "ok": false,
+      "ok": true,
       "label": "页面快照对齐",
-      "detail": "页面快照未含当前数据日期"
+      "detail": "02-editorial.html 含当前日期文本"
     }
   ],
   "issues": [

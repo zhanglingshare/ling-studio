@@ -4,7 +4,7 @@
     "name": "Ling Evolution Core",
     "version": "1.0.0",
     "mode": "manual",
-    "generated_at": "2026-12-22T01:16:06+08:00"
+    "generated_at": "2026-12-22T23:20:47+08:00"
   },
   "summary": {
     "pages_total": 1,
@@ -182,7 +182,7 @@
       "freshness": {
         "latest": "2026-12-22",
         "days": 0,
-        "generated_at": "2026-12-22T01:16:06.614020+08:00"
+        "generated_at": "2026-12-22T23:20:47.494418+08:00"
       },
       "metrics": {
         "repos_seen": 24,
@@ -214,9 +214,9 @@
         },
         {
           "key": "page_snapshot",
-          "ok": false,
+          "ok": true,
           "label": "页面快照对齐",
-          "detail": "页面快照未含当前数据日期"
+          "detail": "02-editorial.html 含当前日期文本"
         }
       ],
       "issues": [
@@ -604,6 +604,23 @@
     {
       "run_id": "20261222T011606",
       "generated_at": "2026-12-22T01:16:06+08:00",
+      "mode": "manual",
+      "scope": [
+        "02"
+      ],
+      "page_status": {
+        "02": "degraded"
+      },
+      "candidates": 2,
+      "model_calls": 0,
+      "tokens": 0,
+      "images": 0,
+      "cash": 0,
+      "note": "进化核心首轮体检：只读真实数据/额度，不调用模型、不出图、不自动改页面"
+    },
+    {
+      "run_id": "20261222T232047",
+      "generated_at": "2026-12-22T23:20:47+08:00",
       "mode": "manual",
       "scope": [
         "02"
