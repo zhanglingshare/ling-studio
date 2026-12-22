@@ -1,6 +1,7 @@
 # 07 创意设计局 · 每日视觉巡检（v2.1 标准）
 # 每天北京时间 06:40 = 前一日 22:40 UTC（中国无夏令时）。
-# 只做确定性检查并提交真实截图与 audit-daily.json：不改业务代码、不自动派活。
+# 确定性检查提交真实截图与 audit-daily.json；随后调用 07 方舟视觉接口生成双总监观察 director-review.json。
+# 不修改业务代码、不自动派活。
 # 凌哥在 07 页勾选并点「同意」后，才通过 localStorage 交接给调度中心 07 工作流。
 name: Daily design audit (page 07)
 
@@ -37,11 +38,15 @@ jobs:
       - name: Run daily visual audit (deterministic, 0 model calls)
         run: python3 scripts/design_audit.py --serve-local --keep-days 7
 
+      - name: Two directors visual review (Ark vision, optional)
+        continue-on-error: true
+        run: python3 scripts/design_director_review.py --audit v42/design07/audit-daily.json --out v42/design07/director-review.json
+
       - name: Commit audit record and screenshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add v42/design07/audit-daily.json v42/design07/audit-evidence
+          git add v42/design07/audit-daily.json v42/design07/audit-evidence v42/design07/director-review.json
           if git diff --cached --quiet; then
             echo "No audit changes today."
             exit 0

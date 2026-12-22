@@ -162,8 +162,6 @@ function select(r,i=0){
   document.documentElement.style.setProperty('--role',r==='art'?'var(--art)':'var(--motion)');
   $('studio').classList.toggle('motion',r==='motion');
   $('artRole').setAttribute('aria-pressed',String(r==='art'));$('motionRole').setAttribute('aria-pressed',String(r==='motion'));
-  $('artRole').querySelector('.state').textContent=r==='art'?'此刻正在看：'+m.short+' · '+m.desc:'切换至美术总监工作室';
-  $('motionRole').querySelector('.state').textContent=r==='motion'?'此刻正在看：'+m.short+' · '+m.desc:'切换至交互总监工作室';
   $('sceneTitle').textContent=String(i+1).padStart(2,'0')+' / '+m.title;$('sceneTag').textContent='LIVE DEMO / '+r.toUpperCase()+' · '+(i+1)+'/'+methods[r].length;
   $('stage').classList.toggle('compare',r==='art'&&i===0);
   $('stage').innerHTML=renderers[r][i]()+((r==='motion'&&i===6)?'':'<span class="stage-label">PROGRAMMED STUDY</span><span class="stage-bottom">交互示例 / 非现有页面截图</span>');

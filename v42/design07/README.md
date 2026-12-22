@@ -19,6 +19,9 @@
 | GET | `/api/health` | 返回服务与模型在线状态 |
 | POST | `/api/consult` | 输入 `role/target/request/url/image/html`；有截图时先由方舟视觉模型识别构图与层级，再由文本模型生成完整即插即用提示词 |
 | POST | `/api/reference-image` | 按需调用 Seedream 生成一张视觉参考图（默认 `doubao-seedream-5.0-flash`） |
+| POST | `/api/director-review/vision` | 每日巡检·第 1 步：方舟视觉模型真实读取 4 张巡检截图 + 确定性巡检摘要，输出 AI 廉价感 0–2 分与逐图文前哨；按巡检指纹缓存 |
+| POST | `/api/director-review/roles` | 每日巡检·第 2 步：美术总监与动态交互创意总监并发独立评议，输出“此刻正在看”、观察与 2–3 条带页面 id 的建议 |
+| POST | `/api/director-review` | 上述两步的同步合并入口（服务端/脚本调用；公网网关 30s 限制下页面走两步接口） |
 | GET | `/api/play/health` | 04 创作编辑部「新玩法」健康检查（返回文本/图像模型与真实尺寸） |
 | POST | `/api/play/brief` | 04 新玩法第 1 步：题眼拆解、核心判断、备选标题与红队第一刀（真实流式语言模型 + Tokens 记账） |
 | POST | `/api/play/script` | 04 新玩法第 2 步：推荐标题、60/90 秒口播、分镜、封面文案、红队终审与质检 |
@@ -60,6 +63,14 @@ window.DESIGN07_API = "https://<你的-design07-函数地址>";
 动态交互总监（7）：路径跟随、空间拆解、几何滑块联动、连续形变、弹性反馈、交错节奏、洛伦兹吸引子实时绘制。
 
 全部由 SVG / Canvas / JS 实时计算，不含 GIF 或静态截图冒充交互；支持键盘拖动滑块、播放/暂停与减少动态效果降级。
+
+## 双总监活观察
+
+- `audit-daily.json` 只做确定性实测；两位总监的今日观察不写死在 HTML 中，由 `scripts/design_director_review.py` 在每日巡检后调用方舟视觉接口生成 `director-review.json`。
+- 页面加载读取 `director-review.json`；若当日缺失或与当日巡检 `generated_at` 不一致，会每个浏览器每日自动重看一次，也可点「让双总监重看」手动触发。
+- 页面只展示方舟真实返回；接口失败时保留上一轮并明确标注失败，不用静态模板冒充。总监建议里的页面编号可点击，聚焦关系图并打开对应偏差。
+- `director-review.json` 包含：`date / generated_at / ai_flavor_score / frames / directors.art / directors.motion / meta`；`directors.*.suggestions` 每条含 `page / action / why`。
+- 更新后端时：在 `v42/design07` 目录运行 `ve vefaas fn push --id gzcdoiyx --yes` 再 `ve vefaas fn release --id gzcdoiyx --yes`。
 
 ## GPT 定时情报
 

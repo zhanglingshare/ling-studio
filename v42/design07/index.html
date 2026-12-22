@@ -223,7 +223,7 @@ html,body{background:#060b14!important}
 .m00-07 .m00-hero #serviceStatus span:last-child{overflow:hidden;text-overflow:ellipsis}
 /* compact director selector under hero */
 .m00-07 .directors{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:24px 64px 0;margin:0 0 20px;max-width:none}
-.m00-07 .director{height:110px;position:relative;overflow:hidden;display:block;text-align:left;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:14px 22px;background:linear-gradient(145deg,#0b1729 0%,#08111e 65%,#070e18 100%);box-shadow:0 14px 34px rgba(0,0,0,.28);cursor:pointer;transition:border-color .25s,opacity .25s}
+.m00-07 .director{height:122px;position:relative;overflow:hidden;display:block;text-align:left;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:10px 22px;background:linear-gradient(145deg,#0b1729 0%,#08111e 65%,#070e18 100%);box-shadow:0 14px 34px rgba(0,0,0,.28);cursor:pointer;transition:border-color .25s,opacity .25s}
 .m00-07 .director[aria-pressed="true"]{border-color:rgba(255,138,58,.82);box-shadow:0 0 0 1px rgba(255,138,58,.24),0 14px 34px rgba(0,0,0,.3)}
 .m00-07 .director[aria-pressed="false"]{opacity:.72}
 .m00-07 .director .portrait-wrap{position:absolute;right:0;top:0;width:168px;height:100%;display:block;overflow:hidden;pointer-events:none;opacity:.68;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
@@ -235,7 +235,7 @@ html,body{background:#060b14!important}
 .m00-07 .director .eng i{width:5px;height:5px;border-radius:50%;background:#ff9a52}
 .m00-07 .director h2{margin:4px 0 3px;font-size:19px;line-height:1.25;font-weight:800;color:#f5f9fd;letter-spacing:.01em}
 .m00-07 .director p{margin:0;font-size:11.5px;color:#8ea3b9}
-.m00-07 .director .state{display:block;margin-top:5px;font-size:10.5px;color:#b7c8da}
+.m00-07 .director .state{display:block;margin-top:5px;font-size:10.5px;color:#b7c8da;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* studio & method strip */
 .m00-07 #studio{padding:0 64px;margin-top:6px;scroll-margin-top:24px}
 .m00-07 .theatre-top{padding:0 2px}
@@ -247,6 +247,7 @@ html,body{background:#060b14!important}
 .m00-07 .film strong{color:#eef4fb}
 @media(max-width:1120px){
   .m00-07 .directors{padding:18px 24px 0;grid-template-columns:1fr}
+  .m00-07 .director{height:auto;min-height:104px;padding:10px 14px}
   .m00-07 #studio{padding:0 24px}
   .m00-07 .m00-hero-visual.m00-duo-visual{display:block}
   .m00-duo-label{display:none}
@@ -254,7 +255,7 @@ html,body{background:#060b14!important}
 }
 </style>
 <style id="m00-07-mobile">
-@media(max-width:640px){.m00-07 .m00-hero #serviceStatus{display:none!important}.m00-07 .m00-hero .m00-hero-copy{padding-bottom:6px}}
+@media(max-width:640px){.m00-07 .m00-hero #serviceStatus{display:none!important}.m00-07 .m00-hero .m00-hero-copy{padding-bottom:6px}.m00-07 .director .copy{max-width:calc(100% - 96px)}.m00-07 .director h2{font-size:17px}}
 </style>
 
 <style id="audit-style">
@@ -384,9 +385,40 @@ html,body{background:#060b14!important}
 .ad-foot .rt b{color:var(--ad-am);font-weight:500}
 .ad-empty{padding:24px 0;color:var(--muted);font-size:12px;line-height:1.7}
 .ad-empty b{color:#e5eef7}
+/* live dual-director observations */
+.ad-directors{margin:0 0 18px;border-top:1px solid var(--ad-ln);border-bottom:1px solid var(--ad-ln);position:relative}
+.ad-directors:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(var(--ad-or),rgba(255,154,82,0))}
+.ad-dir-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 9px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+.ad-dir-top .lbl{display:inline-flex;align-items:center;gap:8px;font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#ffb375;white-space:nowrap}
+.ad-dir-top .lbl i{width:5px;height:5px;border-radius:50%;background:#ff9a52;box-shadow:0 0 10px rgba(255,154,82,.8)}
+.ad-dir-top .meta{font:10.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:#7f93a8;letter-spacing:.02em;margin-left:auto;text-align:right}
+.ad-dir-top button{border:1px solid rgba(255,154,82,.32);background:transparent;color:#ffbe85;font:11px system-ui,-apple-system,sans-serif;padding:4px 10px;cursor:pointer;min-height:28px;white-space:nowrap}
+.ad-dir-top button:hover:not(:disabled){background:rgba(255,154,82,.1);border-color:rgba(255,154,82,.6)}
+.ad-dir-top button:disabled{opacity:.5;cursor:wait}
+.ad-dir-lanes{display:grid;grid-template-columns:1fr 1fr}
+.ad-dir{padding:14px 18px 15px 14px;position:relative;min-width:0}
+.ad-dir + .ad-dir{border-left:1px solid rgba(255,255,255,.08)}
+.ad-dir.art{--dc:var(--ad-or)}
+.ad-dir.motion{--dc:var(--ad-cy)}
+.ad-dir:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 160px at 8% 0%,color-mix(in srgb,var(--dc) 8%,transparent),transparent 72%)}
+.ad-dir > *{position:relative;z-index:1}
+.ad-dir-who{display:flex;align-items:center;gap:8px;font:600 9.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--dc)}
+.ad-dir-who em{font-style:normal;color:#6f859b;margin-left:auto;letter-spacing:.06em}
+.ad-dir h3{margin:7px 0 0;font-size:clamp(17px,1.5vw,22px);line-height:1.28;letter-spacing:-.025em;font-weight:700;color:#f0f6fc}
+.ad-dir .now{margin:7px 0 0;font:10.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dc);letter-spacing:.01em}
+.ad-dir .obs{margin:5px 0 0;font-size:12px;line-height:1.75;color:#9fb0c2}
+.ad-sugs{margin-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.ad-sug{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:start;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.ad-sug:last-child{border-bottom:0;padding-bottom:1px}
+.ad-sug .no{font:10px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dc);padding-top:2px}
+.ad-sug b{display:block;font-size:11.5px;line-height:1.55;color:#dbe7f3;font-weight:600}
+.ad-sug em{display:block;font-style:normal;font-size:10.5px;line-height:1.55;color:#7e93a8;margin-top:2px}
+.ad-sug .pgchip{border:1px solid color-mix(in srgb,var(--dc) 34%,transparent);background:transparent;color:color-mix(in srgb,var(--dc) 84%,#fff 16%);font:9.5px ui-monospace,SFMono-Regular,Menlo,monospace;padding:3px 6px;cursor:pointer;white-space:nowrap;align-self:start;margin-top:1px}
+.ad-sug .pgchip:hover{background:color-mix(in srgb,var(--dc) 14%,transparent)}
+.ad-dir-empty{font-size:12px;color:#7d90a4;line-height:1.7;margin:7px 0 0}
 @media(max-width:1240px){.auditsec{padding-left:32px;padding-right:32px}.ad-grid{grid-template-columns:236px minmax(0,1fr) 322px;gap:16px}.ad-list{max-height:520px}}
-@media(max-width:980px){.auditsec{padding-left:24px;padding-right:24px}.ad-grid{grid-template-columns:1fr;gap:20px}.ad-list{max-height:390px}.ad-graph-body{overflow-x:auto}#auditGraph{min-width:700px}.ad-chain{margin-top:0}.ad-foot{align-items:flex-start;flex-direction:column}}
-@media(max-width:640px){.auditsec{margin-top:34px;padding:18px 24px 20px}.ad-head{flex-direction:column;align-items:flex-start;gap:10px}.ad-head h2{font-size:31px}.ad-head p{font-size:11.5px}.ad-stamp{text-align:left}.ad-grid{gap:18px}.ad-graph-body{overflow-x:auto;width:100%}#auditGraph{min-width:660px;max-height:none}.ad-graph-note{flex-direction:column;gap:4px}.ad-mgrid{min-width:340px;grid-template-columns:96px repeat(8,1fr)}.ad-act{flex-wrap:wrap}.ad-approve{width:100%}.ad-metrics span{padding:0 8px}.ad-foot .rt{text-align:left}}
+@media(max-width:980px){.auditsec{padding-left:24px;padding-right:24px}.ad-grid{grid-template-columns:1fr;gap:20px}.ad-list{max-height:390px}.ad-graph-body{overflow-x:auto}#auditGraph{min-width:700px}.ad-chain{margin-top:0}.ad-foot{align-items:flex-start;flex-direction:column}.ad-dir-lanes{grid-template-columns:1fr}.ad-dir + .ad-dir{border-left:0;border-top:1px solid rgba(255,255,255,.08)}}
+@media(max-width:640px){.auditsec{margin-top:34px;padding:18px 24px 20px}.ad-head{flex-direction:column;align-items:flex-start;gap:10px}.ad-head h2{font-size:31px}.ad-head p{font-size:11.5px}.ad-stamp{text-align:left}.ad-dir-top{flex-wrap:wrap;gap:6px;padding-left:10px}.ad-dir-top .meta{margin-left:0;flex-basis:100%;order:3;text-align:left}.ad-dir-top button{margin-left:auto}.ad-dir{padding:12px 4px 13px 10px}.ad-dir .obs{font-size:11.5px}.ad-sug{grid-template-columns:18px minmax(0,1fr)}.ad-sug .pgchip{grid-column:2;justify-self:start;margin-top:0}.ad-grid{gap:18px}.ad-graph-body{overflow-x:auto;width:100%}#auditGraph{min-width:660px;max-height:none}.ad-graph-note{flex-direction:column;gap:4px}.ad-mgrid{min-width:340px;grid-template-columns:96px repeat(8,1fr)}.ad-act{flex-wrap:wrap}.ad-approve{width:100%}.ad-metrics span{padding:0 8px}.ad-foot .rt{text-align:left}}
 </style>
 </head>
 <body class="m00-07">
@@ -442,7 +474,7 @@ html,body{background:#060b14!important}
         <span class="eng"><i></i>ART DIRECTOR</span>
         <h2>数字产品美术总监</h2>
         <p>UI · 构图 · 视觉语言 · 美术品质</p>
-        <span class="state">此刻正在看：视觉重心与构图秩序</span>
+        <span class="state">正在读取今日观察…</span>
       </span>
     </button>
     <button class="director" id="motionRole" aria-pressed="false">
@@ -452,7 +484,7 @@ html,body{background:#060b14!important}
         <span class="eng"><i></i>INTERACTION DIRECTOR</span>
         <h2>动态交互创意总监</h2>
         <p>动画 · 空间 · 互动 · 创意编程</p>
-        <span class="state">此刻正在看：运动语义与交互反馈</span>
+        <span class="state">正在读取今日观察…</span>
       </span>
     </button>
   </div>
@@ -536,6 +568,29 @@ html,body{background:#060b14!important}
       <div class="ad-stamp">
         <div class="d" id="auditDate">—</div>
         <div class="s" id="auditStampLine"><b id="auditStatus">—</b> <span id="auditGen">—</span></div>
+      </div>
+    </div>
+    <div class="ad-directors" id="directorReview" aria-live="polite">
+      <div class="ad-dir-top">
+        <span class="lbl"><i></i>两位总监 · 今日观察 / LIVE REVIEW</span>
+        <span class="meta" id="directorMeta">正在读取今日观察…</span>
+        <button type="button" id="directorRefresh">让双总监重看 ↻</button>
+      </div>
+      <div class="ad-dir-lanes">
+        <article class="ad-dir art" data-dir="art">
+          <div class="ad-dir-who">ART / 数字产品美术总监<em id="dirArtStamp">方舟视觉</em></div>
+          <h3 id="dirArtHeadline">—</h3>
+          <p class="now" id="dirArtNow">正在读取今日观察…</p>
+          <p class="obs" id="dirArtObs">等待真实页面截图与巡检数据…</p>
+          <div class="ad-sugs" id="dirArtSugs"></div>
+        </article>
+        <article class="ad-dir motion" data-dir="motion">
+          <div class="ad-dir-who">MOTION / 动态交互创意总监<em id="dirMotionStamp">方舟视觉</em></div>
+          <h3 id="dirMotionHeadline">—</h3>
+          <p class="now" id="dirMotionNow">正在读取今日观察…</p>
+          <p class="obs" id="dirMotionObs">等待真实页面截图与巡检数据…</p>
+          <div class="ad-sugs" id="dirMotionSugs"></div>
+        </article>
       </div>
     </div>
     <div class="ad-grid">

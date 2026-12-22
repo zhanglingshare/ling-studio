@@ -14,6 +14,8 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlparse
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ARK_BASE = os.environ.get("ARK_BASE", "https://ark.cn-beijing.volces.com/api/plan/v3").rstrip("/")
@@ -125,12 +127,12 @@ def _post(path, payload, timeout=120):
     return data, round(time.time() - t0, 2)
 
 
-def chat(messages, max_tokens=1400, temperature=0.55, timeout=120):
+def chat(messages, max_tokens=1400, temperature=0.55, timeout=120, model=None):
     """流式调用：Agent Plan 网关对非流式长响应约 30 秒断开，流式可稳定完成。"""
     key = _read_key()
     if not key:
         raise RuntimeError("服务端未配置 ARK_API_KEY")
-    payload = {"model": TEXT_MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": temperature, "thinking": {"type": "disabled"}, "stream": True}
+    payload = {"model": model or TEXT_MODEL, "messages": messages, "max_tokens": max_tokens, "temperature": temperature, "thinking": {"type": "disabled"}, "stream": True}
     req = urllib.request.Request(ARK_BASE + "/chat/completions", data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                                  headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "Accept": "text/event-stream"})
     t0 = time.time()
@@ -608,6 +610,425 @@ def play_health():
     }
 
 
+
+# ================= 07 每日巡检 · 双总监活观察（方舟视觉 + 文本，分两步避开网关 30s 限制） =================
+REVIEW_TTL = int(os.environ.get("DIRECTOR_REVIEW_TTL", "21600"))
+REVIEW_MAX_IMAGES = int(os.environ.get("DIRECTOR_REVIEW_MAX_IMAGES", "4"))
+REVIEW_IMAGE_MAX = int(os.environ.get("DIRECTOR_REVIEW_IMAGE_MAX", str(2 * 1024 * 1024)))
+REVIEW_CACHE = {}
+REVIEW_CACHE_LOCK = threading.Lock()
+
+
+def _review_now():
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds")
+
+
+def _review_text(v, limit=300):
+    return re.sub(r"\s+", " ", str(v or "")).strip()[:limit]
+
+
+def _compact_audit(audit):
+    if not isinstance(audit, dict):
+        raise ValueError("缺少巡检数据")
+    pages = audit.get("pages")
+    findings = audit.get("findings")
+    if not isinstance(pages, list) or not isinstance(findings, list):
+        raise ValueError("巡检数据结构不完整")
+    s = audit.get("summary") if isinstance(audit.get("summary"), dict) else audit
+    sev_order = {"P0": 0, "P1": 1, "P2": 2}
+    compact_pages = []
+    for p in pages[:14]:
+        if not isinstance(p, dict):
+            continue
+        compact_pages.append({
+            "id": _review_text(p.get("id"), 12),
+            "name": _review_text(p.get("name"), 30),
+            "route": _review_text(p.get("route"), 60),
+            "status": _review_text(p.get("status"), 10),
+            "health": p.get("health"),
+            "counts": p.get("counts") if isinstance(p.get("counts"), dict) else {},
+            "shots": p.get("shots") if isinstance(p.get("shots"), dict) else {},
+        })
+    ordered = sorted(
+        [f for f in findings if isinstance(f, dict)],
+        key=lambda f: (sev_order.get(f.get("severity"), 9), str(f.get("page_id") or ""), str(f.get("id") or "")),
+    )
+    compact_findings = []
+    for f in ordered[:12]:
+        compact_findings.append({
+            "id": _review_text(f.get("id"), 24),
+            "page_id": _review_text(f.get("page_id"), 12),
+            "page_name": _review_text(f.get("page_name"), 30),
+            "severity": _review_text(f.get("severity"), 4),
+            "dimension": _review_text(f.get("dimension"), 20),
+            "viewport": _review_text(f.get("viewport"), 24),
+            "title": _review_text(f.get("title"), 80),
+            "detail": _review_text(f.get("detail"), 140),
+            "suggestion": _review_text(f.get("suggestion"), 140),
+        })
+    ft = audit.get("findings_total")
+    if ft is None:
+        ft = s.get("findings")
+    if ft is None:
+        ft = len(findings)
+    return {
+        "date": _review_text(audit.get("date"), 16),
+        "generated_at": _review_text(audit.get("generated_at"), 24),
+        "health": audit.get("health") if audit.get("health") is not None else s.get("health"),
+        "status": _review_text(audit.get("status") or s.get("status"), 16),
+        "pages_scanned": audit.get("pages_scanned") or s.get("pages_scanned") or len(compact_pages),
+        "findings_total": ft,
+        "counts": audit.get("counts") if isinstance(audit.get("counts"), dict) else (s.get("counts") if isinstance(s.get("counts"), dict) else {}),
+        "dimensions": [str(x) for x in (audit.get("dimensions") or [])][:16],
+        "pages": compact_pages,
+        "findings": compact_findings,
+    }
+
+
+def _review_data_url(raw, content_type):
+    ctype = (content_type or "image/jpeg").split(";")[0].strip().lower()
+    if ctype == "image/jpg":
+        ctype = "image/jpeg"
+    if ctype not in ("image/jpeg", "image/png", "image/webp"):
+        raise ValueError("截图格式只支持 jpg/png/webp")
+    if not raw:
+        raise ValueError("截图为空")
+    if len(raw) > REVIEW_IMAGE_MAX:
+        raise ValueError("单张截图过大（上限 2MB）")
+    return "data:%s;base64,%s" % (ctype, base64.b64encode(raw).decode("ascii"))
+
+
+def _review_images(body):
+    out = []
+    images = body.get("images")
+    if isinstance(images, list):
+        for item in images[:REVIEW_MAX_IMAGES]:
+            if not isinstance(item, dict):
+                continue
+            data = item.get("data_url") or item.get("data") or ""
+            if not isinstance(data, str) or not re.match(r"^data:image/(jpeg|jpg|png|webp);base64,", data, re.I):
+                raise ValueError("截图 data_url 格式不支持")
+            if len(data) * 3 // 4 > REVIEW_IMAGE_MAX:
+                raise ValueError("单张截图过大（上限 2MB）")
+            out.append({
+                "label": _review_text(item.get("label") or chr(65 + len(out)), 4),
+                "page": _review_text(item.get("page"), 12),
+                "viewport": _review_text(item.get("viewport"), 16),
+                "desc": _review_text(item.get("desc"), 120),
+                "data_url": data,
+            })
+    if not out:
+        urls = body.get("image_urls")
+        if isinstance(urls, list):
+            for item in urls[:REVIEW_MAX_IMAGES]:
+                if not isinstance(item, dict):
+                    continue
+                url = str(item.get("url") or "").strip()
+                u = urlparse(url)
+                if u.scheme not in ("http", "https") or u.hostname not in ("zhanglingshare.github.io", "127.0.0.1", "localhost"):
+                    raise ValueError("截图地址不在允许范围")
+                req = urllib.request.Request(url, headers={"User-Agent": "LingStudioDesign07/1.0"})
+                try:
+                    with urllib.request.urlopen(req, timeout=20) as r:
+                        raw = r.read(REVIEW_IMAGE_MAX + 1)
+                        ctype = r.headers.get("Content-Type") or "image/jpeg"
+                except Exception as e:
+                    raise RuntimeError("读取巡检截图失败（%s）：%s" % (u.path[-40:], e))
+                if len(raw) > REVIEW_IMAGE_MAX:
+                    raise ValueError("单张截图过大（上限 2MB）")
+                out.append({
+                    "label": _review_text(item.get("label") or chr(65 + len(out)), 4),
+                    "page": _review_text(item.get("page"), 12),
+                    "viewport": _review_text(item.get("viewport"), 16),
+                    "desc": _review_text(item.get("desc"), 120),
+                    "data_url": _review_data_url(raw, ctype),
+                })
+    if not out:
+        raise ValueError("缺少真实巡检截图，双总监需要看图后才能给观察")
+    labels = "ABCDEFGH"
+    for i, im in enumerate(out):
+        im["label"] = labels[i] if len(im["label"]) != 1 or im["label"] not in labels else im["label"]
+        if not im["desc"]:
+            vp = {"desktop": "桌面 1440×900", "mobile": "手机 390×844"}.get(im["viewport"], im["viewport"])
+            im["desc"] = "%s 页面 · %s" % (im["page"] or "未标页面", vp or "未标视口")
+        elif im["viewport"] and "桌面" not in im["desc"] and "手机" not in im["desc"]:
+            vp = {"desktop": "桌面 1440×900", "mobile": "手机 390×844"}.get(im["viewport"], im["viewport"])
+            im["desc"] = im["desc"] + " · " + vp
+    return out
+
+
+REVIEW_VISION_SYS = """你是凌哥工作台 07「创意设计局」的视觉前哨，服务数字产品美术总监与动态交互创意总监。
+你会看到同一批真实页面的首屏截图（标 A/B/C…）和同一天的确定性巡检摘要。只描述截图和摘要里真实存在的证据：
+- 先看第一眼落在哪，是否合理；再看构图、层级、密度、字体、色彩材质、组件语言、移动端拥挤；
+- 明确指出截图中的具体页面/区域/元素；看不到的交互、动画、性能不要编造；
+- AI 廉价感只评 0–2 分：0=没有明显模板感，1=局部模板化/装饰过度，2=大面积模板卡片/无意义发光/空洞层级；必须给出对应截图与区域。
+只输出一个合法 JSON 对象（不要 Markdown 代码块、不要额外解释）：
+{
+  "ai_flavor_score": 0,
+  "ai_flavor_reason": "评分依据，30–60字，必须写清是哪张图的哪个区域",
+  "frames": [
+    {"label": "A", "page": "07 创意设计局", "viewport": "桌面 1440×900", "first_eye": "第一眼落点，20字内", "issues": ["具体问题1（含区域）", "具体问题2（含区域）"], "strength": "最大优点，20字内"}
+  ],
+  "cross_site": "跨页面总判断，2–3句，70–130字；点出共性问题与一个可保留的优点。"
+}"""
+
+
+REVIEW_ROLE = {
+    "art": {
+        "name": "数字产品美术总监",
+        "lens": "视觉重心、构图、字体层级、信息密度、色彩与材质、品牌一致性、AI 廉价感",
+        "rules": "你负责审美与层级，观察重点是视觉重心、构图、字号层级、留白密度、色彩材质与 AI 廉价感；不要写需要运行验证的动效方案，那是交互总监的活。必须把观察落到图A–D中的具体画面（标题、主体、留白、数据区、按钮、列表等）和具体页面；不要用“高级”“精致”这类空词。建议只做最小修改，不要求整站重做；保留 00 母版已成立的深色数据语言，不把三维、科学图形、编辑排版统一成卡片。",
+    },
+    "motion": {
+        "name": "动态交互创意总监",
+        "lens": "首屏叙事节奏、交互可发现性、状态反馈、操作路径、动效语义与待实测假设",
+        "rules": "你拿到的是静态首屏截图 + 确定性巡检摘要，不能假装看到了动画。不要复述美术总监的构图、字号、人物美丑评价；你的独立价值是交互入口是否可发现、操作路径是否顺畅、状态反馈是否有线索、首屏叙事节奏是否服务下一步行动。只从静态画面判断这些线索，涉及缓动/时长/触发方式时必须写“待实测”，不得断言动画有缺陷。至少 1 条建议是可在 07 演示先看效果、或上页面做 A/B 对照验证的交互/动效小实验，并写清观察指标；不增加无意义漂浮、匀速线性或每次交互都重播。",
+    },
+}
+
+REVIEW_DIRECTOR_SYS = """你是凌哥工作台 07「创意设计局」的{name}。
+服务张凌博士（数学与量化背景，做政务决策风洞、工业互联网可视化、数学游戏与自媒体；偏好深色现代无衬线、电影感、克制高级的视觉；厌恶廉价 AI 感卡片堆叠、无意义发光、过度渐变、图标滥用、大段解释文字）。
+
+你的职责：{lens}。
+你的观察规则：{rules}
+
+今天不是写泛泛建议，而是从“真实巡检截图 + 确定性巡检结果”里给出可复核的观察：
+1) observation 必须引用至少一张截图的字母编号或具体页面，并引用至少一个巡检数字/组件名称；不要把文字需求当成已看到的事实。
+2) suggestions 给 2–3 条，每条含 page（只填巡检摘要中出现的页面 id，如 00/01/06/07/总）、action（最小修改动作，不超过 46 字）、why（为什么影响阅读/操作/理解，不超过 36 字）。美术总监与交互总监必须是两套不同视角：美术总监说构图/字号/材质/视觉层级；交互总监说操作入口/状态线索/交互实验，不要互相复读。
+3) now 是总监卡片此刻的一句话状态，不超过 28 个汉字；必须出现至少一个页面编号/页面名或明确模块名（例如“07 首屏人物与标题”），严禁只写“图A/图B/两页”；headline 是今天最想说的一句话，20–34 字。
+4) focus_pages 填 1–3 个最相关的页面 id。
+5) 禁止编造未看到的细节；若证据不足，明确写“需截图/需实测核验”。
+
+只输出一个合法 JSON 对象（不要 Markdown 代码块，不要额外解释）：
+{{
+  "now": "此刻正在看：08字内具体对象",
+  "headline": "今日一句判断，20–34字",
+  "observation": "2–3句观察，80–150字，必须带截图字母或页面证据",
+  "suggestions": [
+    {{"page": "06", "action": "最小修改动作", "why": "影响阅读/操作/理解的证据"}}
+  ],
+  "focus_pages": ["06"]
+}}"""
+
+
+def _review_validate_director(obj, role, valid_pages):
+    if not isinstance(obj, dict):
+        raise RuntimeError("总监返回格式不是 JSON 对象")
+    def clean(v, limit):
+        return _review_text(v, limit)
+    now = clean(obj.get("now"), 40)
+    headline = clean(obj.get("headline"), 70)
+    observation = clean(obj.get("observation"), 280)
+    if len(headline) < 6 or len(observation) < 18:
+        raise RuntimeError("%s 观察内容不完整" % REVIEW_ROLE[role]["name"])
+    sugs = []
+    raw = obj.get("suggestions")
+    if isinstance(raw, list):
+        for x in raw:
+            if isinstance(x, dict):
+                page = clean(x.get("page"), 12)
+                action = clean(x.get("action") or x.get("suggestion"), 90)
+                why = clean(x.get("why") or x.get("reason") or x.get("evidence"), 80)
+            else:
+                page, action, why = "", clean(x, 90), ""
+            if not action:
+                continue
+            if page and page not in valid_pages:
+                page = ""
+            sugs.append({"page": page, "action": action, "why": why})
+    if not sugs:
+        raise RuntimeError("%s 没有返回可执行建议" % REVIEW_ROLE[role]["name"])
+    sugs = sugs[:3]
+    focus = []
+    for p in obj.get("focus_pages") or []:
+        pid = str(p).strip()
+        if pid in valid_pages and pid not in focus:
+            focus.append(pid)
+    for s in sugs:
+        if s["page"] and s["page"] not in focus:
+            focus.append(s["page"])
+    focus = focus[:4]
+    if not now:
+        now = "正在看今天的页面证据"
+    if not now.startswith("此刻"):
+        now = "此刻正在看：" + now.replace("正在看：", "").replace("此刻看：", "")
+    return {
+        "role": role,
+        "name": REVIEW_ROLE[role]["name"],
+        "now": now,
+        "headline": headline,
+        "observation": observation,
+        "suggestions": sugs,
+        "focus_pages": focus,
+    }
+
+
+def _run_review_vision(compact, images):
+    shot_list = "\n".join("图%s：%s" % (im["label"], im["desc"]) for im in images)
+    vision_content = [{
+        "type": "text",
+        "text": "今日巡检摘要（确定性实测，仅供对照）：\n" + json.dumps(compact, ensure_ascii=False) + "\n\n截图顺序：\n" + shot_list + "\n\n请先读图，再按系统要求输出 JSON。",
+    }]
+    for im in images:
+        vision_content.append({"type": "text", "text": "图%s：%s" % (im["label"], im["desc"])})
+        vision_content.append({"type": "image_url", "image_url": {"url": im["data_url"]}})
+    vt, vsecs, vusage = chat(
+        [{"role": "system", "content": REVIEW_VISION_SYS}, {"role": "user", "content": vision_content}],
+        max_tokens=1200, temperature=0.3, timeout=40, model=VISION_MODEL,
+    )
+    try:
+        vobj = parse_json(vt)
+    except Exception:
+        raise RuntimeError("视觉前哨已返回内容，但未能解析为结构化读图记录：" + vt[:180])
+    if not isinstance(vobj, dict) or not isinstance(vobj.get("frames"), list) or not vobj.get("frames"):
+        raise RuntimeError("视觉前哨返回缺少读图记录")
+    try:
+        ai_score = int(vobj.get("ai_flavor_score"))
+    except Exception:
+        ai_score = 1
+    ai_score = max(0, min(2, ai_score))
+    return {
+        "ai_flavor_score": ai_score,
+        "ai_flavor_reason": _review_text(vobj.get("ai_flavor_reason"), 160),
+        "frames": vobj.get("frames")[:len(images)],
+        "cross_site": _review_text(vobj.get("cross_site"), 240),
+        "model": VISION_MODEL,
+        "secs": vsecs,
+        "usage": vusage,
+    }
+
+
+def director_review_vision(body):
+    audit = body.get("audit")
+    compact = _compact_audit(audit)
+    images = _review_images(body)
+    shots_sig = [(im["label"], im["page"], im["viewport"], hashlib.sha256(im["data_url"].encode("utf-8")).hexdigest()[:16]) for im in images]
+    cache_key = hashlib.sha256(json.dumps([compact.get("date"), compact.get("generated_at"), compact.get("findings_total"), shots_sig], ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+    force = bool(body.get("force"))
+    if not force:
+        with REVIEW_CACHE_LOCK:
+            hit = REVIEW_CACHE.get(cache_key)
+            if hit and time.time() - hit[0] < REVIEW_TTL:
+                res = json.loads(json.dumps(hit[1], ensure_ascii=False))
+                res.setdefault("meta", {})["cached"] = True
+                return res
+    vision = _run_review_vision(compact, images)
+    images_meta = [{"label": im["label"], "page": im["page"], "viewport": im["viewport"], "desc": im["desc"]} for im in images]
+    res = {
+        "date": compact.get("date"),
+        "generated_at": _review_now(),
+        "audit": compact,
+        "vision": vision,
+        "images": images_meta,
+        "meta": {"cached": False},
+    }
+    with REVIEW_CACHE_LOCK:
+        if len(REVIEW_CACHE) > 20:
+            for k in list(REVIEW_CACHE)[:6]:
+                REVIEW_CACHE.pop(k, None)
+        REVIEW_CACHE[cache_key] = (time.time(), res)
+    return res
+
+
+def director_review_roles(body):
+    audit = body.get("audit")
+    compact = _compact_audit(audit)
+    vision = body.get("vision")
+    if not isinstance(vision, dict) or not isinstance(vision.get("frames"), list) or not vision.get("frames"):
+        raise ValueError("缺少视觉前哨读图记录，请先调用 /api/director-review/vision")
+    images_meta = body.get("images") if isinstance(body.get("images"), list) else []
+    images_meta = [{
+        "label": _review_text(x.get("label"), 4),
+        "page": _review_text(x.get("page"), 12),
+        "viewport": _review_text(x.get("viewport"), 16),
+        "desc": _review_text(x.get("desc"), 120),
+    } for x in images_meta[:REVIEW_MAX_IMAGES] if isinstance(x, dict)]
+    valid_pages = set(str(p.get("id")) for p in compact["pages"] if p.get("id"))
+    try:
+        ai_score = max(0, min(2, int(vision.get("ai_flavor_score"))))
+    except Exception:
+        ai_score = 1
+    vision_for_prompt = {
+        "ai_flavor_score": ai_score,
+        "ai_flavor_reason": _review_text(vision.get("ai_flavor_reason"), 160),
+        "frames": vision.get("frames")[:REVIEW_MAX_IMAGES],
+        "cross_site": _review_text(vision.get("cross_site"), 240),
+    }
+    roles_key = "roles:" + hashlib.sha256(json.dumps([compact.get("date"), compact.get("generated_at"), compact.get("findings_total"), vision_for_prompt, images_meta], ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+    force = bool(body.get("force"))
+    if not force:
+        with REVIEW_CACHE_LOCK:
+            hit = REVIEW_CACHE.get(roles_key)
+            if hit and time.time() - hit[0] < REVIEW_TTL:
+                res = json.loads(json.dumps(hit[1], ensure_ascii=False))
+                res.setdefault("meta", {})["cached"] = True
+                return res
+    base_user = (
+        "今日巡检摘要（确定性实测）：\n" + json.dumps(compact, ensure_ascii=False) +
+        "\n\n视觉前哨读图记录（图A–D）：\n" + json.dumps(vision_for_prompt, ensure_ascii=False) +
+        "\n\n截图顺序：" + "；".join("图%s：%s" % (x["label"], x["desc"]) for x in images_meta) +
+        "\n\n只按你的总监角色输出规定 JSON；必须引用截图字母或页面，以及至少一个巡检数字。"
+    )
+
+    def run_director(role):
+        sys_prompt = REVIEW_DIRECTOR_SYS.format(name=REVIEW_ROLE[role]["name"], lens=REVIEW_ROLE[role]["lens"], rules=REVIEW_ROLE[role]["rules"])
+        text, secs, usage = chat(
+            [{"role": "system", "content": sys_prompt}, {"role": "user", "content": base_user}],
+            max_tokens=680, temperature=0.46, timeout=24,
+        )
+        try:
+            obj = parse_json(text)
+        except Exception:
+            raise RuntimeError("%s 已返回内容，但未能解析为 JSON：%s" % (REVIEW_ROLE[role]["name"], text[:160]))
+        return _review_validate_director(obj, role, valid_pages), {"secs": secs, "usage": usage}
+
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        fa = pool.submit(run_director, "art")
+        fm = pool.submit(run_director, "motion")
+        art, art_meta = fa.result()
+        motion, motion_meta = fm.result()
+    res = {
+        "schema_version": 1,
+        "date": compact.get("date"),
+        "generated_at": _review_now(),
+        "source": "ark-vision",
+        "inputs": {
+            "audit_date": compact.get("date"),
+            "audit_generated_at": compact.get("generated_at"),
+            "pages": compact.get("pages_scanned"),
+            "findings": compact.get("findings_total"),
+            "counts": compact.get("counts"),
+            "images": images_meta,
+        },
+        "ai_flavor_score": ai_score,
+        "ai_flavor_reason": vision_for_prompt["ai_flavor_reason"],
+        "site_read": vision_for_prompt["cross_site"],
+        "frames": vision_for_prompt["frames"],
+        "directors": {"art": art, "motion": motion},
+        "meta": {
+            "vision_model": vision.get("model") or VISION_MODEL,
+            "text_model": TEXT_MODEL,
+            "vision_secs": vision.get("secs"),
+            "text_secs": {"art": art_meta["secs"], "motion": motion_meta["secs"]},
+            "usage": {"vision": vision.get("usage"), "art": art_meta["usage"], "motion": motion_meta["usage"]},
+            "total_secs": round(time.time() - t0, 1),
+            "cached": False,
+        },
+    }
+    with REVIEW_CACHE_LOCK:
+        REVIEW_CACHE[roles_key] = (time.time(), res)
+    return res
+
+
+def director_review(body):
+    t0 = time.time()
+    v = director_review_vision(body)
+    res = director_review_roles({"audit": v["audit"], "vision": v["vision"], "images": v["images"], "force": body.get("force")})
+    res["meta"]["total_secs"] = round(time.time() - t0, 1)
+    return res
+
+
 CACHE = {}
 CACHE_LOCK = threading.Lock()
 RATE = {}
@@ -678,7 +1099,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?")[0]
-        if path not in ("/api/consult", "/api/reference-image", "/api/play/brief", "/api/play/script", "/api/play/cover"):
+        if path not in ("/api/consult", "/api/reference-image", "/api/play/brief", "/api/play/script", "/api/play/cover", "/api/director-review", "/api/director-review/vision", "/api/director-review/roles"):
             self._json(404, {"ok": False, "error": "not found"})
             return
         ip = self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
@@ -699,7 +1120,19 @@ class Handler(BaseHTTPRequestHandler):
             self._json(400, {"ok": False, "error": "请求格式错误：%s" % e})
             return
         try:
-            if path == "/api/play/brief":
+            if path == "/api/director-review/vision":
+                res = director_review_vision(body)
+                sys.stderr.write("[design07] director-review vision images=%d secs=%.1f cached=%s\n" % (len(res.get("images") or []), res.get("vision", {}).get("secs") or 0, res.get("meta", {}).get("cached")))
+                self._json(200, {"ok": True, "data": res})
+            elif path == "/api/director-review/roles":
+                res = director_review_roles(body)
+                sys.stderr.write("[design07] director-review roles secs=%.1f\n" % (res.get("meta", {}).get("total_secs") or 0))
+                self._json(200, {"ok": True, "data": res})
+            elif path == "/api/director-review":
+                res = director_review(body)
+                sys.stderr.write("[design07] director-review images=%d secs=%.1f cached=%s\n" % (len(res.get("inputs", {}).get("images") or []), res.get("meta", {}).get("total_secs") or 0, res.get("meta", {}).get("cached")))
+                self._json(200, {"ok": True, "data": res})
+            elif path == "/api/play/brief":
                 self._json(200, play_brief(body))
             elif path == "/api/play/script":
                 self._json(200, play_script(body))

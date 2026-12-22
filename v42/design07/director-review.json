@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T22:17:32+08:00",
+  "source": "ark-vision",
+  "inputs": {
+    "audit_date": "2026-12-22",
+    "audit_generated_at": "2026-12-22 22:16:20",
+    "pages": 9,
+    "findings": 17,
+    "counts": {
+      "P0": 0,
+      "P1": 6,
+      "P2": 11
+    },
+    "images": [
+      {
+        "label": "A",
+        "page": "07",
+        "viewport": "desktop",
+        "desc": "07 创意设计局 · 桌面 1440×900"
+      },
+      {
+        "label": "B",
+        "page": "00",
+        "viewport": "mobile",
+        "desc": "00 门户首页 · 手机 390×844"
+      },
+      {
+        "label": "C",
+        "page": "04",
+        "viewport": "desktop",
+        "desc": "04 精准表达 · 桌面 1440×900"
+      },
+      {
+        "label": "D",
+        "page": "06",
+        "viewport": "desktop",
+        "desc": "06 数学馆 · 桌面 1440×900"
+      }
+    ]
+  },
+  "ai_flavor_score": 1,
+  "ai_flavor_reason": "图A右侧双AI人物海报与光轨、图D科幻战甲人物较模板化，但主体信息区仍克制。",
+  "site_read": "四屏统一采用深色底、橙色主行动、超大标题和人物/场景海报，品牌识别稳定，但普遍依赖暗色科幻视觉与小字元数据，容易压低可读性。图B还存在明确的手机触控热区不足；可保留强标题与橙色按钮体系，减少重复人物海报和过细标签。",
+  "frames": [
+    {
+      "label": "A",
+      "page": "07 创意设计局",
+      "viewport": "桌面 1440×900",
+      "first_eye": "左侧大标题“创意设计局”",
+      "issues": [
+        "右侧双人物海报占比过大，左侧文案与按钮被压在较暗区域",
+        "顶部导航项较多，当前“设计局”橙色下划线较短，识别依赖位置",
+        "底部两张总监卡片缩略图重复使用首屏人物，信息增量偏弱"
+      ],
+      "strength": "标题撞色强，行动按钮明确"
+    },
+    {
+      "label": "B",
+      "page": "00 门户首页",
+      "viewport": "手机 390×844",
+      "first_eye": "人物脸部与“你好，我是凌哥”",
+      "issues": [
+        "顶部“听我介绍”和九宫格按钮高度约36–37px，低于摘要记录的44px热区",
+        "人物背景与标题区域重叠，橙色“凌哥”贴近人物身体，局部可读性受干扰",
+        "邮箱条与复制图标横向拥挤，长邮箱压缩文字空间",
+        "首屏下方作品卡刚露出，页面信息密度偏高"
+      ],
+      "strength": "移动端主标题和主按钮醒目"
+    },
+    {
+      "label": "C",
+      "page": "04 精准表达",
+      "viewport": "桌面 1440×900",
+      "first_eye": "“今天，值得拍的9个想法”",
+      "issues": [
+        "右侧封面堆叠区暗部细节多，后方封面文字辨识度低",
+        "三个操作按钮样式和权重接近，“+新玩法”橙色主按钮仍不够突出",
+        "封面播放圆钮压在右下角标签附近，视觉关系略显拥挤",
+        "摘要显示该页存在小于10px辅助文字和部分数字对比度不足"
+      ],
+      "strength": "选题封面形成内容焦点"
+    },
+    {
+      "label": "D",
+      "page": "06 数学馆",
+      "viewport": "桌面 1440×900",
+      "first_eye": "“让儿子爱上数学”标题",
+      "issues": [
+        "右侧科幻人物和舱内场景占比大，风格与教育项目真实感略有割裂",
+        "底部LIVE FEED提交记录字号很小，长串哈希与说明横向拥挤",
+        "摘要记录手机端“06”和“查看最新实拍”热区不足44px",
+        "右上状态胶囊、播放钮和静态快照标签集中在人物周边，层级略碎"
+      ],
+      "strength": "标题情绪强，项目数据清楚"
+    }
+  ],
+  "directors": {
+    "art": {
+      "role": "art",
+      "name": "数字产品美术总监",
+      "now": "此刻正在看：06数学馆人物与LIVE FEED",
+      "headline": "深色语言成立，但人物海报和碎标签正在吞掉正文层级",
+      "observation": "图D的06数学馆右侧科幻人物与舱内场景占比偏大，右上状态胶囊、播放钮、静态快照标签挤在人物周边，底部LIVE FEED长哈希与小字横向拥挤；巡检还记录06手机端“06”34×34、“查看最新实拍”42×42。图C的04页有26处桌面文字小于10px，且3个数字对比度仅3.42:1，后方封面文字在暗部中偏弱。",
+      "suggestions": [
+        {
+          "page": "06",
+          "action": "收窄右侧人物海报，合并右上状态标签为一组",
+          "why": "减少视觉碎片，让标题和实拍入口更明确"
+        },
+        {
+          "page": "06",
+          "action": "LIVE FEED哈希截断，辅助文字统一提到10px以上",
+          "why": "避免长串字符挤压说明，恢复记录区可读性"
+        },
+        {
+          "page": "04",
+          "action": "压低后方封面暗纹，三个“1”提亮至4.5:1",
+          "why": "修正3处低对比数字，减少封面堆叠干扰"
+        }
+      ],
+      "focus_pages": [
+        "06",
+        "04"
+      ]
+    },
+    "motion": {
+      "role": "motion",
+      "name": "动态交互创意总监",
+      "now": "此刻正在看：07首屏行动入口",
+      "headline": "强视觉已建立识别，下一步要让入口、状态与触控都更确定",
+      "observation": "图A的07首屏标题醒目，行动按钮明确，但顶部“设计局”橙色下划线较短，当前位置主要依赖导航位置判断；底部两张总监卡片缩略图重复首屏人物，下一步信息增量不足。巡检显示全站17项问题中P1有6项，图B对应00手机端5个核心控件低于44px，图D对应06手机端2个核心控件低于44px。动效触发与反馈强度需实测核验。",
+      "suggestions": [
+        {
+          "page": "07",
+          "action": "A/B：当前导航下划线加长并加轻量底色，总监卡首帧显示职能",
+          "why": "提升当前位置识别与下一步点击预期"
+        },
+        {
+          "page": "00",
+          "action": "仅扩大点击热区到44px，视觉按钮尺寸保持36–37px",
+          "why": "5个核心控件低于44px，手机首屏易误触"
+        },
+        {
+          "page": "06",
+          "action": "将“查看最新实拍”热区补至44px，并加已查看状态",
+          "why": "2个控件热区不足，实拍入口状态需可追踪"
+        }
+      ],
+      "focus_pages": [
+        "07",
+        "00",
+        "06"
+      ]
+    }
+  },
+  "meta": {
+    "vision_model": "doubao-seed-2-1-pro-260628",
+    "text_model": "doubao-seed-2-1-pro-260628",
+    "vision_secs": 19.85,
+    "text_secs": {
+      "art": 9.3,
+      "motion": 8.42
+    },
+    "usage": {
+      "vision": {
+        "completion_tokens": 602,
+        "prompt_tokens": 9002,
+        "total_tokens": 9604,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "art": {
+        "completion_tokens": 353,
+        "prompt_tokens": 4862,
+        "total_tokens": 5215,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "motion": {
+        "completion_tokens": 287,
+        "prompt_tokens": 4885,
+        "total_tokens": 5172,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "total_secs": 9.3,
+    "cached": false
+  },
+  "generator": "scripts/design_director_review.py",
+  "images_used": [
+    {
+      "label": "A",
+      "page": "07",
+      "viewport": "desktop",
+      "desc": "07 创意设计局",
+      "file": "audit-evidence/2026-12-22/07-desktop.jpg"
+    },
+    {
+      "label": "B",
+      "page": "00",
+      "viewport": "mobile",
+      "desc": "00 门户首页",
+      "file": "audit-evidence/2026-12-22/00-mobile.jpg"
+    },
+    {
+      "label": "C",
+      "page": "04",
+      "viewport": "desktop",
+      "desc": "04 精准表达",
+      "file": "audit-evidence/2026-12-22/04-desktop.jpg"
+    },
+    {
+      "label": "D",
+      "page": "06",
+      "viewport": "desktop",
+      "desc": "06 数学馆",
+      "file": "audit-evidence/2026-12-22/06-desktop.jpg"
+    }
+  ]
+}

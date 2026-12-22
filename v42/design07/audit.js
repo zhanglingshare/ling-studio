@@ -9,7 +9,7 @@
   const HANDOFF_KEY = 'ling_audit_handoff_v1';
   const DIM_SHORT = { '稳定性': '稳定', '布局': '布局', '排版': '排版', '对比度': '对比', '移动触控': '触控', '可达性': '可达', '动效': '动效', '内容': '内容' };
   const SEV_COLOR = { P0: '#ff6e5a', P1: '#ff8575', P2: '#ffc46b' };
-  const state = { data: null, filter: 'all', picked: new Set(), openId: null, focusPage: null, approved: loadApprovals(), tasks: loadHandoffs() };
+  const state = { data: null, filter: 'all', picked: new Set(), openId: null, focusPage: null, approved: loadApprovals(), tasks: loadHandoffs(), directorReview: null, directorBusy: false, reviewTried: false };
 
   function safeParse(raw, fallback) { try { const v = JSON.parse(raw || ''); return v == null ? fallback : v; } catch (e) { return fallback; } }
   function loadApprovals() { try { return safeParse(localStorage.getItem(APPROVAL_KEY), {}); } catch (e) { return {}; } }
@@ -45,6 +45,7 @@
       $('auditGraph').innerHTML = '';
       $('auditApprove').disabled = true;
     }
+    await loadDirectorReview();
   }
 
   function initFromData() {
@@ -56,7 +57,6 @@
     const st = $('auditStatus');
     st.textContent = (s.status || '待修');
     st.className = (s.status === '通过' ? '' : 'warn');
-    $('auditGen').textContent = '· 健康分 ' + (s.health == null ? '—' : s.health) + ' · 视觉复核 ' + (s.vision_review && s.vision_review.enabled ? '已启用' : '待接入');
     $('auditSub').innerHTML = '<b>' + (s.pages_scanned || pages.length) + '</b> 个页面 <i>/</i> <b>' + ((s.views || 2) * (s.pages_scanned || pages.length)) + '</b> 张双端截图 <i>/</i> <b>' + (s.findings || findings.length) + '</b> 项偏差 <i>/</i> 勾选后由凌哥说<b>「同意」</b>，才沿传导链进调度中心派活。';
     $('auditGraphTag').textContent = 'RELATION MAP / ' + pages.length + ' PAGES × ' + (d.dimensions || []).length + ' DIMS';
     // keep only approvals for this audit date
@@ -70,6 +70,8 @@
     renderHealth();
     renderFooter();
     updateGate();
+    renderDirectors();
+    updateReviewMarkers();
   }
 
   function filteredFindings() {
@@ -312,15 +314,213 @@
   function renderFooter() {
     const d = state.data, s = d.summary || {}, c = s.counts || {};
     const shots = (s.pages_scanned || d.pages.length) * (s.views || 2);
+    const hasRev = hasCurrentReview();
     $('auditMetrics').innerHTML =
       '<span><b>' + shots + '</b> 截图 / 双端</span>' +
       '<span><b class="cy">' + d.pages.length + '</b> 页面</span>' +
       '<span><b class="or">' + (s.findings != null ? s.findings : d.findings.length) + '</b> 项偏差</span>' +
       '<span><b class="or">P1 ' + (c.P1 || 0) + '</b> / <b>P2 ' + (c.P2 || 0) + '</b></span>' +
-      '<span><b class="mt">0</b> 模型调用</span>' +
+      '<span><b class="mt">0</b> 巡检模型 · <b class="cy">' + (hasRev ? '3' : '0') + '</b> 总监调用</span>' +
       '<span><b>¥0</b> 按量付费</span>' +
       '<span><b>' + (s.health != null ? s.health : '—') + '</b> 平均健康分</span>';
-    $('auditFootnote').innerHTML = '真实巡检 · <b>' + esc((s.vision_review && s.vision_review.note) || '确定性检查') + '</b>';
+    if (hasRev) {
+      const t = String(state.directorReview.generated_at || '').slice(11, 16);
+      $('auditFootnote').innerHTML = '真实巡检 · <b>双总监方舟视觉复核 ' + esc(t) + ' · 随每日巡检重生成</b>';
+    } else {
+      $('auditFootnote').innerHTML = '真实巡检 · <b>' + esc((s.vision_review && s.vision_review.note) || '确定性检查') + '</b>';
+    }
+  }
+
+  /* ---------- live dual-director review ---------- */
+  function hasCurrentReview() {
+    const rev = state.directorReview, d = state.data;
+    return !!(rev && rev.directors && d && rev.date === d.date);
+  }
+
+  function updateReviewMarkers() {
+    const d = state.data; if (!d) return;
+    const s = d.summary || {};
+    const has = hasCurrentReview();
+    const gen = $('auditGen');
+    if (gen) gen.textContent = '· 健康分 ' + (s.health == null ? '—' : s.health) + ' · 双总监 ' + (has ? '已重看' : '待重看');
+  }
+
+  function pageName(pid) {
+    const p = state.data && (state.data.pages || []).find(x => String(x.id) === String(pid));
+    return p ? p.name : '';
+  }
+
+  function setDirectorCardState(rev) {
+    const els = { art: document.querySelector('#artRole .state'), motion: document.querySelector('#motionRole .state') };
+    if (!rev || !rev.directors) {
+      const txt = state.directorBusy ? '方舟正在读图…' : (state.reviewTried ? '今日观察待生成' : '正在读取今日观察…');
+      Object.keys(els).forEach(k => { if (els[k]) els[k].textContent = txt; });
+      return;
+    }
+    if (els.art && rev.directors.art) els.art.textContent = rev.directors.art.now || '此刻正在看今日巡检';
+    if (els.motion && rev.directors.motion) els.motion.textContent = rev.directors.motion.now || '此刻正在看今日巡检';
+  }
+
+  function renderDirectors() {
+    const rev = state.directorReview, meta = $('directorMeta');
+    if (!rev || !rev.directors) {
+      if (meta) meta.textContent = state.reviewTried ? '今日双总监观察尚未生成 · 可点右侧重看' : '正在读取今日观察…';
+      ['art', 'motion'].forEach(role => {
+        const cap = role === 'art' ? 'Art' : 'Motion';
+        $('dir' + cap + 'Headline').textContent = role === 'art' ? '美术总监尚未看今日页面' : '交互总监尚未看今日页面';
+        $('dir' + cap + 'Now').textContent = '此刻正在看：等待今日巡检';
+        $('dir' + cap + 'Obs').textContent = '点「让双总监重看」，方舟视觉会先读今日真实巡检截图，再由两位总监各自给观察与建议；不会用固定文案冒充。';
+        $('dir' + cap + 'Sugs').innerHTML = '';
+        $('dir' + cap + 'Stamp').textContent = '待生成';
+      });
+      setDirectorCardState(null);
+      return;
+    }
+    const d = rev.directors || {};
+    const imgN = (rev.inputs && rev.inputs.images && rev.inputs.images.length) || ((rev.images_used || []).length) || '—';
+    const stale = state.data && rev.date !== state.data.date;
+    const time = String(rev.generated_at || '').slice(11, 16);
+    if (meta) meta.textContent = (stale ? '上一轮 ' : '') + (rev.date || '') + ' ' + time + ' · 方舟视觉 ' + imgN + ' 图 / ' + ((rev.inputs && rev.inputs.findings) != null ? rev.inputs.findings : '—') + ' 偏差 · AI 廉价感 ' + (rev.ai_flavor_score != null ? rev.ai_flavor_score : '—') + '/2';
+    ['art', 'motion'].forEach(role => {
+      const cap = role === 'art' ? 'Art' : 'Motion';
+      const x = d[role] || {};
+      $('dir' + cap + 'Stamp').textContent = '方舟视觉';
+      $('dir' + cap + 'Headline').textContent = x.headline || '—';
+      $('dir' + cap + 'Now').textContent = x.now || '';
+      $('dir' + cap + 'Obs').textContent = x.observation || '—';
+      const sugs = Array.isArray(x.suggestions) ? x.suggestions : [];
+      $('dir' + cap + 'Sugs').innerHTML = sugs.map((sg, i) => {
+        const pg = sg.page ? '<button type="button" class="pgchip" data-page="' + esc(sg.page) + '">' + esc(sg.page) + ' ' + esc(pageName(sg.page)) + ' ↗</button>' : '';
+        return '<div class="ad-sug"><span class="no">' + String(i + 1).padStart(2, '0') + '</span><div><b>' + esc(sg.action || '') + '</b>' + (sg.why ? '<em>' + esc(sg.why) + '</em>' : '') + '</div>' + pg + '</div>';
+      }).join('');
+    });
+    setDirectorCardState(rev);
+  }
+
+  function chooseReviewShots(d) {
+    const byId = {}; (d.pages || []).forEach(p => { byId[String(p.id)] = p; });
+    const out = [], seen = {};
+    function add(pid, vp) {
+      const p = byId[String(pid)]; if (!p) return;
+      const rel = p.shots && p.shots[vp]; if (!rel || seen[rel]) return;
+      out.push({ rel: rel, page: String(pid), viewport: vp, desc: String(pid) + ' ' + (p.name || '') });
+      seen[rel] = true;
+    }
+    [['07', 'desktop'], ['00', 'mobile'], ['04', 'desktop'], ['06', 'desktop']].forEach(pair => { if (out.length < 4) add(pair[0], pair[1]); });
+    if (out.length < 3) {
+      const sev = { P0: 0, P1: 1, P2: 2 };
+      (d.findings || []).slice().sort((a, b) => ((sev[a.severity] || 9) - (sev[b.severity] || 9)) || String(a.id).localeCompare(String(b.id))).forEach(f => {
+        if (out.length >= 4 || !f.screenshot || seen[f.screenshot]) return;
+        out.push({ rel: f.screenshot, page: String(f.page_id || ''), viewport: /mobile/i.test(String(f.viewport || '')) ? 'mobile' : 'desktop', desc: String(f.page_id || '') + ' ' + String(f.page_name || '') });
+        seen[f.screenshot] = true;
+      });
+    }
+    return out.slice(0, 4).map((x, i) => Object.assign(x, { label: String.fromCharCode(65 + i) }));
+  }
+
+  function needsFreshReview() {
+    const rev = state.directorReview, d = state.data;
+    if (!d) return false;
+    if (!rev || !rev.directors) return true;
+    if (rev.date !== d.date) return true;
+    const ag = rev.inputs && rev.inputs.audit_generated_at;
+    if (ag && d.generated_at && ag !== d.generated_at) return true;
+    return false;
+  }
+
+  function maybeAutoRefreshReview() {
+    if (state.directorBusy || !state.data || !needsFreshReview()) return;
+    const key = 'ling_director_auto_review_v1';
+    const stamp = state.data.date + '|' + (state.data.generated_at || '');
+    let tried = '';
+    try { tried = localStorage.getItem(key) || ''; } catch (e) {}
+    if (tried === stamp) return;
+    try { localStorage.setItem(key, stamp); } catch (e) {}
+    refreshDirectorReview(false);
+  }
+
+  async function loadDirectorReview() {
+    let rev = null;
+    try {
+      if (location.protocol === 'file:') throw new Error('local');
+      const r = await fetch('./director-review.json?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) {
+        const j = await r.json();
+        if (j && typeof j === 'object' && j.directors && typeof j.directors === 'object') rev = j;
+      }
+    } catch (e) {}
+    if (rev) state.directorReview = rev;
+    state.reviewTried = true;
+    if (state.data) renderFooter();
+    renderDirectors();
+    updateReviewMarkers();
+    if (state.data && needsFreshReview()) maybeAutoRefreshReview();
+  }
+
+  async function refreshDirectorReview(manual) {
+    if (state.directorBusy) return;
+    if (!state.data) { toast('还没有今日巡检数据，无法让双总监看图。'); return; }
+    const base = String(window.DESIGN07_API || '').replace(/\/$/, '');
+    if (!base) { toast('实时服务地址未配置，无法调用方舟。'); return; }
+    const shots = chooseReviewShots(state.data);
+    if (!shots.length) { toast('没有可用的今日巡检截图。'); return; }
+    state.directorBusy = true; state.reviewTried = true;
+    const btn = $('directorRefresh'), meta = $('directorMeta');
+    if (btn) { btn.disabled = true; btn.textContent = '双总监读图中…'; }
+    if (meta) meta.textContent = '1/2 方舟视觉正在读 ' + shots.length + ' 张真实巡检截图…';
+    setDirectorCardState(null);
+    try {
+      const images = [];
+      for (const s of shots) {
+        const ir = await fetch(new URL(s.rel, location.href).href, { cache: 'no-store' });
+        if (!ir.ok) throw new Error('读取证据截图失败：' + s.rel);
+        const blob = await ir.blob();
+        const dataUrl = await new Promise((resolve, reject) => { const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.onerror = reject; fr.readAsDataURL(blob); });
+        images.push({ label: s.label, page: s.page, viewport: s.viewport, desc: s.desc, data_url: dataUrl });
+      }
+      const c1 = new AbortController(), t1 = setTimeout(() => c1.abort(), 55000);
+      let r1;
+      try {
+        r1 = await fetch(base + '/api/director-review/vision', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audit: state.data, images: images, force: !!manual }), signal: c1.signal });
+      } finally { clearTimeout(t1); }
+      let d1 = null; try { d1 = await r1.json(); } catch (e) {}
+      if (!r1.ok || !d1 || !d1.ok || !d1.data) throw new Error((d1 && d1.error) || ('读图接口 HTTP ' + r1.status));
+      if (meta) meta.textContent = '2/2 两位总监正在各自写观察与建议…';
+      const c2 = new AbortController(), t2 = setTimeout(() => c2.abort(), 45000);
+      let r2;
+      try {
+        r2 = await fetch(base + '/api/director-review/roles', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audit: d1.data.audit, vision: d1.data.vision, images: d1.data.images, force: !!manual }), signal: c2.signal });
+      } finally { clearTimeout(t2); }
+      let d2 = null; try { d2 = await r2.json(); } catch (e) {}
+      if (!r2.ok || !d2 || !d2.ok || !d2.data || !d2.data.directors) throw new Error((d2 && d2.error) || ('总监接口 HTTP ' + r2.status));
+      if (d2.data.date !== state.data.date) throw new Error('返回日期与今日巡检不一致');
+      state.directorReview = d2.data;
+      renderDirectors(); renderFooter(); updateReviewMarkers();
+      if (manual) toast('双总监已重看今日巡检：' + shots.length + ' 张截图 · 方舟视觉');
+    } catch (e) {
+      const m = String((e && e.message) || e);
+      const msg = /abort/i.test(m) ? '等待超时' : m;
+      if (meta) meta.textContent = '重看失败：' + msg.slice(0, 80) + ' · 保留上一轮结果';
+      toast('双总监重看失败：' + msg.slice(0, 100));
+    } finally {
+      state.directorBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = '让双总监重看 ↻'; }
+      setDirectorCardState(state.directorReview);
+      if (!state.directorReview) renderDirectors();
+    }
+  }
+
+  function focusAuditPage(pid) {
+    if (!state.data) return;
+    state.focusPage = pid; state.filter = 'all';
+    const sev = { P0: 0, P1: 1, P2: 2 };
+    const rows = state.data.findings.filter(f => String(f.page_id) === String(pid)).sort((a, b) => ((sev[a.severity] || 9) - (sev[b.severity] || 9)) || String(a.id).localeCompare(String(b.id)));
+    state.openId = rows.length ? rows[0].id : null;
+    renderFilters(); renderList(); renderGraph();
+    if (rows.length) toast('已聚焦 ' + pid + ' ' + (rows[0].page_name || '') + ' · 关系图显示 ' + rows.length + ' 条偏差');
+    else toast('今日 ' + pid + ' 没有记录偏差');
+    const box = $('auditGraph');
+    if (box) { try { box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); } catch (e) {} }
   }
 
   /* ---------- approval gate ---------- */
@@ -433,6 +633,15 @@
 
   function bind() {
     const list = $('auditList'); if (list) list.addEventListener('click', handleListClick);
+    const dirs = $('directorReview');
+    if (dirs) dirs.addEventListener('click', e => {
+      const chip = e.target.closest('[data-page]');
+      if (!chip) return;
+      e.preventDefault();
+      focusAuditPage(chip.dataset.page);
+    });
+    const rbtn = $('directorRefresh');
+    if (rbtn) rbtn.addEventListener('click', () => refreshDirectorReview(true));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { bind(); boot(); });
