@@ -361,17 +361,242 @@
     if (els.motion && rev.directors.motion) els.motion.textContent = rev.directors.motion.now || '此刻正在看今日巡检';
   }
 
+  function shotForPage(pid, vp) {
+    const d = state.data; if (!d) return null;
+    const p = (d.pages || []).find(x => String(x.id) === String(pid));
+    if (p) {
+      const rel = p.shots && p.shots[vp || 'desktop'];
+      if (rel) return { rel: rel, page: String(pid), name: p.name || '', viewport: vp || 'desktop' };
+    }
+    const wantMobile = vp === 'mobile';
+    const f = (d.findings || []).find(f => String(f.page_id) === String(pid) && f.screenshot && (wantMobile ? /mobile/i.test(f.screenshot) : !/mobile/i.test(f.screenshot)));
+    if (f) return { rel: f.screenshot, page: String(pid), name: f.page_name || (p && p.name) || '', viewport: vp || 'desktop' };
+    return null;
+  }
+
+  function reviewFrames(rev) {
+    const seen = {}, out = [];
+    const imgs = rev && rev.inputs && Array.isArray(rev.inputs.images) ? rev.inputs.images : [];
+    imgs.forEach((im, i) => {
+      const sh = shotForPage(String(im.page || ''), im.viewport || 'desktop');
+      if (sh && !seen[sh.rel] && out.length < 4) {
+        out.push(Object.assign({}, sh, { label: im.label || String.fromCharCode(65 + i), desc: im.desc || '' }));
+        seen[sh.rel] = true;
+      }
+    });
+    if (out.length < 4 && state.data) {
+      chooseReviewShots(state.data).forEach(s => {
+        if (out.length >= 4 || seen[s.rel]) return;
+        out.push(Object.assign({}, s, { name: pageName(s.page) }));
+        seen[s.rel] = true;
+      });
+    }
+    return out.slice(0, 4);
+  }
+
+  function setLensImage(imgEl, shot) {
+    if (!imgEl) return;
+    if (shot && shot.rel) {
+      const url = new URL(shot.rel, location.href).href;
+      if (imgEl.getAttribute('src') !== url) imgEl.src = url;
+      imgEl.hidden = false;
+    } else {
+      imgEl.removeAttribute('src'); imgEl.hidden = true;
+    }
+  }
+
+  function setPin(el, on, text, title) {
+    if (!el) return;
+    el.hidden = !on;
+    if (on) { el.textContent = text; el.title = title || ''; }
+    else el.removeAttribute('title');
+  }
+
+  function renderDirectorStage(rev) {
+    const art = shotForPage('06', 'desktop') || shotForPage('07', 'desktop');
+    const motion = shotForPage('07', 'desktop') || shotForPage('06', 'desktop');
+    setLensImage($('dirArtShot'), art);
+    setLensImage($('dirMotionShot'), motion);
+    const artName = art ? (art.name || pageName(art.page) || art.page) : '';
+    const motionName = motion ? (motion.name || pageName(motion.page) || motion.page) : '';
+    const aTag = $('dirArtLensTag'), mTag = $('dirMotionLensTag'), aCap = $('dirArtLensCap'), mCap = $('dirMotionLensCap');
+    if (aTag) aTag.textContent = art ? ('ART LENS · ' + art.page + ' ' + artName + ' / ' + String(art.viewport || 'desktop').toUpperCase()) : 'ART LENS · 等待今日截图';
+    if (mTag) mTag.textContent = motion ? ('MOTION LENS · ' + motion.page + ' ' + motionName + ' / ' + String(motion.viewport || 'desktop').toUpperCase()) : 'MOTION LENS · 等待今日截图';
+    if (aCap) aCap.innerHTML = art ? ('<b>' + esc(art.page) + '</b> / ' + esc(artName) + ' · ' + esc(String(art.viewport || 'desktop').toUpperCase())) : '';
+    if (mCap) mCap.innerHTML = motion ? ('<b>' + esc(motion.page) + '</b> / ' + esc(motionName) + ' · ' + esc(String(motion.viewport || 'desktop').toUpperCase())) : '';
+
+    const artSugs = rev && rev.directors && rev.directors.art && Array.isArray(rev.directors.art.suggestions) ? rev.directors.art.suggestions : [];
+    const motionSugs = rev && rev.directors && rev.directors.motion && Array.isArray(rev.directors.motion.suggestions) ? rev.directors.motion.suggestions : [];
+    const artPinOn = art && String(art.page) === '06';
+    const motionPinOn = motion && String(motion.page) === '07';
+    setPin($('dirArtPin1'), !!(artPinOn && artSugs[0]), 'A1', artSugs[0] && artSugs[0].action);
+    setPin($('dirArtPin2'), !!(artPinOn && artSugs[1]), 'A2', artSugs[1] && artSugs[1].action);
+    setPin($('dirMotionPin1'), !!(motionPinOn && motionSugs[0]), 'M1', motionSugs[0] && motionSugs[0].action);
+    setPin($('dirMotionPin2'), !!(motionPinOn && motionSugs[1]), 'M2', motionSugs[1] && motionSugs[1].action);
+
+    const score = rev && rev.ai_flavor_score != null && rev.ai_flavor_score !== '' ? Number(rev.ai_flavor_score) : null;
+    const scoreEl = $('dirFlavorScore'), arcEl = $('dirFlavorArc'), subEl = $('dirFlavorSub');
+    if (scoreEl) scoreEl.textContent = score == null || isNaN(score) ? '—' : String(score);
+    if (arcEl) {
+      const C = 2 * Math.PI * 76;
+      const frac = score == null || isNaN(score) ? 0 : Math.max(0, Math.min(1, score / 2));
+      arcEl.setAttribute('stroke-dasharray', (C * frac).toFixed(1) + ' ' + C.toFixed(1));
+    }
+    const frames = reviewFrames(rev);
+    const imgN = frames.length || ((rev && rev.inputs && rev.inputs.images && rev.inputs.images.length) || (state.data && state.data.summary && state.data.summary.pages_scanned) || '—');
+    const findN = rev && rev.inputs && rev.inputs.findings != null ? rev.inputs.findings : ((state.data && state.data.summary && state.data.summary.findings) || '—');
+    if (subEl) subEl.textContent = imgN + ' F · ' + findN + ' Δ';
+  }
+
+  function fmtDirectorHeadline(text) {
+    const t = String(text == null ? '—' : text).trim();
+    const i = t.search(/[，,；;：:。]/);
+    if (i > 0 && i < t.length - 1) return esc(t.slice(0, i + 1)) + '<em>' + esc(t.slice(i + 1)) + '</em>';
+    return esc(t);
+  }
+
+  function renderOrbit(rev) {
+    const svg = $('dirOrbitSvg'), metaEl = $('dirOrbitMeta'), framesEl = $('dirOrbitFrames');
+    if (!svg) return;
+    const d = state.data;
+    if (!d) { svg.innerHTML = ''; if (metaEl) metaEl.textContent = '等待巡检数据'; if (framesEl) framesEl.innerHTML = ''; return; }
+    const pages = d.pages || [];
+    const roleSugs = role => (rev && rev.directors && rev.directors[role] && Array.isArray(rev.directors[role].suggestions)) ? rev.directors[role].suggestions : [];
+    const orderFor = role => { const out = []; roleSugs(role).forEach(s => { const id = String(s.page || ''); if (id && !out.includes(id)) out.push(id); }); return out; };
+    const artOrder = orderFor('art'), motionOrder = orderFor('motion');
+    const artSet = new Set(artOrder), motionSet = new Set(motionOrder);
+    if (metaEl) metaEl.textContent = (artOrder.length || motionOrder.length)
+      ? ((artOrder.length ? artOrder.join(' / ') + ' 美术关注' : '美术关注待生成') + ' · ' + (motionOrder.length ? motionOrder.join(' / ') + ' 交互关注' : '交互关注待生成'))
+      : '等待双总监观察';
+
+    const C = { art: '#ff9a52', motion: '#74ddff', mint: '#6fe3b6', amber: '#ffc46b', red: '#ff8575', dim: '#697a8e' };
+    const X = 600, Y = 268;
+    const POS = {
+      '06': [430, 162, 43], '04': [360, 350, 32], '07': [600, 444, 39], '00': [506, 88, 32],
+      '02': [790, 98, 30], '05': [888, 262, 34], '03': [810, 426, 28], '01': [464, 430, 27], '总': [706, 486, 25]
+    };
+    const nodes = pages.map((p, idx) => {
+      const id = String(p.id);
+      let xy = POS[id];
+      if (!xy) {
+        const ang = (-90 + idx * (360 / Math.max(1, pages.length))) * Math.PI / 180;
+        xy = [Math.round(X + Math.cos(ang) * 210), Math.round(Y + Math.sin(ang) * 150), 29];
+      }
+      const c = p.counts || {};
+      const bits = [];
+      if (c.P0) bits.push('P0×' + c.P0);
+      if (c.P1) bits.push('P1×' + c.P1);
+      if (c.P2) bits.push('P2×' + c.P2);
+      const delta = bits.length ? bits.join(' · ') : '无偏差';
+      const isArt = artSet.has(id), isMotion = motionSet.has(id);
+      const healthVal = typeof p.health === 'number' ? p.health : Number(p.health || 0);
+      const color = isArt ? C.art : (isMotion ? C.motion : (healthVal >= 94 ? C.mint : (healthVal >= 88 ? C.amber : C.red)));
+      return { id: id, name: p.name || '', x: xy[0], y: xy[1], r: xy[2], health: p.health == null ? '—' : p.health, delta: delta, isArt: isArt, isMotion: isMotion, color: color, both: isArt && isMotion };
+    });
+
+    const arcPath = (r, a0, a1) => {
+      const p0 = [X + r * Math.cos(a0 * Math.PI / 180), Y + r * Math.sin(a0 * Math.PI / 180)];
+      const p1 = [X + r * Math.cos(a1 * Math.PI / 180), Y + r * Math.sin(a1 * Math.PI / 180)];
+      return 'M ' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
+    };
+    let out = '<defs>' +
+      '<filter id="drGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '<filter id="drSoft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>' +
+      '<radialGradient id="drCoreBg" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#172433"/><stop offset=".65" stop-color="#08111c"/><stop offset="1" stop-color="#050a11"/></radialGradient>' +
+      '<linearGradient id="drArcO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a52"/><stop offset="1" stop-color="#ffb680"/></linearGradient>' +
+      '<linearGradient id="drArcC" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74ddff"/><stop offset="1" stop-color="#b9f2ff"/></linearGradient>' +
+      '</defs>';
+
+    // orbit web
+    [108, 184, 254].forEach((r, i) => { out += '<circle cx="' + X + '" cy="' + Y + '" r="' + r + '" fill="none" stroke="rgba(150,190,225,.14)" stroke-width="' + (i === 1 ? 1 : .8) + '"' + (i === 1 ? ' stroke-dasharray="2 7"' : '') + '/>'; });
+    out += '<circle cx="' + X + '" cy="' + Y + '" r="292" fill="none" stroke="rgba(140,178,214,.1)" stroke-width="1"/>';
+    out += '<ellipse cx="' + X + '" cy="' + Y + '" rx="288" ry="108" fill="none" stroke="rgba(255,154,82,.16)" stroke-width="1" transform="rotate(-18 ' + X + ' ' + Y + ')"/>';
+    out += '<ellipse cx="' + X + '" cy="' + Y + '" rx="288" ry="108" fill="none" stroke="rgba(116,221,255,.16)" stroke-width="1" transform="rotate(21 ' + X + ' ' + Y + ')"/>';
+    for (let a = 0; a < 360; a += 6) {
+      const rad = a * Math.PI / 180, r1 = 282, r2 = a % 30 === 0 ? 294 : 288;
+      out += '<line x1="' + (X + Math.cos(rad) * r1).toFixed(1) + '" y1="' + (Y + Math.sin(rad) * r1).toFixed(1) + '" x2="' + (X + Math.cos(rad) * r2).toFixed(1) + '" y2="' + (Y + Math.sin(rad) * r2).toFixed(1) + '" stroke="rgba(160,195,228,.24)" stroke-width="' + (a % 30 === 0 ? 1.1 : .6) + '"/>';
+    }
+
+    // base web core -> pages
+    nodes.forEach(n => {
+      const dx = n.x - X, dy = n.y - Y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+      out += '<line x1="' + (X + ux * 62).toFixed(1) + '" y1="' + (Y + uy * 62).toFixed(1) + '" x2="' + (n.x - ux * (n.r + 4)).toFixed(1) + '" y2="' + (n.y - uy * (n.r + 4)).toFixed(1) + '" stroke="rgba(140,176,212,.17)" stroke-width="1" stroke-dasharray="2 5"/>';
+    });
+
+    // coloured focus links core -> focused pages
+    const focusLine = (id, color, side) => {
+      const n = nodes.find(z => z.id === String(id)); if (!n) return '';
+      const dx = n.x - X, dy = n.y - Y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+      const px = -uy * side, py = ux * side;
+      const x1 = X + ux * 60 + px, y1 = Y + uy * 60 + py;
+      const x2 = n.x - ux * (n.r + 6) + px, y2 = n.y - uy * (n.r + 6) + py;
+      return '<path d="M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' L ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="5" opacity=".12" filter="url(#drSoft)"/>' +
+             '<path d="M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' L ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="1.7" opacity=".86" stroke-linecap="round"/>';
+    };
+    artOrder.forEach((id, i) => { out += focusLine(id, C.art, nodes.some(n => n.id === String(id) && n.isMotion) ? -4 : 0, i); });
+    motionOrder.forEach((id) => { out += focusLine(id, C.motion, nodes.some(n => n.id === String(id) && n.isArt) ? 4 : 0); });
+
+    // central verdict core (above the connector web)
+    const scoreRaw = rev && rev.ai_flavor_score != null && rev.ai_flavor_score !== '' ? Number(rev.ai_flavor_score) : null;
+    const scoreTxt = scoreRaw == null || isNaN(scoreRaw) ? '—' : String(scoreRaw);
+    const findN = rev && rev.inputs && rev.inputs.findings != null ? rev.inputs.findings : ((d.summary && d.summary.findings) || '—');
+    const imgN = (rev && rev.inputs && rev.inputs.images && rev.inputs.images.length) || reviewFrames(rev).length || '—';
+    out += '<circle cx="' + X + '" cy="' + Y + '" r="92" fill="#040810" opacity=".72" filter="url(#drSoft)"/>';
+    out += '<circle cx="' + X + '" cy="' + Y + '" r="65" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1" stroke-dasharray="1 5"/>';
+    out += '<circle cx="' + X + '" cy="' + Y + '" r="56" fill="url(#drCoreBg)" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>';
+    out += '<path d="' + arcPath(72, -160, -22) + '" fill="none" stroke="url(#drArcO)" stroke-width="2.8" stroke-linecap="round" filter="url(#drGlow)"/>';
+    out += '<path d="' + arcPath(72, -15, 158) + '" fill="none" stroke="url(#drArcC)" stroke-width="2.8" stroke-linecap="round" filter="url(#drGlow)"/>';
+    out += '<text x="' + X + '" y="' + (Y - 11) + '" text-anchor="middle" fill="#9aa7b7" font-size="9" font-weight="600" letter-spacing="2" font-family="ui-monospace,Menlo,monospace">AI 廉价感</text>';
+    out += '<text x="' + X + '" y="' + (Y + 22) + '" text-anchor="middle" fill="#ffffff" font-size="31" font-weight="700" letter-spacing="-1.5" font-family="DejaVu Sans,system-ui,sans-serif">' + esc(scoreTxt) + '<tspan font-size="14" font-weight="400" fill="#8190a1">/2</tspan></text>';
+    out += '<text x="' + X + '" y="' + (Y + 39) + '" text-anchor="middle" fill="#8090a3" font-size="8" letter-spacing=".6" font-family="ui-monospace,Menlo,monospace">' + esc(imgN) + 'F · ' + esc(findN) + 'Δ · 2 VOICES</text>';
+
+    // page nodes
+    nodes.forEach(n => {
+      out += '<g data-orbit-page="' + esc(n.id) + '" tabindex="0" role="button" aria-label="聚焦 ' + esc(n.id) + ' ' + esc(n.name) + '，健康分 ' + esc(String(n.health)) + '，' + esc(n.delta) + '" style="cursor:pointer;outline:none">';
+      out += '<circle cx="' + n.x + '" cy="' + (n.y + n.r * .55) + '" r="' + (n.r + 24) + '" fill="rgba(0,0,0,0)" pointer-events="all"/>';
+      if (n.isArt || n.isMotion) out += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (n.r + 13) + '" fill="' + n.color + '" opacity=".10" filter="url(#drSoft)"/>';
+      if (n.both) out += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (n.r + 11) + '" fill="none" stroke="' + C.motion + '" stroke-width="1.2" opacity=".66" stroke-dasharray="8 7" transform="rotate(-35 ' + n.x + ' ' + n.y + ')"/>';
+      else if (n.isArt || n.isMotion) out += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (n.r + 7) + '" fill="none" stroke="' + n.color + '" stroke-width="1" opacity=".42" stroke-dasharray="2 5"/>';
+      out += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + n.r + '" fill="#06101a" stroke="' + n.color + '" stroke-width="1.6"/>';
+      out += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + (n.r - 6) + '" fill="none" stroke="rgba(255,255,255,.11)" stroke-width="1"/>';
+      out += '<text x="' + n.x + '" y="' + (n.y + Math.max(7, n.r * .28)).toFixed(1) + '" text-anchor="middle" fill="#f3f5f7" font-size="' + Math.max(16, n.r * .5) + '" font-weight="700" letter-spacing="-.7" font-family="DejaVu Sans,system-ui,sans-serif">' + esc(String(n.health)) + '</text>';
+      out += '<circle cx="' + n.x + '" cy="' + (n.y - n.r - 1) + '" r="11" fill="#060c14" stroke="' + n.color + '" stroke-width="1.2"/>';
+      out += '<text x="' + n.x + '" y="' + (n.y - n.r + 2.5) + '" text-anchor="middle" fill="' + n.color + '" font-size="8.5" font-weight="700" font-family="DejaVu Sans Mono,Menlo,monospace">' + esc(n.id) + '</text>';
+      out += '<text x="' + n.x + '" y="' + (n.y + n.r + 15) + '" text-anchor="middle" fill="#eef2f6" font-size="11.5" font-weight="700">' + esc(n.name) + '</text>';
+      out += '<text x="' + n.x + '" y="' + (n.y + n.r + 27) + '" text-anchor="middle" fill="' + ((n.isArt || n.isMotion) ? n.color : '#7e8c9d') + '" font-size="8" letter-spacing=".4" font-family="DejaVu Sans Mono,Menlo,monospace">' + esc(n.delta) + '</text>';
+      out += '</g>';
+    });
+    svg.innerHTML = out;
+
+    if (framesEl) {
+      const frames = reviewFrames(rev);
+      framesEl.innerHTML = frames.map(f => {
+        const id = String(f.page), artF = artSet.has(id), moF = motionSet.has(id);
+        const fc = artF ? C.art : (moF ? C.motion : C.mint);
+        const nm = f.name || pageName(id);
+        return '<button type="button" class="dr-of" data-page="' + esc(id) + '" style="--fc:' + fc + '" aria-label="聚焦 ' + esc(id) + ' ' + esc(nm) + '">' +
+          '<img src="' + esc(new URL(f.rel, location.href).href) + '" alt="' + esc(id + ' ' + nm) + '">' +
+          '<span class="ret"></span><span class="dot"></span>' +
+          '<div class="cap"><b>' + esc(f.label || '') + ' · ' + esc(id) + ' ' + esc(nm) + '</b><span>' + esc(String(f.viewport || 'desktop').toUpperCase()) + '</span></div>' +
+        '</button>';
+      }).join('');
+    }
+  }
+
   function renderDirectors() {
     const rev = state.directorReview, meta = $('directorMeta');
+    renderDirectorStage(rev);
+    renderOrbit(rev);
     if (!rev || !rev.directors) {
       if (meta) meta.textContent = state.reviewTried ? '今日双总监观察尚未生成 · 可点右侧重看' : '正在读取今日观察…';
       ['art', 'motion'].forEach(role => {
         const cap = role === 'art' ? 'Art' : 'Motion';
-        $('dir' + cap + 'Headline').textContent = role === 'art' ? '美术总监尚未看今日页面' : '交互总监尚未看今日页面';
-        $('dir' + cap + 'Now').textContent = '此刻正在看：等待今日巡检';
-        $('dir' + cap + 'Obs').textContent = '点「让双总监重看」，方舟视觉会先读今日真实巡检截图，再由两位总监各自给观察与建议；不会用固定文案冒充。';
-        $('dir' + cap + 'Sugs').innerHTML = '';
-        $('dir' + cap + 'Stamp').textContent = '待生成';
+        const h = $('dir' + cap + 'Headline'), now = $('dir' + cap + 'Now'), obs = $('dir' + cap + 'Obs'), sugs = $('dir' + cap + 'Sugs'), stamp = $('dir' + cap + 'Stamp');
+        if (h) h.textContent = role === 'art' ? '美术总监尚未看今日页面' : '交互总监尚未看今日页面';
+        if (now) now.textContent = '此刻正在看：等待今日巡检';
+        if (obs) { obs.textContent = '点「让双总监重看」，方舟视觉会先读今日真实巡检截图，再由两位总监各自给观察与建议；不会用固定文案冒充。'; obs.removeAttribute('title'); }
+        if (sugs) sugs.innerHTML = '';
+        if (stamp) stamp.textContent = '待生成';
       });
       setDirectorCardState(null);
       return;
@@ -384,15 +609,16 @@
     ['art', 'motion'].forEach(role => {
       const cap = role === 'art' ? 'Art' : 'Motion';
       const x = d[role] || {};
-      $('dir' + cap + 'Stamp').textContent = '方舟视觉';
-      $('dir' + cap + 'Headline').textContent = x.headline || '—';
-      $('dir' + cap + 'Now').textContent = x.now || '';
-      $('dir' + cap + 'Obs').textContent = x.observation || '—';
+      const stamp = $('dir' + cap + 'Stamp'), h = $('dir' + cap + 'Headline'), now = $('dir' + cap + 'Now'), obs = $('dir' + cap + 'Obs'), sugsEl = $('dir' + cap + 'Sugs');
+      if (stamp) stamp.textContent = '方舟视觉';
+      if (h) h.innerHTML = fmtDirectorHeadline(x.headline || '—');
+      if (now) now.textContent = x.now || '';
+      if (obs) { obs.textContent = x.observation || '—'; obs.title = x.observation || ''; }
       const sugs = Array.isArray(x.suggestions) ? x.suggestions : [];
-      $('dir' + cap + 'Sugs').innerHTML = sugs.map((sg, i) => {
-        const pg = sg.page ? '<button type="button" class="pgchip" data-page="' + esc(sg.page) + '">' + esc(sg.page) + ' ' + esc(pageName(sg.page)) + ' ↗</button>' : '';
-        return '<div class="ad-sug"><span class="no">' + String(i + 1).padStart(2, '0') + '</span><div><b>' + esc(sg.action || '') + '</b>' + (sg.why ? '<em>' + esc(sg.why) + '</em>' : '') + '</div>' + pg + '</div>';
-      }).join('');
+      if (sugsEl) sugsEl.innerHTML = sugs.length ? sugs.map((sg, i) => {
+        const pg = sg.page ? '<button type="button" class="pg" data-page="' + esc(sg.page) + '">' + esc(sg.page) + ' ' + esc(pageName(sg.page)) + ' <i>↗</i></button>' : '';
+        return '<div class="dr-act"><span class="no">' + String(i + 1).padStart(2, '0') + '</span><div class="txt"><b>' + esc(sg.action || '') + '</b>' + (sg.why ? '<p>' + esc(sg.why) + '</p>' : '') + '</div>' + pg + '</div>';
+      }).join('') : '<div class="dr-act" style="grid-template-columns:1fr"><div class="txt"><b>今日暂无新建议</b></div></div>';
     });
     setDirectorCardState(rev);
   }
@@ -642,6 +868,24 @@
     });
     const rbtn = $('directorRefresh');
     if (rbtn) rbtn.addEventListener('click', () => refreshDirectorReview(true));
+    const orbit = $('dirOrbit');
+    if (orbit) {
+      const go = (e) => {
+        const n = e.target.closest('[data-orbit-page]');
+        if (!n || !orbit.open) return;
+        e.preventDefault();
+        focusAuditPage(n.getAttribute('data-orbit-page'));
+      };
+      orbit.addEventListener('click', go);
+      orbit.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-orbit-page]')) go(e);
+      });
+      orbit.addEventListener('toggle', () => {
+        if (!orbit.open) return;
+        const map = orbit.querySelector('.dr-orbit-map');
+        if (map && map.scrollWidth > map.clientWidth) requestAnimationFrame(() => { map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2; });
+      });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { bind(); boot(); });
