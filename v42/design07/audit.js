@@ -9,7 +9,7 @@
   const HANDOFF_KEY = 'ling_audit_handoff_v1';
   const DIM_SHORT = { '稳定性': '稳定', '布局': '布局', '排版': '排版', '对比度': '对比', '移动触控': '触控', '可达性': '可达', '动效': '动效', '内容': '内容' };
   const SEV_COLOR = { P0: '#ff6e5a', P1: '#ff8575', P2: '#ffc46b' };
-  const state = { data: null, filter: 'all', picked: new Set(), openId: null, focusPage: null, approved: loadApprovals(), tasks: loadHandoffs(), directorReview: null, directorBusy: false, reviewTried: false };
+  const state = { data: null, filter: 'all', picked: new Set(), openId: null, focusPage: null, approved: loadApprovals(), tasks: loadHandoffs(), directorReview: null, directorRole: 'art', directorBusy: false, reviewTried: false };
 
   function safeParse(raw, fallback) { try { const v = JSON.parse(raw || ''); return v == null ? fallback : v; } catch (e) { return fallback; } }
   function loadApprovals() { try { return safeParse(localStorage.getItem(APPROVAL_KEY), {}); } catch (e) { return {}; } }
@@ -583,12 +583,71 @@
     }
   }
 
+  function directorNowPage(x) {
+    const m = String((x && x.now) || '').match(/(?:^|\D)(0[0-7])(?=\D|$)/);
+    if (m) return m[1];
+    const s = x && Array.isArray(x.suggestions) ? x.suggestions.find(z => z && z.page) : null;
+    return s ? String(s.page) : null;
+  }
+
+  function renderMobileDirectors(rev) {
+    const mob = $('directorMob'); if (!mob) return;
+    const role = state.directorRole === 'motion' ? 'motion' : 'art';
+    mob.dataset.role = role;
+    const tabArt = mob.querySelector('[data-dr-role="art"]'), tabMotion = mob.querySelector('[data-dr-role="motion"]');
+    if (tabArt) { tabArt.classList.toggle('on', role === 'art'); tabArt.setAttribute('aria-selected', role === 'art' ? 'true' : 'false'); }
+    if (tabMotion) { tabMotion.classList.toggle('on', role === 'motion'); tabMotion.setAttribute('aria-selected', role === 'motion' ? 'true' : 'false'); }
+    const x = rev && rev.directors ? (rev.directors[role] || {}) : {};
+    const shotEl = $('dirMobShot'), portrait = $('dirMobPortrait'), lens = $('dirMobLens'), watched = $('dirMobWatched'), head = $('dirMobHeadline'), score = $('dirMobScore'), track = $('dirMobTrack'), dots = $('dirMobDots'), count = $('dirMobCount');
+    let pid = directorNowPage(x);
+    let shot = pid ? (shotForPage(pid, 'desktop') || shotForPage(pid, 'mobile')) : null;
+    if (!shot) {
+      const sg = Array.isArray(x.suggestions) ? x.suggestions.find(z => z && z.page) : null;
+      if (sg) { pid = String(sg.page); shot = shotForPage(pid, 'desktop') || shotForPage(pid, 'mobile'); }
+    }
+    if (shotEl) {
+      if (shot && shot.rel) {
+        const u = new URL(shot.rel, location.href).href;
+        if (shotEl.getAttribute('src') !== u) shotEl.src = u;
+        shotEl.hidden = false;
+        shotEl.alt = (role === 'art' ? '美术总监' : '交互总监') + '今日查看的页面截图';
+      } else { shotEl.removeAttribute('src'); shotEl.hidden = true; }
+    }
+    if (portrait) {
+      const pu = new URL(role === 'motion' ? 'assets/director-motion.webp' : 'assets/director-art.webp', location.href).href;
+      if (portrait.getAttribute('src') !== pu) portrait.src = pu;
+      portrait.alt = role === 'motion' ? '动态交互创意总监' : '数字产品美术总监';
+    }
+    const pName = pid ? pageName(pid) : '';
+    if (lens) lens.textContent = pid
+      ? ((role === 'art' ? 'ART' : 'MOTION') + ' LENS · ' + pid + ' ' + pName + ' / ' + String((shot && shot.viewport) || 'desktop').toUpperCase())
+      : ((role === 'art' ? 'ART' : 'MOTION') + ' LENS · 等待今日截图');
+    if (watched) watched.textContent = x.now || (rev ? '此刻正在看今日巡检' : '正在读取今日观察…');
+    const scRaw = rev && rev.ai_flavor_score != null && rev.ai_flavor_score !== '' ? Number(rev.ai_flavor_score) : null;
+    if (score) score.textContent = scRaw != null && !isNaN(scRaw) ? String(scRaw) : '—';
+    mob.style.setProperty('--score', String(scRaw != null && !isNaN(scRaw) ? scRaw : 1));
+    if (head) head.innerHTML = x.headline ? fmtDirectorHeadline(x.headline) : (role === 'art' ? '美术总监尚未看今日页面' : '交互总监尚未看今日页面');
+    const sugs = Array.isArray(x.suggestions) ? x.suggestions : [];
+    if (count) count.textContent = sugs.length ? (String(sugs.length).padStart(2, '0') + ' 条') : '00 条';
+    if (track) {
+      track.innerHTML = sugs.length ? sugs.map((sg, i) => {
+        const pg = sg.page ? '<button type="button" class="pg" data-page="' + esc(sg.page) + '" title="' + esc(sg.page + ' ' + pageName(sg.page)) + '">' + esc(sg.page) + ' ' + esc(pageName(sg.page)) + '</button>' : '';
+        return '<article class="dr-mmove" data-i="' + i + '"><span class="no">' + String(i + 1).padStart(2, '0') + '</span><p>' + esc(sg.action || '') + '</p><div class="foot">' + pg + '<span class="focus">聚焦 ↗</span></div></article>';
+      }).join('') : '<article class="dr-mmove"><div class="txt-empty">' + (rev ? '今日暂无新建议' : '等待今日观察…') + '</div></article>';
+      const wrap = track.parentElement;
+      if (wrap) wrap.scrollLeft = 0;
+    }
+    if (dots) dots.innerHTML = sugs.length ? sugs.map((_, i) => '<i' + (i === 0 ? ' class="on"' : '') + '></i>').join('') + '<em>1 / ' + sugs.length + '</em>' : '';
+  }
+
   function renderDirectors() {
-    const rev = state.directorReview, meta = $('directorMeta');
+    const rev = state.directorReview, meta = $('directorMeta'), metaM = $('directorMetaM');
     renderDirectorStage(rev);
     renderOrbit(rev);
+    renderMobileDirectors(rev);
     if (!rev || !rev.directors) {
       if (meta) meta.textContent = state.reviewTried ? '今日双总监观察尚未生成 · 可点右侧重看' : '正在读取今日观察…';
+      if (metaM) metaM.textContent = state.reviewTried ? '等待重看' : '读取中…';
       ['art', 'motion'].forEach(role => {
         const cap = role === 'art' ? 'Art' : 'Motion';
         const h = $('dir' + cap + 'Headline'), now = $('dir' + cap + 'Now'), obs = $('dir' + cap + 'Obs'), sugs = $('dir' + cap + 'Sugs'), stamp = $('dir' + cap + 'Stamp');
@@ -606,6 +665,7 @@
     const stale = state.data && rev.date !== state.data.date;
     const time = String(rev.generated_at || '').slice(11, 16);
     if (meta) meta.textContent = (stale ? '上一轮 ' : '') + (rev.date || '') + ' ' + time + ' · 方舟视觉 ' + imgN + ' 图 / ' + ((rev.inputs && rev.inputs.findings) != null ? rev.inputs.findings : '—') + ' 偏差 · AI 廉价感 ' + (rev.ai_flavor_score != null ? rev.ai_flavor_score : '—') + '/2';
+    if (metaM) metaM.textContent = (stale ? '上一轮 ' : '') + time + ' · ' + imgN + '图 / ' + ((rev.inputs && rev.inputs.findings) != null ? rev.inputs.findings : '—') + '偏差';
     ['art', 'motion'].forEach(role => {
       const cap = role === 'art' ? 'Art' : 'Motion';
       const x = d[role] || {};
@@ -861,11 +921,39 @@
     const list = $('auditList'); if (list) list.addEventListener('click', handleListClick);
     const dirs = $('directorReview');
     if (dirs) dirs.addEventListener('click', e => {
+      const roleTab = e.target.closest('[data-dr-role]');
+      if (roleTab) {
+        e.preventDefault();
+        state.directorRole = roleTab.getAttribute('data-dr-role') === 'motion' ? 'motion' : 'art';
+        renderMobileDirectors(state.directorReview);
+        return;
+      }
       const chip = e.target.closest('[data-page]');
       if (!chip) return;
       e.preventDefault();
       focusAuditPage(chip.dataset.page);
     });
+    const mtrack = $('dirMobTrack');
+    if (mtrack && mtrack.parentElement) {
+      const mwrap = mtrack.parentElement;
+      let mraf = 0;
+      mwrap.addEventListener('scroll', () => {
+        if (mraf) return;
+        mraf = requestAnimationFrame(() => {
+          mraf = 0;
+          const cards = Array.from(mtrack.querySelectorAll('.dr-mmove'));
+          if (!cards.length) return;
+          const step = cards.length > 1 ? Math.abs(cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left) : 282;
+          const idx = Math.max(0, Math.min(cards.length - 1, Math.round(mwrap.scrollLeft / (step || 282))));
+          const dots = $('dirMobDots');
+          if (dots) {
+            dots.querySelectorAll('i').forEach((el, i) => el.classList.toggle('on', i === idx));
+            const em = dots.querySelector('em');
+            if (em) em.textContent = (idx + 1) + ' / ' + cards.length;
+          }
+        });
+      }, { passive: true });
+    }
     const rbtn = $('directorRefresh');
     if (rbtn) rbtn.addEventListener('click', () => refreshDirectorReview(true));
     const orbit = $('dirOrbit');
