@@ -14,6 +14,7 @@ VANO 是统一产品品牌。`000` 页是 VANO 公共产品门户，用于展示
 - VANO 000 产品门户（根入口）：https://zhanglingshare.github.io/ling-studio/
 - VANO 000 产品门户（直达）：https://zhanglingshare.github.io/ling-studio/v42/000.html
 - 凌哥工作台（20260001）：https://zhanglingshare.github.io/ling-studio/v42/
+- 凌哥工作台 · 今天指挥场（新增，00 页未改动）：https://zhanglingshare.github.io/ling-studio/v42/today.html
 
 ## 本地运行
 
