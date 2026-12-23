@@ -1,0 +1,274 @@
+{
+  "schema": "ling-studio.value-daily.v1",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T23:15:29.522049+08:00",
+  "generated_at_display": "2026-12-23 23:15",
+  "timezone": "Asia/Shanghai",
+  "scan": {
+    "scan_at": "2026-12-23T14:42:08+00:00",
+    "scan_time": "22:42",
+    "scans_total": 22,
+    "repos_seen": 24,
+    "changes_today": 3,
+    "changes_recorded": 3,
+    "unchanged": 21,
+    "active": [
+      {
+        "repo": "huizhou-radar",
+        "name": "惠州情报雷达",
+        "desc": "八区数据总控",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "22:42",
+        "url": "https://github.com/zhanglingshare/huizhou-radar"
+      },
+      {
+        "repo": "ling-studio",
+        "name": "凌哥工作台",
+        "desc": "工作台与页面系统",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "22:42",
+        "url": "https://github.com/zhanglingshare/ling-studio"
+      },
+      {
+        "repo": "yutai-demo",
+        "name": "宇泰小宇演示",
+        "desc": "企业AI概念演示",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "22:42",
+        "url": "https://github.com/zhanglingshare/yutai-demo"
+      }
+    ],
+    "history": [
+      {
+        "date": "2026-12-11",
+        "label": "12.11",
+        "changes": 2,
+        "repos": 24,
+        "at": "07:50"
+      },
+      {
+        "date": "2026-12-12",
+        "label": "12.12",
+        "changes": 4,
+        "repos": 24,
+        "at": "08:16"
+      },
+      {
+        "date": "2026-12-13",
+        "label": "12.13",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:57"
+      },
+      {
+        "date": "2026-12-14",
+        "label": "12.14",
+        "changes": 3,
+        "repos": 24,
+        "at": "06:41"
+      },
+      {
+        "date": "2026-12-15",
+        "label": "12.15",
+        "changes": 3,
+        "repos": 24,
+        "at": "11:19"
+      },
+      {
+        "date": "2026-12-16",
+        "label": "12.16",
+        "changes": 8,
+        "repos": 24,
+        "at": "10:51"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "12.17",
+        "changes": 3,
+        "repos": 24,
+        "at": "01:50"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "12.17",
+        "changes": 3,
+        "repos": 24,
+        "at": "22:01"
+      },
+      {
+        "date": "2026-12-18",
+        "label": "12.18",
+        "changes": 3,
+        "repos": 24,
+        "at": "21:41"
+      },
+      {
+        "date": "2026-12-19",
+        "label": "12.19",
+        "changes": 3,
+        "repos": 24,
+        "at": "20:59"
+      },
+      {
+        "date": "2026-12-20",
+        "label": "12.20",
+        "changes": 3,
+        "repos": 24,
+        "at": "21:05"
+      },
+      {
+        "date": "2026-12-22",
+        "label": "12.22",
+        "changes": 4,
+        "repos": 24,
+        "at": "00:43"
+      },
+      {
+        "date": "2026-12-22",
+        "label": "12.22",
+        "changes": 2,
+        "repos": 24,
+        "at": "22:50"
+      },
+      {
+        "date": "2026-12-23",
+        "label": "12.23",
+        "changes": 3,
+        "repos": 24,
+        "at": "22:42"
+      }
+    ],
+    "pushes_today": 0
+  },
+  "signals": {
+    "total": 85,
+    "generated": "2026-12-23T14:35:59.331875+00:00",
+    "sources": {
+      "HN求助": {
+        "ok": true,
+        "count": 35
+      },
+      "V2EX": {
+        "ok": true,
+        "count": 20
+      },
+      "少数派": {
+        "ok": true,
+        "count": 10
+      },
+      "HN新项目": {
+        "ok": true,
+        "count": 20
+      }
+    },
+    "top": [
+      {
+        "title": "Tell HN: Mathematical problem not solved by AI",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51023443",
+        "summary": "If someone wants to test/benchmark a Frontier model, a proof or counterexample to the “one-dimensional underdamped Langevin TUR” conjecture is a though candidat"
+      },
+      {
+        "title": "Ask HN: Skydive and Apple",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51023411",
+        "summary": "Skydive is an OpenAI product that lets you control applications using only your voice. This seems to have obvious implications for software companies. But what "
+      },
+      {
+        "title": "Any opinions/feedback about HTTPS://ai.lounge.ai/?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51023025",
+        "summary": "Just received an invitation and want to know if it's legit."
+      },
+      {
+        "title": "Paddle was logging user's passwords",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51023000",
+        "summary": "I cannot be less than shocked to receive such an email: ``` ... The next time you log in to Paddle, we will ask you to set a new password. Here’s why. In a rece"
+      },
+      {
+        "title": "Brivoy – Discover new software, AI tools, and startups",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51022990",
+        "summary": "Here's another place to showcase your digital products and draw attention to the ones you've developed with passion. https://brivoy.com/"
+      },
+      {
+        "title": "I have an AI proof stack. I know how to defeat AI",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51022786",
+        "summary": "I know how to defeat AI. If you know how the internet was designed using ipv4 and redundacy as a priority. This can be redesigned for security first. China does"
+      }
+    ]
+  },
+  "analysis": {
+    "headline": "3 个项目今天都有新动作",
+    "summary": "24 个公开仓库完成扫描，3 个出现新提交：惠州情报雷达、凌哥工作台、宇泰小宇演示。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
+    "moves": [
+      {
+        "repo": "惠州情报雷达",
+        "label": "默认分支有新提交",
+        "meaning": "八区数据总控，今天往前推进了一步"
+      },
+      {
+        "repo": "凌哥工作台",
+        "label": "默认分支有新提交",
+        "meaning": "工作台与页面系统，今天往前推进了一步"
+      },
+      {
+        "repo": "宇泰小宇演示",
+        "label": "默认分支有新提交",
+        "meaning": "企业AI概念演示，今天往前推进了一步"
+      }
+    ],
+    "watch": [
+      "新提交是否对应能打开查看的更新",
+      "同一项目明天是否继续推进",
+      "机会线索里是否有可验证的新需求"
+    ],
+    "verdict": "势能信号：持续推进",
+    "source": "fallback",
+    "engine": "本地规则（方舟未接入）",
+    "model": null,
+    "quota": null,
+    "usage": null,
+    "elapsed_ms": 0
+  },
+  "image": {
+    "src": "./data/value-daily/2026-12-23-poster.jpg",
+    "file": "2026-12-23-poster.jpg",
+    "model": "本地数据海报",
+    "engine": "本地渲染",
+    "quota": null,
+    "generated_at": "2026-12-23T23:15:26.292099+08:00",
+    "elapsed_ms": 0,
+    "prompt": "fallback poster",
+    "source": "fallback"
+  },
+  "video": {
+    "src": "./data/value-daily/2026-12-23.mp4",
+    "poster": "./data/value-daily/2026-12-23-video-poster.jpg",
+    "file": "2026-12-23.mp4",
+    "duration": 7.5,
+    "engine": "程序生成数据短片",
+    "generated_at": "2026-12-23T23:15:29.521612+08:00",
+    "source": "local"
+  },
+  "function": {
+    "name": "scripts/value_daily.py",
+    "engine": "GitHub Actions · 每日 15:50",
+    "status": "ok",
+    "elapsed_ms": 3267
+  }
+}
