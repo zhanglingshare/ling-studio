@@ -2,21 +2,10 @@
   "schema": "possibility-studio.github-activity.v1",
   "source": "GitHub REST users/{owner}/events/public",
   "owner": "zhanglingshare",
-  "retrieved_at": "2026-12-22T14:50:55+00:00",
+  "retrieved_at": "2026-12-23T14:42:20+00:00",
   "note": "这是 GitHub 自己公开的 PushEvent。不是演示年轮。窗口受公开事件 API 保留期限制（最多 90 天、最近 300 条事件、本文件取最近 100 条），不等于仓库全部历史。",
   "grade": "A",
   "push_events": [
-    {
-      "at": "2026-12-17T10:07:22Z",
-      "day": "2026-12-17",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "7eee56e838369c699f97d76ef6b1c869f4e52044",
-      "commit_messages": [],
-      "event_id": "30548602267"
-    },
     {
       "at": "2026-12-17T12:22:02Z",
       "day": "2026-12-17",
@@ -40,39 +29,6 @@
       "event_id": "30574273872"
     },
     {
-      "at": "2026-12-17T14:52:22Z",
-      "day": "2026-12-17",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "97c471273b36ed198bb25595c6f6fab870ac812d",
-      "commit_messages": [],
-      "event_id": "30536242954"
-    },
-    {
-      "at": "2026-12-17T16:35:22Z",
-      "day": "2026-12-17",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "d4bc676b010889e875aaf486bcd6a0feb68c50e1",
-      "commit_messages": [],
-      "event_id": "30547555487"
-    },
-    {
-      "at": "2026-12-17T16:46:12Z",
-      "day": "2026-12-17",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "d7f9947a6b5c8c3015052faa4d594f3c5ec0ec66",
-      "commit_messages": [],
-      "event_id": "30552161615"
-    },
-    {
       "at": "2026-12-17T17:01:15Z",
       "day": "2026-12-17",
       "repo": "ling-studio",
@@ -82,17 +38,6 @@
       "head": "9d116046294231c7dccfa54d31309971bd09daad",
       "commit_messages": [],
       "event_id": "30607700624"
-    },
-    {
-      "at": "2026-12-17T17:01:32Z",
-      "day": "2026-12-17",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "9cc29988d5ef72a777b6ab38919e690c12e4b867",
-      "commit_messages": [],
-      "event_id": "30551447727"
     },
     {
       "at": "2026-12-17T17:18:23Z",
@@ -1105,12 +1050,67 @@
       "head": "818e8a38092f33bf1caf91315b97212a79009363",
       "commit_messages": [],
       "event_id": "30957460228"
+    },
+    {
+      "at": "2026-12-22T07:15:48Z",
+      "day": "2026-12-22",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "5f400654bd41c159626d55ac4f462d2055c90fe3",
+      "commit_messages": [],
+      "event_id": "31026138265"
+    },
+    {
+      "at": "2026-12-22T14:42:15Z",
+      "day": "2026-12-22",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "ab02a21a99a04109aba9e9c46a8f98d648481527",
+      "commit_messages": [],
+      "event_id": "30965769460"
+    },
+    {
+      "at": "2026-12-22T15:57:36Z",
+      "day": "2026-12-22",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "a21f2ff1846eedb6c81a8f995ebabeb326c2efc8",
+      "commit_messages": [],
+      "event_id": "31038788452"
+    },
+    {
+      "at": "2026-12-22T20:00:07Z",
+      "day": "2026-12-22",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "2f379c75e805a147780b0ab8c1039a2fb7e0d5e2",
+      "commit_messages": [],
+      "event_id": "31012378799"
+    },
+    {
+      "at": "2026-12-22T23:24:22Z",
+      "day": "2026-12-22",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "2a3bd0ba2c5583a566144857b0a7dfd1505408ba",
+      "commit_messages": [],
+      "event_id": "31060972554"
     }
   ],
   "push_by_day": [
     {
       "day": "2026-12-17",
-      "count": 16,
+      "count": 11,
       "works": [
         "ling-studio",
         "grade7-math-visualized"
@@ -1146,18 +1146,31 @@
       "works": [
         "ling-studio"
       ]
+    },
+    {
+      "day": "2026-12-22",
+      "count": 5,
+      "works": [
+        "ling-studio"
+      ]
     }
   ],
   "repo_pushed_at": [
     {
       "repo": "ling-studio",
-      "pushed_at": "2026-12-22T14:45:06Z",
+      "pushed_at": "2026-12-23T14:36:05Z",
       "updated_at": "2026-12-02T23:55:53Z",
       "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知"
     },
     {
+      "repo": "yutai-demo",
+      "pushed_at": "2026-12-23T14:13:39Z",
+      "updated_at": "2026-11-25T17:19:38Z",
+      "description": "宇泰智能数据中心 · 概念演示站（合成数据）｜11 个版本的本地化站点与能力矩阵导航"
+    },
+    {
       "repo": "huizhou-radar",
-      "pushed_at": "2026-12-22T02:51:51Z",
+      "pushed_at": "2026-12-23T01:36:55Z",
       "updated_at": "2026-11-29T09:48:18Z",
       "description": "惠州八区情报雷达：10 个决策模拟器的数据新鲜度总控台"
     },
@@ -1208,12 +1221,6 @@
       "pushed_at": "2026-12-04T01:03:49Z",
       "updated_at": "2026-12-02T21:52:28Z",
       "description": "观音阁镇 1镇1案例 105 分钟工作坊动态课件：一张网・五条路（单文件 HTML，电脑/手机自适应）"
-    },
-    {
-      "repo": "yutai-demo",
-      "pushed_at": "2026-11-29T17:41:15Z",
-      "updated_at": "2026-11-25T17:19:38Z",
-      "description": "宇泰智能数据中心 · 概念演示站（合成数据）｜11 个版本的本地化站点与能力矩阵导航"
     },
     {
       "repo": "huidong-simulator",
