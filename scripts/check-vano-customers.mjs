@@ -51,8 +51,8 @@ const rootEntryScript = read('scripts/root_entry.py');
 check(rootEntryScript.includes('location.replace("./v42/000.html")'), 'root_entry.py must write VANO 000 entry');
 
 const portalPage = read('v42/000.html');
-check(portalPage.includes('https://zhanglingshare.github.io/yutai-chairman-workbench/'), 'VANO 000 portal must link to the second customer workbench (20260002)');
-check(portalPage.includes('进入李国强工作室 · 20260002'), 'VANO 000 portal must show the 20260002 studio entry');
+check(portalPage.includes('李国强工作室'), 'VANO 000 portal must mention LI Guoqiang studio (20260002)');
+check(!portalPage.includes('yutai-chairman-workbench'), 'VANO 000 is an ad portal: do not link out to the second customer workbench');
 
 const index = read('v42/index.html');
 check(index.includes('assets/vano/customer-registry.js'), 'index.html must load customer registry');
