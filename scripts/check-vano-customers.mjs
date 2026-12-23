@@ -29,8 +29,8 @@ if (VANO) {
   check(VANO.registry.shared_capabilities.length >= 8, 'shared capabilities incomplete');
   check(VANO.registry.pre_dev_questions.length === 4, 'must contain 4 pre-development questions');
   check(c1 && /禁止调用宇泰内网 AI/.test(c1.model_boundary || ''), '20260001 must forbid Yutai intranet AI');
-  check(c1 && /纸条/.test(c1.note_channel || ''), '20260001 must receive Yutai notes');
-  check(c2 && /自动传纸条给张凌/.test(c2.note_channel || ''), '20260002 must auto-send notes to Zhang Ling');
+  check(c1 && /读取宇泰李国强工作台界面/.test(c1.note_channel || ''), '20260001 must read Yutai workbench UI notes');
+  check(c2 && /界面展示纸条给张凌读取/.test(c2.note_channel || ''), '20260002 must show notes in UI for Zhang Ling');
 }
 
 const index = read('v42/index.html');
