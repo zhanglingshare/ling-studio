@@ -20,10 +20,10 @@ HTML = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>凌哥的世界 · 全息创作城</title>
-<meta name="description" content="凌哥工作台：人物与事件演出。事实与证据在证据桌。">
+<title>VANO · 000 产品门户</title>
+<meta name="description" content="VANO 是统一产品品牌。000 页是 VANO 公共产品门户；凌哥工作台（20260001）与宇泰李国强工作台（20260002）是两个独立客户实例。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314272d'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23f4ead6'%3E%E5%87%8C%3C/text%3E%3C/svg%3E">
-<script>location.replace("./v3.2/");</script>
+<script>location.replace("./v42/000.html");</script>
 <style>
 body{margin:0;background:#0b1220;color:#e7eef9;font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh}
 main{max-width:520px;padding:28px}
@@ -35,10 +35,10 @@ a:hover{background:#15263a}
 </head>
 <body>
 <main>
-<h1>凌哥的世界 · 全息创作城</h1>
-<p>正在进入人物与事件演出。事实、来源和接入状态在证据桌。</p>
-<a href="./v3.2/">进入全息创作城</a>
-<a href="./docs/">打开证据桌</a>
+<h1>VANO · 000 产品门户</h1>
+<p>正在进入 VANO 公共产品门户。凌哥工作台（20260001）与宇泰李国强工作台（20260002）是两个独立客户实例。</p>
+<a href="./v42/000.html">进入 VANO 000 门户</a>
+<a href="./v42/">凌哥工作台 · 20260001</a>
 </main>
 </body>
 </html>

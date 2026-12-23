@@ -10,6 +10,8 @@
 
 线上：https://zhanglingshare.github.io/ling-studio/
 
+根地址进入 **VANO 000 公共产品门户**；凌哥工作台（20260001）在 `v42/`。
+
 覆盖前的旧站保存在 git tag `pre-possibility-studio`。
 
 ## 本地打开

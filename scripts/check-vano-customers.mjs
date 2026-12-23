@@ -44,6 +44,12 @@ if (VANO) {
   check(c2 && /不展示凌哥的专业逻辑/.test(c2.ui_content_boundary || ''), 'Yutai UI must not show Ling professional logic');
 }
 
+const rootEntry = read('index.html');
+check(rootEntry.includes('location.replace("./v42/000.html"'), 'root index.html must enter VANO 000 portal');
+check(rootEntry.includes('VANO · 000 产品门户'), 'root entry title must be VANO 000');
+const rootEntryScript = read('scripts/root_entry.py');
+check(rootEntryScript.includes('location.replace("./v42/000.html")'), 'root_entry.py must write VANO 000 entry');
+
 const index = read('v42/index.html');
 check(index.includes('assets/vano/customer-registry.js'), 'index.html must load customer registry');
 check(index.includes('id="vanoRegistryPanel"'), 'index.html settings must contain VANO registry panel');
