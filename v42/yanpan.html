@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04080d">
+<link rel="icon" href="data:,">
+<title>研判室 · 研究版 · 凌哥工作台</title>
+<meta name="description" content="凌哥工作台 · 研判室研究版：证据—机制—指标、可检验假设、模型参数由张凌锁定、版本可回退。">
+<link rel="stylesheet" href="assets/master00/master00.css">
+<style>
+  :root{
+    --bg:#04080d; --bg-2:#060d15; --panel:rgba(8,16,26,.78); --panel-2:rgba(10,20,32,.86);
+    --text:#f2f7fd; --text-2:#b3c5d7; --text-3:#748a9f; --text-4:#50667b;
+    --line:rgba(139,177,214,.16); --line-2:rgba(158,194,229,.28); --line-3:rgba(180,212,242,.42);
+    --amber:#ffa84b; --amber-2:#ffc27d; --amber-soft:rgba(255,168,75,.11);
+    --cyan:#72d3ff; --cyan-2:#4ca9d4; --cyan-soft:rgba(114,211,255,.10);
+    --mint:#69e3ba; --mint-soft:rgba(105,227,186,.10);
+    --violet:#b7a6ff; --violet-soft:rgba(183,166,255,.10);
+    --red:#ff8174; --red-soft:rgba(255,129,116,.10);
+    --sans:"Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:"DejaVu Sans Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0;width:100%;min-height:100%;background:var(--bg)}
+  body{
+    font-family:var(--sans);color:var(--text);overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+    background:
+      radial-gradient(1100px 620px at 78% -8%,rgba(55,110,155,.20),transparent 68%),
+      radial-gradient(860px 540px at 4% 38%,rgba(255,159,67,.055),transparent 68%),
+      linear-gradient(180deg,#04080d 0%,#050b12 46%,#04080d 100%);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(133,171,208,.038) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(133,171,208,.038) 1px,transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 50%,transparent 92%);
+    mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 50%,transparent 92%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.32;
+    background-image:radial-gradient(circle,rgba(188,220,250,.24) .55px,transparent .8px);
+    background-size:29px 29px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 12%,#000,transparent 68%);
+    mask-image:radial-gradient(ellipse at 50% 12%,#000,transparent 68%);
+  }
+  button,input,select{font:inherit;color:inherit}
+  button{background:none;border:0;padding:0;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+  [hidden]{display:none!important}
+  ::selection{background:rgba(255,168,75,.35);color:#fff}
+  :focus-visible{outline:2px solid var(--amber-2);outline-offset:3px;border-radius:4px}
+  .mono{font-family:var(--mono)}
+  .page{position:relative;z-index:1;width:100%;min-height:100vh}
+
+  /* ============================================================
+     ACCESS GATE
+     ============================================================ */
+  body.locked{overflow:hidden}
+  body.locked .page{filter:blur(18px) brightness(.36) saturate(.8);pointer-events:none;user-select:none}
+  .lock-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow:auto;background:
+      radial-gradient(760px 560px at 50% 40%,rgba(35,88,132,.32),transparent 70%),
+      radial-gradient(500px 380px at 24% 72%,rgba(255,159,67,.08),transparent 70%),
+      linear-gradient(180deg,#04080d 0%,#050c14 55%,#04080d 100%);}
+  .lock-gate::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(133,171,208,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(133,171,208,.045) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 44%,#000,transparent 78%);mask-image:radial-gradient(ellipse at 50% 44%,#000,transparent 78%)}
+  .lock-gate::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(circle,rgba(195,224,255,.28) .55px,transparent .8px);background-size:27px 27px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 66%);mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 66%)}
+  .lock-aura{position:absolute;left:50%;top:50%;width:min(720px,90vw);aspect-ratio:1/1;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}
+  .lock-aura i{position:absolute;border-radius:50%;display:block}
+  .lock-aura .la1{inset:4%;border:1px solid rgba(131,175,217,.12)}
+  .lock-aura .la2{inset:13%;border:1px dashed rgba(143,190,232,.16);animation:spin 48s linear infinite}
+  .lock-aura .la3{inset:24%;border:1px solid rgba(114,211,255,.13)}
+  .lock-aura .la4{inset:34%;border:1px solid rgba(255,168,75,.18);box-shadow:0 0 46px rgba(255,168,75,.06) inset,0 0 70px rgba(114,211,255,.04)}
+  .lock-frame{position:relative;z-index:2;width:min(444px,calc(100vw - 24px));margin:auto}
+  .lock-brand{display:flex;align-items:center;gap:9px;margin-bottom:14px;color:#deebf7;font-size:12px;font-weight:700;letter-spacing:.06em}
+  .lock-brand .brand-mark{width:20px;height:22px}
+  .lock-brand .brand-mark i{height:19px;width:6px}
+  .lock-brand .brand-mark i:last-child{left:11px;top:3px;height:16px}
+  .lock-brand em{font-style:normal;font-family:var(--mono);font-size:8px;letter-spacing:.13em;color:var(--text-3);font-weight:400;margin-left:4px;padding-left:9px;border-left:1px solid var(--line-2)}
+  .lock-card{position:relative;border:1px solid rgba(143,181,219,.26);border-radius:15px;padding:28px 27px 18px;background:linear-gradient(155deg,rgba(10,21,35,.93),rgba(5,12,21,.91));box-shadow:0 28px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.025) inset,0 0 60px rgba(114,211,255,.055);overflow:hidden}
+  .lock-card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(114,211,255,.55),rgba(255,168,75,.55),transparent)}
+  .lock-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin-bottom:17px;border:1px solid rgba(255,168,75,.46);background:radial-gradient(circle at 40% 32%,rgba(255,190,112,.19),rgba(7,14,23,.9) 68%);box-shadow:0 0 0 7px rgba(255,168,75,.035),0 0 24px rgba(255,168,75,.13)}
+  .lock-icon svg{width:21px;height:21px;color:#ffc681}
+  .lock-kicker{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:#8ec8e6}
+  .lock-kicker::before{content:"";width:16px;height:1px;background:var(--cyan)}
+  .lock-card h2{margin:9px 0 7px;font-size:28px;line-height:1.22;font-weight:900;letter-spacing:.03em;color:#f6faff}
+  .lock-desc{margin:0 0 20px;font-size:11.5px;line-height:1.75;color:var(--text-2)}
+  .lock-field{display:block;margin:0}
+  .lock-field>span{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.12em;color:var(--text-3);margin-bottom:7px}
+  .lock-input-row{display:flex;align-items:center;gap:0;border:1px solid rgba(145,186,226,.28);border-radius:8px;background:rgba(3,9,15,.72);overflow:hidden;transition:border-color .18s,box-shadow .18s}
+  .lock-input-row:focus-within{border-color:rgba(255,168,75,.64);box-shadow:0 0 0 3px rgba(255,168,75,.075),0 0 26px rgba(255,168,75,.07)}
+  .lock-input-row input{flex:1;min-width:0;height:47px;padding:0 13px;border:0;outline:0;background:transparent;color:#f4f9fe;font-family:var(--mono);font-size:15px;letter-spacing:.13em}
+  .lock-input-row input::placeholder{color:#53687c;font-family:var(--sans);font-size:12px;letter-spacing:.02em}
+  .lock-eye{height:47px;padding:0 12px;font-size:10px;color:var(--text-3);border-left:1px solid var(--line);flex:none;transition:color .18s}
+  .lock-eye:hover{color:#d6e7f5}
+  .lock-error{min-height:17px;padding-top:6px;font-size:10px;color:#ff9f94;letter-spacing:.01em;line-height:1.4}
+  .lock-submit{width:100%;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,168,75,.74);background:linear-gradient(180deg,#ffbe72,#ff9d3b);color:#1b0f02;font-size:12.5px;font-weight:800;letter-spacing:.06em;box-shadow:0 10px 26px rgba(255,159,67,.18),inset 0 1px 0 rgba(255,255,255,.38);transition:.18s}
+  .lock-submit:hover{filter:brightness(1.06)}
+  .lock-submit:disabled{opacity:.6;cursor:wait}
+  .lock-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:7.5px;letter-spacing:.05em;color:var(--text-3);line-height:1.4}
+  .lock-foot span:first-child{display:inline-flex;align-items:center;gap:6px}
+  .lock-foot i{width:4px;height:4px;border-radius:50%;background:var(--mint);box-shadow:0 0 6px rgba(105,227,186,.7)}
+  .lock-bottom{margin-top:14px;text-align:center;font-family:var(--mono);font-size:7.5px;letter-spacing:.08em;color:var(--text-4)}
+  .lock-card.shake{animation:lockShake .34s cubic-bezier(.36,.07,.19,.97) both}
+  @keyframes lockShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+  .relock-btn{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:rgba(8,15,24,.58);color:var(--text-3);font-family:var(--mono);font-size:8px;letter-spacing:.04em;white-space:nowrap;transition:.18s}
+  .relock-btn:hover{color:#ffd09a;border-color:rgba(255,168,75,.42)}
+  .relock-btn svg{width:10px;height:10px;flex:none}
+  @media (max-width:640px){
+    .lock-gate{padding:18px 12px}
+    .lock-frame{width:min(390px,calc(100vw - 20px))}
+    .lock-card{padding:22px 19px 16px}
+    .lock-card h2{font-size:25px}
+    .lock-icon{width:43px;height:43px;margin-bottom:14px}
+    .lock-desc{font-size:11px;margin-bottom:17px}
+    .relock-btn{display:none}
+    .lock-brand em{display:none}
+  }
+
+  /* ============================================================
+     CHROME
+     ============================================================ */
+  .topbar{
+    height:60px;padding:0 30px;display:flex;align-items:center;gap:24px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(4,8,13,.94),rgba(4,10,16,.72));
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  }
+  .brand{display:flex;align-items:center;gap:10px;flex:none;min-width:166px}
+  .brand-mark{position:relative;width:24px;height:26px;flex:none}
+  .brand-mark i{position:absolute;left:2px;width:7px;height:23px;background:linear-gradient(180deg,#ffbe76,#ff9135);border-radius:2px;transform:skewX(-18deg);box-shadow:0 0 16px rgba(255,159,67,.35)}
+  .brand-mark i:last-child{left:13px;top:4px;height:19px;opacity:.72}
+  .brand-name{font-size:15px;font-weight:800;letter-spacing:.045em;white-space:nowrap}
+  .brand-sub{font-family:var(--mono);font-size:8px;color:var(--text-3);letter-spacing:.13em;margin-left:6px;padding-left:8px;border-left:1px solid var(--line-2);white-space:nowrap}
+  .mainnav{display:flex;align-items:center;gap:18px;height:60px;min-width:0}
+  .mainnav span{font-size:11.5px;color:#8195a9;letter-spacing:.035em;white-space:nowrap;display:flex;align-items:center;height:60px;position:relative}
+  .mainnav span.active{color:#fff;font-weight:700}
+  .mainnav span.active::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:22px;height:2px;border-radius:2px;background:var(--amber);box-shadow:0 0 12px rgba(255,159,67,.85)}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+  .draft-chip{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border:1px solid rgba(255,168,75,.34);border-radius:999px;background:rgba(255,168,75,.08);font-family:var(--mono);font-size:9px;letter-spacing:.09em;color:#ffcf98;white-space:nowrap}
+  .draft-chip i{width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(255,168,75,.85)}
+  .date-mini{font-family:var(--mono);font-size:9px;color:var(--text-3);letter-spacing:.06em;white-space:nowrap}
+  .mobile-module{display:none;font-size:11px;color:var(--amber-2);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+
+  .subbar{
+    min-height:52px;padding:8px 30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);background:rgba(5,11,18,.80);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  .subbar-label{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--text-3);white-space:nowrap;display:flex;align-items:center;gap:9px}
+  .subbar-label::before{content:"";width:16px;height:1px;background:var(--cyan);box-shadow:0 0 8px rgba(114,211,255,.5)}
+  .mode-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:6px}
+  .mode-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border:1px solid var(--line);border-radius:4px;background:rgba(8,15,24,.55);font-family:var(--mono);font-size:8px;letter-spacing:.05em;color:var(--text-2);white-space:nowrap}
+  .mode-pill b{color:#dbeaf7;font-weight:600}
+  .mode-pill.own{border-color:rgba(255,168,75,.34);color:#ffd09a;background:rgba(255,168,75,.065)}
+  .mode-pill i{width:4px;height:4px;border-radius:50%;background:var(--mint);box-shadow:0 0 7px rgba(105,227,186,.7)}
+  .sub-right{margin-left:auto;display:flex;align-items:center;gap:9px;flex:none}
+  .hardpill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:#ffb4ab;padding:6px 10px;border:1px solid rgba(255,129,116,.28);border-radius:999px;background:rgba(255,129,116,.055);white-space:nowrap}
+  .hardpill i{width:4px;height:4px;background:var(--red);box-shadow:0 0 7px rgba(255,129,116,.8);border-radius:50%}
+  .hardpill.mint{color:#a9f1dc;border-color:rgba(105,227,186,.3);background:rgba(105,227,186,.06)}
+  .hardpill.mint i{background:var(--mint);box-shadow:0 0 7px rgba(105,227,186,.7)}
+
+  /* ============================================================
+     HEAD + SHARED
+     ============================================================ */
+  .kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:#8bc8e9;text-transform:uppercase}
+  .kicker::before{content:"";width:19px;height:1px;background:var(--cyan);box-shadow:0 0 8px rgba(114,211,255,.5)}
+  .kicker b{color:var(--amber);font-weight:700}
+  .screen-head{padding:34px 32px 22px;display:grid;grid-template-columns:156px minmax(0,1fr) auto;gap:28px;align-items:end;border-bottom:1px solid var(--line);margin-bottom:20px;position:relative;overflow:hidden}
+  .screen-head::after{content:"";position:absolute;right:0;top:0;width:520px;height:100%;pointer-events:none;background:radial-gradient(ellipse at 80% 30%,rgba(255,168,75,.075),transparent 68%)}
+  .screen-index-big{font-family:var(--mono);font-size:76px;line-height:.82;font-weight:700;letter-spacing:-.06em;color:rgba(255,168,75,.90);text-shadow:0 0 34px rgba(255,168,75,.18)}
+  .screen-title-wrap{position:relative;z-index:1}
+  .screen-title-wrap h2{margin:7px 0 7px;font-size:40px;line-height:1.1;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .edition-pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid rgba(114,211,255,.34);border-radius:3px;background:rgba(114,211,255,.075);font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#a9e5ff;font-weight:600;vertical-align:middle}
+  .screen-title-wrap p{margin:0;font-size:12.5px;line-height:1.78;color:var(--text-2);max-width:800px}
+  .screen-title-wrap p b{color:#eaf3fc;font-weight:700}
+  .screen-seal{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-bottom:4px;text-align:right}
+  .seal-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:4px;border:1px solid rgba(255,168,75,.4);color:#ffd2a2;background:rgba(255,168,75,.07);font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;white-space:nowrap}
+  .seal-badge i{width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(255,168,75,.85)}
+  .seal-badge.mint{border-color:rgba(105,227,186,.38);color:#b6f0dc;background:rgba(105,227,186,.07)}
+  .seal-badge.mint i{background:var(--mint);box-shadow:0 0 8px rgba(105,227,186,.78)}
+  .seal-note{font-family:var(--mono);font-size:8px;letter-spacing:.09em;color:var(--text-3)}
+
+  .panel{position:relative;border:1px solid var(--line);border-radius:12px;background:linear-gradient(165deg,rgba(9,18,29,.86),rgba(5,12,20,.80));box-shadow:0 16px 44px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025);overflow:hidden}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(12,24,37,.62),rgba(7,15,24,.2))}
+  .panel-title{display:flex;align-items:center;gap:9px;min-width:0}
+  .panel-num{font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:var(--amber);border:1px solid rgba(255,168,75,.3);background:rgba(255,168,75,.065);border-radius:3px;padding:3px 5px;flex:none}
+  .panel-title h3{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.035em;white-space:nowrap}
+  .panel-sub{font-family:var(--mono);font-size:7.5px;letter-spacing:.09em;color:var(--text-3);white-space:nowrap}
+  .panel-body{padding:14px 15px}
+  .tag{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border:1px solid var(--line);border-radius:3px;font-family:var(--mono);font-size:8px;letter-spacing:.05em;color:var(--text-2);white-space:nowrap;line-height:1.2}
+  .tag.amber{color:#ffd0a0;border-color:rgba(255,168,75,.32);background:rgba(255,168,75,.07)}
+  .tag.cyan{color:#a9e5ff;border-color:rgba(114,211,255,.3);background:rgba(114,211,255,.065)}
+  .tag.mint{color:#a9f1dc;border-color:rgba(105,227,186,.3);background:rgba(105,227,186,.065)}
+  .tag.red{color:#ffb9b0;border-color:rgba(255,129,116,.3);background:rgba(255,129,116,.06)}
+  .tag.pale{color:#9db3c7}
+
+  /* ============================================================
+     WORKBENCH GRID
+     ============================================================ */
+  .workbench{padding:0 32px;display:grid;grid-template-columns:260px minmax(0,1fr) 320px;grid-template-areas:"left main right";gap:14px;align-items:start}
+  .left-col{grid-area:left}
+  .center-col{grid-area:main}
+  .right-col{grid-area:right;display:flex;flex-direction:column;gap:14px;min-width:0}
+
+  /* left: materials */
+  .dropzone{border:1px dashed rgba(139,177,214,.34);border-radius:9px;padding:15px 12px;text-align:center;background:rgba(6,14,23,.5);transition:.18s}
+  .dropzone:hover{border-color:rgba(255,168,75,.46);background:rgba(255,168,75,.035)}
+  .dropzone svg{width:19px;height:19px;color:#8fc9e8;display:block;margin:0 auto 6px}
+  .dropzone b{display:block;font-size:10.5px;font-weight:700;color:#dbe9f6;letter-spacing:.02em}
+  .dropzone span{display:block;margin-top:4px;font-size:8.5px;line-height:1.55;color:var(--text-3)}
+  .file-list{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+  .file{display:flex;gap:9px;padding:8px 9px;border:1px solid var(--line);border-radius:7px;background:rgba(6,13,21,.58)}
+  .file-type{width:27px;height:33px;border-radius:4px;border:1px solid rgba(255,168,75,.32);background:rgba(255,168,75,.065);color:#ffca8f;font-family:var(--mono);font-size:7px;display:grid;place-items:center;flex:none}
+  .file-meta{min-width:0}
+  .file-meta b{display:block;font-size:9.5px;font-weight:700;line-height:1.4;color:#e4eef8;word-break:break-all}
+  .file-meta span{display:block;margin-top:3px;font-family:var(--mono);font-size:7px;letter-spacing:.03em;color:var(--text-3)}
+  .side-block{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+  .side-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--text-3);margin-bottom:8px}
+  .side-label b{color:var(--cyan);font-weight:600;letter-spacing:.04em}
+  .question-box{border-left:2px solid var(--amber);border-radius:0 6px 6px 0;padding:9px 10px;background:rgba(255,168,75,.055);font-size:10.5px;line-height:1.68;color:#f0f6fc}
+  .question-box small{display:block;margin-top:6px;font-family:var(--mono);font-size:7px;letter-spacing:.06em;color:#c79b68}
+  .mod-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mod{position:relative;display:flex;align-items:center;gap:6px;min-height:28px;padding:0 7px;border:1px solid var(--line);border-radius:5px;background:rgba(6,13,21,.5);font-size:9px;color:#a9bdcf;cursor:pointer;user-select:none;transition:.15s}
+  .mod:hover{border-color:var(--line-2);color:#e4eff9}
+  .mod input{position:absolute;opacity:0;pointer-events:none}
+  .mod .box{width:11px;height:11px;border-radius:2.5px;border:1px solid rgba(139,177,214,.4);display:grid;place-items:center;flex:none;transition:.15s}
+  .mod .box::after{content:"";width:7px;height:4px;border-left:1.5px solid #201204;border-bottom:1.5px solid #201204;transform:rotate(-45deg) translateY(-1px);opacity:0}
+  .mod:has(input:checked){border-color:rgba(255,168,75,.34);background:rgba(255,168,75,.065);color:#f4eadf}
+  .mod:has(input:checked) .box{background:linear-gradient(180deg,#ffc079,#ff9f3f);border-color:#ffb466}
+  .mod:has(input:checked) .box::after{opacity:1}
+  .mod-note{margin-top:9px;font-size:8.5px;line-height:1.6;color:var(--text-3)}
+  @media (max-width:400px){.mod-list{grid-template-columns:1fr 1fr}}
+
+  /* center: evidence graph */
+  .center-col .panel-body{padding:10px 15px 15px}
+  .graph-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 0 8px;font-family:var(--mono);font-size:7.5px;letter-spacing:.05em;color:var(--text-3)}
+  .graph-legend span{display:inline-flex;align-items:center;gap:5px}
+  .graph-legend i{width:6px;height:6px;border-radius:2px;display:block}
+  .graph-legend .le{background:var(--cyan)} .graph-legend .lm{background:var(--amber)} .graph-legend .li{background:var(--mint)} .graph-legend .lf{background:var(--red)}
+  .causal{position:relative;height:342px;border:1px solid rgba(139,177,214,.12);border-radius:8px;background:
+      linear-gradient(180deg,rgba(10,22,35,.5),rgba(5,12,20,.32)),
+      radial-gradient(circle at 50% 48%,rgba(114,211,255,.055),transparent 62%);
+    overflow:hidden}
+  .causal::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(133,171,208,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(133,171,208,.04) 1px,transparent 1px);background-size:34px 34px}
+  .causal svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .causal .wires path{fill:none;stroke:rgba(140,184,224,.3);stroke-width:1.1}
+  .causal .wires path.hot{stroke:rgba(255,168,75,.62);stroke-width:1.3;stroke-dasharray:3 4}
+  .causal .wires path.mint{stroke:rgba(105,227,186,.42)}
+  .graph-col-label{position:absolute;top:9px;font-family:var(--mono);font-size:7.5px;letter-spacing:.13em;color:var(--text-3);z-index:2}
+  .graph-col-label.c1{left:14px} .graph-col-label.c2{left:38%} .graph-col-label.c3{right:14px}
+  .gnode{position:absolute;z-index:2;border:1px solid var(--line-2);border-radius:6px;background:linear-gradient(155deg,rgba(11,23,37,.94),rgba(6,13,22,.92));box-shadow:0 6px 18px rgba(0,0,0,.28);padding:7px 8px;min-width:0}
+  .gnode .gn-top{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:3px}
+  .gnode b{display:block;font-size:9.5px;line-height:1.4;color:#eaf3fb;font-weight:700}
+  .gnode .gid{font-family:var(--mono);font-size:7px;letter-spacing:.05em;color:var(--text-3)}
+  .gnode .gsub{display:block;font-size:8px;line-height:1.45;color:var(--text-3)}
+  .gnode.e{border-left:2px solid rgba(114,211,255,.62)}
+  .gnode.m{border-left:2px solid rgba(255,168,75,.72)}
+  .gnode.i{border-left:2px solid rgba(105,227,186,.62)}
+  .gnode.e{width:26%;left:2%}
+  .gnode.m{width:28%;left:36%}
+  .gnode.i{width:26%;left:72%}
+  .gnode.n1{top:42px} .gnode.n2{top:140px} .gnode.n3{top:238px}
+  .gnode .dot{width:5px;height:5px;border-radius:50%;display:inline-block;flex:none}
+  .gnode.e .dot{background:var(--cyan);box-shadow:0 0 6px rgba(114,211,255,.6)}
+  .gnode.m .dot{background:var(--amber);box-shadow:0 0 6px rgba(255,168,75,.6)}
+  .gnode.i .dot{background:var(--mint);box-shadow:0 0 6px rgba(105,227,186,.6)}
+  .hyp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+  .hyp{border:1px solid var(--line);border-radius:8px;padding:10px 10px 9px;background:rgba(6,13,21,.55);position:relative;min-width:0}
+  .hyp:first-child{border-color:rgba(255,168,75,.34);background:rgba(255,168,75,.04)}
+  .hyp-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+  .hyp-id{font-family:var(--mono);font-size:8px;letter-spacing:.09em;color:var(--cyan);font-weight:700}
+  .hyp h4{margin:0 0 6px;font-size:10px;line-height:1.56;font-weight:700;color:#eef6fd;min-height:46px}
+  .hyp-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+  .hyp-foot{padding-top:7px;border-top:1px dashed rgba(139,177,214,.18);font-size:8px;line-height:1.5;color:var(--text-3)}
+  .hyp-foot b{color:#b9cde0;font-weight:600}
+
+  /* right: parameter console */
+  .param-panel .panel-body{padding:12px 14px 14px}
+  .param-state{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border:1px solid rgba(255,168,75,.26);border-radius:7px;background:rgba(255,168,75,.05);margin-bottom:12px}
+  .param-state .ps-left{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:#ffd2a2}
+  .param-state .ps-left i{width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 7px rgba(255,168,75,.8)}
+  .param-state.unlocked{border-color:rgba(105,227,186,.34);background:rgba(105,227,186,.055)}
+  .param-state.unlocked .ps-left{color:#a9f1dc}
+  .param-state.unlocked .ps-left i{background:var(--mint);box-shadow:0 0 7px rgba(105,227,186,.8)}
+  .param-ver{font-family:var(--mono);font-size:7.5px;color:var(--text-3);letter-spacing:.03em;white-space:nowrap}
+  .param-group{margin-bottom:11px}
+  .param-group-title{font-family:var(--mono);font-size:7.5px;letter-spacing:.11em;color:var(--text-3);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+  .param-group-title::after{content:"";height:1px;flex:1;background:var(--line)}
+  .prow{display:grid;grid-template-columns:92px minmax(0,1fr) 42px;align-items:center;gap:8px;min-height:27px}
+  .prow.wide{grid-template-columns:92px minmax(0,1fr);}
+  .prow label{font-size:9px;color:#aabed0;white-space:nowrap}
+  .prow .pval{font-family:var(--mono);font-size:8px;color:#eaf3fc;text-align:right;white-space:nowrap}
+  .prow .ptext{font-family:var(--mono);font-size:8px;color:#c4d6e7;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:99px;background:rgba(139,177,214,.25);outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#ffb35d;border:1px solid rgba(255,225,190,.75);box-shadow:0 0 8px rgba(255,168,75,.42);cursor:pointer}
+  input[type=range]:disabled{opacity:.48;cursor:not-allowed}
+  input[type=range]:disabled::-webkit-slider-thumb{background:#7e94a9;border-color:#a9bbcc;box-shadow:none;cursor:not-allowed}
+  .prow input[type=number]{width:100%;height:24px;border:1px solid var(--line);border-radius:4px;background:rgba(4,10,17,.7);font-family:var(--mono);font-size:8px;color:#eaf3fc;padding:0 5px;text-align:right;outline:0}
+  .prow input[type=number]:disabled{opacity:.55;color:#a9bbcc}
+  .prow input[type=number]:focus{border-color:rgba(255,168,75,.55)}
+  .param-note{font-size:8.5px;line-height:1.6;color:var(--text-3);margin:9px 0 0}
+  .param-note b{color:#ffd0a0;font-weight:600}
+  .param-diff{margin-top:8px;padding:7px 8px;border:1px dashed rgba(255,168,75,.28);border-radius:5px;font-family:var(--mono);font-size:7.5px;line-height:1.55;color:#d8b48d;background:rgba(255,168,75,.035)}
+  .param-confirm{margin-top:9px;padding:9px;border:1px solid rgba(105,227,186,.32);border-radius:6px;background:rgba(105,227,186,.055)}
+  .param-confirm p{margin:0 0 8px;font-size:8.5px;line-height:1.55;color:#cfe9df}
+  .confirm-btns{display:flex;gap:6px}
+  .btn{height:31px;padding:0 12px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.03em;border:1px solid var(--line-2);color:#d3e1ef;background:rgba(10,18,28,.62);transition:.18s;white-space:nowrap}
+  .btn:hover{border-color:var(--line-3);color:#fff;background:rgba(13,24,37,.8)}
+  .btn.primary{border-color:rgba(255,168,75,.75);color:#1c1104;background:linear-gradient(180deg,#ffbe72,#ff9f3e);box-shadow:0 8px 22px rgba(255,159,67,.18),inset 0 1px 0 rgba(255,255,255,.38)}
+  .btn.primary:hover{filter:brightness(1.06);color:#1a0e02}
+  .btn.small{height:27px;padding:0 9px;font-size:9px}
+  .btn.ghost{background:rgba(6,13,21,.48);color:#a9bdcf}
+  .btn.full{width:100%}
+  .param-actions{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+  .param-actions-row{display:flex;gap:6px}
+  .param-actions-row .btn{flex:1}
+  .version-list{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+  .version{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(139,177,214,.14)}
+  .version:last-child{border-bottom:0;padding-bottom:0}
+  .v-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);margin-top:4px;flex:none;box-shadow:0 0 7px rgba(255,168,75,.65)}
+  .v-dot.off{background:#4e6478;box-shadow:none}
+  .v-meta{min-width:0}
+  .v-meta b{display:block;font-family:var(--mono);font-size:8px;font-weight:600;color:#dbe9f6;letter-spacing:.03em}
+  .v-meta span{display:block;margin-top:2px;font-size:8px;line-height:1.5;color:var(--text-3)}
+  .boundary-list{display:flex;flex-direction:column;gap:7px}
+  .boundary-item{display:flex;gap:8px;font-size:9px;line-height:1.55;color:#aebfd0}
+  .boundary-item i{width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-top:5px;flex:none;box-shadow:0 0 6px rgba(114,211,255,.55)}
+  .boundary-item b{color:#e3eef9;font-weight:600}
+
+  /* ============================================================
+     DIAGNOSTICS
+     ============================================================ */
+  .block{padding:28px 32px 0}
+  .block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+  .block-head h3{margin:7px 0 0;font-size:23px;line-height:1.24;font-weight:800;letter-spacing:.015em}
+  .block-head p{margin:6px 0 0;font-size:11.5px;line-height:1.68;color:var(--text-2);max-width:720px}
+  .block-index{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--text-3);white-space:nowrap;text-align:right}
+  .diag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .diag .panel-body{padding:14px 15px 13px}
+  .bars{display:flex;flex-direction:column;gap:11px}
+  .bar-row{display:grid;grid-template-columns:72px minmax(0,1fr) 54px;gap:9px;align-items:center}
+  .bar-row label{font-size:9.5px;color:#b7c9da}
+  .bar-track{height:7px;border-radius:99px;background:rgba(139,177,214,.12);overflow:hidden;position:relative}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(114,211,255,.55),rgba(114,211,255,.95));box-shadow:0 0 12px rgba(114,211,255,.25)}
+  .bar-fill.amber{background:linear-gradient(90deg,rgba(255,168,75,.5),rgba(255,168,75,.95));box-shadow:0 0 12px rgba(255,168,75,.22)}
+  .bar-val{font-family:var(--mono);font-size:8px;color:#dfeefb;text-align:right;white-space:nowrap}
+  .chart-note{margin:11px 0 0;font-size:8.5px;line-height:1.55;color:var(--text-3);display:flex;gap:6px;align-items:flex-start}
+  .chart-note::before{content:"↳";color:var(--cyan);flex:none}
+  .tornado{display:flex;flex-direction:column;gap:9px}
+  .tor-row{display:grid;grid-template-columns:76px minmax(0,1fr) 56px;gap:9px;align-items:center}
+  .tor-row label{font-size:9px;color:#b7c9da;white-space:nowrap}
+  .tor-track{height:14px;position:relative;border-radius:3px;background:rgba(139,177,214,.08)}
+  .tor-track::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(196,219,240,.45)}
+  .tor-bar{position:absolute;top:2px;bottom:2px;border-radius:2px}
+  .tor-bar.neg{right:50%;background:linear-gradient(90deg,rgba(255,129,116,.35),rgba(255,129,116,.85))}
+  .tor-bar.pos{left:50%;background:linear-gradient(90deg,rgba(105,227,186,.85),rgba(105,227,186,.35))}
+  .tor-val{font-family:var(--mono);font-size:8px;text-align:right;white-space:nowrap;color:#dfeefb}
+  .hist-wrap{display:flex;align-items:flex-end;gap:3px;height:112px;padding:0 2px;border-bottom:1px solid rgba(139,177,214,.22);position:relative}
+  .hist-wrap::before{content:"";position:absolute;left:0;right:0;top:24%;border-top:1px dashed rgba(255,168,75,.25);pointer-events:none}
+  .hbar{flex:1;min-width:3px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,rgba(114,211,255,.85),rgba(114,211,255,.28));opacity:.9}
+  .hbar.mid{background:linear-gradient(180deg,rgba(255,168,75,.95),rgba(255,168,75,.35));box-shadow:0 0 12px rgba(255,168,75,.25)}
+  .hist-axis{display:flex;justify-content:space-between;gap:6px;margin-top:7px;font-family:var(--mono);font-size:7.5px;color:var(--text-3);letter-spacing:.02em}
+  .hist-axis b{color:#e7f2fb;font-weight:600}
+  .check-list{display:flex;flex-direction:column;gap:8px}
+  .check-row{display:flex;align-items:flex-start;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:rgba(6,13,21,.45)}
+  .check-row i{width:7px;height:7px;border-radius:50%;margin-top:4px;flex:none}
+  .check-row.ok i{background:var(--mint);box-shadow:0 0 7px rgba(105,227,186,.6)}
+  .check-row.warn i{background:var(--amber);box-shadow:0 0 7px rgba(255,168,75,.6)}
+  .check-row.bad i{background:var(--red);box-shadow:0 0 7px rgba(255,129,116,.6)}
+  .check-row b{display:block;font-size:9.5px;font-weight:700;color:#e5eff9;line-height:1.45}
+  .check-row span{display:block;margin-top:2px;font-size:8.5px;line-height:1.5;color:var(--text-3)}
+  .check-quote{margin-top:10px;padding:8px 9px;border-left:2px solid var(--amber);background:rgba(255,168,75,.045);font-size:8.5px;line-height:1.6;color:#cbb290;border-radius:0 5px 5px 0}
+
+  /* ============================================================
+     MEMO
+     ============================================================ */
+  .memo-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:14px;align-items:start}
+  .memo-card .panel-body{padding:15px 16px 14px}
+  .memo-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+  .memo-q{margin:0 0 13px;font-size:14px;line-height:1.6;font-weight:800;letter-spacing:.015em;color:#f4f9ff}
+  .memo-q small{display:block;margin-bottom:5px;font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:var(--cyan);font-weight:500}
+  .memo-block{padding-top:11px;margin-top:11px;border-top:1px solid var(--line)}
+  .memo-block:first-of-type{padding-top:0;margin-top:0;border-top:0}
+  .memo-block h4{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-family:var(--mono);font-size:8px;font-weight:600;letter-spacing:.1em;color:#9ec6e2}
+  .memo-block h4 i{width:4px;height:4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px rgba(114,211,255,.55)}
+  .memo-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .memo-list li{display:flex;gap:8px;font-size:10px;line-height:1.68;color:#d5e2ef}
+  .memo-list li em{font-style:normal;font-family:var(--mono);font-size:8px;color:var(--amber);flex:none;margin-top:2px}
+  .memo-list.falsify li em{color:var(--red)}
+  .memo-list.falsify li{color:#e3d5d1}
+  .memo-task{display:flex;gap:7px;flex-wrap:wrap;margin-top:2px}
+  .task-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:rgba(6,13,21,.5);font-size:8.5px;color:#c4d5e5}
+  .task-chip b{font-family:var(--mono);font-size:7px;color:var(--amber);font-weight:600}
+  .memo-disclaimer{margin-top:12px;padding:8px 9px;border:1px dashed rgba(255,168,75,.28);border-radius:5px;background:rgba(255,168,75,.035);font-size:8.5px;line-height:1.6;color:#cbb08b}
+  .output-card .panel-body{padding:15px 16px 14px}
+  .output-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+  .output-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 9px;border:1px solid var(--line);border-radius:6px;background:rgba(6,13,21,.46)}
+  .output-item b{display:block;font-size:9.5px;font-weight:700;color:#e8f1fa;line-height:1.4}
+  .output-item span{display:block;margin-top:2px;font-size:8px;color:var(--text-3);line-height:1.4}
+  .output-item code{font-family:var(--mono);font-size:7px;color:#9ec6e2;border:1px solid rgba(114,211,255,.23);border-radius:3px;padding:3px 5px;white-space:nowrap}
+  .output-actions{display:flex;flex-direction:column;gap:7px}
+  .output-actions-row{display:flex;gap:6px}
+  .output-actions-row .btn{flex:1}
+  .output-note{margin:10px 0 0;font-size:8.5px;line-height:1.6;color:var(--text-3)}
+  .output-note b{color:#ffd0a0;font-weight:600}
+  .record-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-family:var(--mono);font-size:7.5px;letter-spacing:.04em;color:var(--text-3)}
+  .record-row b{color:#cfe0ef;font-weight:600}
+
+  /* footer + toast */
+  .foot{margin-top:44px;padding:17px 32px 26px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:var(--text-4);line-height:1.6}
+  .foot-dot{display:inline-flex;align-items:center;gap:7px}
+  .foot-dot i{width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 7px rgba(255,168,75,.65)}
+  .foot-dot b{color:#aebfd0;font-weight:600;letter-spacing:.04em}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);z-index:900;max-width:calc(100vw - 32px);padding:9px 13px;border:1px solid rgba(255,168,75,.36);border-radius:7px;background:rgba(8,17,28,.96);color:#ffe0bc;font-size:10px;line-height:1.5;letter-spacing:.02em;box-shadow:0 16px 44px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* integrated workbench: cap content width on wide screens */
+  .screen-head,.workbench,.block,.foot{max-width:1480px;margin-left:auto;margin-right:auto}
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width:1260px){
+    .mainnav{gap:13px}
+    .brand-sub{display:none}
+    .workbench{grid-template-columns:244px minmax(0,1fr);grid-template-areas:"left main" "right right"}
+    .right-col{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:start}
+    .param-panel{height:100%}
+  }
+  @media (max-width:1120px){
+    .mainnav{display:none}
+    .mobile-module{display:block}
+    .topbar{gap:16px}
+    .hyp-row{grid-template-columns:1fr}
+    .hyp h4{min-height:0}
+  }
+  @media (max-width:960px){
+    .screen-head{grid-template-columns:100px minmax(0,1fr);gap:20px;align-items:start}
+    .screen-index-big{font-size:58px}
+    .screen-title-wrap h2{font-size:34px}
+    .screen-seal{grid-column:2;align-items:flex-start;text-align:left;padding-bottom:0}
+    .diag-grid{grid-template-columns:1fr}
+    .memo-grid{grid-template-columns:1fr}
+    .right-col{grid-template-columns:1fr}
+  }
+  @media (max-width:800px){
+    .workbench{grid-template-columns:1fr;grid-template-areas:"left" "main" "right"}
+    .causal{height:auto;min-height:0;padding:28px 10px 12px;overflow:visible}
+    .causal svg.wires{display:none}
+    .graph-col-label{display:none}
+    .gnode{position:relative;width:auto!important;left:auto!important;top:auto!important;margin:0 0 7px}
+    .gnode.e,.gnode.m,.gnode.i{width:auto;left:auto}
+    .gnode.n1,.gnode.n2,.gnode.n3{top:auto}
+    .causal::after{content:"";display:block;position:absolute;left:18px;top:58px;bottom:58px;width:1px;background:linear-gradient(180deg,var(--cyan),var(--amber),var(--mint))}
+    .gnode{margin-left:22px}
+    .causal{padding-left:10px}
+  }
+  @media (max-width:640px){
+    .topbar{padding:0 16px;height:56px;gap:12px}
+    .brand{min-width:0}
+    .brand-name{font-size:14px}
+    .brand-mark{width:21px;height:23px}
+    .brand-mark i{width:6px;height:20px}
+    .brand-mark i:last-child{left:11px;top:3px;height:17px}
+    .mobile-module{font-size:10px}
+    .top-right{gap:6px}
+    .date-mini{display:none}
+    .draft-chip{height:26px;padding:0 8px;font-size:8px}
+    .subbar{padding:8px 16px;gap:8px}
+    .subbar-label{width:100%}
+    .sub-right{margin-left:0;width:100%}
+    .hardpill{margin-left:auto}
+    .screen-head{padding:25px 16px 18px;grid-template-columns:64px minmax(0,1fr);gap:15px}
+    .screen-index-big{font-size:46px}
+    .screen-title-wrap h2{font-size:29px;gap:8px}
+    .edition-pill{height:20px;font-size:7.5px}
+    .screen-title-wrap p{font-size:11.5px;line-height:1.75}
+    .screen-seal{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;text-align:left;gap:8px}
+    .workbench{padding:0 12px;gap:12px}
+    .panel-head{padding:12px 12px 11px}
+    .panel-body{padding:12px}
+    .center-col .panel-body{padding:5px 11px 12px}
+    .causal{padding:28px 8px 10px}
+    .gnode{margin-left:18px}
+    .hyp-row{gap:8px}
+    .block{padding:24px 16px 0}
+    .block-head{flex-direction:column;align-items:flex-start;gap:7px}
+    .block-head h3{font-size:20px}
+    .block-index{text-align:left;white-space:normal}
+    .bar-row{grid-template-columns:66px minmax(0,1fr) 50px;gap:7px}
+    .tor-row{grid-template-columns:68px minmax(0,1fr) 52px;gap:7px}
+    .hist-wrap{height:96px;gap:2px}
+    .foot{padding:16px 16px 24px;font-size:7.5px;flex-direction:column;align-items:flex-start;gap:7px}
+  }
+  @media (max-width:400px){
+    .gnode{margin-left:14px}
+    .causal{padding-left:7px}
+    .mod-list{grid-template-columns:1fr}
+    .output-actions-row,.param-actions-row{flex-direction:column}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body class="locked">
+<div class="page">
+
+  <!-- ================= SHARED WORKBENCH HEADER ================= -->
+  <header class="m00-top">
+    <a class="m00-brand" href="./index.html"><span class="m00-logo"><i></i><i></i></span>凌哥工作台</a>
+    <nav class="m00-nav" aria-label="工作台主导航">
+      <a href="./index.html">首页</a>
+      <a href="./01.html">个人画像</a>
+      <a href="./02-editorial.html">价值势能</a>
+      <a href="./index.html#explore">探索空间</a>
+      <a href="./04-observe.html">精准表达与传播</a>
+      <a href="./research/05.html">产业决策</a>
+      <a href="./research/06.html">数学馆</a>
+      <a href="./design07/index.html">创意设计局</a>
+      <a href="./dispatch.html">调度中心</a>
+      <a class="active" aria-current="page" href="./yanpan.html">研判室</a>
+    </nav>
+    <div class="m00-topright">
+      <span class="m00-pill"><i></i>研究版 · 参数锁定</span>
+      <span class="m00-pagenum">R</span>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <div class="subbar-label">RESEARCH ROOM / 参数与规则</div>
+    <div class="mode-strip" aria-label="研究版状态">
+      <span class="mode-pill own">RESEARCH EDITION · 研究版</span>
+      <span class="mode-pill"><b>research.algo.v0.1</b></span>
+      <span class="mode-pill">模型 <b>qwen2.5:32b · 本地</b></span>
+      <span class="mode-pill"><i></i>AI 只提候选</span>
+    </div>
+    <div class="sub-right">
+      <span class="hardpill"><i></i>上传 / 内部材料 · 仅内网</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================================================
+         HEADER
+         ============================================================ -->
+    <section class="screen-head">
+      <div class="screen-index-big" aria-hidden="true">R</div>
+      <div class="screen-title-wrap">
+        <div class="kicker"><b>RESEARCH ROOM</b> / 研究版研判</div>
+        <h2>研判室 <span class="edition-pill">研究版 · 参数由张凌锁定</span></h2>
+        <p>不是给一句结论，而是把材料拆成<b>可检验假设、证据链、机制路径与观测指标</b>。模型只提出候选解释与不确定度；权重、阈值、评分规则与改判条件由你设定并锁定。</p>
+      </div>
+      <div class="screen-seal">
+        <span class="seal-badge"><i></i>PARAMETERS BY OWNER</span>
+        <span class="seal-note">ALGO research.algo.v0.1 · 可回退</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WORKBENCH
+         ============================================================ -->
+    <section class="workbench" aria-label="研究工作台">
+
+      <!-- LEFT: materials & modules -->
+      <aside class="panel left-col" aria-label="材料与研究问题">
+        <div class="panel-head">
+          <div class="panel-title"><span class="panel-num">01</span><h3>材料与问题</h3></div>
+          <span class="panel-sub">2 DOCS</span>
+        </div>
+        <div class="panel-body">
+          <div class="dropzone" role="button" tabindex="0" data-demo="上传入口示意：正式版仅在本机解析，文本只发内网 AI，不出内网。">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V5m0 0L7.8 9.2M12 5l4.2 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.5v2.2A1.8 1.8 0 006.8 19.5h10.4a1.8 1.8 0 001.8-1.8v-2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <b>拖入报告 / 纪要 / 数据表</b>
+            <span>PDF · DOCX · XLSX · PPTX · TXT · MD<br>单文件 ≤ 40MB · 仅内网解析</span>
+          </div>
+          <div class="file-list">
+            <div class="file">
+              <span class="file-type">PDF</span>
+              <div class="file-meta"><b>宇泰高科云谷_2026Q3经营分析报告.pdf</b><span>3 页 · 870 字 · 已解析</span></div>
+            </div>
+            <div class="file">
+              <span class="file-type">DOC</span>
+              <div class="file-meta"><b>园区算力招商备忘录_1120.docx</b><span>4 页 · 1,240 字 · 已解析</span></div>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <div class="side-label"><span>RESEARCH QUESTION</span><b>可检验</b></div>
+            <div class="question-box">
+              算力需求的高增长，能否转化为可持续的毛利与现金流？
+              <small>RQ-03 · 时间窗：2025Q1—2026Q3</small>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <div class="side-label"><span>MODULES / 分析模块</span><b>6 SELECTED</b></div>
+            <div class="mod-list">
+              <label class="mod"><input type="checkbox" checked><span class="box"></span>结构诊断</label>
+              <label class="mod"><input type="checkbox" checked><span class="box"></span>机制路径</label>
+              <label class="mod"><input type="checkbox" checked><span class="box"></span>情景模拟</label>
+              <label class="mod"><input type="checkbox" checked><span class="box"></span>敏感性</label>
+              <label class="mod"><input type="checkbox" checked><span class="box"></span>反证检查</label>
+              <label class="mod"><input type="checkbox" checked><span class="box"></span>关系网络</label>
+            </div>
+            <p class="mod-note">模块只决定“查什么”，不改变权重与阈值；后者在右侧参数控制台由你单独锁定。</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: evidence mechanism indicators -->
+      <section class="panel center-col" aria-label="证据、机制与指标">
+        <div class="panel-head">
+          <div class="panel-title"><span class="panel-num">02</span><h3>证据 — 机制 — 指标</h3></div>
+          <span class="panel-sub">12 EVIDENCE · 3 HYPOTHESES</span>
+        </div>
+        <div class="panel-body">
+          <div class="graph-legend">
+            <span><i class="le"></i>E 证据节点</span>
+            <span><i class="lm"></i>M 机制节点</span>
+            <span><i class="li"></i>I 观测指标</span>
+            <span><i class="lf"></i>虚线 = 当前主假设路径</span>
+          </div>
+          <div class="causal" aria-label="证据到机制到指标的因果关系示意">
+            <span class="graph-col-label c1">EVIDENCE / 证据</span>
+            <span class="graph-col-label c2">MECHANISM / 机制</span>
+            <span class="graph-col-label c3">INDICATOR / 指标</span>
+            <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <!-- E -> M -->
+              <path d="M28 21 C32 21,32 18,36 18"/>
+              <path d="M28 21 C32 21,32 46,36 46" class="hot"/>
+              <path d="M28 51 C32 51,32 46,36 46" class="hot"/>
+              <path d="M28 51 C32 51,32 72,36 72"/>
+              <path d="M28 80 C32 80,32 18,36 18"/>
+              <path d="M28 80 C32 80,32 72,36 72"/>
+              <!-- M -> I -->
+              <path d="M64 18 C68 18,68 46,72 46" class="mint"/>
+              <path d="M64 46 C68 46,68 22,72 22" class="hot"/>
+              <path d="M64 72 C68 72,68 22,72 22"/>
+              <path d="M64 72 C68 72,68 78,72 78" class="mint"/>
+            </svg>
+
+            <div class="gnode e n1"><div class="gn-top"><span class="gid">E1 · P1</span><i class="dot"></i></div><b>营收连续 6 季增长</b><span class="gsub">2026Q3 同比 +12.4%</span></div>
+            <div class="gnode e n2"><div class="gn-top"><span class="gid">E2 · P2</span><i class="dot"></i></div><b>平台软件毛利率 41.2%</b><span class="gsub">高于硬件结构 8.6pp</span></div>
+            <div class="gnode e n3"><div class="gn-top"><span class="gid">E3 · P3</span><i class="dot"></i></div><b>头部客户复购 61%</b><span class="gsub">较上季 +4.0pp</span></div>
+
+            <div class="gnode m n1"><div class="gn-top"><span class="gid">M1</span><i class="dot"></i></div><b>需求扩张</b><span class="gsub">订单增长但结构分化</span></div>
+            <div class="gnode m n2"><div class="gn-top"><span class="gid">M2</span><i class="dot"></i></div><b>产品结构上移</b><span class="gsub">软件占比提升 / 硬件承压</span></div>
+            <div class="gnode m n3"><div class="gn-top"><span class="gid">M3</span><i class="dot"></i></div><b>价格竞争 × 交付</b><span class="gsub">单价下行与交付周期并存</span></div>
+
+            <div class="gnode i n1"><div class="gn-top"><span class="gid">I1</span><i class="dot"></i></div><b>毛利率</b><span class="gsub">28.6% · 同比 -4.2pp</span></div>
+            <div class="gnode i n2"><div class="gn-top"><span class="gid">I2</span><i class="dot"></i></div><b>净利率 / 现金流</b><span class="gsub">关注结构变化后的留存</span></div>
+            <div class="gnode i n3"><div class="gn-top"><span class="gid">I3</span><i class="dot"></i></div><b>交付周期</b><span class="gsub">待补：订单—回款联动</span></div>
+          </div>
+
+          <div class="hyp-row">
+            <article class="hyp">
+              <div class="hyp-top"><span class="hyp-id">H1 / 主假设</span><span class="tag amber">候选 · 中等</span></div>
+              <h4>产品结构变化是毛利率下滑的主因，而非单价下降</h4>
+              <div class="hyp-meta"><span class="tag cyan">支持 2</span><span class="tag red">反证 1</span><span class="tag pale">证据 B+</span></div>
+              <div class="hyp-foot"><b>改判：</b>若分产品单价降幅 &gt; 3pp，H1 降为弱支持。</div>
+            </article>
+            <article class="hyp">
+              <div class="hyp-top"><span class="hyp-id">H2 / 增长质量</span><span class="tag red">证据不足</span></div>
+              <h4>平台软件复购可抵消硬件毛利下滑</h4>
+              <div class="hyp-meta"><span class="tag cyan">支持 1</span><span class="tag pale">待验证 2</span></div>
+              <div class="hyp-foot"><b>需补：</b>客户 cohort 留存表与续费率，不得用单季复购外推。</div>
+            </article>
+            <article class="hyp">
+              <div class="hyp-top"><span class="hyp-id">H3 / 传导链</span><span class="tag cyan">待检验</span></div>
+              <h4>交付周期缩短能改善回款与净利率</h4>
+              <div class="hyp-meta"><span class="tag cyan">支持 1</span><span class="tag pale">机制成立</span></div>
+              <div class="hyp-foot"><b>观测：</b>交付周期、应收周转、回款折扣三项联动。</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: parameter console + boundary -->
+      <div class="right-col">
+        <aside class="panel param-panel" aria-label="参数控制台">
+          <div class="panel-head">
+            <div class="panel-title"><span class="panel-num">03</span><h3>参数控制台</h3></div>
+            <span class="panel-sub">OWNER ONLY</span>
+          </div>
+          <div class="panel-body">
+            <div class="param-state" id="paramState">
+              <span class="ps-left"><i></i><span id="paramStateText">已锁定 · 由张凌设定</span></span>
+              <span class="param-ver" id="paramVer">v0.1</span>
+            </div>
+
+            <div class="param-group">
+              <div class="param-group-title">MODEL / 模型与采样</div>
+              <div class="prow wide"><label>主模型</label><span class="ptext">qwen2.5:32b · 本地</span></div>
+              <div class="prow wide"><label>推理位置</label><span class="ptext">172.21.11.22 · 内网</span></div>
+              <div class="prow"><label for="pTemp">temperature</label><input id="pTemp" type="range" min="0" max="1" step="0.05" value="0.20" disabled><output class="pval" id="vTemp">0.20</output></div>
+              <div class="prow"><label for="pTop">top_p</label><input id="pTop" type="range" min="0" max="1" step="0.05" value="0.90" disabled><output class="pval" id="vTop">0.90</output></div>
+              <div class="prow"><label for="pSeed">seed</label><input id="pSeed" type="number" value="42" min="0" step="1" disabled><output class="pval">固定</output></div>
+            </div>
+
+            <div class="param-group">
+              <div class="param-group-title">RULES / 判定规则（由你设定）</div>
+              <div class="prow"><label for="pEv">证据门槛</label><input id="pEv" type="range" min="0.3" max="0.9" step="0.05" value="0.60" disabled><output class="pval" id="vEv">0.60</output></div>
+              <div class="prow"><label for="pN">情景迭代</label><input id="pN" type="number" value="20000" min="1000" step="1000" disabled><output class="pval">次</output></div>
+              <div class="prow"><label for="pCf">最少反证</label><input id="pCf" type="number" value="1" min="0" max="9" step="1" disabled><output class="pval">条</output></div>
+            </div>
+
+            <div class="param-diff" id="paramDiff" hidden></div>
+
+            <div class="param-confirm" id="paramConfirm" hidden>
+              <p>参数只由张凌修改。解锁后可调整采样与阈值；改动必须保存为新版本才生效，未保存前不影响当前研判。</p>
+              <div class="confirm-btns">
+                <button class="btn small primary" id="confirmUnlock" type="button">确认解锁</button>
+                <button class="btn small ghost" id="cancelUnlock" type="button">取消</button>
+              </div>
+            </div>
+
+            <div class="param-actions">
+              <button class="btn primary full" id="paramMainBtn" type="button">申请修改参数</button>
+              <div class="param-actions-row">
+                <button class="btn small ghost" id="paramRollback" type="button">回退 v0.1</button>
+                <button class="btn small ghost" type="button" data-demo="版本记录：每次改参都会生成新版本、记录 diff 与时间，可一键回退；当前为演示状态。">变更记录</button>
+              </div>
+            </div>
+
+            <p class="param-note"><b>规则：</b>AI 只提改进候选，不得自动改权重、阈值或评分；所有数值图表由代码按当前参数计算。</p>
+
+            <div class="version-list" aria-label="版本记录">
+              <div class="version">
+                <span class="v-dot"></span>
+                <div class="v-meta"><b>research.algo.v0.1 · CURRENT</b><span>2026-12-24 · 首版：证据→机制→指标；采样与阈值由张凌设定</span></div>
+              </div>
+              <div class="version">
+                <span class="v-dot off"></span>
+                <div class="v-meta"><b>research.algo.v0.0 · TEMPLATE</b><span>结构模板：仅定义字段，不含任何自动评分权重</span></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <aside class="panel" aria-label="研究版运行边界">
+          <div class="panel-head">
+            <div class="panel-title"><span class="panel-num">B</span><h3>运行边界</h3></div>
+            <span class="panel-sub">HARD CONSTRAINTS</span>
+          </div>
+          <div class="panel-body">
+            <div class="boundary-list">
+              <div class="boundary-item"><i></i><span><b>上传文件与内部材料只在本机 / 内网处理。</b>失败或超时也不向外部云端兜底。</span></div>
+              <div class="boundary-item"><i></i><span><b>数值不由模型心算。</b>蒙特卡洛、敏感性、加权评分全部由代码按锁定参数计算。</span></div>
+              <div class="boundary-item"><i></i><span><b>结论保留不确定性。</b>证据不足时标为“待验证”，不润色成确定性判断。</span></div>
+              <div class="boundary-item"><i></i><span><b>模型复杂度不超过证据支撑。</b>样本不足就不上高阶模型，只降级为观察清单。</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAGNOSTICS
+         ============================================================ -->
+    <section class="block" aria-label="量化诊断">
+      <div class="block-head">
+        <div>
+          <div class="kicker"><b>04</b> / 量化诊断</div>
+          <h3>不是一段话，是可复核的数字</h3>
+          <p>每张图都由代码按当前锁定参数计算，并保留证据定位与容差口径。</p>
+        </div>
+        <div class="block-index">CODE-COMPUTED · SEED 42 · N 20,000</div>
+      </div>
+
+      <div class="diag-grid">
+        <article class="panel diag">
+          <div class="panel-head">
+            <div class="panel-title"><span class="panel-num">D1</span><h3>证据覆盖与核对</h3></div>
+            <span class="panel-sub">SOURCE CHECK</span>
+          </div>
+          <div class="panel-body">
+            <div class="bars">
+              <div class="bar-row"><label>原文核对</label><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">12 / 12</span></div>
+              <div class="bar-row"><label>证据定位</label><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><span class="bar-val">9 / 12</span></div>
+              <div class="bar-row"><label>反证覆盖</label><div class="bar-track"><div class="bar-fill amber" style="width:75%"></div></div><span class="bar-val">3 / 4</span></div>
+              <div class="bar-row"><label>数字一致</label><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">4 / 4</span></div>
+            </div>
+            <p class="chart-note">对照原文逐项核对；单位换算后容差 0.5%，未命中项进入“待核实”而非被删去。</p>
+          </div>
+        </article>
+
+        <article class="panel diag">
+          <div class="panel-head">
+            <div class="panel-title"><span class="panel-num">D2</span><h3>敏感性 · 毛利率</h3></div>
+            <span class="panel-sub">ONE-AT-A-TIME</span>
+          </div>
+          <div class="panel-body">
+            <div class="tornado">
+              <div class="tor-row"><label>产品结构</label><div class="tor-track"><div class="tor-bar neg" style="width:42%"></div></div><span class="tor-val">-4.2pp</span></div>
+              <div class="tor-row"><label>单价水平</label><div class="tor-track"><div class="tor-bar neg" style="width:18%"></div></div><span class="tor-val">-1.8pp</span></div>
+              <div class="tor-row"><label>原材料成本</label><div class="tor-track"><div class="tor-bar pos" style="width:11%"></div></div><span class="tor-val">+1.1pp</span></div>
+              <div class="tor-row"><label>交付周期</label><div class="tor-track"><div class="tor-bar neg" style="width:6%"></div></div><span class="tor-val">-0.6pp</span></div>
+            </div>
+            <p class="chart-note">对毛利率的影响（百分点）；一次只动一个变量，其余保持锁定。</p>
+          </div>
+        </article>
+
+        <article class="panel diag">
+          <div class="panel-head">
+            <div class="panel-title"><span class="panel-num">D3</span><h3>情景分布 · 净利率</h3></div>
+            <span class="panel-sub">MONTE CARLO · 20K</span>
+          </div>
+          <div class="panel-body">
+            <div class="hist-wrap" aria-label="蒙特卡洛情景分布直方图">
+              <i class="hbar" style="height:7%"></i><i class="hbar" style="height:12%"></i><i class="hbar" style="height:20%"></i><i class="hbar" style="height:29%"></i><i class="hbar" style="height:40%"></i><i class="hbar" style="height:53%"></i><i class="hbar" style="height:66%"></i><i class="hbar" style="height:78%"></i><i class="hbar" style="height:88%"></i><i class="hbar mid" style="height:94%"></i><i class="hbar" style="height:89%"></i><i class="hbar" style="height:83%"></i><i class="hbar" style="height:72%"></i><i class="hbar" style="height:60%"></i><i class="hbar" style="height:47%"></i><i class="hbar" style="height:35%"></i><i class="hbar" style="height:23%"></i><i class="hbar" style="height:14%"></i>
+            </div>
+            <div class="hist-axis"><span>P10 <b>6.8%</b></span><span>P50 <b>9.1%</b></span><span>P90 <b>11.4%</b></span></div>
+            <p class="chart-note">20,000 次迭代；分布右尾受产品结构假设影响，P10—P90 不构成承诺。</p>
+          </div>
+        </article>
+
+        <article class="panel diag">
+          <div class="panel-head">
+            <div class="panel-title"><span class="panel-num">D4</span><h3>反证与稳健性</h3></div>
+            <span class="panel-sub">FALSIFICATION</span>
+          </div>
+          <div class="panel-body">
+            <div class="check-list">
+              <div class="check-row warn"><i></i><div><b>已找到 1 条削弱 H1 的反证</b><span>某产品线单价同比下调 2.1%，尚未达改判阈值 3pp。</span></div></div>
+              <div class="check-row bad"><i></i><div><b>样本边界：3 页 / 6 期，外推有限</b><span>不能据此推断新区域或新客户群；结论只覆盖当前样本。</span></div></div>
+              <div class="check-row ok"><i></i><div><b>模型复杂度 ≤ 证据支撑：通过</b><span>当前仅用线性敏感性与情景模拟，不上结构性方程。</span></div></div>
+              <div class="check-row warn"><i></i><div><b>结论敏感度：高</b><span>产品结构假设变动 1 档，H1 强度由“中等”降为“弱”。</span></div></div>
+            </div>
+            <div class="check-quote">未通过项不会被润色掉：它们会原样留在研究备忘录的“限制”一节。</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MEMO
+         ============================================================ -->
+    <section class="block" aria-label="研究备忘录">
+      <div class="block-head">
+        <div>
+          <div class="kicker"><b>05</b> / 研究备忘录</div>
+          <h3>候选结论与改判条件</h3>
+          <p>研究版输出保留假设、证据等级、适用边界与参数版本，不压成口号式结论。</p>
+        </div>
+        <div class="block-index">DRAFT · NOT FINAL · 待你确认</div>
+      </div>
+
+      <div class="memo-grid">
+        <article class="panel memo-card">
+          <div class="panel-head">
+            <div class="panel-title"><span class="panel-num">M</span><h3>研究备忘录 · 草案</h3></div>
+            <span class="panel-sub">R-20261224-03</span>
+          </div>
+          <div class="panel-body">
+            <div class="memo-meta">
+              <span class="tag amber">结论强度 · 中等 / 条件性</span>
+              <span class="tag cyan">证据等级 B+</span>
+              <span class="tag mint">参数 v0.1 · 已锁定</span>
+            </div>
+            <p class="memo-q"><small>RESEARCH QUESTION</small>算力需求的高增长，能否转化为可持续的毛利与现金流？</p>
+
+            <div class="memo-block">
+              <h4><i></i>CANDIDATE FINDINGS / 候选研判</h4>
+              <ul class="memo-list">
+                <li><em>01</em><span>需求增长已由营收与复购验证（证据 A-），但增长质量正在被<b>产品结构与交付成本</b>稀释。</span></li>
+                <li><em>02</em><span>毛利率下滑 4.2pp 中，产品结构可解释大部分；单价下降解释有限，仍需价格明细验证。</span></li>
+                <li><em>03</em><span>适用边界：仅限当前 6 个季度与现有客户结构；不能外推到新区域或新客户群。</span></li>
+              </ul>
+            </div>
+
+            <div class="memo-block">
+              <h4><i></i>FALSIFICATION / 什么条件下改判</h4>
+              <ul class="memo-list falsify">
+                <li><em>F1</em><span>若分产品单价数据显示单价降幅 &gt; 3pp，H1 降为弱支持，主因改写为“价格竞争”。</span></li>
+                <li><em>F2</em><span>若平台软件续费率 &lt; 50%，H2 直接否决，不再计入增长质量。</span></li>
+                <li><em>F3</em><span>若交付周期未改善且应收周转下降，H3 降为待验证，并从净利率预测中移除。</span></li>
+              </ul>
+            </div>
+
+            <div class="memo-block">
+              <h4><i></i>NEXT VALIDATION / 下一步验证</h4>
+              <div class="memo-task">
+                <span class="task-chip"><b>P0</b>索取分产品价格明细</span>
+                <span class="task-chip"><b>P1</b>客户 cohort 留存表</span>
+                <span class="task-chip"><b>P1</b>交付周期 × 回款联动表</span>
+              </div>
+            </div>
+
+            <div class="memo-disclaimer">AI 只生成候选解释；以上内容未自动生效，需你确认后才进入正式研究记录。参数与权重不会因本次研判自动变化。</div>
+          </div>
+        </article>
+
+        <aside class="panel output-card">
+          <div class="panel-head">
+            <div class="panel-title"><span class="panel-num">O</span><h3>输出包</h3></div>
+            <span class="panel-sub">RESEARCH ARTIFACTS</span>
+          </div>
+          <div class="panel-body">
+            <div class="output-list">
+              <div class="output-item"><div><b>研究备忘录</b><span>含假设 / 证据等级 / 限制</span></div><code>MD</code></div>
+              <div class="output-item"><div><b>反证清单</b><span>3 条改判条件与阈值</span></div><code>CSV</code></div>
+              <div class="output-item"><div><b>敏感性报告</b><span>seed 42 · N 20,000</span></div><code>JSON</code></div>
+              <div class="output-item"><div><b>参数快照</b><span>research.algo.v0.1</span></div><code>JSON</code></div>
+            </div>
+            <div class="output-actions">
+              <div class="output-actions-row">
+                <button class="btn primary" type="button" data-demo="演示（未接后端）：正式版将在你确认后生成本地研究备忘录与参数快照。">确认并生成</button>
+                <button class="btn" type="button" data-demo="演示（未接后端）：仅非上传的纯文本可进入内容生产线精修；上传材料与内部数据保持内网。">送内容生产线</button>
+              </div>
+              <button class="btn ghost full small" type="button" data-demo="演示（未接后端）：查看研究备忘录样例。">查看输出样例 →</button>
+            </div>
+            <p class="output-note"><b>边界：</b>研究版不导出“一句话结论”；输出必须带证据等级、适用边界与参数版本。</p>
+            <div class="record-row"><span>RECORD</span><b>R-20261224-03 · 宇泰云谷 Q3</b></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div><span class="foot-dot"><i></i><b>凌哥工作台 · 研判室研究版</b></span> / 开发阶段不调用内网 AI · 当前为前端演示数据 / 正式研究记录需你确认</div>
+    <div>EVIDENCE → MECHANISM → INDICATOR &nbsp;·&nbsp; PARAMETERS BY OWNER &nbsp;·&nbsp; LOCAL ONLY</div>
+  </footer>
+</div>
+
+<!-- ================= ACCESS GATE ================= -->
+<div class="lock-gate" id="lockGate" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-aura" aria-hidden="true"><i class="la1"></i><i class="la2"></i><i class="la3"></i><i class="la4"></i></div>
+  <div class="lock-frame">
+    <div class="lock-brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span>凌哥工作台</span><em>PRIVATE ACCESS</em>
+    </div>
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10.4" width="14" height="10.2" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 10.2V7.9a3.8 3.8 0 017.6 0v2.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15.3" r="1.25" fill="currentColor"/><path d="M12 16.2v1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div class="lock-kicker">RESEARCH ROOM / ACCESS CONTROL</div>
+      <h2 id="lockTitle">输入访问密码</h2>
+      <p class="lock-desc">此页包含研究版研判框架、模型参数与规则配置，仅限授权查看。输入密码后进入研判室。</p>
+      <form id="lockForm" novalidate>
+        <label class="lock-field" for="lockPass">
+          <span>ACCESS PASSWORD</span>
+          <div class="lock-input-row">
+            <input id="lockPass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请输入访问密码" aria-describedby="lockError">
+            <button type="button" class="lock-eye" id="lockToggle" aria-label="显示或隐藏密码">显示</button>
+          </div>
+        </label>
+        <div class="lock-error" id="lockError" role="alert" aria-live="polite"></div>
+        <button class="lock-submit" id="lockSubmit" type="submit">进入研判室 <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="lock-foot"><span><i></i>HASH CHECK / SHA-256</span><span>R0.1 · 2026.12.24</span></div>
+    </div>
+    <div class="lock-bottom">凌哥工作台 · 研判室研究版 / 访问控制</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   DEMO ACTIONS
+   ============================================================ */
+(function(){
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+  document.querySelectorAll('[data-demo]').forEach(el => {
+    const fire = (e) => {
+      if(el.getAttribute('role') === 'button') e.preventDefault();
+      showToast(el.dataset.demo);
+    };
+    el.addEventListener('click', fire);
+    if(el.getAttribute('role') === 'button'){
+      el.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fire(e); }
+      });
+    }
+  });
+  window.__lingToast = showToast;
+})();
+
+/* ============================================================
+   PARAMETER CONSOLE — 参数由张凌锁定，改动需解锁并保存新版本
+   ============================================================ */
+(function(){
+  const stateBox = document.getElementById('paramState');
+  const stateText = document.getElementById('paramStateText');
+  const verEl = document.getElementById('paramVer');
+  const confirmBox = document.getElementById('paramConfirm');
+  const diffBox = document.getElementById('paramDiff');
+  const mainBtn = document.getElementById('paramMainBtn');
+  const rollbackBtn = document.getElementById('paramRollback');
+  const controls = Array.from(document.querySelectorAll('.param-panel input'));
+  const ranges = [
+    {id:'pTemp', out:'vTemp', key:'temperature', fmt:v => Number(v).toFixed(2)},
+    {id:'pTop', out:'vTop', key:'top_p', fmt:v => Number(v).toFixed(2)},
+    {id:'pEv', out:'vEv', key:'证据门槛', fmt:v => Number(v).toFixed(2)}
+  ];
+  const inputs = [
+    {id:'pSeed', key:'seed'}, {id:'pN', key:'情景迭代'}, {id:'pCf', key:'最少反证'}
+  ];
+  if(!mainBtn) return;
+
+  let unlocked = false;
+  const initial = {};
+  controls.forEach(c => { initial[c.id] = c.value; });
+
+  function syncRangeOutputs(){
+    ranges.forEach(r => {
+      const inp = document.getElementById(r.id);
+      const out = document.getElementById(r.out);
+      if(inp && out) out.textContent = r.fmt(inp.value);
+    });
+  }
+
+  function setControls(disabled){
+    controls.forEach(c => { c.disabled = disabled; });
+  }
+
+  function computeDiff(){
+    const changed = [];
+    ranges.forEach(r => {
+      const inp = document.getElementById(r.id);
+      if(inp && Number(inp.value) !== Number(initial[inp.id])) changed.push(r.key + ' ' + Number(initial[inp.id]).toFixed(2) + ' → ' + Number(inp.value).toFixed(2));
+    });
+    inputs.forEach(i => {
+      const inp = document.getElementById(i.id);
+      if(inp && String(inp.value) !== String(initial[inp.id])) changed.push(i.key + ' ' + initial[inp.id] + ' → ' + inp.value);
+    });
+    return changed;
+  }
+
+  function renderDiff(){
+    const changed = computeDiff();
+    if(!diffBox) return;
+    if(changed.length){
+      diffBox.hidden = false;
+      diffBox.innerHTML = 'UNSAVED DIFF<br>' + changed.map(x => '· ' + x).join('<br>');
+    }else{
+      diffBox.hidden = true;
+      diffBox.innerHTML = '';
+    }
+  }
+
+  function renderState(){
+    if(!stateBox) return;
+    stateBox.classList.toggle('unlocked', unlocked);
+    if(unlocked){
+      stateText.textContent = '已解锁 · 待保存为 v0.2';
+      verEl.textContent = 'v0.2-draft';
+      mainBtn.textContent = '保存为 v0.2';
+    }else{
+      stateText.textContent = '已锁定 · 由张凌设定';
+      verEl.textContent = 'v0.1';
+      mainBtn.textContent = '申请修改参数';
+    }
+  }
+
+  mainBtn.addEventListener('click', () => {
+    if(!unlocked){
+      confirmBox.hidden = false;
+      mainBtn.disabled = true;
+      return;
+    }
+    const changed = computeDiff();
+    if(!changed.length){
+      window.__lingToast && window.__lingToast('没有参数改动：当前仍为 research.algo.v0.1。');
+      return;
+    }
+    window.__lingToast && window.__lingToast('演示：已生成 research.algo.v0.2 草稿并记录变更；未写入生产。');
+    unlocked = false;
+    confirmBox.hidden = true;
+    diffBox.hidden = true;
+    setControls(true);
+    verEl.textContent = 'v0.2d';
+    stateText.textContent = '已保存 v0.2 草稿 · 重新锁定';
+    mainBtn.disabled = true;
+    mainBtn.textContent = '已保存 v0.2 草稿';
+  });
+
+  document.getElementById('confirmUnlock').addEventListener('click', () => {
+    unlocked = true;
+    confirmBox.hidden = true;
+    mainBtn.disabled = false;
+    setControls(false);
+    renderState();
+    renderDiff();
+    const first = document.getElementById('pTemp');
+    if(first) first.focus();
+  });
+
+  document.getElementById('cancelUnlock').addEventListener('click', () => {
+    confirmBox.hidden = true;
+    mainBtn.disabled = false;
+  });
+
+  controls.forEach(c => {
+    c.addEventListener('input', () => { syncRangeOutputs(); renderDiff(); });
+    c.addEventListener('change', () => { syncRangeOutputs(); renderDiff(); });
+  });
+
+  rollbackBtn.addEventListener('click', () => {
+    controls.forEach(c => { c.value = initial[c.id]; });
+    syncRangeOutputs();
+    unlocked = false;
+    confirmBox.hidden = true;
+    diffBox.hidden = true;
+    setControls(true);
+    stateBox.classList.remove('unlocked');
+    stateText.textContent = '已锁定 · 由张凌设定';
+    verEl.textContent = 'v0.1';
+    mainBtn.disabled = false;
+    mainBtn.textContent = '申请修改参数';
+    window.__lingToast && window.__lingToast('已回退到 research.algo.v0.1：采样、阈值与规则恢复锁定值。');
+  });
+
+  setControls(true);
+  syncRangeOutputs();
+})();
+
+/* ============================================================
+   ACCESS GATE — 访问密码校验（SHA-256）
+   ============================================================ */
+(function(){
+  const PASS_HASH = '53b041daec408324d69ffa5390857ca5b46fbae2f73dee5d6756c8ebbc0cf816';
+  const STORE_KEY = 'lingResearchAccessV01';
+  const gate = document.getElementById('lockGate');
+  const card = document.getElementById('lockCard');
+  const form = document.getElementById('lockForm');
+  const input = document.getElementById('lockPass');
+  const err = document.getElementById('lockError');
+  const submit = document.getElementById('lockSubmit');
+  const toggle = document.getElementById('lockToggle');
+  const relockBtn = document.getElementById('relockBtn');
+  if(!gate || !form) return;
+
+  async function sha256(text){
+    if(!(window.crypto && window.crypto.subtle)) throw new Error('unsupported');
+    const data = new TextEncoder().encode(text);
+    const buf = await window.crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  }
+
+  function unlock(){
+    document.body.classList.remove('locked');
+    gate.hidden = true;
+    try{ sessionStorage.setItem(STORE_KEY, 'granted'); }catch(e){}
+    err.textContent = '';
+    document.dispatchEvent(new CustomEvent('ling:unlocked'));
+  }
+
+  function lock(){
+    document.body.classList.add('locked');
+    gate.hidden = false;
+    input.value = '';
+    input.type = 'password';
+    toggle.textContent = '显示';
+    err.textContent = '';
+    submit.disabled = false;
+    submit.innerHTML = '进入研判室 <span aria-hidden="true">→</span>';
+    try{ sessionStorage.removeItem(STORE_KEY); }catch(e){}
+    setTimeout(() => input.focus(), 60);
+  }
+
+  function fail(msg){
+    err.textContent = msg;
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    input.select();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const val = input.value;
+    if(!val){
+      fail('请输入访问密码。');
+      input.focus();
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = '校验中…';
+    err.textContent = '';
+    try{
+      const hash = await sha256(val);
+      if(hash === PASS_HASH){
+        unlock();
+      }else{
+        submit.disabled = false;
+        submit.innerHTML = '进入研判室 <span aria-hidden="true">→</span>';
+        input.value = '';
+        fail('密码不正确，请重新输入。');
+        input.focus();
+      }
+    }catch(ex){
+      submit.disabled = false;
+      submit.innerHTML = '进入研判室 <span aria-hidden="true">→</span>';
+      fail('当前页面环境不支持安全校验，请通过在线链接打开。');
+    }
+  });
+
+  toggle.addEventListener('click', () => {
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    toggle.textContent = show ? '隐藏' : '显示';
+    toggle.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+    input.focus();
+  });
+
+  if(relockBtn) relockBtn.addEventListener('click', lock);
+
+  let remembered = false;
+  try{ remembered = sessionStorage.getItem(STORE_KEY) === 'granted'; }catch(e){}
+  if(remembered){
+    document.body.classList.remove('locked');
+    gate.hidden = true;
+  }else{
+    document.body.classList.add('locked');
+    gate.hidden = false;
+    setTimeout(() => input.focus(), 80);
+  }
+})();
+</script>
+</body>
+</html>
