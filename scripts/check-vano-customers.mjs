@@ -40,6 +40,8 @@ if (VANO) {
   const vis = (VANO.registry.interface_visibility || {}).customer_registry_panel || {};
   check(Array.isArray(vis.visible_in) && vis.visible_in.join('|').includes('凌哥工作台'), 'registry visible only in Ling workbench / VANO 000');
   check(Array.isArray(vis.hidden_in) && vis.hidden_in.join('|').includes('宇泰李国强工作台'), 'registry must be hidden in Yutai workbench UI');
+  check(c1 && Array.isArray(c1.exclusive_assets) && c1.exclusive_assets.join('|').includes('证据链'), 'Ling exclusive research assets must be declared');
+  check(c2 && /不展示凌哥的专业逻辑/.test(c2.ui_content_boundary || ''), 'Yutai UI must not show Ling professional logic');
 }
 
 const index = read('v42/index.html');

@@ -28,6 +28,7 @@
         data_scope: '凌哥本人授权数据与本机资料',
         model_boundary: '本机推理；禁止调用宇泰内网 AI（172.21.11.22 等宇泰专属服务），上传材料也不得送往外部云端。',
         note_channel: '张凌直接读取宇泰李国强工作台界面上的纸条；只读界面摘要，不是接口推送，不共享模型调用链路。',
+        exclusive_assets: ['研判室研究版：证据链、可检验假设、模型参数控制台、敏感性/蒙特卡洛与反证清单', '凌哥核心思维、研究逻辑与方法论'],
         surfaces: ['个人画像', '价值势能', '探索空间', '精准表达与传播', '产业决策', '数学馆', '创意设计局', '调度中心', '研判室']
       },
       {
@@ -41,6 +42,7 @@
         data_scope: '企业授权范围内的数据与企业内部资料',
         model_boundary: '仅使用宇泰自身授权的内网/本地能力；不调用凌哥工作台模型、数据与索引。',
         note_channel: '工作台界面展示纸条给张凌读取（凌哥工作台 20260001）；不是接口推送，不共享模型与数据。',
+        ui_content_boundary: '人话版企业界面：只展示企业观察、园区运行、异常研判与辅助决策所需内容；不展示凌哥的专业逻辑、证据链、模型参数、核心思维、方法论与推演过程。',
         surfaces: ['宇泰调度', '智能中台 K 内网知识库', '智能中台 P 内容生产线', '智能中台 M 模型观测台']
       }
     ],
@@ -213,6 +215,8 @@
         '<p class="vr-meta">数据范围：' + esc(c.data_scope) + '</p>' +
         '<p class="vr-meta">模型边界：' + esc(c.model_boundary) + '</p>' +
         '<p class="vr-meta">纸条方式：' + esc(c.note_channel) + '</p>' +
+        (c.exclusive_assets ? '<p class="vr-meta">专属资产：' + esc(c.exclusive_assets.join('、')) + '</p>' : '') +
+        (c.ui_content_boundary ? '<p class="vr-meta">界面内容边界：' + esc(c.ui_content_boundary) + '</p>' : '') +
         '<p class="vr-meta">页面 / 业务面：' + esc(c.surfaces.join('、')) + '</p>' +
         '</article>';
     }).join('');
