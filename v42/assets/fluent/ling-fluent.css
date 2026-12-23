@@ -1,0 +1,328 @@
+/* ============================================================
+   Ling Workbench · Fluent UI layer
+   Loaded by 01–07 only. 00 / 000 are intentionally untouched.
+   Learns Windows 11 Fluent discipline: one AppShell, calm Mica
+   surfaces, one accent, readable type, 44px mobile targets.
+   ============================================================ */
+html.ling-fluent{
+  color-scheme:dark;
+  --m00-sans:"Segoe UI","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --m00-mono:"DejaVu Sans Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  --ling-bg:#050b15;
+  --ling-surface:rgba(15,23,36,.78);
+  --ling-surface-2:rgba(9,16,27,.88);
+  --ling-line:rgba(255,255,255,.09);
+  --ling-line-strong:rgba(255,255,255,.18);
+  --ling-ink:#f2f7fd;
+  --ling-muted:#a8b8ca;
+  --ling-dim:#7f93aa;
+  --ling-orange:#ff7a2f;
+  --ling-orange-2:#ffb15e;
+  --ling-gold:#f2c879;
+  --ling-cyan:#7fe4ff;
+  --ling-green:#6fe3b6;
+  --ling-violet:#b9a0ff;
+  --ling-red:#ff8d7e;
+  --ling-radius:8px;
+  --ling-shell-h:64px;
+}
+html.ling-fluent body{
+  background:var(--ling-bg);
+  font-family:var(--m00-sans);
+  -webkit-font-smoothing:antialiased;
+}
+html.ling-fluent ::selection{background:rgba(255,122,47,.35);color:#fff}
+html.ling-fluent :focus-visible{outline:2px solid var(--ling-orange);outline-offset:2px}
+
+/* ===== one AppShell ===== */
+html.ling-fluent .m00-top{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  height:var(--ling-shell-h);
+  padding:0 max(24px,calc((100vw - 1504px)/2));
+  position:sticky;top:0;z-index:140;
+  background:rgba(5,10,20,.74);
+  -webkit-backdrop-filter:blur(24px) saturate(155%);
+  backdrop-filter:blur(24px) saturate(155%);
+  border-bottom:1px solid var(--ling-line);
+  box-shadow:0 8px 28px rgba(0,0,0,.14);
+  box-sizing:border-box;
+}
+html.ling-fluent .m00-top *{box-sizing:border-box}
+html.ling-fluent .m00-brand{
+  display:flex;align-items:center;flex:none;text-decoration:none;
+  gap:11px;font-size:20px;font-weight:800;letter-spacing:-.01em;color:#f6f9fd;white-space:nowrap;
+}
+html.ling-fluent .m00-logo{position:relative;display:flex;gap:3px;align-items:flex-end;flex:none;width:30px;height:23px}
+html.ling-fluent .m00-logo i{display:block;width:9px;height:18px;border-radius:2px;background:linear-gradient(180deg,#ffb25d,#ff7d32);transform:skewX(-18deg)}
+html.ling-fluent .m00-logo i:last-child{width:7px;height:23px;background:linear-gradient(180deg,#ff9d4d,#ff7d32)}
+html.ling-fluent .m00-nav{
+  display:flex;align-items:center;gap:17px;font-size:13px;font-weight:500;letter-spacing:0;color:#a9b9cb;flex:1;justify-content:center;min-width:0;
+}
+html.ling-fluent .m00-nav a{padding:8px 0;transition:color .16s ease}
+html.ling-fluent .m00-nav a:hover{color:#eef5fc}
+html.ling-fluent .m00-nav a.active{color:#fff;font-weight:650}
+html.ling-fluent .m00-nav a.active:after{
+  left:0;right:0;bottom:-8px;height:2px;border-radius:2px;
+  background:var(--ling-orange);box-shadow:none;
+}
+html.ling-fluent .m00-topright{display:flex;align-items:center;gap:9px;flex:none}
+html.ling-fluent .m00-pill{
+  height:34px;padding:0 13px;border-radius:8px;border:1px solid var(--ling-line);
+  background:rgba(13,21,34,.56);-webkit-backdrop-filter:none;backdrop-filter:none;
+  font-size:12px;font-weight:500;color:#dbe6f2;letter-spacing:0;
+}
+html.ling-fluent .m00-pill > i{width:5px;height:5px;background:var(--ling-orange);box-shadow:none}
+html.ling-fluent .m00-pagenum{
+  width:34px;height:34px;border-radius:8px;border:1px solid var(--ling-line);
+  background:rgba(13,21,34,.56);font-size:12px;color:#c8d6e5;
+}
+html.ling-fluent .ling-menu-btn{
+  display:none;align-items:center;justify-content:center;flex:none;
+  width:40px;height:40px;border-radius:8px;border:1px solid var(--ling-line);
+  background:rgba(13,21,34,.56);color:#e7f0f9;cursor:pointer;padding:0;margin-left:6px;
+  transition:background .16s ease,border-color .16s ease;
+}
+html.ling-fluent .ling-menu-btn:hover{background:rgba(255,122,47,.12);border-color:rgba(255,122,47,.38)}
+html.ling-fluent .ling-menu-btn svg{width:19px;height:19px;display:block}
+
+/* ===== mobile drawer ===== */
+html.ling-fluent .ling-nav-drawer{
+  position:fixed;inset:0;z-index:1000;display:flex;justify-content:flex-end;
+  background:rgba(2,6,12,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease;
+}
+html.ling-fluent .ling-nav-drawer.open{opacity:1;visibility:visible;pointer-events:auto}
+html.ling-fluent .ling-drawer-panel{
+  width:min(372px,90vw);height:100%;overflow:auto;padding:18px 16px 28px;
+  background:rgba(9,15,26,.97);border-left:1px solid var(--ling-line);
+  box-shadow:-24px 0 64px rgba(0,0,0,.45);
+}
+html.ling-fluent .ling-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 16px;border-bottom:1px solid var(--ling-line)}
+html.ling-fluent .ling-drawer-title{font-size:15px;font-weight:750;color:#f2f7fd}
+html.ling-fluent .ling-drawer-close{
+  width:40px;height:40px;border-radius:8px;border:1px solid var(--ling-line);
+  background:transparent;color:#dbe6f2;font-size:20px;line-height:1;cursor:pointer;
+}
+html.ling-fluent .ling-drawer-nav{display:grid;gap:4px;padding:14px 0}
+html.ling-fluent .ling-drawer-nav a{
+  display:flex;align-items:center;min-height:48px;padding:0 13px;border-radius:8px;
+  color:#c2d0df;text-decoration:none;font-size:15px;font-weight:550;letter-spacing:.01em;
+  transition:background .16s ease,color .16s ease;
+}
+html.ling-fluent .ling-drawer-nav a:hover{background:rgba(255,255,255,.05);color:#fff}
+html.ling-fluent .ling-drawer-nav a.active{background:rgba(255,122,47,.13);color:#ffd4b4;font-weight:700;box-shadow:inset 2px 0 0 var(--ling-orange)}
+html.ling-fluent .ling-drawer-foot{margin-top:8px;padding-top:14px;border-top:1px solid var(--ling-line);font-size:12px;line-height:1.7;color:var(--ling-dim)}
+html.ling-nav-open,html.ling-nav-open body{overflow:hidden!important}
+
+/* ===== page-specific shell insertion ===== */
+html.ling-page-01 .m00-top{flex:none}
+html.ling-page-01 .top{display:none!important}
+html.ling-page-07 .m00-top{position:sticky}
+html.ling-page-07 .top a{display:none!important}
+html.ling-page-07 main{padding-top:24px;max-width:1480px}
+html.ling-page-07 body{background:var(--ling-bg)}
+
+/* ===== shared type scale ===== */
+html.ling-fluent .m00-kicker{
+  font-size:11px;letter-spacing:.11em;gap:10px;margin-bottom:15px;
+}
+html.ling-fluent .m00-kicker .kbar{box-shadow:none;background:var(--ling-orange)}
+html.ling-fluent .m00-kicker .cn{font-size:13px;letter-spacing:.03em;color:#c2cfdd}
+html.ling-fluent .m00-kicker .en{font-size:11px;color:#8da0b6}
+html.ling-fluent .m00-hero h1{
+  letter-spacing:-2px;text-shadow:0 2px 18px rgba(0,0,0,.28);
+}
+html.ling-fluent .m00-hero h1 .accent{filter:none}
+html.ling-fluent .m00-sub{font-size:17px;line-height:1.72}
+html.ling-fluent .m00-sub .l2{color:#9fb1c4}
+html.ling-fluent .m00-ctarow{gap:10px}
+html.ling-fluent .m00-btn{
+  border-radius:8px;height:48px;font-size:15px;font-weight:700;letter-spacing:.01em;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+html.ling-fluent .m00-btn.m00-pri{
+  background:linear-gradient(180deg,#ffa557 0%,#ff8a3a 48%,#ff7a2f 100%);
+  box-shadow:0 8px 24px rgba(255,122,47,.18),inset 0 1px 0 rgba(255,255,255,.38);
+}
+html.ling-fluent .m00-btn.m00-gh{border-color:var(--ling-line-strong);background:rgba(10,17,29,.58)}
+html.ling-fluent .m00-metalline{font-size:11px;letter-spacing:.05em;color:#93a7bc}
+html.ling-fluent .m00-metalline .mlabel{font-size:10px;color:#ff9a52}
+html.ling-fluent .m00-workhead h2{font-size:24px;letter-spacing:0}
+html.ling-fluent .m00-workhead .date{font-size:11px;letter-spacing:.05em;color:#8ea1b6}
+
+/* calm Mica cards on pages that use m00 language */
+html.ling-fluent .m00-hero-visual:after{mix-blend-mode:normal;opacity:.55}
+html.ling-fluent .m00-floating-tag,
+html.ling-fluent .m00-hero-badge{
+  border-radius:8px;border-color:var(--ling-line);background:rgba(8,15,26,.62);
+  font-size:11px;letter-spacing:.04em;box-shadow:none;
+}
+html.ling-fluent .m00-floating-tag i{box-shadow:none}
+
+/* ===== 01 · profile ===== */
+html.ling-page-01 .axis .ax-k{font-size:11px;letter-spacing:.1em;color:#8399b4}
+html.ling-page-01 .axis .ax-n{font-size:16px;color:#e0eaf6}
+html.ling-page-01 .log-h{font-size:11px;letter-spacing:.09em;color:#8ea4bf}
+html.ling-page-01 .log-h span:last-child{letter-spacing:0}
+html.ling-page-01 thead th{font-size:11px;letter-spacing:.07em;color:#849ab5;padding:8px 0 7px}
+html.ling-page-01 tbody td{padding:7px 0}
+html.ling-page-01 tbody td.i{font-size:11px;color:#7a90ab}
+html.ling-page-01 tbody td.nm{font-size:14px}
+html.ling-page-01 tbody td.w{font-size:12px;color:#849ab5}
+html.ling-page-01 tbody tr.on{box-shadow:inset 2px 0 0 var(--ling-orange);background:rgba(255,122,47,.055)}
+html.ling-page-01 tbody tr.on td.w{color:#cfdcea}
+html.ling-page-01 .profile-h{font-size:11px;letter-spacing:.08em;color:#8ea4bf}
+html.ling-page-01 .note{font-size:12px;line-height:1.7;color:#8096b0}
+html.ling-page-01 .sheet-foot{font-size:10px;color:#5c718b}
+html.ling-page-01 .portrait{
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,#000 82%,rgba(0,0,0,.62) 94%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,#000 82%,rgba(0,0,0,.62) 94%,transparent 100%);
+}
+
+/* ===== 07 · arsenal ===== */
+html.ling-page-07 .stage{
+  border-radius:var(--ling-radius);border-color:var(--ling-line);
+  background:radial-gradient(ellipse at 35% 35%,#17283a,#0b1320 70%);
+  box-shadow:0 8px 28px rgba(0,0,0,.2);
+}
+html.ling-page-07 .top small{font-size:12px;letter-spacing:.12em;color:#77c9ee}
+html.ling-page-07 .top h1{font-size:clamp(28px,3vw,38px);letter-spacing:-.03em}
+html.ling-page-07 nav{gap:22px;border-bottom-color:var(--ling-line)}
+html.ling-page-07 nav button{font-size:15px;min-height:44px;padding:11px 0}
+html.ling-page-07 .stagehead small{font-size:12px;color:#93a7bc}
+html.ling-page-07 .right p{font-size:14px;line-height:1.7;color:#aebed0}
+html.ling-page-07 .right .label{font-size:12px;letter-spacing:.05em}
+html.ling-page-07 .step{font-size:14px;padding:10px 0}
+html.ling-page-07 .step i{font-size:12px}
+html.ling-page-07 button{border-radius:8px;min-height:36px}
+html.ling-page-07 .primary{border-color:rgba(242,200,121,.55);background:rgba(242,200,121,.12);color:#ffe0a8}
+html.ling-page-07 .tabs button{font-size:12px;padding:7px 11px}
+html.ling-page-07 .foot{font-size:12px;color:#98a9bb}
+html.ling-page-07 .drawer{border-radius:var(--ling-radius);border-color:var(--ling-line);background:rgba(13,21,34,.88)}
+html.ling-page-07 .drawer p,html.ling-page-07 .record p{font-size:13px}
+html.ling-page-07 .recordgrid h3{font-size:16px}
+html.ling-page-07 .subnote,html.ling-page-07 .small{font-size:12px;color:#8ea1b6}
+
+/* ===== yanpan · research room ===== */
+html.ling-page-yanpan .mode-pill{height:30px;padding:0 10px;font-size:11px;border-radius:6px;background:rgba(10,18,30,.62)}
+html.ling-page-yanpan .subbar-label{font-size:11px;letter-spacing:.08em;color:#8096af}
+html.ling-page-yanpan .kicker{font-size:11px;letter-spacing:.1em}
+html.ling-page-yanpan .panel{
+  border-radius:10px;border-color:var(--ling-line);
+  background:linear-gradient(165deg,rgba(12,22,35,.84),rgba(7,14,24,.82));
+  box-shadow:none;
+}
+html.ling-page-yanpan .screen-head{padding-top:28px;padding-bottom:20px}
+html.ling-page-yanpan .screen-index-big{text-shadow:none;color:rgba(255,168,75,.78)}
+html.ling-page-yanpan .screen-desc{font-size:14px;line-height:1.75;color:#adbed0}
+html.ling-page-yanpan .dropzone b{font-size:13px}
+html.ling-page-yanpan .file-meta b{font-size:12px}
+html.ling-page-yanpan .question-box{font-size:13px;line-height:1.7;border-radius:0 8px 8px 0}
+html.ling-page-yanpan .mod{font-size:12px;min-height:34px;border-radius:7px}
+html.ling-page-yanpan .gnode b{font-size:12px;line-height:1.45}
+html.ling-page-yanpan .hyp h4{font-size:13px;line-height:1.55;min-height:42px}
+html.ling-page-yanpan .prow label,html.ling-page-yanpan .bar-row label,html.ling-page-yanpan .tor-row label{font-size:12px}
+html.ling-page-yanpan .btn{height:36px;font-size:12px;border-radius:8px}
+html.ling-page-yanpan .btn.small{height:32px;font-size:11px}
+html.ling-page-yanpan .boundary-item{font-size:12px;line-height:1.65}
+html.ling-page-yanpan .check-row b,html.ling-page-yanpan .output-item b{font-size:12px}
+html.ling-page-yanpan .memo-list li{font-size:12px;line-height:1.7}
+html.ling-page-yanpan .hardpill{font-size:10px}
+html.ling-page-yanpan .seal-note{font-size:10px}
+html.ling-page-yanpan .subbar{background:rgba(5,10,18,.55)}
+
+/* ===== design07 · creative division ===== */
+html.ling-page-design07 .stage-label,html.ling-page-design07 .stage-bottom{font-size:11px}
+html.ling-page-design07 .source,html.ling-page-design07 .usecase{font-size:12px;line-height:1.7}
+html.ling-page-design07 .tag{font-size:11px;letter-spacing:.08em}
+html.ling-page-design07 .subrow,html.ling-page-design07 .field label,html.ling-page-design07 .live-status,
+html.ling-page-design07 .live-meta,html.ling-page-design07 .notice,html.ling-page-design07 .dispatch-head p,
+html.ling-page-design07 .slot p,html.ling-page-design07 .feeditem .meta,html.ling-page-design07 .local,
+html.ling-page-design07 .filebar label,html.ling-page-design07 .filebar span,html.ling-page-design07 #refNote,
+html.ling-page-design07 .film span{font-size:12px}
+html.ling-page-design07 .feeditem a{font-size:12px}
+html.ling-page-design07 .director .eng{font-size:11px}
+html.ling-page-design07 .head-right .rule{font-size:11px}
+html.ling-page-design07 .live-status{color:#9fb1c4}
+html.ling-page-design07 .offline,.ling-page-design07 [data-status="offline"]{opacity:.72}
+html.ling-page-design07 .method-card,html.ling-page-design07 .director,html.ling-page-design07 .panel{
+  border-radius:var(--ling-radius);
+}
+
+/* 02 / 04 keep 00-style full-bleed mobile header, but use the shared menu button. */
+@media(max-width:640px){
+  html.ling-fluent body.m00-02 .m00-top,
+  html.ling-fluent body.m00-04 .m00-top{
+    position:absolute!important;left:0;right:0;top:0;height:64px!important;
+    padding:10px 18px 0!important;background:transparent!important;z-index:130;
+  }
+  html.ling-fluent body.m00-02 .m00-top .m00-topright,
+  html.ling-fluent body.m00-04 .m00-top .m00-topright{display:none!important}
+  html.ling-fluent body.m00-02 .m00-top .ling-menu-btn,
+  html.ling-fluent body.m00-04 .m00-top .ling-menu-btn{
+    position:absolute!important;right:16px!important;top:14px!important;
+    display:inline-flex!important;margin:0!important;
+    background:rgba(6,12,22,.58)!important;border-color:rgba(255,255,255,.24)!important;
+    -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+  }
+  html.ling-fluent body.m00-02 .m00-top .m00-brand,
+  html.ling-fluent body.m00-04 .m00-top .m00-brand{font-size:21px!important}
+}
+
+/* ===== dispatch · mobile typography & targets ===== */
+@media(max-width:1180px){
+  html.ling-fluent .m00-top{height:56px;padding:0 16px;background:rgba(5,10,20,.92)}
+  html.ling-fluent .m00-nav{display:none!important}
+  html.ling-fluent .ling-menu-btn{display:inline-flex!important}
+  html.ling-fluent .m00-topright .m00-pill{display:none}
+  html.ling-fluent .m00-brand{font-size:18px;gap:9px}
+  html.ling-fluent .m00-logo{width:27px;height:21px}
+  html.ling-fluent .m00-hero h1{letter-spacing:-1.6px}
+  html.ling-fluent .m00-sub{font-size:15px;line-height:1.68}
+  html.ling-fluent .m00-kicker{font-size:10px;letter-spacing:.08em}
+  html.ling-fluent .m00-kicker .cn{font-size:12px}
+}
+@media(max-width:1380px) and (min-width:1181px){
+  html.ling-fluent .m00-top{padding:0 28px}
+  html.ling-fluent .m00-nav{gap:11px;font-size:12px}
+  html.ling-fluent .m00-pill{font-size:11px;padding:0 10px}
+}
+@media(max-width:1100px){
+  html.ling-page-dispatch .m-hero .hero-kicker{font-size:11px;letter-spacing:.08em;gap:7px}
+  html.ling-page-dispatch .m-hero .hero-kicker::before{width:13px}
+  html.ling-page-dispatch .m-hero h1{font-size:34px;line-height:1.16}
+  html.ling-page-dispatch .m-hero .hero-sub{font-size:14px;line-height:1.72;color:#c0cedc}
+  html.ling-page-dispatch .m-hero .hero-stats{font-size:11px;line-height:1.65}
+  html.ling-page-dispatch .m-actions{gap:8px}
+  html.ling-page-dispatch .m-actions .live-chip{font-size:11px}
+  html.ling-page-dispatch .m-actions .hbtn{height:44px;font-size:13px;padding:0 14px;gap:6px;border-radius:8px}
+  html.ling-page-dispatch .m-export-note{font-size:10px;line-height:1.65}
+  html.ling-page-dispatch .m-legend{font-size:10px;gap:7px 12px}
+  html.ling-page-dispatch .m-sec-k{font-size:10px;letter-spacing:.08em}
+  html.ling-page-dispatch .m-node-k{font-size:10px;letter-spacing:.08em}
+  html.ling-page-dispatch .m-node-t{font-size:15px}
+  html.ling-page-dispatch .m-node-s{font-size:12px;line-height:1.55;color:#a9bbcc}
+  html.ling-page-dispatch .m-go{font-size:11px;padding:8px 10px;border-radius:8px}
+  html.ling-page-dispatch .m-gate-orb .gc-name{font-size:18px}
+  html.ling-page-dispatch .m-gate-orb .gc-k{font-size:9px}
+  html.ling-page-dispatch .m-gate-orb .gc-sub{font-size:10px}
+  html.ling-page-dispatch .m-gate-tag .gt1{font-size:11px}
+  html.ling-page-dispatch .m-gate-tag .gt2{font-size:10px}
+  html.ling-page-dispatch .m-foot{font-size:10px;line-height:1.65}
+  html.ling-page-dispatch .m-top{height:56px;background:rgba(5,10,20,.92)}
+  html.ling-page-dispatch .m-top .brand-name{font-size:18px}
+  html.ling-page-dispatch .m-top .admin-chip{height:34px;font-size:11px;padding:0 10px;border-radius:8px}
+  html.ling-page-dispatch .m-tabs{top:56px}
+  html.ling-page-dispatch .m-tabs a{height:44px;font-size:12.5px;letter-spacing:.02em}
+  html.ling-page-dispatch .m-actions .hbtn.primary{background:var(--ling-orange)}
+  html.ling-page-dispatch .m-node.active .m-orb{box-shadow:0 0 0 4px rgba(255,122,47,.07),0 0 22px rgba(255,122,47,.26)}
+  html.ling-page-dispatch .m-gate-orb{box-shadow:0 0 28px rgba(255,122,47,.18)}
+}
+
+/* ===== reduced motion & quiet details ===== */
+@media(prefers-reduced-motion:reduce){
+  html.ling-fluent *,html.ling-fluent *::before,html.ling-fluent *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+}
