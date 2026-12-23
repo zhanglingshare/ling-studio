@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+import { readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => readFileSync(resolve(root, rel), 'utf8');
+const errors = [];
+const check = (cond, message) => { if (!cond) errors.push(message); };
+
+await import('../v42/assets/vano/customer-registry.js');
+const VANO = globalThis.VANO;
+check(!!VANO, 'customer-registry.js did not expose window.VANO');
+if (VANO) {
+  const result = VANO.validate();
+  check(result.ok, 'registry validation failed: ' + result.errors.join('; '));
+  check(VANO.registry.product.name === 'VANO', 'VANO product name missing');
+  check(VANO.registry.customers.length === 2, 'must contain exactly 2 customers');
+  const c1 = VANO.get('20260001');
+  const c2 = VANO.get('20260002');
+  check(c1 && c1.name === '凌哥（张凌）', '20260001 must be 凌哥（张凌）');
+  check(c1 && c1.role === '创始人用户', '20260001 must be 创始人用户');
+  check(c1 && c1.instance === '凌哥工作台', '20260001 instance must be 凌哥工作台');
+  check(c1 && /个人认知/.test(c1.service_direction) && /科学决策/.test(c1.service_direction) && /学习/.test(c1.service_direction) && /能力演化/.test(c1.service_direction), '20260001 service direction mismatch');
+  check(c2 && c2.name === '宇泰李国强', '20260002 must be 宇泰李国强');
+  check(c2 && c2.role === '第二个用户', '20260002 must be 第二个用户');
+  check(c2 && c2.instance === '宇泰李国强工作台', '20260002 instance must be 宇泰李国强工作台');
+  check(c2 && /企业观察/.test(c2.service_direction) && /园区运行/.test(c2.service_direction) && /异常研判/.test(c2.service_direction) && /辅助决策/.test(c2.service_direction), '20260002 service direction mismatch');
+  check(VANO.registry.shared_capabilities.length >= 8, 'shared capabilities incomplete');
+  check(VANO.registry.pre_dev_questions.length === 4, 'must contain 4 pre-development questions');
+}
+
+const index = read('v42/index.html');
+check(index.includes('assets/vano/customer-registry.js'), 'index.html must load customer registry');
+check(index.includes('id="vanoRegistryPanel"'), 'index.html settings must contain VANO registry panel');
+check(index.includes('system settings') || index.includes('系统设置'), 'index.html settings entry missing');
+
+const dispatch = read('v42/dispatch.html');
+check(dispatch.includes('assets/vano/customer-registry.js'), 'dispatch.html must load customer registry');
+check(dispatch.includes('id="vanoDispatchContext"'), 'dispatch.html must render customer context');
+check(dispatch.includes('customerId'), 'dispatch tasks must record customerId');
+check(dispatch.includes("t.customerId='20260001'"), 'legacy dispatch tasks must normalize to 20260001');
+
+const portal = read('v42/000.html');
+check(portal.includes('20260001') && portal.includes('20260002'), '000.html must show both customer IDs');
+check(portal.includes('凌哥工作台') && portal.includes('宇泰李国强工作台'), '000.html must show both customer instances');
+
+const agents = read('AGENTS.md');
+const rules = read('VANO_CUSTOMER_RULES.md');
+for (const id of ['20260001', '20260002']) {
+  check(agents.includes(id), 'AGENTS.md missing ' + id);
+  check(rules.includes(id), 'VANO_CUSTOMER_RULES.md missing ' + id);
+}
+check(agents.includes('VANO_CUSTOMER_RULES.md') && agents.includes('customer-registry.js'), 'AGENTS.md must point to rules and registry');
+check(rules.includes('唯一权威客户注册表') && rules.includes('统一产品品牌'), 'rules doc must define VANO as product and registry as authority');
+
+const pkg = JSON.parse(read('package.json'));
+check(pkg.scripts && pkg.scripts.test.includes('check-vano-customers.mjs'), 'npm test must run check-vano-customers.mjs');
+
+if (errors.length) {
+  console.error('VANO customer registry check FAILED:');
+  for (const e of errors) console.error(' - ' + e);
+  process.exit(1);
+}
+console.log('VANO customer registry: OK (VANO product; 20260001 凌哥 / 20260002 宇泰李国强; isolated instances)');

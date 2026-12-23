@@ -558,6 +558,7 @@
     <a href="./yanpan.html">研判室</a>
   </nav>
   <div class="m00-topright">
+    <span class="m00-pill" id="vanoCustomerPill" title="VANO 客户上下文"><i></i>20260001 · 凌哥</span>
     <span class="m00-pill"><i></i>闸门在线 · 0 Tokens</span>
     <span class="m00-pagenum" title="调度中心">总</span>
   </div>
@@ -578,6 +579,7 @@
       <span class="m00-minishots" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></span>
       <b>5 条工作流</b><span class="sep"></span><b id="m00DspRuleCount">3 道红线</b><span class="sep"></span><b>2 / 2 节点在线</b><span class="sep"></span><b>¥0</b>
     </div>
+    <div id="vanoDispatchContext" style="margin-top:12px"></div>
   </div>
   <div class="m00-floating-tag"><i></i>GATE 01 · <span id="m00DspRuleTag">3 道红线生效</span></div>
   <div class="m00-hero-badge">动态回放 · 30 秒 · 1080p60</div>
@@ -651,7 +653,7 @@
       <div class="date" id="topDate"><b>12月21日</b> 周一</div>
       <div class="top-sep"></div>
       <button class="admin-chip" type="button" data-action="admin" data-admin-chip><i></i><span data-admin-text>只读访客 · 点击解锁</span></button>
-      <div class="identity"><div class="avatar">凌</div><span>凌哥 · 指挥席</span></div>
+      <div class="identity"><div class="avatar" id="vanoAvatar">凌</div><span id="vanoIdentity">凌哥 · 创始人用户 · 20260001</span></div>
     </div>
   </header>
 
@@ -1096,6 +1098,7 @@ function seedState(){
       ]
     }
   ];
+  tasks.forEach(function(t){ if(!t.customerId) t.customerId='20260001'; });
   return {version:1, tasks, rules:clone(RULE_DEFAULT), selectedTaskId:tasks[0].id, panel:'gate', ledgerFilter:'全部'};
 }
 
@@ -1137,6 +1140,7 @@ function loadState(){
     if(!raw) return seedState();
     const s=JSON.parse(raw);
     if(!s || !Array.isArray(s.tasks) || !Array.isArray(s.rules)) return seedState();
+    s.tasks.forEach(function(t){ if(!t.customerId) t.customerId='20260001'; });
     if(!s.tasks.some(t=>t.id===s.selectedTaskId)) s.selectedTaskId=s.tasks[0]?s.tasks[0].id:null;
     s.panel='gate'; s.ledgerFilter=s.ledgerFilter||'全部';
     return s;
@@ -2455,6 +2459,21 @@ window.addEventListener('load',fitStage);
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,60); }); else setTimeout(boot,60);
+})();
+</script>
+<script src="./assets/vano/customer-registry.js"></script>
+<script>
+(function(){
+  if(!window.VANO) return;
+  var cur=window.VANO.current();
+  var pill=document.getElementById('vanoCustomerPill');
+  if(pill){ pill.innerHTML='<i></i>'+cur.id+' · '+cur.short_name; pill.title='VANO 客户上下文：'+cur.instance; }
+  var avatar=document.getElementById('vanoAvatar');
+  if(avatar) avatar.textContent=cur.id==='20260002'?'宇':'凌';
+  var ident=document.getElementById('vanoIdentity');
+  if(ident) ident.textContent=cur.name+' · '+cur.role+' · '+cur.id;
+  var ctx=document.getElementById('vanoDispatchContext');
+  if(ctx) window.VANO.renderContext(ctx,{registryHref:'./index.html#settings'});
 })();
 </script>
 </body>
