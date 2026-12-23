@@ -540,7 +540,7 @@
       <span class="mode-pill"><i></i>AI 只提候选</span>
     </div>
     <div class="sub-right">
-      <span class="hardpill"><i></i>上传 / 内部材料 · 仅内网</span>
+      <span class="hardpill"><i></i>上传 / 内部材料 · 仅本机</span>
     </div>
   </div>
 
@@ -573,19 +573,19 @@
           <span class="panel-sub">2 DOCS</span>
         </div>
         <div class="panel-body">
-          <div class="dropzone" role="button" tabindex="0" data-demo="上传入口示意：正式版仅在本机解析，文本只发内网 AI，不出内网。">
+          <div class="dropzone" role="button" tabindex="0" data-demo="上传入口示意：正式版仅在本机解析，文本只发本机 AI；不调用宇泰内网 AI，也不出外部云端。">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V5m0 0L7.8 9.2M12 5l4.2 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.5v2.2A1.8 1.8 0 006.8 19.5h10.4a1.8 1.8 0 001.8-1.8v-2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             <b>拖入报告 / 纪要 / 数据表</b>
-            <span>PDF · DOCX · XLSX · PPTX · TXT · MD<br>单文件 ≤ 40MB · 仅内网解析</span>
+            <span>PDF · DOCX · XLSX · PPTX · TXT · MD<br>单文件 ≤ 40MB · 仅本机解析</span>
           </div>
           <div class="file-list">
             <div class="file">
               <span class="file-type">PDF</span>
-              <div class="file-meta"><b>宇泰高科云谷_2026Q3经营分析报告.pdf</b><span>3 页 · 870 字 · 已解析</span></div>
+              <div class="file-meta"><b>凌哥工作台_2026Q4_研究材料.pdf</b><span>3 页 · 870 字 · 已解析</span></div>
             </div>
             <div class="file">
               <span class="file-type">DOC</span>
-              <div class="file-meta"><b>园区算力招商备忘录_1120.docx</b><span>4 页 · 1,240 字 · 已解析</span></div>
+              <div class="file-meta"><b>数学教室_学习反馈记录_1120.docx</b><span>4 页 · 1,240 字 · 已解析</span></div>
             </div>
           </div>
 
@@ -695,8 +695,8 @@
 
             <div class="param-group">
               <div class="param-group-title">MODEL / 模型与采样</div>
-              <div class="prow wide"><label>主模型</label><span class="ptext">qwen2.5:32b · 本地</span></div>
-              <div class="prow wide"><label>推理位置</label><span class="ptext">172.21.11.22 · 内网</span></div>
+              <div class="prow wide"><label>主模型</label><span class="ptext">待张凌锁定 · 演示占位</span></div>
+              <div class="prow wide"><label>推理位置</label><span class="ptext">本机推理 · 不调用宇泰内网 AI</span></div>
               <div class="prow"><label for="pTemp">temperature</label><input id="pTemp" type="range" min="0" max="1" step="0.05" value="0.20" disabled><output class="pval" id="vTemp">0.20</output></div>
               <div class="prow"><label for="pTop">top_p</label><input id="pTop" type="range" min="0" max="1" step="0.05" value="0.90" disabled><output class="pval" id="vTop">0.90</output></div>
               <div class="prow"><label for="pSeed">seed</label><input id="pSeed" type="number" value="42" min="0" step="1" disabled><output class="pval">固定</output></div>
@@ -749,7 +749,7 @@
           </div>
           <div class="panel-body">
             <div class="boundary-list">
-              <div class="boundary-item"><i></i><span><b>上传文件与内部材料只在本机 / 内网处理。</b>失败或超时也不向外部云端兜底。</span></div>
+              <div class="boundary-item"><i></i><span><b>上传文件与内部材料只在本机处理。</b>不调用宇泰内网 AI，失败或超时也不向外部云端兜底。</span></div>
               <div class="boundary-item"><i></i><span><b>数值不由模型心算。</b>蒙特卡洛、敏感性、加权评分全部由代码按锁定参数计算。</span></div>
               <div class="boundary-item"><i></i><span><b>结论保留不确定性。</b>证据不足时标为“待验证”，不润色成确定性判断。</span></div>
               <div class="boundary-item"><i></i><span><b>模型复杂度不超过证据支撑。</b>样本不足就不上高阶模型，只降级为观察清单。</span></div>
@@ -910,12 +910,12 @@
             <div class="output-actions">
               <div class="output-actions-row">
                 <button class="btn primary" type="button" data-demo="演示（未接后端）：正式版将在你确认后生成本地研究备忘录与参数快照。">确认并生成</button>
-                <button class="btn" type="button" data-demo="演示（未接后端）：仅非上传的纯文本可进入内容生产线精修；上传材料与内部数据保持内网。">送内容生产线</button>
+                <button class="btn" type="button" data-demo="演示（未接后端）：仅非上传的纯文本可进入内容生产线精修；上传材料与内部数据保持本机。">送内容生产线</button>
               </div>
               <button class="btn ghost full small" type="button" data-demo="演示（未接后端）：查看研究备忘录样例。">查看输出样例 →</button>
             </div>
             <p class="output-note"><b>边界：</b>研究版不导出“一句话结论”；输出必须带证据等级、适用边界与参数版本。</p>
-            <div class="record-row"><span>RECORD</span><b>R-20261224-03 · 宇泰云谷 Q3</b></div>
+            <div class="record-row"><span>RECORD</span><b>R-20261224-03 · 凌哥工作台 Q4</b></div>
           </div>
         </aside>
       </div>
@@ -924,7 +924,7 @@
   </main>
 
   <footer class="foot">
-    <div><span class="foot-dot"><i></i><b>凌哥工作台 · 研判室研究版</b></span> / 开发阶段不调用内网 AI · 当前为前端演示数据 / 正式研究记录需你确认</div>
+    <div><span class="foot-dot"><i></i><b>凌哥工作台 · 研判室研究版</b></span> / 开发阶段不调用内网或外部模型 · 当前为前端演示数据 / 正式研究记录需你确认</div>
     <div>EVIDENCE → MECHANISM → INDICATOR &nbsp;·&nbsp; PARAMETERS BY OWNER &nbsp;·&nbsp; LOCAL ONLY</div>
   </footer>
 </div>

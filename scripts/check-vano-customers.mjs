@@ -28,6 +28,9 @@ if (VANO) {
   check(c2 && /企业观察/.test(c2.service_direction) && /园区运行/.test(c2.service_direction) && /异常研判/.test(c2.service_direction) && /辅助决策/.test(c2.service_direction), '20260002 service direction mismatch');
   check(VANO.registry.shared_capabilities.length >= 8, 'shared capabilities incomplete');
   check(VANO.registry.pre_dev_questions.length === 4, 'must contain 4 pre-development questions');
+  check(c1 && /禁止调用宇泰内网 AI/.test(c1.model_boundary || ''), '20260001 must forbid Yutai intranet AI');
+  check(c1 && /纸条/.test(c1.note_channel || ''), '20260001 must receive Yutai notes');
+  check(c2 && /自动传纸条给张凌/.test(c2.note_channel || ''), '20260002 must auto-send notes to Zhang Ling');
 }
 
 const index = read('v42/index.html');
@@ -35,11 +38,18 @@ check(index.includes('assets/vano/customer-registry.js'), 'index.html must load 
 check(index.includes('id="vanoRegistryPanel"'), 'index.html settings must contain VANO registry panel');
 check(index.includes('system settings') || index.includes('系统设置'), 'index.html settings entry missing');
 
+const yanpan = read('v42/yanpan.html');
+check(!yanpan.includes('172.21.11.22'), 'yanpan.html must not reference Yutai intranet AI IP');
+check(!yanpan.includes('宇泰高科云谷'), 'yanpan.html must not contain Yutai customer data');
+
 const dispatch = read('v42/dispatch.html');
 check(dispatch.includes('assets/vano/customer-registry.js'), 'dispatch.html must load customer registry');
 check(dispatch.includes('id="vanoDispatchContext"'), 'dispatch.html must render customer context');
 check(dispatch.includes('customerId'), 'dispatch tasks must record customerId');
 check(dispatch.includes("t.customerId='20260001'"), 'legacy dispatch tasks must normalize to 20260001');
+const navOrder = /调度中心<\/a>\s*<a[^>]*href="\.\/yanpan\.html"[^>]*>研判室<\/a>/;
+check(navOrder.test(index), 'index nav order must be 调度中心 → 研判室');
+check(navOrder.test(dispatch), 'dispatch nav order must be 调度中心 → 研判室');
 
 const portal = read('v42/000.html');
 check(portal.includes('20260001') && portal.includes('20260002'), '000.html must show both customer IDs');
