@@ -52,6 +52,8 @@ check(rootEntryScript.includes('location.replace("./v42/000.html")'), 'root_entr
 
 const portalPage = read('v42/000.html');
 check(portalPage.includes('李国强工作室'), 'VANO 000 portal must mention LI Guoqiang studio (20260002)');
+check(portalPage.includes('yutai-home-desktop.webp'), 'VANO 000 portal must show the LI Guoqiang studio interface image');
+for (const feature of ['晨报', '观察台', '研判室', '辅助决策']) check(portalPage.includes(feature), `VANO 000 portal must present LI Guoqiang studio feature: ${feature}`);
 check(!portalPage.includes('yutai-chairman-workbench'), 'VANO 000 is an ad portal: do not link out to the second customer workbench');
 
 const index = read('v42/index.html');

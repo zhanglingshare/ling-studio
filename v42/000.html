@@ -264,6 +264,20 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(180deg,#ffc
 .bmeta .or{color:#ff9f56}
 .bmeta .sep{width:28px;height:1px;background:rgba(255,255,255,.24);margin:0 13px}
 .bmeta .r{margin-left:auto}
+.act5 .case-yutai{display:grid;grid-template-columns:minmax(0,820px) minmax(0,1fr);gap:56px;align-items:center;margin-top:86px;padding-top:70px;border-top:1px solid rgba(255,255,255,.12)}
+.act5 .case-yutai .browser{order:1;min-width:0}
+.act5 .case-yutai .copy{order:2}
+.act5 .case-yutai .bframe{aspect-ratio:16/9}
+.act5 .case-yutai h2{font-size:clamp(32px,3.1vw,44px);letter-spacing:-.02em;line-height:1.15}
+.act5 .case-yutai .bframe .shot img{object-position:center top}
+.act5 .case-yutai .copy p{max-width:100%;font-size:13.5px}
+.act5 .case-yutai .roles{margin-bottom:18px}
+.act5 .features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.act5 .feature{padding:13px 14px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(8,17,29,.56)}
+.act5 .feature b{display:block;font:9px var(--mono);letter-spacing:.12em;color:#ff9f56;margin-bottom:4px;font-weight:400}
+.act5 .feature span{display:block;font-size:13px;font-weight:600;color:#eef3f9;margin-bottom:3px}
+.act5 .feature em{display:block;font-style:normal;font-size:11px;line-height:1.65;color:#8798ad}
+.act5 .case-yutai .note{margin-top:22px}
 
 /* ===== act 6 ===== */
 .act6{padding:86px 0 74px}
@@ -316,6 +330,7 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(180deg,#ffc
   .act2 .grid{grid-template-columns:minmax(0,46%) minmax(0,54%);gap:32px}
   .quote2{margin-top:60px}
   .act5 .grid{grid-template-columns:minmax(0,38%) minmax(0,62%);gap:38px}
+  .act5 .case-yutai{grid-template-columns:minmax(0,60%) minmax(0,40%);gap:36px}
   .work .txt{padding-right:28px}
   .work .num{width:48px}
 }
@@ -338,6 +353,8 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(180deg,#ffc
   .act:nth-child(n+4):before{top:-28px}
   .act2,.act3,.act4,.act5,.act6{padding-top:72px;padding-bottom:64px}
   .act2 .grid,.act5 .grid{grid-template-columns:1fr;gap:44px}
+  .act5 .case-yutai{grid-template-columns:1fr;gap:36px;margin-top:60px;padding-top:52px}
+  .act5 .case-yutai .browser,.act5 .case-yutai .copy{order:initial}
   .act2 .copy p{max-width:640px}
   .quote2{margin-top:36px}
   .act3 .top{display:block}
@@ -441,6 +458,8 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(180deg,#ffc
   .act5 .copy p{font-size:13.5px}
   .bframe{aspect-ratio:auto;border-radius:6px}
   .bframe .shot{height:560px;flex:none}
+  .act5 .case-yutai .bframe .shot{height:auto;aspect-ratio:16/9}
+  .act5 .case-yutai h2{font-size:34px}
   .bbar{height:32px;padding:0 10px}
   .bbar .addr{height:20px;font-size:8px;margin-left:6px}
   .bbar .live{font-size:7px}
@@ -667,13 +686,6 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(180deg,#ffc
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a></div>
           <div class="note"><i></i>真实项目 · 真实探索 · 持续进化</div>
-          <div style="margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)">
-            <div class="client"><b>002</b> / 第二个客户实例</div>
-            <h2 style="font-size:clamp(28px,3.2vw,46px)">宇泰 · 李国强工作室</h2>
-            <div class="roles"><span>20260002</span><i></i><span>企业观察</span><i></i><span>园区运行</span><i></i><span>异常研判</span><i></i><span>辅助决策</span></div>
-            <p>VANO 的第二个客户实例。与凌哥工作台共享 VANO 通用技术能力，但客户世界、业务数据与专属规则独立；不复制凌哥的页面、兴趣、项目和个人目标。</p>
-            <div class="note"><i></i>企业数据仅限授权范围 · 不公开企业信息</div>
-          </div>
         </div>
         <div class="browser reveal" style="--d:.12s">
           <div class="bframe">
@@ -682,6 +694,28 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(180deg,#ffc
             <div class="bshadow"></div>
           </div>
           <div class="bmeta"><span class="or">00 / 首页</span><span class="sep"></span><span>凌哥工作台</span><span class="r">真实项目 · 真实界面</span></div>
+        </div>
+      </div>
+      <div class="case-yutai reveal" id="li-guoqiang">
+        <div class="browser">
+          <div class="bframe">
+            <div class="bbar"><i></i><i></i><i></i><div class="addr">20260002 / 李国强工作室</div><div class="live">LIVE · 产品界面</div></div>
+            <div class="shot"><img src="./000-assets/yutai-home-desktop.webp" alt="宇泰李国强工作室首页截图：李国强肖像、园区工作台与核心能力入口" loading="lazy"></div>
+          </div>
+          <div class="bmeta"><span class="or">02 / 首页</span><span class="sep"></span><span>李国强工作室</span><span class="r">真实界面截图 · 演示数据</span></div>
+        </div>
+        <div class="copy">
+          <div class="client"><b>02</b> / 第二客户实例</div>
+          <h2>宇泰 · 李国强工作室</h2>
+          <div class="roles"><span>20260002</span><i></i><span>企业观察</span><i></i><span>园区运行</span><i></i><span>异常研判</span><i></i><span>辅助决策</span></div>
+          <p>面向企业董事长与园区负责人的专属工作台。把园区运行收进一个看得懂、能核实、能追问的界面：先看事实与边界，再决定今天要问什么。</p>
+          <div class="features">
+            <div class="feature"><b>01</b><span>晨报</span><em>把每天的关键变化压缩成几分钟读完</em></div>
+            <div class="feature"><b>02</b><span>观察台</span><em>能耗、下班后状态、数据中心运行，分区看清边界</em></div>
+            <div class="feature"><b>03</b><span>研判室</span><em>围绕异常形成可追溯的判断，而不是直接给结论</em></div>
+            <div class="feature"><b>04</b><span>辅助决策</span><em>只读观察、不控制设备；提醒与报警严格分开</em></div>
+          </div>
+          <div class="note"><i></i>企业数据仅限授权范围 · 不公开企业信息</div>
         </div>
       </div>
     </div>
