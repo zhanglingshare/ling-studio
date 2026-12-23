@@ -37,6 +37,9 @@ if (VANO) {
   check(policy.executor === '调度中心', 'model invocation must be decided by dispatch center');
   check(Array.isArray(policy.hard_deny) && policy.hard_deny.some(x => /宇泰内网 AI/.test(x)), 'Yutai intranet AI must be hard-denied');
   check(typeof VANO.allowsModelCalls === 'function' && VANO.allowsModelCalls() === false, 'model calls must be off by default');
+  const vis = (VANO.registry.interface_visibility || {}).customer_registry_panel || {};
+  check(Array.isArray(vis.visible_in) && vis.visible_in.join('|').includes('凌哥工作台'), 'registry visible only in Ling workbench / VANO 000');
+  check(Array.isArray(vis.hidden_in) && vis.hidden_in.join('|').includes('宇泰李国强工作台'), 'registry must be hidden in Yutai workbench UI');
 }
 
 const index = read('v42/index.html');

@@ -67,6 +67,12 @@
       executor: '调度中心',
       description: '默认不调用任何模型；只有在系统设置由张凌设定/勾选，并由调度中心对具体任务确认后才可调用。',
       hard_deny: ['宇泰内网 AI（172.21.11.22 及宇泰专属服务）']
+    },
+    interface_visibility: {
+      customer_registry_panel: {
+        visible_in: ['VANO 000 公共产品门户', '凌哥工作台 · 系统设置'],
+        hidden_in: ['宇泰李国强工作台 · 全部界面（含系统设置、导航、页头）']
+      }
     }
   };
   REGISTRY.customers.forEach(function (c) { c.product = 'VANO'; });
@@ -225,6 +231,7 @@
       '<p class="vr-meta">' + esc(REGISTRY.invocation_policy.description) + ' 规矩由' + esc(REGISTRY.invocation_policy.rule_source) + '，由' + esc(REGISTRY.invocation_policy.executor) + '逐任务决定。</p>' +
       '<p class="vr-meta" style="color:#ffb1a6">宇泰内网 AI：永久禁止在凌哥工作台调用（不可勾选）。</p></div>' +
       '<p class="vr-note">' + esc(REGISTRY.public_display.selling) + esc(REGISTRY.public_display.registration) + esc(REGISTRY.public_display.yutai_data) + '</p>' +
+      '<p class="vr-meta" style="margin-top:8px">界面边界：客户注册表只在 VANO 000 公共门户与凌哥工作台系统设置显示；不在宇泰李国强工作台界面显示。</p>' +
       '<details class="vr-check"><summary>开发前必须回答的四问（验收闸门）</summary><ol>' + questions + '</ol></details>' +
       '<div class="vr-current">当前本机上下文：<b>' + esc(cur.id) + ' · ' + esc(cur.name) + '</b>（URL 参数 ?customer= 或 localStorage 记录；正式环境以登录鉴权与后台客户注册表为准）</div>' +
       '</section>';
