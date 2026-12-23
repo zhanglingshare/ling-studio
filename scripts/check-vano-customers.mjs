@@ -31,6 +31,12 @@ if (VANO) {
   check(c1 && /禁止调用宇泰内网 AI/.test(c1.model_boundary || ''), '20260001 must forbid Yutai intranet AI');
   check(c1 && /读取宇泰李国强工作台界面/.test(c1.note_channel || ''), '20260001 must read Yutai workbench UI notes');
   check(c2 && /界面展示纸条给张凌读取/.test(c2.note_channel || ''), '20260002 must show notes in UI for Zhang Ling');
+  const policy = VANO.registry.invocation_policy || {};
+  check(policy.default === 'deny', 'model invocation must default to deny');
+  check(policy.mode === 'manual-opt-in', 'model invocation must be manual opt-in');
+  check(policy.executor === '调度中心', 'model invocation must be decided by dispatch center');
+  check(Array.isArray(policy.hard_deny) && policy.hard_deny.some(x => /宇泰内网 AI/.test(x)), 'Yutai intranet AI must be hard-denied');
+  check(typeof VANO.allowsModelCalls === 'function' && VANO.allowsModelCalls() === false, 'model calls must be off by default');
 }
 
 const index = read('v42/index.html');

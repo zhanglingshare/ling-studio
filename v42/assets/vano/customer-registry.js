@@ -59,6 +59,14 @@
       selling: 'VANO 暂不公开叫卖。',
       registration: '客户身份登记不等于已经签约付费，也不等于授权公开企业数据。',
       yutai_data: '涉及宇泰的真实数据、企业内部信息及公开展示，必须遵守相应授权。'
+    },
+    invocation_policy: {
+      default: 'deny',
+      mode: 'manual-opt-in',
+      rule_source: '张凌在系统设置中设定或勾选',
+      executor: '调度中心',
+      description: '默认不调用任何模型；只有在系统设置由张凌设定/勾选，并由调度中心对具体任务确认后才可调用。',
+      hard_deny: ['宇泰内网 AI（172.21.11.22 及宇泰专属服务）']
     }
   };
   REGISTRY.customers.forEach(function (c) { c.product = 'VANO'; });
@@ -66,6 +74,7 @@
   REGISTRY.customers.forEach(function (c) { c.product = 'VANO'; });
 
   var STORAGE_KEY = 'vano.customerId';
+  var ALLOW_KEY = 'vano.allowModelCalls';
   var DEFAULT_ID = REGISTRY.customers[0].id;
 
   function list() { return REGISTRY.customers.slice(); }
@@ -98,6 +107,19 @@
       }
     } catch (e) {}
     return get(id);
+  }
+  function allowsModelCalls() {
+    try { return localStorage.getItem(ALLOW_KEY) === '1'; } catch (e) { return false; }
+  }
+  function setAllowModelCalls(flag) {
+    var on = !!flag;
+    try { localStorage.setItem(ALLOW_KEY, on ? '1' : '0'); } catch (e) {}
+    try {
+      if (typeof window !== 'undefined' && window.dispatchEvent) {
+        window.dispatchEvent(new CustomEvent('vano:invocation-policy-changed', { detail: { allowModelCalls: on } }));
+      }
+    } catch (e) {}
+    return on;
   }
   function validate() {
     var errors = [];
@@ -151,6 +173,10 @@
       '.vano-reg .vr-shared{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}',
       '.vano-reg .vr-shared span{font-size:11px;color:#bcd1e4;background:rgba(126,170,210,.1);border:1px solid rgba(126,170,210,.18);border-radius:999px;padding:4px 9px}',
       '.vano-reg .vr-note{font-size:11.5px;color:#9eb2c7;border-left:2px solid #e2ba7a;padding:8px 12px;background:rgba(226,186,122,.06);margin:12px 0 0;line-height:1.7}',
+      '.vano-reg .vr-policy{margin:14px 0 0;padding:12px 14px;border:1px solid rgba(226,186,122,.26);background:rgba(226,186,122,.05);border-radius:8px}',
+      '.vano-reg .vr-policy-title{font:700 10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#e2ba7a;margin-bottom:6px}',
+      '.vano-reg .vr-toggle{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#eaf1f8;font-weight:700;cursor:pointer}',
+      '.vano-reg .vr-toggle input{width:15px;height:15px;accent-color:#e2ba7a}',
       '.vano-reg .vr-check{margin-top:12px;border-top:1px solid rgba(126,170,210,.14);padding-top:10px}',
       '.vano-reg .vr-check summary{cursor:pointer;color:#e2ba7a;font-size:12px;font-weight:700}',
       '.vano-reg .vr-check ol{margin:8px 0 0;padding-left:20px;color:#c6d3e1;font-size:12px}',
@@ -170,6 +196,7 @@
     if (!el || typeof document === 'undefined') return;
     ensureStyle();
     var cur = current();
+    var allowCalls = allowsModelCalls();
     var cards = REGISTRY.customers.map(function (c) {
       var isCur = c.id === cur.id;
       return '<article class="vr-card' + (isCur ? ' is-current' : '') + '" data-customer-card="' + esc(c.id) + '">' +
@@ -193,20 +220,28 @@
       '<div class="vr-arrow">→</div><div class="vr-node"><small>INSTANCES / 客户实例</small><b>2 个独立世界</b><span>目标 · 数据 · 规则 · 界面 · 模型 · 任务隔离</span></div></div>' +
       '<div class="vr-grid">' + cards + '</div>' +
       '<p class="vr-meta" style="margin-bottom:6px">共享底层能力（不复制客户需求）</p><div class="vr-shared">' + shared + '</div>' +
+      '<div class="vr-policy"><div class="vr-policy-title">MODEL INVOCATION / 模型调用规矩</div>' +
+      '<label class="vr-toggle"><input type="checkbox" id="vanoAllowCalls"' + (allowCalls ? ' checked' : '') + '> <span>允许调度中心按任务调用模型</span></label>' +
+      '<p class="vr-meta">' + esc(REGISTRY.invocation_policy.description) + ' 规矩由' + esc(REGISTRY.invocation_policy.rule_source) + '，由' + esc(REGISTRY.invocation_policy.executor) + '逐任务决定。</p>' +
+      '<p class="vr-meta" style="color:#ffb1a6">宇泰内网 AI：永久禁止在凌哥工作台调用（不可勾选）。</p></div>' +
       '<p class="vr-note">' + esc(REGISTRY.public_display.selling) + esc(REGISTRY.public_display.registration) + esc(REGISTRY.public_display.yutai_data) + '</p>' +
       '<details class="vr-check"><summary>开发前必须回答的四问（验收闸门）</summary><ol>' + questions + '</ol></details>' +
       '<div class="vr-current">当前本机上下文：<b>' + esc(cur.id) + ' · ' + esc(cur.name) + '</b>（URL 参数 ?customer= 或 localStorage 记录；正式环境以登录鉴权与后台客户注册表为准）</div>' +
       '</section>';
+    var cb = el.querySelector('#vanoAllowCalls');
+    if (cb) cb.addEventListener('change', function () { setAllowModelCalls(cb.checked); });
   }
 
   function renderContext(el, options) {
     if (!el || typeof document === 'undefined') return;
     ensureStyle();
     var cur = current();
+    var allowCalls = allowsModelCalls();
     var link = options && options.registryHref ? options.registryHref : './index.html#settings';
     el.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
       '<div class="vr-node" style="flex:1 1 260px;background:rgba(8,15,26,.82);border-color:rgba(126,170,210,.28);border-radius:8px;padding:9px 14px">' +
-      '<small>VANO / 客户上下文</small><b style="font-size:13px;margin:2px 0 0">' + esc(cur.id) + ' · ' + esc(cur.name) + ' <span style="font-weight:500;color:#8fa4ba">· ' + esc(cur.role) + ' · ' + esc(cur.instance) + '</span></b></div>' +
+      '<small>VANO / 客户上下文</small><b style="font-size:13px;margin:2px 0 0">' + esc(cur.id) + ' · ' + esc(cur.name) + ' <span style="font-weight:500;color:#8fa4ba">· ' + esc(cur.role) + ' · ' + esc(cur.instance) + '</span></b>' +
+      '<small style="display:block;margin-top:4px;color:#9eb2c7;font-weight:500;letter-spacing:0">模型调用：' + (allowCalls ? '已由张凌勾选允许 · 仍由调度中心逐任务决定' : '默认不调用 · 调度中心未获授权') + '</small></div>' +
       '<a href="' + esc(link) + '" style="color:#e2ba7a;font-size:11.5px;text-decoration:none;border-bottom:1px dashed rgba(226,186,122,.5)">查看客户注册表 →</a></div>';
   }
 
@@ -217,6 +252,8 @@
     currentId: currentId,
     current: current,
     setCurrent: setCurrent,
+    allowsModelCalls: allowsModelCalls,
+    setAllowModelCalls: setAllowModelCalls,
     validate: validate,
     renderRegistryPanel: renderRegistryPanel,
     renderContext: renderContext
