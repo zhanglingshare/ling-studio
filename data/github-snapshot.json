@@ -1,17 +1,17 @@
 {
   "schema": "possibility-studio.github-snapshot.v1",
   "owner": "zhanglingshare",
-  "retrieved_at": "2026-12-23T14:42:08+00:00",
+  "retrieved_at": "2026-12-24T14:42:21+00:00",
   "auth": "github_token_used_not_stored",
   "rate_limit_remaining": 4997,
   "sources": [
     {
       "url": "https://api.github.com/users/zhanglingshare",
-      "retrieved_at": "2026-12-23T14:42:08+00:00"
+      "retrieved_at": "2026-12-24T14:42:21+00:00"
     },
     {
       "url": "https://api.github.com/users/zhanglingshare/repos?per_page=100&type=owner",
-      "retrieved_at": "2026-12-23T14:42:08+00:00"
+      "retrieved_at": "2026-12-24T14:42:21+00:00"
     }
   ],
   "field_notes": {
@@ -34,7 +34,7 @@
     "location": null,
     "bio": null,
     "twitter_username": null,
-    "public_repos": 24,
+    "public_repos": 25,
     "public_gists": 0,
     "followers": 0,
     "following": 1,
@@ -43,6 +43,63 @@
     "hireable": null
   },
   "repos": [
+    {
+      "name": "ling-studio",
+      "description": "VANO 公共产品门户 · 客户实例：凌哥工作台（20260001）· 宇泰李国强工作室（20260002）",
+      "html_url": "https://github.com/zhanglingshare/ling-studio",
+      "homepage": "https://zhanglingshare.github.io/ling-studio/",
+      "created_at": "2026-11-29T06:37:50Z",
+      "updated_at": "2026-12-23T19:11:13Z",
+      "pushed_at": "2026-12-24T14:35:27Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 1,
+      "language": "HTML",
+      "license_spdx": null,
+      "has_pages": true,
+      "visibility": "public",
+      "size_kb": 222966,
+      "default_branch": "main",
+      "archived": false,
+      "fork": false,
+      "topics": [],
+      "branch_sha": "7aa319264bb89754be410e71a4ddcadc49760590",
+      "branch_sha_state": "fetched",
+      "pages_checked": [
+        {
+          "url": "https://zhanglingshare.github.io/ling-studio/",
+          "status": 200,
+          "method": "HEAD",
+          "final_url": "https://zhanglingshare.github.io/ling-studio/",
+          "checked_at": "2026-12-24T14:42:35+00:00",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "yutai-chairman-workbench",
+      "description": null,
+      "html_url": "https://github.com/zhanglingshare/yutai-chairman-workbench",
+      "homepage": null,
+      "created_at": "2026-12-23T17:05:34Z",
+      "updated_at": "2026-12-23T17:20:36Z",
+      "pushed_at": "2026-12-24T11:42:32Z",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "language": "HTML",
+      "license_spdx": null,
+      "has_pages": true,
+      "visibility": "public",
+      "size_kb": 2954,
+      "default_branch": "main",
+      "archived": false,
+      "fork": false,
+      "topics": [],
+      "branch_sha": "983a206d81166393b5b9092296b229f11846d018",
+      "branch_sha_state": "fetched",
+      "pages_checked": []
+    },
     {
       "name": "boluo-lab",
       "description": null,
@@ -66,39 +123,6 @@
       "branch_sha": "8d1238510e68d432e824e7a8b8b19f5af2a712e2",
       "branch_sha_state": "fetched",
       "pages_checked": []
-    },
-    {
-      "name": "ling-studio",
-      "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知",
-      "html_url": "https://github.com/zhanglingshare/ling-studio",
-      "homepage": null,
-      "created_at": "2026-11-29T06:37:50Z",
-      "updated_at": "2026-12-02T23:55:53Z",
-      "pushed_at": "2026-12-23T14:36:05Z",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 1,
-      "language": "HTML",
-      "license_spdx": null,
-      "has_pages": true,
-      "visibility": "public",
-      "size_kb": 229563,
-      "default_branch": "main",
-      "archived": false,
-      "fork": false,
-      "topics": [],
-      "branch_sha": "5e0468a187abdbb02c0a05267ea984af259d7a38",
-      "branch_sha_state": "fetched",
-      "pages_checked": [
-        {
-          "url": "https://zhanglingshare.github.io/ling-studio/",
-          "status": 200,
-          "method": "HEAD",
-          "final_url": "https://zhanglingshare.github.io/ling-studio/",
-          "checked_at": "2026-12-23T14:42:19+00:00",
-          "error": null
-        }
-      ]
     },
     {
       "name": "guanyinge-deck",
@@ -140,7 +164,7 @@
       "homepage": null,
       "created_at": "2026-10-17T10:41:30Z",
       "updated_at": "2026-12-01T03:54:03Z",
-      "pushed_at": "2026-12-21T13:54:39Z",
+      "pushed_at": "2026-12-23T16:00:15Z",
       "stargazers_count": 3,
       "forks_count": 1,
       "open_issues_count": 0,
@@ -148,12 +172,12 @@
       "license_spdx": "NOASSERTION",
       "has_pages": true,
       "visibility": "public",
-      "size_kb": 342586,
+      "size_kb": 309502,
       "default_branch": "main",
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": "3139fce4e5bc65227d9133e967d198c557a4fd4f",
+      "branch_sha": "4a58f0d1ee443f6fa4995057e3646cae19f2377e",
       "branch_sha_state": "fetched",
       "pages_checked": [
         {
@@ -161,7 +185,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/grade7-math-visualized/",
-          "checked_at": "2026-12-23T14:42:19+00:00",
+          "checked_at": "2026-12-24T14:42:35+00:00",
           "error": null
         }
       ]
@@ -173,7 +197,7 @@
       "homepage": null,
       "created_at": "2026-11-29T04:50:02Z",
       "updated_at": "2026-11-29T09:48:18Z",
-      "pushed_at": "2026-12-23T01:36:55Z",
+      "pushed_at": "2026-12-24T01:44:28Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "open_issues_count": 0,
@@ -181,12 +205,12 @@
       "license_spdx": null,
       "has_pages": true,
       "visibility": "public",
-      "size_kb": 1400,
+      "size_kb": 1405,
       "default_branch": "main",
       "archived": false,
       "fork": false,
       "topics": [],
-      "branch_sha": "67769e377cf82871f8663daad37ae030071f8080",
+      "branch_sha": "726b5a789d0db57f3b39caa9d69439ab532042f7",
       "branch_sha_state": "fetched",
       "pages_checked": []
     },
@@ -218,7 +242,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/parent-vent-observatory/",
-          "checked_at": "2026-12-23T14:42:19+00:00",
+          "checked_at": "2026-12-24T14:42:35+00:00",
           "error": null
         }
       ]
@@ -230,7 +254,7 @@
       "homepage": null,
       "created_at": "2026-11-25T17:13:10Z",
       "updated_at": "2026-11-25T17:19:38Z",
-      "pushed_at": "2026-12-23T14:13:39Z",
+      "pushed_at": "2026-12-23T15:51:00Z",
       "stargazers_count": 0,
       "forks_count": 0,
       "open_issues_count": 0,
@@ -238,7 +262,7 @@
       "license_spdx": null,
       "has_pages": true,
       "visibility": "public",
-      "size_kb": 5262,
+      "size_kb": 6501,
       "default_branch": "main",
       "archived": false,
       "fork": false,
@@ -248,7 +272,7 @@
         "demo",
         "static-site"
       ],
-      "branch_sha": "6254d518438d7560486c9b7ac5e69fe310923e0d",
+      "branch_sha": "c6a468ed78f6c50573d1fcf2d7c3b8ef036bd381",
       "branch_sha_state": "fetched",
       "pages_checked": [
         {
@@ -256,7 +280,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/yutai-demo/",
-          "checked_at": "2026-12-23T14:42:19+00:00",
+          "checked_at": "2026-12-24T14:42:35+00:00",
           "error": null
         }
       ]
@@ -481,7 +505,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/huicheng-simulator/",
-          "checked_at": "2026-12-23T14:42:19+00:00",
+          "checked_at": "2026-12-24T14:42:35+00:00",
           "error": null
         },
         {
@@ -489,7 +513,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/huicheng-simulator/today.html",
-          "checked_at": "2026-12-23T14:42:19+00:00",
+          "checked_at": "2026-12-24T14:42:35+00:00",
           "error": null
         }
       ]
@@ -705,7 +729,7 @@
           "status": 200,
           "method": "HEAD",
           "final_url": "https://zhanglingshare.github.io/nosurvey-lab/",
-          "checked_at": "2026-12-23T14:42:19+00:00",
+          "checked_at": "2026-12-24T14:42:36+00:00",
           "error": null
         }
       ]

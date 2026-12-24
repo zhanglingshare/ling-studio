@@ -717,6 +717,59 @@
       "after": "6254d518438d7560486c9b7ac5e69fe310923e0d",
       "grade": "A",
       "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-24T14:42:21+00:00",
+      "repo": "grade7-math-visualized",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "3139fce4e5bc65227d9133e967d198c557a4fd4f",
+      "after": "4a58f0d1ee443f6fa4995057e3646cae19f2377e",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-24T14:42:21+00:00",
+      "repo": "huizhou-radar",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "67769e377cf82871f8663daad37ae030071f8080",
+      "after": "726b5a789d0db57f3b39caa9d69439ab532042f7",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-24T14:42:21+00:00",
+      "repo": "ling-studio",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "5e0468a187abdbb02c0a05267ea984af259d7a38",
+      "after": "7aa319264bb89754be410e71a4ddcadc49760590",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
+    },
+    {
+      "at": "2026-12-24T14:42:21+00:00",
+      "repo": "yutai-chairman-workbench",
+      "kind": "appeared",
+      "method": "name",
+      "before": null,
+      "after": {
+        "pushed_at": "2026-12-24T11:42:32Z",
+        "branch_sha": "983a206d81166393b5b9092296b229f11846d018"
+      },
+      "grade": "A",
+      "note": "上一份快照没有这个公开仓库。这只说明它进入了本次公开列表。"
+    },
+    {
+      "at": "2026-12-24T14:42:21+00:00",
+      "repo": "yutai-demo",
+      "kind": "sha_changed",
+      "method": "branch_sha",
+      "before": "6254d518438d7560486c9b7ac5e69fe310923e0d",
+      "after": "c6a468ed78f6c50573d1fcf2d7c3b8ef036bd381",
+      "grade": "A",
+      "note": "默认分支 SHA 与上次不同。这不是部署成功，也不是功能合格。"
     }
   ]
 }

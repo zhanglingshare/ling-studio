@@ -2,7 +2,7 @@
   "schema": "possibility-studio.github-activity.v1",
   "source": "GitHub REST users/{owner}/events/public",
   "owner": "zhanglingshare",
-  "retrieved_at": "2026-12-23T14:42:20+00:00",
+  "retrieved_at": "2026-12-24T14:42:36+00:00",
   "note": "这是 GitHub 自己公开的 PushEvent。不是演示年轮。窗口受公开事件 API 保留期限制（最多 90 天、最近 300 条事件、本文件取最近 100 条），不等于仓库全部历史。",
   "grade": "A",
   "push_events": [
@@ -40,39 +40,6 @@
       "event_id": "30607700624"
     },
     {
-      "at": "2026-12-17T17:18:23Z",
-      "day": "2026-12-17",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "aaaf0160a6ad74115906a17477cc89c12cdb84ce",
-      "commit_messages": [],
-      "event_id": "30556694955"
-    },
-    {
-      "at": "2026-12-17T17:20:20Z",
-      "day": "2026-12-17",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "f8b9782e09b1a96174e35237ab7eef6233962354",
-      "commit_messages": [],
-      "event_id": "30556973934"
-    },
-    {
-      "at": "2026-12-17T17:30:33Z",
-      "day": "2026-12-17",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "fb7b71d741d93996f7df637dbe40d3409f6f5e15",
-      "commit_messages": [],
-      "event_id": "30555642899"
-    },
-    {
       "at": "2026-12-17T18:13:36Z",
       "day": "2026-12-17",
       "repo": "ling-studio",
@@ -106,28 +73,6 @@
       "event_id": "30641025239"
     },
     {
-      "at": "2026-12-17T21:11:45Z",
-      "day": "2026-12-17",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "07dea18d3bf025fe649d721b51839e5b6ab67554",
-      "commit_messages": [],
-      "event_id": "30556115101"
-    },
-    {
-      "at": "2026-12-17T23:10:24Z",
-      "day": "2026-12-17",
-      "repo": "ling-studio",
-      "full_repo": "zhanglingshare/ling-studio",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "625bbd9dbd33ee1a19254eebe21ebf178e74ec2f",
-      "commit_messages": [],
-      "event_id": "30558780501"
-    },
-    {
       "at": "2026-12-18T03:33:52Z",
       "day": "2026-12-18",
       "repo": "grade7-math-visualized",
@@ -159,17 +104,6 @@
       "head": "efc2ba27f5bb0cf708199c6daf07044f4d0cdbea",
       "commit_messages": [],
       "event_id": "30689640263"
-    },
-    {
-      "at": "2026-12-18T03:53:22Z",
-      "day": "2026-12-18",
-      "repo": "grade7-math-visualized",
-      "full_repo": "zhanglingshare/grade7-math-visualized",
-      "size": 0,
-      "ref": "refs/heads/main",
-      "head": "9cc5ba8f687c174bc91ca3c87a430097e6e21f19",
-      "commit_messages": [],
-      "event_id": "30564723940"
     },
     {
       "at": "2026-12-18T03:53:52Z",
@@ -1105,12 +1039,67 @@
       "head": "2a3bd0ba2c5583a566144857b0a7dfd1505408ba",
       "commit_messages": [],
       "event_id": "31060972554"
+    },
+    {
+      "at": "2026-12-23T05:43:23Z",
+      "day": "2026-12-23",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "0fe863e1d129c2ba1c521491e2e8abc9cfa23329",
+      "commit_messages": [],
+      "event_id": "31098210489"
+    },
+    {
+      "at": "2026-12-23T05:43:44Z",
+      "day": "2026-12-23",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "2654467ea345f74abe0c1b191cd46a28daed2bba",
+      "commit_messages": [],
+      "event_id": "31080016830"
+    },
+    {
+      "at": "2026-12-23T19:26:14Z",
+      "day": "2026-12-23",
+      "repo": "yutai-chairman-workbench",
+      "full_repo": "zhanglingshare/yutai-chairman-workbench",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "93afdea19a9460d3cfcb08b6688359f01d8fb00b",
+      "commit_messages": [],
+      "event_id": "31090470269"
+    },
+    {
+      "at": "2026-12-23T20:38:08Z",
+      "day": "2026-12-23",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "3ec4d9164fcc64521406eee51476db1183dbd1af",
+      "commit_messages": [],
+      "event_id": "31088334067"
+    },
+    {
+      "at": "2026-12-23T22:40:08Z",
+      "day": "2026-12-23",
+      "repo": "ling-studio",
+      "full_repo": "zhanglingshare/ling-studio",
+      "size": 0,
+      "ref": "refs/heads/main",
+      "head": "42209c6c12e1d190f34b21666c42a052e9c2e111",
+      "commit_messages": [],
+      "event_id": "31123643576"
     }
   ],
   "push_by_day": [
     {
       "day": "2026-12-17",
-      "count": 11,
+      "count": 6,
       "works": [
         "ling-studio",
         "grade7-math-visualized"
@@ -1118,7 +1107,7 @@
     },
     {
       "day": "2026-12-18",
-      "count": 34,
+      "count": 33,
       "works": [
         "grade7-math-visualized",
         "ling-studio"
@@ -1153,32 +1142,46 @@
       "works": [
         "ling-studio"
       ]
+    },
+    {
+      "day": "2026-12-23",
+      "count": 5,
+      "works": [
+        "ling-studio",
+        "yutai-chairman-workbench"
+      ]
     }
   ],
   "repo_pushed_at": [
     {
       "repo": "ling-studio",
-      "pushed_at": "2026-12-23T14:36:05Z",
-      "updated_at": "2026-12-02T23:55:53Z",
-      "description": "凌哥开发工作台 Ling Studio · 项目生命体观测中心 · GitHub 只读感知"
+      "pushed_at": "2026-12-24T14:35:27Z",
+      "updated_at": "2026-12-23T19:11:13Z",
+      "description": "VANO 公共产品门户 · 客户实例：凌哥工作台（20260001）· 宇泰李国强工作室（20260002）"
     },
     {
-      "repo": "yutai-demo",
-      "pushed_at": "2026-12-23T14:13:39Z",
-      "updated_at": "2026-11-25T17:19:38Z",
-      "description": "宇泰智能数据中心 · 概念演示站（合成数据）｜11 个版本的本地化站点与能力矩阵导航"
+      "repo": "yutai-chairman-workbench",
+      "pushed_at": "2026-12-24T11:42:32Z",
+      "updated_at": "2026-12-23T17:20:36Z",
+      "description": ""
     },
     {
       "repo": "huizhou-radar",
-      "pushed_at": "2026-12-23T01:36:55Z",
+      "pushed_at": "2026-12-24T01:44:28Z",
       "updated_at": "2026-11-29T09:48:18Z",
       "description": "惠州八区情报雷达：10 个决策模拟器的数据新鲜度总控台"
     },
     {
       "repo": "grade7-math-visualized",
-      "pushed_at": "2026-12-21T13:54:39Z",
+      "pushed_at": "2026-12-23T16:00:15Z",
       "updated_at": "2026-12-01T03:54:03Z",
       "description": "看得见的初一数学：人教版七年级上册交互式数学可视化（16节动画 · 预测验证 · 3D模型）"
+    },
+    {
+      "repo": "yutai-demo",
+      "pushed_at": "2026-12-23T15:51:00Z",
+      "updated_at": "2026-11-25T17:19:38Z",
+      "description": "宇泰智能数据中心 · 概念演示站（合成数据）｜11 个版本的本地化站点与能力矩阵导航"
     },
     {
       "repo": "boluo-simulator",
