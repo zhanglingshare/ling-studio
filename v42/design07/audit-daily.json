@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "scan_version": "design-audit-2.1",
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23 10:54:53",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24 10:55:32",
   "timezone": "Asia/Shanghai",
   "is_sample": false,
   "summary": {
@@ -11,12 +11,12 @@
     "views": 2,
     "findings": 19,
     "counts": {
-      "P0": 2,
-      "P1": 6,
+      "P0": 0,
+      "P1": 8,
       "P2": 11
     },
-    "health": 84,
-    "status": "不通过",
+    "health": 89,
+    "status": "待修",
     "vision_review": {
       "enabled": false,
       "note": "本轮为本地确定性检查；视觉总监复核在下一步接入"
@@ -55,11 +55,11 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261223-01"
+        "AUD-261224-01"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-23/00-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-23/00-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-24/00-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-24/00-mobile.jpg"
       }
     },
     {
@@ -84,42 +84,42 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261223-02",
-        "AUD-261223-03"
+        "AUD-261224-02",
+        "AUD-261224-03"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-23/01-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-23/01-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-24/01-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-24/01-mobile.jpg"
       }
     },
     {
       "id": "02",
       "name": "价值势能",
       "route": "v42/02-editorial.html",
-      "status": "通过",
-      "health": 94,
+      "status": "待修",
+      "health": 89,
       "counts": {
         "P0": 0,
-        "P1": 0,
-        "P2": 2
+        "P1": 1,
+        "P2": 1
       },
       "dimensions": {
         "稳定性": 0,
         "布局": 0,
         "排版": 1,
         "对比度": 0,
-        "移动触控": 0,
-        "可达性": 1,
+        "移动触控": 1,
+        "可达性": 0,
         "动效": 0,
         "内容": 0
       },
       "findings": [
-        "AUD-261223-04",
-        "AUD-261223-05"
+        "AUD-261224-04",
+        "AUD-261224-05"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-23/02-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-23/02-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-24/02-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-24/02-mobile.jpg"
       }
     },
     {
@@ -144,11 +144,11 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261223-06"
+        "AUD-261224-06"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-23/03-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-23/03-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-24/03-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-24/03-mobile.jpg"
       }
     },
     {
@@ -173,13 +173,13 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261223-07",
-        "AUD-261223-08",
-        "AUD-261223-09"
+        "AUD-261224-07",
+        "AUD-261224-08",
+        "AUD-261224-09"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-23/04-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-23/04-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-24/04-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-24/04-mobile.jpg"
       }
     },
     {
@@ -204,11 +204,11 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261223-10"
+        "AUD-261224-10"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-23/05-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-23/05-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-24/05-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-24/05-mobile.jpg"
       }
     },
     {
@@ -233,45 +233,44 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261223-11",
-        "AUD-261223-12",
-        "AUD-261223-13"
+        "AUD-261224-11",
+        "AUD-261224-12",
+        "AUD-261224-13"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-23/06-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-23/06-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-24/06-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-24/06-mobile.jpg"
       }
     },
     {
       "id": "07",
       "name": "创意设计局",
       "route": "v42/design07/index.html",
-      "status": "不通过",
-      "health": 34,
+      "status": "待修",
+      "health": 86,
       "counts": {
-        "P0": 2,
-        "P1": 0,
+        "P0": 0,
+        "P1": 1,
         "P2": 2
       },
       "dimensions": {
-        "稳定性": 2,
+        "稳定性": 0,
         "布局": 0,
         "排版": 1,
         "对比度": 1,
-        "移动触控": 0,
+        "移动触控": 1,
         "可达性": 0,
         "动效": 0,
         "内容": 0
       },
       "findings": [
-        "AUD-261223-14",
-        "AUD-261223-15",
-        "AUD-261223-16",
-        "AUD-261223-17"
+        "AUD-261224-14",
+        "AUD-261224-15",
+        "AUD-261224-16"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-23/07-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-23/07-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-24/07-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-24/07-mobile.jpg"
       }
     },
     {
@@ -279,29 +278,30 @@
       "name": "调度中心",
       "route": "v42/dispatch.html",
       "status": "待修",
-      "health": 89,
+      "health": 86,
       "counts": {
         "P0": 0,
         "P1": 1,
-        "P2": 1
+        "P2": 2
       },
       "dimensions": {
         "稳定性": 0,
         "布局": 0,
         "排版": 1,
-        "对比度": 0,
+        "对比度": 1,
         "移动触控": 1,
         "可达性": 0,
         "动效": 0,
         "内容": 0
       },
       "findings": [
-        "AUD-261223-18",
-        "AUD-261223-19"
+        "AUD-261224-17",
+        "AUD-261224-18",
+        "AUD-261224-19"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-23/home-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-23/home-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-24/home-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-24/home-mobile.jpg"
       }
     }
   ],
@@ -317,84 +317,84 @@
       "viewport": "mobile",
       "selector": "#lgHold",
       "count": 5,
-      "screenshot": "audit-evidence/2026-12-23/00-mobile.jpg",
-      "id": "AUD-261223-01",
+      "screenshot": "audit-evidence/2026-12-24/00-mobile.jpg",
+      "id": "AUD-261224-01",
       "page_id": "00",
       "page_name": "门户首页",
       "route": "v42/index.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "small_primary_targets",
       "severity": "P1",
       "dimension": "移动触控",
       "title": "手机端核心控件热区低于 44px",
-      "detail": "手机 390：12 个核心控件 <44×44px · button「搜索能力维度与世界」30×30; button「最近确认节点」30×30; a「规则与身份」30×30; button「导出视频」83×25",
+      "detail": "手机 390：10 个核心控件 <44×44px · button「打开工作台导航」40×40; button「导出视频」83×25; button「当前预设」46×21; button「历史轮廓」46×21",
       "suggestion": "保持视觉尺寸可不变，用 padding / 伪元素 / 外层 label 把核心可点击热区补到 ≥44×44px。",
       "acceptance": "复测手机 390：主要按钮/输入/切换热区均 ≥44×44px，且不互相重叠。",
       "viewport": "mobile",
-      "selector": "#btnSearch",
-      "count": 12,
-      "screenshot": "audit-evidence/2026-12-23/01-mobile.jpg",
-      "id": "AUD-261223-02",
+      "selector": "button.ling-menu-btn",
+      "count": 10,
+      "screenshot": "audit-evidence/2026-12-24/01-mobile.jpg",
+      "id": "AUD-261224-02",
       "page_id": "01",
       "page_name": "个人画像",
       "route": "v42/01.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "tiny_text",
       "severity": "P2",
       "dimension": "排版",
       "title": "存在小于 10px 的辅助文字",
-      "detail": "桌面 1440：25 处文字 <10px · 「LING STUDIO /…」9.5px; 「AXIS 01 · INS…」9px; 「AXIS 06 · INT…」9px ｜ 手机 390：17 处文字 <10px · 「#」9px; 「维度」9px; 「当前」9px",
+      "detail": "桌面 1440：6 处文字 <10px · 「组合抵达 / ARRIVA…」9.5px; 「已确认」9.5px; 「01 / WORLD」9px ｜ 手机 390：6 处文字 <10px · 「组合抵达 / ARRIVA…」9.5px; 「已确认」9.5px; 「01 / WORLD」9px",
       "suggestion": "辅助标签不低于 10px；优先精简文案或提高层级，而不是继续缩小字。",
       "acceptance": "复测 桌面 1440：需阅读的文字 ≥10px（装饰性微型标记单独标注）。",
       "viewport": "desktop/mobile",
-      "selector": "small",
-      "count": 42,
-      "screenshot": "audit-evidence/2026-12-23/01-desktop.jpg",
-      "id": "AUD-261223-03",
+      "selector": "div.k",
+      "count": 12,
+      "screenshot": "audit-evidence/2026-12-24/01-desktop.jpg",
+      "id": "AUD-261224-03",
       "page_id": "01",
       "page_name": "个人画像",
       "route": "v42/01.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
+    },
+    {
+      "rule": "small_primary_targets",
+      "severity": "P1",
+      "dimension": "移动触控",
+      "title": "手机端核心控件热区低于 44px",
+      "detail": "手机 390：1 个核心控件 <44×44px · button「打开工作台导航」40×40",
+      "suggestion": "保持视觉尺寸可不变，用 padding / 伪元素 / 外层 label 把核心可点击热区补到 ≥44×44px。",
+      "acceptance": "复测手机 390：主要按钮/输入/切换热区均 ≥44×44px，且不互相重叠。",
+      "viewport": "mobile",
+      "selector": "button.ling-menu-btn",
+      "count": 1,
+      "screenshot": "audit-evidence/2026-12-24/02-mobile.jpg",
+      "id": "AUD-261224-04",
+      "page_id": "02",
+      "page_name": "价值势能",
+      "route": "v42/02-editorial.html",
+      "date": "2026-12-24"
     },
     {
       "rule": "tiny_text",
       "severity": "P2",
       "dimension": "排版",
       "title": "存在小于 10px 的辅助文字",
-      "detail": "桌面 1440：18 处文字 <10px · 「区间」9.5px; 「ENGINE」9px; 「MONTHLY」9.5px ｜ 手机 390：30 处文字 <10px · 「02 VALUE MOME…」9.5px; 「/」9.5px; 「12.21 – 12.23」9.5px",
+      "detail": "桌面 1440：21 处文字 <10px · 「区间」9.5px; 「MONTHLY」9.5px; 「2026-12-28 00…」9.5px ｜ 手机 390：34 处文字 <10px · 「02 VALUE MOME…」9.5px; 「/」9.5px; 「12.22 – 12.24」9.5px",
       "suggestion": "辅助标签不低于 10px；优先精简文案或提高层级，而不是继续缩小字。",
       "acceptance": "复测 桌面 1440：需阅读的文字 ≥10px（装饰性微型标记单独标注）。",
       "viewport": "desktop/mobile",
       "selector": "span.rl",
-      "count": 48,
-      "screenshot": "audit-evidence/2026-12-23/02-desktop.jpg",
-      "id": "AUD-261223-04",
+      "count": 55,
+      "screenshot": "audit-evidence/2026-12-24/02-desktop.jpg",
+      "id": "AUD-261224-05",
       "page_id": "02",
       "page_name": "价值势能",
       "route": "v42/02-editorial.html",
-      "date": "2026-12-23"
-    },
-    {
-      "rule": "focus_visible",
-      "severity": "P2",
-      "dimension": "可达性",
-      "title": "未检测到 focus-visible 焦点样式",
-      "detail": "桌面 1440：样式表中 :focus-visible 规则 = 0（共 301 条规则） ｜ 手机 390：样式表中 :focus-visible 规则 = 0（共 301 条规则）",
-      "suggestion": "为按钮、链接、输入补统一的 :focus-visible 外轮廓；不要移除键盘焦点。",
-      "acceptance": "复测 桌面 1440：:focus-visible 规则存在，键盘 Tab 焦点可见。",
-      "viewport": "desktop/mobile",
-      "selector": "button,a,input",
-      "count": 2,
-      "screenshot": "audit-evidence/2026-12-23/02-desktop.jpg",
-      "id": "AUD-261223-05",
-      "page_id": "02",
-      "page_name": "价值势能",
-      "route": "v42/02-editorial.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "small_primary_targets",
@@ -407,48 +407,48 @@
       "viewport": "mobile",
       "selector": "#wbNavBtn",
       "count": 1,
-      "screenshot": "audit-evidence/2026-12-23/03-mobile.jpg",
-      "id": "AUD-261223-06",
+      "screenshot": "audit-evidence/2026-12-24/03-mobile.jpg",
+      "id": "AUD-261224-06",
       "page_id": "03",
       "page_name": "探索空间",
       "route": "v42/index.html#explore",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "small_primary_targets",
       "severity": "P1",
       "dimension": "移动触控",
       "title": "手机端核心控件热区低于 44px",
-      "detail": "手机 390：1 个核心控件 <44×44px · button「第 02 期 | 12.20」121×34",
+      "detail": "手机 390：1 个核心控件 <44×44px · button「打开工作台导航」40×40",
       "suggestion": "保持视觉尺寸可不变，用 padding / 伪元素 / 外层 label 把核心可点击热区补到 ≥44×44px。",
       "acceptance": "复测手机 390：主要按钮/输入/切换热区均 ≥44×44px，且不互相重叠。",
       "viewport": "mobile",
-      "selector": "#editionBtn",
+      "selector": "button.ling-menu-btn",
       "count": 1,
-      "screenshot": "audit-evidence/2026-12-23/04-mobile.jpg",
-      "id": "AUD-261223-07",
+      "screenshot": "audit-evidence/2026-12-24/04-mobile.jpg",
+      "id": "AUD-261224-07",
       "page_id": "04",
       "page_name": "精准表达",
       "route": "v42/04-observe.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "tiny_text",
       "severity": "P2",
       "dimension": "排版",
       "title": "存在小于 10px 的辅助文字",
-      "detail": "桌面 1440：26 处文字 <10px · 「FUNNEL」9px; 「PUBLISHED FEE…」9.5px; 「条新作品」9.5px ｜ 手机 390：34 处文字 <10px · 「04 LING EDITO…」9.5px; 「导出视频 ↗」0px; 「6 COVERS· 12 …」9.5px",
+      "detail": "桌面 1440：25 处文字 <10px · 「PUBLISHED FEE…」9.5px; 「条新作品」9.5px; 「播放（未取）」9.5px ｜ 手机 390：34 处文字 <10px · 「04 LING EDITO…」9.5px; 「导出视频 ↗」0px; 「6 COVERS· 12 …」9.5px",
       "suggestion": "辅助标签不低于 10px；优先精简文案或提高层级，而不是继续缩小字。",
       "acceptance": "复测 桌面 1440：需阅读的文字 ≥10px（装饰性微型标记单独标注）。",
       "viewport": "desktop/mobile",
-      "selector": "span.mlabel",
-      "count": 60,
-      "screenshot": "audit-evidence/2026-12-23/04-desktop.jpg",
-      "id": "AUD-261223-08",
+      "selector": "div.review-kicker",
+      "count": 59,
+      "screenshot": "audit-evidence/2026-12-24/04-desktop.jpg",
+      "id": "AUD-261224-08",
       "page_id": "04",
       "page_name": "精准表达",
       "route": "v42/04-observe.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "contrast",
@@ -461,12 +461,12 @@
       "viewport": "desktop",
       "selector": "b",
       "count": 5,
-      "screenshot": "audit-evidence/2026-12-23/04-desktop.jpg",
-      "id": "AUD-261223-09",
+      "screenshot": "audit-evidence/2026-12-24/04-desktop.jpg",
+      "id": "AUD-261224-09",
       "page_id": "04",
       "page_name": "精准表达",
       "route": "v42/04-observe.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "tiny_text",
@@ -479,12 +479,12 @@
       "viewport": "desktop/mobile",
       "selector": "span.mlabel",
       "count": 41,
-      "screenshot": "audit-evidence/2026-12-23/05-desktop.jpg",
-      "id": "AUD-261223-10",
+      "screenshot": "audit-evidence/2026-12-24/05-desktop.jpg",
+      "id": "AUD-261224-10",
       "page_id": "05",
       "page_name": "产业决策推演",
       "route": "v42/research/05.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "small_primary_targets",
@@ -497,12 +497,12 @@
       "viewport": "mobile",
       "selector": "#liveBtn",
       "count": 2,
-      "screenshot": "audit-evidence/2026-12-23/06-mobile.jpg",
-      "id": "AUD-261223-11",
+      "screenshot": "audit-evidence/2026-12-24/06-mobile.jpg",
+      "id": "AUD-261224-11",
       "page_id": "06",
       "page_name": "数学馆",
       "route": "v42/research/06.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "tiny_text",
@@ -515,12 +515,12 @@
       "viewport": "desktop/mobile",
       "selector": "span.mlabel",
       "count": 256,
-      "screenshot": "audit-evidence/2026-12-23/06-desktop.jpg",
-      "id": "AUD-261223-12",
+      "screenshot": "audit-evidence/2026-12-24/06-desktop.jpg",
+      "id": "AUD-261224-12",
       "page_id": "06",
       "page_name": "数学馆",
       "route": "v42/research/06.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "focus_visible",
@@ -533,120 +533,120 @@
       "viewport": "desktop/mobile",
       "selector": "button,a,input",
       "count": 2,
-      "screenshot": "audit-evidence/2026-12-23/06-desktop.jpg",
-      "id": "AUD-261223-13",
+      "screenshot": "audit-evidence/2026-12-24/06-desktop.jpg",
+      "id": "AUD-261224-13",
       "page_id": "06",
       "page_name": "数学馆",
       "route": "v42/research/06.html",
-      "date": "2026-12-23"
-    },
-    {
-      "rule": "http_asset",
-      "severity": "P0",
-      "dimension": "稳定性",
-      "title": "同源资源请求失败",
-      "detail": "桌面 1440：2 个资源返回 ≥400 · /v42/design07/audit-evidence/2026-12-23/07-desktop.jpg → HTTP 404; /v42/design07/audit-evidence/2026-12-23/07-desktop.jpg → HTTP 404",
-      "suggestion": "修复资源路径或缺失文件；图片/字体失败不能靠隐藏占位掩盖。",
-      "acceptance": "复测 桌面 1440 同源资源失败 = 0。",
-      "viewport": "desktop",
-      "selector": "/v42/design07/audit-evidence/2026-12-23/07-desktop.jpg",
-      "count": 2,
-      "screenshot": "audit-evidence/2026-12-23/07-desktop.jpg",
-      "id": "AUD-261223-14",
-      "page_id": "07",
-      "page_name": "创意设计局",
-      "route": "v42/design07/index.html",
-      "date": "2026-12-23"
-    },
-    {
-      "rule": "broken_images",
-      "severity": "P0",
-      "dimension": "稳定性",
-      "title": "页面存在坏图 / 缺图",
-      "detail": "桌面 1440：2 张图片 naturalWidth=0 · http://127.0.0.1:41673/v42/design07/audit-evidence/2026-1…; http://127.0.0.1:41673/v42/design07/audit-evidence/2026-1…",
-      "suggestion": "补回缺失图片或修正路径；保留真实素材标注，不用空白占位冒充。",
-      "acceptance": "复测 桌面 1440：页面可见图片 naturalWidth > 0。",
-      "viewport": "desktop",
-      "selector": "http://127.0.0.1:41673/v42/design07/audit-evidence/2026-12-23/07-desktop.jpg",
-      "count": 2,
-      "screenshot": "audit-evidence/2026-12-23/07-desktop.jpg",
-      "id": "AUD-261223-15",
-      "page_id": "07",
-      "page_name": "创意设计局",
-      "route": "v42/design07/index.html",
-      "date": "2026-12-23"
-    },
-    {
-      "rule": "tiny_text",
-      "severity": "P2",
-      "dimension": "排版",
-      "title": "存在小于 10px 的辅助文字",
-      "detail": "桌面 1440：264 处文字 <10px · 「STUDIO」9px; 「ART DIRECTOR …」9.5px; 「01 / ART」9px ｜ 手机 390：248 处文字 <10px · 「STUDIO」9px; 「METHOD LIBRAR…」9.5px; 「ART DIRECTOR」9.5px",
-      "suggestion": "辅助标签不低于 10px；优先精简文案或提高层级，而不是继续缩小字。",
-      "acceptance": "复测 桌面 1440：需阅读的文字 ≥10px（装饰性微型标记单独标注）。",
-      "viewport": "desktop/mobile",
-      "selector": "span.mlabel",
-      "count": 512,
-      "screenshot": "audit-evidence/2026-12-23/07-desktop.jpg",
-      "id": "AUD-261223-16",
-      "page_id": "07",
-      "page_name": "创意设计局",
-      "route": "v42/design07/index.html",
-      "date": "2026-12-23"
-    },
-    {
-      "rule": "contrast",
-      "severity": "P2",
-      "dimension": "对比度",
-      "title": "首屏文字对比度不足",
-      "detail": "桌面 1440：1 处低于 WCAG AA · 「LIVE DEMO / ART…」3.75:1 (需 4.5:1)",
-      "suggestion": "提升文字/背景明度差至正文 ≥4.5:1、辅助说明 ≥3:1；不要只加粗或换更亮装饰。",
-      "acceptance": "复测 桌面 1440：核心文本对比度 ≥4.5:1，辅助说明 ≥3:1。",
-      "viewport": "desktop",
-      "selector": "span.tag",
-      "count": 1,
-      "screenshot": "audit-evidence/2026-12-23/07-desktop.jpg",
-      "id": "AUD-261223-17",
-      "page_id": "07",
-      "page_name": "创意设计局",
-      "route": "v42/design07/index.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     },
     {
       "rule": "small_primary_targets",
       "severity": "P1",
       "dimension": "移动触控",
       "title": "手机端核心控件热区低于 44px",
-      "detail": "手机 390：4 个核心控件 <44×44px · button「只读访客 · 点击解锁」122×26; button「重播脉冲」62×32; button「▶ 导出视频」75×32; button「＋ 派活」64×32",
+      "detail": "手机 390：1 个核心控件 <44×44px · button「打开工作台导航」40×40",
       "suggestion": "保持视觉尺寸可不变，用 padding / 伪元素 / 外层 label 把核心可点击热区补到 ≥44×44px。",
       "acceptance": "复测手机 390：主要按钮/输入/切换热区均 ≥44×44px，且不互相重叠。",
       "viewport": "mobile",
-      "selector": "button.admin-chip",
-      "count": 4,
-      "screenshot": "audit-evidence/2026-12-23/home-mobile.jpg",
-      "id": "AUD-261223-18",
-      "page_id": "总",
-      "page_name": "调度中心",
-      "route": "v42/dispatch.html",
-      "date": "2026-12-23"
+      "selector": "button.ling-menu-btn",
+      "count": 1,
+      "screenshot": "audit-evidence/2026-12-24/07-mobile.jpg",
+      "id": "AUD-261224-14",
+      "page_id": "07",
+      "page_name": "创意设计局",
+      "route": "v42/design07/index.html",
+      "date": "2026-12-24"
     },
     {
       "rule": "tiny_text",
       "severity": "P2",
       "dimension": "排版",
       "title": "存在小于 10px 的辅助文字",
-      "detail": "桌面 1440：101 处文字 <10px · 「GATE」9px; 「01 / 06 数学馆」9.5px; 「REVIEW」9.5px ｜ 手机 390：89 处文字 <10px · 「只读访客 · 点击解锁」9px; 「SCHEDULING CO…」8px; 「SCHEDULING CO…」8px",
+      "detail": "桌面 1440：257 处文字 <10px · 「ART DIRECTOR …」9.5px; 「01 / ART」9px; 「02 / MOTION」9px ｜ 手机 390：241 处文字 <10px · 「ART / METHOD …」9.5px; 「DAILY DESIGN …」9.5px; 「/」9.5px",
       "suggestion": "辅助标签不低于 10px；优先精简文案或提高层级，而不是继续缩小字。",
       "acceptance": "复测 桌面 1440：需阅读的文字 ≥10px（装饰性微型标记单独标注）。",
       "viewport": "desktop/mobile",
-      "selector": "span.mlabel",
-      "count": 190,
-      "screenshot": "audit-evidence/2026-12-23/home-desktop.jpg",
-      "id": "AUD-261223-19",
+      "selector": "div.m00-duo-label",
+      "count": 498,
+      "screenshot": "audit-evidence/2026-12-24/07-desktop.jpg",
+      "id": "AUD-261224-15",
+      "page_id": "07",
+      "page_name": "创意设计局",
+      "route": "v42/design07/index.html",
+      "date": "2026-12-24"
+    },
+    {
+      "rule": "contrast",
+      "severity": "P2",
+      "dimension": "对比度",
+      "title": "首屏文字对比度不足",
+      "detail": "桌面 1440：2 处低于 WCAG AA · 「LIVE DEMO / ART…」3.75:1 (需 4.5:1); 「OFFLINE · 方法库」3.75:1 (需 4.5:1)",
+      "suggestion": "提升文字/背景明度差至正文 ≥4.5:1、辅助说明 ≥3:1；不要只加粗或换更亮装饰。",
+      "acceptance": "复测 桌面 1440：核心文本对比度 ≥4.5:1，辅助说明 ≥3:1。",
+      "viewport": "desktop",
+      "selector": "span.tag",
+      "count": 2,
+      "screenshot": "audit-evidence/2026-12-24/07-desktop.jpg",
+      "id": "AUD-261224-16",
+      "page_id": "07",
+      "page_name": "创意设计局",
+      "route": "v42/design07/index.html",
+      "date": "2026-12-24"
+    },
+    {
+      "rule": "small_primary_targets",
+      "severity": "P1",
+      "dimension": "移动触控",
+      "title": "手机端核心控件热区低于 44px",
+      "detail": "手机 390：2 个核心控件 <44×44px · button「只读访客 · 点击解锁」142×34; button「打开工作台导航」40×40",
+      "suggestion": "保持视觉尺寸可不变，用 padding / 伪元素 / 外层 label 把核心可点击热区补到 ≥44×44px。",
+      "acceptance": "复测手机 390：主要按钮/输入/切换热区均 ≥44×44px，且不互相重叠。",
+      "viewport": "mobile",
+      "selector": "button.admin-chip",
+      "count": 2,
+      "screenshot": "audit-evidence/2026-12-24/home-mobile.jpg",
+      "id": "AUD-261224-17",
       "page_id": "总",
       "page_name": "调度中心",
       "route": "v42/dispatch.html",
-      "date": "2026-12-23"
+      "date": "2026-12-24"
+    },
+    {
+      "rule": "tiny_text",
+      "severity": "P2",
+      "dimension": "排版",
+      "title": "存在小于 10px 的辅助文字",
+      "detail": "桌面 1440：100 处文字 <10px · 「01 / 06 数学馆」9.5px; 「REVIEW」9.5px; 「新提交触发」9.5px ｜ 手机 390：32 处文字 <10px · 「GATE 01 / 总闸」9px; 「RECEIPT / 调度回…」8px; 「RECEIPT」8px",
+      "suggestion": "辅助标签不低于 10px；优先精简文案或提高层级，而不是继续缩小字。",
+      "acceptance": "复测 桌面 1440：需阅读的文字 ≥10px（装饰性微型标记单独标注）。",
+      "viewport": "desktop/mobile",
+      "selector": "span",
+      "count": 132,
+      "screenshot": "audit-evidence/2026-12-24/home-desktop.jpg",
+      "id": "AUD-261224-18",
+      "page_id": "总",
+      "page_name": "调度中心",
+      "route": "v42/dispatch.html",
+      "date": "2026-12-24"
+    },
+    {
+      "rule": "contrast",
+      "severity": "P2",
+      "dimension": "对比度",
+      "title": "首屏文字对比度不足",
+      "detail": "手机 390：7 处低于 WCAG AA · 「/」3.46:1 (需 4.5:1); 「/」3.46:1 (需 4.5:1); 「/」3.46:1 (需 4.5:1)",
+      "suggestion": "提升文字/背景明度差至正文 ≥4.5:1、辅助说明 ≥3:1；不要只加粗或换更亮装饰。",
+      "acceptance": "复测 手机 390：核心文本对比度 ≥4.5:1，辅助说明 ≥3:1。",
+      "viewport": "mobile",
+      "selector": "em",
+      "count": 7,
+      "screenshot": "audit-evidence/2026-12-24/home-mobile.jpg",
+      "id": "AUD-261224-19",
+      "page_id": "总",
+      "page_name": "调度中心",
+      "route": "v42/dispatch.html",
+      "date": "2026-12-24"
     }
   ]
 }
