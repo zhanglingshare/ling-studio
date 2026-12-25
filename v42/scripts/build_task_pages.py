@@ -187,6 +187,7 @@ def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str
         ]
     else:
         files = [
+            ("旧版第 02 期存档 ↗", "../legacy.html", "往期旧版回看，保留原交互"),
             ("回 04 按日期分页 ↗", "../04-command.html#d=" + date, "看其他日期的任务"),
             ("回 04 看每周审查 ↗", "../04-command.html#weekly", "固定周审模块"),
         ]
