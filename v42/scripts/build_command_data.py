@@ -54,12 +54,18 @@ def main():
         v3_dir = wo_dir / "assets" / "ark-styleframes" / "v3"
         v3_bg = sorted([x.name for x in v3_dir.glob("V3-0*-bg.png")]) if v3_dir.exists() else []
         v3_mp4 = (v3_dir / "V3-04-command-pulse.mp4").exists()
+        v4_dir = wo_dir / "assets" / "ark-styleframes" / "v4"
+        v4_mp4 = (v4_dir / "V4-04-command-pulse.mp4").exists()
+        pulse_rel = "assets/04-command/pulse-v4.mp4" if v4_mp4 else "work-orders/WO-20261226-automation-flow/assets/ark-styleframes/v3/V3-04-command-pulse.mp4"
+        wo_dt = datetime.fromtimestamp((wo_dir / "WO.md").stat().st_mtime, CST)
         wo_in_progress = "`in_progress`" in wo_md or "in_progress" in wo_md
         projects.append({
             "id": "wo-20261226-automation-flow",
             "wo": "WO-20261226-automation-flow",
             "title": "自动化流程长片 · 一个人怎么长出一支队伍",
             "kind": "work_order",
+            "date": wo_dt.strftime("%Y-%m-%d"),
+            "task_page": "tasks/wo-20261226-automation-flow.html",
             "status": "in_progress" if wo_in_progress and not delivered else ("packaging_review" if delivered else "idea_pool"),
             "source": {
                 "file": "work-orders/WO-20261226-automation-flow/WO.md",
@@ -71,17 +77,20 @@ def main():
                 "style": "惠阳 G 稿（V3）",
                 "v3_bg_count": len(v3_bg),
                 "v3_pulse_mp4": v3_mp4,
+                "v4_pulse_mp4": v4_mp4,
+                "pulse_version": "V4" if v4_mp4 else "V3",
+                "pulse_mp4": pulse_rel,
                 "delivered_files": len(delivered),
-                "updated_at": datetime.fromtimestamp((wo_dir / "WO.md").stat().st_mtime, CST).isoformat(timespec="seconds"),
+                "updated_at": wo_dt.isoformat(timespec="seconds"),
             },
-            "counterpoint": "WorkBuddy 尚未回传 P0；runs 0 条，不显示假进度。视频只用 AI MATE，首批镜头待预算点头。",
-            "budget": {"currency": "CNY", "approved": 0, "mode": "zero_budget", "note": "WorkBuddy ¥0；方舟按套餐；AI MATE 待报数"},
+            "counterpoint": "制作端尚未回传 P0；真实回执 0 条，不显示假进度。首批视频镜头待预算点头。",
+            "budget": {"currency": "CNY", "approved": 0, "mode": "zero_budget", "note": "制作执行 ¥0；图像按套餐；视频制作待报数"},
             "lanes": {
-                "director": {"status": "done", "next": "主稿 " + str(article_cjk) + " 汉字 + " + str(key_shots) + " 镜 Style Bible + G 稿三幕样已交"},
-                "code": {"status": "in_progress" if not delivered else "review", "next": ("P0 " + str(p0_count) + " 件制作中；尚未回传（deliver/ 空）") if not delivered else ("已回传 " + str(len(delivered)) + " 个文件，待验收")},
+                "director": {"status": "done", "next": "主稿 " + str(article_cjk) + " 汉字 + " + str(key_shots) + " 镜分镜 + 动效方向已交"},
+                "code": {"status": "in_progress" if not delivered else "review", "next": ("P0 " + str(p0_count) + " 件制作中；尚未回传") if not delivered else ("已回传 " + str(len(delivered)) + " 件，待验收")},
                 "complex": {"status": "done" if len(v3_bg) >= 2 else "ready", "next": ("V3 光柱底图 " + str(len(v3_bg)) + " 张已出；全片批量图待拍板") if v3_bg else "待出首批底图"},
-                "video": {"status": "ready", "next": "只用 AI MATE · 首批镜头待启动（预算待点头）"},
-                "assembly": {"status": "waiting", "next": "等 WorkBuddy P0 回执；runs 0 条"},
+                "video": {"status": "ready", "next": "首批镜头待启动（预算待点头）"},
+                "assembly": {"status": "waiting", "next": "等 P0 回执；真实回执 0 条"},
             },
         })
 
@@ -93,6 +102,8 @@ def main():
         "id": "review-001",
         "title": ob_item["original_title"].split(" ")[0] + " · 机器人量产",
         "kind": "published_review",
+        "date": ob_item.get("date") or "",
+        "task_page": "tasks/review-001.html",
         "status": "packaging_review",
         "source": {
             "file": "data/observe-daily/latest.json#items[0]",
@@ -120,6 +131,8 @@ def main():
             "id": "editorial-001",
             "title": t.get("title", ""),
             "kind": "editorial_topic",
+            "date": editorial.get("date") or "",
+            "task_page": "tasks/editorial-001.html",
             "status": "idea_pool",
             "source": {
                 "file": "data/editorial-daily/latest.json#topics[0]",
@@ -143,11 +156,13 @@ def main():
         dump("data/command/runs-index.json", {
             "schema": "ling-runs-index/v0",
             "generated_at": now,
-            "note": "尚未产生真实工单回执；WorkBuddy P0 制作中，回传 0 件；禁止用示例值冒充回执。",
+            "note": "尚未产生真实工单回执；制作端 P0 进行中，回传 0 件；禁止用示例值冒充回执。",
             "pending_wo": "WO-20261226-automation-flow",
             "runs": [],
         })
     runs_index = json.loads(runs_index_path.read_text(encoding="utf-8"))
+    # 1 个任务 1 个页面：总入口按日期倒序（最新在前）排
+    projects.sort(key=lambda p: (p.get("date") or "", p.get("id", "")), reverse=True)
     dump("data/command/projects.json", {
         "schema": "ling-command-projects/v0",
         "generated_at": now,

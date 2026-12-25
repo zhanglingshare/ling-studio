@@ -1,6 +1,6 @@
 {
   "schema": "ling-command-projects/v0",
-  "generated_at": "2026-12-26T05:56:41+08:00",
+  "generated_at": "2026-12-26T06:19:44+08:00",
   "note": "由 scripts/build_command_data.py 从真实机会池 / 已发观察 / 编辑选题 / 在制工单生成；只重组事实，不编造进度或费用。",
   "projects": [
     {
@@ -8,6 +8,8 @@
       "wo": "WO-20261226-automation-flow",
       "title": "自动化流程长片 · 一个人怎么长出一支队伍",
       "kind": "work_order",
+      "date": "2026-12-26",
+      "task_page": "tasks/wo-20261226-automation-flow.html",
       "status": "in_progress",
       "source": {
         "file": "work-orders/WO-20261226-automation-flow/WO.md",
@@ -19,24 +21,27 @@
         "style": "惠阳 G 稿（V3）",
         "v3_bg_count": 2,
         "v3_pulse_mp4": true,
+        "v4_pulse_mp4": true,
+        "pulse_version": "V4",
+        "pulse_mp4": "assets/04-command/pulse-v4.mp4",
         "delivered_files": 0,
         "updated_at": "2026-12-26T05:33:27+08:00"
       },
-      "counterpoint": "WorkBuddy 尚未回传 P0；runs 0 条，不显示假进度。视频只用 AI MATE，首批镜头待预算点头。",
+      "counterpoint": "制作端尚未回传 P0；真实回执 0 条，不显示假进度。首批视频镜头待预算点头。",
       "budget": {
         "currency": "CNY",
         "approved": 0,
         "mode": "zero_budget",
-        "note": "WorkBuddy ¥0；方舟按套餐；AI MATE 待报数"
+        "note": "制作执行 ¥0；图像按套餐；视频制作待报数"
       },
       "lanes": {
         "director": {
           "status": "done",
-          "next": "主稿 5008 汉字 + 12 镜 Style Bible + G 稿三幕样已交"
+          "next": "主稿 5008 汉字 + 12 镜分镜 + 动效方向已交"
         },
         "code": {
           "status": "in_progress",
-          "next": "P0 5 件制作中；尚未回传（deliver/ 空）"
+          "next": "P0 5 件制作中；尚未回传"
         },
         "complex": {
           "status": "done",
@@ -44,11 +49,11 @@
         },
         "video": {
           "status": "ready",
-          "next": "只用 AI MATE · 首批镜头待启动（预算待点头）"
+          "next": "首批镜头待启动（预算待点头）"
         },
         "assembly": {
           "status": "waiting",
-          "next": "等 WorkBuddy P0 回执；runs 0 条"
+          "next": "等 P0 回执；真实回执 0 条"
         }
       }
     },
@@ -56,6 +61,8 @@
       "id": "review-001",
       "title": "谁来买单？ · 机器人量产",
       "kind": "published_review",
+      "date": "2026-12-21",
+      "task_page": "tasks/review-001.html",
       "status": "packaging_review",
       "source": {
         "file": "data/observe-daily/latest.json#items[0]",
@@ -99,6 +106,8 @@
       "id": "editorial-001",
       "title": "纠结，是路太少还是不敢走",
       "kind": "editorial_topic",
+      "date": "2026-12-20",
+      "task_page": "tasks/editorial-001.html",
       "status": "idea_pool",
       "source": {
         "file": "data/editorial-daily/latest.json#topics[0]",
@@ -137,7 +146,7 @@
   "runs_index": {
     "schema": "ling-runs-index/v0",
     "generated_at": "2026-12-26T04:28:00+08:00",
-    "note": "尚未产生真实工单回执；WorkBuddy P0 制作中，回传 0 件；禁止用示例值冒充回执。",
+    "note": "尚未产生真实工单回执；制作端 P0 进行中，回传 0 件；禁止用示例值冒充回执。",
     "pending_wo": "WO-20261226-automation-flow",
     "runs": []
   }

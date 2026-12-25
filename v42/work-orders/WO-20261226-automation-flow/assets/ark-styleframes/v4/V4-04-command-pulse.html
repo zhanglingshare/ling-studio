@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>04 传播总控台 · 惠阳 G 稿动效样 V4 · 在制工单</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden;background:#050506}
+body{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#f4f1ec;-webkit-font-smoothing:antialiased}
+.frame{position:relative;width:1440px;height:900px;overflow:hidden;background:#050506}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:62% 50%;will-change:transform;opacity:0}
+#bgA{opacity:1}
+#shade{position:absolute;inset:0;will-change:background}
+.top{position:absolute;left:0;right:0;top:0;height:52px;padding:0 26px;display:flex;align-items:center;gap:18px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(5,5,6,.62);z-index:5}
+.brand{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.brand i{width:11px;height:11px;border-radius:50%;background:#ff8a3c;box-shadow:0 0 16px rgba(255,122,26,.9)}
+.top .mid{font-size:12px;color:#8b9299;letter-spacing:.02em;white-space:nowrap}
+.top .right{margin-left:auto;display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;padding:5px 10px;border:1px solid rgba(255,255,255,.16);border-radius:6px;font-size:11.5px;color:#c8cdd2;white-space:nowrap}
+.pill.hot{color:#ff9a4d;border-color:rgba(255,122,26,.55);background:rgba(255,122,26,.08)}
+.act{position:absolute;inset:0;opacity:0;z-index:3}
+.left{position:absolute;left:26px;top:88px;width:820px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:800;letter-spacing:.13em;color:#ff8a3c;margin-bottom:22px}
+.eyebrow:before{content:"";width:26px;height:2px;background:#ff8a3c;box-shadow:0 0 10px rgba(255,122,26,.8)}
+.eyebrow c{font-style:normal;color:#6f767d;font-weight:600;letter-spacing:.08em}
+.eyebrow c.cy{color:#3fc7e8}
+.lab{font-size:25px;font-weight:800;letter-spacing:.01em;margin-bottom:4px}
+.lab small{font-size:11px;font-weight:600;letter-spacing:.16em;color:#7a8188;margin-left:10px}
+.bignum{display:flex;align-items:flex-end;margin-top:-2px;font-size:236px;line-height:.86;font-weight:900;letter-spacing:-.055em;color:#f4f1ec;font-variant-numeric:tabular-nums}
+.bignum .unit{font-size:66px;line-height:1;letter-spacing:0;color:#ff8a3c;font-weight:900;margin:0 0 26px 16px}
+.bignum.cy .unit{color:#3fc7e8}
+.subline{font-size:39px;line-height:1.22;font-weight:900;letter-spacing:-.01em;margin-top:20px;position:relative;z-index:4;text-shadow:0 2px 24px rgba(0,0,0,.75)}
+.subline em{font-style:normal;color:#ff8a3c}
+.subline.cy em{color:#3fc7e8}
+.small{font-size:14.5px;line-height:1.75;color:#a3a9b0;margin-top:14px;position:relative;z-index:4;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.small code,.foot code{font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace;font-size:12.5px;color:#d9dee3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);border-radius:4px;padding:1px 5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:4}
+.chip{font-size:12.5px;padding:3px 9px;border:1px solid rgba(255,255,255,.15);border-radius:999px;color:#cfd4d9;background:rgba(5,5,6,.45)}
+.chip.orange{color:#ff9a4d;border-color:rgba(255,122,26,.45)}
+.chip.red{color:#ff8a8a;border-color:rgba(255,110,110,.4)}
+/* ACT1 bottom real public bars */
+.bars{position:absolute;left:26px;right:26px;bottom:128px;display:grid;grid-template-columns:repeat(3,1fr);gap:38px;z-index:4}
+.barcol{min-width:0}
+.barlab{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px;color:#9ba1a8;margin-bottom:8px;white-space:nowrap}
+.barlab b{color:#f1eee9;font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.barwrap{height:64px;border-bottom:1px solid rgba(255,255,255,.16)}
+.bar{height:100%;width:0;background:repeating-linear-gradient(90deg,#ff8a3c 0 9px,rgba(5,5,6,.85) 9px 11px)}
+.barval{font-size:17px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums}
+.barval small{font-size:11px;color:#8b9299;margin-left:2px}
+.axis{position:absolute;left:26px;right:26px;bottom:100px;display:flex;justify-content:space-between;font-size:11.5px;color:#777e85;z-index:4;border-top:1px solid rgba(255,255,255,.07);padding-top:7px}
+/* ACT2 lanes */
+.t2{font-size:50px;line-height:1.1;font-weight:900;letter-spacing:-.02em;margin:2px 0 28px;text-shadow:0 2px 26px rgba(0,0,0,.8)}
+.t2 em{font-style:normal;color:#ff8a3c}
+.lanes{width:860px;position:relative;z-index:4}
+.lane{display:grid;grid-template-columns:38px 188px 1fr 108px;align-items:center;gap:12px;height:66px;border-top:1px solid rgba(255,255,255,.12);padding:0 14px 0 12px;background:linear-gradient(90deg,rgba(6,6,7,.72),rgba(6,6,7,.3));position:relative}
+.lane:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--col);box-shadow:0 0 14px var(--col)}
+.lane .ln{font-size:12px;font-weight:800;color:var(--col);letter-spacing:.08em;padding-left:8px}
+.lane .lt b{font-size:18px;font-weight:800;display:block;line-height:1.1}
+.lane .lt small{font-size:11.5px;color:#8a9198;display:block;margin-top:3px}
+.lane .ld{font-size:13.5px;color:#b6bcc2;line-height:1.4}
+.lane .ls{font-size:14px;font-weight:900;color:var(--col);text-align:right;white-space:nowrap}
+.t3foot{display:flex;align-items:center;gap:22px;margin-top:18px;font-size:13px;color:#a5abb2;position:relative;z-index:4}
+.t3foot b{font-size:19px;color:#f4f1ec;margin-right:3px;font-variant-numeric:tabular-nums}
+.t3foot i{font-style:normal;font-size:19px;color:#3fc7e8;font-weight:800;margin-right:3px}
+.t3foot .rule{width:1px;height:16px;background:rgba(255,255,255,.15)}
+/* ACT3 receipts */
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:620px;margin-top:20px;position:relative;z-index:4}
+.gap{display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 15px;border:1px solid rgba(63,199,232,.26);background:rgba(7,14,18,.62);font-size:13.5px}
+.gap span{color:#c7cdd3;font-weight:700}
+.gap b{color:#3fc7e8;font-size:13px;font-weight:800}
+.gate{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13.5px;color:#b4bac0;position:relative;z-index:4;text-shadow:0 1px 10px #000}
+.gate b{color:#f4f1ec}
+.gate .ar{color:#ff8a3c;font-weight:900}
+.rule{width:520px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,0));margin:18px 0 0;position:relative;z-index:4}
+.dim-note{font-size:12.5px;color:#737a81;margin-top:14px;position:relative;z-index:4}
+/* bottom nav */
+.scroll{position:absolute;left:0;right:0;bottom:57px;height:1px;background:rgba(255,255,255,.1);z-index:6}
+.scroll i{position:absolute;left:0;top:0;height:1px;background:#ff8a3c;width:0;box-shadow:0 0 10px rgba(255,122,26,.8)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:57px;display:flex;background:rgba(5,5,6,.86);border-top:1px solid rgba(255,255,255,.08);z-index:6}
+.nav .item{width:208px;padding:10px 18px 0;border-right:1px solid rgba(255,255,255,.08);color:#8a9198}
+.nav .item b{display:block;font-size:13.5px;font-weight:800;color:#b4bac0;margin-bottom:3px}
+.nav .item small{font-size:10.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .item.active{background:#ff7a1a;color:#1a0c03}
+.nav .item.active b{color:#120803}
+.nav .meta{flex:1;padding:9px 18px 0;text-align:right;font-size:10.5px;line-height:1.55;color:#6e757c}
+</style>
+</head>
+<body>
+<div class="frame">
+  <img class="bg" id="bgA" src="../v3/V3-01-pillars-bg.png" alt="">
+  <img class="bg" id="bgB" src="../v3/V3-02-lanes-bg.png" alt="">
+  <div id="shade"></div>
+
+  <div class="top">
+    <div class="brand"><i></i>凌哥工作台 / 04 传播总控台</div>
+    <div class="mid">2026-12-26 · 只盯这一件在制任务 · 真实回执 0 条</div>
+    <div class="right"><span class="pill hot">风格动效样 V4</span><span class="pill">3 幕 / 13.8 秒</span><span class="pill">非生产页</span></div>
+  </div>
+
+  <!-- ACT 1 · 在制工单 -->
+  <div class="act" id="act1">
+    <div class="left">
+      <div class="eyebrow">01 / 在制工单 <c>ACTIVE WORK ORDER · 5008 CHARS</c></div>
+      <div class="lab">主稿<small>《我把工作拆成了一条河》</small></div>
+      <div class="bignum"><span id="n5008">0</span><span class="unit">字</span></div>
+      <div class="subline">一个人，怎么长出<em>一支队伍</em>。</div>
+      <div class="small">唯一在制任务 · 12 个关键镜 · P0 5 件 / P1 3 件 · 真实回执 0 条<br>外部线索不进入选题，没回传就写 0 条。</div>
+      <div class="chips"><span class="chip orange">主稿 5008 汉字</span><span class="chip">关键镜 12</span><span class="chip">P0 5 件 · P1 3 件</span><span class="chip">风格 惠阳 G 稿</span><span class="chip red">真实回执 0 条</span></div>
+    </div>
+    <div class="bars" id="bars">
+      <div class="barcol"><div class="barlab"><b>《谁来买单？》</b><span>510s · 541赞 · 36评</span></div><div class="barwrap"><div class="bar" data-pct="31.29"></div></div><div class="barval">510<small>s</small></div></div>
+      <div class="barcol"><div class="barlab"><b>《俄数学博士登英国富豪榜》</b><span>1630s · 108赞 · 4评</span></div><div class="barwrap"><div class="bar" data-pct="100"></div></div><div class="barval">1630<small>s</small></div></div>
+      <div class="barcol"><div class="barlab"><b>《AI 越用越顺手，人越废越快》</b><span>1122s · 43赞 · 2评</span></div><div class="barwrap"><div class="bar" data-pct="68.83"></div></div><div class="barval">1122<small>s</small></div></div>
+    </div>
+    <div class="axis" id="axis"><span>0s</span><span>周审固定模块 · 真实已发作品时长（秒）· 同一把尺：0–1630s</span><span>1630s</span></div>
+  </div>
+
+  <!-- ACT 2 · 五工位并行 -->
+  <div class="act" id="act2">
+    <div class="left" style="top:84px">
+      <div class="eyebrow" style="color:#ff8a3c">02 / 五工位并行 <c>PARALLEL LANES · ONE ASSEMBLY LINE</c></div>
+      <div class="t2">5 个工位同时跑，<em>只在拍板处同步</em></div>
+      <div class="lanes" id="lanes">
+        <div class="lane" style="--col:#ff8a3c"><span class="ln">01</span><div class="lt"><b>分镜导演</b><small>创意主控</small></div><span class="ld">主稿 5008 汉字 · 12 镜分镜 · 动效方向已交</span><span class="ls">已完成</span></div>
+        <div class="lane" style="--col:#ffb45e"><span class="ln">02</span><div class="lt"><b>视觉执行</b><small>视觉与动效</small></div><span class="ld">P0 5 件制作中 · P1 3 件排队 · 尚未回传</span><span class="ls">进行中</span></div>
+        <div class="lane" style="--col:#3fc7e8"><span class="ln">03</span><div class="lt"><b>图像制作</b><small>关键画面</small></div><span class="ld">光柱底图 2 张已出 · 全片批量图待拍板</span><span class="ls">已完成</span></div>
+        <div class="lane" style="--col:#8d959d"><span class="ln">04</span><div class="lt"><b>视频</b><small>视频镜头</small></div><span class="ld">首批镜头待启动 · 预算待点头</span><span class="ls">待启动</span></div>
+        <div class="lane" style="--col:#ffd27a"><span class="ln">05</span><div class="lt"><b>总装验收</b><small>合成与回执</small></div><span class="ld">等 P0 回执 · 真实回执 0 条</span><span class="ls">等待</span></div>
+      </div>
+      <div class="t3foot"><span><b>5008</b>汉字主稿</span><span><b>12</b>关键镜</span><span><b>8</b>件派工 · P0 5 / P1 3</span><span><i>0</i>条真实回执</span><span class="rule"></span><span style="color:#8f969d">视频只走视频工位</span></div>
+    </div>
+  </div>
+
+  <!-- ACT 3 · 真实回执 -->
+  <div class="act" id="act3">
+    <div class="left" style="top:88px">
+      <div class="eyebrow" style="color:#3fc7e8">03 / 真实回执 <c class="cy">RECEIPTS · RUNS-INDEX · NO FAKE PROGRESS</c></div>
+      <div class="lab">真实回执<small>回执没到，不写假进度</small></div>
+      <div class="bignum cy"><span id="n0">0</span><span class="unit">条</span></div>
+      <div class="subline cy">回执没到，就写<em>0 条</em>。</div>
+      <div class="small"><code>runs-index.json</code> 目前为空；回传 0 件，验收前不生成回执。不伪造 CTR / 完播 / 费用。</div>
+      <div class="gaps" id="gaps">
+        <div class="gap"><span>制作端 · P0 回执</span><b>待回传</b></div>
+        <div class="gap"><span>图像 · 全片批量底图</span><b>待拍板</b></div>
+        <div class="gap"><span>视频 · 首批镜头</span><b>待预算点头</b></div>
+        <div class="gap"><span>总装 · 真实回填</span><b>runs 0 条</b></div>
+      </div>
+      <div class="gate"><b>下一步闸门</b><span class="ar">→</span><span>制作端 P0 回执</span><span class="ar">→</span><span>凌哥验收</span><span class="ar">→</span><span>再排 P1 / 批量底图 / 视频镜头</span></div>
+      <div class="dim-note">数据源：projects.json · runs-index.json · 真实状态实时派生；本片仅作风格动效参考，不代表生产页已回执。</div>
+    </div>
+  </div>
+
+  <div class="scroll"><i id="prog"></i></div>
+  <div class="nav">
+    <div class="item" id="nav1"><b>01 · 在制工单</b><small>5008 字主稿 / 只盯这一件</small></div>
+    <div class="item" id="nav2"><b>02 · 五工位并行</b><small>分镜 / 视觉 / 图像 / 视频 / 总装</small></div>
+    <div class="item" id="nav3"><b>03 · 真实回执</b><small>0 条 · 缺口如实标</small></div>
+    <div class="meta">AI 概念底图（无文字/数字）· 大字/图表/数字：代码绘制<br>数据来自任务清单与回执索引 · 周审 2026-W52 · 风格延续：惠阳 G 稿脉冲语言</div>
+  </div>
+</div>
+<script>
+const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function zoom(img,z){img.style.transform='scale('+z+')';}
+window.setTime=function(ms){
+  const t=ms/1000;
+  const a1=clamp(t/0.35,0,1)*clamp((4.4-t)/0.35,0,1);
+  const a2=clamp((t-4.4)/0.35,0,1)*clamp((8.7-t)/0.35,0,1);
+  const a3=clamp((t-8.7)/0.4,0,1);
+  document.getElementById('act1').style.opacity=a1;
+  document.getElementById('act2').style.opacity=a2;
+  document.getElementById('act3').style.opacity=a3;
+  document.getElementById('bars').style.opacity=a1;
+  document.getElementById('bars').style.display=t<4.5?'grid':'none';
+  document.getElementById('axis').style.opacity=a1;
+  document.getElementById('axis').style.display=t<4.5?'flex':'none';
+  const bSw=clamp((t-4.15)/0.5,0,1);
+  document.getElementById('bgA').style.opacity=1;
+  document.getElementById('bgB').style.opacity=bSw;
+  zoom(document.getElementById('bgA'),1.015+0.055*clamp(t/4.5,0,1));
+  zoom(document.getElementById('bgB'),1.01+0.05*clamp((t-4.4)/9.4,0,1));
+  if(t>=8.55){
+    const k=clamp((t-8.55)/0.45,0,1);
+    document.getElementById('shade').style.background='radial-gradient(circle at 67% 55%, rgba(4,6,8,'+(0.05*(1-k))+') 0px, rgba(4,6,8,'+(0.08+(0.3*k))+') 150px, rgba(4,6,8,'+(0.78+0.12*k)+') 380px, rgba(4,6,8,.94) 900px), linear-gradient(90deg,rgba(4,6,8,.98) 0%,rgba(4,6,8,.93) 38%,rgba(4,6,8,.6) 62%,rgba(4,6,8,.52) 100%)';
+  } else if(t>=4.15){
+    const k=clamp((t-4.15)/0.5,0,1)*clamp((8.75-t)/0.35,0,1);
+    document.getElementById('shade').style.background='linear-gradient(90deg,rgba(4,6,8,'+(0.94+0.04*k)+') 0%,rgba(4,6,8,'+(0.9+0.06*k)+') 40%,rgba(4,6,8,.56) 62%,rgba(4,6,8,.42) 100%), linear-gradient(180deg,rgba(4,6,8,.68) 0%,rgba(4,6,8,.04) 30%,rgba(4,6,8,.55) 100%)';
+  } else {
+    document.getElementById('shade').style.background='linear-gradient(90deg,rgba(4,6,8,.97) 0%,rgba(4,6,8,.9) 33%,rgba(4,6,8,.42) 55%,rgba(4,6,8,.12) 100%), linear-gradient(180deg,rgba(4,6,8,.66) 0%,rgba(4,6,8,.04) 30%,rgba(4,6,8,.55) 100%)';
+  }
+  const p=ease(clamp((t-0.22)/1.1,0,1));
+  document.getElementById('n5008').textContent=Math.round(5008*p);
+  document.querySelectorAll('.bar').forEach((b,i)=>{
+    const q=ease(clamp((t-0.55-i*0.16)/1.05,0,1));
+    b.style.width=(parseFloat(b.dataset.pct)*q)+'%';
+  });
+  const t2=document.querySelector('.t2');
+  const p2=ease(clamp((t-4.45)/0.5,0,1));
+  t2.style.opacity=p2; t2.style.transform='translateY('+(12*(1-p2))+'px)';
+  document.querySelectorAll('#lanes .lane').forEach((l,i)=>{
+    const q=ease(clamp((t-4.72-i*0.11)/0.5,0,1));
+    l.style.opacity=q; l.style.transform='translateX('+(26*(1-q))+'px)';
+  });
+  const f2=document.querySelector('.t3foot');
+  const pf=ease(clamp((t-5.42)/0.5,0,1)); f2.style.opacity=pf;
+  const n0=document.getElementById('n0');
+  const p0=clamp((t-8.95)/0.55,0,1);
+  n0.style.opacity=0.35+0.65*p0;
+  n0.style.transform='scale('+(1.06-0.06*ease(p0))+')';
+  n0.style.display='inline-block';
+  const t3=document.querySelector('#act3 .subline'); const p3=ease(clamp((t-8.85)/0.45,0,1)); t3.style.opacity=p3; t3.style.transform='translateY('+(10*(1-p3))+'px)';
+  document.querySelectorAll('#gaps .gap').forEach((g,i)=>{
+    const q=ease(clamp((t-9.2-i*0.11)/0.45,0,1));
+    g.style.opacity=q; g.style.transform='translateY('+(10*(1-q))+'px)';
+  });
+  const g=document.querySelector('#act3 .gate'); const pg=ease(clamp((t-9.85)/0.5,0,1)); g.style.opacity=pg; g.style.transform='translateY('+(8*(1-pg))+'px)';
+  const dn=document.querySelector('#act3 .dim-note'); dn.style.opacity=ease(clamp((t-10.3)/0.5,0,1));
+  document.getElementById('nav1').className='item'+(t<4.4?' active':'');
+  document.getElementById('nav2').className='item'+(t>=4.4&&t<8.7?' active':'');
+  document.getElementById('nav3').className='item'+(t>=8.7?' active':'');
+  document.getElementById('prog').style.width=(100*clamp(t/13.8,0,1))+'%';
+};
+window.setTime(0);
+window.__ready=true;
+</script>
+</body>
+</html>

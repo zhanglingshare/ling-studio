@@ -552,6 +552,43 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   .decision{padding:15px 14px 13px}
   .dec-title{font-size:19px}
 }
+
+/* ===== 任务清单：1 个任务 1 个页面，按日期倒序 ===== */
+.task-list{display:flex;flex-direction:column;gap:10px}
+.task-row{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:linear-gradient(180deg,rgba(16,15,14,.9),rgba(9,8,8,.94));padding:18px 20px;transition:border-color .2s ease,transform .2s ease,background .2s ease;position:relative;overflow:hidden}
+.task-row:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tc,#ff8a2c);box-shadow:0 0 16px var(--tc,#ff8a2c);opacity:.85}
+.task-row:hover{border-color:rgba(255,138,44,.45);transform:translateY(-1px);background:linear-gradient(180deg,rgba(22,19,16,.95),rgba(10,9,8,.96))}
+.task-date{display:flex;flex-direction:column;gap:3px;padding-left:8px}
+.task-date b{font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.task-date small{font-size:10.5px;letter-spacing:.14em;color:var(--dim)}
+.task-main{min-width:0}
+.task-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.task-title b{font-size:18px;font-weight:850;line-height:1.3}
+.task-kind{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,138,44,.45);color:#ffa158;background:rgba(255,138,44,.08);white-space:nowrap}
+.task-kind.cyan{border-color:rgba(96,231,234,.4);color:#60e7ea;background:rgba(96,231,234,.07)}
+.task-kind.gold{border-color:rgba(255,195,90,.4);color:#ffc35a;background:rgba(255,195,90,.07)}
+.task-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.task-chips span{font-size:11.5px;color:#c8cdd2;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:2px 9px;background:rgba(255,255,255,.02)}
+.task-chips span.warn{border-color:rgba(255,110,110,.4);color:#ff9a9a}
+.task-go{display:flex;flex-direction:column;align-items:flex-end;gap:8px;white-space:nowrap}
+.task-status{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#d5d8db}
+.task-status.now{border-color:rgba(255,138,44,.55);color:#ff9c4d;background:rgba(255,138,44,.08)}
+.task-status.real{border-color:rgba(96,231,234,.4);color:#60e7ea}
+.task-go em{font-style:normal;font-size:13.5px;font-weight:850;color:#ff8a2c}
+.task-skel{font-size:13px;color:#a3a9b0;padding:20px}
+@media (max-width:760px){
+  .task-row{grid-template-columns:1fr;gap:12px;padding:16px}
+  .task-date{flex-direction:row;align-items:baseline;gap:8px;padding-left:6px}
+  .task-date b{font-size:22px}
+  .task-go{flex-direction:row;align-items:center;justify-content:space-between}
+}
+
+/* ===== mobile hero guard: unit note wraps inside viewport ===== */
+@media (max-width:720px){
+  .g-hero .kicker{flex-wrap:wrap;row-gap:4px;line-height:1.45}
+  .g-hero .kicker .sub{font-size:10px}
+  .g-unit small{white-space:normal;max-width:124px;line-height:1.45;letter-spacing:.05em}
+}
 </style>
 </head>
 <body>
@@ -589,10 +626,10 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   <!-- HERO / COMMAND · 惠阳 G 稿视觉语言：左侧留黑压大字，右侧竖直光柱 -->
   <section class="hero g-hero" aria-labelledby="heroTitle">
     <div class="hero-copy">
-      <div class="kicker">04 · CHIEF COMMAND <span class="sub">精准表达与传播 / 本周在制工单</span></div>
-      <div class="g-count" aria-hidden="true"><span class="g-num long" id="mainNum">0</span><span class="g-unit">字主稿<small>12 个关键镜 · 1 单在制</small></span></div>
-      <h1 id="heroTitle">一个人，怎么长出<br><em>一支队伍</em><span class="dot">。</span></h1>
-      <p class="lead">这是 04 本周唯一在制工单：<b>《我把工作拆成了一条河》</b>。主稿 5008 汉字 → 12 个关键镜 → WorkBuddy P0 5 件 → 方舟底图 → AI MATE 视频 → 总装回执；<b>回执没到之前，不显示假进度</b>。</p>
+      <div class="kicker">04 · CHIEF COMMAND <span class="sub">精准表达与传播 / 1 个任务 1 个页面 · 按日期倒序</span></div>
+      <div class="g-count" aria-hidden="true"><span class="g-num long" id="mainNum">0</span><span class="g-unit" id="mainUnit">字主稿<small>12 个关键镜 · 按日期倒序第 1 单</small></span></div>
+      <h1 id="heroTitle">一个任务，<br><em>一页</em><span class="dot">。</span></h1>
+      <p class="lead">04 只做一件事：把每个任务按日期倒序排好，点进去就是一个独立任务页。最新一单是 <b>《我把工作拆成了一条河》</b>：主稿 5008 汉字 → 12 个关键镜 → 五工位并行 → 总装回执；<b>回执没到之前，不显示假进度</b>。</p>
 
       <div class="decision" id="decisionBox" aria-live="polite">
         <div class="skel">正在读取在制工单…</div>
@@ -615,32 +652,21 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     </div>
   </section>
 
-  <!-- PARALLEL PIPELINE -->
-  <section class="sec" aria-labelledby="pipeTitle">
+  <!-- TASK INDEX · 1 个任务 1 个页面，按日期倒序 -->
+  <section class="sec" id="tasks" aria-labelledby="pipeTitle">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">Parallel Lanes · 并行流水线</div>
-        <h2 class="sec-title" id="pipeTitle">5 个工位同时跑，<em>只在拍板和预算处同步</em></h2>
-        <p class="sec-desc">豆包定分镜和风格；WorkBuddy 做代码视觉与动效；方舟批量出复杂图；AI MATE 做视频；豆包最后总装。数据来自 <code>data/command/projects.json</code>，不是手写进度。</p>
+        <div class="sec-kicker">Task Index · 1 个任务 1 个页面</div>
+        <h2 class="sec-title" id="pipeTitle">任务清单，<em>按日期倒序</em></h2>
+        <p class="sec-desc">每一件任务独立成页；这里只做按日期倒序的总入口。点进任务页，看这一单的主稿、五工位、闸门与真实回执。角色只用五种：分镜导演 / 视觉执行 / 图像制作 / 视频制作 / 总装验收。</p>
       </div>
       <div class="sec-side" id="pipeStats">
         <span class="tag">读取中…</span>
       </div>
     </div>
 
-    <div class="scroll-hint" aria-hidden="true">← 左右滑动看 5 个工位 →</div>
-    <div class="board" role="table" aria-label="并行流水线板">
-      <div class="board-head" role="row">
-        <div role="columnheader">项目 / 状态</div>
-        <div role="columnheader">分镜导演 <small>豆包 · 脚本 / Style Bible / 提示词</small></div>
-        <div role="columnheader">代码视觉 & 动效 <small>WorkBuddy · HTML / SVG / 动画</small></div>
-        <div role="columnheader">复杂图产能 <small>方舟 Seedream · 批量复杂图</small></div>
-        <div role="columnheader">视频生成 <small>AI MATE · 全部视频镜头</small></div>
-        <div role="columnheader">总装 & 回执 <small>豆包 · 合成 / QA / runs</small></div>
-      </div>
-      <div id="pipelineRows">
-        <div class="row"><div class="proj" style="grid-column:1/-1"><b>正在读取流水线数据…</b><small>v42/data/command/projects.json</small></div></div>
-      </div>
+    <div class="task-list" id="pipelineRows" aria-label="任务清单（按日期倒序）">
+      <div class="task-skel">正在读取任务清单…</div>
     </div>
   </section>
 
@@ -686,8 +712,8 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   </section>
 
   <footer class="foot" id="pageFoot">
-    <div><b>04 传播总控台 · 生产页 v1.2（惠阳 G 稿 · 首屏只显示真实在制工单）</b> · 2026-12-26<br>数据源：<code>v42/data/command/projects.json</code> · <code>v42/data/reviews/weekly/latest.json</code> · <code>v42/data/editorial-daily/latest.json</code> · <code>v42/data/observe-daily/latest.json</code> · <code>v42/work-orders/WO-20261226-automation-flow/</code>；由 <code>scripts/build_command_data.py</code> 只重组真实字段，不编造进度或费用。外部机会池不进入 04 选题或待拍板。</div>
-    <div style="text-align:right">旧页保留：<code>v42/04-observe.html</code><br>新页：<code>v42/04-command.html</code>（导航切换前先验此页）</div>
+    <div><b>04 传播总控台 · 生产页 v1.3（惠阳 G 稿 · 1 个任务 1 个页面 · 按日期倒序）</b> · 2026-12-26<br>数据源：<code>v42/data/command/projects.json</code> · <code>v42/data/reviews/weekly/latest.json</code> · <code>v42/data/editorial-daily/latest.json</code> · <code>v42/data/observe-daily/latest.json</code> · <code>v42/work-orders/WO-20261226-automation-flow/</code>；由 <code>scripts/build_command_data.py</code> 只重组真实字段，不编造进度或费用。外部机会池不进入 04 选题或待拍板。</div>
+    <div style="text-align:right">任务页：<code>v42/tasks/&lt;任务id&gt;.html</code>（由 <code>scripts/build_task_pages.py</code> 生成）<br>旧页保留：<code>v42/04-observe.html</code> · 总入口：<code>v42/04-command.html</code></div>
   </footer>
 
 </main>
@@ -708,7 +734,7 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   'use strict';
   const REPO = 'zhanglingshare/ling-studio';
   const LS_KEY = 'ling.command.decision.v1';
-  const state = { command:null, weekly:null, editorial:null, opp:null, selected:null, topics:[] };
+  const state = { command:null, weekly:null, editorial:null, opp:null, selected:null, topics:[], tasks:[], latest:null };
 
   const $ = (s, el) => (el||document).querySelector(s);
   const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -720,6 +746,8 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   function shortDate(s){ const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/); return m ? (m[2]+'.'+m[3]) : fmtDateDot(s); }
   function fmtNum(n){ return Number(n).toLocaleString('en-US'); }
   function src(rel){ return './' + String(rel||'').replace(/^\.?\//,''); }
+  function taskDate(p){ return (p && (p.date || (p.source && (p.source.date || String(p.source.updated_at||'').slice(0,10))))) || ''; }
+  function sortTasks(list){ return (list||[]).slice().sort((a,b) => ((taskDate(b)+'|'+(b.id||'')).localeCompare(taskDate(a)+'|'+(a.id||'')))); }
   async function getJSON(url){
     const r = await fetch(url, {cache:'no-store'});
     if(!r.ok) throw new Error(url + ' · HTTP ' + r.status);
@@ -732,10 +760,10 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     {key:'C', label:'暂缓', desc:'保留候选，等更多付费证据', suffix:'暂缓'},
     {key:'D', label:'驳回', desc:'移出本周选题池', suffix:'驳回'}
   ];
-  const OWNERS = {director:'豆包 · 分镜导演', code:'WorkBuddy · 代码视觉', complex:'方舟 Seedream · 复杂图', video:'AI MATE · 视频', assembly:'豆包 · 总装 & 回执'};
+  const OWNERS = {director:'分镜导演', code:'视觉执行', complex:'图像制作', video:'视频制作', assembly:'总装验收'};
   const LANE_STATUS = {blocked_by_decision:'待拍板', waiting:'等待', done:'已完成', ready:'待启动', in_progress:'进行中', review:'待验收', not_needed:'本轮不做', not_started:'未开工'};
   const PROJ_STATUS = {
-    in_progress:{label:'在制 · WorkBuddy 进行中', cls:'now'},
+    in_progress:{label:'在制 · 制作端执行中', cls:'now'},
     awaiting_decision:{label:'待拍板', cls:'now'},
     packaging_review:{label:'包装复审', cls:'real'},
     idea_pool:{label:'选题池 · 待拍板', cls:''}
@@ -749,7 +777,9 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   ]).then(([command, weekly, editorial]) => {
     state.command = command; state.weekly = weekly; state.editorial = editorial;
     state.topics = editorial.topics || [];
-    state.wo = (command.projects || []).find(p => p.kind === 'work_order') || null;
+    state.tasks = sortTasks(command.projects || []);
+    state.latest = state.tasks[0] || null;
+    state.wo = state.latest;
     const saved = readDraft();
     if(saved && OPTS.some(o => o.key === saved.key)) state.selected = saved.key;
     renderAll();
@@ -816,10 +846,10 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     const code = LANE_STATUS[(lanes.code||{}).status] || '—';
     const video = LANE_STATUS[(lanes.video||{}).status] || '—';
     el.hidden = false;
-    el.innerHTML = '<span class="aw-tag">在制工单</span><div><b>' + esc(w.title) + '</b><small>' + esc(w.wo) + ' · 主稿 <em>' + esc(s.article_chars) + ' 汉字</em> · ' + esc(s.key_shots) + ' 关键镜 · P0 ' + esc(s.p0_count) + ' 件 + P1 ' + esc(s.p1_count) + ' 件 · 预算 ¥0<br>WorkBuddy：<em>' + esc(code) + '</em>（回传 ' + esc(s.delivered_files || 0) + ' 件）· 方舟样图 ' + esc(s.v3_bg_count || 0) + ' 张 · AI MATE 视频：' + esc(video) + ' · 真实回执 0 条</small></div>';
+    el.innerHTML = '<span class="aw-tag">在制工单</span><div><b>' + esc(w.title) + '</b><small>' + esc(w.wo) + ' · 主稿 <em>' + esc(s.article_chars) + ' 汉字</em> · ' + esc(s.key_shots) + ' 关键镜 · P0 ' + esc(s.p0_count) + ' 件 + P1 ' + esc(s.p1_count) + ' 件 · 预算 ¥0<br>视觉执行：<em>' + esc(code) + '</em>（回传 ' + esc(s.delivered_files || 0) + ' 件）· 图像样图 ' + esc(s.v3_bg_count || 0) + ' 张 · 视频制作：' + esc(video) + ' · 真实回执 0 条</small></div>';
   }
 
-  /* ---------- hero visual ---------- */
+  /* ---------- hero visual · 最新任务（按日期倒序第 1 条） ---------- */
   function renderHeroVisual(){
     const ed = state.editorial || {};
     const topics = (ed.topics || []).filter(t => (t.covers && ((t.covers['3x4']||[]).length || (t.covers['16x9']||[]).length)));
@@ -832,8 +862,24 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
       return '<div class="card ' + cls + '"><img src="' + src(cover) + '" alt="' + esc(t.title || '真实选题封面') + '"></div>';
     }).join('');
     const runs = (state.command && state.command.runs_index && Array.isArray(state.command.runs_index.runs)) ? state.command.runs_index.runs.length : 0;
-    if($('#visualStatus')) $('#visualStatus').innerHTML = '<span><b>在制工单</b> ' + (state.wo ? '1' : '0') + ' 单 · 只盯这一件</span><span><b>真实回执</b> ' + runs + ' 条 · ' + (runs ? '见 runs' : '待首单') + '</span>';
-    animateCount($('#mainNum'), state.wo && state.wo.source ? state.wo.source.article_chars : 0);
+    const latest = state.latest || {};
+    const ls = latest.source || {};
+    if($('#visualStatus')) $('#visualStatus').innerHTML = '<span><b>任务清单</b> ' + state.tasks.length + ' 件 · 1 任务 1 页</span><span><b>最新任务</b> ' + esc(fmtDateDot(taskDate(latest))) + ' · 按日期倒序</span>';
+    const unit = $('#mainUnit');
+    if(latest.kind === 'work_order'){
+      if(unit) unit.innerHTML = '字主稿<small>' + esc(ls.key_shots || '—') + ' 个关键镜 · 按日期倒序第 1 单</small>';
+      animateCount($('#mainNum'), ls.article_chars || 0);
+    } else if(latest.kind === 'published_review'){
+      if(unit) unit.innerHTML = '秒<small>真实已发作品 · 包装复审</small>';
+      animateCount($('#mainNum'), ls.duration_s || 0);
+    } else if(latest.kind === 'editorial_topic'){
+      if(unit) unit.innerHTML = '日<small>选题日期 · ' + esc(ls.edition || '选题池') + '</small>';
+      const d = String(taskDate(latest)).slice(8,10);
+      $('#mainNum').textContent = d || '—';
+    } else {
+      if(unit) unit.innerHTML = '最新任务';
+      $('#mainNum').textContent = '—';
+    }
     const w = state.weekly;
     if(w){
       $('#weeklyBrief').innerHTML = '<div class="ft">本周作品审查 · ' + esc(String(w.week||'').replace(/^2026-/,'')) + ' <span>数据截止 ' + esc(shortDate(w.data_cutoff)) + '</span></div>' +
@@ -843,19 +889,31 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     }
   }
 
-  /* ---------- active work order (04 首屏唯一在制任务) ---------- */
+  /* ---------- 最新任务卡：按日期倒序第 1 条，点进独立任务页 ---------- */
   function renderWoCard(){
-    const box = $('#decisionBox'); const w = state.wo;
-    if(!w){ box.innerHTML = '<div class="err">在制工单未加载：data/command/projects.json 中没有 work_order。</div>'; return; }
+    const box = $('#decisionBox'); const w = state.latest; if(!box) return;
+    if(!w){ box.innerHTML = '<div class="err">任务清单未加载：data/command/projects.json 中没有任务。</div>'; return; }
     const s = w.source || {}, lanes = w.lanes || {};
-    const defs = [['director','分镜导演','豆包'],['code','代码视觉 & 动效','WorkBuddy'],['complex','复杂图','方舟 Seedream'],['video','视频','AI MATE'],['assembly','总装 & 回执','豆包']];
+    const taskHref = './' + (w.task_page || ('tasks/' + w.id + '.html'));
+    const dateTxt = fmtDateDot(taskDate(w));
+    const recCount = state.tasks.findIndex(p => p.id === w.id) + 1;
+    if(w.kind !== 'work_order'){
+      const kindLabel = w.kind === 'published_review' ? '包装复审' : '选题池';
+      box.innerHTML =
+        '<div class="dec-top"><span class="dec-label">最新任务 · 按日期倒序第 ' + recCount + ' 单</span><span class="dec-date">' + esc(dateTxt) + ' · ' + esc(w.id) + '</span></div>' +
+        '<h2 class="dec-title">' + esc(w.title || '') + '</h2>' +
+        '<div class="dec-evidence"><span class="ev">' + esc(kindLabel) + '</span>' + (s.duration_s ? '<span class="ev">' + esc(s.duration_s) + 's</span>' : '') + (s.edition ? '<span class="ev">' + esc(s.edition) + '</span>' : '') + '</div>' +
+        '<div class="dec-foot"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a class="primary" href="' + esc(taskHref) + '">进入任务页 →</a></div><div class="flow-hint">每个任务独立成页 · 按日期倒序第 ' + recCount + ' 单</div></div>';
+      return;
+    }
+    const defs = [['director','分镜导演'],['code','视觉执行'],['complex','图像制作'],['video','视频制作'],['assembly','总装验收']];
     const lanesHtml = defs.map(function(d){
       const k = d[0], l = lanes[k] || {};
       const cls = l.status === 'done' ? 'done' : (l.status === 'in_progress' ? 'run' : (l.status === 'review' ? 'run' : 'wait'));
-      return '<div class="wo-lane ' + cls + '"><small>' + esc(d[2]) + ' · ' + esc(d[1]) + '</small><b>' + esc(LANE_STATUS[l.status] || l.status || '—') + '</b><span>' + esc(l.next || '—') + '</span></div>';
+      return '<div class="wo-lane ' + cls + '"><small>' + esc(d[1]) + '</small><b>' + esc(LANE_STATUS[l.status] || l.status || '—') + '</b><span>' + esc(l.next || '—') + '</span></div>';
     }).join('');
     box.innerHTML =
-      '<div class="dec-top"><span class="dec-label">在制工单 · 今天只盯这一件</span><span class="dec-date">' + esc(w.wo) + ' · 预算 ¥0</span></div>' +
+      '<div class="dec-top"><span class="dec-label">最新任务 · 按日期倒序第 ' + recCount + ' 单</span><span class="dec-date">' + esc(dateTxt) + ' · ' + esc(w.wo || w.id) + '</span></div>' +
       '<h2 class="dec-title">《我把工作拆成了一条河》<span> → 一个人，怎么长出一支队伍</span></h2>' +
       '<div class="dec-evidence">' +
         '<span class="ev ok">主稿 <b>' + esc(s.article_chars) + ' 汉字</b></span>' +
@@ -866,10 +924,10 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
       '</div>' +
       '<div class="wo-lanes">' + lanesHtml + '</div>' +
       '<div class="dec-foot"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
-        '<a class="primary" href="https://github.com/zhanglingshare/ling-studio/blob/main/v42/work-orders/WO-20261226-automation-flow/WorkBuddy-分镜派工表.md" target="_blank" rel="noopener">看 WorkBuddy 派工表 ↗</a>' +
-        '<a class="ghost" href="./work-orders/WO-20261226-automation-flow/assets/ark-styleframes/v3/V3-04-command-pulse.mp4" target="_blank" rel="noopener">看 G 稿动效样 ↗</a>' +
-        '<a class="ghost" href="./04-observe.html" target="_blank" rel="noopener">原页制作包 ↗</a>' +
-      '</div><div class="flow-hint"><b>下一步：</b>WorkBuddy P0 回执 → 凌哥验收 → 再排 P1 / 批量底图 / AI MATE 镜头<br>WorkBuddy 回传 <b>' + esc(s.delivered_files || 0) + '</b> 件，不显示假进度</div></div>';
+        '<a class="primary" href="' + esc(taskHref) + '">进入任务页 →</a>' +
+        '<a class="ghost" href="./work-orders/WO-20261226-automation-flow/分镜派工表.md" target="_blank" rel="noopener">看分镜派工表 ↗</a>' +
+        '<a class="ghost" href="./assets/04-command/pulse-v4.mp4" target="_blank" rel="noopener">看 G 稿动效样 V4 ↗</a>' +
+      '</div><div class="flow-hint"><b>下一步：</b>制作端 P0 回执 → 凌哥验收 → 再排 P1 / 批量底图 / 视频镜头<br>回传 <b>' + esc(s.delivered_files || 0) + '</b> 件，不显示假进度</div></div>';
   }
 
   /* ---------- decision ---------- */
@@ -991,35 +1049,35 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     `);
   }
 
-  /* ---------- pipeline ---------- */
+  /* ---------- task index · 1 个任务 1 个页面，按日期倒序 ---------- */
   function renderPipeline(){
-    const projects = (state.command && state.command.projects) || [];
-    const runs = (state.command && state.command.runs_index && Array.isArray(state.command.runs_index.runs)) ? state.command.runs_index.runs : [];
-    const wo = state.wo || {};
-    $('#pipeStats').innerHTML = (state.wo ? '<span class="tag gold">在制工单 <b>1</b> · WorkBuddy 进行中</span>' +
-      '<span class="tag cyan">主稿 <b>' + esc((wo.source||{}).article_chars || '—') + ' 汉字</b> · ' + esc((wo.source||{}).key_shots || '—') + ' 关键镜</span>' : '') +
-      '<span class="tag">真实回执 <b>' + runs.length + '</b> · ' + (runs.length ? '见 runs' : '待首单') + '</span>' +
-      '<span class="tag red">回填 <b>待接入</b></span>';
-
-    $('#pipelineRows').innerHTML = projects.map(p => {
-      const st = PROJ_STATUS[p.status] || {label:p.status || '—', cls:''};
+    const list = state.tasks || [];
+    const host = $('#pipelineRows'), stat = $('#pipeStats');
+    if(!list.length){ if(host) host.innerHTML = '<div class="task-skel">暂无任务</div>'; return; }
+    if(stat) stat.innerHTML = '<span class="tag">共 <b>' + list.length + '</b> 个任务</span>' +
+      '<span class="tag gold">最新 <b>' + esc(fmtDateDot(taskDate(list[0]))) + '</b></span>' +
+      '<span class="tag cyan">1 任务 · 1 页面</span>';
+    host.innerHTML = list.map(p => {
       const s = p.source || {};
-      let sub = '';
-      if(p.kind === 'work_order') sub = (p.wo || '') + ' · 主稿 ' + (s.article_chars || '—') + ' 汉字 · ' + (s.key_shots || '—') + ' 关键镜 · P0 ' + (s.p0_count || '—') + ' + P1 ' + (s.p1_count || '—') + ' · 预算 ¥0';
-      else if(p.kind === 'opportunity') sub = '机会池 #001 · ' + (s.evidence_count != null ? s.evidence_count : 0) + ' 条证据 · ' + (s.generated_at ? fmtDateDot(s.generated_at) : '');
-      else if(p.kind === 'published_review') sub = '真实已发作品 · ' + (s.date ? shortDate(s.date) : '') + (s.duration_s ? ' · ' + s.duration_s + 's' : '');
-      else if(p.kind === 'editorial_topic') sub = (s.edition || '') + ' · ' + (s.date ? shortDate(s.date) : '') + ' · 选题池';
-      else sub = esc(s.file || '');
-      const lanes = ['director','code','complex','video','assembly'].map(key => {
-        const lane = (p.lanes || {})[key] || {status:'not_started', next:'—'};
-        const label = LANE_STATUS[lane.status] || lane.status || '—';
-        const cls = lane.status === 'blocked_by_decision' ? 'cell gold' : (['done','ready','review','in_progress'].indexOf(lane.status) >= 0 ? 'cell active' : 'cell wait');
-        return '<div class="' + cls + '" role="cell"><span class="who">' + esc(OWNERS[key]) + ' · ' + esc(label) + '</span><b>' + esc(lane.next || '—') + '</b></div>';
-      }).join('');
-      return '<div class="row" role="row">' +
-        '<div class="proj" role="cell"><b>' + esc(p.title) + '</b><small>' + sub + '</small><span class="st ' + esc(st.cls) + '">' + esc(st.label) + '</span></div>' +
-        lanes + '</div>';
-    }).join('') || '<div class="row"><div class="proj" style="grid-column:1/-1"><b>暂无项目</b><small>projects.json 为空</small></div></div>';
+      const kind = p.kind || '';
+      const kindLabel = kind === 'work_order' ? '在制工单' : (kind === 'published_review' ? '包装复审' : '选题池');
+      const kindCls = kind === 'published_review' ? 'cyan' : (kind === 'editorial_topic' ? 'gold' : '');
+      const tc = kind === 'published_review' ? '#60e7ea' : (kind === 'editorial_topic' ? '#ffc35a' : '#ff8a2c');
+      let chips = [];
+      if(kind === 'work_order') chips = ['主稿 ' + (s.article_chars || '—') + ' 汉字', '关键镜 ' + (s.key_shots || '—'), 'P0 ' + (s.p0_count || '—') + ' 件 · P1 ' + (s.p1_count || '—') + ' 件', '真实回执 0 条|warn'];
+      else if(kind === 'published_review') chips = [(s.duration_s || '—') + 's 真实已发', (s.likes != null ? s.likes : '—') + ' 赞', (s.comments != null ? s.comments : '—') + ' 评', '缺后台指标|warn'];
+      else chips = [s.edition || '选题池', '封面 ' + (s.cover_count || 0) + ' 张', '待拍板|warn'];
+      const date = taskDate(p);
+      const dd = date.length >= 10 ? date.slice(5).replace('-', '.') : '—';
+      const yyyy = date.length >= 4 ? date.slice(0, 4) : '';
+      const st = PROJ_STATUS[p.status] || {label: p.status || '—', cls: ''};
+      const href = './' + (p.task_page || ('tasks/' + p.id + '.html'));
+      return '<a class="task-row" href="' + esc(href) + '" style="--tc:' + tc + '">' +
+        '<div class="task-date"><b>' + esc(dd) + '</b><small>' + esc(yyyy) + '</small></div>' +
+        '<div class="task-main"><div class="task-title"><b>' + esc(p.title || '') + '</b><span class="task-kind ' + kindCls + '">' + esc(kindLabel) + '</span></div>' +
+        '<div class="task-chips">' + chips.map(c => { const a = c.split('|'); return '<span' + (a[1] ? ' class="' + a[1] + '"' : '') + '>' + esc(a[0]) + '</span>'; }).join('') + '</div></div>' +
+        '<div class="task-go"><span class="task-status ' + esc(st.cls || '') + '">' + esc(st.label) + '</span><em>进入任务页 →</em></div></a>';
+    }).join('');
   }
 
   /* ---------- weekly ---------- */

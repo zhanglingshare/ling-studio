@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>谁来买单？ · 机器人量产 · 04 任务页</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050506;--ink:#f4f1ec;--muted:#9aa1a8;--dim:#6f767d;--line:rgba(255,255,255,.1);--orange:#ff8a2c;--cyan:#60e7ea;--gold:#ffc35a;--accent:#60e7ea}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;height:56px;padding:0 28px;display:flex;align-items:center;gap:16px;background:rgba(5,5,6,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15px;white-space:nowrap}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:0 0 16px rgba(255,122,26,.9)}
+.brand small{font-size:10.5px;color:var(--dim);font-weight:600;letter-spacing:.12em;margin-left:6px}
+.crumb{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink)}
+.back{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 11px;white-space:nowrap}
+.back:hover{color:var(--orange);border-color:rgba(255,138,44,.6)}
+.hero{position:relative;min-height:620px;overflow:hidden;border-bottom:1px solid var(--line);background:#050506 url('../assets/04-command/huiyang-pillars.jpg') 62% 50%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,6,.98) 0%,rgba(5,5,6,.94) 36%,rgba(5,5,6,.58) 58%,rgba(5,5,6,.14) 100%),linear-gradient(180deg,rgba(5,5,6,.6) 0%,rgba(5,5,6,0) 28%,rgba(5,5,6,.52) 100%)}
+.hero-inner{position:relative;z-index:2;padding:46px 48px 42px;max-width:840px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--accent);margin-bottom:16px}
+.kicker:before{content:"";width:26px;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.kicker span{color:var(--dim);letter-spacing:.06em}
+.meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+.meta b{color:var(--ink)}
+.meta .date{color:var(--accent);font-weight:900;letter-spacing:.03em;margin-right:8px}
+.big{display:flex;align-items:flex-end;gap:14px;margin:2px 0 4px}
+.big-num{font-size:clamp(112px,15.2vw,228px);line-height:.84;font-weight:900;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.big-num.sm{font-size:clamp(84px,11vw,166px);letter-spacing:-.045em}
+.big-unit{font-size:46px;font-weight:900;color:var(--accent);line-height:1;margin-bottom:26px;display:flex;flex-direction:column;gap:5px}
+.big-unit small{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.above{font-size:22px;font-weight:800;color:#d8d3cc;margin-top:14px}
+h1{font-size:clamp(34px,4.1vw,58px);line-height:1.12;font-weight:900;letter-spacing:-.02em;margin:8px 0 16px;text-shadow:0 2px 26px rgba(0,0,0,.8)}
+h1 .dot{color:var(--accent)}
+.lead{font-size:15.5px;line-height:1.8;color:#b9bfc5;max-width:720px;text-shadow:0 1px 12px #000}
+.lead b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:12.5px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:#d2d7dc;background:rgba(5,5,6,.5)}
+.chip.ok{border-color:rgba(255,138,44,.5);color:#ffa158}
+.chip.cyan{border-color:rgba(96,231,234,.45);color:var(--cyan)}
+.chip.gold{border-color:rgba(255,195,90,.45);color:var(--gold)}
+.chip.warn{border-color:rgba(255,110,110,.42);color:#ff9a9a}
+.date-stamp{position:absolute;right:42px;bottom:36px;z-index:2;text-align:right;font-weight:900;letter-spacing:-.02em;text-shadow:0 2px 20px #000}
+.date-stamp b{display:block;font-size:26px;color:var(--ink)}
+.date-stamp small{font-size:11px;color:var(--muted);letter-spacing:.12em}
+.sec{max-width:1360px;margin:0 auto;padding:54px 48px 10px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+.sec-kicker{font-size:11.5px;font-weight:900;letter-spacing:.16em;color:var(--accent);margin-bottom:8px}
+.sec-title{font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.sec-title em{font-style:normal;color:var(--accent)}
+.sec-desc{font-size:13.5px;color:var(--muted);max-width:760px;margin-top:8px;line-height:1.75}
+.sec-desc code,code{font-family:"Noto Sans Mono","DejaVu Sans Mono",monospace;font-size:12.5px;color:#d9dee3;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);border-radius:4px;padding:1px 5px}
+.lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lane{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(16,16,18,.9),rgba(8,8,9,.9));padding:18px 16px 16px;min-height:188px;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;animation:rise .6s both}
+.lane:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c,#777);box-shadow:0 0 12px var(--c,#777)}
+.lane.done{--c:var(--cyan)} .lane.run{--c:var(--orange)} .lane.ready{--c:#9aa1a8} .lane.wait{--c:var(--gold)} .lane.muted{--c:#60666c}
+.lane-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.lane-no{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--c)}
+.lane-role{font-size:12px;color:var(--muted)}
+.lane-who{font-size:11.5px;color:var(--dim);margin-bottom:12px;line-height:1.45}
+.lane-status{font-size:22px;font-weight:900;color:var(--c);margin-bottom:8px}
+.lane-next{font-size:13px;line-height:1.65;color:#b8bec4;margin-top:auto}
+.gate{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:rgba(12,12,14,.8);font-size:13.5px;color:#b9bfc5}
+.gate b{color:var(--ink)}
+.gate .ar{color:var(--accent);font-weight:900}
+.gate .lbl{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--accent);margin-right:4px}
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:8px}
+.panel{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,rgba(15,15,17,.9),rgba(8,8,9,.9));padding:22px}
+.receipt{display:flex;gap:22px;align-items:flex-start}
+.big-zero{font-size:96px;line-height:.82;font-weight:900;letter-spacing:-.05em;color:var(--cyan);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.big-zero small{font-size:24px;color:var(--muted);letter-spacing:0;font-weight:800;margin-left:4px}
+.receipt h3{font-size:22px;font-weight:900;margin-bottom:8px}
+.receipt p{font-size:13.5px;color:#aeb4bb;line-height:1.8}
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gap{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(96,231,234,.24);background:rgba(7,14,18,.6);padding:11px 13px;font-size:12.5px}
+.gap span{color:#c5cbd1;font-weight:700}
+.gap b{color:var(--cyan);font-weight:800;white-space:nowrap}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.file{display:block;border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:rgba(11,11,13,.7);transition:border-color .2s,transform .2s}
+.file:hover{border-color:rgba(255,138,44,.6);transform:translateY(-1px)}
+.file b{display:block;font-size:13.5px;font-weight:800;margin-bottom:4px}
+.file small{font-size:11.5px;color:var(--muted);line-height:1.5}
+.pn-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.pn{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:rgba(12,12,14,.8);transition:border-color .2s}
+.pn:hover{border-color:rgba(255,138,44,.6)}
+.pn small{display:block;font-size:11px;letter-spacing:.1em;color:var(--dim);margin-bottom:5px}
+.pn b{font-size:14px;font-weight:800}
+.pn.ghost{opacity:.42}
+.foot{max-width:1360px;margin:44px auto 0;padding:22px 48px 40px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.8}
+.foot code{font-size:11px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:1100px){.lanes{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .top{padding:0 16px;height:52px;gap:10px} .brand small{display:none} .crumb{display:none}
+  .hero{min-height:auto;background-position:68% 50%} .hero:before{background:linear-gradient(180deg,rgba(5,5,6,.86) 0%,rgba(5,5,6,.72) 46%,rgba(5,5,6,.93) 100%)}
+  .hero-inner{padding:30px 20px 28px}
+  .kicker{flex-wrap:wrap;gap:4px 10px;line-height:1.5} .kicker span{font-size:10.5px;letter-spacing:.05em}
+  .date-stamp{display:none}
+  .big-unit{font-size:32px;margin-bottom:16px} .big-unit small{font-size:12px}
+  .above{font-size:17px} .lead{font-size:14px}
+  .sec{padding:38px 20px 6px} .lanes{grid-template-columns:1fr 1fr} .lane{min-height:170px;padding:15px 13px} .lane-status{font-size:19px}
+  .receipt{flex-direction:column;gap:8px} .big-zero{font-size:78px} .gaps,.files,.pn-row{grid-template-columns:1fr}
+  .foot{padding:20px 20px 34px}
+}
+@media (max-width:420px){.lanes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../04-command.html"><i></i>凌哥工作台<small>04 · 传播总控台</small></a>
+  <div class="crumb">任务清单 / <b>2026.12.21</b> / 包装复审 / review-001</div>
+  <a class="back" href="../04-command.html">← 04 任务清单</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="kicker">包装复审 · PACKAGING REVIEW <span>1 个任务 · 1 个页面</span></div>
+    <div class="meta"><span class="date">2026 年 12 月 21 日</span> <b>review-001</b> · 包装复审</div>
+    <div class="big"><span class="big-num">510</span><span class="big-unit">秒<small>真实已发作品</small></span></div>
+    <div class="above">包装复审 · 不重剪正片</div>
+    <h1>谁来买单？ · 机器人量产<span class="dot">。</span></h1>
+    <p class="lead">真实已发作品，公开数据：<b>510 秒</b> · <b>541 赞</b> · <b>36 条评论</b>。最大漏点在标题与包装，而不是正片时长。<b>缺后台指标就标缺口，不编结论。</b></p>
+    <div class="chips"><span class="chip ok">510s</span><span class="chip ">541 赞</span><span class="chip ">36 评</span><span class="chip cyan">包装复审</span><span class="chip warn">缺 CTR / 留存 / 完播</span></div>
+  </div>
+  <div class="date-stamp"><b>2026.12.21</b><small>按日期倒序 · 任务 #review-001</small></div>
+</section>
+
+<main>
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Parallel Lanes · 该任务自己的五工位</div>
+        <h2 class="sec-title">这一单跑到哪，<em>只看真实状态</em></h2>
+        <p class="sec-desc">五工位只看角色与真实状态，不是手写进度；回执没回传就写 0 条。</p>
+      </div>
+    </div>
+    <div class="lanes"><article class="lane done"><div class="lane-top"><span class="lane-no">01</span><span class="lane-role">分镜导演</span></div><div class="lane-who">创意主控</div><div class="lane-status">已完成</div><div class="lane-next">标题抽象 / 标签缺层诊断已出</div></article><article class="lane ready"><div class="lane-top"><span class="lane-no">02</span><span class="lane-role">视觉执行</span></div><div class="lane-who">视觉与动效</div><div class="lane-status">待启动</div><div class="lane-next">3:4 封面 A/B 版式 + 缩略图测试</div></article><article class="lane wait"><div class="lane-top"><span class="lane-no">03</span><span class="lane-role">图像制作</span></div><div class="lane-who">关键画面</div><div class="lane-status">等待</div><div class="lane-next">包装方向确认后再开单</div></article><article class="lane muted"><div class="lane-top"><span class="lane-no">04</span><span class="lane-role">视频制作</span></div><div class="lane-who">视频镜头</div><div class="lane-status">不适用</div><div class="lane-next">先修包装，不重剪正片</div></article><article class="lane wait"><div class="lane-top"><span class="lane-no">05</span><span class="lane-role">总装验收</span></div><div class="lane-who">合成与回执</div><div class="lane-status">等待</div><div class="lane-next">缺后台指标，先记假设</div></article></div>
+    <div class="gate"><span class="lbl">下一步闸门</span><b>包装方向确认</b><span class="ar">→</span><b>3:4 封面 A/B 版式</b><span class="ar">→</span><b>缩略图测试 → 再决定是否开单</b></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Receipts &amp; Truth · 真实回执与缺口</div>
+        <h2 class="sec-title">回执没到，<em>就写 0 条</em></h2>
+      </div>
+    </div>
+    <div class="two">
+      <div class="panel receipt">
+        <div class="big-zero">0<small>条</small></div>
+        <div><h3>缺后台数据，只标缺口。</h3><p>真实公开数据只有时长 / 赞 / 评；后台 CTR、2 秒留存、完播率、搜索来源尚未接入，缺口如实标出，不编造复盘指标。</p></div>
+      </div>
+      <div class="panel">
+        <div class="gaps"><div class="gap"><span>CTR</span><b>待接入后台</b></div><div class="gap"><span>2 秒留存</span><b>待接入后台</b></div><div class="gap"><span>完播率</span><b>待接入后台</b></div><div class="gap"><span>搜索来源</span><b>待接入后台</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Evidence &amp; Assets · 任务资料</div>
+        <h2 class="sec-title">点进去，<em>都是真文件</em></h2>
+      </div>
+    </div>
+    <div class="files"><a class="file" href="https://www.douyin.com/video/7721552702077029673" target="_blank" rel="noopener"><b>打开抖音原作品 ↗</b><small>真实公开链接 · 不重剪正片</small></a><a class="file" href="../04-command.html#weekly" target="_blank" rel="noopener"><b>回 04 看每周作品审查 ↗</b><small>W52 三条真实公开样本诊断</small></a></div>
+    <nav class="pn-row" aria-label="按日期前后任务"><a class="pn" href="./wo-20261226-automation-flow.html"><small>← 更新一件</small><b>自动化流程长片 · 一个人怎么长出一支队伍</b></a><a class="pn" href="./editorial-001.html"><small>更早一件 →</small><b>纠结，是路太少还是不敢走</b></a></nav>
+  </section>
+</main>
+
+<footer class="foot">
+  <b>04 传播总控台 · 任务页</b> · review-001 · 数据生成 2026-12-26T06:19:44+08:00<br>
+  数据源：<code>v42/data/command/projects.json</code>；本页由 <code>scripts/build_task_pages.py</code> 生成，1 个任务 1 个页面、按日期倒序排列；只重组真实字段，不编造进度、费用或回执。
+</footer>
+</body>
+</html>
