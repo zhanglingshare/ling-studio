@@ -1,13 +1,13 @@
 {
   "schema": "ling-studio.value-daily.v1",
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T23:08:55.645438+08:00",
-  "generated_at_display": "2026-12-24 23:08",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T23:15:36.507221+08:00",
+  "generated_at_display": "2026-12-25 23:15",
   "timezone": "Asia/Shanghai",
   "scan": {
-    "scan_at": "2026-12-24T14:42:21+00:00",
-    "scan_time": "22:42",
-    "scans_total": 23,
+    "scan_at": "2026-12-25T14:35:14+00:00",
+    "scan_time": "22:35",
+    "scans_total": 24,
     "repos_seen": 25,
     "changes_today": 5,
     "changes_recorded": 5,
@@ -20,8 +20,18 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:42",
+        "time": "22:35",
         "url": "https://github.com/zhanglingshare/grade7-math-visualized"
+      },
+      {
+        "repo": "huiyang-simulator",
+        "name": "huiyang-simulator",
+        "desc": "惠阳产业沙盘：单文件离线，双击即开。",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "22:35",
+        "url": "https://github.com/zhanglingshare/huiyang-simulator"
       },
       {
         "repo": "huizhou-radar",
@@ -30,7 +40,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:42",
+        "time": "22:35",
         "url": "https://github.com/zhanglingshare/huizhou-radar"
       },
       {
@@ -40,38 +50,21 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:42",
+        "time": "22:35",
         "url": "https://github.com/zhanglingshare/ling-studio"
       },
       {
         "repo": "yutai-chairman-workbench",
         "name": "yutai-chairman-workbench",
         "desc": "公开仓库",
-        "kind": "appeared",
-        "label": "新进入公开列表",
-        "grade": "A",
-        "time": "22:42",
-        "url": "https://github.com/zhanglingshare/yutai-chairman-workbench"
-      },
-      {
-        "repo": "yutai-demo",
-        "name": "宇泰小宇演示",
-        "desc": "企业AI概念演示",
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:42",
-        "url": "https://github.com/zhanglingshare/yutai-demo"
+        "time": "22:35",
+        "url": "https://github.com/zhanglingshare/yutai-chairman-workbench"
       }
     ],
     "history": [
-      {
-        "date": "2026-12-12",
-        "label": "12.12",
-        "changes": 4,
-        "repos": 24,
-        "at": "08:16"
-      },
       {
         "date": "2026-12-13",
         "label": "12.13",
@@ -162,13 +155,20 @@
         "changes": 5,
         "repos": 25,
         "at": "22:42"
+      },
+      {
+        "date": "2026-12-25",
+        "label": "12.25",
+        "changes": 5,
+        "repos": 25,
+        "at": "22:35"
       }
     ],
-    "pushes_today": 0
+    "pushes_today": 1
   },
   "signals": {
     "total": 85,
-    "generated": "2026-12-24T14:35:21.755080+00:00",
+    "generated": "2026-12-25T14:28:06.499306+00:00",
     "sources": {
       "HN求助": {
         "ok": true,
@@ -189,52 +189,52 @@
     },
     "top": [
       {
-        "title": "Ask HN: What side project did you abandon, and what made you stop?",
+        "title": "Ask HN: Does anyone use the non-English versions of cppreference?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51037544",
-        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
+        "url": "https://news.ycombinator.com/item?id=51049829",
+        "summary": "Other than the Chinese version of the site, which is still edited by some users, all the other languages are abandoned and a few are filled with spam. This is s"
       },
       {
-        "title": "Ask HN: What have you changed your mind about? Why?",
+        "title": "Ask HN: What's up with all the AI hate?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51037542",
+        "url": "https://news.ycombinator.com/item?id=51049713",
+        "summary": "Every day, someone or few people will appear on random social channels, hating AI and calling others’ work “slop” being derogatory and disrespectful of their ef"
+      },
+      {
+        "title": "Ask HN: What Will Change Everything?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51049608",
         "summary": "I’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN. Link to the question on [edge.org](https://www."
       },
       {
-        "title": "Ask HN: Would Claude prevent a cure for cancer if it came from OpenAI?",
+        "title": "Tell HN: Bitbucket deleted my years old repositories without warning",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51036986",
-        "summary": "The big labs, Anthropic certainly not least among them, like to talk about how they will solve the world's problems. Curing cancer comes up a lot. At the same t"
+        "url": "https://news.ycombinator.com/item?id=51048950",
+        "summary": "I have several hobby projects dating back few years ago in 2012. I didn't log in for few years I would say that's my fault but today, to my surprise, all my rep"
       },
       {
-        "title": "Merry Holydays",
+        "title": "4 months of running Pet's blog",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51036415",
-        "summary": "Years end is neigh and it’s time to settle down the gear a bit and take stock. Hope you have someone to share it with and for those of you that do not a big hug"
+        "url": "https://news.ycombinator.com/item?id=51048526",
+        "summary": "For the last 4 months I have been running a blogging website. It's Pet's blogging website. So far it is not giving good results and I cannot upload the image he"
       },
       {
-        "title": "Tell HN: It's Christmas",
+        "title": "Ask HN: Is it possible to rewrite legacy project with AI?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51035875",
-        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
-      },
-      {
-        "title": "Ask HN: How to fix Readers/Writers problem using semaphores?",
-        "source": "Hacker News / Ask HN",
-        "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51035712",
-        "summary": "And actually learn it?"
+        "url": "https://news.ycombinator.com/item?id=51048140",
+        "summary": "I didn’t find too many topics about rewriting old legacy projects on HN. And I believe everyone has this pain. But who really did it and did successfully? I gue"
       }
     ]
   },
   "analysis": {
     "headline": "5 个项目今天都有新动作",
-    "summary": "25 个公开仓库完成扫描，5 个出现新提交：林老师数学教室、惠州情报雷达、凌哥工作台等。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
+    "summary": "25 个公开仓库完成扫描，5 个出现新提交：林老师数学教室、huiyang-simulator、惠州情报雷达等。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
     "moves": [
       {
         "repo": "林老师数学教室",
@@ -242,14 +242,14 @@
         "meaning": "初一数学可视化，今天往前推进了一步"
       },
       {
+        "repo": "huiyang-simulator",
+        "label": "默认分支有新提交",
+        "meaning": "惠阳产业沙盘：单文件离线，双击即开。，今天往前推进了一步"
+      },
+      {
         "repo": "惠州情报雷达",
         "label": "默认分支有新提交",
         "meaning": "八区数据总控，今天往前推进了一步"
-      },
-      {
-        "repo": "凌哥工作台",
-        "label": "默认分支有新提交",
-        "meaning": "工作台与页面系统，今天往前推进了一步"
       }
     ],
     "watch": [
@@ -266,29 +266,29 @@
     "elapsed_ms": 0
   },
   "image": {
-    "src": "./data/value-daily/2026-12-24-poster.jpg",
-    "file": "2026-12-24-poster.jpg",
+    "src": "./data/value-daily/2026-12-25-poster.jpg",
+    "file": "2026-12-25-poster.jpg",
     "model": "本地数据海报",
     "engine": "本地渲染",
     "quota": null,
-    "generated_at": "2026-12-24T23:08:52.153458+08:00",
+    "generated_at": "2026-12-25T23:15:33.270109+08:00",
     "elapsed_ms": 0,
     "prompt": "fallback poster",
     "source": "fallback"
   },
   "video": {
-    "src": "./data/value-daily/2026-12-24.mp4",
-    "poster": "./data/value-daily/2026-12-24-video-poster.jpg",
-    "file": "2026-12-24.mp4",
+    "src": "./data/value-daily/2026-12-25.mp4",
+    "poster": "./data/value-daily/2026-12-25-video-poster.jpg",
+    "file": "2026-12-25.mp4",
     "duration": 7.5,
     "engine": "程序生成数据短片",
-    "generated_at": "2026-12-24T23:08:55.645024+08:00",
+    "generated_at": "2026-12-25T23:15:36.506787+08:00",
     "source": "local"
   },
   "function": {
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 3529
+    "elapsed_ms": 3273
   }
 }
