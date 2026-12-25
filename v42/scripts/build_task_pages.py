@@ -56,7 +56,7 @@ def fmt_date_cn(d: str) -> str:
     return f"{p[0]} 年 {int(p[1])} 月 {int(p[2])} 日" if len(p) == 3 else (d or "")
 
 
-def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str) -> str:
+def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str, no: int = 1, total: int = 1) -> str:
     kind = p.get("kind", "")
     s = p.get("source") or {}
     lanes = p.get("lanes") or {}
@@ -76,7 +76,7 @@ def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str
             ("主稿 " + str(s.get("article_chars", "—")) + " 汉字", "ok"),
             ("关键镜 " + str(s.get("key_shots", "—")), ""),
             ("P0 " + str(s.get("p0_count", "—")) + " 件 · P1 " + str(s.get("p1_count", "—")) + " 件", ""),
-            ("风格 " + str(s.get("style", "惠阳 G 稿")), ""),
+            ("风格 " + str(s.get("style", "惠阳 G 稿")).replace("（V3）", ""), ""),
             ("真实回执 0 条", "warn"),
         ]
         kicker = "在制工单 · ACTIVE WORK ORDER"
@@ -145,8 +145,7 @@ def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str
     }
     if kind == "work_order":
         gate = ("制作端 P0 回执", "凌哥验收", "再排 P1 / 批量底图 / 视频镜头")
-        receipt_note = ("P0 尚未回传，验收材料尚未生成，<code>runs-index.json</code> 为空；"
-                        "不显示假进度、不伪造 CTR / 完播 / 费用。首批视频镜头待预算点头。")
+        receipt_note = ("P0 尚未回传，回执索引为空；不显示假进度、不伪造 CTR / 完播 / 费用。首批视频镜头待预算点头。")
         gap_cards = [
             ("制作端 · P0 回执", "待回传"),
             ("图像 · 全片批量底图", "待拍板"),
@@ -179,7 +178,7 @@ def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str
             ("看 G 稿动效样 V4 ↗", "../assets/04-command/pulse-v4.mp4", "13.8 秒 · 3 幕（按本页真实数据重制）"),
             ("看分镜派工表 ↗", base_rel + "分镜派工表.md", "P0 5 件 / P1 3 件，逐镜说明"),
             ("读 5008 字主稿 ↗", base_rel + "article.md", "主稿（Markdown，与页内字数同源）"),
-            ("回 04 任务清单 ↗", "../04-command.html#tasks", "按日期倒序看全部任务"),
+            ("回 04 按日期分页 ↗", "../04-command.html#d=" + date, "看其他日期的任务"),
         ]
     elif kind == "published_review":
         files = [
@@ -188,8 +187,8 @@ def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str
         ]
     else:
         files = [
-            ("回 04 看完整选题池 ↗", "../04-command.html#weekly", "编辑选题与固定周审都在 04 总入口"),
-            ("看原页制作包 ↗", "../04-observe.html", "旧页保留作回退入口"),
+            ("回 04 按日期分页 ↗", "../04-command.html#d=" + date, "看其他日期的任务"),
+            ("回 04 看每周审查 ↗", "../04-command.html#weekly", "固定周审模块"),
         ]
     files_html = "".join(
         f'<a class="file" href="{e(href)}" target="_blank" rel="noopener"><b>{e(label)}</b><small>{e(note)}</small></a>'
@@ -320,21 +319,21 @@ h1 .dot{{color:var(--accent)}}
 <body>
 <header class="top">
   <a class="brand" href="../04-command.html"><i></i>凌哥工作台<small>04 · 传播总控台</small></a>
-  <div class="crumb">任务清单 / <b>{e(fmt_date_dot(date))}</b> / {e(KIND_LABEL.get(kind, kind))} / {e(pid)}</div>
-  <a class="back" href="../04-command.html">← 04 任务清单</a>
+  <div class="crumb">按日期分页 / <b>{e(fmt_date_dot(date))}</b> / {e(KIND_LABEL.get(kind, kind))}</div>
+  <a class="back" href="../04-command.html#d={e(date)}">← 返回 {e(fmt_date_dot(date))} 这一页</a>
 </header>
 
 <section class="hero">
   <div class="hero-inner">
     <div class="kicker">{e(kicker)} <span>1 个任务 · 1 个页面</span></div>
-    <div class="meta"><span class="date">{e(fmt_date_cn(date))}</span> <b>{e(p.get("wo") or pid)}</b> · {e(status_label)}</div>
+    <div class="meta"><span class="date">{e(fmt_date_cn(date))}</span> <b>任务 #{no:02d}</b> · {e(status_label)}</div>
     <div class="big">{big}</div>
     <div class="above">{above_title}</div>
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
     <div class="chips">{chips_html}</div>
   </div>
-  <div class="date-stamp"><b>{e(fmt_date_dot(date))}</b><small>按日期倒序 · 任务 #{e(pid)}</small></div>
+  <div class="date-stamp"><b>{e(fmt_date_dot(date))}</b><small>任务 #{no:02d} · 共 {total} 件</small></div>
 </section>
 
 <main>
@@ -381,8 +380,8 @@ h1 .dot{{color:var(--accent)}}
 </main>
 
 <footer class="foot">
-  <b>04 传播总控台 · 任务页</b> · {e(pid)} · 数据生成 {e(generated_at)}<br>
-  数据源：<code>v42/data/command/projects.json</code>；本页由 <code>scripts/build_task_pages.py</code> 生成，1 个任务 1 个页面、按日期倒序排列；只重组真实字段，不编造进度、费用或回执。
+  <b>04 传播总控台 · 任务页</b> · {e(fmt_date_dot(date))} · 任务 #{no:02d} / 共 {total} 件<br>
+  每个任务独立成页 · 按日期分页 · 凌哥工作台
 </footer>
 </body>
 </html>
@@ -394,11 +393,12 @@ def main() -> None:
     projects = sorted(data.get("projects", []), key=lambda p: (p.get("date") or "", p.get("id", "")), reverse=True)
     OUT.mkdir(parents=True, exist_ok=True)
     generated = data.get("generated_at", "")
+    total = len(projects)
     for i, p in enumerate(projects):
         newer = projects[i - 1] if i > 0 else None
         older = projects[i + 1] if i + 1 < len(projects) else None
         out = OUT / f"{p['id']}.html"
-        out.write_text(html_page(p, newer, older, generated), encoding="utf-8")
+        out.write_text(html_page(p, newer, older, generated, no=i + 1, total=total), encoding="utf-8")
         print("task page:", out.relative_to(ROOT), "<-", p.get("date"), p.get("title"))
 
 

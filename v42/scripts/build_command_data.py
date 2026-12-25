@@ -74,7 +74,7 @@ def main():
                 "key_shots": key_shots,
                 "p0_count": p0_count,
                 "p1_count": p1_count,
-                "style": "惠阳 G 稿（V3）",
+                "style": "惠阳 G 稿",
                 "v3_bg_count": len(v3_bg),
                 "v3_pulse_mp4": v3_mp4,
                 "v4_pulse_mp4": v4_mp4,
@@ -88,7 +88,7 @@ def main():
             "lanes": {
                 "director": {"status": "done", "next": "主稿 " + str(article_cjk) + " 汉字 + " + str(key_shots) + " 镜分镜 + 动效方向已交"},
                 "code": {"status": "in_progress" if not delivered else "review", "next": ("P0 " + str(p0_count) + " 件制作中；尚未回传") if not delivered else ("已回传 " + str(len(delivered)) + " 件，待验收")},
-                "complex": {"status": "done" if len(v3_bg) >= 2 else "ready", "next": ("V3 光柱底图 " + str(len(v3_bg)) + " 张已出；全片批量图待拍板") if v3_bg else "待出首批底图"},
+                "complex": {"status": "done" if len(v3_bg) >= 2 else "ready", "next": ("G 稿光柱底图 " + str(len(v3_bg)) + " 张已出；全片批量图待拍板") if v3_bg else "待出首批底图"},
                 "video": {"status": "ready", "next": "首批镜头待启动（预算待点头）"},
                 "assembly": {"status": "waiting", "next": "等 P0 回执；真实回执 0 条"},
             },
@@ -166,7 +166,7 @@ def main():
     dump("data/command/projects.json", {
         "schema": "ling-command-projects/v0",
         "generated_at": now,
-        "note": "由 scripts/build_command_data.py 从真实机会池 / 已发观察 / 编辑选题 / 在制工单生成；只重组事实，不编造进度或费用。",
+        "note": "按日期倒序的真实任务清单；只记录事实，不编造进度或费用。",
         "projects": projects,
         "runs_index": runs_index,
     })

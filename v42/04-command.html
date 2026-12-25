@@ -589,6 +589,24 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   .g-hero .kicker .sub{font-size:10px}
   .g-unit small{white-space:normal;max-width:124px;line-height:1.45;letter-spacing:.05em}
 }
+
+/* ===== 按日期分页（参考探索空间：选日期即换页） ===== */
+.date-pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.dp-label{font-size:11px;font-weight:900;letter-spacing:.13em;color:var(--gold);margin-right:2px;white-space:nowrap}
+.date-pager select{appearance:none;-webkit-appearance:none;background:rgba(8,8,9,.86) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ff9a4d' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center/11px 7px;border:1px solid rgba(255,138,44,.58);color:#f4f1ec;border-radius:10px;padding:9px 34px 9px 13px;font-family:var(--sans);font-size:14px;font-weight:800;letter-spacing:.02em;cursor:pointer;min-width:158px;line-height:1.3}
+.date-pager select:focus-visible{outline:2px solid rgba(255,138,44,.75);outline-offset:2px}
+.date-pager select option{background:#121214;color:#f4f1ec}
+.dp-arrow{width:34px;height:36px;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(14,14,16,.82);color:#e1e4e7;font-size:16px;font-weight:800;cursor:pointer;display:grid;place-items:center;line-height:1}
+.dp-arrow:hover:not(:disabled){border-color:rgba(255,138,44,.6);color:#ff9a4d}
+.dp-arrow:disabled{opacity:.28;cursor:default}
+.dp-meta{font-size:11.5px;color:#8d939a;letter-spacing:.03em;margin-left:2px}
+@media (max-width:720px){
+  .date-pager{gap:6px;margin:12px 0 2px}
+  .dp-label{width:100%;margin-bottom:1px}
+  .date-pager select{flex:1;min-width:0;font-size:15px;padding:10px 32px 10px 12px}
+  .dp-arrow{width:38px;height:40px}
+  .dp-meta{width:100%;margin:2px 0 0}
+}
 </style>
 </head>
 <body>
@@ -614,7 +632,7 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
       <a href="./yanpan.html">研判室</a>
     </nav>
     <div class="top-right">
-      <span class="pill concept" id="dataModePill"><i></i>只读数据 · 回填待接入</span>
+      <span class="pill concept" id="dataModePill"><i></i>按日期分页 · 只读</span>
       <span class="pill" id="editionPill">第 02 期 · 2026.12.20</span>
       <span class="pill page-no">04</span>
     </div>
@@ -626,10 +644,17 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   <!-- HERO / COMMAND · 惠阳 G 稿视觉语言：左侧留黑压大字，右侧竖直光柱 -->
   <section class="hero g-hero" aria-labelledby="heroTitle">
     <div class="hero-copy">
-      <div class="kicker">04 · CHIEF COMMAND <span class="sub">精准表达与传播 / 1 个任务 1 个页面 · 按日期倒序</span></div>
+      <div class="kicker">04 · CHIEF COMMAND <span class="sub">精准表达与传播 / 1 个任务 1 个页面 · 按日期分页</span></div>
       <div class="g-count" aria-hidden="true"><span class="g-num long" id="mainNum">0</span><span class="g-unit" id="mainUnit">字主稿<small>12 个关键镜 · 按日期倒序第 1 单</small></span></div>
       <h1 id="heroTitle">一个任务，<br><em>一页</em><span class="dot">。</span></h1>
-      <p class="lead">04 只做一件事：把每个任务按日期倒序排好，点进去就是一个独立任务页。最新一单是 <b>《我把工作拆成了一条河》</b>：主稿 5008 汉字 → 12 个关键镜 → 五工位并行 → 总装回执；<b>回执没到之前，不显示假进度</b>。</p>
+      <p class="lead" id="heroLead">选一个日期，就看这一天的任务；每个任务还有自己独立的一页。</p>
+      <div class="date-pager" aria-label="按日期分页">
+        <span class="dp-label">按日期分页</span>
+        <button type="button" class="dp-arrow" id="datePrev" aria-label="更新一个日期页">‹</button>
+        <select id="dateSelect" aria-label="选择日期分页"></select>
+        <button type="button" class="dp-arrow" id="dateNext" aria-label="更早一个日期页">›</button>
+        <span class="dp-meta" id="dateMeta">读取中…</span>
+      </div>
 
       <div class="decision" id="decisionBox" aria-live="polite">
         <div class="skel">正在读取在制工单…</div>
@@ -656,17 +681,17 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   <section class="sec" id="tasks" aria-labelledby="pipeTitle">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">Task Index · 1 个任务 1 个页面</div>
-        <h2 class="sec-title" id="pipeTitle">任务清单，<em>按日期倒序</em></h2>
-        <p class="sec-desc">每一件任务独立成页；这里只做按日期倒序的总入口。点进任务页，看这一单的主稿、五工位、闸门与真实回执。角色只用五种：分镜导演 / 视觉执行 / 图像制作 / 视频制作 / 总装验收。</p>
+        <div class="sec-kicker">Date Page · 按日期分页</div>
+        <h2 class="sec-title" id="pipeTitle">本页任务，<em>每件独立成页</em></h2>
+        <p class="sec-desc">日期从新到旧分页，选一天只看这一天；每件任务占独立一页。点进任务页，看这一单自己的五工位、闸门与真实回执。角色只有五种：分镜导演 / 视觉执行 / 图像制作 / 视频制作 / 总装验收。</p>
       </div>
       <div class="sec-side" id="pipeStats">
         <span class="tag">读取中…</span>
       </div>
     </div>
 
-    <div class="task-list" id="pipelineRows" aria-label="任务清单（按日期倒序）">
-      <div class="task-skel">正在读取任务清单…</div>
+    <div class="task-list" id="pipelineRows" aria-label="本页任务">
+      <div class="task-skel">正在读取本页任务…</div>
     </div>
   </section>
 
@@ -688,32 +713,9 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     </div>
   </section>
 
-  <!-- PRESERVE / FUSE -->
-  <section class="sec" aria-labelledby="keepTitle">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">Preserve &amp; Fuse · 原页精华下沉</div>
-        <h2 class="sec-title" id="keepTitle">原页没有被删，<em>好资产全部有去处</em></h2>
-        <p class="sec-desc">深色质感、真实封面、选题卡、制作包、新玩法、复盘条全部保留；只是从“首屏展板”下沉为“证据与素材层”。旧 <code>04-observe.html</code> 留作回退入口。</p>
-      </div>
-      <div class="sec-side"><span class="tag gold">原页好区块：保留 / 融合</span><span class="tag">旧页不覆盖</span></div>
-    </div>
-
-    <div class="shelf" id="shelf">
-      <div class="skel">正在读取原页选题资产…</div>
-    </div>
-
-    <div class="subshelf">
-      <a class="subitem" href="./04-observe.html#playBand"><span class="ico">＋</span><div><b>新玩法 · 真实调用</b><small>去原页制作抽屉，不占首屏</small></div></a>
-      <a class="subitem" href="#weekly"><span class="ico">▶</span><div><b>reviewStrip → 每周审查</b><small>修掉日期不一致被隐藏的问题</small></div></a>
-      <div class="subitem"><span class="ico">◉</span><div><b>制作台草稿 → 工单回执</b><small>localStorage 只当本机草稿，不冒充真实回执</small></div></div>
-      <a class="subitem" href="./04-observe.html#backstage"><span class="ico">≡</span><div><b>后台用量 → 运行记录</b><small>原页保留；模型 / 耗时 / 费用留痕</small></div></a>
-    </div>
-  </section>
-
   <footer class="foot" id="pageFoot">
-    <div><b>04 传播总控台 · 生产页 v1.3（惠阳 G 稿 · 1 个任务 1 个页面 · 按日期倒序）</b> · 2026-12-26<br>数据源：<code>v42/data/command/projects.json</code> · <code>v42/data/reviews/weekly/latest.json</code> · <code>v42/data/editorial-daily/latest.json</code> · <code>v42/data/observe-daily/latest.json</code> · <code>v42/work-orders/WO-20261226-automation-flow/</code>；由 <code>scripts/build_command_data.py</code> 只重组真实字段，不编造进度或费用。外部机会池不进入 04 选题或待拍板。</div>
-    <div style="text-align:right">任务页：<code>v42/tasks/&lt;任务id&gt;.html</code>（由 <code>scripts/build_task_pages.py</code> 生成）<br>旧页保留：<code>v42/04-observe.html</code> · 总入口：<code>v42/04-command.html</code></div>
+    <div><b>04 传播总控台</b> · 每个任务独立成页 · 按日期分页</div>
+    <div style="text-align:right">凌哥工作台</div>
   </footer>
 
 </main>
@@ -734,7 +736,7 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   'use strict';
   const REPO = 'zhanglingshare/ling-studio';
   const LS_KEY = 'ling.command.decision.v1';
-  const state = { command:null, weekly:null, editorial:null, opp:null, selected:null, topics:[], tasks:[], latest:null };
+  const state = { command:null, weekly:null, editorial:null, opp:null, selected:null, topics:[], tasks:[], dates:[], date:'', currentTasks:[], latest:null };
 
   const $ = (s, el) => (el||document).querySelector(s);
   const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -778,18 +780,23 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     state.command = command; state.weekly = weekly; state.editorial = editorial;
     state.topics = editorial.topics || [];
     state.tasks = sortTasks(command.projects || []);
-    state.latest = state.tasks[0] || null;
-    state.wo = state.latest;
+    state.dates = [];
+    state.tasks.forEach(p => { const d = taskDate(p); if(d && state.dates.indexOf(d) < 0) state.dates.push(d); });
+    const m = location.hash.match(/d=(\d{4}-\d{2}-\d{2})/);
+    const q = new URLSearchParams(location.search).get('d');
+    const want = (m && m[1]) || q;
+    selectDate(state.dates.indexOf(want) >= 0 ? want : (state.dates[0] || ''), true);
     const saved = readDraft();
     if(saved && OPTS.some(o => o.key === saved.key)) state.selected = saved.key;
     renderAll();
+    bindDatePager();
   }).catch(err => {
     console.error(err);
     const msg = '数据读取失败：' + esc(err.message) + '（请用本地 HTTP 服务或 GitHub Pages 打开，不要直接双击 file://）';
     $('#decisionBox').innerHTML = '<div class="err">' + msg + '</div>';
     $('#pipelineRows').innerHTML = '<div class="row"><div class="proj" style="grid-column:1/-1"><b>流水线数据未加载</b><small>' + msg + '</small></div></div>';
     $('#weeklyBox').innerHTML = '<div class="review-main"><div class="err">' + msg + '</div></div>';
-    $('#shelf').innerHTML = '<div class="err">' + msg + '</div>';
+    if($('#shelf')) $('#shelf').innerHTML = '<div class="err">' + msg + '</div>';
     $('#weeklyBrief').innerHTML = '<div class="ft">本周作品审查 <span>读取失败</span></div><b>数据未加载</b><small>检查 data/ 路径</small>';
   });
 
@@ -800,18 +807,25 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     try { localStorage.setItem(LS_KEY, JSON.stringify({key, at:new Date().toISOString(), submitted:false, note:'本机草稿，未提交 GitHub'})); } catch(e){}
   }
 
+  function setNumDirect(el, text){
+    if(!el) return;
+    el._ct = (el._ct || 0) + 1;
+    el.textContent = text;
+  }
   function animateCount(el, target){
     if(!el) return;
+    const token = (el._ct || 0) + 1; el._ct = token;
     const n = Number(target);
     if(!isFinite(n)){ el.textContent = '—'; return; }
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduce){ el.textContent = String(n); return; }
-    const t0 = performance.now(), dur = 980;
+    const t0 = performance.now(), dur = 720;
     function tick(now){
+      if(el._ct !== token) return;
       const k = Math.min(1, (now - t0) / dur);
       const eased = 1 - Math.pow(1 - k, 3);
       el.textContent = String(Math.round(n * eased));
-      if(k < 1) requestAnimationFrame(tick);
+      if(k < 1) requestAnimationFrame(tick); else el.textContent = String(n);
     }
     requestAnimationFrame(tick);
   }
@@ -824,17 +838,43 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     els.forEach(e => io.observe(e));
   }
 
+  function selectDate(d, silent){
+    state.date = d || (state.dates[0] || '');
+    state.currentTasks = state.tasks.filter(p => taskDate(p) === state.date);
+    state.latest = state.currentTasks[0] || state.tasks[0] || null;
+    state.wo = state.latest;
+    try { history.replaceState(null, '', state.date ? ('#d=' + state.date) : location.pathname + location.search); } catch(e){}
+    if(!silent) renderAll();
+  }
+  function bindDatePager(){
+    const sel = $('#dateSelect');
+    if(sel) sel.addEventListener('change', () => selectDate(sel.value));
+    const prev = $('#datePrev'), next = $('#dateNext');
+    if(prev) prev.addEventListener('click', () => { const i = state.dates.indexOf(state.date); if(i > 0) selectDate(state.dates[i-1]); });
+    if(next) next.addEventListener('click', () => { const i = state.dates.indexOf(state.date); if(i >= 0 && i < state.dates.length - 1) selectDate(state.dates[i+1]); });
+    window.addEventListener('hashchange', () => {
+      const m = location.hash.match(/d=(\d{4}-\d{2}-\d{2})/);
+      if(m && m[1] !== state.date && state.dates.indexOf(m[1]) >= 0) selectDate(m[1]);
+    });
+  }
+  function renderDatePager(){
+    const sel = $('#dateSelect'); if(!sel) return;
+    sel.innerHTML = state.dates.map(d => '<option value="' + esc(d) + '">' + esc(d) + '</option>').join('');
+    sel.value = state.date || '';
+    const idx = state.dates.indexOf(state.date);
+    if($('#datePrev')) $('#datePrev').disabled = idx <= 0;
+    if($('#dateNext')) $('#dateNext').disabled = idx < 0 || idx >= state.dates.length - 1;
+    if($('#dateMeta')) $('#dateMeta').textContent = '第 ' + (idx + 1) + ' / ' + state.dates.length + ' 页 · 日期从新到旧';
+    if($('#editionPill')) $('#editionPill').textContent = fmtDateDot(state.date);
+  }
   function renderAll(){
-    const ed = state.editorial || {};
-    const edTopicCount = (ed.topics || []).length;
-    $('#editionPill').textContent = (ed.edition || '第 02 期') + ' · ' + fmtDateDot(ed.date || '');
+    renderDatePager();
     renderHeroVisual();
     renderWoCard();
     renderPipeline();
     renderWeekly();
-    renderShelf();
     armReveal();
-    $('#dataModePill').innerHTML = '<i></i>只读数据 · 回填待接入';
+    $('#dataModePill').innerHTML = '<i></i>按日期分页 · 只读';
   }
 
   /* ---------- active work order ---------- */
@@ -849,7 +889,7 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     el.innerHTML = '<span class="aw-tag">在制工单</span><div><b>' + esc(w.title) + '</b><small>' + esc(w.wo) + ' · 主稿 <em>' + esc(s.article_chars) + ' 汉字</em> · ' + esc(s.key_shots) + ' 关键镜 · P0 ' + esc(s.p0_count) + ' 件 + P1 ' + esc(s.p1_count) + ' 件 · 预算 ¥0<br>视觉执行：<em>' + esc(code) + '</em>（回传 ' + esc(s.delivered_files || 0) + ' 件）· 图像样图 ' + esc(s.v3_bg_count || 0) + ' 张 · 视频制作：' + esc(video) + ' · 真实回执 0 条</small></div>';
   }
 
-  /* ---------- hero visual · 最新任务（按日期倒序第 1 条） ---------- */
+  /* ---------- hero visual · 当前日期页 ---------- */
   function renderHeroVisual(){
     const ed = state.editorial || {};
     const topics = (ed.topics || []).filter(t => (t.covers && ((t.covers['3x4']||[]).length || (t.covers['16x9']||[]).length)));
@@ -864,21 +904,28 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     const runs = (state.command && state.command.runs_index && Array.isArray(state.command.runs_index.runs)) ? state.command.runs_index.runs.length : 0;
     const latest = state.latest || {};
     const ls = latest.source || {};
-    if($('#visualStatus')) $('#visualStatus').innerHTML = '<span><b>任务清单</b> ' + state.tasks.length + ' 件 · 1 任务 1 页</span><span><b>最新任务</b> ' + esc(fmtDateDot(taskDate(latest))) + ' · 按日期倒序</span>';
+    const idx = state.dates.indexOf(state.date);
+    if($('#visualStatus')) $('#visualStatus').innerHTML = '<span><b>日期分页</b> 第 ' + (idx + 1) + ' / ' + state.dates.length + ' 页 · 日期从新到旧</span><span><b>本页任务</b> ' + state.currentTasks.length + ' 件 · 每件独立成页</span>';
     const unit = $('#mainUnit');
+    const lead = $('#heroLead');
+    const dd = fmtDateDot(state.date);
     if(latest.kind === 'work_order'){
-      if(unit) unit.innerHTML = '字主稿<small>' + esc(ls.key_shots || '—') + ' 个关键镜 · 按日期倒序第 1 单</small>';
+      if(unit) unit.innerHTML = '字主稿<small>' + esc(ls.key_shots || '—') + ' 个关键镜 · ' + esc(dd) + ' 这一页</small>';
       animateCount($('#mainNum'), ls.article_chars || 0);
+      if(lead) lead.innerHTML = '<b>' + esc(dd) + '</b> 这一页只有一件任务：<b>《我把工作拆成了一条河》</b>。主稿 ' + esc(ls.article_chars) + ' 汉字 → ' + esc(ls.key_shots) + ' 个关键镜 → 五工位并行 → 总装回执；<b>回执没到之前，不显示假进度。</b>';
     } else if(latest.kind === 'published_review'){
-      if(unit) unit.innerHTML = '秒<small>真实已发作品 · 包装复审</small>';
+      if(unit) unit.innerHTML = '秒<small>真实已发作品 · ' + esc(dd) + ' 这一页</small>';
       animateCount($('#mainNum'), ls.duration_s || 0);
+      if(lead) lead.innerHTML = '<b>' + esc(dd) + '</b> 这一页是一件包装复审：<b>《谁来买单？· 机器人量产》</b>。真实已发作品 ' + esc(ls.duration_s) + ' 秒 · ' + esc(ls.likes) + ' 赞 · ' + esc(ls.comments) + ' 评；最大漏点在标题与包装，<b>缺后台指标就标缺口。</b>';
     } else if(latest.kind === 'editorial_topic'){
-      if(unit) unit.innerHTML = '日<small>选题日期 · ' + esc(ls.edition || '选题池') + '</small>';
+      if(unit) unit.innerHTML = '日<small>选题日期 · ' + esc(ls.edition || '选题池') + ' · ' + esc(dd) + ' 这一页</small>';
       const d = String(taskDate(latest)).slice(8,10);
-      $('#mainNum').textContent = d || '—';
+      setNumDirect($('#mainNum'), d || '—');
+      if(lead) lead.innerHTML = '<b>' + esc(dd) + '</b> 这一页是一条选题池线索：<b>《纠结，是路太少还是不敢走》</b>。' + esc(latest.counterpoint || '') + '<b> 选题池待拍板，不默认开工。</b>';
     } else {
-      if(unit) unit.innerHTML = '最新任务';
-      $('#mainNum').textContent = '—';
+      if(unit) unit.innerHTML = '本页任务';
+      setNumDirect($('#mainNum'), '—');
+      if(lead) lead.innerHTML = '选一个日期，就看这一天的任务。';
     }
     const w = state.weekly;
     if(w){
@@ -889,21 +936,25 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     }
   }
 
-  /* ---------- 最新任务卡：按日期倒序第 1 条，点进独立任务页 ---------- */
+  /* ---------- 本页任务卡：当前日期页第 1 件，点进独立任务页 ---------- */
   function renderWoCard(){
     const box = $('#decisionBox'); const w = state.latest; if(!box) return;
-    if(!w){ box.innerHTML = '<div class="err">任务清单未加载：data/command/projects.json 中没有任务。</div>'; return; }
+    if(!w){ box.innerHTML = '<div class="err">这一页还没有任务。</div>'; return; }
     const s = w.source || {}, lanes = w.lanes || {};
     const taskHref = './' + (w.task_page || ('tasks/' + w.id + '.html'));
-    const dateTxt = fmtDateDot(taskDate(w));
-    const recCount = state.tasks.findIndex(p => p.id === w.id) + 1;
+    const pageIdx = state.dates.indexOf(state.date);
+    const dayCount = state.currentTasks.length;
+    const dateTxt = fmtDateDot(state.date);
     if(w.kind !== 'work_order'){
       const kindLabel = w.kind === 'published_review' ? '包装复审' : '选题池';
+      const evs = w.kind === 'published_review'
+        ? ['包装复审', (s.duration_s || '—') + 's 真实已发', (s.likes != null ? s.likes : '—') + ' 赞', (s.comments != null ? s.comments : '—') + ' 评']
+        : ['选题池', s.edition || '第 02 期', '封面 ' + (s.cover_count || 0) + ' 张', '待拍板|warn'];
       box.innerHTML =
-        '<div class="dec-top"><span class="dec-label">最新任务 · 按日期倒序第 ' + recCount + ' 单</span><span class="dec-date">' + esc(dateTxt) + ' · ' + esc(w.id) + '</span></div>' +
+        '<div class="dec-top"><span class="dec-label">日期页 ' + (pageIdx + 1) + ' / ' + state.dates.length + ' · 本页 ' + dayCount + ' 件任务</span><span class="dec-date">' + esc(dateTxt) + '</span></div>' +
         '<h2 class="dec-title">' + esc(w.title || '') + '</h2>' +
-        '<div class="dec-evidence"><span class="ev">' + esc(kindLabel) + '</span>' + (s.duration_s ? '<span class="ev">' + esc(s.duration_s) + 's</span>' : '') + (s.edition ? '<span class="ev">' + esc(s.edition) + '</span>' : '') + '</div>' +
-        '<div class="dec-foot"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a class="primary" href="' + esc(taskHref) + '">进入任务页 →</a></div><div class="flow-hint">每个任务独立成页 · 按日期倒序第 ' + recCount + ' 单</div></div>';
+        '<div class="dec-evidence">' + evs.map(function(x){ const a = x.split('|'); return '<span class="ev' + (a[1] ? ' ' + a[1] : '') + '">' + esc(a[0]) + '</span>'; }).join('') + '</div>' +
+        '<div class="dec-foot"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a class="primary" href="' + esc(taskHref) + '">进入任务页 →</a></div><div class="flow-hint">每个任务独立成页 · 当前是 ' + esc(dateTxt) + '</div></div>';
       return;
     }
     const defs = [['director','分镜导演'],['code','视觉执行'],['complex','图像制作'],['video','视频制作'],['assembly','总装验收']];
@@ -913,7 +964,7 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
       return '<div class="wo-lane ' + cls + '"><small>' + esc(d[1]) + '</small><b>' + esc(LANE_STATUS[l.status] || l.status || '—') + '</b><span>' + esc(l.next || '—') + '</span></div>';
     }).join('');
     box.innerHTML =
-      '<div class="dec-top"><span class="dec-label">最新任务 · 按日期倒序第 ' + recCount + ' 单</span><span class="dec-date">' + esc(dateTxt) + ' · ' + esc(w.wo || w.id) + '</span></div>' +
+      '<div class="dec-top"><span class="dec-label">日期页 ' + (pageIdx + 1) + ' / ' + state.dates.length + ' · 本页 ' + dayCount + ' 件任务</span><span class="dec-date">' + esc(dateTxt) + '</span></div>' +
       '<h2 class="dec-title">《我把工作拆成了一条河》<span> → 一个人，怎么长出一支队伍</span></h2>' +
       '<div class="dec-evidence">' +
         '<span class="ev ok">主稿 <b>' + esc(s.article_chars) + ' 汉字</b></span>' +
@@ -1049,14 +1100,16 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     `);
   }
 
-  /* ---------- task index · 1 个任务 1 个页面，按日期倒序 ---------- */
+  /* ---------- 日期页任务列表：只显示当前日期的任务，每件独立成页 ---------- */
   function renderPipeline(){
-    const list = state.tasks || [];
+    const list = state.currentTasks || [];
     const host = $('#pipelineRows'), stat = $('#pipeStats');
-    if(!list.length){ if(host) host.innerHTML = '<div class="task-skel">暂无任务</div>'; return; }
-    if(stat) stat.innerHTML = '<span class="tag">共 <b>' + list.length + '</b> 个任务</span>' +
-      '<span class="tag gold">最新 <b>' + esc(fmtDateDot(taskDate(list[0]))) + '</b></span>' +
+    const pageIdx = state.dates.indexOf(state.date);
+    if(stat) stat.innerHTML = '<span class="tag gold">第 <b>' + (pageIdx + 1) + '</b> / ' + state.dates.length + ' 个日期页</span>' +
+      '<span class="tag">' + esc(fmtDateDot(state.date)) + ' · <b>' + list.length + '</b> 件任务</span>' +
       '<span class="tag cyan">1 任务 · 1 页面</span>';
+    if(!host) return;
+    if(!list.length){ host.innerHTML = '<div class="task-skel">这一页还没有任务。</div>'; return; }
     host.innerHTML = list.map(p => {
       const s = p.source || {};
       const kind = p.kind || '';
