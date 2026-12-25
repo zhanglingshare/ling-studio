@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -35,6 +36,54 @@ def main():
 
     # ---------- projects ----------
     projects = []
+
+    # 真实在制工单：自动化流程长片（WorkBuddy 已领单；回执未回前不写假进度）
+    wo_dir = V42 / "work-orders" / "WO-20261226-automation-flow"
+    if wo_dir.exists():
+        wo_md = (wo_dir / "WO.md").read_text(encoding="utf-8")
+        article_txt = (wo_dir / "article.md").read_text(encoding="utf-8")
+        article_cjk = len(re.findall(r"[\u4e00-\u9fff]", article_txt))
+        dispatch_md = (wo_dir / "WorkBuddy-分镜派工表.md").read_text(encoding="utf-8")
+        p0_part, _, p1_part = dispatch_md.partition("## 三、P1")
+        p0_count = len(re.findall(r"^### WB-\d+", p0_part, re.M))
+        p1_count = len(re.findall(r"^### WB-\d+", p1_part, re.M))
+        style_md = (wo_dir / "storyboard-style.md").read_text(encoding="utf-8")
+        key_shots = len(re.findall(r"^\| S\d{2}-\d", style_md, re.M))
+        deliver_dir = wo_dir / "deliver"
+        delivered = sorted([x.name for x in deliver_dir.iterdir() if x.is_file()]) if deliver_dir.exists() else []
+        v3_dir = wo_dir / "assets" / "ark-styleframes" / "v3"
+        v3_bg = sorted([x.name for x in v3_dir.glob("V3-0*-bg.png")]) if v3_dir.exists() else []
+        v3_mp4 = (v3_dir / "V3-04-command-pulse.mp4").exists()
+        wo_in_progress = "`in_progress`" in wo_md or "in_progress" in wo_md
+        projects.append({
+            "id": "wo-20261226-automation-flow",
+            "wo": "WO-20261226-automation-flow",
+            "title": "自动化流程长片 · 一个人怎么长出一支队伍",
+            "kind": "work_order",
+            "status": "in_progress" if wo_in_progress and not delivered else ("packaging_review" if delivered else "idea_pool"),
+            "source": {
+                "file": "work-orders/WO-20261226-automation-flow/WO.md",
+                "article": "work-orders/WO-20261226-automation-flow/article.md",
+                "article_chars": article_cjk,
+                "key_shots": key_shots,
+                "p0_count": p0_count,
+                "p1_count": p1_count,
+                "style": "惠阳 G 稿（V3）",
+                "v3_bg_count": len(v3_bg),
+                "v3_pulse_mp4": v3_mp4,
+                "delivered_files": len(delivered),
+                "updated_at": datetime.fromtimestamp((wo_dir / "WO.md").stat().st_mtime, CST).isoformat(timespec="seconds"),
+            },
+            "counterpoint": "WorkBuddy 尚未回传 P0；runs 0 条，不显示假进度。视频只用 AI MATE，首批镜头待预算点头。",
+            "budget": {"currency": "CNY", "approved": 0, "mode": "zero_budget", "note": "WorkBuddy ¥0；方舟按套餐；AI MATE 待报数"},
+            "lanes": {
+                "director": {"status": "done", "next": "主稿 " + str(article_cjk) + " 汉字 + " + str(key_shots) + " 镜 Style Bible + G 稿三幕样已交"},
+                "code": {"status": "in_progress" if not delivered else "review", "next": ("P0 " + str(p0_count) + " 件制作中；尚未回传（deliver/ 空）") if not delivered else ("已回传 " + str(len(delivered)) + " 个文件，待验收")},
+                "complex": {"status": "done" if len(v3_bg) >= 2 else "ready", "next": ("V3 光柱底图 " + str(len(v3_bg)) + " 张已出；全片批量图待拍板") if v3_bg else "待出首批底图"},
+                "video": {"status": "ready", "next": "只用 AI MATE · 首批镜头待启动（预算待点头）"},
+                "assembly": {"status": "waiting", "next": "等 WorkBuddy P0 回执；runs 0 条"},
+            },
+        })
 
     first = opp["items"][0]
     first_snapshot = hashlib.sha256(json.dumps(first, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
@@ -132,7 +181,7 @@ def main():
     dump("data/command/projects.json", {
         "schema": "ling-command-projects/v0",
         "generated_at": now,
-        "note": "由 scripts/build_command_data.py 从真实机会池 / 已发观察 / 编辑选题生成；只重组事实，不编造进度或费用。",
+        "note": "由 scripts/build_command_data.py 从真实机会池 / 已发观察 / 编辑选题 / 在制工单生成；只重组事实，不编造进度或费用。",
         "projects": projects,
         "runs_index": runs_index,
     })
@@ -147,7 +196,6 @@ def main():
     for it in observe.get("items", []):
         title = short_titles.get(str(it.get("id")), it.get("original_title", "").split("，")[0][:26])
         desc = it.get("original_desc", "")
-        import re
         tags_observed = re.findall(r"#([^\s#]+)", desc)
         cover = (it.get("cover_image") or "").lstrip("./")
         if not tags_observed:

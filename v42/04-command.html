@@ -438,6 +438,13 @@ body:before{background-image:linear-gradient(rgba(255,255,255,.022) 1px,transpar
 .g-brief:hover{border-color:rgba(96,231,234,.46);transform:translateY(-1px)}
 .g-brief .ft{color:var(--cyan)}
 .g-brief .mini-go{color:var(--gold2)}
+/* 在制工单条：让 5000 字长片任务在首屏可见 */
+.g-activewo{display:flex;align-items:flex-start;gap:10px;width:min(620px,100%);margin-top:12px;border:1px solid rgba(255,138,42,.30);border-radius:12px;background:linear-gradient(135deg,rgba(255,122,26,.10),rgba(8,8,9,.80));padding:11px 14px;box-shadow:0 14px 36px rgba(0,0,0,.3)}
+.g-activewo[hidden]{display:none}
+.g-activewo .aw-tag{flex:none;font-size:9.5px;letter-spacing:.10em;color:#1a0d03;background:linear-gradient(135deg,#ffb066,#ff7a1a);border-radius:4px;padding:3px 6px;font-weight:800;margin-top:2px;white-space:nowrap}
+.g-activewo b{display:block;font-size:13px;line-height:1.45;color:#f7f3ee;font-weight:750}
+.g-activewo small{display:block;font-size:10.5px;line-height:1.65;color:#b9b1a8;margin-top:3px}
+.g-activewo small em{font-style:normal;color:var(--gold2);font-weight:650}
 /* 各段：黑底、细分隔线、橙青强调 */
 .sec{margin-top:58px}
 .sec-head{align-items:flex-end;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:14px}
@@ -585,6 +592,8 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
         <small>缺数据只标缺口，不编结论</small>
         <span class="mini-go">打开诊断 →</span>
       </a>
+
+      <div class="g-activewo" id="activeWo" hidden></div>
     </div>
 
     <!-- 原页真实封面/状态保留，但在 G 稿首屏中隐藏，不干扰光柱主视觉；真实作品在周审区仍展示 -->
@@ -666,7 +675,7 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   </section>
 
   <footer class="foot" id="pageFoot">
-    <div><b>04 传播总控台 · 生产页 v1（惠阳 G 稿视觉 + 脉冲动效）</b> · 2026-12-26<br>数据源：<code>v42/data/command/projects.json</code> · <code>v42/data/reviews/weekly/latest.json</code> · <code>v42/data/editorial-daily/latest.json</code> · <code>v42/data/observe-daily/latest.json</code> · <code>v42/opportunity-recommendations.json</code>；由 <code>scripts/build_command_data.py</code> 只重组真实字段，不编造进度或费用。</div>
+    <div><b>04 传播总控台 · 生产页 v1.1（惠阳 G 稿视觉 + 脉冲动效 + 在制工单）</b> · 2026-12-26<br>数据源：<code>v42/data/command/projects.json</code> · <code>v42/data/reviews/weekly/latest.json</code> · <code>v42/data/editorial-daily/latest.json</code> · <code>v42/data/observe-daily/latest.json</code> · <code>v42/opportunity-recommendations.json</code>；由 <code>scripts/build_command_data.py</code> 只重组真实字段，不编造进度或费用。</div>
     <div style="text-align:right">旧页保留：<code>v42/04-observe.html</code><br>新页：<code>v42/04-command.html</code>（导航切换前先验此页）</div>
   </footer>
 
@@ -713,8 +722,9 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     {key:'D', label:'驳回', desc:'移出本周选题池', suffix:'驳回'}
   ];
   const OWNERS = {director:'豆包 · 分镜导演', code:'WorkBuddy · 代码视觉', complex:'方舟 Seedream · 复杂图', video:'AI MATE · 视频', assembly:'豆包 · 总装 & 回执'};
-  const LANE_STATUS = {blocked_by_decision:'待拍板', waiting:'等待', done:'已完成', ready:'待启动', not_needed:'本轮不做', not_started:'未开工'};
+  const LANE_STATUS = {blocked_by_decision:'待拍板', waiting:'等待', done:'已完成', ready:'待启动', in_progress:'进行中', review:'待验收', not_needed:'本轮不做', not_started:'未开工'};
   const PROJ_STATUS = {
+    in_progress:{label:'在制 · WorkBuddy 进行中', cls:'now'},
     awaiting_decision:{label:'待拍板', cls:'now'},
     packaging_review:{label:'包装复审', cls:'real'},
     idea_pool:{label:'选题池 · 待拍板', cls:''}
@@ -729,6 +739,7 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     state.command = command; state.weekly = weekly; state.editorial = editorial;
     state.opp = (command.projects || []).find(p => p.id === 'opp-001') || (command.projects || [])[0];
     state.topics = editorial.topics || [];
+    state.wo = (command.projects || []).find(p => p.kind === 'work_order') || null;
     const saved = readDraft();
     if(saved && OPTS.some(o => o.key === saved.key)) state.selected = saved.key;
     renderAll();
@@ -778,12 +789,25 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     const edTopicCount = (ed.topics || []).length;
     $('#editionPill').textContent = (ed.edition || '第 02 期') + ' · ' + fmtDateDot(ed.date || '');
     renderHeroVisual();
+    renderActiveWo();
     renderDecision();
     renderPipeline();
     renderWeekly();
     renderShelf();
     armReveal();
     $('#dataModePill').innerHTML = '<i></i>只读数据 · 回填待接入';
+  }
+
+  /* ---------- active work order ---------- */
+  function renderActiveWo(){
+    const el = $('#activeWo'); if(!el) return;
+    const w = state.wo;
+    if(!w){ el.hidden = true; return; }
+    const s = w.source || {}, lanes = w.lanes || {};
+    const code = LANE_STATUS[(lanes.code||{}).status] || '—';
+    const video = LANE_STATUS[(lanes.video||{}).status] || '—';
+    el.hidden = false;
+    el.innerHTML = '<span class="aw-tag">在制工单</span><div><b>' + esc(w.title) + '</b><small>' + esc(w.wo) + ' · 主稿 <em>' + esc(s.article_chars) + ' 汉字</em> · ' + esc(s.key_shots) + ' 关键镜 · P0 ' + esc(s.p0_count) + ' 件 + P1 ' + esc(s.p1_count) + ' 件 · 预算 ¥0<br>WorkBuddy：<em>' + esc(code) + '</em>（回传 ' + esc(s.delivered_files || 0) + ' 件）· 方舟样图 ' + esc(s.v3_bg_count || 0) + ' 张 · AI MATE 视频：' + esc(video) + ' · 真实回执 0 条</small></div>';
   }
 
   /* ---------- hero visual ---------- */
@@ -935,7 +959,8 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     const projects = (state.command && state.command.projects) || [];
     const runs = (state.command && state.command.runs_index && Array.isArray(state.command.runs_index.runs)) ? state.command.runs_index.runs : [];
     const pool = (state.opp && state.opp.source && state.opp.source.pool_total != null) ? state.opp.source.pool_total : (projects.length || '—');
-    $('#pipeStats').innerHTML = '<span class="tag gold">机会池 <b>' + esc(pool) + '</b></span>' +
+    $('#pipeStats').innerHTML = (state.wo ? '<span class="tag gold">在制工单 <b>1</b> · WorkBuddy 进行中</span>' : '') +
+      '<span class="tag gold">机会池 <b>' + esc(pool) + '</b></span>' +
       '<span class="tag cyan">今日拍板 <b>1</b></span>' +
       '<span class="tag">真实在途 <b>' + runs.length + '</b> · ' + (runs.length ? '见 runs' : '待首单') + '</span>' +
       '<span class="tag red">回填 <b>待接入</b></span>';
@@ -944,14 +969,15 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
       const st = PROJ_STATUS[p.status] || {label:p.status || '—', cls:''};
       const s = p.source || {};
       let sub = '';
-      if(p.kind === 'opportunity') sub = '机会池 #001 · ' + (s.evidence_count != null ? s.evidence_count : 0) + ' 条证据 · ' + (s.generated_at ? fmtDateDot(s.generated_at) : '');
+      if(p.kind === 'work_order') sub = (p.wo || '') + ' · 主稿 ' + (s.article_chars || '—') + ' 汉字 · ' + (s.key_shots || '—') + ' 关键镜 · P0 ' + (s.p0_count || '—') + ' + P1 ' + (s.p1_count || '—') + ' · 预算 ¥0';
+      else if(p.kind === 'opportunity') sub = '机会池 #001 · ' + (s.evidence_count != null ? s.evidence_count : 0) + ' 条证据 · ' + (s.generated_at ? fmtDateDot(s.generated_at) : '');
       else if(p.kind === 'published_review') sub = '真实已发作品 · ' + (s.date ? shortDate(s.date) : '') + (s.duration_s ? ' · ' + s.duration_s + 's' : '');
       else if(p.kind === 'editorial_topic') sub = (s.edition || '') + ' · ' + (s.date ? shortDate(s.date) : '') + ' · 选题池';
       else sub = esc(s.file || '');
       const lanes = ['director','code','complex','video','assembly'].map(key => {
         const lane = (p.lanes || {})[key] || {status:'not_started', next:'—'};
         const label = LANE_STATUS[lane.status] || lane.status || '—';
-        const cls = lane.status === 'blocked_by_decision' ? 'cell gold' : ((lane.status === 'done' || lane.status === 'ready') ? 'cell active' : 'cell wait');
+        const cls = lane.status === 'blocked_by_decision' ? 'cell gold' : (['done','ready','review','in_progress'].indexOf(lane.status) >= 0 ? 'cell active' : 'cell wait');
         return '<div class="' + cls + '" role="cell"><span class="who">' + esc(OWNERS[key]) + ' · ' + esc(label) + '</span><b>' + esc(lane.next || '—') + '</b></div>';
       }).join('');
       return '<div class="row" role="row">' +

@@ -1,8 +1,57 @@
 {
   "schema": "ling-command-projects/v0",
-  "generated_at": "2026-12-26T04:30:07+08:00",
-  "note": "由 scripts/build_command_data.py 从真实机会池 / 已发观察 / 编辑选题生成；只重组事实，不编造进度或费用。",
+  "generated_at": "2026-12-26T05:49:59+08:00",
+  "note": "由 scripts/build_command_data.py 从真实机会池 / 已发观察 / 编辑选题 / 在制工单生成；只重组事实，不编造进度或费用。",
   "projects": [
+    {
+      "id": "wo-20261226-automation-flow",
+      "wo": "WO-20261226-automation-flow",
+      "title": "自动化流程长片 · 一个人怎么长出一支队伍",
+      "kind": "work_order",
+      "status": "in_progress",
+      "source": {
+        "file": "work-orders/WO-20261226-automation-flow/WO.md",
+        "article": "work-orders/WO-20261226-automation-flow/article.md",
+        "article_chars": 5008,
+        "key_shots": 12,
+        "p0_count": 5,
+        "p1_count": 3,
+        "style": "惠阳 G 稿（V3）",
+        "v3_bg_count": 2,
+        "v3_pulse_mp4": true,
+        "delivered_files": 0,
+        "updated_at": "2026-12-26T05:33:27+08:00"
+      },
+      "counterpoint": "WorkBuddy 尚未回传 P0；runs 0 条，不显示假进度。视频只用 AI MATE，首批镜头待预算点头。",
+      "budget": {
+        "currency": "CNY",
+        "approved": 0,
+        "mode": "zero_budget",
+        "note": "WorkBuddy ¥0；方舟按套餐；AI MATE 待报数"
+      },
+      "lanes": {
+        "director": {
+          "status": "done",
+          "next": "主稿 5008 汉字 + 12 镜 Style Bible + G 稿三幕样已交"
+        },
+        "code": {
+          "status": "in_progress",
+          "next": "P0 5 件制作中；尚未回传（deliver/ 空）"
+        },
+        "complex": {
+          "status": "done",
+          "next": "V3 光柱底图 2 张已出；全片批量图待拍板"
+        },
+        "video": {
+          "status": "ready",
+          "next": "只用 AI MATE · 首批镜头待启动（预算待点头）"
+        },
+        "assembly": {
+          "status": "waiting",
+          "next": "等 WorkBuddy P0 回执；runs 0 条"
+        }
+      }
+    },
     {
       "id": "opp-001",
       "wo": "WO-20261226-idea-0",

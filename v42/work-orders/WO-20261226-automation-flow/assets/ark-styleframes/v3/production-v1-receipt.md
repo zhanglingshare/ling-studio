@@ -8,3 +8,9 @@
 - **QA**：1600×1000 桌面 / 1600 全页 / 390 移动端截图通过；移动端 `scrollWidth=390` 无横向溢出；Console/PageError 0；点选 A → 拍板 → 确认屏预填 Issue 正常 → 关闭。
 - **录屏**：真实操作 `04-command.html` 14.6s：加载计数 → 选 A → 拍板确认屏 → 关闭 → 滚到五工位 → 滚到周审（真实时长条扫入）→ 原页资产。H.264 1600×900。
 - **分工同步**：`storyboard-style.md`、`WorkBuddy-分镜派工表.md`、`WO.md` 全部改为惠阳 G 稿色板/构图/动效；视频只由 AI MATE 的硬规则不变。
+
+## v1.1 · 让在制工单在 04 页可见（2026-12-26）
+
+- **原因**：`projects.json` 原来只有机会池 / 已发作品 / 编辑选题三行，`WO-20261226-automation-flow` 没进入 04 流水线；同时其他页统一导航 `ling-fluent.js` 的 04 入口仍指旧 `04-observe.html`，所以从别的页点 04 会回到旧页。
+- **修复**：`build_command_data.py` 从真实工单文件读取并生成第 4 行 `wo-20261226-automation-flow`（主稿 5008 汉字、12 关键镜、P0 5 + P1 3、V3 底图 2 张、deliver 0 件、runs 0 条）；首屏新增「在制工单」条；流水线第一行显示五工位真实状态（豆包已完成 / WorkBuddy 进行中 / 方舟样图已出 / AI MATE 待启动 / 总装等回执）；`ling-fluent.js` 04 入口改指 `04-command.html?v=20261226-g1`，并把 7 个页面的脚本 URL 加版本参数破缓存。
+- **仍不造假**：WorkBuddy 回传 0 件；真实回执 0 条；AI MATE 未启动。
