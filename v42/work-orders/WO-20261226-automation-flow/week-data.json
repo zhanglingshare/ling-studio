@@ -1,0 +1,12 @@
+{
+  "schema": "wo-week-data/v0",
+  "source": "v42/data/observe-daily/latest.json",
+  "data_cutoff": "2026-12-23",
+  "note": "真实公开样本；只含公开互动数据，不含后台 CTR / 2秒 / 完播 / 搜索来源。",
+  "items": [
+    { "title": "《谁来买单？》机器人量产", "duration_s": 510, "likes": 541, "comments": 36 },
+    { "title": "《俄数学博士登英国富豪榜》", "duration_s": 1630, "likes": 108, "comments": 4 },
+    { "title": "《AI 越用越顺手，人越废越快》", "duration_s": 1122, "likes": 43, "comments": 2 }
+  ],
+  "data_gaps": ["ctr", "hold_2s", "completion_rate", "search_impressions"]
+}
