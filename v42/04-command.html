@@ -792,12 +792,12 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     bindDatePager();
   }).catch(err => {
     console.error(err);
-    const msg = '数据读取失败：' + esc(err.message) + '（请用本地 HTTP 服务或 GitHub Pages 打开，不要直接双击 file://）';
+    const msg = '暂时读取失败，请稍后刷新重试。';
     $('#decisionBox').innerHTML = '<div class="err">' + msg + '</div>';
-    $('#pipelineRows').innerHTML = '<div class="row"><div class="proj" style="grid-column:1/-1"><b>流水线数据未加载</b><small>' + msg + '</small></div></div>';
+    $('#pipelineRows').innerHTML = '<div class="task-skel">暂时没有读取出来，请稍后刷新重试。</div>';
     $('#weeklyBox').innerHTML = '<div class="review-main"><div class="err">' + msg + '</div></div>';
-    if($('#shelf')) $('#shelf').innerHTML = '<div class="err">' + msg + '</div>';
-    $('#weeklyBrief').innerHTML = '<div class="ft">本周作品审查 <span>读取失败</span></div><b>数据未加载</b><small>检查 data/ 路径</small>';
+    if($('#dateMeta')) $('#dateMeta').textContent = '暂时不可用，请稍后刷新';
+    $('#weeklyBrief').innerHTML = '<div class="ft">本周作品审查 <span>待刷新</span></div><b>暂时未加载</b><small>请稍后刷新重试</small>';
   });
 
   function readDraft(){
