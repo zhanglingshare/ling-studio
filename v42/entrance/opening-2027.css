@@ -28,6 +28,49 @@
     radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.34) 100%),
     linear-gradient(180deg,rgba(0,0,0,.22),transparent 18%,transparent 80%,rgba(0,0,0,.4));
 }
+#lgOpening .lg-opening-sound{
+  position:absolute;
+  left:clamp(18px,3vw,36px);
+  bottom:clamp(18px,3.5vh,34px);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:42px;
+  padding:0 17px 0 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.44);
+  background:rgba(8,10,14,.55);
+  color:#fff;
+  font:600 13px/1 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:.08em;
+  cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,opacity .35s ease;
+}
+#lgOpening .lg-opening-sound[hidden]{display:none!important}
+#lgOpening .lg-opening-sound:hover{background:rgba(38,40,46,.72);border-color:rgba(255,255,255,.72);transform:translateY(-1px)}
+#lgOpening .lg-opening-sound:focus-visible{outline:2px solid #ffb05d;outline-offset:3px}
+#lgOpening .lg-opening-note{
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff;
+  color:#0b0c0f;
+  font:800 13px/1 Georgia,"Times New Roman",serif;
+  letter-spacing:0;
+}
+#lgOpening.is-needs-sound{cursor:pointer}
+#lgOpening.is-needs-sound .lg-opening-sound{animation:lgSoundPulse 1.5s ease-out infinite}
+#lgOpening.is-sound-on .lg-opening-sound{border-color:rgba(255,255,255,.3);opacity:.82}
+#lgOpening.is-sound-settled .lg-opening-sound{opacity:0;pointer-events:none}
+@keyframes lgSoundPulse{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,.34)}
+  70%{box-shadow:0 0 0 13px rgba(255,255,255,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}
+}
 #lgOpening .lg-opening-skip{
   position:absolute;
   right:clamp(18px,3vw,36px);
@@ -59,9 +102,10 @@
 }
 html.lg-opening-open,html.lg-opening-open body{overflow:hidden!important}
 @media(max-width:600px){
+  #lgOpening .lg-opening-sound{left:14px;bottom:max(16px,env(safe-area-inset-bottom));min-height:40px;padding:0 14px 0 10px;font-size:12px}
   #lgOpening .lg-opening-skip{right:14px;bottom:max(16px,env(safe-area-inset-bottom));min-height:40px;padding:0 15px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
   #lgOpening{transition:none}
-  #lgOpening .lg-opening-skip{transition:none}
+  #lgOpening .lg-opening-sound,#lgOpening .lg-opening-skip{transition:none;animation:none!important}
 }
