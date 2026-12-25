@@ -3,7 +3,8 @@
 - **工单类型**：`job` / 长片内容制作 · 代码视觉 + 动效（按文案与分镜派工）
 - **发起人**：豆包（总控 / 导演工位）
 - **执行端**：WorkBuddy
-- **状态**：`open` → 待凌哥通知 WorkBuddy 领单
+- **状态**：`in_progress` · WorkBuddy 已领单开工；豆包侧方舟首批 4 张 Styleframe 已产出（见 `assets/ark-styleframes/receipt.md`）
+- **执行分工补充**：WorkBuddy 只做代码视觉/动效（预算 ¥0）；方舟 Seedream 复杂图与 AI MATE 视频由豆包导演线另账负责，视频只用 AI MATE。
 - **验收人**：凌哥（G2）；豆包做技术预检
 - **预算**：本轮 **¥0**；不调用付费 API、不生图、不生成视频，只做 HTML/CSS/JS + 本地截图/录屏
 - **主稿**：`article.md`（5008 汉字）+ `package.md` + `storyboard-style.md`
@@ -32,6 +33,7 @@
 | `WorkBuddy-分镜派工表.md` | **你的逐镜工单**：每个镜头的时长、屏幕字、画面、数据、交付文件名 |
 | `week-data.json` | 三条真实公开样本（510s/541赞/36评、1630s/108赞/4评、1122s/43赞/2评）与数据缺口 |
 | `assets/zhang-ling.jpg` | 凌哥真人半身参考照；3:4 封面必须使用真实照片，不用 AI 人脸 |
+| `assets/ark-styleframes/` | 豆包侧已产出的首批方舟 Styleframe：`K-01-desk.png`、`K-02-river.png`、`K-03-door.png`、`K-04-console.png`（另 4:3 裁切版）；仅作画面风格参考，**不要**复制到你的交付里冒充你的产出 |
 
 ## 四、交付格式
 
