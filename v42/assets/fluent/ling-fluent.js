@@ -12,7 +12,7 @@
   var slug = 'other';
   if (/\/01\.html$/.test(path)) slug = '01';
   else if (/\/02-editorial\.html$/.test(path)) slug = '02';
-  else if (/\/04-observe\.html$/.test(path)) slug = '04';
+  else if (/\/04-(observe|command)\.html$/.test(path)) slug = '04';
   else if (/\/07\.html$/.test(path)) slug = '07';
   else if (/\/yanpan\.html$/.test(path)) slug = 'yanpan';
   else if (/\/dispatch\.html$/.test(path)) slug = 'dispatch';
@@ -26,7 +26,7 @@
     ['profile', '01.html', '个人画像'],
     ['value', '02-editorial.html', '价值势能'],
     ['explore', 'index.html#explore', '探索空间'],
-    ['observe', '04-observe.html', '精准表达与传播'],
+    ['observe', '04-command.html?v=20261226-g1', '精准表达与传播'],
     ['decision', 'research/05.html', '产业决策'],
     ['math', 'research/06.html', '数学馆'],
     ['design', 'design07/index.html', '创意设计局'],

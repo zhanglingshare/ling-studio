@@ -9,7 +9,7 @@
   var base = new URL('.', (script && script.src) || location.href);
   var pageId = (script && script.dataset && script.dataset.page) || (function () {
     var p = location.pathname;
-    if (p.indexOf('04-observe') >= 0) return '04';
+    if (p.indexOf('04-observe') >= 0 || p.indexOf('04-command') >= 0) return '04';
     if (p.indexOf('02-editorial') >= 0) return '02';
     if (p.indexOf('realm03') >= 0) return '03';
     if (/\/05(-|\.html)?/.test(p)) return '05';

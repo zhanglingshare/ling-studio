@@ -1,7 +1,7 @@
 {
   "id": "04",
   "name": "创作编辑部",
-  "route": "04-observe.html",
+  "route": "04-command.html",
   "data_file": "data/editorial-daily/latest.json",
   "status": "ok",
   "status_label": "方舟出刊 · 六件套就绪",
@@ -72,6 +72,7 @@
   "evidence_files": [
     "v42/data/editorial-daily/latest.json",
     "v42/scripts/pack_station.py",
+    "v42/04-command.html",
     "v42/04-observe.html"
   ],
   "status_rank": 5

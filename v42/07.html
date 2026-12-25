@@ -42,5 +42,5 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 $('addBtn').onclick=()=>add($('add').value);$('target').onchange=comboArt;$('preset').onclick=()=>{combo=['arm-constraint','arm-routing','arm-pilot'];renderCombo()};$('copy').onclick=()=>{let q=combination();if(q)copy('任务：'+q.task+'\n'+q.recipe+'\n边界：'+q.limit+'\n先做最小试验并记录失败。')};$('save').onclick=()=>{let q=combination();if(!q)return;let id='arm-combo-'+Date.now().toString(36);store.intelligence=[{id,name:q.name,source:'07 组合实验',desc:'待验证组合',recipe:q.recipe,limit:q.limit,targets:[q.target],kind:'方法'},...(store.intelligence||[])];store.saved.push(id);use(id,q.target,q.task);show('records')};$('export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(store,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='凌哥复用记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 try{renderMap();renderCombo();renderRecords();if(!storageOK)status('本地存储不可用。')}catch(e){console.error(e);status('部分交互加载失败；首屏项目资料仍可查看。')}
 </script>
-<script src="./assets/fluent/ling-fluent.js" defer></script>
+<script src="./assets/fluent/ling-fluent.js?v=20261226-g1" defer></script>
 </body></html>
