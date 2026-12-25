@@ -1,0 +1,64 @@
+{
+  "schema": "ling-command-projects/v0",
+  "generated_at": "2026-12-26T04:20:00+08:00",
+  "note": "概念示例：仅 opp-001 与 review-001 引用真实数据；长片行为结构示例，不伪造进度。",
+  "projects": [
+    {
+      "id": "opp-001",
+      "wo": "WO-20261226-idea-0",
+      "title": "AI订阅用量与限制可视化对比面板",
+      "kind": "opportunity",
+      "status": "awaiting_decision",
+      "decision": "尝试",
+      "source": {
+        "file": "v42/opportunity-recommendations.json#items[0]",
+        "generated_at": "2026-12-19T20:27:14.742430+00:00",
+        "evidence_ids": [3, 19, 25]
+      },
+      "counterpoint": "证据未显示续费行为与付费意愿，模板复用的持续性需验证",
+      "budget": { "currency": "CNY", "approved": 0, "mode": "read_only", "note": "不动钱、不出成片" },
+      "lanes": {
+        "director_doubao": { "status": "blocked_by_decision", "next": "只读分镜包：3 镜 + 3 版标题 + 5 标签" },
+        "code_workbuddy": { "status": "waiting", "next": "不启动" },
+        "complex_image_ark": { "status": "waiting", "next": "不启动，预算 ¥0" },
+        "video_seedance_aimate": { "status": "waiting", "next": "不启动" },
+        "assembly_doubao": { "status": "waiting", "next": "等待回执" }
+      }
+    },
+    {
+      "id": "review-001",
+      "title": "《谁来买单？》机器人量产",
+      "kind": "published_review",
+      "status": "packaging_review",
+      "source": {
+        "file": "v42/data/observe-daily/latest.json#items[0]",
+        "date": "2026-12-21",
+        "duration_s": 510,
+        "likes": 541,
+        "comments": 36
+      },
+      "data_gaps": ["ctr", "hold_2s", "completion_rate", "search_impressions"],
+      "lanes": {
+        "director_doubao": { "status": "done", "next": "标题抽象 / 标签缺层诊断" },
+        "code_workbuddy": { "status": "ready", "next": "3:4 封面 A/B 版式 + 缩略图测试" },
+        "complex_image_ark": { "status": "waiting", "next": "包装方向确认后再开单" },
+        "video_seedance_aimate": { "status": "not_needed", "next": "先修包装，不重剪正片" },
+        "assembly_doubao": { "status": "waiting", "next": "缺后台指标，先记假设" }
+      }
+    },
+    {
+      "id": "longform-example",
+      "title": "30 分钟长片流水线（结构示例）",
+      "kind": "illustrative",
+      "status": "not_a_real_wo",
+      "note": "仅演示工位与素材总账结构，不代表真实项目或进度。",
+      "lanes": {
+        "director_doubao": { "status": "example", "next": "章节 → 镜头 → 素材单" },
+        "code_workbuddy": { "status": "example", "next": "图表 / 动效 / 版式" },
+        "complex_image_ark": { "status": "example", "next": "按章分批，Styleframe 先行" },
+        "video_seedance_aimate": { "status": "example", "next": "Seedance + AI Mate 分段并行" },
+        "assembly_doubao": { "status": "example", "next": "资产总账 + 总装" }
+      }
+    }
+  ]
+}

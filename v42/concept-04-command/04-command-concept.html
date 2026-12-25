@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 精准表达与传播 · 传播总控台 · 概念稿 v0</title>
+<style>
+:root{
+  --bg:#060b13; --bg2:#08111e; --panel:#0b1626; --panel2:#0f1d30; --panel3:#13233a;
+  --line:rgba(157,183,214,.16); --line-strong:rgba(157,183,214,.30);
+  --text:#f2f4f1; --muted:#9bafc3; --dim:#6f8399;
+  --gold:#f2c879; --gold2:#ffe4ad; --orange:#f39f82; --cyan:#62e0cb; --mint:#9fd8a3; --red:#ff7a83; --violet:#bca8ff;
+  --sans:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden;background:
+  radial-gradient(ellipse 58% 38% at 4% -8%,rgba(38,98,158,.27),transparent 66%),
+  radial-gradient(ellipse 46% 38% at 96% 2%,rgba(242,200,121,.09),transparent 62%),
+  radial-gradient(ellipse 55% 40% at 82% 82%,rgba(31,118,110,.10),transparent 66%),
+  linear-gradient(180deg,#07101c 0%,#060b13 48%,#050910 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(150,185,225,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(150,185,225,.035) 1px,transparent 1px);background-size:76px 76px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 76%);z-index:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{position:relative;z-index:1;max-width:1520px;margin:0 auto;padding:0 36px 64px}
+/* topbar */
+.topbar{position:relative;z-index:5;background:rgba(6,11,19,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.topbar-in{max-width:1520px;margin:0 auto;padding:11px 36px;display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),#cb963f);color:#181108;font-weight:900;font-size:20px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.brand b{display:block;font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap}
+.brand small{display:block;font-size:10px;letter-spacing:.11em;color:var(--dim);margin-top:2px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:6px;margin-left:12px;flex:1;min-width:0}
+.nav a{font-size:13px;color:#aebdcc;padding:9px 11px;border-radius:8px;white-space:nowrap}
+.nav a:hover{color:var(--gold2);background:rgba(242,200,121,.07)}
+.nav a.on{color:#fff;font-weight:750;position:relative}
+.nav a.on:after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px rgba(242,200,121,.55)}
+.top-right{display:flex;align-items:center;gap:8px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:rgba(14,26,43,.65);font-size:12px;color:#d6e1ec;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block}
+.pill.concept{border-color:rgba(242,200,121,.34);color:var(--gold2);background:rgba(242,200,121,.08)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(480px,.82fr);gap:52px;align-items:center;padding:30px 0 8px;min-height:630px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.kicker:before{content:"";width:22px;height:2px;background:var(--cyan);box-shadow:0 0 12px rgba(98,224,203,.5)}
+.kicker .sub{color:var(--dim);letter-spacing:.08em;font-weight:500;text-transform:none;font-size:11px}
+h1{font-size:clamp(54px,4.5vw,72px);line-height:1.08;letter-spacing:-.045em;margin:0;font-weight:900}
+h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 36px rgba(242,200,121,.18)}
+h1 .dot{color:var(--gold)}
+.lead{font-size:15px;line-height:1.75;color:#b7c5d4;margin:14px 0 0;max-width:740px}
+.lead b{color:#e9eef4;font-weight:650}
+/* decision */
+.decision{margin-top:20px;border:1px solid rgba(242,200,121,.28);border-radius:18px;background:linear-gradient(160deg,rgba(16,31,52,.94),rgba(8,17,30,.96));box-shadow:0 24px 60px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.055);padding:19px 20px 17px;position:relative;overflow:hidden}
+.decision:before{content:"";position:absolute;right:-90px;top:-120px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(242,200,121,.10),transparent 66%);pointer-events:none}
+.dec-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.dec-label{font-size:11px;letter-spacing:.13em;color:var(--gold);font-weight:750}
+.dec-date{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.dec-title{font-size:22px;line-height:1.35;margin:0;font-weight:800;letter-spacing:-.015em}
+.dec-title span{color:var(--gold2)}
+.dec-evidence{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}
+.ev{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#c0cedd;border:1px solid var(--line);background:rgba(8,17,30,.56);border-radius:999px;padding:4px 9px}
+.ev b{color:#e8eef5;font-weight:650}
+.ev.warn{border-color:rgba(255,122,131,.26);color:#f1b5ba}
+.ev.ok{border-color:rgba(98,224,203,.24);color:#a7e9dd}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);border-radius:11px;padding:8px 10px 7px;background:rgba(7,15,27,.55);display:flex;gap:9px;align-items:flex-start;min-height:55px}
+.opt .key{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;background:rgba(157,183,214,.10);color:#b8c7d7;flex:none;margin-top:1px}
+.opt b{display:block;font-size:12.5px;line-height:1.35;color:#e8eef4;font-weight:700}
+.opt small{display:block;font-size:10.5px;line-height:1.45;color:var(--dim);margin-top:2px}
+.opt.pick{border-color:rgba(242,200,121,.54);background:linear-gradient(135deg,rgba(242,200,121,.12),rgba(242,200,121,.035));box-shadow:inset 0 0 0 1px rgba(242,200,121,.08)}
+.opt.pick .key{background:var(--gold);color:#191208}
+.opt.pick b{color:var(--gold2)}
+.dec-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.primary{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 17px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),#e3ac58);color:#191208;font-size:13px;font-weight:800;box-shadow:0 10px 24px rgba(242,200,121,.16)}
+.ghost{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:#c8d5e2;background:rgba(12,24,40,.5)}
+.flow-hint{font-size:10.5px;color:var(--dim);text-align:right;line-height:1.55}
+.flow-hint b{color:#c7d4e2;font-weight:600}
+/* hero visual */
+.visual{position:relative;height:590px;min-width:0}
+.stack{position:absolute;inset:0}
+.card{position:absolute;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0a1320;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card.main{width:292px;height:389px;left:50%;top:52px;transform:translateX(-46%) rotate(1.3deg);z-index:3;border-color:rgba(242,200,121,.42);box-shadow:0 34px 80px rgba(0,0,0,.68),0 0 0 1px rgba(242,200,121,.10)}
+.card.left{width:224px;height:299px;left:8%;top:145px;transform:rotate(-8deg);z-index:1;opacity:.92}
+.card.right{width:224px;height:299px;right:3%;top:150px;transform:rotate(8deg);z-index:2;opacity:.92}
+.visual:before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(242,200,121,.10),transparent 64%);filter:blur(8px);z-index:0}
+.issue-tag{position:absolute;z-index:6;right:14px;top:16px;display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:10px;background:rgba(6,13,24,.72);backdrop-filter:blur(12px);font-family:var(--mono);font-size:10.5px;color:#d3deea}
+.issue-tag b{color:var(--gold)}
+.issue-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(242,200,121,.7)}
+.float{position:absolute;z-index:8;left:0;bottom:8px;width:min(420px,86%);border:1px solid rgba(98,224,203,.25);border-radius:14px;background:rgba(7,16,29,.84);backdrop-filter:blur(14px);padding:12px 14px;box-shadow:0 18px 40px rgba(0,0,0,.42)}
+.float .ft{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.1em;color:var(--cyan);font-weight:700}
+.float .ft span{color:var(--dim);font-family:var(--mono);font-weight:500;letter-spacing:0}
+.float b{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:#eef3f7}
+.float b em{font-style:normal;color:var(--cyan)}
+.float small{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.float .mini-go{position:absolute;right:12px;bottom:12px;font-size:11px;color:var(--gold2)}
+.status-float{position:absolute;z-index:8;right:0;bottom:62px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.status-float span{font-family:var(--mono);font-size:10px;padding:5px 8px;border-radius:7px;background:rgba(6,13,24,.72);border:1px solid var(--line);color:#bfcddb;backdrop-filter:blur(8px)}
+.status-float span b{color:var(--gold2);font-weight:600}
+/* section headers */
+.sec{margin-top:44px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:16px}
+.sec-kicker{font-size:10.5px;letter-spacing:.16em;color:var(--cyan);font-weight:700;text-transform:uppercase;margin-bottom:7px}
+.sec-title{margin:0;font-size:clamp(26px,2.4vw,34px);line-height:1.15;font-weight:850;letter-spacing:-.03em}
+.sec-title em{font-style:normal;color:var(--gold)}
+.sec-desc{margin:6px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6;max-width:720px}
+.sec-side{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:480px}
+.tag{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:10.5px;color:#b9c7d6;background:rgba(10,20,34,.55);white-space:nowrap}
+.tag b{color:#e9eef4;font-weight:600}
+.tag.gold{border-color:rgba(242,200,121,.28);color:var(--gold2)}
+.tag.cyan{border-color:rgba(98,224,203,.25);color:#a9e8dd}
+.tag.red{border-color:rgba(255,122,131,.24);color:#f2b1b6}
+/* pipeline board */
+.board{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(9,19,33,.72);box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.board-head,.row{display:grid;grid-template-columns:218px repeat(5,minmax(0,1fr));align-items:stretch}
+.board-head{background:rgba(15,30,49,.8);border-bottom:1px solid var(--line)}
+.board-head div{padding:11px 12px;font-size:11px;color:#c9d6e4;font-weight:700;border-right:1px solid rgba(157,183,214,.08);line-height:1.35}
+.board-head div:last-child,.row>div:last-child{border-right:0}
+.board-head small{display:block;font-size:9.5px;color:var(--dim);font-weight:500;margin-top:2px}
+.row{border-bottom:1px solid rgba(157,183,214,.09)}
+.row:last-child{border-bottom:0}
+.row>div{padding:11px 12px;border-right:1px solid rgba(157,183,214,.08);min-height:82px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.proj{background:rgba(10,21,36,.55)}
+.proj b{font-size:12.5px;line-height:1.4;color:#eef3f7;font-weight:700}
+.proj small{font-size:10px;color:var(--dim);line-height:1.45}
+.proj .st{display:inline-flex;align-self:flex-start;font-size:9.5px;padding:3px 7px;border-radius:999px;margin-top:2px;border:1px solid var(--line);color:#c4d1df}
+.st.now{border-color:rgba(242,200,121,.42);color:var(--gold2);background:rgba(242,200,121,.08)}
+.st.real{border-color:rgba(98,224,203,.3);color:#a9e8dd;background:rgba(98,224,203,.06)}
+.st.mock{border-color:rgba(188,168,255,.28);color:#d5c8ff;background:rgba(188,168,255,.06)}
+.cell{position:relative}
+.cell .who{font-size:10px;color:var(--dim);letter-spacing:.02em}
+.cell b{font-size:11.5px;line-height:1.4;color:#dce6f0;font-weight:600}
+.cell small{font-size:10px;color:var(--dim);line-height:1.4}
+.cell.wait{opacity:.68}
+.cell.active{background:linear-gradient(180deg,rgba(98,224,203,.055),transparent)}
+.cell.active:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.75}
+.cell.gold{background:linear-gradient(180deg,rgba(242,200,121,.065),transparent)}
+.cell.gold:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);opacity:.8}
+.mono{font-family:var(--mono);font-size:10px}
+/* weekly review */
+.review{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(390px,.75fr);gap:16px}
+.review-main{border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(14,29,49,.88),rgba(8,17,30,.9));padding:18px 18px 15px;box-shadow:0 18px 50px rgba(0,0,0,.2)}
+.rv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.rv-title{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--cyan);font-weight:750;letter-spacing:.08em}
+.rv-title i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(98,224,203,.55)}
+.rv-date{font-family:var(--mono);font-size:10.5px;color:var(--dim);white-space:nowrap;padding-top:1px}
+.rv-big{margin:12px 0 4px;font-size:23px;line-height:1.35;font-weight:850;letter-spacing:-.015em}
+.rv-big em{font-style:normal;color:var(--gold2)}
+.rv-sub{font-size:11.5px;color:var(--muted);line-height:1.6;margin:0 0 12px}
+.rv-sub b{color:#dce7f1;font-weight:600}
+.works{display:flex;flex-direction:column;gap:8px}
+.work{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid rgba(157,183,214,.12);border-radius:11px;background:rgba(7,15,27,.52);padding:7px 9px 7px 7px}
+.work .thumb{width:46px;height:61px;border-radius:7px;overflow:hidden;background:#0a1524}
+.work .thumb img{width:100%;height:100%;object-fit:cover}
+.work .wt{min-width:0}
+.work .wt b{display:block;font-size:12px;line-height:1.35;color:#edf3f8;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work .wt small{display:block;font-size:10px;line-height:1.45;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work .wt .fix{color:#b8c9da}
+.work .wt .fix em{font-style:normal;color:var(--gold2)}
+.work .meta{text-align:right;font-family:var(--mono);font-size:10px;color:#b9c8d7;line-height:1.6;white-space:nowrap}
+.work .meta span{display:block;color:var(--dim)}
+.rv-note{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:11px;font-size:10.5px;color:var(--dim);line-height:1.5}
+.rv-note b{color:#b7c7d8;font-weight:500}
+.rv-side{border:1px solid var(--line);border-radius:16px;background:rgba(9,19,33,.7);padding:16px 16px 13px}
+.rv-side h3{margin:0 0 3px;font-size:13px;color:#edf3f8;font-weight:800}
+.rv-side p{margin:0 0 10px;font-size:10.5px;color:var(--dim);line-height:1.5}
+.exp{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(157,183,214,.10)}
+.exp:first-of-type{border-top:0;padding-top:4px}
+.exp .num{width:24px;height:24px;border-radius:8px;background:rgba(242,200,121,.12);border:1px solid rgba(242,200,121,.25);color:var(--gold2);display:grid;place-items:center;font-family:var(--mono);font-size:10px;flex:none}
+.exp b{display:block;font-size:11.5px;color:#e6eef5;line-height:1.4;font-weight:650}
+.exp small{display:block;font-size:10px;color:var(--dim);line-height:1.5;margin-top:2px}
+.exp small em{font-style:normal;color:var(--cyan)}
+.rv-side .foot{margin-top:7px;padding-top:10px;border-top:1px dashed rgba(157,183,214,.16);font-size:10px;color:var(--dim);line-height:1.55}
+.rv-side .foot b{color:#b9c7d6;font-weight:500}
+.assetbox{margin-top:12px;border:1px solid rgba(242,200,121,.22);border-radius:11px;background:rgba(242,200,121,.045);padding:10px 11px}
+.assetbox .ab-h{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--gold2);font-weight:700;margin-bottom:6px}
+.assetbox .ab-h span{font-weight:500;color:var(--dim);font-size:9.5px}
+.assetbox .ab-row{font-size:10px;color:#aebfce;line-height:1.65;border-top:1px solid rgba(157,183,214,.09);padding:4px 0}
+.assetbox .ab-row:first-of-type{border-top:0}
+.assetbox .ab-row b{display:inline-block;min-width:28px;color:#dbe6f0;font-weight:650;margin-right:5px}
+/* preserve shelf */
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.keep{border:1px solid var(--line);border-radius:14px;background:rgba(9,19,33,.72);overflow:hidden;display:flex;min-height:150px}
+.keep .kimg{width:112px;flex:none;position:relative;overflow:hidden}
+.keep .kimg img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.keep .kimg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(9,19,33,.88))}
+.keep .kbody{padding:13px 13px 11px 5px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.keep .kbody .kk{font-size:10px;color:var(--gold);letter-spacing:.06em;font-weight:650}
+.keep .kbody b{display:block;font-size:14px;line-height:1.35;color:#eef3f7;font-weight:750;margin-top:4px}
+.keep .kbody small{display:block;font-size:10.5px;color:var(--dim);line-height:1.5;margin-top:4px}
+.keep .kbody .krow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.keep .kbody .krow span{font-size:9.5px;border:1px solid var(--line);border-radius:999px;padding:3px 7px;color:#b5c4d3}
+.keep .kbody .krow span.gold{border-color:rgba(242,200,121,.28);color:var(--gold2)}
+.subshelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.subitem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:rgba(9,19,33,.55)}
+.subitem .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(98,224,203,.08);border:1px solid rgba(98,224,203,.18);color:var(--cyan);font-family:var(--mono);font-size:10px;flex:none}
+.subitem b{display:block;font-size:11px;color:#dce6f0;font-weight:650;line-height:1.35}
+.subitem small{display:block;font-size:9.5px;color:var(--dim);line-height:1.4;margin-top:1px}
+/* footer */
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:13px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;color:var(--dim);font-size:10px;line-height:1.65}
+.foot b{color:#aebdcc;font-weight:500}
+@media (max-width:1280px){
+  .hero{grid-template-columns:1fr;min-height:0;gap:26px}
+  .visual{height:540px}
+  .review{grid-template-columns:1fr}
+  .board{overflow-x:auto}
+  .board-head,.row{min-width:1040px}
+  .nav{display:none}
+}
+@media (max-width:820px){
+  .wrap{padding:0 18px 44px}.topbar-in{padding:10px 18px}.shelf{grid-template-columns:1fr}.subshelf{grid-template-columns:1fr 1fr}
+  .options{grid-template-columns:1fr}.card.main{width:230px;height:307px}.card.left,.card.right{width:170px;height:227px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#">
+      <span class="brand-mark">凌</span>
+      <span><b>凌哥工作台</b><small>LING · WORKBENCH</small></span>
+    </a>
+    <nav class="nav" aria-label="工作台主导航">
+      <a href="#">首页</a><a href="#">个人画像</a><a href="#">价值势能</a><a href="#">探索空间</a><a class="on" href="#">精准表达与传播</a><a href="#">产业决策</a><a href="#">数学馆</a><a href="#">创意设计局</a><a href="#">调度中心</a><a href="#">研判室</a>
+    </nav>
+    <div class="top-right">
+      <span class="pill concept"><i></i>概念稿 v0 · 非生产页</span>
+      <span class="pill">第 02 期 · 2026.12.20</span>
+      <span class="pill">04</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO / COMMAND -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div>
+      <div class="kicker">04 · CHIEF COMMAND <span class="sub">精准表达与传播 / 传播总控台</span></div>
+      <h1 id="heroTitle">今天，只让您拍板<br><em>一件事</em><span class="dot">。</span></h1>
+      <p class="lead">不是选题展板。您拍方向，<b>工单自动拆成并行泳道</b>，豆包做导演与总装，WorkBuddy 做代码视觉和动效，方舟做复杂图，Seedance / AI Mate 做视频；回执回到这里。</p>
+
+      <div class="decision">
+        <div class="dec-top">
+          <span class="dec-label">今日待拍板 · 首单只读分镜包</span>
+          <span class="dec-date">2026.12.26 · 概念演示使用真实机会候选</span>
+        </div>
+        <h2 class="dec-title">先拍《AI 订阅用量与限制可视化对比面板》<span>？</span></h2>
+        <div class="dec-evidence">
+          <span class="ev">机会池 <b>8 条</b></span>
+          <span class="ev ok">来源 <b>3 条 HN 证据</b></span>
+          <span class="ev warn">反证：<b>续费行为与付费意愿未验证</b></span>
+          <span class="ev">预算 <b>¥0</b> · 只出方案，不生成</span>
+        </div>
+        <div class="options" role="list" aria-label="拍板选项">
+          <div class="opt pick" role="listitem">
+            <span class="key">A</span><span><b>采纳 · 先出只读分镜包（推荐）</b><small>不动钱、不出成片；回 3 个分镜 + 3 版标题 + 5 标签</small></span>
+          </div>
+          <div class="opt" role="listitem">
+            <span class="key">B</span><span><b>只拍包装 A/B</b><small>先做标题与封面假设，不写分镜</small></span>
+          </div>
+          <div class="opt" role="listitem">
+            <span class="key">C</span><span><b>暂缓</b><small>保留候选，等更多付费证据</small></span>
+          </div>
+          <div class="opt" role="listitem">
+            <span class="key">D</span><span><b>驳回</b><small>移出本周选题池</small></span>
+          </div>
+        </div>
+        <div class="dec-foot">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <a class="primary" href="#" onclick="return false">拍板 · 生成工单 <span aria-hidden="true">→</span></a>
+            <a class="ghost" href="#" onclick="return false">看完整证据</a>
+          </div>
+          <div class="flow-hint"><b>拍板后：</b>Issue job → 3 条泳道并行<br>回执进入 runs → 04 自动回填</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual" aria-label="本期真实封面与指挥状态">
+      <div class="issue-tag"><span class="issue-dot"></span><b>ISSUE 02</b><span>2026.12.20 · 决策真相</span></div>
+      <div class="stack">
+        <div class="card left"><img src="assets/topic-02-3x4.jpg" alt="原页选题封面：厂房还没动，老板已经想好了退路"></div>
+        <div class="card right"><img src="assets/topic-03-3x4.jpg" alt="原页选题封面：没给特殊政策，它凭什么破千亿"></div>
+        <div class="card main"><img src="assets/topic-01-3x4.jpg" alt="原页主打封面：纠结，是路太少还是不敢走"></div>
+      </div>
+      <div class="status-float">
+        <span><b>机会池</b> 8 条 · 今日只拍 1 件</span>
+        <span><b>回执</b> 等待首个真实工单</span>
+      </div>
+      <a class="float" href="#weekly" aria-label="跳到每周作品审查">
+        <div class="ft">本周作品审查 · W52 <span>已更新 12.23</span></div>
+        <b>3/3 条最大漏点都在标题：<em>抽象、行话、没后果</em></b>
+        <small>封面缺 CTR 验证 · 标签缺搜索数据 · 不编结论</small>
+        <span class="mini-go">打开诊断 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PARALLEL PIPELINE -->
+  <section class="sec" aria-labelledby="pipeTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Parallel Lanes · 并行流水线</div>
+        <h2 class="sec-title" id="pipeTitle">5 个工位同时跑，<em>只在拍板和预算处同步</em></h2>
+        <p class="sec-desc">豆包定分镜和风格；WorkBuddy 做代码视觉与动效；方舟批量出复杂图；Seedance / AI Mate 做视频；豆包最后总装。</p>
+      </div>
+      <div class="sec-side">
+        <span class="tag gold">机会池 <b>8</b></span>
+        <span class="tag cyan">今日拍板 <b>1</b></span>
+        <span class="tag">真实在途 <b>0</b> · 待首单</span>
+        <span class="tag red">阻塞 <b>无</b></span>
+      </div>
+    </div>
+
+    <div class="board" role="table" aria-label="并行流水线板">
+      <div class="board-head" role="row">
+        <div role="columnheader">项目 / 状态</div>
+        <div role="columnheader">分镜导演 <small>豆包 · 脚本 / Style Bible / 提示词</small></div>
+        <div role="columnheader">代码视觉 & 动效 <small>WorkBuddy · HTML / SVG / 动画</small></div>
+        <div role="columnheader">复杂图产能 <small>方舟 Seedream · 批量复杂图</small></div>
+        <div role="columnheader">视频生成 <small>Seedance + AI Mate · 分工出镜</small></div>
+        <div role="columnheader">总装 & 回执 <small>豆包 · 合成 / QA / runs</small></div>
+      </div>
+
+      <div class="row" role="row">
+        <div class="proj" role="cell">
+          <b>AI 订阅用量对比面板</b>
+          <small>机会池 #001 · 首单候选</small>
+          <span class="st now">待拍板</span>
+        </div>
+        <div class="cell gold" role="cell">
+          <span class="who">待拍板后启动</span>
+          <b>只读分镜包</b>
+          <small>3 镜 / 标题 3 版 / 5 标签</small>
+        </div>
+        <div class="cell wait" role="cell">
+          <span class="who">WorkBuddy</span>
+          <b>不启动</b>
+          <small>等拍板，避免白做</small>
+        </div>
+        <div class="cell wait" role="cell">
+          <span class="who">方舟 Seedream</span>
+          <b>不启动</b>
+          <small>预算 ¥0，本轮不出图</small>
+        </div>
+        <div class="cell wait" role="cell">
+          <span class="who">视频线</span>
+          <b>不启动</b>
+          <small>只读版不生成视频</small>
+        </div>
+        <div class="cell wait" role="cell">
+          <span class="who">豆包</span>
+          <b>等待回执</b>
+          <small>runs / weekly 数据待接</small>
+        </div>
+      </div>
+
+      <div class="row" role="row">
+        <div class="proj" role="cell">
+          <b>《谁来买单？》包装复审</b>
+          <small>真实已发作品 · 12.21</small>
+          <span class="st real">包装复审</span>
+        </div>
+        <div class="cell active" role="cell">
+          <span class="who">豆包 · 已完成诊断</span>
+          <b>标题抽象 / 标签缺层</b>
+          <small>3 版标题与 5 标签建议</small>
+        </div>
+        <div class="cell" role="cell">
+          <span class="who">WorkBuddy</span>
+          <b>标题 / 封面 A/B 模板</b>
+          <small>3:4 版式 + 缩略图测试</small>
+        </div>
+        <div class="cell wait" role="cell">
+          <span class="who">方舟 Seedream</span>
+          <b>复杂图备选</b>
+          <small>等包装方向确认后开单</small>
+        </div>
+        <div class="cell wait" role="cell">
+          <span class="who">Seedance / AI Mate</span>
+          <b>暂不需要</b>
+          <small>先修包装，不重剪正片</small>
+        </div>
+        <div class="cell wait" role="cell">
+          <span class="who">豆包</span>
+          <b>下周单变量实验</b>
+          <small>缺 CTR / 完播数据，先标缺口</small>
+        </div>
+      </div>
+
+      <div class="row" role="row">
+        <div class="proj" role="cell">
+          <b>30 分钟长片流水线</b>
+          <small>结构示例 · 未接真实工单</small>
+          <span class="st mock">概念示意</span>
+        </div>
+        <div class="cell" role="cell">
+          <span class="who">豆包</span>
+          <b>章节 → 镜头 → 素材单</b>
+          <small>Style Bible + 每镜提示词</small>
+        </div>
+        <div class="cell active" role="cell">
+          <span class="who">WorkBuddy</span>
+          <b>图表 / 动效 / 版式</b>
+          <small>可计算画面，批量套模板</small>
+        </div>
+        <div class="cell gold" role="cell">
+          <span class="who">方舟 Seedream</span>
+          <b>复杂图批量生产</b>
+          <small>按章分批 · Styleframe 先行</small>
+        </div>
+        <div class="cell active" role="cell">
+          <span class="who">Seedance + AI Mate</span>
+          <b>视频分段并行</b>
+          <small>AI Mate 负责一部分镜头</small>
+        </div>
+        <div class="cell" role="cell">
+          <span class="who">豆包</span>
+          <b>资产总账 + 总装</b>
+          <small>缺图 / 重做 / 费用全留痕</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEKLY REVIEW -->
+  <section class="sec" id="weekly" aria-labelledby="weekTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Weekly Review · 固定模块</div>
+        <h2 class="sec-title" id="weekTitle">每周作品审查报告：<em>不只打分，讲怎么做更好</em></h2>
+        <p class="sec-desc">按《内容分发铁律 v1.0》的小Lin说 × MrBeast 方法：包装先行、漏斗定位最大漏点、单变量 A/B、赢家进资产库。基于真实作品，缺数据就标缺口。</p>
+      </div>
+      <div class="sec-side">
+        <span class="tag cyan">样本 <b>3 条公开作品</b></span>
+        <span class="tag red">缺口 <b>CTR / 完播 / 搜索</b></span>
+        <span class="tag gold">每周一固定生成</span>
+      </div>
+    </div>
+
+    <div class="review">
+      <div class="review-main">
+        <div class="rv-top">
+          <div class="rv-title"><i></i>2026 W52 · 本周作品审查</div>
+          <div class="rv-date">数据截止 2026.12.23 · 公开页</div>
+        </div>
+        <div class="rv-big">本周最大漏点：<em>标题</em>。3/3 条都先输在“抽象 / 行话 / 没有具体后果”。</div>
+        <p class="rv-sub">不是先怪画面。公开样本显示：<b>标题没有把“谁、代价、为什么现在看”说清楚</b>；封面与标签缺少 A/B 与搜索数据，先不编结论。</p>
+
+        <div class="works">
+          <div class="work">
+            <div class="thumb"><img src="assets/review-01.jpg" alt="《谁来买单？》封面建议稿"></div>
+            <div class="wt">
+              <b>《谁来买单？》机器人量产</b>
+              <small>原题：“谁来买单？”太抽象 → <span class="fix"><em>机器人天天上新闻，可钱到底从谁口袋里出？</em></span></small>
+              <small>标签：描述里仅见 #机器人 #物理ai #人形机器人 → 缺“场景/人群 + 长尾争议”两层</small>
+            </div>
+            <div class="meta">510s · 541 赞<span>36 评论</span></div>
+          </div>
+          <div class="work">
+            <div class="thumb"><img src="assets/review-02.jpg" alt="《俄数学博士》封面建议稿"></div>
+            <div class="wt">
+              <b>《俄数学博士登英国富豪榜》</b>
+              <small>原题堆满“公式、价差、逆向选择” → <span class="fix"><em>不靠交易员，靠数学一年赚 640 亿？</em></span></small>
+              <small>27 分钟太长 → 拆 3 条 3 分钟短版，先讲“股票卖给谁”一个悬念</small>
+            </div>
+            <div class="meta">1630s · 108 赞<span>4 评论</span></div>
+          </div>
+          <div class="work">
+            <div class="thumb"><img src="assets/review-03.jpg" alt="《AI 越用越顺手》封面建议稿"></div>
+            <div class="wt">
+              <b>《AI 越用越顺手，人越废越快》</b>
+              <small>“人越废越快”没有具体后果 → <span class="fix"><em>AI 用得越顺手，你可能废得越快</em></span></small>
+              <small>开头缺场景 → 用“同事让 AI 写方案，被老板当场问倒”的故事带入</small>
+            </div>
+            <div class="meta">1122s · 43 赞<span>2 评论</span></div>
+          </div>
+        </div>
+
+        <div class="rv-note">
+          <span class="tag">封面：有建议稿，缺 CTR 验证</span>
+          <span class="tag red">标签：缺搜索词 / 曝光来源</span>
+          <span class="tag">铁律：标题、封面、描述、标签四处语义对齐</span>
+        </div>
+      </div>
+
+      <aside class="rv-side">
+        <h3>下周 3 个单变量实验</h3>
+        <p>一次只改一个变量；每个实验先写预测、阈值、负责人，再开单。</p>
+        <div class="exp">
+          <span class="num">01</span>
+          <div><b>标题：只换标题，不动封面和正文</b><small>对比 2 秒留存 / CTR / 完播；<em>先接后台数据</em>，否则只记假设不下结论。</small></div>
+        </div>
+        <div class="exp">
+          <span class="num">02</span>
+          <div><b>封面：同标题下 A/B</b><small>A 机器人队列 + 两行字；B 对象特写 + 提问；WorkBuddy 版式，方舟出复杂图，指标 CTR / 2 秒。</small></div>
+        </div>
+        <div class="exp">
+          <span class="num">03</span>
+          <div><b>标签：补齐四层结构</b><small>只新增 2 个真实搜索词（场景/人群 + 长尾争议），观察搜索流量占比与推荐来源。</small></div>
+        </div>
+        <div class="assetbox">
+          <div class="ab-h">本周资产库候选 <span>连续两周复现才入长期库</span></div>
+          <div class="ab-row"><b>标题</b>具象对象 + 代价 / 后果，先替换抽象结论</div>
+          <div class="ab-row"><b>封面</b>复杂场景 + 两行冲突字；同标题下做 A/B</div>
+          <div class="ab-row"><b>标签</b>1 核心 + 2 主题 + 1 场景人群 + 1 长尾争议；先补真实搜索词</div>
+        </div>
+        <div class="foot"><b>顶级高手逻辑不是花活：</b>包装先行 → 前 30 秒兑现 → 单变量实验 → 连续两周复现才写入长期模板库。</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRESERVE / FUSE -->
+  <section class="sec" aria-labelledby="keepTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Preserve & Fuse · 原页精华下沉</div>
+        <h2 class="sec-title" id="keepTitle">原页没有被删，<em>好资产全部有去处</em></h2>
+        <p class="sec-desc">深色质感、真实封面、选题卡、制作包、新玩法、复盘条全部保留；只是从“首屏展板”下沉为“证据与素材层”。旧 04-observe.html 留作回退入口。</p>
+      </div>
+      <div class="sec-side"><span class="tag gold">原页好区块：保留 / 融合</span><span class="tag">旧页不覆盖</span></div>
+    </div>
+
+    <div class="shelf">
+      <article class="keep">
+        <div class="kimg"><img src="assets/topic-01-3x4.jpg" alt="选题：纠结，是路太少还是不敢走"></div>
+        <div class="kbody">
+          <div><span class="kk">原页选题卡 → 作品与素材库</span><b>纠结，是路太少还是不敢走</b><small>保留封面与 4 镜分镜 / 4 档口播 / 标题 / SEO / 红队审查</small></div>
+          <div class="krow"><span class="gold">保留</span><span>制作包可下钻</span><span>不占首屏</span></div>
+        </div>
+      </article>
+      <article class="keep">
+        <div class="kimg"><img src="assets/topic-02-3x4.jpg" alt="选题：厂房还没动，老板已经想好了退路"></div>
+        <div class="kbody">
+          <div><span class="kk">原页选题卡 → 作品与素材库</span><b>厂房还没动，老板已经想好了退路</b><small>封面 / 标题来自真实 02 期，不做假占位</small></div>
+          <div class="krow"><span class="gold">保留</span><span>素材证据</span><span>选题池入口</span></div>
+        </div>
+      </article>
+      <article class="keep">
+        <div class="kimg"><img src="assets/topic-03-3x4.jpg" alt="选题：没给特殊政策，它凭什么破千亿"></div>
+        <div class="kbody">
+          <div><span class="kk">原页选题卡 → 作品与素材库</span><b>没给特殊政策，它凭什么破千亿？</b><small>保留电影感封面与选题资产，作为指挥台证据层</small></div>
+          <div class="krow"><span class="gold">保留</span><span>封面资产</span><span>可转工单</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="subshelf">
+      <div class="subitem"><span class="ico">＋</span><div><b>新玩法 · 真实调用</b><small>收进制作抽屉，不占首屏</small></div></div>
+      <div class="subitem"><span class="ico">▶</span><div><b>reviewStrip → 每周审查</b><small>修掉日期不一致被隐藏的问题</small></div></div>
+      <div class="subitem"><span class="ico">◉</span><div><b>制作台草稿 → 工单回执</b><small>localStorage 只当草稿，不冒充真实回执</small></div></div>
+      <div class="subitem"><span class="ico">≡</span><div><b>后台用量 → 运行记录</b><small>模型 / 耗时 / 费用全部留痕</small></div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div><b>概念稿 v0 · 2026-12-26</b> · 仅供凌哥确认信息架构与视觉方向，未修改生产页。<br>真实数据来源：v42/opportunity-recommendations.json · v42/data/observe-daily/latest.json · v42/data/editorial-daily/latest.json；概念中的 30 分钟长片泳道为结构示例，未伪造计数。</div>
+    <div style="text-align:right">旧页保留：v42/04-observe.html<br>新页建议：v42/04-command.html（确认后建）</div>
+  </footer>
+
+</main>
+</body>
+</html>
