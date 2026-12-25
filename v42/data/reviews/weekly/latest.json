@@ -1,0 +1,153 @@
+{
+  "schema": "ling-weekly-review/v0",
+  "week": "2026-W52",
+  "generated_at": "2026-12-26T04:30:07+08:00",
+  "data_cutoff": "2026-12-23",
+  "basis": [
+    "data/observe-daily/latest.json",
+    "data/editorial-daily/latest.json",
+    "data/editorial-play/runs.json"
+  ],
+  "data_gaps": [
+    "ctr",
+    "hold_2s",
+    "hold_5s",
+    "avg_view",
+    "completion_rate",
+    "search_impressions",
+    "tag_search_terms"
+  ],
+  "verdict": "公开样本 3/3 条的最大漏点都在标题：抽象、行话过载、没有具体后果；封面与标签缺少 A/B 和搜索数据，先不下结论。",
+  "verdict_short": "3/3 条最大漏点都在标题：抽象、行话、没后果",
+  "works": [
+    {
+      "id": "7721552702077029673",
+      "date": "2026-12-21",
+      "title": "《谁来买单？》机器人量产",
+      "duration_s": 510,
+      "likes": 541,
+      "comments": 36,
+      "original_title": "谁来买单？ 机器人还在炒量产，但真正的问题已经变成：谁来买单？",
+      "diagnosis": "标题像下结论却没给画面感，'谁来买单'太抽象，刷到的人不知道和自己有什么关系。",
+      "recommended_title": "机器人天天上新闻，可钱到底从谁口袋出？",
+      "alt_titles": [
+        "机器人炒得这么火，为什么没人谈谁掏钱",
+        "人形机器人在量产，第一个客户还没影"
+      ],
+      "tags_observed": [
+        "机器人",
+        "物理ai",
+        "人形机器人"
+      ],
+      "tag_gap": "描述里仅见 #机器人 #物理ai #人形机器人；按四层结构缺‘场景/人群词’与‘长尾意图/争议词’，需查真实搜索词后补。",
+      "cover_image": "data/observe-daily/2026-12-23/cover-01.jpg",
+      "cover_text": {
+        "kicker": "机器人热潮的另一面",
+        "headline": "都在喊量产\n没人敢问一句",
+        "subline": "做出来的机器人，卖给谁？"
+      },
+      "url": "https://www.douyin.com/video/7721552702077029673"
+    },
+    {
+      "id": "7721444006172871946",
+      "date": "2026-12-21",
+      "title": "《俄数学博士登英国富豪榜》",
+      "duration_s": 1630,
+      "likes": 108,
+      "comments": 4,
+      "original_title": "俄数学博士登英国富豪榜，年赚640亿 看完你能收获三件事：一是股票卖出后到底卖给了谁，二是做市商靠4分钱价差怎么赚钱，三是库存、波动和逆向选择来了，公式怎么调价",
+      "diagnosis": "标题堆了太多信息，公式、价差、逆向选择全是行话，普通人一秒划走。",
+      "recommended_title": "不靠交易员，靠数学一年赚640亿？",
+      "alt_titles": [
+        "300个数学家，每天成交2500亿美元",
+        "一个数学博士，怎么悄悄赚走640亿"
+      ],
+      "tags_observed": [
+        "财经科普",
+        "商业故事",
+        "数学",
+        "量化交易",
+        "金融知识"
+      ],
+      "tag_gap": "描述里已有 5 个标签（#财经科普 #商业故事 #数学 #量化交易 #金融知识）；但尚未接入搜索来源数据，暂不判断标签效果。",
+      "cover_image": "data/observe-daily/2026-12-23/cover-02.jpg",
+      "cover_text": {
+        "kicker": "不请交易员的公司",
+        "headline": "一年赚640亿\n靠的全是数学",
+        "subline": "4分钱的生意，他做成了机器"
+      },
+      "url": "https://www.douyin.com/video/7721444006172871946"
+    },
+    {
+      "id": "7721088976924891569",
+      "date": "2026-12-20",
+      "title": "《AI 越用越顺手，人越废越快》",
+      "duration_s": 1122,
+      "likes": 43,
+      "comments": 2,
+      "original_title": "AI 越用越顺手，人越废越快",
+      "diagnosis": "'人越废越快'说了个观点但没具体后果，普通人感受不到疼，也没说要怎么做。",
+      "recommended_title": "AI用得越顺手，你可能废得越快",
+      "alt_titles": [
+        "AI帮你干活，也偷偷拿走一样东西",
+        "越依赖AI，你越不敢自己做决定"
+      ],
+      "tags_observed": [
+        "AI",
+        "AI工具",
+        "认知升级",
+        "职场干货",
+        "个人成长"
+      ],
+      "tag_gap": "描述里已有 5 个标签（#AI #AI工具 #认知升级 #职场干货 #个人成长）；但尚未接入搜索来源数据，暂不判断标签效果。",
+      "cover_image": "data/observe-daily/2026-12-23/cover-03.jpg",
+      "cover_text": {
+        "kicker": "AI不是免费午餐",
+        "headline": "用得越顺手\n想得越少",
+        "subline": "三条规矩，别把判断力交出去"
+      },
+      "url": "https://www.douyin.com/video/7721088976924891569"
+    }
+  ],
+  "experiments_next_week": [
+    {
+      "id": "exp-title-01",
+      "variable": "title",
+      "hypothesis": "把抽象结论换成具体对象 + 代价/后果，可提升 2 秒留存与 CTR",
+      "metric": [
+        "ctr",
+        "hold_2s"
+      ],
+      "threshold": "待接入后台数据后，由凌哥锁定阈值",
+      "status": "blocked_by_data"
+    },
+    {
+      "id": "exp-cover-01",
+      "variable": "cover",
+      "hypothesis": "同标题下，复杂场景 + 两行冲突字 优于 对象特写 + 提问（待验证）",
+      "metric": [
+        "ctr",
+        "hold_2s"
+      ],
+      "threshold": "待接入后台数据后锁定",
+      "status": "blocked_by_data"
+    },
+    {
+      "id": "exp-tag-01",
+      "variable": "tags",
+      "hypothesis": "补齐四层标签并保持语义对齐，可提升搜索入口占比",
+      "metric": [
+        "search_impressions",
+        "search_share"
+      ],
+      "threshold": "待接入后台数据后锁定",
+      "status": "blocked_by_data"
+    }
+  ],
+  "asset_candidates": [
+    "标题：具象对象 + 代价/后果（连续两周复现才入长期库）",
+    "封面：复杂场景 + 两行冲突字（待 A/B）",
+    "标签：1 核心 + 2 主题 + 1 场景人群 + 1 长尾争议（待真实搜索词验证）"
+  ],
+  "public_runs_count": 1
+}

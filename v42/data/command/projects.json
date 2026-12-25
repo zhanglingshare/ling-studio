@@ -1,0 +1,173 @@
+{
+  "schema": "ling-command-projects/v0",
+  "generated_at": "2026-12-26T04:30:07+08:00",
+  "note": "由 scripts/build_command_data.py 从真实机会池 / 已发观察 / 编辑选题生成；只重组事实，不编造进度或费用。",
+  "projects": [
+    {
+      "id": "opp-001",
+      "wo": "WO-20261226-idea-0",
+      "title": "AI订阅用量与限制可视化对比面板",
+      "kind": "opportunity",
+      "status": "awaiting_decision",
+      "decision": "尝试",
+      "source": {
+        "file": "opportunity-recommendations.json#items[0]",
+        "generated_at": "2026-12-19T20:27:14.742430+00:00",
+        "evidence_count": 3,
+        "pool_total": 8,
+        "pool_stats": {
+          "input": 85,
+          "deduplicated": 85,
+          "regions": {
+            "美国": 55,
+            "中国": 30
+          },
+          "candidates": 10,
+          "selected": 8
+        }
+      },
+      "counterpoint": "证据未显示续费行为与付费意愿，模板复用的持续性需验证",
+      "snapshot_sha256": "79c5d6312b5197d7f26229c5a4716ba9e76c614510a2e52798104f234f69609f",
+      "review": "需观察首批访谈用户的模板使用频率，确认需求普遍性",
+      "budget": {
+        "currency": "CNY",
+        "approved": 0,
+        "mode": "read_only",
+        "note": "不动钱、不出成片"
+      },
+      "evidence": [
+        {
+          "id": 3,
+          "title": "Ask HN: ChatGPT vs. Claude – which has a better way of presenting usage limits?",
+          "summary": "I give another try on codex after pause for half a year and hit credits limit. The ChatGPT's way of presenting usage is really confusing to me. Here is how ChatGPT dashboard look like 5-hour limit #################--- 83% left Weekly limit -------------------- 0% left On Claude the dashboard for the same information will look like this. which is much more natural to me 5-hour limit ####---------------- 17% Weekly limit #################### 100% I'm curious what do you think of ChatGPT's vs. Clau",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50963547"
+        },
+        {
+          "id": 19,
+          "title": "Ask HN: What's the best $20/month AI plan out there?",
+          "summary": "For personal use, I barely hit the usage limits on ChatGPT Plus ($20/month) plan for general productivity work. This Christmas I'll have more time for side projects and I'm curious if folks have a perspective on the best $20/month plan out there right now? People on Twitter/X seem to have unlimited budget and constantly oscillate between various providers AND also burst budget on tokens with OpenCode, OpenRouter, etc. for open models. ...for my situation, I just want to experiment with a few ide",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50957706"
+        },
+        {
+          "id": 25,
+          "title": "Ask HN: Which models are you using lately?",
+          "summary": "There've been so many models out there and many capable ones. What are you guys using? Why? What is the best model currently according to you?",
+          "region": "美国",
+          "url": "https://news.ycombinator.com/item?id=50956558"
+        }
+      ],
+      "lanes": {
+        "director": {
+          "status": "blocked_by_decision",
+          "next": "只读分镜包：3 镜 + 3 版标题 + 5 标签"
+        },
+        "code": {
+          "status": "waiting",
+          "next": "待拍板后启动"
+        },
+        "complex": {
+          "status": "waiting",
+          "next": "预算 ¥0，本轮不出图"
+        },
+        "video": {
+          "status": "waiting",
+          "next": "只读版不生成视频"
+        },
+        "assembly": {
+          "status": "waiting",
+          "next": "等待真实回执"
+        }
+      }
+    },
+    {
+      "id": "review-001",
+      "title": "谁来买单？ · 机器人量产",
+      "kind": "published_review",
+      "status": "packaging_review",
+      "source": {
+        "file": "data/observe-daily/latest.json#items[0]",
+        "date": "2026-12-21",
+        "duration_s": 510,
+        "likes": 541,
+        "comments": 36,
+        "url": "https://www.douyin.com/video/7721552702077029673"
+      },
+      "counterpoint": "标题像下结论却没给画面感，'谁来买单'太抽象，刷到的人不知道和自己有什么关系。",
+      "data_gaps": [
+        "ctr",
+        "hold_2s",
+        "completion_rate",
+        "search_impressions"
+      ],
+      "lanes": {
+        "director": {
+          "status": "done",
+          "next": "标题抽象 / 标签缺层诊断已出"
+        },
+        "code": {
+          "status": "ready",
+          "next": "3:4 封面 A/B 版式 + 缩略图测试"
+        },
+        "complex": {
+          "status": "waiting",
+          "next": "包装方向确认后再开单"
+        },
+        "video": {
+          "status": "not_needed",
+          "next": "先修包装，不重剪正片"
+        },
+        "assembly": {
+          "status": "waiting",
+          "next": "缺后台指标，先记假设"
+        }
+      }
+    },
+    {
+      "id": "editorial-001",
+      "title": "纠结，是路太少还是不敢走",
+      "kind": "editorial_topic",
+      "status": "idea_pool",
+      "source": {
+        "file": "data/editorial-daily/latest.json#topics[0]",
+        "date": "2026-12-20",
+        "edition": "第02期",
+        "cover_count": 2
+      },
+      "counterpoint": "多数纠结不是判断力差，是可选项明显不足；扩路前先确认不是不敢选或走不起，再比较。",
+      "data_gaps": [
+        "decision"
+      ],
+      "lanes": {
+        "director": {
+          "status": "done",
+          "next": "4 镜分镜 / 标题 / 口播已成包"
+        },
+        "code": {
+          "status": "not_started",
+          "next": "待拍板后决定是否开工"
+        },
+        "complex": {
+          "status": "done",
+          "next": "已有 3:4 & 16:9 封面"
+        },
+        "video": {
+          "status": "not_started",
+          "next": "未开工"
+        },
+        "assembly": {
+          "status": "not_started",
+          "next": "无回执"
+        }
+      }
+    }
+  ],
+  "runs_index": {
+    "schema": "ling-runs-index/v0",
+    "generated_at": "2026-12-26T04:28:00+08:00",
+    "note": "尚未产生真实工单回执；禁止用示例值冒充回执。",
+    "pending_wo": "WO-20261226-idea-0",
+    "runs": []
+  }
+}

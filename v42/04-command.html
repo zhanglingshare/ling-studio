@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>04 精准表达与传播 · 传播总控台</title>
+<style>
+
+:root{
+  --bg:#060b13; --bg2:#08111e; --panel:#0b1626; --panel2:#0f1d30; --panel3:#13233a;
+  --line:rgba(157,183,214,.16); --line-strong:rgba(157,183,214,.30);
+  --text:#f2f4f1; --muted:#9bafc3; --dim:#6f8399;
+  --gold:#f2c879; --gold2:#ffe4ad; --orange:#f39f82; --cyan:#62e0cb; --mint:#9fd8a3; --red:#ff7a83; --violet:#bca8ff;
+  --sans:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden;background:
+  radial-gradient(ellipse 58% 38% at 4% -8%,rgba(38,98,158,.27),transparent 66%),
+  radial-gradient(ellipse 46% 38% at 96% 2%,rgba(242,200,121,.09),transparent 62%),
+  radial-gradient(ellipse 55% 40% at 82% 82%,rgba(31,118,110,.10),transparent 66%),
+  linear-gradient(180deg,#07101c 0%,#060b13 48%,#050910 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(150,185,225,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(150,185,225,.035) 1px,transparent 1px);background-size:76px 76px;mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 76%);z-index:0}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{position:relative;z-index:1;max-width:1520px;margin:0 auto;padding:0 36px 64px}
+/* topbar */
+.topbar{position:relative;z-index:5;background:rgba(6,11,19,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.topbar-in{max-width:1520px;margin:0 auto;padding:11px 36px;display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),#cb963f);color:#181108;font-weight:900;font-size:20px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.brand b{display:block;font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap}
+.brand small{display:block;font-size:10px;letter-spacing:.11em;color:var(--dim);margin-top:2px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:6px;margin-left:12px;flex:1;min-width:0}
+.nav a{font-size:13px;color:#aebdcc;padding:9px 11px;border-radius:8px;white-space:nowrap}
+.nav a:hover{color:var(--gold2);background:rgba(242,200,121,.07)}
+.nav a.on{color:#fff;font-weight:750;position:relative}
+.nav a.on:after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 12px rgba(242,200,121,.55)}
+.top-right{display:flex;align-items:center;gap:8px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:rgba(14,26,43,.65);font-size:12px;color:#d6e1ec;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block}
+.pill.concept{border-color:rgba(242,200,121,.34);color:var(--gold2);background:rgba(242,200,121,.08)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(480px,.82fr);gap:52px;align-items:center;padding:30px 0 8px;min-height:630px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.kicker:before{content:"";width:22px;height:2px;background:var(--cyan);box-shadow:0 0 12px rgba(98,224,203,.5)}
+.kicker .sub{color:var(--dim);letter-spacing:.08em;font-weight:500;text-transform:none;font-size:11px}
+h1{font-size:clamp(54px,4.5vw,72px);line-height:1.08;letter-spacing:-.045em;margin:0;font-weight:900}
+h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 36px rgba(242,200,121,.18)}
+h1 .dot{color:var(--gold)}
+.lead{font-size:15px;line-height:1.75;color:#b7c5d4;margin:14px 0 0;max-width:740px}
+.lead b{color:#e9eef4;font-weight:650}
+/* decision */
+.decision{margin-top:20px;border:1px solid rgba(242,200,121,.28);border-radius:18px;background:linear-gradient(160deg,rgba(16,31,52,.94),rgba(8,17,30,.96));box-shadow:0 24px 60px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.055);padding:19px 20px 17px;position:relative;overflow:hidden}
+.decision:before{content:"";position:absolute;right:-90px;top:-120px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(242,200,121,.10),transparent 66%);pointer-events:none}
+.dec-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.dec-label{font-size:11px;letter-spacing:.13em;color:var(--gold);font-weight:750}
+.dec-date{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.dec-title{font-size:22px;line-height:1.35;margin:0;font-weight:800;letter-spacing:-.015em}
+.dec-title span{color:var(--gold2)}
+.dec-evidence{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}
+.ev{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#c0cedd;border:1px solid var(--line);background:rgba(8,17,30,.56);border-radius:999px;padding:4px 9px}
+.ev b{color:#e8eef5;font-weight:650}
+.ev.warn{border-color:rgba(255,122,131,.26);color:#f1b5ba}
+.ev.ok{border-color:rgba(98,224,203,.24);color:#a7e9dd}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);border-radius:11px;padding:8px 10px 7px;background:rgba(7,15,27,.55);display:flex;gap:9px;align-items:flex-start;min-height:55px}
+.opt .key{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;background:rgba(157,183,214,.10);color:#b8c7d7;flex:none;margin-top:1px}
+.opt b{display:block;font-size:12.5px;line-height:1.35;color:#e8eef4;font-weight:700}
+.opt small{display:block;font-size:10.5px;line-height:1.45;color:var(--dim);margin-top:2px}
+.opt.pick{border-color:rgba(242,200,121,.54);background:linear-gradient(135deg,rgba(242,200,121,.12),rgba(242,200,121,.035));box-shadow:inset 0 0 0 1px rgba(242,200,121,.08)}
+.opt.pick .key{background:var(--gold);color:#191208}
+.opt.pick b{color:var(--gold2)}
+.dec-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.primary{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 17px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),#e3ac58);color:#191208;font-size:13px;font-weight:800;box-shadow:0 10px 24px rgba(242,200,121,.16)}
+.ghost{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:#c8d5e2;background:rgba(12,24,40,.5)}
+.flow-hint{font-size:10.5px;color:var(--dim);text-align:right;line-height:1.55}
+.flow-hint b{color:#c7d4e2;font-weight:600}
+/* hero visual */
+.visual{position:relative;height:590px;min-width:0}
+.stack{position:absolute;inset:0}
+.card{position:absolute;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0a1320;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card.main{width:292px;height:389px;left:50%;top:52px;transform:translateX(-46%) rotate(1.3deg);z-index:3;border-color:rgba(242,200,121,.42);box-shadow:0 34px 80px rgba(0,0,0,.68),0 0 0 1px rgba(242,200,121,.10)}
+.card.left{width:224px;height:299px;left:8%;top:145px;transform:rotate(-8deg);z-index:1;opacity:.92}
+.card.right{width:224px;height:299px;right:3%;top:150px;transform:rotate(8deg);z-index:2;opacity:.92}
+.visual:before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(242,200,121,.10),transparent 64%);filter:blur(8px);z-index:0}
+.issue-tag{position:absolute;z-index:6;right:14px;top:16px;display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:10px;background:rgba(6,13,24,.72);backdrop-filter:blur(12px);font-family:var(--mono);font-size:10.5px;color:#d3deea}
+.issue-tag b{color:var(--gold)}
+.issue-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(242,200,121,.7)}
+.float{position:absolute;z-index:8;left:0;bottom:8px;width:min(420px,86%);border:1px solid rgba(98,224,203,.25);border-radius:14px;background:rgba(7,16,29,.84);backdrop-filter:blur(14px);padding:12px 14px;box-shadow:0 18px 40px rgba(0,0,0,.42)}
+.float .ft{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.1em;color:var(--cyan);font-weight:700}
+.float .ft span{color:var(--dim);font-family:var(--mono);font-weight:500;letter-spacing:0}
+.float b{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:#eef3f7}
+.float b em{font-style:normal;color:var(--cyan)}
+.float small{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.float .mini-go{position:absolute;right:12px;bottom:12px;font-size:11px;color:var(--gold2)}
+.status-float{position:absolute;z-index:8;right:0;bottom:62px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.status-float span{font-family:var(--mono);font-size:10px;padding:5px 8px;border-radius:7px;background:rgba(6,13,24,.72);border:1px solid var(--line);color:#bfcddb;backdrop-filter:blur(8px)}
+.status-float span b{color:var(--gold2);font-weight:600}
+/* section headers */
+.sec{margin-top:44px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:16px}
+.sec-kicker{font-size:10.5px;letter-spacing:.16em;color:var(--cyan);font-weight:700;text-transform:uppercase;margin-bottom:7px}
+.sec-title{margin:0;font-size:clamp(26px,2.4vw,34px);line-height:1.15;font-weight:850;letter-spacing:-.03em}
+.sec-title em{font-style:normal;color:var(--gold)}
+.sec-desc{margin:6px 0 0;color:var(--muted);font-size:12.5px;line-height:1.6;max-width:720px}
+.sec-side{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:480px}
+.tag{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:10.5px;color:#b9c7d6;background:rgba(10,20,34,.55);white-space:nowrap}
+.tag b{color:#e9eef4;font-weight:600}
+.tag.gold{border-color:rgba(242,200,121,.28);color:var(--gold2)}
+.tag.cyan{border-color:rgba(98,224,203,.25);color:#a9e8dd}
+.tag.red{border-color:rgba(255,122,131,.24);color:#f2b1b6}
+/* pipeline board */
+.board{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(9,19,33,.72);box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.board-head,.row{display:grid;grid-template-columns:218px repeat(5,minmax(0,1fr));align-items:stretch}
+.board-head{background:rgba(15,30,49,.8);border-bottom:1px solid var(--line)}
+.board-head div{padding:11px 12px;font-size:11px;color:#c9d6e4;font-weight:700;border-right:1px solid rgba(157,183,214,.08);line-height:1.35}
+.board-head div:last-child,.row>div:last-child{border-right:0}
+.board-head small{display:block;font-size:9.5px;color:var(--dim);font-weight:500;margin-top:2px}
+.row{border-bottom:1px solid rgba(157,183,214,.09)}
+.row:last-child{border-bottom:0}
+.row>div{padding:11px 12px;border-right:1px solid rgba(157,183,214,.08);min-height:82px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.proj{background:rgba(10,21,36,.55)}
+.proj b{font-size:12.5px;line-height:1.4;color:#eef3f7;font-weight:700}
+.proj small{font-size:10px;color:var(--dim);line-height:1.45}
+.proj .st{display:inline-flex;align-self:flex-start;font-size:9.5px;padding:3px 7px;border-radius:999px;margin-top:2px;border:1px solid var(--line);color:#c4d1df}
+.st.now{border-color:rgba(242,200,121,.42);color:var(--gold2);background:rgba(242,200,121,.08)}
+.st.real{border-color:rgba(98,224,203,.3);color:#a9e8dd;background:rgba(98,224,203,.06)}
+.st.mock{border-color:rgba(188,168,255,.28);color:#d5c8ff;background:rgba(188,168,255,.06)}
+.cell{position:relative}
+.cell .who{font-size:10px;color:var(--dim);letter-spacing:.02em}
+.cell b{font-size:11.5px;line-height:1.4;color:#dce6f0;font-weight:600}
+.cell small{font-size:10px;color:var(--dim);line-height:1.4}
+.cell.wait{opacity:.68}
+.cell.active{background:linear-gradient(180deg,rgba(98,224,203,.055),transparent)}
+.cell.active:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.75}
+.cell.gold{background:linear-gradient(180deg,rgba(242,200,121,.065),transparent)}
+.cell.gold:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);opacity:.8}
+.mono{font-family:var(--mono);font-size:10px}
+/* weekly review */
+.review{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(390px,.75fr);gap:16px}
+.review-main{border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,rgba(14,29,49,.88),rgba(8,17,30,.9));padding:18px 18px 15px;box-shadow:0 18px 50px rgba(0,0,0,.2)}
+.rv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.rv-title{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--cyan);font-weight:750;letter-spacing:.08em}
+.rv-title i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(98,224,203,.55)}
+.rv-date{font-family:var(--mono);font-size:10.5px;color:var(--dim);white-space:nowrap;padding-top:1px}
+.rv-big{margin:12px 0 4px;font-size:23px;line-height:1.35;font-weight:850;letter-spacing:-.015em}
+.rv-big em{font-style:normal;color:var(--gold2)}
+.rv-sub{font-size:11.5px;color:var(--muted);line-height:1.6;margin:0 0 12px}
+.rv-sub b{color:#dce7f1;font-weight:600}
+.works{display:flex;flex-direction:column;gap:8px}
+.work{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid rgba(157,183,214,.12);border-radius:11px;background:rgba(7,15,27,.52);padding:7px 9px 7px 7px}
+.work .thumb{width:46px;height:61px;border-radius:7px;overflow:hidden;background:#0a1524}
+.work .thumb img{width:100%;height:100%;object-fit:cover}
+.work .wt{min-width:0}
+.work .wt b{display:block;font-size:12px;line-height:1.35;color:#edf3f8;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work .wt small{display:block;font-size:10px;line-height:1.45;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work .wt .fix{color:#b8c9da}
+.work .wt .fix em{font-style:normal;color:var(--gold2)}
+.work .meta{text-align:right;font-family:var(--mono);font-size:10px;color:#b9c8d7;line-height:1.6;white-space:nowrap}
+.work .meta span{display:block;color:var(--dim)}
+.rv-note{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:11px;font-size:10.5px;color:var(--dim);line-height:1.5}
+.rv-note b{color:#b7c7d8;font-weight:500}
+.rv-side{border:1px solid var(--line);border-radius:16px;background:rgba(9,19,33,.7);padding:16px 16px 13px}
+.rv-side h3{margin:0 0 3px;font-size:13px;color:#edf3f8;font-weight:800}
+.rv-side p{margin:0 0 10px;font-size:10.5px;color:var(--dim);line-height:1.5}
+.exp{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(157,183,214,.10)}
+.exp:first-of-type{border-top:0;padding-top:4px}
+.exp .num{width:24px;height:24px;border-radius:8px;background:rgba(242,200,121,.12);border:1px solid rgba(242,200,121,.25);color:var(--gold2);display:grid;place-items:center;font-family:var(--mono);font-size:10px;flex:none}
+.exp b{display:block;font-size:11.5px;color:#e6eef5;line-height:1.4;font-weight:650}
+.exp small{display:block;font-size:10px;color:var(--dim);line-height:1.5;margin-top:2px}
+.exp small em{font-style:normal;color:var(--cyan)}
+.rv-side .foot{margin-top:7px;padding-top:10px;border-top:1px dashed rgba(157,183,214,.16);font-size:10px;color:var(--dim);line-height:1.55}
+.rv-side .foot b{color:#b9c7d6;font-weight:500}
+.assetbox{margin-top:12px;border:1px solid rgba(242,200,121,.22);border-radius:11px;background:rgba(242,200,121,.045);padding:10px 11px}
+.assetbox .ab-h{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--gold2);font-weight:700;margin-bottom:6px}
+.assetbox .ab-h span{font-weight:500;color:var(--dim);font-size:9.5px}
+.assetbox .ab-row{font-size:10px;color:#aebfce;line-height:1.65;border-top:1px solid rgba(157,183,214,.09);padding:4px 0}
+.assetbox .ab-row:first-of-type{border-top:0}
+.assetbox .ab-row b{display:inline-block;min-width:28px;color:#dbe6f0;font-weight:650;margin-right:5px}
+/* preserve shelf */
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.keep{border:1px solid var(--line);border-radius:14px;background:rgba(9,19,33,.72);overflow:hidden;display:flex;min-height:150px}
+.keep .kimg{width:112px;flex:none;position:relative;overflow:hidden}
+.keep .kimg img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.keep .kimg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(9,19,33,.88))}
+.keep .kbody{padding:13px 13px 11px 5px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.keep .kbody .kk{font-size:10px;color:var(--gold);letter-spacing:.06em;font-weight:650}
+.keep .kbody b{display:block;font-size:14px;line-height:1.35;color:#eef3f7;font-weight:750;margin-top:4px}
+.keep .kbody small{display:block;font-size:10.5px;color:var(--dim);line-height:1.5;margin-top:4px}
+.keep .kbody .krow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.keep .kbody .krow span{font-size:9.5px;border:1px solid var(--line);border-radius:999px;padding:3px 7px;color:#b5c4d3}
+.keep .kbody .krow span.gold{border-color:rgba(242,200,121,.28);color:var(--gold2)}
+.subshelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.subitem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:rgba(9,19,33,.55)}
+.subitem .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(98,224,203,.08);border:1px solid rgba(98,224,203,.18);color:var(--cyan);font-family:var(--mono);font-size:10px;flex:none}
+.subitem b{display:block;font-size:11px;color:#dce6f0;font-weight:650;line-height:1.35}
+.subitem small{display:block;font-size:9.5px;color:var(--dim);line-height:1.4;margin-top:1px}
+/* footer */
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:13px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;color:var(--dim);font-size:10px;line-height:1.65}
+.foot b{color:#aebdcc;font-weight:500}
+@media (max-width:1280px){
+  .hero{grid-template-columns:1fr;min-height:0;gap:26px}
+  .visual{height:540px}
+  .review{grid-template-columns:1fr}
+  .board{overflow-x:auto}
+  .board-head,.row{min-width:1040px}
+  .nav{display:none}
+}
+@media (max-width:820px){
+  .wrap{padding:0 18px 44px}.topbar-in{padding:10px 18px}.shelf{grid-template-columns:1fr}.subshelf{grid-template-columns:1fr 1fr}
+  .options{grid-template-columns:1fr}.card.main{width:230px;height:307px}.card.left,.card.right{width:170px;height:227px}
+}
+
+/* ---- 04-command production additions ---- */
+html{scroll-behavior:smooth}
+body.modal-open{overflow:hidden}
+button{font-family:inherit}
+code{font-family:var(--mono);font-size:.92em;color:#b9cfe6;background:rgba(157,183,214,.08);border:1px solid rgba(157,183,214,.12);border-radius:5px;padding:1px 5px}
+.opt{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.opt:hover{border-color:var(--line-strong)}
+.opt:focus-visible,.primary:focus-visible,.ghost:focus-visible,.keep:focus-visible,.subitem:focus-visible,.modal-x:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.opt .opt-main{display:block;min-width:0}
+.opt.pick{box-shadow:inset 0 0 0 1px rgba(242,200,121,.10)}
+.rec-badge{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:999px;font-size:9px;font-weight:700;color:#1a1206;background:linear-gradient(135deg,var(--gold2),#e3ac58);vertical-align:1px;white-space:nowrap}
+.primary{border:0;cursor:pointer;font-family:inherit}
+.ghost{cursor:pointer;font-family:inherit}
+a.primary:hover{filter:brightness(1.04)}
+.ghost:hover{border-color:var(--line-strong);color:#eef4f9}
+.draft-note{font-size:10px;color:var(--gold2);border:1px dashed rgba(242,200,121,.28);border-radius:8px;padding:4px 8px;white-space:nowrap;background:rgba(242,200,121,.05)}
+.err{margin-top:10px;border:1px solid rgba(255,122,131,.3);background:rgba(255,122,131,.08);color:#ffc3c7;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6}
+.err[hidden]{display:none}
+.skel{color:var(--dim);font-size:12px;padding:18px;border:1px dashed var(--line);border-radius:12px}
+.muted{color:var(--muted);font-size:12px;line-height:1.65;margin:0 0 10px}
+.fine{color:var(--dim);font-size:10.5px;line-height:1.65;margin:10px 0 0}
+.noimg{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,rgba(157,183,214,.06),rgba(157,183,214,.06) 8px,rgba(157,183,214,.015) 8px,rgba(157,183,214,.015) 16px);color:var(--dim);font-size:9px;text-align:center;line-height:1.5}
+.thumb.noimg{width:46px;height:61px;border-radius:7px;font-size:8px;flex:none}
+.keep{cursor:pointer;transition:border-color .2s ease,transform .2s ease}
+.keep:hover{border-color:rgba(242,200,121,.34);transform:translateY(-2px)}
+.keep .kbody b{overflow-wrap:anywhere}
+.keep .kimg.noimg{width:112px;flex:none}
+.subitem{transition:border-color .2s ease,background .2s ease}
+a.subitem:hover{border-color:var(--line-strong);background:rgba(14,28,46,.7)}
+.work .wt .diag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work .wt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work .wt small:nth-child(4){color:var(--dim)}
+.sec-desc code{white-space:normal}
+.scroll-hint{display:none}
+.dec-evidence .ev{max-width:100%;height:auto;line-height:1.5;flex-wrap:wrap}
+.dec-evidence .ev b{min-width:0;overflow-wrap:anywhere}
+/* modal */
+.modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(2,6,12,.76);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:24px}
+.modal-backdrop[hidden]{display:none}
+.modal{width:min(880px,94vw);max-height:88vh;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:18px;background:linear-gradient(160deg,#0d1b2f,#08111e 72%);box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.modal-kicker{font-size:10px;letter-spacing:.14em;color:var(--cyan);font-weight:700;display:block;margin-bottom:5px}
+.modal-head h3{margin:0;font-size:20px;line-height:1.3;font-weight:850;letter-spacing:-.015em}
+.modal-x{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:rgba(12,24,40,.7);color:#c9d7e6;font-size:15px;flex:none;cursor:pointer}
+.modal-x:hover{color:#fff;border-color:var(--line-strong)}
+.modal-body{padding:16px 20px 18px;overflow:auto;font-size:12.5px;line-height:1.65;color:#c9d7e5}
+.issue-box{border:1px solid var(--line);border-radius:12px;background:rgba(4,10,18,.62);padding:12px 13px;margin:12px 0}
+.issue-h{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--cyan);font-family:var(--mono);margin-bottom:7px}
+.issue-title{font-size:13px;font-weight:750;color:#f1f6fa;line-height:1.5;word-break:break-word}
+.issue-pre{margin:10px 0 0;padding:10px 11px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(157,183,214,.12);white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:#c4d4e6}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.ev-list{display:flex;flex-direction:column;gap:9px;margin:12px 0}
+.ev-item{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:rgba(7,15,27,.5)}
+.ev-meta{font-family:var(--mono);font-size:9.5px;color:var(--cyan);margin-bottom:3px}
+.ev-item h4{margin:0 0 4px;font-size:12.5px;line-height:1.45;color:#eef3f7}
+.ev-item p{margin:0 0 6px;font-size:11px;color:var(--muted);line-height:1.6}
+.ev-item a{color:var(--gold2);font-size:11px}
+.ev-item a:hover{text-decoration:underline}
+.topic-covers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px;margin-bottom:14px}
+.topic-cover{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#08111e}
+.topic-cover img{width:100%;max-height:360px;object-fit:contain;background:#060b13}
+.topic-cover figcaption{padding:7px 9px;font-size:10px;color:var(--dim);border-top:1px solid var(--line)}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.topic-sec{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:rgba(7,15,27,.45);margin-bottom:10px;min-width:0}
+.topic-sec h4{margin:0 0 7px;font-size:11px;color:var(--cyan);letter-spacing:.04em}
+.topic-sec p{margin:0 0 5px;font-size:11.5px;line-height:1.7;color:#c8d6e4}
+.warnbox{border-color:rgba(255,122,131,.24);background:rgba(255,122,131,.045)}
+.warnbox h4{color:#ffb2b8}
+.title-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.title-list li{font-size:11.5px;line-height:1.55;color:#e5edf5}
+.title-list li span{display:block;font-size:9.5px;color:var(--gold);margin-bottom:1px}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.shots{display:flex;flex-direction:column;gap:8px}
+.shot{border-top:1px solid rgba(157,183,214,.10);padding-top:7px}
+.shot:first-child{border-top:0;padding-top:0}
+.shot-h{display:flex;gap:8px;align-items:center;font-size:10.5px;color:var(--cyan);margin-bottom:3px}
+.shot-h span{font-family:var(--mono);color:var(--gold)}
+.shot p{margin:0 0 2px;font-size:11px;line-height:1.6}
+.shot p b{color:#dbe7f2;font-weight:650}
+.oral{border-top:1px solid rgba(157,183,214,.10);padding:6px 0}
+.oral:first-of-type{border-top:0}
+.oral summary{cursor:pointer;font-size:11.5px;color:#dce7f2;font-weight:600}
+.oral p{margin:6px 0 0;font-size:11px;line-height:1.7;color:var(--muted)}
+.seo-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 6px}
+.seo-row b{font-size:10px;color:var(--muted);font-weight:600;min-width:68px}
+/* responsive fixes from 2026-12-26 review */
+@media (max-width:1280px){
+  .hero{grid-template-columns:1fr;min-height:0;gap:26px;padding-top:22px}
+  .visual{height:520px}
+  .review{grid-template-columns:1fr}
+  .review-main,.rv-side{min-width:0}
+  .board{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .board-head,.row{min-width:1040px}
+  .nav{display:none}
+}
+@media (max-width:900px){
+  .topbar-in{height:auto;min-height:58px;padding:10px 18px;flex-wrap:wrap;gap:10px}
+  .top-right{gap:6px;margin-left:auto}
+  .top-right .pill:not(.page-no){display:none}
+  .wrap{padding:0 16px 44px}
+  .hero{padding-top:18px;gap:18px}
+  h1{font-size:clamp(36px,9.6vw,54px);text-wrap:balance}
+  .lead{font-size:13.5px;line-height:1.7}
+  .decision{padding:15px 14px 14px;margin-top:16px}
+  .dec-top{align-items:flex-start;gap:6px;flex-wrap:wrap}
+  .dec-title{font-size:19px;overflow-wrap:anywhere}
+  .options{grid-template-columns:1fr}
+  .opt{min-height:0;padding:9px 10px}
+  .dec-foot{flex-direction:column;align-items:flex-start;gap:9px}
+  .flow-hint{text-align:left}
+  .visual{height:430px;overflow:hidden}
+  .rv-note{min-width:0}
+  .rv-note .tag{white-space:normal;max-width:100%;line-height:1.5;overflow-wrap:anywhere}
+  .card.main{width:190px;height:253px;top:62px;transform:translateX(-46%) rotate(1.3deg)}
+  .card.left,.card.right{width:138px;height:184px;top:124px}
+  .card.left{left:2%}.card.right{right:0}
+  .issue-tag{right:0;top:0;padding:6px 8px;font-size:9px;gap:7px}
+  .float{width:100%;max-width:100%;left:0;bottom:0;padding:10px 12px}
+  .float b{font-size:12.5px}
+  .status-float{display:none}
+  .sec{margin-top:32px}
+  .scroll-hint{display:block;font-size:10px;color:var(--dim);text-align:right;margin:-4px 2px 7px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .sec-title{font-size:clamp(23px,6.4vw,30px);text-wrap:balance}
+  .sec-side{justify-content:flex-start;max-width:100%}
+  .sec-desc{font-size:12px}
+  .review{grid-template-columns:1fr}
+  .rv-top{flex-wrap:wrap}
+  .rv-big{font-size:19px}
+  .work{grid-template-columns:46px minmax(0,1fr);gap:8px 10px}
+  .work .meta{grid-column:2;text-align:left;white-space:normal;padding-top:0;line-height:1.5;display:flex;gap:8px;flex-wrap:wrap}
+  .work .meta span{display:inline}
+  .work .wt b{white-space:normal}
+  .shelf{grid-template-columns:1fr}
+  .subshelf{grid-template-columns:1fr}
+  .foot{flex-direction:column;gap:8px}
+  .foot>div:last-child{text-align:left!important}
+  .modal-backdrop{padding:10px}
+  .modal{width:calc(100vw - 20px);max-height:88vh;border-radius:14px}
+  .modal-head{padding:14px 14px 10px}
+  .modal-head h3{font-size:17px}
+  .modal-body{padding:12px 14px 15px}
+  .topic-covers,.topic-grid{grid-template-columns:1fr}
+  .topic-cover img{max-height:300px}
+  .issue-pre{font-size:9.8px}
+  .draft-note{white-space:normal}
+}
+@media (max-width:390px){
+  .wrap{padding-left:13px;padding-right:13px}
+  .visual{height:400px;overflow:hidden}
+  .card.main{width:168px;height:224px;top:64px}
+  .card.left,.card.right{width:124px;height:165px;top:122px}
+  .float{font-size:11px}
+  .pill.page-no{height:30px;padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">凌</span>
+      <span><b>凌哥工作台</b><small>LING · WORKBENCH</small></span>
+    </a>
+    <nav class="nav" aria-label="工作台主导航">
+      <a href="./index.html">首页</a>
+      <a href="./01.html">个人画像</a>
+      <a href="./02-editorial.html">价值势能</a>
+      <a href="./index.html#explore">探索空间</a>
+      <a class="on" aria-current="page" href="./04-command.html">精准表达与传播</a>
+      <a href="./research/05.html">产业决策</a>
+      <a href="./research/06.html">数学馆</a>
+      <a href="./design07/index.html">创意设计局</a>
+      <a href="./dispatch.html">调度中心</a>
+      <a href="./yanpan.html">研判室</a>
+    </nav>
+    <div class="top-right">
+      <span class="pill concept" id="dataModePill"><i></i>只读数据 · 回填待接入</span>
+      <span class="pill" id="editionPill">第 02 期 · 2026.12.20</span>
+      <span class="pill page-no">04</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO / COMMAND -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div>
+      <div class="kicker">04 · CHIEF COMMAND <span class="sub">精准表达与传播 / 传播总控台</span></div>
+      <h1 id="heroTitle">今天，只让您拍板<br><em>一件事</em><span class="dot">。</span></h1>
+      <p class="lead">不是选题展板。您拍方向，<b>工单按工位并行推进</b>，豆包做导演与总装，WorkBuddy 做代码视觉和动效，方舟做复杂图，Seedance / AI Mate 做视频；<b>回执进入 runs 后再回填这里（回填链路待接入）</b>。</p>
+
+      <div class="decision" id="decisionBox" aria-live="polite">
+        <div class="skel">正在读取真实机会池…</div>
+      </div>
+    </div>
+
+    <div class="visual" aria-label="本期真实封面与指挥状态">
+      <div class="issue-tag" id="issueTag"><span class="issue-dot"></span><b>ISSUE 02</b><span>2026.12.20 · 决策真相</span></div>
+      <div class="stack" id="visualCards"></div>
+      <div class="status-float" id="visualStatus"></div>
+      <a class="float" href="#weekly" id="weeklyBrief">
+        <div class="ft">本周作品审查 · W52 <span>读取中</span></div>
+        <b>正在读取公开样本…</b>
+        <small>缺数据只标缺口，不编结论</small>
+        <span class="mini-go">打开诊断 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PARALLEL PIPELINE -->
+  <section class="sec" aria-labelledby="pipeTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Parallel Lanes · 并行流水线</div>
+        <h2 class="sec-title" id="pipeTitle">5 个工位同时跑，<em>只在拍板和预算处同步</em></h2>
+        <p class="sec-desc">豆包定分镜和风格；WorkBuddy 做代码视觉与动效；方舟批量出复杂图；Seedance / AI Mate 做视频；豆包最后总装。数据来自 <code>data/command/projects.json</code>，不是手写进度。</p>
+      </div>
+      <div class="sec-side" id="pipeStats">
+        <span class="tag">读取中…</span>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">← 左右滑动看 5 个工位 →</div>
+    <div class="board" role="table" aria-label="并行流水线板">
+      <div class="board-head" role="row">
+        <div role="columnheader">项目 / 状态</div>
+        <div role="columnheader">分镜导演 <small>豆包 · 脚本 / Style Bible / 提示词</small></div>
+        <div role="columnheader">代码视觉 & 动效 <small>WorkBuddy · HTML / SVG / 动画</small></div>
+        <div role="columnheader">复杂图产能 <small>方舟 Seedream · 批量复杂图</small></div>
+        <div role="columnheader">视频生成 <small>Seedance + AI Mate · 分工出镜</small></div>
+        <div role="columnheader">总装 & 回执 <small>豆包 · 合成 / QA / runs</small></div>
+      </div>
+      <div id="pipelineRows">
+        <div class="row"><div class="proj" style="grid-column:1/-1"><b>正在读取流水线数据…</b><small>v42/data/command/projects.json</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEKLY REVIEW -->
+  <section class="sec" id="weekly" aria-labelledby="weekTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Weekly Review · 固定模块</div>
+        <h2 class="sec-title" id="weekTitle">每周作品审查报告：<em>不只打分，讲怎么做更好</em></h2>
+        <p class="sec-desc">按《内容分发铁律 v1.0》的小Lin说 × MrBeast 方法：包装先行、漏斗定位最大漏点、单变量 A/B、连续两周复现才进长期模板库。基于真实公开样本，缺数据就标缺口。</p>
+      </div>
+      <div class="sec-side" id="weekStats">
+        <span class="tag">读取中…</span>
+      </div>
+    </div>
+
+    <div class="review" id="weeklyBox">
+      <div class="review-main"><div class="skel">正在读取每周作品审查数据…</div></div>
+    </div>
+  </section>
+
+  <!-- PRESERVE / FUSE -->
+  <section class="sec" aria-labelledby="keepTitle">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Preserve &amp; Fuse · 原页精华下沉</div>
+        <h2 class="sec-title" id="keepTitle">原页没有被删，<em>好资产全部有去处</em></h2>
+        <p class="sec-desc">深色质感、真实封面、选题卡、制作包、新玩法、复盘条全部保留；只是从“首屏展板”下沉为“证据与素材层”。旧 <code>04-observe.html</code> 留作回退入口。</p>
+      </div>
+      <div class="sec-side"><span class="tag gold">原页好区块：保留 / 融合</span><span class="tag">旧页不覆盖</span></div>
+    </div>
+
+    <div class="shelf" id="shelf">
+      <div class="skel">正在读取原页选题资产…</div>
+    </div>
+
+    <div class="subshelf">
+      <a class="subitem" href="./04-observe.html#playBand"><span class="ico">＋</span><div><b>新玩法 · 真实调用</b><small>去原页制作抽屉，不占首屏</small></div></a>
+      <a class="subitem" href="#weekly"><span class="ico">▶</span><div><b>reviewStrip → 每周审查</b><small>修掉日期不一致被隐藏的问题</small></div></a>
+      <div class="subitem"><span class="ico">◉</span><div><b>制作台草稿 → 工单回执</b><small>localStorage 只当本机草稿，不冒充真实回执</small></div></div>
+      <a class="subitem" href="./04-observe.html#backstage"><span class="ico">≡</span><div><b>后台用量 → 运行记录</b><small>原页保留；模型 / 耗时 / 费用留痕</small></div></a>
+    </div>
+  </section>
+
+  <footer class="foot" id="pageFoot">
+    <div><b>04 传播总控台 · 生产页 v0</b> · 2026-12-26<br>数据源：<code>v42/data/command/projects.json</code> · <code>v42/data/reviews/weekly/latest.json</code> · <code>v42/data/editorial-daily/latest.json</code> · <code>v42/data/observe-daily/latest.json</code> · <code>v42/opportunity-recommendations.json</code>；由 <code>scripts/build_command_data.py</code> 只重组真实字段，不编造进度或费用。</div>
+    <div style="text-align:right">旧页保留：<code>v42/04-observe.html</code><br>新页：<code>v42/04-command.html</code>（导航切换前先验此页）</div>
+  </footer>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div><span class="modal-kicker" id="modalKicker">COMMAND</span><h3 id="modalTitle"></h3></div>
+      <button type="button" class="modal-x" id="modalClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const REPO = 'zhanglingshare/ling-studio';
+  const LS_KEY = 'ling.command.decision.v1';
+  const state = { command:null, weekly:null, editorial:null, opp:null, selected:null, topics:[] };
+
+  const $ = (s, el) => (el||document).querySelector(s);
+  const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pad2 = n => String(n).padStart(2,'0');
+  function fmtDateDot(s){
+    const m = String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/);
+    return m ? (m[1] + '.' + m[2] + '.' + m[3]) : String(s||'—');
+  }
+  function shortDate(s){ const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/); return m ? (m[2]+'.'+m[3]) : fmtDateDot(s); }
+  function fmtNum(n){ return Number(n).toLocaleString('en-US'); }
+  function src(rel){ return './' + String(rel||'').replace(/^\.?\//,''); }
+  async function getJSON(url){
+    const r = await fetch(url, {cache:'no-store'});
+    if(!r.ok) throw new Error(url + ' · HTTP ' + r.status);
+    return r.json();
+  }
+
+  const OPTS = [
+    {key:'A', label:'采纳 · 先出只读分镜包', rec:true, badge:'推荐', desc:'不动钱、不出成片；回 3 个分镜 + 3 版标题 + 5 标签', suffix:'只读分镜包'},
+    {key:'B', label:'只拍包装 A/B', desc:'先做标题与封面假设，不写分镜', suffix:'只拍包装 A/B'},
+    {key:'C', label:'暂缓', desc:'保留候选，等更多付费证据', suffix:'暂缓'},
+    {key:'D', label:'驳回', desc:'移出本周选题池', suffix:'驳回'}
+  ];
+  const OWNERS = {director:'豆包 · 分镜导演', code:'WorkBuddy · 代码视觉', complex:'方舟 Seedream · 复杂图', video:'Seedance / AI Mate · 视频', assembly:'豆包 · 总装 & 回执'};
+  const LANE_STATUS = {blocked_by_decision:'待拍板', waiting:'等待', done:'已完成', ready:'待启动', not_needed:'本轮不做', not_started:'未开工'};
+  const PROJ_STATUS = {
+    awaiting_decision:{label:'待拍板', cls:'now'},
+    packaging_review:{label:'包装复审', cls:'real'},
+    idea_pool:{label:'选题池 · 待拍板', cls:''}
+  };
+
+  /* ---------- load ---------- */
+  Promise.all([
+    getJSON('./data/command/projects.json'),
+    getJSON('./data/reviews/weekly/latest.json'),
+    getJSON('./data/editorial-daily/latest.json')
+  ]).then(([command, weekly, editorial]) => {
+    state.command = command; state.weekly = weekly; state.editorial = editorial;
+    state.opp = (command.projects || []).find(p => p.id === 'opp-001') || (command.projects || [])[0];
+    state.topics = editorial.topics || [];
+    const saved = readDraft();
+    if(saved && OPTS.some(o => o.key === saved.key)) state.selected = saved.key;
+    renderAll();
+  }).catch(err => {
+    console.error(err);
+    const msg = '数据读取失败：' + esc(err.message) + '（请用本地 HTTP 服务或 GitHub Pages 打开，不要直接双击 file://）';
+    $('#decisionBox').innerHTML = '<div class="err">' + msg + '</div>';
+    $('#pipelineRows').innerHTML = '<div class="row"><div class="proj" style="grid-column:1/-1"><b>流水线数据未加载</b><small>' + msg + '</small></div></div>';
+    $('#weeklyBox').innerHTML = '<div class="review-main"><div class="err">' + msg + '</div></div>';
+    $('#shelf').innerHTML = '<div class="err">' + msg + '</div>';
+    $('#weeklyBrief').innerHTML = '<div class="ft">本周作品审查 <span>读取失败</span></div><b>数据未加载</b><small>检查 data/ 路径</small>';
+  });
+
+  function readDraft(){
+    try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch(e){ return null; }
+  }
+  function saveDraft(key){
+    try { localStorage.setItem(LS_KEY, JSON.stringify({key, at:new Date().toISOString(), submitted:false, note:'本机草稿，未提交 GitHub'})); } catch(e){}
+  }
+
+  function renderAll(){
+    const ed = state.editorial || {};
+    const edTopicCount = (ed.topics || []).length;
+    $('#editionPill').textContent = (ed.edition || '第 02 期') + ' · ' + fmtDateDot(ed.date || '');
+    renderHeroVisual();
+    renderDecision();
+    renderPipeline();
+    renderWeekly();
+    renderShelf();
+    $('#dataModePill').innerHTML = '<i></i>只读数据 · 回填待接入';
+  }
+
+  /* ---------- hero visual ---------- */
+  function renderHeroVisual(){
+    const ed = state.editorial || {};
+    const topics = (ed.topics || []).filter(t => (t.covers && ((t.covers['3x4']||[]).length || (t.covers['16x9']||[]).length)));
+    const picks = topics.slice(0,3);
+    const order = picks.length >= 3 ? [picks[1], picks[2], picks[0]] : picks;
+    $('#issueTag').innerHTML = '<span class="issue-dot"></span><b>' + esc(ed.edition || 'ISSUE 02') + '</b><span>' + esc(fmtDateDot(ed.date || '')) + ' · ' + esc(ed.topics && ed.topics[0] ? (ed.topics[0].line || '真实选题') : '真实选题') + '</span>';
+    $('#visualCards').innerHTML = order.map((t,i) => {
+      const cls = i === 0 ? 'left' : (i === 1 ? 'right' : 'main');
+      const cover = (t.covers['3x4'] || [])[0] || (t.covers['16x9'] || [])[0] || '';
+      return '<div class="card ' + cls + '"><img src="' + src(cover) + '" alt="' + esc(t.title || '真实选题封面') + '"></div>';
+    }).join('');
+    const runs = (state.command && state.command.runs_index && Array.isArray(state.command.runs_index.runs)) ? state.command.runs_index.runs.length : 0;
+    const pool = state.opp && state.opp.source ? state.opp.source.pool_total : null;
+    $('#visualStatus').innerHTML = '<span><b>机会池</b> ' + (pool != null ? esc(pool) : '—') + ' 条 · 今日只拍 1 件</span><span><b>真实回执</b> ' + runs + ' 条 · ' + (runs ? '见 runs' : '待首单') + '</span>';
+    const w = state.weekly;
+    if(w){
+      $('#weeklyBrief').innerHTML = '<div class="ft">本周作品审查 · ' + esc(String(w.week||'').replace(/^2026-/,'')) + ' <span>数据截止 ' + esc(shortDate(w.data_cutoff)) + '</span></div>' +
+        '<b>' + esc(w.verdict_short || w.verdict || '') + '</b>' +
+        '<small>封面缺 CTR 验证 · 标签缺搜索数据 · 不编结论</small>' +
+        '<span class="mini-go">打开诊断 →</span>';
+    }
+  }
+
+  /* ---------- decision ---------- */
+  function renderDecision(){
+    const p = state.opp;
+    if(!p){ $('#decisionBox').innerHTML = '<div class="err">opportunity-recommendations.json 中没有可用的首单候选。</div>'; return; }
+    const ev = p.evidence || [];
+    const pool = (p.source && p.source.pool_total) || (state.command.projects||[]).length;
+    const selected = state.selected;
+    const optsHtml = OPTS.map(o => {
+      const on = selected === o.key;
+      return '<button type="button" class="opt' + (on ? ' pick' : '') + '" data-key="' + o.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="key">' + o.key + '</span>' +
+        '<span class="opt-main"><b>' + esc(o.label) + (o.rec ? ' <span class="rec-badge">推荐</span>' : '') + '</b><small>' + esc(o.desc) + '</small></span>' +
+        '</button>';
+    }).join('');
+    const draft = readDraft();
+    const draftNote = draft && draft.key ? '<span class="draft-note" title="仅保存在本机，未提交 GitHub">本机草稿：' + esc(draft.key) + '（未提交）</span>' : '';
+    $('#decisionBox').innerHTML =
+      '<div class="dec-top"><span class="dec-label">当前待拍板 · 首单只读分镜包</span>' +
+        '<span class="dec-date">源数据 ' + esc(fmtDateDot((p.source && p.source.generated_at) || '')) + ' · 2026.12.26</span></div>' +
+      '<h2 class="dec-title">先拍《' + esc(p.title) + '》<span>？</span></h2>' +
+      '<div class="dec-evidence">' +
+        '<span class="ev">机会池 <b>' + esc(pool) + ' 条</b></span>' +
+        '<span class="ev ok">来源 <b>' + ev.length + ' 条 HN 证据</b></span>' +
+        '<span class="ev warn"><span>反证：</span><b>' + esc(p.counterpoint || '见证据原文') + '</b></span>' +
+        '<span class="ev">预算 <b>¥0</b> · 只出方案，不生成</span>' +
+      '</div>' +
+      '<div class="options" role="group" aria-label="拍板选项">' + optsHtml + '</div>' +
+      '<div class="dec-foot">' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+          '<button type="button" class="primary" id="ctaBtn">拍板 · 生成工单 <span aria-hidden="true">→</span></button>' +
+          '<button type="button" class="ghost" id="evidenceBtn">看完整证据</button>' + draftNote +
+        '</div>' +
+        '<div class="flow-hint"><b>拍板后：</b>生成 GitHub Issue → 各工位回执进 runs<br>04 读取 runs 回填（回填链路待接入，不显示假进度）</div>' +
+      '</div>' +
+      '<div class="err" id="decError" role="alert" hidden></div>';
+
+    $('#decisionBox').querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selected = btn.dataset.key;
+        saveDraft(state.selected);
+        renderDecision();
+      });
+    });
+    $('#ctaBtn').addEventListener('click', onDecide);
+    $('#evidenceBtn').addEventListener('click', openEvidenceModal);
+  }
+
+  function onDecide(){
+    const p = state.opp;
+    const err = $('#decError');
+    if(!state.selected){
+      if(err){ err.hidden = false; err.textContent = '先选 A / B / C / D 再拍板。本页不预选，避免不可逆时误点。'; }
+      const first = $('#decisionBox .opt');
+      if(first) first.focus();
+      return;
+    }
+    if(err) err.hidden = true;
+    const opt = OPTS.find(o => o.key === state.selected);
+    const title = '[job] ' + p.wo + ' · ' + p.title + ' · ' + opt.suffix;
+    const body = [
+      '工单：' + p.wo,
+      '项目：' + p.title,
+      '决定：' + opt.key + ' ' + opt.label,
+      '预算：¥0（只读，不出成片）',
+      '证据快照 sha256：' + (p.snapshot_sha256 || '待生成'),
+      '来源：v42/opportunity-recommendations.json#items[0]',
+      '反证：' + (p.counterpoint || '见证据原文'),
+      '验收：3 个分镜 + 3 版标题 + 5 分层标签；不编数据',
+      '提交人：凌哥（GitHub 登录后提交）'
+    ].join('\n');
+    const url = 'https://github.com/' + REPO + '/issues/new?labels=job&title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+    openModal('拍板确认 · 下一屏', '先去 GitHub 提交，才叫真拍板', `
+      <p class="muted">本页是只读静态页：<b>不会自动提交</b>，也不会伪造“已建单”。GitHub 新建 Issue 需要您的账号登录；提交后把 Issue 编号交给回填流程（回填链路待接入）。</p>
+      <div class="issue-box">
+        <div class="issue-h"><b>预填 Issue</b><span>labels: job</span></div>
+        <div class="issue-title">${esc(title)}</div>
+        <pre class="issue-pre" id="issueText">${esc(body)}</pre>
+      </div>
+      <div class="btn-row">
+        <a class="primary" href="${url}" target="_blank" rel="noopener">打开 GitHub 新建工单 ↗</a>
+        <button type="button" class="ghost" id="copyIssueBtn">复制工单正文</button>
+        <button type="button" class="ghost" id="closeIssueBtn">先不提交</button>
+      </div>
+      <p class="fine">凭据不进页面；合并、验收、关单只在 GitHub 由凌哥完成。当前页面不会显示“已完成”。</p>
+    `);
+    const copyBtn = $('#copyIssueBtn');
+    if(copyBtn){
+      copyBtn.addEventListener('click', async () => {
+        const text = title + '\n\n' + body;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = '已复制 ✓';
+        } catch(e) {
+          const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); copyBtn.textContent = '已复制 ✓'; } catch(err){ copyBtn.textContent = '请手动复制'; }
+          ta.remove();
+        }
+      });
+    }
+    const closeBtn = $('#closeIssueBtn'); if(closeBtn) closeBtn.addEventListener('click', closeModal);
+  }
+
+  function openEvidenceModal(){
+    const p = state.opp;
+    const ev = (p && p.evidence) || [];
+    openModal('完整证据 · 拍板依据', (p && p.wo) || 'WO-20261226-idea-0', `
+      <p class="muted">以下为 <code>v42/opportunity-recommendations.json#items[0]</code> 的真实证据字段；只列原始标题、摘要、来源链接，不补造证据。</p>
+      <div class="ev-list">${ev.map(e => `
+        <article class="ev-item">
+          <div class="ev-meta">${esc(e.region || 'source')}${e.id != null ? ' · #' + esc(e.id) : ''}</div>
+          <h4>${esc(e.title || '（无标题）')}</h4>
+          <p>${esc(e.summary || '')}</p>
+          ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">打开原链接 ↗</a>` : ''}
+        </article>`).join('') || '<p class="muted">证据为空。</p>'}</div>
+      <p class="fine">反证：${esc(p && p.counterpoint || '—')}<br>快照 sha256：<code>${esc(p && p.snapshot_sha256 || '—')}</code></p>
+      <div class="btn-row"><button type="button" class="ghost" onclick="document.getElementById('modalClose').click()">关闭</button></div>
+    `);
+  }
+
+  /* ---------- pipeline ---------- */
+  function renderPipeline(){
+    const projects = (state.command && state.command.projects) || [];
+    const runs = (state.command && state.command.runs_index && Array.isArray(state.command.runs_index.runs)) ? state.command.runs_index.runs : [];
+    const pool = (state.opp && state.opp.source && state.opp.source.pool_total != null) ? state.opp.source.pool_total : (projects.length || '—');
+    $('#pipeStats').innerHTML = '<span class="tag gold">机会池 <b>' + esc(pool) + '</b></span>' +
+      '<span class="tag cyan">今日拍板 <b>1</b></span>' +
+      '<span class="tag">真实在途 <b>' + runs.length + '</b> · ' + (runs.length ? '见 runs' : '待首单') + '</span>' +
+      '<span class="tag red">回填 <b>待接入</b></span>';
+
+    $('#pipelineRows').innerHTML = projects.map(p => {
+      const st = PROJ_STATUS[p.status] || {label:p.status || '—', cls:''};
+      const s = p.source || {};
+      let sub = '';
+      if(p.kind === 'opportunity') sub = '机会池 #001 · ' + (s.evidence_count != null ? s.evidence_count : 0) + ' 条证据 · ' + (s.generated_at ? fmtDateDot(s.generated_at) : '');
+      else if(p.kind === 'published_review') sub = '真实已发作品 · ' + (s.date ? shortDate(s.date) : '') + (s.duration_s ? ' · ' + s.duration_s + 's' : '');
+      else if(p.kind === 'editorial_topic') sub = (s.edition || '') + ' · ' + (s.date ? shortDate(s.date) : '') + ' · 选题池';
+      else sub = esc(s.file || '');
+      const lanes = ['director','code','complex','video','assembly'].map(key => {
+        const lane = (p.lanes || {})[key] || {status:'not_started', next:'—'};
+        const label = LANE_STATUS[lane.status] || lane.status || '—';
+        const cls = lane.status === 'blocked_by_decision' ? 'cell gold' : ((lane.status === 'done' || lane.status === 'ready') ? 'cell active' : 'cell wait');
+        return '<div class="' + cls + '" role="cell"><span class="who">' + esc(OWNERS[key]) + ' · ' + esc(label) + '</span><b>' + esc(lane.next || '—') + '</b></div>';
+      }).join('');
+      return '<div class="row" role="row">' +
+        '<div class="proj" role="cell"><b>' + esc(p.title) + '</b><small>' + sub + '</small><span class="st ' + esc(st.cls) + '">' + esc(st.label) + '</span></div>' +
+        lanes + '</div>';
+    }).join('') || '<div class="row"><div class="proj" style="grid-column:1/-1"><b>暂无项目</b><small>projects.json 为空</small></div></div>';
+  }
+
+  /* ---------- weekly ---------- */
+  const GAP_LABEL = {ctr:'CTR', hold_2s:'2 秒留存', hold_5s:'5 秒留存', avg_view:'平均播放', completion_rate:'完播率', search_impressions:'搜索曝光', search_share:'搜索占比', tag_search_terms:'标签搜索词'};
+  function gapText(g){ return GAP_LABEL[g] || g; }
+  function renderWeekly(){
+    const w = state.weekly;
+    if(!w){ $('#weeklyBox').innerHTML = '<div class="review-main"><div class="err">每周审查数据未加载</div></div>'; return; }
+    const works = w.works || [];
+    const gaps = w.data_gaps || [];
+    $('#weekStats').innerHTML = '<span class="tag cyan">样本 <b>' + works.length + ' 条公开作品</b></span>' +
+      '<span class="tag red">缺口 <b>' + esc(gaps.slice(0,3).map(gapText).join(' / ')) + (gaps.length > 3 ? ' …' : '') + '</b></span>' +
+      '<span class="tag gold">数据截止 <b>' + esc(fmtDateDot(w.data_cutoff)) + '</b></span>';
+
+    const worksHtml = works.map(it => {
+      const cover = it.cover_image || '';
+      const thumb = cover ? '<div class="thumb"><img src="' + src(cover) + '" alt="' + esc(it.title||'') + ' 封面"></div>' : '<div class="thumb noimg"><span>无封面</span></div>';
+      return '<div class="work">' + thumb +
+        '<div class="wt">' +
+          '<b>' + esc(it.title || '') + '</b>' +
+          '<small class="diag" title="' + esc(it.diagnosis || '') + '">诊断：' + esc(it.diagnosis || '—') + '</small>' +
+          '<small>建议：<span class="fix"><em>' + esc(it.recommended_title || '—') + '</em></span></small>' +
+          '<small title="' + esc(it.tag_gap || '') + '">标签：' + esc(it.tag_gap || '—') + '</small>' +
+        '</div>' +
+        '<div class="meta">' + (it.duration_s != null ? it.duration_s + 's' : '—') + ' · ' + (it.likes != null ? fmtNum(it.likes) + ' 赞' : '—') + '<span>' + (it.comments != null ? fmtNum(it.comments) + ' 评论' : '—') + '</span></div>' +
+      '</div>';
+    }).join('') || '<div class="err">暂无真实作品样本。</div>';
+
+    const exps = (w.experiments_next_week || []).map((e,i) => {
+      const blocked = e.status === 'blocked_by_data';
+      return '<div class="exp"><span class="num">' + pad2(i+1) + '</span><div><b>' + esc(e.hypothesis || '') + '</b>' +
+        '<small>指标：<em>' + esc((e.metric||[]).map(m => GAP_LABEL[m] || m).join(' / ')) + '</em>' + (blocked ? ' · 状态：待接入后台数据' : '') + '<br>阈值：' + esc(e.threshold || '待与凌哥锁定') + '</small></div></div>';
+    }).join('') || '<div class="muted">暂无实验单。</div>';
+
+    const assets = (w.asset_candidates || []).map(s => {
+      const m = String(s).match(/^([^：:]+)[：:](.*)$/);
+      return '<div class="ab-row"><b>' + esc(m ? m[1] : '候选') + '</b>' + esc(m ? m[2] : s) + '</div>';
+    }).join('');
+
+    $('#weeklyBox').innerHTML =
+      '<div class="review-main">' +
+        '<div class="rv-top"><div class="rv-title"><i></i>' + esc(String(w.week||'').replace(/^(\d{4})-/,'$1 ')) + ' · 本周作品审查</div>' +
+        '<div class="rv-date">数据截止 ' + esc(fmtDateDot(w.data_cutoff)) + ' · 公开页</div></div>' +
+        '<div class="rv-big">本周最大漏点：<em>标题</em>。3/3 条都先输在“抽象 / 行话 / 没有具体后果”。</div>' +
+        '<p class="rv-sub">' + esc(w.verdict || '') + ' <b>不是先怪画面</b>；封面与标签缺少 A/B 与搜索数据，先不编结论。</p>' +
+        '<div class="works">' + worksHtml + '</div>' +
+        '<div class="rv-note">' +
+          '<span class="tag">封面：有建议稿，缺 CTR 验证</span>' +
+          '<span class="tag red">标签：缺搜索词 / 曝光来源</span>' +
+          '<span class="tag red">缺口：' + esc(gaps.map(gapText).join(' · ')) + '</span>' +
+          '<span class="tag">铁律：标题、封面、描述、标签四处语义对齐</span>' +
+        '</div>' +
+      '</div>' +
+      '<aside class="rv-side">' +
+        '<h3>下周 3 个单变量实验</h3>' +
+        '<p>一次只改一个变量；每个实验先写预测、阈值、负责人，再开单。缺后台数据时只记假设，不下结论。</p>' +
+        exps +
+        '<div class="assetbox"><div class="ab-h">本周资产库候选 <span>连续两周复现才入长期库</span></div>' + assets + '</div>' +
+        '<div class="foot"><b>顶级高手逻辑不是花活：</b>包装先行 → 前 30 秒兑现 → 单变量实验 → 连续两周复现才写入长期模板库。</div>' +
+      '</aside>';
+  }
+
+  /* ---------- shelf ---------- */
+  function renderShelf(){
+    const topics = state.topics || [];
+    if(!topics.length){ $('#shelf').innerHTML = '<div class="err">编辑选题数据为空。</div>'; return; }
+    $('#shelf').innerHTML = topics.map((t,i) => {
+      const cover = (t.covers && ((t.covers['3x4']||[])[0] || (t.covers['16x9']||[])[0])) || '';
+      const img = cover ? '<div class="kimg"><img src="' + src(cover) + '" alt="' + esc(t.title||'') + '"></div>' : '<div class="kimg noimg"><span>无封面<br>素材待补</span></div>';
+      return '<article class="keep" data-topic="' + i + '" tabindex="0" role="button" aria-label="打开制作包：' + esc(t.title||'') + '">' +
+        img +
+        '<div class="kbody">' +
+          '<div><span class="kk">原页选题卡 → 作品与素材库 · #' + esc(t.no || pad2(i+1)) + '</span><b>' + esc(t.title || '') + '</b>' +
+          '<small>' + (cover ? '保留封面' : '无封面文件') + ' / 4 镜分镜 / 4 档口播 / 标题 / SEO / 红队审查</small></div>' +
+          '<div class="krow"><span class="gold">保留</span><span>' + (cover ? '真实封面' : '无封面 · 仍可下钻') + '</span><span>制作包可下钻</span></div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    $('#shelf').querySelectorAll('.keep').forEach(el => {
+      const open = () => openTopicModal(Number(el.dataset.topic));
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } });
+    });
+  }
+
+  function openTopicModal(idx){
+    const t = state.topics[idx];
+    if(!t) return;
+    const covers = t.covers || {};
+    const coverHtml = ['3x4','16x9'].map(k => {
+      const arr = covers[k] || [];
+      return arr.length ? '<figure class="topic-cover"><img src="' + src(arr[0]) + '" alt="' + esc(t.title||'') + ' ' + k + ' 封面"><figcaption>' + k + ' · 真实原页封面</figcaption></figure>' : '';
+    }).join('');
+    const titles = (t.pack && t.pack.titles && t.pack.titles.length) ? t.pack.titles.map(x => '<li><span>' + esc(x.tag) + '</span>' + esc(x.text) + '</li>').join('') : (t.titles||[]).map(x => '<li>' + esc(x) + '</li>').join('');
+    const tags5 = (t.pack && t.pack.tags5 && t.pack.tags5.length) ? t.pack.tags5.map(x => '<span class="tag">' + esc(x.layer) + ' · <b>#' + esc(x.tag) + '</b></span>').join('') : (t.hashtags||[]).map(x => '<span class="tag">#' + esc(x) + '</span>').join('');
+    const shots = (t.storyboard || []).map((s,i) => '<div class="shot"><div class="shot-h"><span>' + pad2(i+1) + '</span><b>' + esc(s.time || '') + '</b></div><p><b>画面：</b>' + esc(s.shot || '') + '</p><p><b>口播：</b>' + esc(s.voice || '') + '</p><p><b>转场：</b>' + esc(s.transition || '') + '</p></div>').join('');
+    const oral = t.oral || {};
+    const oralHtml = ['30','60','90','deep'].filter(k => oral[k]).map(k => '<details class="oral"><summary>' + (k === 'deep' ? '长版 / 深度口播' : k + ' 秒口播') + '</summary><p>' + esc(oral[k]) + '</p></details>').join('');
+    const seo = t.seo || {};
+    const seoHtml = ['core','longtail','semantic'].map(k => (seo[k] && seo[k].length) ? '<div class="seo-row"><b>' + ({core:'核心搜索词',longtail:'长尾意图',semantic:'语义关联'}[k]) + '</b>' + seo[k].map(x => '<span class="tag">' + esc(x) + '</span>').join('') + '</div>' : '').join('');
+    const red = t.red_team || {};
+    openModal('原页制作包 · #' + (t.no || pad2(idx+1)), t.title || '选题制作包', `
+      ${coverHtml ? '<div class="topic-covers">' + coverHtml + '</div>' : '<p class="muted">该题在原页暂无封面文件；制作包其他字段仍在。</p>'}
+      <div class="topic-sec"><h4>核心判断</h4><p>${esc(t.core_thesis || '—')}</p></div>
+      ${red.challenge ? `<div class="topic-sec warnbox"><h4>红队挑战</h4><p>${esc(red.challenge)}</p>${red.fix ? `<p class="fine">修改建议：${esc(red.fix)}</p>` : ''}</div>` : ''}
+      <div class="topic-grid">
+        <div class="topic-sec"><h4>标题 3 版</h4><ul class="title-list">${titles || '<li>—</li>'}</ul></div>
+        <div class="topic-sec"><h4>5 个分层标签</h4><div class="tag-row">${tags5 || '<span class="muted">—</span>'}</div></div>
+      </div>
+      <div class="topic-sec"><h4>4 镜分镜</h4><div class="shots">${shots || '<p class="muted">—</p>'}</div></div>
+      <div class="topic-sec"><h4>口播档位</h4>${oralHtml || '<p class="muted">—</p>'}</div>
+      <div class="topic-sec"><h4>SEO / 搜索</h4>${seoHtml || '<p class="muted">—</p>'}</div>
+      <div class="btn-row">
+        <a class="primary" href="./04-observe.html" target="_blank" rel="noopener">打开原页制作包 ↗</a>
+        <button type="button" class="ghost" onclick="document.getElementById('modalClose').click()">关闭</button>
+      </div>
+      <p class="fine">原页无 URL 深链；打开旧页后在选题区点同一题即可继续用新玩法。以上字段直接来自 <code>data/editorial-daily/latest.json</code>，未改写。</p>
+    `);
+  }
+
+  /* ---------- modal ---------- */
+  let lastFocus = null;
+  function openModal(kicker, title, html){
+    lastFocus = document.activeElement;
+    $('#modalKicker').textContent = kicker || 'COMMAND';
+    $('#modalTitle').textContent = title || '';
+    $('#modalBody').innerHTML = html || '';
+    $('#modalBackdrop').hidden = false;
+    document.body.classList.add('modal-open');
+    const closeBtn = $('#modalClose'); if(closeBtn) closeBtn.focus();
+  }
+  function closeModal(){
+    $('#modalBackdrop').hidden = true;
+    $('#modalBody').innerHTML = '';
+    document.body.classList.remove('modal-open');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $('#modalClose').addEventListener('click', closeModal);
+  $('#modalBackdrop').addEventListener('click', e => { if(e.target === $('#modalBackdrop')) closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('#modalBackdrop').hidden) closeModal(); });
+})();
+</script>
+</body>
+</html>
