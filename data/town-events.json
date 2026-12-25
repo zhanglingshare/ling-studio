@@ -1,6 +1,6 @@
 {
   "schema": "ling-town.events/v1",
-  "generated_at": "2026-12-24T14:42:36+00:00",
+  "generated_at": "2026-12-25T14:35:24+00:00",
   "source": "public/data/changes.json + github-snapshot.json",
   "note": "只包含已有角色的公开仓库变动。simulated 全为 false。SHA 变化不是部署成功，也不是功能验收。未映射仓库列在 unmapped，不生成人物。",
   "unmapped": [
@@ -905,6 +905,57 @@
         {
           "label": "原始提交（不等于功能验收）",
           "ref": "https://github.com/zhanglingshare/yutai-demo/commit/c6a468ed78f6c50573d1fcf2d7c3b8ef036bd381"
+        }
+      ]
+    },
+    {
+      "id": "gh-grade7-math-visualized-7939734a7680af8a0890c0b4f07745d02a2aea7d",
+      "project_id": "math",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-25T14:35:14+00:00",
+      "title": "代码更新：看得见的初一数学",
+      "summary": "默认分支 SHA 由 4a58f0d 变为 7939734。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/grade7-math-visualized/commit/7939734a7680af8a0890c0b4f07745d02a2aea7d"
+        }
+      ]
+    },
+    {
+      "id": "gh-huiyang-simulator-5b9be5fa0d167bc2b89e47b0cfeebce40d5b54c4",
+      "project_id": "hy",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-25T14:35:14+00:00",
+      "title": "代码更新：惠阳沙盘",
+      "summary": "默认分支 SHA 由 9c64b79 变为 5b9be5f。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huiyang-simulator/commit/5b9be5fa0d167bc2b89e47b0cfeebce40d5b54c4"
+        }
+      ]
+    },
+    {
+      "id": "gh-huizhou-radar-e71c9f0df4219e4e1adf9d7c4d6d1e842efa2517",
+      "project_id": "hz",
+      "kind": "github_change",
+      "change_kind": "sha_changed",
+      "source": "github",
+      "simulated": false,
+      "occurred_at": "2026-12-25T14:35:14+00:00",
+      "title": "代码更新：八区情报雷达",
+      "summary": "默认分支 SHA 由 726b5a7 变为 e71c9f0。SHA 变化不等于部署成功，也不等于功能验收；页面与行为仍需单独检查。",
+      "evidence": [
+        {
+          "label": "原始提交（不等于功能验收）",
+          "ref": "https://github.com/zhanglingshare/huizhou-radar/commit/e71c9f0df4219e4e1adf9d7c4d6d1e842efa2517"
         }
       ]
     }
