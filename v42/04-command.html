@@ -410,7 +410,7 @@ a.subitem:hover{border-color:var(--line-strong);background:rgba(14,28,46,.7)}
     <div>
       <div class="kicker">04 · CHIEF COMMAND <span class="sub">精准表达与传播 / 传播总控台</span></div>
       <h1 id="heroTitle">今天，只让您拍板<br><em>一件事</em><span class="dot">。</span></h1>
-      <p class="lead">不是选题展板。您拍方向，<b>工单按工位并行推进</b>，豆包做导演与总装，WorkBuddy 做代码视觉和动效，方舟做复杂图，Seedance / AI Mate 做视频；<b>回执进入 runs 后再回填这里（回填链路待接入）</b>。</p>
+      <p class="lead">不是选题展板。您拍方向，<b>工单按工位并行推进</b>，豆包做导演与总装，WorkBuddy 做代码视觉和动效，方舟做复杂图，AI MATE 做视频；<b>回执进入 runs 后再回填这里（回填链路待接入）</b>。</p>
 
       <div class="decision" id="decisionBox" aria-live="polite">
         <div class="skel">正在读取真实机会池…</div>
@@ -436,7 +436,7 @@ a.subitem:hover{border-color:var(--line-strong);background:rgba(14,28,46,.7)}
       <div>
         <div class="sec-kicker">Parallel Lanes · 并行流水线</div>
         <h2 class="sec-title" id="pipeTitle">5 个工位同时跑，<em>只在拍板和预算处同步</em></h2>
-        <p class="sec-desc">豆包定分镜和风格；WorkBuddy 做代码视觉与动效；方舟批量出复杂图；Seedance / AI Mate 做视频；豆包最后总装。数据来自 <code>data/command/projects.json</code>，不是手写进度。</p>
+        <p class="sec-desc">豆包定分镜和风格；WorkBuddy 做代码视觉与动效；方舟批量出复杂图；AI MATE 做视频；豆包最后总装。数据来自 <code>data/command/projects.json</code>，不是手写进度。</p>
       </div>
       <div class="sec-side" id="pipeStats">
         <span class="tag">读取中…</span>
@@ -450,7 +450,7 @@ a.subitem:hover{border-color:var(--line-strong);background:rgba(14,28,46,.7)}
         <div role="columnheader">分镜导演 <small>豆包 · 脚本 / Style Bible / 提示词</small></div>
         <div role="columnheader">代码视觉 & 动效 <small>WorkBuddy · HTML / SVG / 动画</small></div>
         <div role="columnheader">复杂图产能 <small>方舟 Seedream · 批量复杂图</small></div>
-        <div role="columnheader">视频生成 <small>Seedance + AI Mate · 分工出镜</small></div>
+        <div role="columnheader">视频生成 <small>AI MATE · 全部视频镜头</small></div>
         <div role="columnheader">总装 & 回执 <small>豆包 · 合成 / QA / runs</small></div>
       </div>
       <div id="pipelineRows">
@@ -547,7 +547,7 @@ a.subitem:hover{border-color:var(--line-strong);background:rgba(14,28,46,.7)}
     {key:'C', label:'暂缓', desc:'保留候选，等更多付费证据', suffix:'暂缓'},
     {key:'D', label:'驳回', desc:'移出本周选题池', suffix:'驳回'}
   ];
-  const OWNERS = {director:'豆包 · 分镜导演', code:'WorkBuddy · 代码视觉', complex:'方舟 Seedream · 复杂图', video:'Seedance / AI Mate · 视频', assembly:'豆包 · 总装 & 回执'};
+  const OWNERS = {director:'豆包 · 分镜导演', code:'WorkBuddy · 代码视觉', complex:'方舟 Seedream · 复杂图', video:'AI MATE · 视频', assembly:'豆包 · 总装 & 回执'};
   const LANE_STATUS = {blocked_by_decision:'待拍板', waiting:'等待', done:'已完成', ready:'待启动', not_needed:'本轮不做', not_started:'未开工'};
   const PROJ_STATUS = {
     awaiting_decision:{label:'待拍板', cls:'now'},

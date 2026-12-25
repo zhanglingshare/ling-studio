@@ -52,7 +52,7 @@
 
 **上：并行流水线板（核心）**
 - 顶栏标题：`并行流水线 · 5 个工位同时跑，只在拍板和预算处同步`
-- 列：项目 / 分镜导演·豆包 / 代码视觉&动效·WorkBuddy / 复杂图·方舟 Seedream / 视频·Seedance+AI Mate / 总装&回执·豆包
+- 列：项目 / 分镜导演·豆包 / 代码视觉&动效·WorkBuddy / 复杂图·方舟 Seedream / 视频·AI MATE / 总装&回执·豆包
 - 3 行项目，数据从附件 `command-projects.example.json` 读取（可内嵌为 `<script type="application/json">`）：
   1. `AI 订阅用量与对比面板` · 待拍板 · 预算 ¥0
   2. `《谁来买单？》包装复审` · 真实已发作品 · 包装复审
