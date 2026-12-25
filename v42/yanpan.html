@@ -1394,7 +1394,7 @@
       var st = it.status, busy = state.busyId === it.id;
       var cls = 'ei-item ' + (st === 'pending' ? 'pending ' : '') + (busy ? 'busy' : '');
       var badge = busy ? '<span class="ei-st busy"><span class="ei-spin"></span>云端专家分析中…</span>' : '<span class="ei-st '+esc(st)+'">'+esc(statusLabel(st))+'</span>';
-      var src = it.source === 'file' ? '<span class="ei-src file">本机 Excel 汇总</span>' : (it.source === 'pems' ? '<span class="ei-src">PEMS 只读快照</span>' : '<span class="ei-src">老板猜想</span>');
+      var src = it.source === 'studio' ? '<span class="ei-src file">李国强工作室 · 3 份材料</span>' : (it.source === 'file' ? '<span class="ei-src file">本机 Excel 汇总</span>' : (it.source === 'pems' ? '<span class="ei-src">PEMS 只读快照</span>' : '<span class="ei-src">老板猜想</span>'));
       var actions = '';
       if(st === 'pending' && !busy){
         actions = '<div class="ei-actions">' +
