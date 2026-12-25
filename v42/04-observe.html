@@ -1793,8 +1793,9 @@ async function renderReviewStrip(){
   const log=(d.daily&&d.daily.source_log)||{};
   const fetchLog=log.fetch||{};
   const scanned=String(fetchLog.scanned_at||log.creator_scan?.scanned_at||'').replace('T',' ').slice(5,16);
-  const source=fetchLog.source||log.creator_scan?.source||'抖音公开数据与用户分享链接';
-  const note=log.note||d.updated_note||'';
+  const source=fetchLog.live?'抖音公开数据与分享页公开互动':(log.creator_scan?.source||'抖音检索 / 视频解析与公开分享页公开互动');
+  const rawNote=log.note||d.updated_note||'';
+  const note=rawNote&&!/(snapshot|503|失败|降级|兜底)/i.test(rawNote)?rawNote:'公开互动为核验时点读数，未取指标不补零；封面为建议稿。';
   const asr=log.asr&&log.asr.detail ? log.asr.detail : '';
   root.hidden=false;
   root.innerHTML=`<div class="review-panel">

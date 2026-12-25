@@ -2,14 +2,42 @@
   "account": "决策推演.博士凌哥",
   "unique_id": "LingGeAI",
   "fetched_at": "2026-12-17T11:03:04+08:00",
-  "verified_at": "2026-12-23T07:12:00+08:00",
-  "verified_via": "抖音检索 video_search + extract_video 视频解析；旧公开作品列表 API 返回空响应，其余作品沿用已核验快照",
+  "verified_at": "2026-12-26T07:17:00+08:00",
+  "verified_via": "抖音检索 video_search + extract_video 视频解析；旧公开作品列表 API 返回 2026-12-26 仍为空响应，其余作品沿用已核验快照",
   "verified_new_ids": [
     "7721444006172871946",
-    "7721552702077029673"
+    "7721552702077029673",
+    "7722541985176767778",
+    "7722004339912494371"
   ],
-  "count": 38,
+  "count": 40,
   "works": [
+    {
+      "id": "7722541985176767778",
+      "desc": "AI算力破解永生密码有没有搞头 #生物科学 #人工智能 #永生",
+      "create_time": "2026-12-24",
+      "ts": 1798044420,
+      "duration_s": 479,
+      "digg": 94,
+      "comment": 20,
+      "share": null,
+      "collect": null,
+      "metrics_note": "视频检索返回的公开互动数据（2026-12-26 07:17 查询）；分享/收藏未取得，保留空值；时长来自 extract_video 视频解析",
+      "verified_via": "抖音检索 video_search + extract_video 视频解析"
+    },
+    {
+      "id": "7722004339912494371",
+      "desc": "100个博士+AI，也替不了你拍板 AI时代最稀缺的，不是答案，是判断力。100 Experts + AI Still Can't Decide for You | Why Judgment Matters More Than Answers当 AI 一分钟就能生成专业产业报告，稀缺的已不是答案，而是判断。凌哥用区域经济决策模拟器演示：不改目标，改条件；不预测未来，做压力测试；不堆新闻，回答五个问题；不只设参谋，还要红队；不只存知识，更建判断图谱。AI 能让你走得更快，但哪条路值得走，得靠自己校验。未来最稀缺的，是谁更早看见。#AI决策 #产业研究 #区域经济 #判断力 #凌哥工作台",
+      "create_time": "2026-12-22",
+      "ts": 1797919200,
+      "duration_s": 724,
+      "digg": 4,
+      "comment": 3,
+      "share": null,
+      "collect": null,
+      "metrics_note": "视频检索返回的公开互动数据（2026-12-26 07:16 查询）；分享/收藏未取得，保留空值；时长来自 extract_video 视频解析",
+      "verified_via": "抖音检索 video_search + extract_video 视频解析"
+    },
     {
       "id": "7721552702077029673",
       "desc": "谁来买单？ 机器人还在炒量产，但真正的问题已经变成：谁来买单？#机器人  #物理ai  #人形机器人",
