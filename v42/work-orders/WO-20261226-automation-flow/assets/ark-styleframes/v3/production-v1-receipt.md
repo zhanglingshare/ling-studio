@@ -14,3 +14,9 @@
 - **原因**：`projects.json` 原来只有机会池 / 已发作品 / 编辑选题三行，`WO-20261226-automation-flow` 没进入 04 流水线；同时其他页统一导航 `ling-fluent.js` 的 04 入口仍指旧 `04-observe.html`，所以从别的页点 04 会回到旧页。
 - **修复**：`build_command_data.py` 从真实工单文件读取并生成第 4 行 `wo-20261226-automation-flow`（主稿 5008 汉字、12 关键镜、P0 5 + P1 3、V3 底图 2 张、deliver 0 件、runs 0 条）；首屏新增「在制工单」条；流水线第一行显示五工位真实状态（豆包已完成 / WorkBuddy 进行中 / 方舟样图已出 / AI MATE 待启动 / 总装等回执）；`ling-fluent.js` 04 入口改指 `04-command.html?v=20261226-g1`，并把 7 个页面的脚本 URL 加版本参数破缓存。
 - **仍不造假**：WorkBuddy 回传 0 件；真实回执 0 条；AI MATE 未启动。
+
+## v1.2 · 撤下误当「今日待拍板首单」的外部 AI 订阅候选（2026-12-26）
+
+- **问题**：04 首屏此前读取 `opportunity-recommendations.json#items[0]`，把 Hacker News 外部机会池的《AI订阅用量与限制可视化对比面板》当成「今日待拍板首单」并标「推荐」；凌哥从未确认该选题，这是把外部灵感线索误当编辑选题，已全部撤下。
+- **修复**：`build_command_data.py` 不再把 opportunity 外部候选写入 `projects.json`（外部机会池只保留为底层灵感数据，不进 04 选题/待拍板）；首屏改为唯一真实在制工单 `WO-20261226-automation-flow`：大字「5008 字主稿」、标题「一个人，怎么长出一支队伍。」、五工位状态卡、下一步闸门；`runs-index.pending_wo` 改为该工单。
+- **真实验证**：页面正文与 `projects.json` 无「AI订阅」；项目表为 3 行：在制工单 / 周审样本《谁来买单？》/ 编辑选题《纠结，是路太少还是不敢走》；移动端 390 无溢出，Console 0 报错。

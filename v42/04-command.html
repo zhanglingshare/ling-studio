@@ -438,6 +438,18 @@ body:before{background-image:linear-gradient(rgba(255,255,255,.022) 1px,transpar
 .g-brief:hover{border-color:rgba(96,231,234,.46);transform:translateY(-1px)}
 .g-brief .ft{color:var(--cyan)}
 .g-brief .mini-go{color:var(--gold2)}
+/* 首屏在制工单：五工位卡片 */
+.g-num.long{font-size:clamp(84px,8.6vw,138px);letter-spacing:-.06em}
+.wo-lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:4px 0 12px}
+.wo-lane{border:1px solid rgba(255,255,255,.10);border-radius:9px;background:rgba(8,8,9,.62);padding:9px 9px 8px;min-width:0}
+.wo-lane small{display:block;font-size:9.5px;color:var(--dim);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wo-lane b{display:block;font-size:12px;margin:3px 0 3px;color:#efe9e2;font-weight:750}
+.wo-lane span{display:block;font-size:10px;color:#9d9690;line-height:1.45}
+.wo-lane.done{border-color:rgba(96,231,234,.28)}
+.wo-lane.done b{color:#b9f3f4}
+.wo-lane.run{border-color:rgba(255,138,42,.50);background:linear-gradient(180deg,rgba(255,122,26,.10),rgba(8,8,9,.65))}
+.wo-lane.run b{color:var(--gold2)}
+@media (max-width:820px){.wo-lanes{grid-template-columns:1fr 1fr}.wo-lane span{font-size:9.5px}}
 /* 在制工单条：让 5000 字长片任务在首屏可见 */
 .g-activewo{display:flex;align-items:flex-start;gap:10px;width:min(620px,100%);margin-top:12px;border:1px solid rgba(255,138,42,.30);border-radius:12px;background:linear-gradient(135deg,rgba(255,122,26,.10),rgba(8,8,9,.80));padding:11px 14px;box-shadow:0 14px 36px rgba(0,0,0,.3)}
 .g-activewo[hidden]{display:none}
@@ -577,13 +589,13 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   <!-- HERO / COMMAND · 惠阳 G 稿视觉语言：左侧留黑压大字，右侧竖直光柱 -->
   <section class="hero g-hero" aria-labelledby="heroTitle">
     <div class="hero-copy">
-      <div class="kicker">04 · CHIEF COMMAND <span class="sub">精准表达与传播 / 传播总控台</span></div>
-      <div class="g-count" aria-hidden="true"><span class="g-num" id="oppCount">0</span><span class="g-unit">条机会<small>今天，只拍 1 件</small></span></div>
-      <h1 id="heroTitle">今天，只让您拍板<br><em>一件事</em><span class="dot">。</span></h1>
-      <p class="lead">不是选题展板。您拍方向，<b>工单按工位并行推进</b>，豆包做导演与总装，WorkBuddy 做代码视觉和动效，方舟做复杂图，AI MATE 做视频；<b>回执进入 runs 后再回填这里（回填链路待接入）</b>。</p>
+      <div class="kicker">04 · CHIEF COMMAND <span class="sub">精准表达与传播 / 本周在制工单</span></div>
+      <div class="g-count" aria-hidden="true"><span class="g-num long" id="mainNum">0</span><span class="g-unit">字主稿<small>12 个关键镜 · 1 单在制</small></span></div>
+      <h1 id="heroTitle">一个人，怎么长出<br><em>一支队伍</em><span class="dot">。</span></h1>
+      <p class="lead">这是 04 本周唯一在制工单：<b>《我把工作拆成了一条河》</b>。主稿 5008 汉字 → 12 个关键镜 → WorkBuddy P0 5 件 → 方舟底图 → AI MATE 视频 → 总装回执；<b>回执没到之前，不显示假进度</b>。</p>
 
       <div class="decision" id="decisionBox" aria-live="polite">
-        <div class="skel">正在读取真实机会池…</div>
+        <div class="skel">正在读取在制工单…</div>
       </div>
 
       <a class="float g-brief" href="#weekly" id="weeklyBrief">
@@ -593,7 +605,6 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
         <span class="mini-go">打开诊断 →</span>
       </a>
 
-      <div class="g-activewo" id="activeWo" hidden></div>
     </div>
 
     <!-- 原页真实封面/状态保留，但在 G 稿首屏中隐藏，不干扰光柱主视觉；真实作品在周审区仍展示 -->
@@ -675,7 +686,7 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   </section>
 
   <footer class="foot" id="pageFoot">
-    <div><b>04 传播总控台 · 生产页 v1.1（惠阳 G 稿视觉 + 脉冲动效 + 在制工单）</b> · 2026-12-26<br>数据源：<code>v42/data/command/projects.json</code> · <code>v42/data/reviews/weekly/latest.json</code> · <code>v42/data/editorial-daily/latest.json</code> · <code>v42/data/observe-daily/latest.json</code> · <code>v42/opportunity-recommendations.json</code>；由 <code>scripts/build_command_data.py</code> 只重组真实字段，不编造进度或费用。</div>
+    <div><b>04 传播总控台 · 生产页 v1.2（惠阳 G 稿 · 首屏只显示真实在制工单）</b> · 2026-12-26<br>数据源：<code>v42/data/command/projects.json</code> · <code>v42/data/reviews/weekly/latest.json</code> · <code>v42/data/editorial-daily/latest.json</code> · <code>v42/data/observe-daily/latest.json</code> · <code>v42/work-orders/WO-20261226-automation-flow/</code>；由 <code>scripts/build_command_data.py</code> 只重组真实字段，不编造进度或费用。外部机会池不进入 04 选题或待拍板。</div>
     <div style="text-align:right">旧页保留：<code>v42/04-observe.html</code><br>新页：<code>v42/04-command.html</code>（导航切换前先验此页）</div>
   </footer>
 
@@ -737,7 +748,6 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     getJSON('./data/editorial-daily/latest.json')
   ]).then(([command, weekly, editorial]) => {
     state.command = command; state.weekly = weekly; state.editorial = editorial;
-    state.opp = (command.projects || []).find(p => p.id === 'opp-001') || (command.projects || [])[0];
     state.topics = editorial.topics || [];
     state.wo = (command.projects || []).find(p => p.kind === 'work_order') || null;
     const saved = readDraft();
@@ -789,8 +799,7 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
     const edTopicCount = (ed.topics || []).length;
     $('#editionPill').textContent = (ed.edition || '第 02 期') + ' · ' + fmtDateDot(ed.date || '');
     renderHeroVisual();
-    renderActiveWo();
-    renderDecision();
+    renderWoCard();
     renderPipeline();
     renderWeekly();
     renderShelf();
@@ -823,9 +832,8 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
       return '<div class="card ' + cls + '"><img src="' + src(cover) + '" alt="' + esc(t.title || '真实选题封面') + '"></div>';
     }).join('');
     const runs = (state.command && state.command.runs_index && Array.isArray(state.command.runs_index.runs)) ? state.command.runs_index.runs.length : 0;
-    const pool = state.opp && state.opp.source ? state.opp.source.pool_total : null;
-    if($('#visualStatus')) $('#visualStatus').innerHTML = '<span><b>机会池</b> ' + (pool != null ? esc(pool) : '—') + ' 条 · 今日只拍 1 件</span><span><b>真实回执</b> ' + runs + ' 条 · ' + (runs ? '见 runs' : '待首单') + '</span>';
-    animateCount($('#oppCount'), pool);
+    if($('#visualStatus')) $('#visualStatus').innerHTML = '<span><b>在制工单</b> ' + (state.wo ? '1' : '0') + ' 单 · 只盯这一件</span><span><b>真实回执</b> ' + runs + ' 条 · ' + (runs ? '见 runs' : '待首单') + '</span>';
+    animateCount($('#mainNum'), state.wo && state.wo.source ? state.wo.source.article_chars : 0);
     const w = state.weekly;
     if(w){
       $('#weeklyBrief').innerHTML = '<div class="ft">本周作品审查 · ' + esc(String(w.week||'').replace(/^2026-/,'')) + ' <span>数据截止 ' + esc(shortDate(w.data_cutoff)) + '</span></div>' +
@@ -833,6 +841,35 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
         '<small>封面缺 CTR 验证 · 标签缺搜索数据 · 不编结论</small>' +
         '<span class="mini-go">打开诊断 →</span>';
     }
+  }
+
+  /* ---------- active work order (04 首屏唯一在制任务) ---------- */
+  function renderWoCard(){
+    const box = $('#decisionBox'); const w = state.wo;
+    if(!w){ box.innerHTML = '<div class="err">在制工单未加载：data/command/projects.json 中没有 work_order。</div>'; return; }
+    const s = w.source || {}, lanes = w.lanes || {};
+    const defs = [['director','分镜导演','豆包'],['code','代码视觉 & 动效','WorkBuddy'],['complex','复杂图','方舟 Seedream'],['video','视频','AI MATE'],['assembly','总装 & 回执','豆包']];
+    const lanesHtml = defs.map(function(d){
+      const k = d[0], l = lanes[k] || {};
+      const cls = l.status === 'done' ? 'done' : (l.status === 'in_progress' ? 'run' : (l.status === 'review' ? 'run' : 'wait'));
+      return '<div class="wo-lane ' + cls + '"><small>' + esc(d[2]) + ' · ' + esc(d[1]) + '</small><b>' + esc(LANE_STATUS[l.status] || l.status || '—') + '</b><span>' + esc(l.next || '—') + '</span></div>';
+    }).join('');
+    box.innerHTML =
+      '<div class="dec-top"><span class="dec-label">在制工单 · 今天只盯这一件</span><span class="dec-date">' + esc(w.wo) + ' · 预算 ¥0</span></div>' +
+      '<h2 class="dec-title">《我把工作拆成了一条河》<span> → 一个人，怎么长出一支队伍</span></h2>' +
+      '<div class="dec-evidence">' +
+        '<span class="ev ok">主稿 <b>' + esc(s.article_chars) + ' 汉字</b></span>' +
+        '<span class="ev">关键镜 <b>' + esc(s.key_shots) + '</b></span>' +
+        '<span class="ev">P0 <b>' + esc(s.p0_count) + ' 件</b> · P1 ' + esc(s.p1_count) + ' 件</span>' +
+        '<span class="ev">风格 <b>' + esc(s.style || '惠阳 G 稿') + '</b></span>' +
+        '<span class="ev warn">真实回执 <b>0 条</b></span>' +
+      '</div>' +
+      '<div class="wo-lanes">' + lanesHtml + '</div>' +
+      '<div class="dec-foot"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+        '<a class="primary" href="https://github.com/zhanglingshare/ling-studio/blob/main/v42/work-orders/WO-20261226-automation-flow/WorkBuddy-分镜派工表.md" target="_blank" rel="noopener">看 WorkBuddy 派工表 ↗</a>' +
+        '<a class="ghost" href="./work-orders/WO-20261226-automation-flow/assets/ark-styleframes/v3/V3-04-command-pulse.mp4" target="_blank" rel="noopener">看 G 稿动效样 ↗</a>' +
+        '<a class="ghost" href="./04-observe.html" target="_blank" rel="noopener">原页制作包 ↗</a>' +
+      '</div><div class="flow-hint"><b>下一步：</b>WorkBuddy P0 回执 → 凌哥验收 → 再排 P1 / 批量底图 / AI MATE 镜头<br>WorkBuddy 回传 <b>' + esc(s.delivered_files || 0) + '</b> 件，不显示假进度</div></div>';
   }
 
   /* ---------- decision ---------- */
@@ -958,11 +995,10 @@ code{color:#ffcfa0;background:rgba(255,138,42,.07);border-color:rgba(255,138,42,
   function renderPipeline(){
     const projects = (state.command && state.command.projects) || [];
     const runs = (state.command && state.command.runs_index && Array.isArray(state.command.runs_index.runs)) ? state.command.runs_index.runs : [];
-    const pool = (state.opp && state.opp.source && state.opp.source.pool_total != null) ? state.opp.source.pool_total : (projects.length || '—');
-    $('#pipeStats').innerHTML = (state.wo ? '<span class="tag gold">在制工单 <b>1</b> · WorkBuddy 进行中</span>' : '') +
-      '<span class="tag gold">机会池 <b>' + esc(pool) + '</b></span>' +
-      '<span class="tag cyan">今日拍板 <b>1</b></span>' +
-      '<span class="tag">真实在途 <b>' + runs.length + '</b> · ' + (runs.length ? '见 runs' : '待首单') + '</span>' +
+    const wo = state.wo || {};
+    $('#pipeStats').innerHTML = (state.wo ? '<span class="tag gold">在制工单 <b>1</b> · WorkBuddy 进行中</span>' +
+      '<span class="tag cyan">主稿 <b>' + esc((wo.source||{}).article_chars || '—') + ' 汉字</b> · ' + esc((wo.source||{}).key_shots || '—') + ' 关键镜</span>' : '') +
+      '<span class="tag">真实回执 <b>' + runs.length + '</b> · ' + (runs.length ? '见 runs' : '待首单') + '</span>' +
       '<span class="tag red">回填 <b>待接入</b></span>';
 
     $('#pipelineRows').innerHTML = projects.map(p => {

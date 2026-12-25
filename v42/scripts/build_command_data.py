@@ -85,38 +85,8 @@ def main():
             },
         })
 
-    first = opp["items"][0]
-    first_snapshot = hashlib.sha256(json.dumps(first, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
-    projects.append({
-        "id": "opp-001",
-        "wo": "WO-20261226-idea-0",
-        "title": first["title"],
-        "kind": "opportunity",
-        "status": "awaiting_decision",
-        "decision": first.get("decision", "尝试"),
-        "source": {
-            "file": "opportunity-recommendations.json#items[0]",
-            "generated_at": opp.get("generated"),
-            "evidence_count": len(first.get("evidence", [])),
-            "pool_total": len(opp.get("items", [])),
-            "pool_stats": opp.get("stats", {}),
-        },
-        "counterpoint": first.get("counterpoint", ""),
-        "snapshot_sha256": first_snapshot,
-        "review": first.get("review", ""),
-        "budget": {"currency": "CNY", "approved": 0, "mode": "read_only", "note": "不动钱、不出成片"},
-        "evidence": [
-            {"id": e.get("id"), "title": e.get("title"), "summary": e.get("summary", ""), "region": e.get("region", ""), "url": e.get("url", "")}
-            for e in first.get("evidence", [])
-        ],
-        "lanes": {
-            "director": {"status": "blocked_by_decision", "next": "只读分镜包：3 镜 + 3 版标题 + 5 标签"},
-            "code": {"status": "waiting", "next": "待拍板后启动"},
-            "complex": {"status": "waiting", "next": "预算 ¥0，本轮不出图"},
-            "video": {"status": "waiting", "next": "只读版不生成视频"},
-            "assembly": {"status": "waiting", "next": "等待真实回执"},
-        },
-    })
+    # 外部机会池（opportunity-recommendations.json，来自 HN 讨论）只是灵感线索，
+    # 不是凌哥的编辑选题；不进入 04 待拍板/项目表，避免把外部候选当今日首单。
 
     ob_item = observe["items"][0]
     projects.append({
@@ -173,8 +143,8 @@ def main():
         dump("data/command/runs-index.json", {
             "schema": "ling-runs-index/v0",
             "generated_at": now,
-            "note": "尚未产生真实工单回执；禁止用示例值冒充回执。",
-            "pending_wo": "WO-20261226-idea-0",
+            "note": "尚未产生真实工单回执；WorkBuddy P0 制作中，回传 0 件；禁止用示例值冒充回执。",
+            "pending_wo": "WO-20261226-automation-flow",
             "runs": [],
         })
     runs_index = json.loads(runs_index_path.read_text(encoding="utf-8"))

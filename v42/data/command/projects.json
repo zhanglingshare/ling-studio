@@ -1,6 +1,6 @@
 {
   "schema": "ling-command-projects/v0",
-  "generated_at": "2026-12-26T05:49:59+08:00",
+  "generated_at": "2026-12-26T05:56:41+08:00",
   "note": "由 scripts/build_command_data.py 从真实机会池 / 已发观察 / 编辑选题 / 在制工单生成；只重组事实，不编造进度或费用。",
   "projects": [
     {
@@ -49,84 +49,6 @@
         "assembly": {
           "status": "waiting",
           "next": "等 WorkBuddy P0 回执；runs 0 条"
-        }
-      }
-    },
-    {
-      "id": "opp-001",
-      "wo": "WO-20261226-idea-0",
-      "title": "AI订阅用量与限制可视化对比面板",
-      "kind": "opportunity",
-      "status": "awaiting_decision",
-      "decision": "尝试",
-      "source": {
-        "file": "opportunity-recommendations.json#items[0]",
-        "generated_at": "2026-12-19T20:27:14.742430+00:00",
-        "evidence_count": 3,
-        "pool_total": 8,
-        "pool_stats": {
-          "input": 85,
-          "deduplicated": 85,
-          "regions": {
-            "美国": 55,
-            "中国": 30
-          },
-          "candidates": 10,
-          "selected": 8
-        }
-      },
-      "counterpoint": "证据未显示续费行为与付费意愿，模板复用的持续性需验证",
-      "snapshot_sha256": "79c5d6312b5197d7f26229c5a4716ba9e76c614510a2e52798104f234f69609f",
-      "review": "需观察首批访谈用户的模板使用频率，确认需求普遍性",
-      "budget": {
-        "currency": "CNY",
-        "approved": 0,
-        "mode": "read_only",
-        "note": "不动钱、不出成片"
-      },
-      "evidence": [
-        {
-          "id": 3,
-          "title": "Ask HN: ChatGPT vs. Claude – which has a better way of presenting usage limits?",
-          "summary": "I give another try on codex after pause for half a year and hit credits limit. The ChatGPT's way of presenting usage is really confusing to me. Here is how ChatGPT dashboard look like 5-hour limit #################--- 83% left Weekly limit -------------------- 0% left On Claude the dashboard for the same information will look like this. which is much more natural to me 5-hour limit ####---------------- 17% Weekly limit #################### 100% I'm curious what do you think of ChatGPT's vs. Clau",
-          "region": "美国",
-          "url": "https://news.ycombinator.com/item?id=50963547"
-        },
-        {
-          "id": 19,
-          "title": "Ask HN: What's the best $20/month AI plan out there?",
-          "summary": "For personal use, I barely hit the usage limits on ChatGPT Plus ($20/month) plan for general productivity work. This Christmas I'll have more time for side projects and I'm curious if folks have a perspective on the best $20/month plan out there right now? People on Twitter/X seem to have unlimited budget and constantly oscillate between various providers AND also burst budget on tokens with OpenCode, OpenRouter, etc. for open models. ...for my situation, I just want to experiment with a few ide",
-          "region": "美国",
-          "url": "https://news.ycombinator.com/item?id=50957706"
-        },
-        {
-          "id": 25,
-          "title": "Ask HN: Which models are you using lately?",
-          "summary": "There've been so many models out there and many capable ones. What are you guys using? Why? What is the best model currently according to you?",
-          "region": "美国",
-          "url": "https://news.ycombinator.com/item?id=50956558"
-        }
-      ],
-      "lanes": {
-        "director": {
-          "status": "blocked_by_decision",
-          "next": "只读分镜包：3 镜 + 3 版标题 + 5 标签"
-        },
-        "code": {
-          "status": "waiting",
-          "next": "待拍板后启动"
-        },
-        "complex": {
-          "status": "waiting",
-          "next": "预算 ¥0，本轮不出图"
-        },
-        "video": {
-          "status": "waiting",
-          "next": "只读版不生成视频"
-        },
-        "assembly": {
-          "status": "waiting",
-          "next": "等待真实回执"
         }
       }
     },
@@ -215,8 +137,8 @@
   "runs_index": {
     "schema": "ling-runs-index/v0",
     "generated_at": "2026-12-26T04:28:00+08:00",
-    "note": "尚未产生真实工单回执；禁止用示例值冒充回执。",
-    "pending_wo": "WO-20261226-idea-0",
+    "note": "尚未产生真实工单回执；WorkBuddy P0 制作中，回传 0 件；禁止用示例值冒充回执。",
+    "pending_wo": "WO-20261226-automation-flow",
     "runs": []
   }
 }
