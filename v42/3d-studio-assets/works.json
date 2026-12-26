@@ -4,6 +4,70 @@
   "rule": "作品按日期分组、日期倒序展示；新作品只追加到 works，不覆盖、不删除旧作品。",
   "works": [
     {
+      "id": "2026-12-27-cube-unfold-070522",
+      "date": "2026-12-27",
+      "time": "07:05",
+      "title": "正方体的展开与折叠",
+      "subject": "七年级数学",
+      "summary": "可旋转 · 可折叠 · 可答题",
+      "tags": [
+        "七年级数学",
+        "交互 3D",
+        "内网生成"
+      ],
+      "cover": "./3d-studio-assets/works/2026-12-27-cube-unfold-070522/shots/cube-mid.png",
+      "coverAlt": "正方体的展开与折叠 3D 交互页",
+      "urlLabel": "GitHub Pages · 2026-12-27-cube-unfold-070522",
+      "defaultShot": 1,
+      "shots": [
+        {
+          "label": "展开图",
+          "src": "./3d-studio-assets/works/2026-12-27-cube-unfold-070522/shots/cube-unfolded.png",
+          "caption": "01 展开图"
+        },
+        {
+          "label": "折叠中",
+          "src": "./3d-studio-assets/works/2026-12-27-cube-unfold-070522/shots/cube-mid.png",
+          "caption": "02 折叠中"
+        },
+        {
+          "label": "正方体",
+          "src": "./3d-studio-assets/works/2026-12-27-cube-unfold-070522/shots/cube-folded.png",
+          "caption": "03 正方体"
+        }
+      ],
+      "interactive": "./3d-studio-assets/works/2026-12-27-cube-unfold-070522/index.html",
+      "footActions": [
+        "拖动旋转",
+        "滑杆折叠",
+        "检查题"
+      ],
+      "video": "./3d-studio-assets/works/2026-12-27-cube-unfold-070522/shots/cube-fold.mp4",
+      "videoTitle": "演示视频 · 3 秒 · 20fps",
+      "usage": {
+        "total": "111 秒",
+        "cost": "¥ 0",
+        "outputs": "5 件",
+        "models": [
+          {
+            "name": "GLM-4.5-Air · 台本",
+            "meta": "78.4s · 2102 tokens",
+            "color": "#4f8cff"
+          },
+          {
+            "name": "Qwen3-Coder · 场景",
+            "meta": "16.1s · 1679 tokens",
+            "color": "#22d3ee"
+          },
+          {
+            "name": "本地渲染 · 验收",
+            "meta": "16.9s · 0 报错",
+            "color": "#8b5cf6"
+          }
+        ]
+      }
+    },
+    {
       "id": "2026-12-27-cube-unfold-065930",
       "date": "2026-12-27",
       "time": "06:59",
