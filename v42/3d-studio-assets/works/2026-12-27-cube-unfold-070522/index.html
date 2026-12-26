@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>正方体的展开与折叠 · 3D 工坊</title>
+<style>
+  :root {
+    --bg: #070c17;
+    --panel: rgba(11, 18, 33, .88);
+    --line: rgba(126, 166, 255, .18);
+    --line-strong: rgba(126, 166, 255, .32);
+    --text: #eaf2ff;
+    --muted: #91a4c4;
+    --accent: #5b9cff;
+    --cyan: #39d0ff;
+    --amber: #ffb454;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  #app { display: flex; width: 100vw; height: 100vh; background:
+    radial-gradient(900px 500px at 78% 18%, rgba(46, 104, 255, .16), transparent 62%),
+    radial-gradient(700px 500px at 12% 88%, rgba(0, 196, 255, .08), transparent 60%),
+    var(--bg); }
+  #panel {
+    width: 372px; flex: 0 0 372px; height: calc(100vh - 28px); margin: 14px 0 14px 14px;
+    padding: 22px 22px 18px; border: 1px solid var(--line); border-radius: 18px;
+    background: linear-gradient(180deg, rgba(15, 24, 44, .92), rgba(8, 14, 27, .9));
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255,255,255,.05);
+    display: flex; flex-direction: column; gap: 12px; overflow: hidden;
+  }
+  .eyebrow { display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .12em; color: #8fb7ff; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+  h1 { margin: 0; font-size: 29px; line-height: 1.2; letter-spacing: .01em; font-weight: 700; }
+  .subtitle { margin: 0; color: #b8c8e4; font-size: 13.5px; line-height: 1.55; }
+  .block { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; background: rgba(8, 14, 27, .55); }
+  .block .label { font-size: 11px; color: #7fb7ff; letter-spacing: .14em; margin-bottom: 6px; font-weight: 600; }
+  .block p { margin: 0; font-size: 13px; line-height: 1.62; color: #dbe7fb; }
+  .block ol { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .block li { font-size: 12.7px; line-height: 1.5; color: #dbe7fb; }
+  .block.tip { border-color: rgba(255, 180, 84, .28); background: rgba(46, 29, 8, .28); }
+  .block.tip .label { color: var(--amber); }
+  .block.quiz { margin-top: auto; border-color: rgba(57, 208, 255, .24); background: rgba(5, 27, 42, .35); }
+  .block.quiz .label { color: var(--cyan); }
+  #quiz-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .quiz-opt {
+    border: 1px solid var(--line-strong); background: rgba(23, 36, 63, .7); color: #dfe9ff;
+    border-radius: 8px; padding: 5px 9px; font-size: 12px; cursor: pointer; font-family: inherit;
+    transition: all .16s ease;
+  }
+  .quiz-opt:hover { border-color: var(--accent); background: rgba(44, 76, 137, .55); }
+  .quiz-opt.correct { border-color: #3ee6a8; background: rgba(17, 96, 73, .55); color: #d6fff0; }
+  .quiz-opt.wrong { border-color: #ff7b7b; background: rgba(108, 26, 26, .55); color: #ffe0e0; }
+  #quiz-exp { margin-top: 8px; font-size: 12px; color: #bfe8ff; line-height: 1.5; }
+  .hidden { display: none; }
+  #stage { position: relative; flex: 1 1 auto; min-width: 0; height: 100vh; overflow: hidden; }
+  #canvas-wrap { position: absolute; inset: 0; }
+  #canvas-wrap canvas { display: block; width: 100%; height: 100%; outline: none; }
+  #hud-top { position: absolute; top: 20px; right: 22px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; pointer-events: none; }
+  .chip { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(8, 14, 27, .66); color: #bad0f2; font-size: 11.5px; backdrop-filter: blur(8px); }
+  #controlbar {
+    position: absolute; left: 24px; right: 24px; bottom: 20px; padding: 14px 18px 13px;
+    border: 1px solid var(--line); border-radius: 16px;
+    background: linear-gradient(180deg, rgba(12, 20, 37, .82), rgba(7, 12, 24, .9));
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255,255,255,.04);
+    backdrop-filter: blur(10px);
+  }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row + .row { margin-top: 11px; }
+  .ctl-label { font-size: 12.5px; color: #b8cced; white-space: nowrap; }
+  #fold-slider { flex: 1; height: 6px; accent-color: var(--accent); cursor: pointer; }
+  #fold-value { width: 44px; text-align: right; font-size: 13px; color: var(--cyan); font-variant-numeric: tabular-nums; }
+  button {
+    border: 1px solid var(--line-strong); border-radius: 9px; padding: 7px 13px; font-size: 12.5px;
+    font-family: inherit; color: #e8f0ff; background: rgba(24, 38, 66, .82); cursor: pointer;
+    transition: all .16s ease;
+  }
+  button:hover { border-color: #70a8ff; background: rgba(38, 63, 111, .9); }
+  button.primary { background: linear-gradient(135deg, #2f6fff, #1c9cff); border-color: rgba(140, 196, 255, .55); color: #fff; font-weight: 600; box-shadow: 0 6px 18px rgba(33, 108, 255, .3); }
+  button.primary:hover { filter: brightness(1.08); }
+  .hint { margin-left: auto; font-size: 11.5px; color: #8da3c5; white-space: nowrap; }
+  #legend { display: flex; gap: 10px; margin-left: 6px; font-size: 11px; color: #9eb3d3; }
+  #legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  #legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  @media (max-width: 1000px) and (min-width: 861px) {
+    #panel { width: 310px; flex-basis: 310px; }
+    #legend, .hint { display: none; }
+  }
+  /* 手机端：单独重排，不是桌面版缩小 */
+  @media (max-width: 860px) {
+    html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+    body { -webkit-text-size-adjust: 100%; }
+    #app {
+      display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+      width: 100%; height: auto; min-height: 100vh; min-height: 100dvh;
+      padding: 14px 12px calc(24px + env(safe-area-inset-bottom, 0px));
+      background: radial-gradient(620px 380px at 80% 0%, rgba(46,104,255,.18), transparent 62%), var(--bg);
+    }
+    #panel { display: contents; }
+    .eyebrow { order: 1; padding: 0 4px; font-size: 11px; }
+    h1 { order: 2; padding: 0 4px; font-size: 25px; line-height: 1.25; }
+    .subtitle { order: 3; padding: 0 4px; font-size: 13px; line-height: 1.6; color: #b8c8e4; }
+    #panel .block { order: 6; margin: 0; padding: 12px 13px; border-radius: 14px; }
+    #panel .block:nth-of-type(1) { order: 4; }   /* 读题 */
+    #panel .block.tip { order: 7; }
+    #panel .block.quiz { order: 8; margin-top: 0; }
+    .block .label { font-size: 10.5px; margin-bottom: 4px; }
+    .block p, .block li { font-size: 13px; line-height: 1.62; }
+    #stage {
+      order: 5; flex: none; width: 100%; height: clamp(350px, 54svh, 440px);
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
+      background: radial-gradient(420px 300px at 68% 28%, rgba(46,104,255,.16), transparent 65%), #070c17;
+      box-shadow: 0 16px 44px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    #canvas-wrap { inset: 0; }
+    #hud-top { top: 10px; left: 10px; right: 10px; gap: 5px; justify-content: center; flex-wrap: nowrap; }
+    #hud-top .chip { padding: 5px 8px; font-size: 10px; white-space: nowrap; background: rgba(8,14,27,.72); }
+    #hud-top .chip:nth-child(3) { display: none; }
+    #controlbar { left: 8px; right: 8px; bottom: 8px; padding: 10px 11px 9px; border-radius: 13px; }
+    .row { gap: 8px; flex-wrap: wrap; }
+    .row + .row { margin-top: 7px; }
+    .ctl-label { font-size: 11.5px; }
+    #fold-slider { height: 24px; min-width: 0; }
+    #fold-value { width: 38px; font-size: 12px; }
+    .actions { align-items: stretch; }
+    .actions button { flex: 1 1 auto; min-height: 38px; padding: 7px 10px; font-size: 12.5px; }
+    #legend { display: flex; order: 3; width: 100%; margin: 2px 0 0; justify-content: space-between; gap: 2px; font-size: 10px; }
+    #legend span { gap: 3px; }
+    #legend i { width: 6px; height: 6px; }
+    .hint { display: none; }
+    #quiz-options { gap: 7px; margin-top: 8px; }
+    .quiz-opt { min-height: 38px; padding: 8px 13px; font-size: 13px; }
+    #quiz-exp { font-size: 12.5px; line-height: 1.6; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <div class="eyebrow"><span class="dot"></span>3D 工坊 · 内网 AI 生成</div>
+    <h1 id="title">正方体的展开与折叠</h1>
+    <p id="subtitle" class="subtitle"></p>
+    <section class="block">
+      <div class="label">读题</div>
+      <p id="question"></p>
+    </section>
+    <section class="block">
+      <div class="label">关键操作</div>
+      <ol id="steps"></ol>
+    </section>
+    <section class="block tip">
+      <div class="label">易错点</div>
+      <p id="mistake"></p>
+    </section>
+    <section class="block quiz">
+      <div class="label">检查一下</div>
+      <p id="quiz-q"></p>
+      <div id="quiz-options"></div>
+      <p id="quiz-exp" class="hidden"></p>
+    </section>
+  </aside>
+  <main id="stage">
+    <div id="canvas-wrap"></div>
+    <div id="hud-top">
+      <div class="chip">拖动旋转视角</div>
+      <div class="chip">滑杆控制折叠</div>
+      <div class="chip">自动播放看全过程</div>
+    </div>
+    <div id="controlbar">
+      <div class="row">
+        <div class="ctl-label">折叠进度</div>
+        <input id="fold-slider" type="range" min="0" max="1000" value="0" step="1" aria-label="折叠进度">
+        <div id="fold-value" class="mono">0%</div>
+      </div>
+      <div class="row actions">
+        <button id="play-btn" class="primary">播放折叠</button>
+        <button id="reset-btn">回到展开图</button>
+        <div id="legend">
+          <span><i style="background:#3b82f6"></i>下</span>
+          <span><i style="background:#06b6d4"></i>前</span>
+          <span><i style="background:#8b5cf6"></i>后</span>
+          <span><i style="background:#f59e0b"></i>右</span>
+          <span><i style="background:#10b981"></i>左</span>
+          <span><i style="background:#ec4899"></i>上</span>
+        </div>
+        <div class="hint">6 个面 · 12 条棱 · 8 个顶点</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script type="importmap">
+{"imports":{"three":"../../pilot/vendor/three.module.js","three/addons/":"../../pilot/vendor/addons/"}}
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
