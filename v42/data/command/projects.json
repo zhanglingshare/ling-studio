@@ -1,8 +1,118 @@
 {
   "schema": "ling-command-projects/v0",
-  "generated_at": "2026-12-26T06:36:49+08:00",
+  "generated_at": "2026-12-26T19:12:33+08:00",
   "note": "按日期倒序的真实任务清单；只记录事实，不编造进度或费用。",
   "projects": [
+    {
+      "id": "wo-20261226-data-chain",
+      "wo": "WO-20261226-data-chain",
+      "title": "数据成链长片 · 数据成链，判断才有根",
+      "kind": "work_order",
+      "date": "2026-12-26",
+      "task_page": "tasks/wo-20261226-data-chain.html",
+      "status": "in_progress",
+      "source": {
+        "file": "work-orders/WO-20261226-data-chain/WO.md",
+        "package": "work-orders/WO-20261226-data-chain/WorkBuddy任务包.md",
+        "article": "work-orders/WO-20261226-data-chain/article.md",
+        "article_chars": 6021,
+        "key_shots": 10,
+        "beat_label": "10 章 · 32 段配音 · 20:11",
+        "p0_count": 3,
+        "p1_count": 3,
+        "style": "深色现代数据风",
+        "duration_s": 1211,
+        "voice_segments": 32,
+        "chapters": 10,
+        "delivered_files": 0,
+        "updated_at": "2026-12-26T19:10:57+08:00"
+      },
+      "display": {
+        "above_title": "《数据成链，判断才有根》",
+        "card_title": "《数据成链，判断才有根》",
+        "hero_title": "数据成链，判断才有根",
+        "subtitle": "宇泰董事长工作台 20 分钟口播长片",
+        "kicker": "在制工单 · 数据成链长片",
+        "lead": "宇泰董事长工作台 20 分钟口播长片：6021 字定稿 → 10 章 / 32 段配音 / 20:11 → WorkBuddy 负责 HTML 编程生图、代码动画、录屏包装与拼装；豆包用火山引擎/方舟做字幕与关键场景图，AI MATE 做动态镜头。两段凌哥真人视频必须用。回执没到，不写假进度。",
+        "next_step": "WorkBuddy 领单 → P0 三张 HTML 样张 → 凌哥验收 → P1 三个动画样板 → 批量生产",
+        "gate": [
+          "制作端 P0 三张 HTML 样张回执",
+          "凌哥验收视觉方向",
+          "再排 P1 动画样板 / 批量生产"
+        ]
+      },
+      "counterpoint": "两段凌哥真人视频必须用；真实录屏与 AI 场景图严格区分；不伪造界面与数字；回执未到写 0 条。",
+      "receipt_title": "回执没到，就写 0 条。",
+      "receipt_note": "WorkBuddy 侧预算 ¥0；P0 三张 HTML 样张尚未回传，回执索引为空；方舟 Seedream 关键图与 AI MATE 视频由豆包导演线按预算单独确认。",
+      "gap_cards": [
+        [
+          "制作端 · P0 样张",
+          "待回传"
+        ],
+        [
+          "动画 · 3 个样板",
+          "待启动"
+        ],
+        [
+          "凌哥素材 · 2 段",
+          "已入清单"
+        ],
+        [
+          "总装 · 真实回填",
+          "runs 0 条"
+        ]
+      ],
+      "links": [
+        {
+          "label": "读 WorkBuddy 任务包 ↗",
+          "href": "./work-orders/WO-20261226-data-chain/WorkBuddy任务包.md",
+          "note": "派工总表 · 单 A/B/C/D 与验收门槛"
+        },
+        {
+          "label": "读 6021 字口播文案 ↗",
+          "href": "./work-orders/WO-20261226-data-chain/article.md",
+          "note": "6021 字定稿文案（不含标题）"
+        },
+        {
+          "label": "看素材选用清单 ↗",
+          "href": "./work-orders/WO-20261226-data-chain/素材选用清单.md",
+          "note": "8 段工作台 + 2 段凌哥视频用法"
+        },
+        {
+          "label": "读工单总则 ↗",
+          "href": "./work-orders/WO-20261226-data-chain/WO.md",
+          "note": "边界、验收与接单口令"
+        }
+      ],
+      "budget": {
+        "currency": "CNY",
+        "approved": 0,
+        "mode": "zero_budget",
+        "note": "WorkBuddy 执行 ¥0；方舟 Seedream 按套餐；AI MATE 视频按预算单独确认"
+      },
+      "lanes": {
+        "director": {
+          "status": "done",
+          "next": "6021 字口播 + 32 段配音 20:11 已定稿；派工已入 04"
+        },
+        "code": {
+          "status": "ready",
+          "next": "待领单：P0 三张 HTML 样张（章节牌 / 金句卡 / 五道分工）"
+        },
+        "complex": {
+          "status": "waiting",
+          "next": "待分镜锁定后由豆包/方舟出 8–10 张关键场景图"
+        },
+        "video": {
+          "status": "waiting",
+          "next": "AI MATE 关键镜头待预算点头；不用 Seedance"
+        },
+        "assembly": {
+          "status": "waiting",
+          "next": "等 P0 回执与素材齐；两段凌哥真人与 8 段录屏待投递"
+        }
+      }
+    },
     {
       "id": "wo-20261226-automation-flow",
       "wo": "WO-20261226-automation-flow",
@@ -27,6 +137,34 @@
         "delivered_files": 0,
         "updated_at": "2026-12-26T05:33:27+08:00"
       },
+      "display": {
+        "above_title": "《我把工作拆成了一条河》",
+        "card_title": "《我把工作拆成了一条河》",
+        "hero_title": "一个人，怎么长出一支队伍",
+        "subtitle": "自动化流程长片",
+        "kicker": "在制工单 · ACTIVE WORK ORDER",
+        "lead": "在制工单《我把工作拆成了一条河》：主稿 5008 汉字 → 12 个关键镜 → P0 5 件 / P1 3 件 → 底图 → 视频镜头 → 总装回执。回执没到之前，不显示假进度。",
+        "next_step": "制作端 P0 回执 → 凌哥验收 → 再排 P1 / 批量底图 / 视频镜头",
+        "gate": [
+          "制作端 P0 回执",
+          "凌哥验收",
+          "再排 P1 / 批量底图 / 视频镜头"
+        ]
+      },
+      "links": [
+        {
+          "label": "看 G 稿动效样 V4 ↗",
+          "href": "./assets/04-command/pulse-v4.mp4"
+        },
+        {
+          "label": "看分镜派工表 ↗",
+          "href": "./work-orders/WO-20261226-automation-flow/分镜派工表.md"
+        },
+        {
+          "label": "读 5008 字主稿 ↗",
+          "href": "./work-orders/WO-20261226-automation-flow/article.md"
+        }
+      ],
       "counterpoint": "制作端尚未回传 P0；真实回执 0 条，不显示假进度。首批视频镜头待预算点头。",
       "budget": {
         "currency": "CNY",
@@ -59,20 +197,20 @@
     },
     {
       "id": "review-001",
-      "title": "谁来买单？ · 机器人量产",
+      "title": "AI算力破解永生密码有没有搞头 · 机器人量产",
       "kind": "published_review",
-      "date": "2026-12-21",
+      "date": "2026-12-24",
       "task_page": "tasks/review-001.html",
       "status": "packaging_review",
       "source": {
         "file": "data/observe-daily/latest.json#items[0]",
-        "date": "2026-12-21",
-        "duration_s": 510,
-        "likes": 541,
-        "comments": 36,
-        "url": "https://www.douyin.com/video/7721552702077029673"
+        "date": "2026-12-24",
+        "duration_s": 479,
+        "likes": 94,
+        "comments": 20,
+        "url": "https://www.douyin.com/video/7722541985176767778"
       },
-      "counterpoint": "标题像下结论却没给画面感，'谁来买单'太抽象，刷到的人不知道和自己有什么关系。",
+      "counterpoint": "原标题像随口一问，看不出视频到底讲了什么，也没说清和普通人有啥关系。",
       "data_gaps": [
         "ctr",
         "hold_2s",
@@ -146,8 +284,8 @@
   "runs_index": {
     "schema": "ling-runs-index/v0",
     "generated_at": "2026-12-26T04:28:00+08:00",
-    "note": "尚未产生真实工单回执；制作端 P0 进行中，回传 0 件；禁止用示例值冒充回执。",
-    "pending_wo": "WO-20261226-automation-flow",
+    "note": "尚未产生真实工单回执；当前主工单 WO-20261226-data-chain 待 P0 回传；禁止用示例值冒充回执。",
+    "pending_wo": "WO-20261226-data-chain",
     "runs": []
   }
 }

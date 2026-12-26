@@ -1,7 +1,7 @@
 {
   "schema": "ling-runs-index/v0",
   "generated_at": "2026-12-26T04:28:00+08:00",
-  "note": "尚未产生真实工单回执；制作端 P0 进行中，回传 0 件；禁止用示例值冒充回执。",
-  "pending_wo": "WO-20261226-automation-flow",
+  "note": "尚未产生真实工单回执；当前主工单 WO-20261226-data-chain 待 P0 回传；禁止用示例值冒充回执。",
+  "pending_wo": "WO-20261226-data-chain",
   "runs": []
 }

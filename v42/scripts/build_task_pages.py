@@ -66,21 +66,28 @@ def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str
 
     # ---------- kind-specific hero ----------
     if kind == "work_order":
+        disp = p.get("display") or {}
         big = f'<span class="big-num">{e(s.get("article_chars", "—"))}</span><span class="big-unit">字<small>主稿</small></span>'
-        title = "一个人，怎么长出一支队伍<span class=\"dot\">。</span>"
-        above_title = "《我把工作拆成了一条河》"
-        lead = (f"唯一在制任务 <b>《我把工作拆成了一条河》</b>：主稿 <b>{e(s.get('article_chars'))} 汉字</b> → "
-                f"<b>{e(s.get('key_shots'))} 个关键镜</b> → P0 {e(s.get('p0_count'))} 件 / P1 {e(s.get('p1_count'))} 件 → "
-                f"底图 → 视频镜头 → 总装回执。<b>回执没到之前，不显示假进度。</b>")
+        title = e(disp.get("hero_title") or p.get("title", "")) + '<span class="dot">。</span>'
+        above_title = e(disp.get("above_title") or ("《" + str(p.get("title", "")) + "》"))
+        beat = s.get("beat_label") or ("关键镜 " + str(s.get("key_shots", "—")))
+        custom_lead = disp.get("lead")
+        if custom_lead:
+            lead = e(custom_lead)
+        else:
+            lead = (f"在制工单《{p.get('title', '')}》：主稿 <b>{e(s.get('article_chars'))} 汉字</b> → "
+                    f"<b>{e(beat)}</b> → P0 <b>{e(s.get('p0_count'))}</b> 件 / P1 <b>{e(s.get('p1_count'))}</b> 件 → "
+                    "五工位并行 → 总装回执。<b>回执没到之前，不显示假进度。</b>")
         chips = [
             ("主稿 " + str(s.get("article_chars", "—")) + " 汉字", "ok"),
-            ("关键镜 " + str(s.get("key_shots", "—")), ""),
+            (beat, ""),
             ("P0 " + str(s.get("p0_count", "—")) + " 件 · P1 " + str(s.get("p1_count", "—")) + " 件", ""),
-            ("风格 " + str(s.get("style", "惠阳 G 稿")).replace("（V3）", ""), ""),
-            ("真实回执 0 条", "warn"),
+            ("风格 " + str(s.get("style", "—")), ""),
+            ("真实回执 " + str(s.get("delivered_files", 0)) + " 条", "warn"),
         ]
-        kicker = "在制工单 · ACTIVE WORK ORDER"
-        lead_lane = (f"主稿 {e(s.get('article_chars'))} 汉字 · {e(s.get('key_shots'))} 镜分镜 · 动效方向已交", "done")
+        kicker = disp.get("kicker") or "在制工单 · ACTIVE WORK ORDER"
+        lead_lane = ((lanes.get("director") or {}).get("next") or
+                     f"主稿 {e(s.get('article_chars'))} 汉字 · {e(beat)} · 动效方向已交", "done")
     elif kind == "published_review":
         big = f'<span class="big-num">{e(s.get("duration_s", "—"))}</span><span class="big-unit">秒<small>真实已发作品</small></span>'
         title = e(p.get("title", "")) + '<span class="dot">。</span>'
@@ -144,15 +151,16 @@ def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str
         "search_impressions": "搜索来源", "decision": "是否拍板", "decision": "是否拍板",
     }
     if kind == "work_order":
-        gate = ("制作端 P0 回执", "凌哥验收", "再排 P1 / 批量底图 / 视频镜头")
-        receipt_note = ("P0 尚未回传，回执索引为空；不显示假进度、不伪造 CTR / 完播 / 费用。首批视频镜头待预算点头。")
-        gap_cards = [
+        disp = p.get("display") or {}
+        gate = tuple(disp.get("gate") or ("制作端 P0 回执", "凌哥验收", "再排 P1 / 批量底图 / 视频镜头"))
+        receipt_note = p.get("receipt_note") or "P0 尚未回传，回执索引为空；不显示假进度、不伪造 CTR / 完播 / 费用。首批视频镜头待预算点头。"
+        gap_cards = p.get("gap_cards") or [
             ("制作端 · P0 回执", "待回传"),
             ("图像 · 全片批量底图", "待拍板"),
             ("视频 · 首批镜头", "待预算点头"),
             ("总装 · 真实回填", "runs 0 条"),
         ]
-        receipt_title = "回执没到，就写 0 条。"
+        receipt_title = p.get("receipt_title") or "回执没到，就写 0 条。"
     elif kind == "published_review":
         gate = ("包装方向确认", "3:4 封面 A/B 版式", "缩略图测试 → 再决定是否开单")
         receipt_note = ("真实公开数据只有时长 / 赞 / 评；后台 CTR、2 秒留存、完播率、搜索来源尚未接入，"
@@ -173,13 +181,15 @@ def html_page(p: dict, newer: dict | None, older: dict | None, generated_at: str
     if kind == "work_order":
         wo = p.get("wo") or "WO-20261226-automation-flow"
         base_rel = f"../work-orders/{wo}/"
-        gh = f"https://github.com/zhanglingshare/ling-studio/blob/main/v42/work-orders/{wo}/"
-        files = [
-            ("看 G 稿动效样 V4 ↗", "../assets/04-command/pulse-v4.mp4", "13.8 秒 · 3 幕（按本页真实数据重制）"),
-            ("看分镜派工表 ↗", base_rel + "分镜派工表.md", "P0 5 件 / P1 3 件，逐镜说明"),
-            ("读 5008 字主稿 ↗", base_rel + "article.md", "主稿（Markdown，与页内字数同源）"),
-            ("回 04 按日期分页 ↗", "../04-command.html#d=" + date, "看其他日期的任务"),
+        def local_href(h: str) -> str:
+            return "../" + h[2:] if h.startswith("./") else h
+        src_links = p.get("links") or [
+            {"label": "看 G 稿动效样 V4 ↗", "href": "./assets/04-command/pulse-v4.mp4", "note": "13.8 秒 · 3 幕（按本页真实数据重制）"},
+            {"label": "看分镜派工表 ↗", "href": f"./work-orders/{wo}/分镜派工表.md", "note": "P0 5 件 / P1 3 件，逐镜说明"},
+            {"label": "读 5008 字主稿 ↗", "href": f"./work-orders/{wo}/article.md", "note": "主稿（Markdown，与页内字数同源）"},
         ]
+        files = [(it.get("label", "打开资料 ↗"), local_href(it.get("href", "#")), it.get("note", "任务真文件")) for it in src_links]
+        files.append(("回 04 按日期分页 ↗", "../04-command.html#d=" + date, "看其他日期的任务"))
     elif kind == "published_review":
         files = [
             ("打开抖音原作品 ↗", s.get("url") or "#", "真实公开链接 · 不重剪正片"),
