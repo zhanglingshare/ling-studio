@@ -83,8 +83,10 @@ async function boot() {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x070c17);
 
+  const BASE_CAMERA_POS = new THREE.Vector3(5.2, 5.0, 7.0);
   const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-  camera.position.set(5.2, 5.0, 7.0);
+  camera.position.copy(BASE_CAMERA_POS);
+  let userOrbited = false;
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 0.45, 0.45);
@@ -95,6 +97,22 @@ async function boot() {
   controls.maxDistance = 15;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.update();
+  controls.addEventListener('start', () => { userOrbited = true; });
+
+  // 竖屏 / 窄屏自动拉远相机，保证与横屏看到同样完整的展开图
+  function fitView() {
+    const aspect = width / height;
+    camera.aspect = aspect;
+    camera.fov = 34;
+    if (!userOrbited) {
+      const narrow = aspect < 1.05 ? (1.05 / Math.max(0.6, aspect)) : 1;
+      const scale = Math.min(1.45, 1 + (narrow - 1) * 1.15);
+      camera.position.copy(BASE_CAMERA_POS).multiplyScalar(scale);
+    }
+    camera.updateProjectionMatrix();
+    controls.update();
+  }
+  fitView();
 
   scene.add(new THREE.HemisphereLight(0xa9c9ff, 0x0b1220, 1.0));
   scene.add(new THREE.AmbientLight(0xffffff, 0.25));
@@ -201,8 +219,7 @@ async function boot() {
     width = wrap.clientWidth || width;
     height = wrap.clientHeight || height;
     renderer.setSize(width, height);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+    fitView();
     if (sceneApi && typeof sceneApi.resize === 'function') sceneApi.resize(width, height);
     render();
   });
