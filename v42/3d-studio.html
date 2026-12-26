@@ -837,9 +837,7 @@
       map[d].push(w);
     });
     order.sort(function (a, b) { return a < b ? 1 : a > b ? -1 : 0; });
-    order.forEach(function (d) {
-      map[d].sort(function (a, b) { return String(b.time || '').localeCompare(String(a.time || '')); });
-    });
+    /* 同一天内保持 works.json 的“新作品在前”顺序（只增不覆盖，最新生成置顶） */
     return order.map(function (d) { return { date: d, items: map[d] }; });
   }
   function currentWork() {
