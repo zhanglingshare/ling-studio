@@ -310,12 +310,84 @@
   .shield { width: 30px; height: 30px; flex: none; border-radius: 9px; background: rgba(18, 64, 56, .45); border: 1px solid rgba(52, 227, 165, .24); display: grid; place-items: center; color: #62ebc0; font-size: 13px; }
   .boundary .b-title { font-size: 11px; color: #d7f6ee; font-weight: 600; }
   .boundary .b-sub { margin-top: 3px; font-size: 9.6px; color: #7e9b9a; letter-spacing: .01em; line-height: 1.5; }
-  .history-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
-  .history-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px; color: #b8cbe8; padding: 6px 0; border-bottom: 1px dashed rgba(121, 160, 255, .11); }
-  .history-item:last-child { border-bottom: 0; color: #7188aa; }
-  .history-item span:last-child { color: #7188aa; font-size: 9.5px; white-space: nowrap; }
+  .history-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1 1 auto; padding-right: 2px; scrollbar-width: thin; scrollbar-color: rgba(121,160,255,.25) transparent; }
+  .history-list::-webkit-scrollbar { width: 4px; }
+  .history-list::-webkit-scrollbar-thumb { background: rgba(121,160,255,.26); border-radius: 4px; }
+  .date-group { display: flex; flex-direction: column; gap: 4px; }
+  .date-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 1px 2px 2px; }
+  .date-label b { font-size: 11px; color: #dbe9ff; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+  .date-label span { font-size: 9.5px; color: #7d94b8; white-space: nowrap; }
+  .work-row {
+    width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer;
+    padding: 7px 8px; border-radius: 9px; border: 1px solid rgba(121,160,255,.13);
+    background: rgba(9,17,32,.58); color: inherit; transition: border-color .16s ease, background .16s ease;
+  }
+  .work-row:hover { border-color: rgba(121,160,255,.4); background: rgba(24,42,76,.55); }
+  .work-row.active { border-color: rgba(79,140,255,.58); background: rgba(31,62,120,.46); box-shadow: inset 2px 0 0 #4f8cff; }
+  .work-row .w-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .work-row .w-title { font-size: 11px; color: #e7f1ff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .work-row .w-meta { font-size: 9.5px; color: #8098ba; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .work-row .w-year { font-size: 9.5px; color: #9bb8e6; white-space: nowrap; flex: none; padding: 2px 5px; border-radius: 4px; background: rgba(52,103,191,.24); border: 1px solid rgba(102,153,255,.18); }
+  .archive-rule { margin-top: 7px; font-size: 9.8px; color: #8096b8; line-height: 1.55; letter-spacing: .01em; }
+  .archive-rule b { color: #a9c7f7; font-weight: 600; }
+  .archive-all {
+    margin-top: 10px; flex: none; width: 100%; height: 31px; border-radius: 8px; cursor: pointer;
+    border: 1px solid rgba(121,160,255,.24); background: rgba(24,45,82,.42); color: #b9d3ff;
+    font-size: 10.5px; letter-spacing: .02em; display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .archive-all:hover { border-color: rgba(121,160,255,.5); color: #fff; background: rgba(35,66,120,.55); }
+  .right .panel.history { flex: 1 1 140px; min-height: 128px; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* 作品档案弹层 */
+  .archive-kpis { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .archive-kpi { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 7px; border: 1px solid rgba(121,160,255,.16); background: rgba(12,23,43,.62); font-size: 10.5px; color: #9cb5d9; }
+  .archive-kpi b { color: #e7f1ff; font-size: 11px; }
+  .archive-group + .archive-group { margin-top: 18px; }
+  .archive-date-head { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid rgba(121,160,255,.16); }
+  .archive-date-head b { font-size: 15px; color: #edf4ff; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .archive-date-head span { font-size: 10.5px; color: #8ea4c7; }
+  .archive-date-head em { margin-left: auto; font-style: normal; font-size: 10px; color: #8fb8ff; padding: 3px 7px; border-radius: 999px; background: rgba(45,86,160,.28); border: 1px solid rgba(102,153,255,.2); }
+  .archive-work { display: grid; grid-template-columns: 170px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 10px; border-radius: 12px; border: 1px solid rgba(121,160,255,.14); background: rgba(9,17,32,.56); }
+  .archive-work + .archive-work { margin-top: 10px; }
+  .archive-work.active { border-color: rgba(79,140,255,.5); background: rgba(22,43,82,.48); }
+  .aw-cover { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid rgba(121,160,255,.16); background: #060b15; }
+  .aw-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 65% center; display: block; }
+  .aw-title { font-size: 14px; font-weight: 600; color: #edf4ff; line-height: 1.35; }
+  .aw-meta { margin-top: 4px; font-size: 11px; color: #8ea4c7; line-height: 1.55; }
+  .aw-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .aw-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .aw-actions .modal-btn { height: 32px; padding: 0 11px; font-size: 11px; white-space: nowrap; }
 
   /* 弹层 & 轻提示 */
+  /* 3D 生成任务实时进度 */
+  .job-live { border: 1px solid rgba(121,160,255,.2); border-radius: 12px; padding: 14px 14px 13px; background: rgba(7,14,28,.72); }
+  .job-live-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .job-live-head b { font-size: 12.5px; color: #e7f1ff; font-weight: 600; }
+  .job-live-head .mono { margin-left: auto; font-size: 10.5px; color: #8ea7ca; }
+  .job-dot { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 4px rgba(56,189,248,.14); animation: jobPulse 1.5s ease-in-out infinite; }
+  @keyframes jobPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
+  .job-steps { list-style: none; margin: 13px 0 0; padding: 0; display: grid; gap: 10px; }
+  .job-step { display: flex; align-items: flex-start; gap: 9px; }
+  .job-step > b { width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%; border: 1px solid rgba(121,160,255,.24); display: grid; place-items: center; font-size: 10px; color: #607795; background: rgba(5,10,21,.6); }
+  .job-step strong { display: block; font-size: 12px; font-weight: 600; color: #7f96b8; line-height: 1.35; }
+  .job-step span { display: block; font-size: 10.5px; color: #647b9c; margin-top: 2px; line-height: 1.55; }
+  .job-step.done > b { color: #4ade80; border-color: rgba(74,222,128,.45); background: rgba(20,83,45,.35); }
+  .job-step.done strong { color: #b7e7c6; }
+  .job-step.now > b { color: #fff; border-color: rgba(102,179,255,.8); background: #2f6fff; box-shadow: 0 0 0 4px rgba(47,111,255,.16); }
+  .job-step.now strong { color: #fff; }
+  .job-note { margin-top: 12px; padding: 9px 11px; border-radius: 8px; background: rgba(5,10,21,.6); border: 1px solid rgba(121,160,255,.14); font-size: 12px; line-height: 1.65; color: #a9c0e4; }
+  .job-meta { margin-top: 8px; font-size: 10.5px; color: #6f86a8; }
+  .job-done-card { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid rgba(121,160,255,.18); border-radius: 12px; background: rgba(7,14,28,.72); }
+  .modal-body .job-done-card img { width: 176px !important; height: 99px; object-fit: cover; border-radius: 8px; flex: 0 0 176px; }
+  .job-done-title { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: .01em; }
+  .job-done-meta { margin-top: 5px; font-size: 11px; color: #8ea7ca; line-height: 1.5; }
+  .job-done-tags { margin-top: 7px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .job-error { padding: 10px 12px; border-radius: 9px; border: 1px solid rgba(248,113,113,.3); background: rgba(127,29,29,.24); color: #fca5a5; font-size: 12px; line-height: 1.65; word-break: break-word; }
+  @media (max-width: 520px) {
+    .job-done-card { flex-direction: column; align-items: stretch; }
+    .modal-body .job-done-card img { width: 100% !important; height: auto; flex: none; }
+  }
+
   .modal { position: fixed; inset: 0; z-index: 9500; display: none; place-items: center; padding: 22px; }
   .modal.open { display: grid; }
   .modal-backdrop { position: absolute; inset: 0; background: rgba(2, 5, 11, .84); backdrop-filter: blur(12px); }
@@ -387,6 +459,11 @@
     .kf-grid { height: 82px; gap: 6px; }
     .right { display: flex; flex-direction: column; gap: 12px; }
     .right .panel { padding: 14px 14px 13px; }
+    .right .panel.history { flex: none; min-height: 0; overflow: visible; }
+    .history-list { overflow: visible; max-height: none; }
+    .archive-work { grid-template-columns: 1fr; gap: 10px; padding: 10px; }
+    .aw-cover { aspect-ratio: 16 / 8; }
+    .aw-actions { flex-direction: row; flex-wrap: wrap; }
     .gate-card { padding: 23px 20px 18px; }
     .gate h1 { font-size: 22px; }
     .modal { padding: 10px; }
@@ -439,7 +516,7 @@
     </div>
     <div class="top-right">
       <div class="status"><i></i>已接入凌哥工作台</div>
-      <div class="pill">样例已生成 · 内网生成在 HCY02 本机</div>
+      <div class="pill" id="relayPill">中转连接中 · HCY02 本机生成</div>
       <a class="top-link" href="./index.html">← 返回工作台</a>
       <button class="top-btn" id="logoutBtn" type="button">退出</button>
     </div>
@@ -485,8 +562,8 @@
 
       <div class="tip">
         <div class="tip-title">可以这样写</div>
-        <div class="tip-line">“给初二物理做一页凸透镜成像，拖蜡烛看像怎么变，再出 6 秒视频。”</div>
-        <div class="tip-meta">公式：学科 + 年级 + 要拖什么 + 要不要视频</div>
+        <div class="tip-line">“做一个七年级数学《正方体的展开与折叠》3D 交互页，带折叠滑杆和检查题。”</div>
+        <div class="tip-meta">当前已接模板：正方体的展开与折叠 · 其它学科下一批接入</div>
       </div>
 
       <div class="safety">
@@ -513,28 +590,26 @@
       <div class="preview-card">
         <div class="browser-bar">
           <div class="dots"><i></i><i></i><i></i></div>
-          <div class="url">127.0.0.1:8790/pilot-cube/index.html</div>
+          <div class="url" id="previewUrl">127.0.0.1:8790/pilot-cube/index.html</div>
           <div class="live"><i></i>样例预览 · 可交互</div>
         </div>
         <div class="preview-wrap">
           <img id="previewImg" src="./3d-studio-assets/shots/cube-mid.png" alt="正方体的展开与折叠 3D 交互页">
         </div>
         <div class="preview-foot">
-          <div class="tags">
+          <div class="tags" id="previewTags">
             <span class="tag">七年级数学</span>
             <span class="tag">交互 3D</span>
             <span class="tag accent">内网生成</span>
           </div>
-          <div class="foot-actions">
-            <a href="./3d-studio-assets/pilot/index.html" target="_blank" rel="noopener">拖动旋转</a>
-            <a href="./3d-studio-assets/pilot/index.html" target="_blank" rel="noopener">滑杆折叠</a>
-            <a href="./3d-studio-assets/pilot/index.html" target="_blank" rel="noopener">检查题</a>
+          <div class="foot-actions" id="footActions">
+            <a href="./3d-studio-assets/pilot/index.html" target="_blank" rel="noopener">打开学习页</a>
           </div>
         </div>
       </div>
 
       <div class="keyframes">
-        <div class="kf-head"><span>关键帧</span><span>点击缩略图切换预览 · 展开图 → 折叠中 → 正方体</span></div>
+        <div class="kf-head"><span>关键帧</span><span id="kfHint">点击缩略图切换预览 · 展开图 → 折叠中 → 正方体</span></div>
         <div class="kf-grid" id="kfGrid">
           <button type="button" data-src="./3d-studio-assets/shots/cube-unfolded.png" data-label="展开图">
             <img src="./3d-studio-assets/shots/cube-unfolded.png" alt="展开图"><span class="cap">01 展开图</span>
@@ -552,12 +627,12 @@
     <!-- 右栏 -->
     <aside class="right">
       <section class="panel outputs">
-        <div class="card-head"><span>本次样例产出</span><span class="badge">3 件</span></div>
+        <div class="card-head"><span>本次作品产出</span><span class="badge" id="outCountBadge">3 件</span></div>
         <div class="out-list">
           <div class="out-item">
             <div class="out-icon html">HTML</div>
-            <div class="out-text"><div class="out-title">交互学习页</div><div class="out-meta">可旋转 · 可折叠 · 可答题</div></div>
-            <a class="out-act" href="./3d-studio-assets/pilot/index.html" target="_blank" rel="noopener">打开</a>
+            <div class="out-text"><div class="out-title">交互学习页</div><div class="out-meta" id="outHtmlMeta">可旋转 · 可折叠 · 可答题</div></div>
+            <a class="out-act" id="openHtmlLink" href="./3d-studio-assets/pilot/index.html" target="_blank" rel="noopener">打开</a>
           </div>
           <div class="out-item">
             <div class="out-icon png">PNG</div>
@@ -573,16 +648,16 @@
       </section>
 
       <section class="panel usage">
-        <div class="card-head"><span>内网模型用量</span><span class="badge green">样例实际记录</span></div>
-        <div class="usage-rows">
+        <div class="card-head"><span>生成用量</span><span class="badge green">实际记录</span></div>
+        <div class="usage-rows" id="usageRows">
           <div class="usage-row"><div class="model"><span class="m-dot"></span>GLM-4.5-Air · 台本</div><div class="m-meta">68s · 1402 tokens</div></div>
           <div class="usage-row"><div class="model"><span class="m-dot"></span>Qwen3-Coder · 场景</div><div class="m-meta">15s · 662 tokens</div></div>
           <div class="usage-row"><div class="model"><span class="m-dot" style="background:#8b5cf6"></span>本地渲染 · 验收</div><div class="m-meta">15s · 0 报错</div></div>
         </div>
         <div class="usage-sum">
-          <div><span>总耗时</span><b>98 秒</b></div>
-          <div><span>云端费用</span><b class="zero">¥ 0</b></div>
-          <div><span>产出</span><b>3 件</b></div>
+          <div><span>总耗时</span><b id="usageTotal">98 秒</b></div>
+          <div><span>云端费用</span><b class="zero" id="usageCost">¥ 0</b></div>
+          <div><span>产出</span><b id="usageOutputs">3 件</b></div>
         </div>
       </section>
 
@@ -590,16 +665,15 @@
         <div class="shield">✓</div>
         <div>
           <div class="b-title">访问与数据边界</div>
-          <div class="b-sub">账号密码仅保护本页 · 内网生成在 HCY02 本机 · 公网只放样例成品</div>
+          <div class="b-sub">账号密码仅保护本页 · 指令经中转队列交 HCY02 内网 AI 生成 · 新作品只追加</div>
         </div>
       </section>
 
       <section class="panel history">
-        <div class="card-head"><span>最近作品</span><span class="badge">1</span></div>
-        <div class="history-list">
-          <div class="history-item"><span>正方体的展开与折叠</span><span>样例 · 已生成</span></div>
-          <div class="history-item"><span>更多学科模板待接入</span><span>下一批</span></div>
-        </div>
+        <div class="card-head"><span>作品档案 · 按日期</span><span class="badge" id="workCountBadge">1 件</span></div>
+        <div class="archive-rule"><b>只增不覆盖</b>：新作品按日期追加，旧作品保留可回看</div>
+        <div class="history-list" id="homeWorks"></div>
+        <button class="archive-all" id="openArchiveBtn" type="button">按日期查看全部作品 →</button>
       </section>
     </aside>
   </main>
@@ -710,8 +784,157 @@
     });
   });
 
-  /* 关键帧切换预览 */
+  /* ---------- 作品档案：按日期索引，只增不覆盖 ---------- */
   var previewImg = $('#previewImg');
+  var FALLBACK_WORKS = [{
+    id: '2026-12-27-cube-unfold',
+    date: '2026-12-27',
+    time: '14:20',
+    title: '正方体的展开与折叠',
+    subject: '七年级数学',
+    summary: '可旋转 · 可折叠 · 可答题',
+    tags: ['七年级数学', '交互 3D', '内网生成'],
+    cover: './3d-studio-assets/shots/cube-mid.png',
+    coverAlt: '正方体的展开与折叠 3D 交互页',
+    urlLabel: '127.0.0.1:8790/pilot-cube/index.html',
+    defaultShot: 1,
+    shots: [
+      { label: '展开图', src: './3d-studio-assets/shots/cube-unfolded.png', caption: '01 展开图' },
+      { label: '折叠中', src: './3d-studio-assets/shots/cube-mid.png', caption: '02 折叠中' },
+      { label: '正方体', src: './3d-studio-assets/shots/cube-folded.png', caption: '03 正方体' }
+    ],
+    interactive: './3d-studio-assets/pilot/index.html',
+    footActions: ['拖动旋转', '滑杆折叠', '检查题'],
+    video: './3d-studio-assets/shots/cube-fold.mp4',
+    videoTitle: '演示视频 · 3 秒 · 20fps',
+    usage: {
+      total: '98 秒', cost: '¥ 0', outputs: '3 件',
+      models: [
+        { name: 'GLM-4.5-Air · 台本', meta: '68s · 1402 tokens', color: '#4f8cff' },
+        { name: 'Qwen3-Coder · 场景', meta: '15s · 662 tokens', color: '#22d3ee' },
+        { name: '本地渲染 · 验收', meta: '15s · 0 报错', color: '#8b5cf6' }
+      ]
+    }
+  }];
+  var works = FALLBACK_WORKS.slice();
+  var currentWorkId = '';
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function weekdayCN(dateStr) {
+    var d = new Date(dateStr + 'T00:00:00');
+    if (isNaN(d.getTime())) return '';
+    return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()];
+  }
+  function groupByDate(list) {
+    var map = {}, order = [];
+    list.forEach(function (w) {
+      var d = w.date || '未标日期';
+      if (!map[d]) { map[d] = []; order.push(d); }
+      map[d].push(w);
+    });
+    order.sort(function (a, b) { return a < b ? 1 : a > b ? -1 : 0; });
+    order.forEach(function (d) {
+      map[d].sort(function (a, b) { return String(b.time || '').localeCompare(String(a.time || '')); });
+    });
+    return order.map(function (d) { return { date: d, items: map[d] }; });
+  }
+  function currentWork() {
+    for (var i = 0; i < works.length; i++) if (works[i].id === currentWorkId) return works[i];
+    return works[0] || FALLBACK_WORKS[0];
+  }
+  function renderWorks() {
+    var home = $('#homeWorks');
+    var groups = groupByDate(works);
+    $('#workCountBadge').textContent = works.length + ' 件';
+    home.innerHTML = groups.map(function (g) {
+      return '<div class="date-group">' +
+        '<div class="date-label"><b>' + esc(g.date) + '</b><span>' + esc(weekdayCN(g.date)) + ' · ' + g.items.length + ' 件</span></div>' +
+        g.items.map(function (w) {
+          return '<button type="button" class="work-row' + (w.id === currentWorkId ? ' active' : '') + '" data-work-id="' + esc(w.id) + '">' +
+            '<span class="w-main"><span class="w-title">' + esc(w.title) + '</span><span class="w-meta">' + esc((w.subject || '') + (w.summary ? ' · ' + w.summary : '')) + '</span></span>' +
+            '<span class="w-year">' + esc(w.time || '已生成') + '</span>' +
+          '</button>';
+        }).join('') +
+      '</div>';
+    }).join('');
+    document.querySelectorAll('#homeWorks .work-row').forEach(function (row) {
+      row.classList.toggle('active', row.dataset.workId === currentWorkId);
+    });
+  }
+  function selectWork(id) {
+    var w = null;
+    for (var i = 0; i < works.length; i++) if (works[i].id === id) w = works[i];
+    if (!w) w = works[0];
+    if (!w) return;
+    currentWorkId = w.id;
+
+    $('#previewUrl').textContent = w.urlLabel || (w.interactive || '');
+    var tags = w.tags || [];
+    $('#previewTags').innerHTML = tags.map(function (t, i) {
+      return '<span class="tag' + (i === tags.length - 1 ? ' accent' : '') + '">' + esc(t) + '</span>';
+    }).join('');
+
+    var link = w.interactive || '#';
+    var actions = (w.footActions && w.footActions.length) ? w.footActions : ['打开学习页'];
+    $('#footActions').innerHTML = actions.map(function (label) {
+      return '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+    }).join('');
+
+    var shots = (w.shots && w.shots.length) ? w.shots : [{ label: '预览', src: w.cover, caption: '预览' }];
+    var def = Math.max(0, Math.min(shots.length - 1, Number(w.defaultShot) || 0));
+    $('#kfHint').textContent = '点击缩略图切换预览 · ' + shots.map(function (s) { return s.label || ''; }).join(' → ');
+    $('#kfGrid').innerHTML = shots.map(function (s, i) {
+      return '<button type="button" class="' + (i === def ? 'active' : '') + '" data-src="' + esc(s.src) + '" data-label="' + esc(s.label || '') + '">' +
+        '<img src="' + esc(s.src) + '" alt="' + esc(s.label || '') + '"><span class="cap">' + esc(s.caption || s.label || '') + '</span>' +
+      '</button>';
+    }).join('');
+    previewImg.src = shots[def].src;
+    previewImg.alt = w.coverAlt || w.title || '3D 学习页';
+    previewImg.style.opacity = '1';
+
+    var outCount = (w.usage && w.usage.outputs) || ((shots.length + (w.video ? 1 : 0) + (w.interactive ? 1 : 0)) + ' 件');
+    $('#outCountBadge').textContent = outCount;
+    var htmlLink = $('#openHtmlLink');
+    htmlLink.href = link;
+    if (!w.interactive) { htmlLink.removeAttribute('href'); }
+    $('#outHtmlMeta').textContent = w.summary || '交互学习页';
+    var playBtn = $('#playVideoBtn');
+    playBtn.disabled = !w.video;
+    playBtn.style.opacity = w.video ? '1' : '.45';
+
+    if (w.usage) {
+      $('#usageRows').innerHTML = (w.usage.models || []).map(function (m) {
+        return '<div class="usage-row"><div class="model"><span class="m-dot" style="background:' + esc(m.color || '#4f8cff') + '"></span>' + esc(m.name) + '</div><div class="m-meta">' + esc(m.meta || '') + '</div></div>';
+      }).join('');
+      $('#usageTotal').textContent = w.usage.total || '—';
+      $('#usageCost').textContent = w.usage.cost || '¥ 0';
+      $('#usageOutputs').textContent = w.usage.outputs || outCount;
+    }
+    document.querySelectorAll('#homeWorks .work-row').forEach(function (row) {
+      row.classList.toggle('active', row.dataset.workId === currentWorkId);
+    });
+  }
+  function loadWorks() {
+    return fetch('./3d-studio-assets/works.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        if (data && Array.isArray(data.works) && data.works.length) {
+          works = data.works.slice();
+          var keep = works.some(function (w) { return w.id === currentWorkId; }) ? currentWorkId : null;
+          currentWorkId = keep || '';
+          renderWorks();
+          selectWork(keep || works[0].id);
+        }
+        return works;
+      })
+      .catch(function (err) { console.warn('works.json 读取失败，使用内置样例', err); return works; });
+  }
+
+  /* 关键帧切换预览（委托，作品切换后仍有效） */
   $('#kfGrid').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-src]'); if (!b) return;
     document.querySelectorAll('#kfGrid button').forEach(function (x) { x.classList.toggle('active', x === b); });
@@ -738,52 +961,261 @@
     document.body.style.overflow = '';
   }
   modal.addEventListener('click', function (e) {
-    if (e.target.closest('[data-modal-close]')) closeModal();
+    if (e.target.closest('[data-modal-close]')) { closeModal(); return; }
+    var sel = e.target.closest('[data-select-work]');
+    if (sel) { selectWork(sel.dataset.selectWork); closeModal(); showToast('已切换到《' + (currentWork().title || '') + '》'); return; }
+    var b = e.target.closest('[data-shot]'); if (!b) return;
+    var img = $('#modalShot'); if (img) img.src = b.dataset.shot;
+    b.parentElement.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 
-  document.querySelectorAll('#modalBody, #modal').forEach(function (root) {
-    root.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-shot]'); if (!b) return;
-      var img = $('#modalShot'); if (img) img.src = b.dataset.shot;
-      b.parentElement.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
-    });
+  /* 作品档案入口与弹层 */
+  $('#homeWorks').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-work-id]'); if (!b) return;
+    selectWork(b.dataset.workId);
   });
-
-  /* 开始生成：静态页诚实提示 + 打开示例 */
-  var startBtn = $('#startBtn');
-  startBtn.addEventListener('click', function () {
-    var q = (promptInput.value || '').trim();
-    if (!q) { showToast('先写一句想做的内容。'); promptInput.focus(); return; }
-    openModal('about', '关于本页的生成能力', [
-      '<p>这里已经接入凌哥工作台并设置了账号密码门禁；但 GitHub Pages 是静态页面，不能直接访问 HCY02 的内网 AI。</p>',
-      '<p><b style="color:#eaf2ff">当前可用：</b>打开本次样例《正方体的展开与折叠》的真实交互页、三张截图和 MP4 演示视频。</p>',
-      '<p><b style="color:#eaf2ff">现场生成：</b>在 HCY02 本机启动 3D 工坊服务后使用本地控制台；生成的成品可再放到本页展示。</p>',
-      '<div class="modal-actions"><a class="modal-btn primary" href="./3d-studio-assets/pilot/index.html" target="_blank" rel="noopener">打开交互学习页 ↗</a><button class="modal-btn" type="button" data-modal-close>知道了</button></div>'
-    ].join(''), true);
-  });
+  function openArchive() {
+    var groups = groupByDate(works);
+    var html = '<div class="archive-kpis">' +
+      '<span class="archive-kpi">共 <b>' + works.length + '</b> 件作品</span>' +
+      '<span class="archive-kpi">覆盖 <b>' + groups.length + '</b> 个日期</span>' +
+      '<span class="archive-kpi">排列 <b>日期倒序</b></span>' +
+      '<span class="archive-kpi">规则 <b>只增不覆盖</b></span>' +
+    '</div>';
+    html += groups.map(function (g) {
+      return '<section class="archive-group"><div class="archive-date-head"><b>' + esc(g.date) + '</b><span>' + esc(weekdayCN(g.date)) + '</span><em>' + g.items.length + ' 件</em></div>' +
+        g.items.map(function (w) {
+          var tags = (w.tags || []).map(function (t, i) {
+            return '<span class="tag' + (i === (w.tags || []).length - 1 ? ' accent' : '') + '">' + esc(t) + '</span>';
+          }).join('');
+          return '<article class="archive-work' + (w.id === currentWorkId ? ' active' : '') + '">' +
+            '<div class="aw-cover"><img src="' + esc(w.cover) + '" alt="' + esc(w.coverAlt || w.title) + '"></div>' +
+            '<div class="aw-info"><div class="aw-title">' + esc(w.title) + '</div>' +
+              '<div class="aw-meta">' + esc(w.date) + (w.time ? ' ' + esc(w.time) : '') + ' · ' + esc(w.subject || '') + (w.summary ? ' · ' + esc(w.summary) : '') + '</div>' +
+              '<div class="aw-tags">' + tags + '</div></div>' +
+            '<div class="aw-actions">' +
+              '<button type="button" class="modal-btn primary" data-select-work="' + esc(w.id) + '">设为当前预览</button>' +
+              (w.interactive ? '<a class="modal-btn" href="' + esc(w.interactive) + '" target="_blank" rel="noopener">打开学习页 ↗</a>' : '') +
+            '</div>' +
+          '</article>';
+        }).join('') +
+      '</section>';
+    }).join('');
+    openModal('archive', '作品档案 · 按日期索引', html);
+  }
+  $('#openArchiveBtn').addEventListener('click', openArchive);
 
   /* 查看截图 */
-  var shotList = [
-    ['展开图', './3d-studio-assets/shots/cube-unfolded.png'],
-    ['折叠中', './3d-studio-assets/shots/cube-mid.png'],
-    ['正方体', './3d-studio-assets/shots/cube-folded.png']
-  ];
-  $('#openShotsBtn').addEventListener('click', function () {
-    openModal('shots', '截图 · 3 张（1280 × 720）', [
-      '<img id="modalShot" src="' + shotList[1][1] + '" alt="正方体的展开与折叠截图">',
-      '<div class="shot-strip">' + shotList.map(function (s, i) {
-        return '<button type="button" class="' + (i === 1 ? 'active' : '') + '" data-shot="' + s[1] + '" aria-label="' + s[0] + '"><img src="' + s[1] + '" alt="' + s[0] + '"></button>';
+  function openShotsFor(w) {
+    var shots = (w.shots && w.shots.length) ? w.shots : [];
+    if (!shots.length) { showToast('这个作品还没有截图。'); return; }
+    var def = Math.max(0, Math.min(shots.length - 1, Number(w.defaultShot) || 0));
+    openModal('shots', '截图 · ' + shots.length + ' 张（1280 × 720）', [
+      '<img id="modalShot" src="' + esc(shots[def].src) + '" alt="' + esc(w.title) + '截图">',
+      '<div class="shot-strip">' + shots.map(function (s, i) {
+        return '<button type="button" class="' + (i === def ? 'active' : '') + '" data-shot="' + esc(s.src) + '" aria-label="' + esc(s.label) + '"><img src="' + esc(s.src) + '" alt="' + esc(s.label) + '"></button>';
       }).join('') + '</div>'
     ].join(''));
-  });
+  }
+  $('#openShotsBtn').addEventListener('click', function () { openShotsFor(currentWork()); });
 
   /* 播放视频 */
   $('#playVideoBtn').addEventListener('click', function () {
-    openModal('video', '演示视频 · 3 秒 · 20fps', '<video src="./3d-studio-assets/shots/cube-fold.mp4" controls autoplay playsinline preload="metadata"></video>');
+    var w = currentWork();
+    if (!w.video) { showToast('这个作品没有演示视频。'); return; }
+    openModal('video', w.videoTitle || '演示视频', '<video src="' + esc(w.video) + '" controls autoplay playsinline preload="metadata"></video>');
   });
+
+  /* 开始生成：GitHub Pages → 火山引擎 veFaaS 中转队列 → HCY02 本机连接器 → 内网 AI 生成 → 追加作品档案 */
+  var RELAY_URL = 'https://svbe9spn1dmdam37g1l48.apigateway-cn-beijing.volceapi.com';
+  var RELAY_CLIENT_KEY = 'ytc_4hGNFuauOGdQXxedBglo8jV-';
+  var RELAY_POLL_MS = 2500;
+  var RELAY_MAX_MS = 8 * 60 * 1000;
+  var startBtn = $('#startBtn');
+  var relayPill = $('#relayPill');
+  var jobInFlight = false;
+
+  function selectedText(sel) {
+    var el = document.querySelector(sel + ' button.on');
+    return el ? el.textContent.trim() : '';
+  }
+  function promptSupported(q) {
+    var c = String(q || '').replace(/\s+/g, '');
+    return c.indexOf('正方体') >= 0 || (c.indexOf('展开') >= 0 && c.indexOf('折叠') >= 0);
+  }
+  function refreshRelayStatus() {
+    if (!relayPill) return;
+    fetch(RELAY_URL + '/api/relay/status', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) {
+          relayPill.textContent = d.agent_online ? '中转已就绪 · 内网 AI 在 HCY02 在线' : 'HCY02 暂离线 · 指令会排队等待';
+          relayPill.style.color = d.agent_online ? '#8fd4ff' : '#ffc46b';
+        } else {
+          relayPill.textContent = '中转状态未知 · 仍可提交排队';
+        }
+      })
+      .catch(function () { relayPill.textContent = '中转连接中 · HCY02 本机生成'; });
+  }
+  function submitRelayJob(q, deliver, duration, ratio) {
+    return fetch(RELAY_URL + '/api/relay/jobs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Relay-Client': RELAY_CLIENT_KEY },
+      body: JSON.stringify({ kind: '3d', prompt: q, grade: '七年级', deliver: deliver, duration: duration, ratio: ratio })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || !d.ok) throw new Error((d && d.error) || ('提交失败 HTTP ' + r.status));
+        return d;
+      });
+    });
+  }
+  function pollRelayJob(jobId, onTick) {
+    var started = Date.now();
+    return new Promise(function (resolve, reject) {
+      function tick() {
+        fetch(RELAY_URL + '/api/relay/jobs/' + encodeURIComponent(jobId), { cache: 'no-store' })
+          .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error((d && d.error) || ('HTTP ' + r.status)); return d; }); })
+          .then(function (d) {
+            var job = d.job || {};
+            onTick(job, d.agent_online);
+            if (job.status === 'done') { resolve(job); return; }
+            if (job.status === 'error') { reject(new Error(job.error || (job.progress && job.progress.note) || '内网生成失败')); return; }
+            if (Date.now() - started > RELAY_MAX_MS) { reject(new Error('等待超时：任务可能仍在执行，请稍后打开作品档案查看。')); return; }
+            setTimeout(tick, RELAY_POLL_MS);
+          })
+          .catch(function (err) {
+            if (Date.now() - started > RELAY_MAX_MS) { reject(err); return; }
+            setTimeout(tick, RELAY_POLL_MS * 1.5);
+          });
+      }
+      tick();
+    });
+  }
+  function renderJobTimeline(stage, note, elapsedSec, online) {
+    var rankMap = { queued: 0, claimed: 1, ai: 1, brief: 1, pems: 1, render: 2, voice: 2, done: 3, error: 1 };
+    var rank = rankMap[stage]; if (rank == null) rank = 0;
+    var steps = [
+      ['指令进入中转队列', '公网页面只发指令，不保存任何内网凭据'],
+      ['内网 AI 出教学台本与 3D 场景', 'GLM-4.5-Air 写台本 · Qwen3-Coder 写 Three.js 场景'],
+      ['截图与演示视频渲染', '本机 Chrome 出 3 张截图 · ffmpeg 出 3 秒视频'],
+      ['追加到 GitHub 作品档案', '按日期插入到最前，旧作品只增不覆盖']
+    ];
+    var html = steps.map(function (s, i) {
+      var cls = i < rank ? 'done' : (i === rank ? 'now' : '');
+      var mark = i < rank ? '✓' : (i === rank ? '●' : '○');
+      return '<li class="job-step ' + cls + '"><b>' + mark + '</b><div><strong>' + s[0] + '</strong><span>' + s[1] + '</span></div></li>';
+    }).join('');
+    var tl = $('#jobTimeline'); if (tl) tl.innerHTML = html;
+    var nn = $('#jobNote'); if (nn) nn.textContent = note || (stage === 'queued' ? '已进入队列，等待 HCY02 本机接单…' : '处理中…');
+    var et = $('#jobElapsed'); if (et) et.textContent = '已用 ' + elapsedSec + ' 秒 · 通常 1–3 分钟';
+    var on = $('#jobOnline'); if (on) on.textContent = online ? 'HCY02 在线' : 'HCY02 暂离线（任务会排队）';
+  }
+  startBtn.addEventListener('click', function () {
+    if (jobInFlight) { showToast('上一件 3D 作品还在生成，请稍候。'); return; }
+    var q = (promptInput.value || '').trim();
+    if (!q) { showToast('先写一句想做的内容。'); promptInput.focus(); return; }
+    if (!promptSupported(q)) {
+      openModal('job', '这个主题还没有接入 3D 模板', [
+        '<p>当前内网 3D 场景模板只支持 <b style="color:#9fc2ff">《正方体的展开与折叠》</b>（七年级数学）。</p>',
+        '<p>你输入的主题还没有对应模板，本次<b>不会假装生成</b>，也不会往作品档案里塞假作品。</p>',
+        '<p style="color:#9fc2ff">可以改用：做一个七年级数学《正方体的展开与折叠》3D 交互页，带折叠滑杆和检查题，再出一段 3 秒演示视频。</p>',
+        '<div class="modal-actions"><button class="modal-btn primary" type="button" id="useCubeDemo">填入正方体模板</button><button class="modal-btn" type="button" data-modal-close>知道了</button></div>'
+      ].join(''), true);
+      var u = $('#useCubeDemo');
+      if (u) u.addEventListener('click', function () {
+        promptInput.value = '做一个七年级数学《正方体的展开与折叠》3D 交互页，带折叠滑杆和检查题，再出一段 3 秒演示视频。';
+        closeModal(); promptInput.focus();
+      });
+      return;
+    }
+    var deliver = Array.prototype.map.call(document.querySelectorAll('#deliverGroup button.on'), function (b) { return b.textContent.trim(); }).join(' + ') || '交互学习页';
+    var duration = selectedText('#durationGroup');
+    var ratio = selectedText('#ratioGroup');
+    jobInFlight = true;
+    startBtn.disabled = true;
+    startBtn.innerHTML = '生成中… <span>…</span>';
+    openModal('job', '内网 AI 正在生成 3D 作品', [
+      '<div class="job-live">',
+        '<div class="job-live-head"><span class="job-dot"></span><b id="jobOnline">正在确认 HCY02 状态</b><span class="mono" id="jobElapsed">已用 0 秒</span></div>',
+        '<ol class="job-steps" id="jobTimeline"></ol>',
+        '<div class="job-note" id="jobNote">正在把指令送进中转队列…</div>',
+        '<div class="job-meta">' + esc(deliver) + ' · ' + esc(duration) + ' · ' + esc(ratio) + '</div>',
+      '</div>',
+      '<p style="margin-top:12px;font-size:11px;color:#7f96b8;line-height:1.7">页面 → 火山引擎中转队列 → HCY02 本机连接器 → 内网 GLM-4.5-Air / Qwen3-Coder → 本机 Chrome / ffmpeg → GitHub 作品档案。生成期间请不要关闭本页。</p>',
+      '<div class="modal-actions"><button class="modal-btn" type="button" data-modal-close>先关掉，稍后看档案</button></div>'
+    ].join(''), true);
+    var t0 = Date.now();
+    var timer = null;
+    function elapsed() { return Math.max(0, Math.round((Date.now() - t0) / 1000)); }
+    function finish() {
+      jobInFlight = false;
+      startBtn.disabled = false;
+      startBtn.innerHTML = '开始生成 <span>→</span>';
+      if (timer) clearInterval(timer);
+      refreshRelayStatus();
+    }
+    renderJobTimeline('queued', '正在把指令送进中转队列…', 0, false);
+    timer = setInterval(function () {
+      var et = $('#jobElapsed'); if (et) et.textContent = '已用 ' + elapsed() + ' 秒 · 通常 1–3 分钟';
+    }, 1000);
+    submitRelayJob(q, deliver, duration, ratio)
+      .then(function (d) {
+        var jobId = d.job_id || (d.job && d.job.id);
+        renderJobTimeline('queued', '已进入中转队列，等待 HCY02 本机接单…', elapsed(), false);
+        return pollRelayJob(jobId, function (job, online) {
+          var stage = (job.progress && job.progress.stage) || job.status || 'queued';
+          var note = (job.progress && job.progress.note) || '';
+          renderJobTimeline(stage, note, elapsed(), online);
+        });
+      })
+      .then(function (job) {
+        finish();
+        renderJobTimeline('done', '新作品已追加到作品档案', elapsed(), true);
+        var res = job.result || {};
+        var work = res.work;
+        if (!work || !work.id) throw new Error('回执里没有作品信息');
+        if (!works.some(function (w) { return w.id === work.id; })) {
+          works.unshift(work);
+        }
+        renderWorks();
+        selectWork(work.id);
+        openModal('job', '新作品已完成 · 已追加到作品档案', [
+          '<div class="job-done-card">',
+            '<img src="' + esc(work.cover) + '" alt="' + esc(work.coverAlt || work.title) + '">',
+            '<div><div class="job-done-title">' + esc(work.title) + '</div>',
+            '<div class="job-done-meta">' + esc(work.date) + ' ' + esc(work.time) + ' · ' + esc(work.subject) + ' · 用时 ' + esc((work.usage && work.usage.total) || '') + '</div>',
+            '<div class="job-done-tags">' + (work.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div></div>',
+          '</div>',
+          '<p style="margin-top:10px;font-size:12px;color:#a9c0e4;line-height:1.7">旧作品全部保留；新作品已按日期插到作品档案最前。GitHub Pages 图片缓存约 1 分钟内刷新。</p>',
+          '<div class="modal-actions">' +
+            '<a class="modal-btn primary" href="' + esc(work.interactive || '#') + '" target="_blank" rel="noopener">打开交互学习页 ↗</a>' +
+            '<button class="modal-btn" type="button" id="jobViewBtn">在控制台查看</button>' +
+            '<button class="modal-btn" type="button" data-modal-close>完成</button>' +
+          '</div>'
+        ].join(''), true);
+        var vb = $('#jobViewBtn');
+        if (vb) vb.addEventListener('click', function () { closeModal(); selectWork(work.id); showToast('已切换到《' + (work.title || '') + '》'); scrollTo({ top: 0, behavior: 'smooth' }); });
+      })
+      .catch(function (err) {
+        finish();
+        openModal('job', '这次没有生成成功', [
+          '<p>内网 3D 生成没有完成：</p>',
+          '<div class="job-error">' + esc(err && err.message ? err.message : String(err)) + '</div>',
+          '<p style="margin-top:10px;font-size:12px;color:#a9c0e4;line-height:1.7">没有写入假作品，旧作品档案保持不变。可以稍后重试，或先确认 HCY02 本机的 3D 桥与中转连接器在线。</p>',
+          '<div class="modal-actions"><button class="modal-btn primary" type="button" data-modal-close>知道了</button></div>'
+        ].join(''), true);
+      });
+  });
+  refreshRelayStatus();
+  setInterval(refreshRelayStatus, 15000);
+
+  renderWorks();
+  selectWork(works[0].id);
+  loadWorks();
+
 })();
 </script>
 </body>
