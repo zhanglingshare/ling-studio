@@ -577,7 +577,7 @@
       <div class="progress-card">
         <div class="card-head">
           <span>样例实际运行</span>
-          <span class="time">总耗时 98 秒 · 已完成</span>
+          <span class="time" id="runTotal">总耗时 98 秒 · 已完成</span>
         </div>
         <div class="steps">
           <div class="step"><div class="dot">✓</div><div class="name">教学台本</div><div class="meta">GLM-4.5-Air · 68 秒</div></div>
@@ -911,6 +911,7 @@
         return '<div class="usage-row"><div class="model"><span class="m-dot" style="background:' + esc(m.color || '#4f8cff') + '"></span>' + esc(m.name) + '</div><div class="m-meta">' + esc(m.meta || '') + '</div></div>';
       }).join('');
       $('#usageTotal').textContent = w.usage.total || '—';
+      var rt = $('#runTotal'); if (rt) rt.textContent = '总耗时 ' + (w.usage.total || '—') + ' · 已完成';
       $('#usageCost').textContent = w.usage.cost || '¥ 0';
       $('#usageOutputs').textContent = w.usage.outputs || outCount;
     }
