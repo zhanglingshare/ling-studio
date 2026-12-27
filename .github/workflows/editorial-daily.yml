@@ -1,11 +1,8 @@
-# 凌哥创作编辑部 · 每日出刊（V42 第04页）
-# 每天北京时间 08:12 = 00:12 UTC（中国无夏令时）。
-# 先由 observe-daily 在 08:05 更新旧作档案，本任务随后扫描最新旧作并出刊。
-name: Daily editorial edition (page 04)
+# 凌哥创作编辑部（V42 第04页）已按凌哥指令暂停每日自动出刊。
+# 保留 workflow_dispatch 仅作手动备用，不再定时运行、不消耗模型与图像额度。
+name: Page 04 editorial edition (paused schedule, manual only)
 
 on:
-  schedule:
-    - cron: "12 0 * * *"
   workflow_dispatch:
 
 permissions:
