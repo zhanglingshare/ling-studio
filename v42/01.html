@@ -9,6 +9,7 @@
 </head>
 <body class="p1a">
 <div id="app">
+  <img class="stage-fallback" src="./assets/profile/01pc/ling.webp" alt="">
   <video id="stage" class="stage-video" autoplay muted loop playsinline preload="auto" poster="./assets/profile/01pc/poster-01a.jpg" aria-label="博士凌哥人物出场循环影像"></video>
   <div class="vignette"></div>
   <div class="grain"></div>
@@ -55,22 +56,30 @@
   var v=document.getElementById('stage');
   var base='./assets/profile/01pc/';
   var mq=window.matchMedia('(max-aspect-ratio: 1/1)');
-  function pick(){
+  var tries=0, timer=null;
+  function attemptPlay(){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+  function load(){
     var portrait=mq.matches;
     var name=portrait?'01a-entrance-m.mp4':'01a-entrance.mp4';
     var post=portrait?'poster-01a-m.jpg':'poster-01a.jpg';
-    if(v.getAttribute('data-src')!==name){
-      v.setAttribute('data-src',name);
-      v.poster=base+post;
-      v.src=base+name;
-      v.load();
-    }
-    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+    v.poster=base+post;
+    v.src=base+name+(tries?('?r='+tries):'');
+    v.load();
+    attemptPlay();
   }
+  function pick(){
+    if(timer){clearTimeout(timer);timer=null;}
+    tries=0;
+    load();
+  }
+  v.addEventListener('canplay',attemptPlay);
+  v.addEventListener('error',function(){
+    if(tries<8){ tries++; timer=setTimeout(load, Math.min(1500*tries,8000)); }
+  });
   pick();
   if(mq.addEventListener) mq.addEventListener('change',pick); else if(mq.addListener) mq.addListener(pick);
   window.addEventListener('orientationchange',function(){setTimeout(pick,250);});
-  document.addEventListener('touchstart',function once(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});document.removeEventListener('touchstart',once);},{passive:true});
+  document.addEventListener('touchstart',function once(){attemptPlay();document.removeEventListener('touchstart',once);},{passive:true});
 })();
 </script>
 </body>
