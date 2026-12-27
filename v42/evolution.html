@@ -92,7 +92,7 @@
     <div>
       <div class="eyebrow">LING STUDIO / EVOLUTION CORE v1.0</div>
       <h1>进化中枢 <em>02–07</em></h1>
-      <div class="sub">六个页面的真实体检、额度账本与候选区。机制默认<b>手动触发</b>：不恢复定时任务、不主动取数、不自动推送；模型路由 <b>Agent Plan → 免费额度 → 停</b>，绝不自作主张花现金。</div>
+      <div class="sub">六个页面的真实体检、额度账本与候选区。机制默认<b>手动触发</b>：不恢复定时任务、不主动取数、不自动推送；模型路由 <b>火山方舟平台按量 /api/v3</b>（ARK_API_KEY），失败显式降级。</div>
     </div>
     <div class="mode">
       <b id="modePill">MANUAL · 手动</b>
@@ -169,7 +169,7 @@
     var five=plan.filter(function(p){return p.label==='5h';})[0]||{};
     var st=q.usage_stats||{}; var tot=st.totals||{};
     document.getElementById('quota').innerHTML=
-      '<div class="q gold"><div class="k">Agent Plan · '+(q.plan&&q.plan.tier||'—')+'</div><div class="v">'+pct(month.percent)+'</div><div class="s">月度 '+num(month.used)+' / '+num(month.total)+(month.remaining!=null?' · 余 '+num(month.remaining):'')+'</div><div class="bar"><i style="width:'+Math.min(100,Number(month.percent)||0)+'%"></i></div></div>'+
+      '<div class="q gold"><div class="k">Agent Plan · 历史快照 '+(q.plan&&q.plan.tier||'—')+'</div><div class="v">'+pct(month.percent)+'</div><div class="s">月度 '+num(month.used)+' / '+num(month.total)+(month.remaining!=null?' · 余 '+num(month.remaining):'')+'</div><div class="bar"><i style="width:'+Math.min(100,Number(month.percent)||0)+'%"></i></div></div>'+
       '<div class="q"><div class="k">周窗口</div><div class="v">'+pct(week.percent)+'</div><div class="s">'+num(week.used)+' / '+num(week.total)+' · 5h '+pct(five.percent)+'</div></div>'+
       '<div class="q teal"><div class="k">平台 token（12月）</div><div class="v">'+num(tot.TotalTokens)+'</div><div class="s">'+num(tot.ReqCnt)+' 次请求 · '+num(tot.ImageCount)+' 张图</div></div>'+
       '<div class="q violet"><div class="k">套餐明细 · 11.20–12.20</div><div class="v">'+Math.round((q.plan_details&&q.plan_details.images_within_plan)||0)+' 张图</div><div class="s">OutsideOfPlan 行 '+(q.plan_details&&q.plan_details.outside_plan_rows?q.plan_details.outside_plan_rows.length:0)+' · 快照 '+esc(String(q.snapshot_at||'').replace('T',' ').slice(0,16))+'</div></div>';

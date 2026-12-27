@@ -21,4 +21,4 @@ def handler(event,context):
         out=recommend(data["items"],3,body.get("exclude",[]))
         return response(200,out)
     except Exception:
-        return response(503,{"error":"推荐服务暂不可用或免费额度已达限制"})
+        return response(503,{"error":"推荐服务暂不可用，请稍后重试"})

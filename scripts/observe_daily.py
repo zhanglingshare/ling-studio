@@ -7,16 +7,16 @@ What it does every day (Asia/Shanghai):
      endpoint refuses the request, fall back to the archived snapshot and say so.
   2. Recompute the verified-sample stats (content lines, monthly totals,
      recent 3 works) without inventing missing numbers.
-  3. Ask Volcengine Ark (Agent Plan via `ve arkcli` first, otherwise API key)
+  3. Ask Volcengine Ark platform pay-as-you-go `/api/v3` (ARK_API_KEY)
      for plain-language fixes to the latest 3 works: title, 2 backups,
      diagnosis, cover copy and one next step.
-  4. Generate 3 uncropped 3:4 base images with Seedream (Pro first, Flash as
-     fallback), then compose Chinese cover typography locally with PIL.
+  4. Generate 3 uncropped 3:4 base images with Seedream, then compose Chinese
+     cover typography locally with PIL.
   5. Write latest.json / latest.js / dated archive + index.json.
 
 Failures are logged in daily.source_log and never silently replaced with fake
-numbers. No cash-billed model is used unless the operator explicitly removes
-ARK_FREE_ONLY_CONFIRMED=1.
+numbers. Agent Plan is not used by server-side scripts; model fees follow the
+Volcengine Ark account bill.
 """
 from __future__ import annotations
 
@@ -231,15 +231,6 @@ def clean_title(desc):
 # 3. Ark text: plain-language title + cover copy advice
 # ----------------------------------------------------------------------------
 
-def ark_cli_env():
-    env = os.environ.copy()
-    env.update({
-        "VE_CALLER_TYPE": "ai_agent", "VE_CALLER_NAME": "doubao-main", "VE_SKILL_NAME": "volcengine-ark",
-        "ARKCLI_NO_UPDATE_NOTIFIER": "1", "ARKCLI_NO_TUI": "1", "ARKCLI_NO_GALLERY": "1",
-    })
-    return env
-
-
 def clean_json(text):
     s = str(text or "").strip()
     s = re.sub(r"^\s*```(?:json)?\s*", "", s)
@@ -331,35 +322,10 @@ def ai_titles(recent, log):
     prompt = title_prompt(recent)
     instructions = ("你是顶级内容编辑，专门把复杂的事讲给普通人听。只用事实，语言短、具体、有冲突，"
                     "不写术语，不编数字。只返回合法 JSON。")
-    ve = shutil.which("ve")
     attempts = []
-    if ve and os.environ.get("OBSERVE_ARK_MODE", "auto") != "api":
-        chain = [os.environ.get("OBSERVE_TEXT_MODEL", "doubao-seed-2.1-pro"), "glm-5.4"]
-        for model in [m for i, m in enumerate(chain) if m and m not in chain[:i]]:
-            extra = ["--reasoning-effort", "low"] if model.startswith("glm") else []
-            cmd = [ve, "arkcli", "+chat", "--model", model, *extra, "--max-output-tokens", "3200",
-                   "--instructions", instructions, "--format", "json", prompt]
-            t0 = time.monotonic()
-            try:
-                r = subprocess.run(cmd, env=ark_cli_env(), capture_output=True, text=True, timeout=200)
-                if r.returncode == 0:
-                    out = json.loads(r.stdout)
-                    obj = clean_json(out.get("content") or "")
-                    keep = normalize_advice(obj, recent)
-                    if len(keep) == len(recent):
-                        log.update({"text_model": out.get("model") or model, "text_usage": out.get("usage"),
-                                    "text_elapsed_s": round(time.monotonic() - t0, 1), "text_attempts": attempts})
-                        return keep
-                    attempts.append({"model": model, "error": f"incomplete advice {len(keep)}/{len(recent)}"})
-                else:
-                    attempts.append({"model": model, "error": (r.stderr or r.stdout or "")[-220:]})
-            except Exception as e:
-                attempts.append({"model": model, "error": f"{type(e).__name__}: {str(e)[:180]}"})
-            print("[observe] arkcli text failed:", attempts[-1], file=sys.stderr)
-
     key = os.environ.get("ARK_API_KEY")
-    if key and os.environ.get("ARK_FREE_ONLY_CONFIRMED") == "1":
-        models = [os.environ.get("OBSERVE_TEXT_MODEL") or os.environ.get("ARK_MODEL") or "doubao-seed-2.1-pro", "glm-5.4"]
+    if key:
+        models = [os.environ.get("OBSERVE_TEXT_MODEL") or os.environ.get("ARK_MODEL") or "doubao-seed-2-1-pro-260628", "glm-5.4"]
         for model in [m for i, m in enumerate(models) if m and m not in models[:i]]:
             t0 = time.monotonic()
             try:
@@ -440,47 +406,11 @@ def ai_bg(item, work, outdir, idx, log):
     if dst.exists() and dst.stat().st_size > 10000:
         return dst
     prompt = cover_prompt(item, work)
-    ve = shutil.which("ve")
     attempts = []
-    if ve and os.environ.get("OBSERVE_ARK_MODE", "auto") != "api":
-        primary = os.environ.get("OBSERVE_IMAGE_MODEL", "doubao-seedream-5.0-pro")
-        chain = [primary] + [m for m in ("doubao-seedream-5.0-flash", "doubao-seedream-5.5") if m != primary]
-        for model in chain:
-            t0 = time.monotonic()
-            try:
-                before = set(p.name for p in outdir.iterdir())
-                cmd = [ve, "arkcli", "+gen", "--model", model, "--modality", "image", "--size", "1536x2048",
-                       "--watermark=false", "--no-open", "--save-to", str(outdir), "--format", "json", prompt]
-                r = subprocess.run(cmd, env=ark_cli_env(), capture_output=True, text=True, timeout=210)
-                if r.returncode == 0:
-                    try:
-                        out = json.loads(r.stdout)
-                    except Exception:
-                        out = {}
-                    lp = out.get("local_path") or ((out.get("data") or [{}])[0].get("local_path") if isinstance(out, dict) else None)
-                    if not lp:
-                        new = sorted(set(p.name for p in outdir.iterdir()) - before)
-                        lp = str(outdir / new[0]) if new else None
-                    if lp and pathlib.Path(lp).is_file() and pathlib.Path(lp).stat().st_size > 10000:
-                        src = pathlib.Path(lp)
-                        if src.resolve() != dst.resolve():
-                            shutil.move(str(src), str(dst))
-                        log.setdefault("image_models", []).append(model)
-                        log["image_elapsed_s"] = log.get("image_elapsed_s", 0) + round(time.monotonic() - t0, 1)
-                        return dst
-                    url = out.get("output_url") if isinstance(out, dict) else None
-                    if url and str(url).startswith("https://") and save_url(url, dst):
-                        log.setdefault("image_models", []).append(model)
-                        return dst
-                attempts.append({"model": model, "error": (r.stderr or "")[-180:]})
-            except Exception as e:
-                attempts.append({"model": model, "error": f"{type(e).__name__}: {str(e)[:140]}"})
-            print("[observe] arkcli image failed:", attempts[-1], file=sys.stderr)
-
     key = os.environ.get("ARK_API_KEY")
-    if key and os.environ.get("ARK_FREE_ONLY_CONFIRMED") == "1":
-        primary = os.environ.get("OBSERVE_IMAGE_MODEL") or os.environ.get("ARK_IMAGE_MODEL") or "doubao-seedream-5.0-pro"
-        for model in [primary] + [m for m in ("doubao-seedream-5.0-flash", "doubao-seedream-5.5") if m != primary]:
+    if key:
+        primary = os.environ.get("OBSERVE_IMAGE_MODEL") or os.environ.get("ARK_IMAGE_MODEL") or "doubao-seedream-5-0-flash-260915"
+        for model in [primary] + ([m for m in ("doubao-seedream-5-0-flash-260915",) if m != primary]):
             t0 = time.monotonic()
             try:
                 body = {"model": model, "prompt": prompt, "size": "1536x2048", "response_format": "url", "watermark": False}
@@ -748,7 +678,7 @@ def main():
     log = {
         "text_model": None, "text_usage": None, "text_elapsed_s": None,
         "image_model": None, "image_models": [], "image_elapsed_s": 0,
-        "quota": "agent-plan", "note": "",
+        "quota": "platform-api", "note": "",
     }
     advice = ai_titles(recent, log)
     outdir = OUT / day
@@ -761,7 +691,7 @@ def main():
         log["note"] = "旗舰文本模型 503 自动降级；图片生成失败时用本地底图"
     else:
         degraded = ("glm" in str(log.get("text_model"))) or ("flash" in str(log.get("image_model")))
-        log["note"] = "旗舰模型 503 自动降级，全程套餐/免费路径" if degraded else "全程方舟套餐/免费路径"
+        log["note"] = "旗舰模型 503 自动降级，全程火山方舟平台按量路径" if degraded else "全程火山方舟平台按量路径"
 
     doc = {
         "schema": 1,

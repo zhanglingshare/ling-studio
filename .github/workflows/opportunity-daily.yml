@@ -28,10 +28,9 @@ jobs:
           ARK_MODEL: ${{ vars.ARK_MODEL }}
           ARK_MODEL_COMBINE: ${{ vars.ARK_MODEL_COMBINE }}
           ARK_MODEL_REVIEW: ${{ vars.ARK_MODEL_REVIEW }}
-          ARK_FREE_ONLY_CONFIRMED: ${{ vars.ARK_FREE_ONLY_CONFIRMED }}
         run: |
           python -m py_compile functions/opportunity05/*.py
-          if [ -n "$ARK_API_KEY" ] && [ -n "$ARK_MODEL" ] && [ "$ARK_FREE_ONLY_CONFIRMED" = "1" ]; then
+          if [ -n "$ARK_API_KEY" ] && [ -n "$ARK_MODEL" ]; then
             PYTHONPATH=functions/opportunity05 python -c 'import json,pathlib; from opportunity_engine import recommend; p=pathlib.Path("v42"); d=json.loads((p/"opportunity-daily.json").read_text()); result=recommend(d["items"],8); assert 6<=len(result["items"])<=9; (p/"opportunity-recommendations.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))' || echo "Recommendation unavailable; keep previous snapshot"
           else
             echo "Ark configuration not ready; collect public signals only"

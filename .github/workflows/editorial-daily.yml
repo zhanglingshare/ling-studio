@@ -35,7 +35,6 @@ jobs:
       - name: Generate today's edition (AI newsroom pipeline)
         env:
           ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
-          ARK_FREE_ONLY_CONFIRMED: ${{ vars.ARK_FREE_ONLY_CONFIRMED }}
         run: python3 scripts/editorial_daily.py --date today
 
       - name: Refresh evolution ledger for page 04 (audit only, 0 model calls)

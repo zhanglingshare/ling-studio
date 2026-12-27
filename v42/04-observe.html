@@ -1977,6 +1977,10 @@ function renderBackstage(){
   const ringOffset=C*(1-Math.min(100,pct==null?0:pct)/100);
   const rtNotes=(p.redteam&&p.redteam.applied)||[];
   const dropped=(s.candidates??36)-(s.final??9);
+  const usageMode=s.mode||p.mode||'';
+  const usageSub=usageMode==='arkcli-plan'?'Agent Plan 套餐 · 历史快照':(usageMode==='ark-api-key'?'火山方舟平台按量 · 以账单为准':'真实调用用量 · 可核查');
+  const ringLabel=usageMode==='arkcli-plan'?'本月套餐已用':(pct==null?'按量计费':'调用用量');
+  const cashText=(s.cash_cost==null)?'以账单为准':(Number(s.cash_cost)===0?'0 元':'¥'+s.cash_cost);
   root.innerHTML=`
     <div class="b-card">
       <div class="b-card-head"><div><h3>${s.candidates??36} → ${s.final??9}，今天筛掉了什么</h3><small>先放大候选面，再逐层收紧</small></div><span class="b-badge">漏斗</span></div>
@@ -1998,11 +2002,11 @@ function renderBackstage(){
       <p class="funnel-note">不是“写得更狠”，而是把一句话能被弹幕击穿的地方，先自己拆掉。</p>
     </div>
     <div class="b-card quota">
-      <div class="b-card-head"><div><h3>本期真实用量</h3><small>Agent Plan 套餐 · 未切按量 · 未走现金</small></div><span class="b-badge">可核查</span></div>
+      <div class="b-card-head"><div><h3>本期真实用量</h3><small>${usageSub}</small></div><span class="b-badge">可核查</span></div>
       <div class="quota-layout">
         <div class="ring-wrap">
           <svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c879"/><stop offset="1" stop-color="#62e0cb"/></linearGradient></defs><circle class="ring-bg" cx="54" cy="54" r="43"/><circle class="ring-fg" cx="54" cy="54" r="43" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${ringOffset.toFixed(2)}"/></svg>
-          <div class="ring-center"><b>${pct==null?'—':pct.toFixed(2)+'%'}</b><span>本月套餐已用</span></div>
+          <div class="ring-center"><b>${pct==null?'—':pct.toFixed(2)+'%'}</b><span>${ringLabel}</span></div>
         </div>
         <div class="quota-bars">
           <div class="qbar"><span>5 小时窗口 <b>${h5?Number(h5.percent).toFixed(2)+'%':'—'}</b></span><div class="qbar-track"><i style="--w:${h5?Math.min(100,Number(h5.percent)*8):0}%"></i></div></div>
@@ -2014,9 +2018,9 @@ function renderBackstage(){
         <div><b>${s.text_calls??0}</b><span>次文本推理</span></div>
         <div><b>${fmt(s.total_tokens??0)}</b><span>tokens</span></div>
         <div><b>${s.image_calls??0}</b><span>张底图</span></div>
-        <div><b>${s.cash_cost===0?'0 元':'—'}</b><span>现金付费</span></div>
+        <div><b>${esc(cashText)}</b><span>现金付费</span></div>
       </div>
-      <p class="quota-note">${esc(q.note||'数据来自调用后快照；本月套餐快照差值不等于单次调用成本。')}</p>
+      <p class="quota-note">${esc(q.note||'数据来自调用后快照；费用以火山控制台账单为准。')}</p>
     </div>
     <div class="b-card roles-card">
       <div class="b-card-head"><div><h3>12 个岗位，今天谁做了什么</h3><small>点一个岗位，看它的职责、模型与产出</small></div><span class="b-badge">点选查看</span></div>
@@ -3048,7 +3052,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
 })();
 </script>
 <script id="editorial-play-js">
-/* 04 创作编辑部 · 新玩法：真实调用 Agent Plan 语言模型 + Seedream，真实日志，不伪造 */
+/* 04 创作编辑部 · 新玩法：真实调用火山方舟平台按量语言模型 + Seedream，真实日志，不伪造 */
 (function(){
   'use strict';
   var API = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
@@ -3101,7 +3105,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
       call_id: meta && meta.call_id || '', kind: meta && meta.kind || '', model: meta && meta.model || '',
       secs: meta && meta.secs != null ? meta.secs : null, attempts: meta && meta.attempts || 1,
       usage: meta && meta.usage || null, source: meta && meta.source || '', billing: meta && meta.billing || '',
-      cash_cost: 0, ts: meta && meta.ts || '', size: meta && meta.size || '', ratio: meta && meta.ratio || '',
+      cash_cost: (meta && meta.cash_cost != null) ? meta.cash_cost : null, ts: meta && meta.ts || '', size: meta && meta.size || '', ratio: meta && meta.ratio || '',
       images: meta && meta.images || (meta && meta.kind === 'cover' ? 1 : 0), native_ratio: meta && meta.native_ratio,
       step: stepKey, step_no: stepNo
     };
@@ -3116,7 +3120,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
       var u=c.usage||{};
       if(typeof u.total_tokens==='number'){ hasTokens=true; total+=u.total_tokens; prompt+=Number(u.prompt_tokens||0); completion+=Number(u.completion_tokens||0); }
     });
-    return {text_calls:textCalls, image_calls:imgCalls, prompt_tokens:hasTokens?prompt:null, completion_tokens:hasTokens?completion:null, total_tokens:hasTokens?total:null, models:models, source:(calls&&calls[0]&&calls[0].source)||'Agent Plan · 个人版套餐', cash_cost:0};
+    return {text_calls:textCalls, image_calls:imgCalls, prompt_tokens:hasTokens?prompt:null, completion_tokens:hasTokens?completion:null, total_tokens:hasTokens?total:null, models:models, source:(calls&&calls[0]&&calls[0].source)||'火山方舟 · 平台按量', cash_cost:null};
   }
   function loadLocalRuns(){ try{ var v=JSON.parse(localStorage.getItem(RUNS_KEY)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
   function loadPlayDesk(){ try{ var v=JSON.parse(localStorage.getItem(DESK_KEY)||'{}'); return v&&typeof v==='object'&&!Array.isArray(v)?v:{}; }catch(e){ return {}; } }
@@ -3143,10 +3147,10 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
 '            <div class="pm-rule">选题红线：不做流量题 · 不带货 · 不碰校园事务 · 地缘政策只出条件、机制与观测指标。输入不合边界会被前后端直接拦下；模型输出只当草稿，发布前仍由凌哥裁决。</div>',
 '          </div>',
 '          <aside class="pm-budget">',
-'            <div class="pm-budget-t">本轮真实调用 · 预计套餐内 ¥0</div>',
-'            <div class="pm-bline"><b>01 / 02</b><span>语言模型 2 次<small>拆题 + 脚本 / 红队 / 质检</small></span><em>Agent Plan</em></div>',
-'            <div class="pm-bline"><b>03 / 04</b><span>Seedream 2 张<small>3:4 竖版 + 16:9 横版底图</small></span><em>Agent Plan</em></div>',
-'            <div class="pm-bnote">按优先级只用个人版 <b>Agent Plan 套餐</b>，<b>不会自动切按量现金</b>。套餐网关失败会如实报错并允许重试，不伪造封面、Tokens 或成功状态。</div>',
+'            <div class="pm-budget-t">本轮真实调用 · 平台按量（以账单为准）</div>',
+'            <div class="pm-bline"><b>01 / 02</b><span>语言模型 2 次<small>拆题 + 脚本 / 红队 / 质检</small></span><em>平台按量</em></div>',
+'            <div class="pm-bline"><b>03 / 04</b><span>Seedream 2 张<small>3:4 竖版 + 16:9 横版底图</small></span><em>平台按量</em></div>',
+'            <div class="pm-bnote">统一走火山方舟<b>平台按量通道 /api/v3</b>，文字调用与单张封面按实际用量计费；平台网关失败会如实报错并允许重试，不伪造封面、Tokens 或成功状态。</div>',
 '          </aside>',
 '        </div>',
 '      </div>',
@@ -3159,7 +3163,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
 '            <div class="pm-steps" id="pmSteps"></div>',
 '          </div>',
 '          <div class="pm-run-right">',
-'            <div class="pm-console-h"><span>真实调用日志</span><span id="pmLiveModel">Agent Plan</span></div>',
+'            <div class="pm-console-h"><span>真实调用日志</span><span id="pmLiveModel">平台按量</span></div>',
 '            <div class="pm-console" id="pmConsole" aria-live="polite"></div>',
 '            <div class="pm-stop-row"><button class="pm-ghost" id="pmCancel" type="button">中止本轮</button><span>中止即停，不把半成品写进制作台。</span></div>',
 '            <div class="pm-error" id="pmError"><b id="pmErrTitle">本轮中断</b><span id="pmErrMsg"></span><div class="pm-error-actions"><button class="pm-ghost" id="pmRetry" type="button">重试本轮</button><button class="pm-ghost" id="pmBackSetup" type="button">换一个题眼</button></div></div>',
@@ -3425,7 +3429,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
         topic:topic, brief:brief, script:script, covers:covers, calls:calls, usage:totals, engine:'editorial-play-v1'
       };
       state.run=run;
-      logLine('== 完成：2 次文本 + 2 张封面 · 用时 '+wall+'s · 套餐内 ¥0 ==','em');
+      logLine('== 完成：2 次文本 + 2 张封面 · 用时 '+wall+'s · 平台按量（以账单为准） ==','em');
       var saved=await persistRun(run);
       logLine(saved?'↳ 已写入本机真跑记录（缩略图压缩保存，原图可下载）':'↳ 本机存储空间不足，未写入本地记录；仍可直接下载制作包','em');
       await renderLog();
@@ -3520,14 +3524,14 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
     var sum=$('#playLogSummary');
     if(sum) sum.innerHTML=runs.length ? ('共 <b>'+runs.length+'</b> 场真跑 · 真实调用日志已留痕 · 点击任意一条打开制作包') : '还没开跑 · 点上方「开一场选题会」';
     if(!runs.length){
-      grid.innerHTML='<div class="plog-empty">暂无真跑记录。第一场选题会会真实调用 Agent Plan 语言模型与 Seedream，并把模型、耗时、Tokens、图片与来源写在这里。</div>';
+      grid.innerHTML='<div class="plog-empty">暂无真跑记录。第一场选题会会真实调用火山方舟平台按量语言模型与 Seedream，并把模型、耗时、Tokens、图片与来源写在这里。</div>';
       return;
     }
     grid.innerHTML=runs.slice(0,3).map(function(r){
       var c=(r.covers&&r.covers['3:4'])||{}; var u=r.usage||{};
       var img=c.thumb||c.image||'';
       var tok=u.total_tokens!=null ? (u.total_tokens+' Tokens') : 'Tokens 未返回';
-      return '<button class="plog-card" type="button" data-run-id="'+esc(r.id)+'"><img class="plog-thumb" src="'+esc(img)+'" alt=""><div class="plog-info"><div class="plog-meta">'+esc(fmtDate(r.started_at))+' · '+esc(tok)+' · 2 图 · ¥0</div><div class="plog-title">'+esc(r.script.title||r.topic)+'</div><div class="plog-sub">'+esc((r.brief&&r.brief.thesis)||'')+'</div></div></button>';
+      return '<button class="plog-card" type="button" data-run-id="'+esc(r.id)+'"><img class="plog-thumb" src="'+esc(img)+'" alt=""><div class="plog-info"><div class="plog-meta">'+esc(fmtDate(r.started_at))+' · '+esc(tok)+' · 2 图 · 按量</div><div class="plog-title">'+esc(r.script.title||r.topic)+'</div><div class="plog-sub">'+esc((r.brief&&r.brief.thesis)||'')+'</div></div></button>';
     }).join('');
   }
 
@@ -3544,7 +3548,7 @@ var t=setInterval(function(){syncOnAir();if(document.querySelector('.hero-visual
       '<div><b>'+(u.wall_secs!=null?esc(u.wall_secs):'—')+'s</b>本场总耗时</div>'+
       '<div><b>'+(u.total_tokens!=null?esc(u.total_tokens):'—')+'</b>Tokens（'+(u.prompt_tokens!=null?esc(u.prompt_tokens):'—')+' 入 / '+(u.completion_tokens!=null?esc(u.completion_tokens):'—')+' 出）</div>'+
       '<div><b>'+esc(u.text_calls!=null?u.text_calls:0)+' + '+esc(u.image_calls!=null?u.image_calls:0)+'</b>文本调用 + 图片张数</div>'+
-      '<div><b>¥'+esc(u.cash_cost!=null?u.cash_cost:0)+'</b>现金费用 · '+esc(u.source||'Agent Plan')+'</div>';
+      '<div><b>'+esc(u.cash_cost!=null?'¥'+u.cash_cost:'以账单为准')+'</b>按量计费 · '+esc(u.source||'火山方舟 · 平台按量')+'</div>';
   }
   function fillDone(run){
     state.run=run; state.oralMode='oral_60';

@@ -3,8 +3,6 @@ import os,json,urllib.request,datetime,time,re
 from collections import Counter
 MODELS=[("需求识别","JTBD / 用户任务"),("机会组合","形态分析 / 技术组合"),("反向检验","反证 / 替代品 / 获客验证")]
 def call(model,system,body,max_tokens):
-    if os.getenv("ARK_FREE_ONLY_CONFIRMED")!="1":
-        raise RuntimeError("Enable provider-side free-only mode and confirm it before calling.")
     key=os.environ["ARK_API_KEY"]
     request=urllib.request.Request("https://ark.cn-beijing.volces.com/api/v3/chat/completions",data=json.dumps({"model":model,"messages":[{"role":"system","content":system},{"role":"user","content":json.dumps(body,ensure_ascii=False)}],"max_tokens":max_tokens,"temperature":0.4},ensure_ascii=False).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
     start=time.monotonic()

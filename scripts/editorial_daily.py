@@ -12,11 +12,10 @@
   7. 仅给优先拍摄的 Top3 选题各生成 3:4 与 16:9 封面各 1 张（共 6 张）；其余保留文案
   8. 写入 v42/data/editorial-daily/（latest.json / latest.js / 日期档案 / 审计）
 
-调用优先级（用户铁律）：
-  ① 本机存在 `ve arkcli` 时，优先走 Agent Plan 套餐额度（AFP），并记录调用前后快照；
-  ② GitHub Actions 等无 ve 环境，只有在 ARK_API_KEY 存在且 ARK_FREE_ONLY_CONFIRMED=1
-     时，才使用 Ark API Key 通道；
-  ③ 不主动切换按量现金付费通道；所有模型/失败/替换尝试写入 audit.json。
+调用通道（用户铁律）：
+  ① 统一走火山方舟平台按量 `/api/v3`，使用 `ARK_API_KEY` 调用语言模型与 Seedream；
+  ② Agent Plan 只保留给个人 AI 工具，不再接入服务器/脚本代码；
+  ③ 所有模型、失败、替换尝试写入 audit.json，费用以火山控制台账单为准。
 """
 from __future__ import annotations
 
@@ -58,7 +57,7 @@ TEXT_CHAINS = {
     "visual": ["glm-5.4", "deepseek-v4.1-flash", "doubao-seed-2.0-mini"],
     "qc": ["deepseek-v4.1-flash", "glm-5.4", "doubao-seed-2.0-mini"],
 }
-IMAGE_CHAIN = ["doubao-seedream-5.0-flash", "doubao-seedream-5.5", "doubao-seedream-5.0-pro"]
+IMAGE_CHAIN = [os.environ.get("EDITORIAL_IMAGE_MODEL", "doubao-seedream-5-0-flash-260915")]
 BANNED = ["惠州城市职业学院", "直播卖货", "带货", "流量密码", "标题党"]
 
 ROLES_TEMPLATE = [
@@ -138,21 +137,8 @@ def chinese_len(s: str) -> int:
     return len(re.sub(r"\s+", "", str(s or "")))
 
 
-def ark_cli_env() -> dict:
-    env = os.environ.copy()
-    env.update({
-        "VE_CALLER_TYPE": "ai_agent",
-        "VE_CALLER_NAME": "doubao-main",
-        "VE_SKILL_NAME": "volcengine-ark",
-        "ARKCLI_NO_UPDATE_NOTIFIER": "1",
-        "ARKCLI_NO_TUI": "1",
-        "ARKCLI_NO_GALLERY": "1",
-    })
-    return env
-
-
 def api_allowed() -> bool:
-    return bool(os.environ.get("ARK_API_KEY")) and os.environ.get("ARK_FREE_ONLY_CONFIRMED") == "1"
+    return bool(os.environ.get("ARK_API_KEY"))
 
 
 def clean_works_title(desc: str) -> str:
@@ -204,86 +190,12 @@ def works_keywords(titles) -> str:
     return "；".join(out[:12]) if out else "个人工作台；决策模拟；系统思维"
 
 
-def snapshot_plan():
-    ve = shutil.which("ve")
-    if not ve:
-        return None
-    try:
-        r = subprocess.run([ve, "arkcli", "usage", "plan", "--format", "json"],
-                           env=ark_cli_env(), capture_output=True, text=True, timeout=30)
-        if r.returncode != 0:
-            return None
-        obj = json.loads(r.stdout)
-        items = obj.get("items") or []
-        plan = next((x for x in items if x.get("product") == "agent-plan"), items[0] if items else None)
-        if not plan:
-            return None
-        periods = {}
-        for p in plan.get("periods") or []:
-            periods[p.get("label")] = {
-                "used": p.get("used"), "total": p.get("total"),
-                "percent": round(float(p.get("percent") or 0), 2), "reset_at": p.get("reset_at"),
-            }
-        viewer = obj.get("viewer") or {}
-        return {"profile": viewer.get("profile"), "periods": periods}
-    except Exception:
-        return None
-
-
-def snapshot_free():
-    ve = shutil.which("ve")
-    if not ve:
-        return {}
-    try:
-        r = subprocess.run([ve, "arkcli", "usage", "balance", "--format", "json"],
-                           env=ark_cli_env(), capture_output=True, text=True, timeout=30)
-        if r.returncode != 0:
-            return {}
-        obj = json.loads(r.stdout)
-        out = {}
-        for it in (obj.get("items") or []):
-            m = it.get("model") or it.get("display_name") or ""
-            if not m:
-                continue
-            rem = None
-            fu = it.get("free_usage")
-            if isinstance(fu, dict) and fu.get("remaining") is not None:
-                rem = fu.get("remaining")
-            for pk in it.get("resource_packs") or []:
-                if pk.get("type") == "FreeInference":
-                    rem = (rem or 0) + int(pk.get("remaining") or 0)
-            if rem is not None:
-                out[str(m).replace("-", "-")] = rem
-        return out
-    except Exception:
-        return {}
-
-
-def period_flat(snap):
-    if not snap:
-        return None
-    return {k: {"used": v.get("used"), "total": v.get("total")} for k, v in (snap.get("periods") or {}).items()}
-
-
-def plan_delta(before, after):
-    if not before or not after:
-        return None
-    out = {}
-    for k in ("5h", "weekly", "monthly"):
-        b = (before.get("periods") or {}).get(k, {}).get("used")
-        a = (after.get("periods") or {}).get(k, {}).get("used")
-        if b is not None and a is not None:
-            out[k] = round(float(a) - float(b), 4)
-    return out
-
-
 class Editor:
     def __init__(self, date_str: str, force: bool = False):
         self.date = date_str
         self.force = force
         self.started_at = now_iso()
-        self.ve = shutil.which("ve")
-        self.mode = "arkcli-plan" if self.ve else ("ark-api-key" if api_allowed() else "unavailable")
+        self.mode = "ark-api-key" if api_allowed() else "unavailable"
         self.audit = {
             "date": date_str,
             "mode": self.mode,
@@ -294,8 +206,6 @@ class Editor:
             "total_text_tokens": 0,
         }
         self.models_used = {}
-        self.plan_before = snapshot_plan()
-        self.free_before = snapshot_free()
 
     # ---------------- 日志 ----------------
     def fail_log(self, stage: str, model: str, error: str) -> None:
@@ -305,7 +215,7 @@ class Editor:
 
     def text_call(self, stage: str, role: str, prompt: str, models: list, max_tokens: int = 4500,
                   timeout: int = 220):
-        """优先 ve arkcli（Agent Plan）；无 ve 且设有 ARK_API_KEY + 免费确认时走 API。"""
+        """统一走火山方舟平台按量 /api/v3（ARK_API_KEY）。"""
         if not models:
             raise EditorError(f"{stage}: no text models configured")
         instructions = (
@@ -313,48 +223,6 @@ class Editor:
             "语言面向普通人：短句、具体、不堆术语、不喊口号、不编数据、不贩卖焦虑；"
             "不出现任何学校、带货、直播卖货、敏感现实政治。"
         )
-        if self.ve:
-            for model in models:
-                for attempt in range(2):
-                    t0 = time.monotonic()
-                    cmd = [self.ve, "arkcli", "+chat", "--model", model, "--format", "json",
-                           "--no-progress", "--thinking", "disabled",
-                           "--max-output-tokens", str(max_tokens),
-                           "--instructions", instructions, prompt]
-                    try:
-                        r = subprocess.run(cmd, env=ark_cli_env(), capture_output=True, text=True, timeout=timeout)
-                        elapsed = round(time.monotonic() - t0, 2)
-                        if r.returncode == 0 and r.stdout.strip():
-                            try:
-                                envelope = json.loads(r.stdout)
-                                content = envelope.get("content") or ""
-                                usage = envelope.get("usage") or {}
-                                if not content:
-                                    raise ValueError("empty content")
-                                tokens = int(usage.get("total_tokens") or 0)
-                                self.audit["total_text_tokens"] += tokens
-                                rec = {
-                                    "stage": stage, "role": role, "model": envelope.get("model") or model,
-                                    "requested_model": model, "source": "agent-plan",
-                                    "usage": usage, "tokens": tokens, "elapsed_s": elapsed,
-                                    "prompt_chars": len(prompt), "output_chars": len(content),
-                                }
-                                self.audit["call_log"].append(rec)
-                                self.models_used[stage] = envelope.get("model") or model
-                                return content, rec
-                            except Exception as e:
-                                self.fail_log(stage, model, f"parse stdout: {e}")
-                        else:
-                            err = (r.stderr or r.stdout or "")[-320:]
-                            self.fail_log(stage, model, f"arkcli rc={r.returncode}: {err}")
-                            if "503" not in err and "timeout" not in err.lower():
-                                break
-                    except subprocess.TimeoutExpired:
-                        self.fail_log(stage, model, "arkcli timeout")
-                        break
-                    except Exception as e:
-                        self.fail_log(stage, model, f"{type(e).__name__}: {e}")
-                    time.sleep(2 + attempt * 3)
         if api_allowed():
             api_models = []
             for m in models:
@@ -382,7 +250,7 @@ class Editor:
                     self.audit["total_text_tokens"] += tokens
                     rec = {
                         "stage": stage, "role": role, "model": out.get("model") or model,
-                        "requested_model": model, "source": "ark-api-key",
+                        "requested_model": model, "source": "火山方舟 · 平台按量",
                         "usage": usage, "tokens": tokens,
                         "elapsed_s": round(time.monotonic() - t0, 2),
                         "prompt_chars": len(prompt), "output_chars": len(content),
@@ -1220,50 +1088,6 @@ __PAYLOAD__""".replace("__PAYLOAD__", payload)
         img.save(dst, quality=94)
 
     def generate_bg(self, prompt: str, dst: pathlib.Path, idx: int):
-        tmpdir = dst.parent / "_ark_tmp"
-        tmpdir.mkdir(parents=True, exist_ok=True)
-        if self.ve:
-            for model in IMAGE_CHAIN:
-                t0 = time.monotonic()
-                try:
-                    before = set(p.name for p in tmpdir.iterdir())
-                    cmd = [self.ve, "arkcli", "+gen", "--model", model, "--modality", "image",
-                           "--size", "1536x2048", "--watermark=false", "--no-open",
-                           "--save-to", str(tmpdir), "--format", "json", prompt]
-                    r = subprocess.run(cmd, env=ark_cli_env(), capture_output=True, text=True, timeout=240)
-                    if r.returncode != 0:
-                        self.fail_log("cover_bg", model, (r.stderr or r.stdout or "")[-300:])
-                        continue
-                    try:
-                        out = json.loads(r.stdout)
-                    except Exception:
-                        out = {}
-                    lp = out.get("local_path")
-                    if not lp:
-                        lps = out.get("local_paths") or []
-                        lp = lps[0] if lps else None
-                    if not lp:
-                        new = sorted(set(p.name for p in tmpdir.iterdir()) - before)
-                        lp = str(tmpdir / new[0]) if new else None
-                    if lp and pathlib.Path(lp).is_file() and pathlib.Path(lp).stat().st_size > 10000:
-                        shutil.copyfile(lp, dst)
-                        self.audit["image_log"].append({
-                            "index": idx, "model": out.get("model") or model, "source": "agent-plan",
-                            "prompt_chars": len(prompt), "elapsed_s": round(time.monotonic() - t0, 1),
-                            "output_host": (str(out.get("output_url") or "").split("://", 1)[-1].split("/", 1)[0] or "local"),
-                        })
-                        return "seedream"
-                    url = out.get("output_url")
-                    if url and self._save_url(url, dst):
-                        self.audit["image_log"].append({
-                            "index": idx, "model": out.get("model") or model, "source": "agent-plan",
-                            "prompt_chars": len(prompt), "elapsed_s": round(time.monotonic() - t0, 1),
-                            "output_host": str(url).split("://", 1)[-1].split("/", 1)[0],
-                        })
-                        return "seedream"
-                    self.fail_log("cover_bg", model, "no local_path/output_url in response")
-                except Exception as e:
-                    self.fail_log("cover_bg", model, f"{type(e).__name__}: {e}")
         if api_allowed():
             for model in IMAGE_CHAIN:
                 t0 = time.monotonic()
@@ -1280,7 +1104,7 @@ __PAYLOAD__""".replace("__PAYLOAD__", payload)
                     url = (out.get("data") or [{}])[0].get("url")
                     if url and self._save_url(url, dst):
                         self.audit["image_log"].append({
-                            "index": idx, "model": out.get("model") or model, "source": "ark-api-key",
+                            "index": idx, "model": out.get("model") or model, "source": "火山方舟 · 平台按量",
                             "prompt_chars": len(prompt), "elapsed_s": round(time.monotonic() - t0, 1),
                             "output_host": str(url).split("://", 1)[-1].split("/", 1)[0],
                         })
@@ -1431,7 +1255,7 @@ def run(date_str: str, force: bool) -> None:
 
     ed = Editor(date_str, force)
     if ed.mode == "unavailable":
-        raise EditorError("没有可用的火山引擎调用通道：本机无 ve arkcli，且未设置 ARK_API_KEY + ARK_FREE_ONLY_CONFIRMED=1")
+        raise EditorError("没有可用的火山引擎调用通道：请设置 ARK_API_KEY 走火山方舟平台按量 /api/v3")
     print(f"[editorial] {date_str} mode={ed.mode}", flush=True)
 
     # 1. 旧作扫描（先抓公开作品更新归档，再读归档）
@@ -1637,7 +1461,7 @@ def run(date_str: str, force: bool) -> None:
             "9x16": [],
             "16x9": [f"data/editorial-daily/{date_str}/covers/{t['id']}/{wide_name}"],
         }
-        t["authors"]["cover_image"] = ("doubao-seedream-5.0-flash" if src_kind.startswith("seedream")
+        t["authors"]["cover_image"] = ("doubao-seedream-5-0-flash-260915" if src_kind.startswith("seedream")
                                        else ("复用已生成底图" if src_kind == "reuse" else "程序化兜底底图"))
         t["authors"]["cover_layout"] = "Pillow 程序化排版（精选 3:4 + 16:9）"
         cover_count += 2
@@ -1646,26 +1470,18 @@ def run(date_str: str, force: bool) -> None:
     for tmp in covers_root.glob("*/_ark_tmp"):
         shutil.rmtree(tmp, ignore_errors=True)
 
-    # 12. 额度快照 + 审计
-    ed.plan_after = snapshot_plan()
-    ed.free_after = snapshot_free()
-    plan_after_flat = ed.plan_after["periods"] if ed.plan_after else None
+    # 12. 费用与审计（平台按量，不再读取 Agent Plan 控制面快照）
     quota = {
         "fetched_at": now_iso(),
-        "profile": (ed.plan_before or ed.plan_after or {}).get("profile") or ("ark-api-key" if ed.mode == "ark-api-key" else ""),
-        "plan_before": period_flat(ed.plan_before),
-        "plan_after": plan_after_flat,
-        "plan_delta": plan_delta(ed.plan_before, ed.plan_after),
-        "free_quota_before": ed.free_before,
-        "free_quota_after": ed.free_after,
-        "note": ("本次调用走 Agent Plan 套餐；以上为 control-plane 前后快照，快照差值不等于单次调用成本。未切换按量通道，未走现金付费。"
-                 if ed.mode == "arkcli-plan" else
-                 "本次通过 ARK_API_KEY 通道调用（需 ARK_FREE_ONLY_CONFIRMED=1）；未读取 Agent Plan 控制面快照，实际额度以火山控制台为准。"),
+        "profile": "火山方舟 · 平台按量",
+        "plan_before": None,
+        "plan_after": None,
+        "plan_delta": None,
+        "free_quota_before": None,
+        "free_quota_after": None,
+        "note": "本次通过火山方舟平台按量 /api/v3 与 ARK_API_KEY 调用；实际费用以火山控制台账单为准。",
     }
-    ed.audit["quota_snapshots"] = {
-        "before": ed.plan_before, "after": ed.plan_after,
-        "free_before": ed.free_before, "free_after": ed.free_after,
-    }
+    ed.audit["quota_snapshots"] = {"before": None, "after": None, "free_before": None, "free_after": None}
     ed.audit["finished_at"] = now_iso()
     ed.audit["mode"] = ed.mode
     ed.audit["total_text_tokens"] = ed.audit["total_text_tokens"]
@@ -1689,12 +1505,12 @@ def run(date_str: str, force: bool) -> None:
         "text_calls": text_calls,
         "image_calls": image_calls,
         "total_tokens": ed.audit["total_text_tokens"],
-        "plan_monthly_percent_after": (plan_after_flat or {}).get("monthly", {}).get("percent"),
+        "plan_monthly_percent_after": None,
         "redteam_replaced": redteam_replaced,
         "redteam_modified": redteam_modified,
         "qc_adjusted": qc_adjusted,
         "mode": ed.mode,
-        "cash_cost": 0 if ed.mode == "arkcli-plan" else None,
+        "cash_cost": None,
     }
 
     # 13. 组装 edition

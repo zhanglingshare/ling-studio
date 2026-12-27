@@ -34,7 +34,6 @@ jobs:
           ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
           ARK_MODEL: ${{ vars.ARK_MODEL }}
           ARK_IMAGE_MODEL: ${{ vars.ARK_IMAGE_MODEL }}
-          ARK_FREE_ONLY_CONFIRMED: ${{ vars.ARK_FREE_ONLY_CONFIRMED }}
         run: python3 scripts/observe_daily.py
 
       - name: Commit today's archive and page data

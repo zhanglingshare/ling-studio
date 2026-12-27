@@ -2,10 +2,10 @@
 """Daily 'value pulse' generator for V42 page 02.
 
 Reads the public GitHub scan + daily opportunity feed, asks Volcengine Ark
-(Agent Plan via arkcli when available, otherwise an API key if configured) for
-a plain-language daily read, creates a fresh headline image (Seedream) and a
-fresh data-driven short video. Writes v42/data/value-daily.json and an archive
-under v42/data/value-daily/.
+platform pay-as-you-go `/api/v3` (ARK_API_KEY) for a plain-language daily
+read, creates a fresh headline image (Seedream) and a fresh data-driven short
+video. Writes v42/data/value-daily.json and an archive under
+v42/data/value-daily/.
 """
 from __future__ import annotations
 
@@ -270,39 +270,12 @@ def build_prompt(scan):
     )
 
 
-def ark_cli_env():
-    env = os.environ.copy()
-    env.update({
-        "VE_CALLER_TYPE": "ai_agent", "VE_CALLER_NAME": "doubao-main", "VE_SKILL_NAME": "volcengine-ark",
-        "ARKCLI_NO_UPDATE_NOTIFIER": "1", "ARKCLI_NO_TUI": "1", "ARKCLI_NO_GALLERY": "1",
-    })
-    return env
-
-
 def ai_chat(scan):
     prompt = build_prompt(scan)
     instructions = "你是克制、清醒的每日观察编辑。只依据输入事实写白话解读，不堆术语，不编造数据，不使用夸张营销词。只返回合法 JSON。"
-    # 1) Agent Plan via arkcli on this machine
-    ve = shutil.which("ve")
-    if ve and os.environ.get("VALUE_ARK_MODE", "auto") != "api":
-        model = os.environ.get("VALUE_TEXT_MODEL", "doubao-seed-2.1-pro")
-        cmd = [ve, "arkcli", "+chat", "--model", model, "--reasoning-effort", "low", "--instructions", instructions, "--format", "json", prompt]
-        t0 = time.monotonic()
-        try:
-            r = subprocess.run(cmd, env=ark_cli_env(), capture_output=True, text=True, timeout=170)
-            if r.returncode == 0:
-                out = json.loads(r.stdout)
-                content = out.get("content") or ""
-                obj = clean_json_content(content)
-                meta = {"source": "arkcli", "engine": "火山方舟 · " + str(out.get("model") or model), "model": out.get("model") or model,
-                        "quota": "agent-plan", "usage": out.get("usage"), "elapsed_ms": round((time.monotonic() - t0) * 1000)}
-                return normalize_analysis(obj, scan, meta)
-            print("arkcli chat failed:", r.stderr[-400:], file=sys.stderr)
-        except Exception as e:
-            print("arkcli chat error:", repr(e)[:300], file=sys.stderr)
-    # 2) Direct Ark API (for GitHub Actions with secrets)
-    key = os.environ.get("ARK_API_KEY"); model = os.environ.get("ARK_MODEL") or os.environ.get("VALUE_TEXT_MODEL")
-    if key and model and os.environ.get("ARK_FREE_ONLY_CONFIRMED") == "1":
+    # 统一走火山方舟平台按量 /api/v3
+    key = os.environ.get("ARK_API_KEY"); model = os.environ.get("ARK_MODEL") or os.environ.get("VALUE_TEXT_MODEL") or "doubao-seed-2-1-pro-260628"
+    if key:
         t0 = time.monotonic()
         try:
             body = {"model": model, "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": prompt}], "max_tokens": 900, "temperature": 0.5}
@@ -312,7 +285,7 @@ def ai_chat(scan):
             content = out["choices"][0]["message"]["content"]
             obj = clean_json_content(content)
             used_model = out.get("model") or model
-            meta = {"source": "api", "engine": "火山方舟 · " + str(used_model), "model": used_model, "quota": "free-first",
+            meta = {"source": "api", "engine": "火山方舟 · " + str(used_model), "model": used_model, "quota": "platform-api",
                     "usage": out.get("usage"), "elapsed_ms": round((time.monotonic() - t0) * 1000)}
             return normalize_analysis(obj, scan, meta)
         except Exception as e:
@@ -346,55 +319,9 @@ def ai_image(scan, analysis, day):
     names = "、".join(a["name"] for a in scan["active"][:4]) or "持续观察"
     prompt = (f"深色现代数据产品主视觉，无文字，无水印，16:9横版。主题：{theme}，围绕 {names} 等数字作品同时推进。"
               "深蓝黑背景，左侧有抽象的城市与工业轮廓微光，一条青蓝色到金色的上升光流从左下延伸到右上，发光数据节点与网格，粒子轨迹，电影级景深，克制、高级、有冲击力。不要出现任何文字、字母、数字或logo。")
-    ve = shutil.which("ve")
-    if ve and os.environ.get("VALUE_ARK_MODE", "auto") != "api":
-        primary = os.environ.get("VALUE_IMAGE_MODEL", "doubao-seedream-5.0-pro")
-        chain = [primary] + ([m for m in ["doubao-seedream-5.0-flash", "doubao-seedream-5.5"] if m != primary])
-        for model in chain:
-            t0 = time.monotonic()
-            try:
-                before = set(p.name for p in outdir.iterdir())
-                cmd = [ve, "arkcli", "+gen", "--model", model, "--modality", "image", "--watermark=false", "--no-open", "--save-to", str(outdir), "--format", "json", prompt]
-                r = subprocess.run(cmd, env=ark_cli_env(), capture_output=True, text=True, timeout=180)
-                if r.returncode == 0:
-                    try:
-                        out = json.loads(r.stdout)
-                    except Exception:
-                        out = {}
-                    lp = out.get("local_path") or (out.get("data") or [{}])[0].get("local_path") if isinstance(out, dict) else None
-                    if not lp:
-                        new = sorted(set(p.name for p in outdir.iterdir()) - before)
-                        lp = str(outdir / new[0]) if new else None
-                    if not lp or not pathlib.Path(lp).is_file():
-                        # auto-download can fail transiently; fetch the returned URL ourselves
-                        url = out.get("output_url") if isinstance(out, dict) else None
-                        if url and str(url).startswith("https://"):
-                            target = outdir / f"{day}.jpeg"
-                            for _ in range(3):
-                                try:
-                                    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                                    with urllib.request.urlopen(req, timeout=45) as resp:
-                                        target.write_bytes(resp.read())
-                                    if target.stat().st_size > 10000:
-                                        lp = str(target); break
-                                except Exception as de:
-                                    print("image download retry:", repr(de)[:160], file=sys.stderr)
-                                    time.sleep(2)
-                    if lp and pathlib.Path(lp).is_file():
-                        src = pathlib.Path(lp)
-                        ext = src.suffix.lower() if src.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp") else ".jpg"
-                        dst = outdir / f"{day}{ext}"
-                        if src.resolve() != dst.resolve():
-                            shutil.move(str(src), str(dst))
-                        return {"src": f"./data/value-daily/{dst.name}", "file": dst.name, "model": model, "engine": "火山方舟 · Seedream", "quota": "agent-plan",
-                                "generated_at": now_tz().isoformat(), "elapsed_ms": round((time.monotonic() - t0) * 1000), "prompt": prompt, "source": "arkcli"}
-                print("arkcli image failed:", model, (r.stderr or "")[-200:], file=sys.stderr)
-            except Exception as e:
-                print("arkcli image error:", model, repr(e)[:200], file=sys.stderr)
-    # Direct API fallback (for scheduled runs with secrets)
-    key = os.environ.get("ARK_API_KEY"); primary = os.environ.get("ARK_IMAGE_MODEL") or "doubao-seedream-5.0-pro"
-    if key and os.environ.get("ARK_FREE_ONLY_CONFIRMED") == "1":
-        for model in [primary] + [m for m in ["doubao-seedream-5.0-flash", "doubao-seedream-5.5"] if m != primary]:
+    key = os.environ.get("ARK_API_KEY"); primary = os.environ.get("ARK_IMAGE_MODEL") or "doubao-seedream-5-0-flash-260915"
+    if key:
+        for model in [primary] + [m for m in ("doubao-seedream-5-0-flash-260915",) if m != primary]:
             t0 = time.monotonic()
             try:
                 body = {"model": model, "prompt": prompt, "size": "1920x1080", "response_format": "url", "watermark": False}
@@ -414,7 +341,7 @@ def ai_image(scan, analysis, day):
                         print("api image download retry:", repr(de)[:160], file=sys.stderr)
                         time.sleep(2)
                 if dst.exists() and dst.stat().st_size > 10000:
-                    return {"src": f"./data/value-daily/{dst.name}", "file": dst.name, "model": out.get("model") or model, "engine": "火山方舟 · Seedream", "quota": "free-first",
+                    return {"src": f"./data/value-daily/{dst.name}", "file": dst.name, "model": out.get("model") or model, "engine": "火山方舟 · Seedream", "quota": "platform-api",
                             "generated_at": now_tz().isoformat(), "elapsed_ms": round((time.monotonic() - t0) * 1000), "prompt": prompt, "source": "api"}
             except Exception as e:
                 print("ark api image error:", model, repr(e)[:300], file=sys.stderr)

@@ -122,7 +122,7 @@ def load_cfg():
         CFG.write_text(json.dumps({
             "password_hash": _sha(DEFAULT_PASSWORD),
             "api_key": "", "bot_id": "", "model": "",
-            "image_model": "doubao-seedream-5-0-flash", "search": True
+            "image_model": "doubao-seedream-5-0-flash-260915", "search": True
         }, ensure_ascii=False, indent=2), encoding="utf-8")
     try:
         CFG.chmod(0o600)
@@ -132,7 +132,7 @@ def load_cfg():
         return json.loads(CFG.read_text(encoding="utf-8"))
     except Exception:
         return {"password_hash": _sha(DEFAULT_PASSWORD), "api_key": "", "bot_id": "",
-                "model": "", "image_model": "doubao-seedream-5-0-flash", "search": True}
+                "model": "", "image_model": "doubao-seedream-5-0-flash-260915", "search": True}
 
 
 def verify_password(pw):
@@ -400,28 +400,7 @@ def gen_image(cfg, prompt, seed_text):
         return f"/api/img/{name}"
     p = ("电影级概念艺术，深色氛围，紫金光线，细节丰富，留白构图；"
          "画面中不要出现任何文字、字幕、水印、logo、英文。" + (prompt or seed_text))[:600]
-    # 1) 优先走已登录的火山 CLI（Agent Plan 套餐内的 seedream 模型）
-    ve = shutil.which("ve")
-    if ve:
-        tmp = CACHE / "_tmp"
-        tmp.mkdir(parents=True, exist_ok=True)
-        try:
-            r = subprocess.run(
-                [ve, "arkcli", "+gen", "--model", model, "--size", "1024x1024",
-                 "--output-format", "jpeg", "--response-format", "url",
-                 "--save-to", str(tmp), "--no-open", p],
-                capture_output=True, text=True, timeout=420)
-            newest = max(list(tmp.glob("*.jpeg")) + list(tmp.glob("*.jpg")),
-                         key=lambda f: f.stat().st_mtime, default=None)
-            if newest and newest.stat().st_size > 2000:
-                newest.replace(fp)
-                bump_usage(images=1)
-                return f"/api/img/{name}"
-            if r.returncode != 0:
-                print("[img] ve +gen failed:", (r.stderr or r.stdout)[:160], flush=True)
-        except Exception as e:
-            print("[img] ve +gen error:", str(e)[:160], flush=True)
-    # 2) 兜底：标准 v3 直连（对已开通标准数据面 seedream 的账号有效）
+    # 统一走火山方舟平台按量 /api/v3（ARK_API_KEY）。
     if not key:
         return ""
     body = {"model": model, "prompt": p, "size": "1024x1024",
@@ -785,7 +764,7 @@ class H(BaseHTTPRequestHandler):
                 if k in b and b[k] is not None:
                     v = str(b[k]).strip()
                     if k == "image_model" and not v:
-                        v = cfg.get("image_model") or "doubao-seedream-5-0-flash"
+                        v = cfg.get("image_model") or "doubao-seedream-5-0-flash-260915"
                     cfg[k] = v
             cfg["search"] = bool(b.get("search", True))
             CFG.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -7,11 +7,11 @@
   1) 手动触发：只有凌哥命令或手动 workflow_dispatch 才运行；不挂定时器。
   2) 先体检：读每页真实数据/来源/降级状态/新鲜度，写"三本账"：
        - 事实账（数据从哪来、是不是真 AI）
-       - 成本账（Plan/免费额度快照；本引擎默认 0 模型调用，不烧钱）
+       - 成本账（火山方舟平台按量用量；本引擎默认 0 模型调用，不烧钱）
        - 质量账（是否满足铁律/硬约束/是否可回滚）
   3) 再出候选：每页给 1~3 个可执行进化候选（数据层 / 规则层 / 能力层），
      只写候选区，不自动改页面、不自动推送。
-  4) 模型路由写进规则：Agent Plan 套餐内 → 免费额度 → 停；绝不自动切按量现金。
+  4) 模型路由写进规则：火山方舟平台按量 `/api/v3`（服务端 ARK_API_KEY）→ 失败显式降级；不接 Agent Plan。
   5) 复用已有产物：02 value-daily、04 editorial-daily、05 needs05/opportunity、
      06 math-project、07 veFaaS health；03 按"命令驱动 + 禁止图生视频"单独处理。
 
@@ -219,7 +219,7 @@ def build_02():
     if not ark_ok:
         issues.append("日报已降级为本地规则：analysis.source=fallback，文本判断不是 AI 产出")
     if not image_ok:
-        issues.append("海报降级为本地渲染：本轮没有使用 Plan 内 Seedream")
+        issues.append("海报降级为本地渲染：本轮没有使用平台按量 Seedream")
     if age is not None and age > 2:
         issues.append(f"value-daily 停在 {date}（{age} 天前）")
     all_ok = all(c["ok"] for c in checks)
@@ -231,20 +231,20 @@ def build_02():
         next_action = "先修真实方舟接入，并把“降级”显示出来；其余候选等接入恢复后再排。"
     elif not image_ok:
         status, status_label = "degraded", "降级：海报未用 Seedream"
-        next_action = "恢复 Plan 内 Seedream 背景（每期 1 张），失败则显式标红并保留上一版。"
+        next_action = "恢复平台按量 Seedream 背景（每期 1 张），失败则显式标红并保留上一版。"
     else:
         status, status_label = "stale", "数据过期"
         next_action = "先恢复数据新鲜度，再排队其他候选。"
     cands = []
     if not ark_ok:
         cands.append(candidate("02-reconnect-ark", "数据层", "把 02 从本地兜底切回真实方舟链路",
-                  "查清 GitHub Actions 未接入原因（ARK_API_KEY / ARK_FREE_ONLY_CONFIRMED / 模型名），修复后只跑一次手动刷新；失败时页面明确显示“降级”，不再静默。",
+                  "查清 GitHub Actions 未接入原因（ARK_API_KEY / 平台模型名），修复后只跑一次手动刷新；失败时页面明确显示“降级”，不再静默。",
                   f"{date} analysis.source={src}，文本判断不是 AI 产出。",
                   [f"value-daily.{date}.analysis.source={src}", f"image.model={image.get('model') or '—'}", "audit in repo history"],
                   96, "S"))
     if not image_ok:
         cands.append(candidate("02-seedream-hybrid", "能力层", "Seedream 背景 + 代码数据层（保留现有页面与导出影片）",
-                  "恢复 Plan 内 doubao-seedream-5.0-flash 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
+                  "恢复平台按量 doubao-seedream-5-0-flash-260915 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
                   f"{date} image.model={image.get('model') or '—'}，海报降级为本地渲染。",
                   [f"image.source={image.get('source') or 'fallback'}", "quota.plan_details.images_within_plan>0"],
                   78, "M"))
@@ -362,7 +362,7 @@ def build_04():
     if not fresh:
         issues.append(f"最新日刊为 {date}（{age} 天前），超出 2 天新鲜窗口")
     if not seedream_covers:
-        issues.append("六件套封面全部为本地 PIL，Plan 内 Seedream 未参与场景底图")
+        issues.append("六件套封面全部为本地 PIL，平台按量 Seedream 未参与场景底图")
     cands = []
     if not fresh:
         cands.append(candidate("04-manual-edition", "数据层", "补一期当日候选刊，并让“没出刊”可见",
@@ -371,8 +371,8 @@ def build_04():
                   [f"latest.date={date}", f"pack.generated_at={gen}"], 94, "M"))
     if seedream_covers == 0:
         cands.append(candidate("04-seedream-covers", "规则层", "六件套封面 2.0：Seedream 场景底图 + 代码排字",
-                  "每个选题 3:4 与 16:9 各 1 张：Plan 内 Seedream 出无字场景/隐喻底图，PIL 叠凌哥真人半身像与 ≤2 行钩子；保留顶部/底部安全区。",
-                  "当前封面全为本地 PIL 底图，Plan 内 Seedream 未参与；与“Seedream 负责场景/封面、代码负责精确排版”的分工不一致。",
+                  "每个选题 3:4 与 16:9 各 1 张：平台按量 Seedream 出无字场景/隐喻底图，PIL 叠凌哥真人半身像与 ≤2 行钩子；保留顶部/底部安全区。",
+                  "当前封面全为本地 PIL 底图，平台按量 Seedream 未参与；与“Seedream 负责场景/封面、代码负责精确排版”的分工不一致。",
                   ["pack.rule=本地规则重组", "quota.plan_details.images_within_plan>0"], 88, "M"))
     cands.append(candidate("04-feedback-loop", "规则层", "真实渠道反馈回流选题评分",
                   "只接收凌哥导出的真实数据（播放/收藏/评论/转发）或明确授权的数据源；每题记录 3/7 天表现，下一期选题评分里给“同类机制”小幅加权；没有数据就留空，不造假。",
@@ -417,7 +417,7 @@ def build_05():
         {"key": "recommendations_present", "ok": rec_items > 0, "label": "AI 推荐快照", "detail": f"opportunity-recommendations.json {rec_items} 条" if rec_items else "opportunity-recommendations.json 缺失"},
         {"key": "widget_mounted", "ok": mounted, "label": "机会观察已上屏", "detail": "research/05.html 已挂载 opportunity05.js（静态推荐快照，不改动原页面）" if mounted else "原 05 页面尚未挂载机会观察组件"},
         {"key": "function_code", "ok": fn_code, "label": "veFaaS 机会函数代码", "detail": "functions/opportunity05/index.py 存在" if fn_code else "未找到函数代码"},
-        {"key": "function_wired", "ok": live_wired, "label": "实时问一问函数已接", "detail": "前端已调用机会函数" if live_wired else "静态快照已上屏；实时问一问入口待启（函数只走 Agent Plan，需口令）"},
+        {"key": "function_wired", "ok": live_wired, "label": "实时问一问函数已接", "detail": "前端已调用机会函数" if live_wired else "静态快照已上屏；实时问一问入口待启（函数走平台按量 /api/v3，需口令）"},
     ]
     issues = []
     if not synced:
@@ -430,7 +430,7 @@ def build_05():
     cands = []
     if not synced:
         cands.append(candidate("05-sync-lines", "数据层", "05 两条数据线同步刷一次",
-                  "手动跑 needs05_build.py / judge.py 生成最新需求场，再用 Plan 模型生成 opportunity-recommendations.json；两条数据都带 generated_at 与来源。",
+                  "手动跑 needs05_build.py / judge.py 生成最新需求场，再用平台按量模型生成 opportunity-recommendations.json；两条数据都带 generated_at 与来源。",
                   f"needs05={n_date}，opportunity={o_date}，相差 {abs((parse_date(o_date) - parse_date(n_date)).days) if parse_date(o_date) and parse_date(n_date) else '?'} 天。",
                   [f"needs05.date={n_date}", f"opportunity.date={o_date}"], 90, "M"))
     cands.append(candidate("05-evidence-card", "规则层", "机会卡强制四栏：来源 / 反证 / 付费证据 / 下一步验证",
@@ -439,7 +439,7 @@ def build_05():
                   ["opportunity-daily.items=85", "functions/opportunity05/index.py 已有 recommend 结构"], 86, "M"))
     if not live_wired:
         cands.append(candidate("05-live-function", "能力层", "把 opportunity05 接成“实时问一问”，静态快照仍由离线生成",
-                  "在已上屏的机会观察模块增加按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数只走 Agent Plan，不自动切现金。",
+                  "在已上屏的机会观察模块增加按需调用入口（带口令），只做“从已有信号里筛选解释”，不替代离线快照；函数统一走火山方舟平台按量 /api/v3，不自动切现金。",
                   "函数已写但未接实时入口；当前为离线推荐的只读快照。",
                   ["functions/opportunity05/index.py: POST + Bearer 口令", "opportunity05.js 已挂载到 research/05.html"], 78, "M"))
     if synced and mounted:
@@ -455,7 +455,7 @@ def build_05():
         "metrics": {"needs": len(needs.get("needs") or []), "opportunities": len(opp.get("items") or []), "recommendations": rec_items, "function_code": fn_code, "widget_mounted": mounted, "function_wired": live_wired},
         "checks": checks,
         "issues": issues,
-        "next_action": "两条数据线已对齐、推荐快照已生成并挂到 05 页底部；下一步如要接实时问一问，需带口令+Agent Plan，先确认入口再动。" if synced and mounted else "补齐数据并挂载机会观察组件；不改动原有 UI 与导出视频。",
+        "next_action": "两条数据线已对齐、推荐快照已生成并挂到 05 页底部；下一步如要接实时问一问，需带口令+平台按量 /api/v3，先确认入口再动。" if synced and mounted else "补齐数据并挂载机会观察组件；不改动原有 UI 与导出视频。",
         "candidates": cands,
         "evidence_files": ["v42/data/needs05.json", "v42/opportunity-daily.json", "v42/opportunity-recommendations.json", "functions/opportunity05/index.py", "v42/research/05.html", "v42/opportunity05.js"],
     }
@@ -549,7 +549,7 @@ def build_07(offline=False):
                   84, "M"),
         candidate("07-call-ledger", "数据层", "补一张实时调用台账（模型/耗时/tokens/张数）",
                   "veFaaS 服务端每次响应记录真实 usage（有就记，没有标 unknown）；只记聚合，不记录用户隐私；每日汇总进 evolution ledger。",
-                  "目前只能看到函数在线，无法知道 07 用了多少 Plan 额度。",
+                  "目前只能看到函数在线，无法知道 07 用了多少平台按量与 Tokens。",
                   ["functions 共用 gzcdoiyx；页面只配置 API 地址"],
                   80, "M"),
         candidate("07-visual-review", "能力层", "07 作为 02–06 的视觉审查/概念图出口",
@@ -583,9 +583,8 @@ def rules_doc():
         "mode": "manual",
         "trigger": "仅凌哥一句话或手动 workflow_dispatch；不挂定时器，不主动取数、不自动提交、不自动推送",
         "model_router": [
-            {"order": 1, "tier": "Agent Plan / AFP", "policy": "套餐内优先；读真实额度快照，额度不足不硬调"},
-            {"order": 2, "tier": "免费额度", "policy": "只选 state=Available 且 remaining>0 的模型；调用前复核，调用后对账"},
-            {"order": 3, "tier": "停止", "policy": "没有可用额度就停，保留上一版并写原因；现金调用必须凌哥明确授权"},
+            {"order": 1, "tier": "火山方舟 · 平台按量 /api/v3", "policy": "服务端统一读 ARK_API_KEY；文本类小额按量直接调用，记录模型、耗时、Tokens"},
+            {"order": 2, "tier": "失败显式降级", "policy": "模型或网关失败时保留上一版并写明原因，不静默伪造成功"},
         ],
         "image_policy": "Seedream 只做场景/隐喻/封面底图；文字、数值、图表必须代码绘制；每次出图须报计划张数/实际张数/模型/耗时",
         "freeze": ["现有页面布局", "导出视频功能", "既有交互", "鉴权口令", "04 六件套字段结构"],
@@ -603,7 +602,7 @@ def rules_doc():
             {"id": "quality", "name": "质量分", "detail": "04 六件套 ≥85；其他页面按各自 rubric"},
             {"id": "approval", "name": "凌哥拍板", "detail": "候选区 → 凌哥确认 → 发布；能力层先概念图再代码"},
         ],
-        "quota_snapshot_note": "额度快照来自只读 arkcli；TTS/ASR 不在 usage stats 支持范围，需按单次响应或控制台另记；不估算费用/能耗",
+        "quota_snapshot_note": "历史额度快照仅作留档；服务器脚本已切平台按量 /api/v3，费用以火山控制台账单为准；不估算费用/能耗",
     }
 
 
@@ -676,7 +675,7 @@ def run(page_ids, offline=False, apply=False):
             "每页健康检查（数据日期 / 是否真 AI / 降级 / 铁律 / 函数在线）",
             "三本账：事实账、成本账（真实额度快照）、质量账（检查项+候选评分）",
             "候选区：数据层 / 规则层 / 能力层，默认不执行",
-            "模型路由规则：Plan → 免费额度 → 停",
+            "模型路由规则：火山方舟平台按量 /api/v3 → 失败显式降级",
             "页面只读桥接：evolution-bridge.js（不改视觉与导出）",
             "手动触发 workflow：.github/workflows/evolve-manual.yml（无 schedule）",
         ],
