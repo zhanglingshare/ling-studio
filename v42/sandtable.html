@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01A 全景 · 判断力沙盘｜博士凌哥</title>
+<meta name="theme-color" content="#090e0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090e0c'/%3E%3Crect x='20' y='20' width='24' height='24' fill='%23ff6a2b'/%3E%3Crect x='28' y='28' width='8' height='8' fill='%23090e0c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/profile/01v2/style.css">
+</head>
+<body>
+<div id="app">
+  <video id="stage" class="stage-video" autoplay muted loop playsinline preload="auto" poster="./assets/profile/01v2/poster-01a.jpg" aria-label="判断力沙盘全景动态影像"></video>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="top">
+    <a class="brand" href="./000.html" style="text-decoration:none"><i></i><b>VANO</b><span>/ 01 个人画像</span></a>
+    <nav class="nav"><a href="./000.html">← 00</a><a class="on" href="./01.html">01A 全景</a><a href="./01b.html">01B 来路</a><a href="./01c.html">01C 落子</a></nav>
+    <div class="meta">2026 Q4 · 观察位</div>
+  </header>
+
+  <section class="copy">
+    <div class="eyebrow"><i></i>01A · 个人画像 / 全景</div>
+    <h1><span>博士凌哥 · 判断力工程</span>站在 2026 Q4<br>的沙盘上</h1>
+    <p class="lede">四个世界落在同一块大陆上：先看清地形与连接，再判断下一步。</p>
+    <div class="worlds">
+      <div><b>A-01</b><span>区域经济 · 产业决策模拟器</span></div>
+      <div><b>A-02</b><span>企业世界 · 企业工作台</span></div>
+      <div><b>A-03</b><span>数字创造 · 3D 工坊</span></div>
+      <div><b>A-04</b><span>未来教育 · 数学世界</span></div>
+    </div>
+    <p class="note">模型为本地 PBR 渲染短片 · 循环播放 · 非客户界面 · 六维值为后台预设</p>
+  </section>
+
+  <footer class="rail">
+    <div class="gauges">
+      <span><i>G-01</i>洞察 <b>88</b></span>
+      <span><i>G-02</i>建模 <b>92</b></span>
+      <span><i>G-03</i>创造 <b>90</b></span>
+      <span><i>G-04</i>交付 <b>85</b></span>
+      <span><i>G-05</i>学习 <b>87</b></span>
+      <span><i>G-06</i>整合 <b>84</b></span>
+    </div>
+    <div class="loop"><i>LOOP</i>发现 <em>→</em> 判断 <em>→</em> 行动 <em>→</em> 反馈 <em>→</em> 再认识</div>
+  </footer>
+</div>
+<script>
+(function(){
+  var v=document.getElementById('stage');
+  var base='./assets/profile/01v2/';
+  var mq=window.matchMedia('(max-aspect-ratio: 1/1)');
+  function pick(){
+    var portrait=mq.matches;
+    var name=portrait?'01a-v2-m.mp4':'01a-v2.mp4';
+    var post=portrait?'poster-01a-m.jpg':'poster-01a.jpg';
+    if(v.getAttribute('data-src')!==name){
+      v.setAttribute('data-src',name);
+      v.poster=base+post;
+      v.src=base+name;
+      v.load();
+    }
+    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+  }
+  pick();
+  if(mq.addEventListener) mq.addEventListener('change',pick); else if(mq.addListener) mq.addListener(pick);
+  window.addEventListener('orientationchange',function(){setTimeout(pick,250);});
+  document.addEventListener('touchstart',function once(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});document.removeEventListener('touchstart',once);},{passive:true});
+})();
+</script>
+</body>
+</html>
