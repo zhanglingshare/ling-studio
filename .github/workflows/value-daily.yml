@@ -37,7 +37,7 @@ jobs:
           ARK_MODEL: ${{ vars.ARK_MODEL }}
           ARK_IMAGE_MODEL: ${{ vars.ARK_IMAGE_MODEL }}
           ARK_FREE_ONLY_CONFIRMED: ${{ vars.ARK_FREE_ONLY_CONFIRMED }}
-        run: python3 scripts/value_daily.py --force
+        run: python3 scripts/value_daily.py --force --no-ai --no-image --no-video
 
       - name: Refresh evolution ledger for page 02 (audit only, 0 model calls)
         run: python3 v42/scripts/evolve_station.py --page 02 --apply
