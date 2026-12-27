@@ -993,3 +993,18 @@ document.fonts.ready.then(() => {
   setTimeout(scheduleRender, 400);
 });
 setTimeout(() => { scheduleRender(); }, 1800);
+
+// 录屏帧驱动：t ∈ [0,1] 无缝回环（固定基准机位上的缓动环绕 + 景深呼吸）
+let __homeSph = null;
+window.__renderAt = function(t){
+  if (!__homeSph) __homeSph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(camTarget));
+  const a = t * Math.PI * 2;
+  const s2 = new THREE.Spherical(__homeSph.radius * (0.975 + 0.025 * Math.cos(a)), __homeSph.phi + 0.028 * Math.sin(a + 0.5), __homeSph.theta + 0.19 * Math.sin(a));
+  camera.position.setFromSpherical(s2).add(camTarget);
+  camera.lookAt(camTarget); camera.updateMatrixWorld();
+  postMat.uniforms.uFocus.value = camera.position.distanceTo(camTarget) * 0.94;
+  renderer.setRenderTarget(rt); renderer.render(scene, camera);
+  renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  window.__ready = true;
+  return true;
+};

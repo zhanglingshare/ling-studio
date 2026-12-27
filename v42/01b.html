@@ -10,7 +10,7 @@
 </head>
 <body class="v1b">
 <div id="app">
-  <canvas id="stage"></canvas>
+  <video id="stage" class="stage-video" autoplay muted loop playsinline preload="auto" poster="./assets/profile/01v2/poster-01b.jpg" aria-label="判断力六层来路剖面动态影像"></video>
   <div class="vignette"></div>
   <div class="grain"></div>
 
@@ -32,7 +32,7 @@
       <div><b>L-02</b><span>软件工程 · 可运行、可维护的系统</span></div>
       <div><b>L-01</b><span>数学建模 · 底层，抽象与推演</span></div>
     </div>
-    <p class="note">自上而下 = 从已做出来的表层，回到数学与工程的地基<br>实体剖面模型 · 本地 PBR 实时渲染 · 不展示客户真实界面与数据</p>
+    <p class="note">自上而下 = 从已做出来的表层，回到数学与工程的地基<br>实体剖面模型 · 本地 PBR 渲染短片 · 循环播放 · 不展示客户真实界面与数据</p>
   </section>
 
   <footer class="rail">
@@ -47,6 +47,28 @@
     <div class="loop"><i>READING</i>同一套工作方式 <em>·</em> 先看清结构 <em>→</em> 做出来 <em>→</em> 让真实反馈修正下一次判断</div>
   </footer>
 </div>
-<script type="module" src="./assets/profile/01v2/main-b.js"></script>
+<script>
+(function(){
+  var v=document.getElementById('stage');
+  var base='./assets/profile/01v2/';
+  var mq=window.matchMedia('(max-aspect-ratio: 1/1)');
+  function pick(){
+    var portrait=mq.matches;
+    var name=portrait?'01b-v2-m.mp4':'01b-v2.mp4';
+    var post=portrait?'poster-01b-m.jpg':'poster-01b.jpg';
+    if(v.getAttribute('data-src')!==name){
+      v.setAttribute('data-src',name);
+      v.poster=base+post;
+      v.src=base+name;
+      v.load();
+    }
+    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+  }
+  pick();
+  if(mq.addEventListener) mq.addEventListener('change',pick); else if(mq.addListener) mq.addListener(pick);
+  window.addEventListener('orientationchange',function(){setTimeout(pick,250);});
+  document.addEventListener('touchstart',function once(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});document.removeEventListener('touchstart',once);},{passive:true});
+})();
+</script>
 </body>
 </html>

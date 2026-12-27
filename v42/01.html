@@ -10,7 +10,7 @@
 </head>
 <body>
 <div id="app">
-  <canvas id="stage"></canvas>
+  <video id="stage" class="stage-video" autoplay muted loop playsinline preload="auto" poster="./assets/profile/01v2/poster-01a.jpg" aria-label="判断力沙盘全景动态影像"></video>
   <div class="vignette"></div>
   <div class="grain"></div>
 
@@ -30,7 +30,7 @@
       <div><b>A-03</b><span>数字创造 · 3D 工坊</span></div>
       <div><b>A-04</b><span>未来教育 · 数学世界</span></div>
     </div>
-    <p class="note">模型为本地 PBR 实时渲染 · 非客户界面 · 六维值为后台预设</p>
+    <p class="note">模型为本地 PBR 渲染短片 · 循环播放 · 非客户界面 · 六维值为后台预设</p>
   </section>
 
   <footer class="rail">
@@ -45,6 +45,28 @@
     <div class="loop"><i>LOOP</i>发现 <em>→</em> 判断 <em>→</em> 行动 <em>→</em> 反馈 <em>→</em> 再认识</div>
   </footer>
 </div>
-<script type="module" src="./assets/profile/01v2/main.js"></script>
+<script>
+(function(){
+  var v=document.getElementById('stage');
+  var base='./assets/profile/01v2/';
+  var mq=window.matchMedia('(max-aspect-ratio: 1/1)');
+  function pick(){
+    var portrait=mq.matches;
+    var name=portrait?'01a-v2-m.mp4':'01a-v2.mp4';
+    var post=portrait?'poster-01a-m.jpg':'poster-01a.jpg';
+    if(v.getAttribute('data-src')!==name){
+      v.setAttribute('data-src',name);
+      v.poster=base+post;
+      v.src=base+name;
+      v.load();
+    }
+    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+  }
+  pick();
+  if(mq.addEventListener) mq.addEventListener('change',pick); else if(mq.addListener) mq.addListener(pick);
+  window.addEventListener('orientationchange',function(){setTimeout(pick,250);});
+  document.addEventListener('touchstart',function once(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});document.removeEventListener('touchstart',once);},{passive:true});
+})();
+</script>
 </body>
 </html>

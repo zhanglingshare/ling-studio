@@ -10,7 +10,7 @@
 </head>
 <body class="v1c">
 <div id="app">
-  <canvas id="stage"></canvas>
+  <video id="stage" class="stage-video" autoplay muted loop playsinline preload="auto" poster="./assets/profile/01v2/poster-01c.jpg" aria-label="判断力沙盘落子与路线动态影像"></video>
   <div class="vignette"></div>
   <div class="grain"></div>
 
@@ -35,7 +35,7 @@
       <div><b>N-02</b><span>下一公里 · 可检验证据</span></div>
       <div><b>N-03</b><span>下一公里 · 更早看见</span></div>
     </div>
-    <p class="note">实心橙旗 = 已抵达坐标 · 空心铜环与虚线 = 下一公里路线<br>本地 PBR 实时渲染 · 不展示客户真实界面与数据</p>
+    <p class="note">实心橙旗 = 已抵达坐标 · 空心铜环与虚线 = 下一公里路线<br>本地 PBR 渲染短片 · 循环播放 · 不展示客户真实界面与数据</p>
   </section>
 
   <footer class="rail">
@@ -49,6 +49,28 @@
     <div class="loop"><i>LOOP</i>发现 <em>→</em> 判断 <em>→</em> 行动 <em>→</em> 反馈 <em>→</em> 再认识</div>
   </footer>
 </div>
-<script type="module" src="./assets/profile/01v2/main-c.js"></script>
+<script>
+(function(){
+  var v=document.getElementById('stage');
+  var base='./assets/profile/01v2/';
+  var mq=window.matchMedia('(max-aspect-ratio: 1/1)');
+  function pick(){
+    var portrait=mq.matches;
+    var name=portrait?'01c-v2-m.mp4':'01c-v2.mp4';
+    var post=portrait?'poster-01c-m.jpg':'poster-01c.jpg';
+    if(v.getAttribute('data-src')!==name){
+      v.setAttribute('data-src',name);
+      v.poster=base+post;
+      v.src=base+name;
+      v.load();
+    }
+    var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+  }
+  pick();
+  if(mq.addEventListener) mq.addEventListener('change',pick); else if(mq.addListener) mq.addListener(pick);
+  window.addEventListener('orientationchange',function(){setTimeout(pick,250);});
+  document.addEventListener('touchstart',function once(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});document.removeEventListener('touchstart',once);},{passive:true});
+})();
+</script>
 </body>
 </html>
