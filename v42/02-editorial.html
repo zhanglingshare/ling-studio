@@ -788,7 +788,7 @@ h3.q .qm{flex:none;font:900 42px/.88 Georgia,"Times New Roman","Noto Serif",seri
     <p class="dlg-p">仅限凌哥本人。验证后触发一次<strong>零额度数据刷新</strong>：只拉 GitHub 交付变化与扫描统计，不调用任何模型、不生图、不生视频。</p>
     <div class="dlg-row"><input id="dlgPwd" type="password" inputmode="text" autocomplete="off" placeholder="输入口令"><button type="button" id="dlgGo">验证并更新</button></div>
     <div class="dlg-msg" id="dlgMsg"></div>
-    <div class="dlg-rule">限频由中转端强制执行：同一时间 1 个任务 · 10 分钟内不重复 · 每天最多 3 次</div>
+    <div class="dlg-rule">中转端只做防连点：同一时间只跑 1 个刷新任务 · 10 分钟内不重复触发 · 不设每日次数上限</div>
   </div>
 </div>
 <script>
