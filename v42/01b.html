@@ -2,134 +2,51 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070B10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a13'/%3E%3Cpath d='M16 18h9l10 23 10-23h7L38 50h-8L16 18z' fill='%23ff8a3a'/%3E%3C/svg%3E">
-<title>01B 来路 · 判断力从哪来</title>
-<link rel="stylesheet" href="./assets/profile/01/theme.css">
-<style>
-.chain-node{position:absolute;z-index:3;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(7,11,16,.74);backdrop-filter:blur(10px);font-size:11.5px;color:#E6EEF6;white-space:nowrap}
-.chain-node i{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px rgba(255,106,42,.7)}
-.chain-node.key{border-color:rgba(242,180,94,.4);color:var(--gold)}
-.chain-node.key i{background:var(--gold);box-shadow:0 0 10px rgba(242,180,94,.7)}
-.chain-caption{position:absolute;left:20px;bottom:16px;z-index:4;font-size:10.5px;letter-spacing:.14em;color:#9FB0C3}
-@media(max-width:980px){.chain-node{font-size:9.5px;padding:6px 8px;gap:5px}.chain-caption{left:12px;bottom:10px;font-size:9px}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01B 来路 · 判断力沙盘｜博士凌哥</title>
+<meta name="theme-color" content="#090e0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090e0c'/%3E%3Crect x='20' y='20' width='24' height='24' fill='%23ff6a2b'/%3E%3Crect x='28' y='28' width='8' height='8' fill='%23090e0c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/profile/01v2/style.css">
 </head>
-<body>
-<header class="subhero">
-  <div class="bg" style="background-image:url('./assets/profile/01/terrain-01b.png')"></div>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="brand" href="./01.html"><i></i>VANO <small>凌哥工作台 · 个人画像</small></a>
-      <nav class="nav">
-        <a class="back" href="./000.html">← 返回 00</a>
-        <a href="./01.html">01A 主页</a>
-        <a class="active" href="./01b.html">01B 来路</a>
-        <a href="./01c.html">01C 抵达</a>
-      </nav>
+<body class="v1b">
+<div id="app">
+  <canvas id="stage"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="top">
+    <a class="brand" href="./000.html" style="text-decoration:none"><i></i><b>VANO</b><span>/ 01 个人画像</span></a>
+    <nav class="nav"><a href="./000.html">← 00</a><a href="./01.html">01A 全景</a><a class="on" href="./01b.html">01B 来路</a><a href="./01c.html">01C 落子</a></nav>
+    <div class="meta">2026 Q4 · 观察位</div>
+  </header>
+
+  <section class="copy">
+    <div class="eyebrow"><i></i>01B · 个人画像 / 来路</div>
+    <h1><span>博士凌哥 · 判断力工程</span>判断力不是灵光一现<br>是六层来路叠出来的</h1>
+    <p class="lede">把同一块大陆切开：数学与工程打底，数据与规则约束，一路叠到产业、企业、作品与教育。</p>
+    <div class="worlds layers-list">
+      <div><b>L-06</b><span>数字创造与未来教育 · 表层作品与教育</span></div>
+      <div><b>L-05</b><span>企业工作台 · 经营闭环，产品级实证</span></div>
+      <div><b>L-04</b><span>区域产业风洞 · 县域结构，路径比较</span></div>
+      <div><b>L-03</b><span>数据与规则 · 只读约束，过程留痕</span></div>
+      <div><b>L-02</b><span>软件工程 · 可运行、可维护的系统</span></div>
+      <div><b>L-01</b><span>数学建模 · 底层，抽象与推演</span></div>
     </div>
-    <div class="eyebrow">01B · 来路 / 判断力从哪来</div>
-    <h1>你看到的判断，<br>来自四层地层。</h1>
-    <p class="lead">不是天赋，也不是灵光一现。是数学训练、软件工程、区域推演与一线交付，一层一层压在下面，最后连成一条矿脉。</p>
-    <div class="meta-row">
-      <span class="tag">数学建模</span><span class="tag">软件工程</span><span class="tag">区域产业风洞</span><span class="tag">企业工作台</span><span class="tag">数字创造</span><span class="tag">未来教育</span>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="section" style="padding-top:30px">
-    <div class="wrap">
-      <div class="strata-wrap">
-
-        <article class="stratum">
-          <div class="stratum-copy">
-            <div class="stratum-label"><i></i>01 / 区域经济 · 最上面一层</div>
-            <h2>把产业放进风洞，先推演，再判断</h2>
-            <p>从博罗、惠城、惠东到龙门、仲恺，持续开发区域产业决策模拟器。不是堆图表，而是把真实约束、产业结构与政策变量放进同一个可推演的世界，比较路径、暴露缺口、留下判断。</p>
-            <div class="proof"><span class="tag">博罗 V11</span><span class="tag">惠城产业风洞</span><span class="tag">惠东双岛 2035</span><span class="tag">龙门 / 仲恺</span></div>
-          </div>
-          <div class="stratum-media">
-            <div class="media-frame"><img src="./assets/profile/01/real-boluo.png" alt="博罗产业风洞 V11 真实页面"></div>
-          </div>
-        </article>
-
-        <article class="stratum">
-          <div class="stratum-copy">
-            <div class="stratum-label"><i></i>02 / 企业世界 · 产品级实证</div>
-            <h2>把 AI 接进真实经营闭环</h2>
-            <p>李国强工作台（20260002）是 VANO 的第二个客户实例：晨报、研判、今日拍板，内网 AI 起草与逐项复核，规则只读，过程留痕。不是“AI 能做什么”的演示，而是“老板今天怎么用”的产品级验证。</p>
-            <div class="proof"><span class="tag">20260002</span><span class="tag">内网 HCY02</span><span class="tag">晨报 → 拍板</span><span class="tag">规则与数据隔离</span></div>
-          </div>
-          <div class="stratum-media">
-            <div class="media-frame diagram">
-              <svg viewBox="0 0 600 310" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6FA8C9"/><stop offset=".55" stop-color="#FF6A2A"/><stop offset="1" stop-color="#F2B45E"/></linearGradient>
-                </defs>
-                <circle cx="300" cy="160" r="150" fill="none" stroke="rgba(255,255,255,.04)"/>
-                <circle cx="300" cy="160" r="105" fill="none" stroke="rgba(255,255,255,.05)"/>
-                <path d="M48 223 C112 190, 118 128, 168 118 S250 200, 300 180 S386 94, 432 93 S504 198, 540 192" fill="none" stroke="url(#flow)" stroke-width="1.8"/>
-                <path d="M48 223 C160 240, 240 232, 300 180 S420 126, 540 192" fill="none" stroke="rgba(111,168,201,.28)" stroke-width="1" stroke-dasharray="3 6"/>
-                <g fill="#F2B45E" opacity=".85"><circle cx="168" cy="118" r="2.5"/><circle cx="432" cy="93" r="2.5"/></g>
-                <g fill="#FF6A2A"><circle cx="300" cy="180" r="3.5"/><circle cx="540" cy="192" r="3.5"/></g>
-                <g stroke="rgba(255,255,255,.07)"><path d="M44 48h34"/><path d="M44 56h22"/><path d="M44 64h28"/></g>
-              </svg>
-              <div class="chain-node" style="left:8%;top:72%"><i></i>信号</div>
-              <div class="chain-node" style="left:28%;top:38%"><i></i>晨报</div>
-              <div class="chain-node key" style="left:50%;top:58%"><i></i>研判</div>
-              <div class="chain-node" style="left:72%;top:30%"><i></i>今日拍板</div>
-              <div class="chain-node" style="left:90%;top:62%"><i></i>反馈</div>
-              <div class="chain-caption">客户实例 20260002 · 结构示意，不展示客户真实界面</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="stratum">
-          <div class="stratum-copy">
-            <div class="stratum-label"><i></i>03 / 数字创造 · 把想法做成作品</div>
-            <h2>从“会说”，到“可检查的交付”</h2>
-            <p>3D 工坊把一句话变成可展开、可折叠、可交互的三维作品，并留下真实作品档案。生成不是终点，能打开、能操作、能检查，才算交付。</p>
-            <div class="proof"><span class="tag">一句话生成</span><span class="tag">可交互 3D</span><span class="tag">自动归档</span></div>
-          </div>
-          <div class="stratum-media">
-            <div class="media-frame"><img src="./assets/profile/01/create.webp" alt="3D 工坊三维创造主视觉" style="object-position:center"></div>
-          </div>
-        </article>
-
-        <article class="stratum">
-          <div class="stratum-copy">
-            <div class="stratum-label"><i></i>04 / 未来教育 · 最下面一层</div>
-            <h2>把数学变成愿意走进去的世界</h2>
-            <p>数学世界与凌哥工作台 06 数学馆，把初一数学做成六章一条线、两个完整游戏、自动存档与读档的学习世界。让孩子不是“听完”，而是愿意再试一次。</p>
-            <div class="proof"><span class="tag">六章一条线</span><span class="tag">两个完整游戏</span><span class="tag">自动存档</span></div>
-          </div>
-          <div class="stratum-media">
-            <div class="media-frame"><img src="./assets/profile/01/real-math-lobby.png" alt="峰玮的数学世界真实页面"></div>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="base-panel">
-        <div>
-          <h3>再往下，是同一块底板：<br>数学的严谨、工程的耐心、长期的迭代。</h3>
-          <p>这四层不是四条互不相关的履历。它们共享同一种工作方式：先看清结构，再动手做出来，然后让真实反馈修正下一次判断。</p>
-        </div>
-        <div class="base-items">
-          <span>数学建模</span><span>软件工程</span><span>数据与规则</span><span>持续迭代</span><span>真实反馈</span>
-        </div>
-      </div>
-    </div>
+    <p class="note">自上而下 = 从已做出来的表层，回到数学与工程的地基<br>实体剖面模型 · 本地 PBR 实时渲染 · 不展示客户真实界面与数据</p>
   </section>
-</main>
 
-<footer class="wrap">
-  <div class="footer">
-    <div><b>VANO · 失败、放弃、推翻和改变判断，与成功同样重要</b></div>
-    <div style="text-align:right">01B / 来路</div>
-  </div>
-</footer>
+  <footer class="rail">
+    <div class="gauges">
+      <span><i>L-06</i>作品与教育</span>
+      <span><i>L-05</i>企业工作台</span>
+      <span><i>L-04</i>区域风洞</span>
+      <span><i>L-03</i>数据规则</span>
+      <span><i>L-02</i>软件工程</span>
+      <span><i>L-01</i>数学建模</span>
+    </div>
+    <div class="loop"><i>READING</i>同一套工作方式 <em>·</em> 先看清结构 <em>→</em> 做出来 <em>→</em> 让真实反馈修正下一次判断</div>
+  </footer>
+</div>
+<script type="module" src="./assets/profile/01v2/main-b.js"></script>
 </body>
 </html>

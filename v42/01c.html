@@ -2,101 +2,53 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070B10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a13'/%3E%3Cpath d='M16 18h9l10 23 10-23h7L38 50h-8L16 18z' fill='%23ff8a3a'/%3E%3C/svg%3E">
-<title>01C 抵达 · 已经走到哪</title>
-<link rel="stylesheet" href="./assets/profile/01/theme.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01C 落子 · 判断力沙盘｜博士凌哥</title>
+<meta name="theme-color" content="#090e0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090e0c'/%3E%3Crect x='20' y='20' width='24' height='24' fill='%23ff6a2b'/%3E%3Crect x='28' y='28' width='8' height='8' fill='%23090e0c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/profile/01v2/style.css">
 </head>
-<body>
-<header class="subhero subhero-01c">
-  <div class="bg" style="background-image:url('./assets/profile/01/terrain-01c.png')"></div>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="brand" href="./01.html"><i></i>VANO <small>凌哥工作台 · 个人画像</small></a>
-      <nav class="nav">
-        <a class="back" href="./000.html">← 返回 00</a>
-        <a href="./01.html">01A 主页</a>
-        <a href="./01b.html">01B 来路</a>
-        <a class="active" href="./01c.html">01C 抵达</a>
-      </nav>
+<body class="v1c">
+<div id="app">
+  <canvas id="stage"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <header class="top">
+    <a class="brand" href="./000.html" style="text-decoration:none"><i></i><b>VANO</b><span>/ 01 个人画像</span></a>
+    <nav class="nav"><a href="./000.html">← 00</a><a href="./01.html">01A 全景</a><a href="./01b.html">01B 来路</a><a class="on" href="./01c.html">01C 落子</a></nav>
+    <div class="meta">2026 Q4 · 观察位</div>
+  </header>
+
+  <section class="copy">
+    <div class="eyebrow"><i></i>01C · 个人画像 / 落子</div>
+    <h1><span>博士凌哥 · 判断力工程</span>抵达不是终点<br>是已落地的坐标</h1>
+    <p class="lede">四枚实心橙旗标注已经落地、可打开、可检验的坐标；三枚空心铜环是下一公里，不是缺口清单。</p>
+    <div class="worlds">
+      <div><b>C-01</b><span>区域经济 · 三家公开运行，授权版本不展开</span></div>
+      <div><b>C-02</b><span>企业世界 · 20260002 客户实例，内网闭环</span></div>
+      <div><b>C-03</b><span>数字创造 · 3D 工坊，真实作品档案</span></div>
+      <div><b>C-04</b><span>未来教育 · 六章一条线，两游戏存档读档</span></div>
     </div>
-    <div class="eyebrow">01C · 抵达 / 已经走到哪</div>
-    <h1>抵达不是终点，<br><span class="keep">是已经落到地面的坐标。</span></h1>
-    <p class="lead">四个世界已经留下了可以打开、可以运行、可以被检验的落点。接下来的一公里，不是再多做几个页面，而是把判断沉淀成可以复用的资产。</p>
-    <div class="meta-row">
-      <span class="tag">真实上线</span><span class="tag">真实部署</span><span class="tag">真实作品</span><span class="tag">真实反馈</span>
+    <div class="worlds next-mile">
+      <div><b>N-01</b><span>下一公里 · 可复用判断资产</span></div>
+      <div><b>N-02</b><span>下一公里 · 可检验证据</span></div>
+      <div><b>N-03</b><span>下一公里 · 更早看见</span></div>
     </div>
-  </div>
-</header>
-
-<main>
-  <section class="section" style="padding-top:38px">
-    <div class="wrap">
-      <div class="arrival-grid">
-        <div class="arrival-map">
-          <div class="map-head">ARRIVAL MAP / 抵达坐标</div>
-          <div class="map-legend"><span><i></i>已抵达</span><span><i class="dash"></i>下一公里</span></div>
-          <svg class="map-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M20 30 C34 38,42 42,54 48" fill="none" stroke="rgba(242,180,94,.55)" stroke-width=".35"/>
-            <path d="M54 48 C64 52,68 58,72 68" fill="none" stroke="rgba(242,180,94,.55)" stroke-width=".35"/>
-            <path d="M54 48 C50 58,42 68,32 76" fill="none" stroke="rgba(242,180,94,.55)" stroke-width=".35"/>
-            <path d="M54 48 C61 38,67 27,74 18" fill="none" stroke="rgba(242,180,94,.55)" stroke-width=".35" stroke-dasharray="1.2 1.8"/>
-          </svg>
-
-          <div class="coord" style="left:20%;top:30%"><i class="pin"></i><div class="label"><b>区域经济</b><span>博罗 · 惠城 · 惠东</span></div></div>
-          <div class="coord" style="left:54%;top:48%"><i class="pin"></i><div class="label"><b>企业世界</b><span>李国强工作台 · 内网</span></div></div>
-          <div class="coord" style="left:72%;top:68%"><i class="pin"></i><div class="label"><b>数字创造</b><span>3D 工坊 · 真实作品</span></div></div>
-          <div class="coord" style="left:32%;top:76%"><i class="pin"></i><div class="label"><b>未来教育</b><span>数学世界 · 自动存档</span></div></div>
-          <div class="coord next" style="left:74%;top:18%"><i class="pin"></i><div class="label"><b>下一公里</b><span>可复用判断资产</span></div></div>
-        </div>
-
-        <aside class="ledger">
-          <h3>抵达台账</h3>
-          <div class="sub">只列已经落地、可被验证的坐标</div>
-          <div class="ledger-row">
-            <div><div class="name">区域产业决策模拟器</div><div class="desc">博罗 V11、惠城、惠东公开运行；龙门、仲恺为私有 / 授权版本。</div></div>
-            <div class="status"><i></i>已抵达</div>
-          </div>
-          <div class="ledger-row">
-            <div><div class="name">李国强工作台</div><div class="desc">20260002 客户实例，内网 HCY02 部署；晨报、研判与今日拍板闭环。</div></div>
-            <div class="status"><i></i>已抵达</div>
-          </div>
-          <div class="ledger-row">
-            <div><div class="name">3D 工坊</div><div class="desc">线上可访问，一句话生成可交互三维作品，保留真实作品档案。</div></div>
-            <div class="status"><i></i>已抵达</div>
-          </div>
-          <div class="ledger-row">
-            <div><div class="name">数学世界 / 06 数学馆</div><div class="desc">六章一条线、两个完整游戏，已补齐自动存档与读档。</div></div>
-            <div class="status"><i></i>已抵达</div>
-          </div>
-          <div class="boundary"><b>边界</b>：不替代 CEO 判断；不对外销售；不展示客户真实数据与界面；不同客户实例严格隔离。</div>
-        </aside>
-      </div>
-
-      <div class="next-section">
-        <div class="section-head" style="margin-bottom:20px">
-          <div>
-            <div class="kicker">Next Mile</div>
-            <h2 style="font-size:30px">下一公里</h2>
-          </div>
-          <p class="lead" style="max-width:460px">虚线不是缺口清单，是接下来要走的路线。</p>
-        </div>
-        <div class="next-grid">
-          <div class="next-card"><div class="no">NEXT / 01</div><h4>从单点作品，到可复用判断资产</h4><p>把模拟器、工作台与工坊里真正有效的判断结构提炼出来，让下一次可以更快看见。</p></div>
-          <div class="next-card"><div class="no">NEXT / 02</div><h4>把真实运行记录，沉淀成可检验证据</h4><p>不编造过程，不模拟成功；用已经发生的运行、交付与反馈，证明判断到底有没有变好。</p></div>
-          <div class="next-card"><div class="no">NEXT / 03</div><h4>让更多具体的人，更早看见</h4><p>服务企业 CEO、区域决策者与教育场景；先解决真实问题，再谈规模。</p></div>
-        </div>
-      </div>
-    </div>
+    <p class="note">实心橙旗 = 已抵达坐标 · 空心铜环与虚线 = 下一公里路线<br>本地 PBR 实时渲染 · 不展示客户真实界面与数据</p>
   </section>
-</main>
 
-<footer class="wrap">
-  <div class="footer">
-    <div><b>VANO · 发现 → 判断 → 行动 → 反馈 → 再认识</b></div>
-    <div style="text-align:right">01C / 抵达</div>
-  </div>
-</footer>
+  <footer class="rail">
+    <div class="gauges">
+      <span><i>C-01</i>区域经济</span>
+      <span><i>C-02</i>企业世界</span>
+      <span><i>C-03</i>数字创造</span>
+      <span><i>C-04</i>未来教育</span>
+      <span><i>NEXT</i>N-01 / N-02 / N-03</span>
+    </div>
+    <div class="loop"><i>LOOP</i>发现 <em>→</em> 判断 <em>→</em> 行动 <em>→</em> 反馈 <em>→</em> 再认识</div>
+  </footer>
+</div>
+<script type="module" src="./assets/profile/01v2/main-c.js"></script>
 </body>
 </html>
