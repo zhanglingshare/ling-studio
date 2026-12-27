@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""07 创意设计局 · 实时服务（火山方舟 Agent Plan）
+"""07 创意设计局 · 实时服务（火山方舟平台按量 /api/v3）
 前端不保存任何密钥。所有模型调用在本服务完成；失败返回明确错误，不伪造成功。
 """
 import base64
@@ -18,10 +18,10 @@ from urllib.parse import urlparse
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-ARK_BASE = os.environ.get("ARK_BASE", "https://ark.cn-beijing.volces.com/api/plan/v3").rstrip("/")
+ARK_BASE = os.environ.get("ARK_BASE", "https://ark.cn-beijing.volces.com/api/v3").rstrip("/")
 TEXT_MODEL = os.environ.get("DESIGN07_TEXT_MODEL", "doubao-seed-2-1-pro-260628")
 VISION_MODEL = os.environ.get("DESIGN07_VISION_MODEL", TEXT_MODEL)
-IMAGE_MODEL = os.environ.get("DESIGN07_IMAGE_MODEL", "doubao-seedream-5.0-flash")
+IMAGE_MODEL = os.environ.get("DESIGN07_IMAGE_MODEL", "doubao-seedream-5-0-flash-260915")
 PORT = int(os.environ.get("PORT", "8787"))
 ALLOWED = [o.strip().rstrip("/") for o in os.environ.get("ALLOWED_ORIGINS", "https://zhanglingshare.github.io,http://127.0.0.1:8245,http://localhost:8245").split(",") if o.strip()]
 MAX_BODY = int(os.environ.get("MAX_BODY", str(7 * 1024 * 1024)))
@@ -128,7 +128,7 @@ def _post(path, payload, timeout=120):
 
 
 def chat(messages, max_tokens=1400, temperature=0.55, timeout=120, model=None):
-    """流式调用：Agent Plan 网关对非流式长响应约 30 秒断开，流式可稳定完成。"""
+    """流式调用：规避网关对非流式长响应的 30 秒断开，流式可稳定完成。"""
     key = _read_key()
     if not key:
         raise RuntimeError("服务端未配置 ARK_API_KEY")
@@ -229,8 +229,8 @@ def analyze(role, target, request, url, image, html_text):
 
 
 def generate_visual(prompt, size="1024x1024"):
-    # Agent Plan Seedream 当前仅稳定支持 1024x1024；网关偶发 30s 断开时自动重试一次（同请求，不叠加并发）
-    # Agent Plan 对长提示/高复杂画面容易超过 30s 网关时限：这里只传精简后的视觉短句
+    # Seedream 默认先用 1024x1024；网关偶发 30s 断开时自动重试一次（同请求，不叠加并发）
+    # 长提示/高复杂画面容易超过 30s 网关时限：这里只传精简后的视觉短句
     full = re.sub(r"\s+", " ", prompt).strip()[:110]
     payload = {"model": IMAGE_MODEL, "prompt": full, "size": "1024x1024", "watermark": False}
     last = None
@@ -255,7 +255,7 @@ import uuid
 PLAY_TEXT_MODEL = os.environ.get("EDITORIAL_PLAY_TEXT_MODEL", TEXT_MODEL)
 PLAY_IMAGE_MODEL = os.environ.get("EDITORIAL_PLAY_IMAGE_MODEL", IMAGE_MODEL)
 PLAY_PASS_SHA256 = os.environ.get("EDITORIAL_PLAY_PASS_SHA256", "53b041daec408324d69ffa5390857ca5b46fbae2f73dee5d6756c8ebbc0cf816")
-PLAY_SOURCE = "Agent Plan · 个人版套餐"
+PLAY_SOURCE = "火山方舟 · 平台按量"
 PLAY_BLOCK_WORDS = [
     "带货", "直播卖货", "挂车", "选品", "电商卖货",
     "学校", "学院", "大学", "中学", "小学", "幼儿园", "招生", "校名", "课程", "职称", "考核", "院系",
@@ -307,8 +307,8 @@ def _play_meta(kind, secs, usage, attempts, extra=None):
         "attempts": attempts,
         "usage": _play_usage(usage),
         "source": PLAY_SOURCE,
-        "billing": "套餐内（Agent Plan）",
-        "cash_cost": 0,
+        "billing": "平台按量（火山方舟）",
+        "cash_cost": None,
         "ts": _play_now(),
     }
     if extra:
@@ -575,8 +575,8 @@ def play_cover(body):
                     "images": 1,
                     "usage": None,
                     "source": PLAY_SOURCE,
-                    "billing": "套餐内（Agent Plan）",
-                    "cash_cost": 0,
+                    "billing": "平台按量（火山方舟）",
+                    "cash_cost": None,
                     "ts": _play_now(),
                 }
                 return {"ok": True, "data": {

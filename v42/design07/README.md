@@ -10,7 +10,7 @@
 - `assets/director-art.webp`、`assets/director-motion.webp`：两位总监 2.5D 透明立绘
 - `api/server.py`：Python 标准库后端（无第三方依赖），服务端读取 `ARK_API_KEY`
 
-## 实时服务（火山方舟 Agent Plan）
+## 实时服务（火山方舟平台按量 /api/v3）
 
 后端提供：
 
@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | GET | `/api/health` | 返回服务与模型在线状态 |
 | POST | `/api/consult` | 输入 `role/target/request/url/image/html`；有截图时先由方舟视觉模型识别构图与层级，再由文本模型生成完整即插即用提示词 |
-| POST | `/api/reference-image` | 按需调用 Seedream 生成一张视觉参考图（默认 `doubao-seedream-5.0-flash`） |
+| POST | `/api/reference-image` | 按需调用 Seedream 生成一张视觉参考图（默认 `doubao-seedream-5-0-flash-260915`） |
 | POST | `/api/director-review/vision` | 每日巡检·第 1 步：方舟视觉模型真实读取 4 张巡检截图 + 确定性巡检摘要，输出 AI 廉价感 0–2 分与逐图文前哨；按巡检指纹缓存 |
 | POST | `/api/director-review/roles` | 每日巡检·第 2 步：美术总监与动态交互创意总监并发独立评议，输出“此刻正在看”、观察与 2–3 条带页面 id 的建议 |
 | POST | `/api/director-review` | 上述两步的同步合并入口（服务端/脚本调用；公网网关 30s 限制下页面走两步接口） |
@@ -27,7 +27,7 @@
 | POST | `/api/play/script` | 04 新玩法第 2 步：推荐标题、60/90 秒口播、分镜、封面文案、红队终审与质检 |
 | POST | `/api/play/cover` | 04 新玩法第 3/4 步：Seedream 真实出图 3:4（1152×1536）与 16:9（1536×864），返回 base64 图片与真实元数据 |
 
-> 04 新玩法共用本函数线上地址，只走 Agent Plan 套餐、不自动切按量现金；前后端双边拦截带货与校园事务题眼。前端点击入口先验证访问密码（会话级），所有 `/api/play/*` 请求需带 `X-Play-Pass` 请求头，后端比对 `EDITORIAL_PLAY_PASS_SHA256`（代码只存 SHA-256 哈希，不存明文；可用环境变量覆盖哈希）；未带或错误返回 401。更新后端时：`ve vefaas fn push --id gzcdoiyx --yes` 后 `ve vefaas fn release --id gzcdoiyx --yes`。
+> 04 新玩法共用本函数线上地址，走火山方舟平台按量通道（`/api/v3`，与个人 AI 工具的 Agent Plan 通道分开）；前后端双边拦截带货与校园事务题眼。前端点击入口先验证访问密码（会话级），所有 `/api/play/*` 请求需带 `X-Play-Pass` 请求头，后端比对 `EDITORIAL_PLAY_PASS_SHA256`（代码只存 SHA-256 哈希，不存明文；可用环境变量覆盖哈希）；未带或错误返回 401。更新后端时：`ve vefaas fn push --id gzcdoiyx --yes` 后 `ve vefaas fn release --id gzcdoiyx --yes`。
 
 本地启动：
 
@@ -48,9 +48,9 @@ window.DESIGN07_API = "https://<你的-design07-函数地址>";
 ## 环境变量（仅服务端）
 
 - `ARK_API_KEY`：方舟 API Key，必填；仓库与前端不保存密钥
-- `ARK_BASE`：默认 `https://ark.cn-beijing.volces.com/api/plan/v3`
+- `ARK_BASE`：默认 `https://ark.cn-beijing.volces.com/api/v3`
 - `DESIGN07_TEXT_MODEL` / `DESIGN07_VISION_MODEL`：默认 `doubao-seed-2-1-pro-260628`
-- `DESIGN07_IMAGE_MODEL`：默认 `doubao-seedream-5.0-flash`（Agent Plan 内更快更稳；`doubao-seedream-5.0-pro` 亦可按需配置）
+- `DESIGN07_IMAGE_MODEL`：默认 `doubao-seedream-5-0-flash-260915`（平台按量；`doubao-seedream-5-0-pro-260628` 亦可按需配置）
 - `ALLOWED_ORIGINS`：允许跨域的前端来源，默认包含 `https://zhanglingshare.github.io`
 - `PORT`：默认 `8787`
 
@@ -84,6 +84,6 @@ window.DESIGN07_API = "https://<你的-design07-函数地址>";
 
 - 桌面 1440×900 / 移动 390×844 无横向溢出，无 JS 报错
 - 上传真实页面截图，方舟视觉识别 + 文本生成完整提示词成功（约 37–52 秒）
-- Seedream 生成视觉参考图成功（`doubao-seedream-5.0-flash`，约 13–16 秒）
+- Seedream 生成视觉参考图成功（`doubao-seedream-5-0-flash-260915`，约 13–16 秒）
 - 12 个演示全部逐项点击、播放，滑块/拖拽/复制均通过
 - 模拟 GPT 情报（含重复 id）验证去重为 2 条且可载入方法面板
