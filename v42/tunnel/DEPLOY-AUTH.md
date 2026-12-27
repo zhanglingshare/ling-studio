@@ -38,10 +38,10 @@ REPORT_SECRET="<python3 -c 'import secrets;print(secrets.token_urlsafe(48))'>"
 # 精确到 GitHub Pages Origin，不带末尾斜杠和路径
 ALLOWED_ORIGINS="https://zhanglingshare.github.io"
 
-# 方舟文件建模；Agent Plan 套餐地址示例：
-ARK_BASE_URL="https://ark.cn-beijing.volces.com/api/plan/v3"
-ARK_MODEL="<套餐内支持 JSON Object 的文本模型>"
-ARK_API_KEY="<方舟 API Key>"
+# 方舟平台按量文件建模（不要填 Agent Plan 套餐地址/套餐 Key）：
+ARK_BASE_URL="https://ark.cn-beijing.volces.com/api/v3"
+ARK_MODEL="<平台按量支持 JSON Object 的文本模型>"
+ARK_API_KEY="<方舟平台 API Key>"
 
 # 可选：保留一个管理员/服务间长期令牌
 TUNNEL_TOKEN="<随机长令牌>"
@@ -59,7 +59,7 @@ print(hashlib.sha256(pw.encode('utf-8')).hexdigest())
 PY
 ```
 
-> 若 Agent Plan 数据面不支持当前 `/chat/completions + response_format=json_object` 组合，可把 `ARK_BASE_URL` 与 `ARK_API_KEY` 切回按量平台线路；调用来源、模型、耗时和费用仍应按项目规则记录。
+> 默认走火山方舟平台按量线路（`/api/v3`）；Agent Plan 只保留给个人 AI 工具，不再接入服务器代码。调用来源、模型、耗时和费用仍应按项目规则记录。
 
 ## 3. 前端配置
 

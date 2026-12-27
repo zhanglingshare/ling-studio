@@ -1029,8 +1029,7 @@
   });
 
   /* 开始生成：GitHub Pages → 火山引擎 veFaaS 中转队列 → HCY02 本机连接器 → 内网 AI 生成 → 追加作品档案 */
-  var RELAY_URL = 'https://svbe9spn1dmdam37g1l48.apigateway-cn-beijing.volceapi.com';
-  var RELAY_CLIENT_KEY = 'ytc_4hGNFuauOGdQXxedBglo8jV-';
+  var RELAY_URL = 'https://submvbje5gbsmunmfopf1.apigateway-cn-beijing.volceapi.com';
   var RELAY_POLL_MS = 2500;
   var RELAY_MAX_MS = 8 * 60 * 1000;
   var startBtn = $('#startBtn');
@@ -1062,7 +1061,7 @@
   function submitRelayJob(q, deliver, duration, ratio) {
     return fetch(RELAY_URL + '/api/relay/jobs', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Relay-Client': RELAY_CLIENT_KEY },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ kind: '3d', prompt: q, grade: '七年级', deliver: deliver, duration: duration, ratio: ratio })
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {

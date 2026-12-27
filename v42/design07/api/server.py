@@ -28,26 +28,16 @@ MAX_BODY = int(os.environ.get("MAX_BODY", str(7 * 1024 * 1024)))
 CACHE_TTL = int(os.environ.get("CACHE_TTL", "900"))
 RATE_LIMIT = int(os.environ.get("RATE_LIMIT", "12"))
 
+# 旧中转（yutai-relay）只在服务端内部转发，前端不再暴露其地址与客户端标识
+RELAY_BASE = os.environ.get("LING_RELAY_BASE", "").rstrip("/")
+RELAY_CLIENT_KEY = os.environ.get("LING_RELAY_CLIENT_KEY", "")
+
 _KEYS = {}
 
 
 def _read_key():
-    k = os.environ.get("ARK_API_KEY", "").strip()
-    if k:
-        return k
-    # 本机开发：读取 arkcli 当前 profile（密钥永不进入前端或仓库）
-    try:
-        text = open(os.path.expanduser("~/.arkcli/config.yaml"), encoding="utf-8").read()
-        current = re.search(r"^default_profile:\s*(\S+)", text, re.M)
-        if current:
-            name = current.group(1)
-            block = text.split(name + ":", 1)[1]
-            m = re.search(r"^\s+api_key:\s*(\S+)", block, re.M)
-            if m:
-                return m.group(1).strip("'\"")
-    except Exception:
-        pass
-    return ""
+    # 平台按量密钥只从服务端环境变量读取；不再读取本机 arkcli/Agent Plan 配置。
+    return os.environ.get("ARK_API_KEY", "").strip()
 
 
 ROLE = {
@@ -1047,6 +1037,34 @@ def rate_ok(ip):
         return True
 
 
+
+def _relay_proxy(method, upstream_path, body=None, owner_pin="", with_client=False):
+    """把凌哥工作台旧中转调用收口到 design07 服务端，由服务端附带客户端标识。"""
+    if not RELAY_BASE:
+        return 503, {"ok": False, "error": "relay_not_configured", "message": "中转未配置"}
+    headers = {"Accept": "application/json"}
+    data = None
+    if body is not None:
+        data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    if with_client and RELAY_CLIENT_KEY:
+        headers["X-Relay-Client"] = RELAY_CLIENT_KEY
+    if owner_pin:
+        headers["X-Expert-Owner"] = owner_pin
+    req = urllib.request.Request(RELAY_BASE + upstream_path, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read()
+            return r.status, json.loads(raw.decode("utf-8")) if raw else {}
+    except urllib.error.HTTPError as e:
+        raw = e.read()
+        try:
+            return e.code, json.loads(raw.decode("utf-8"))
+        except Exception:
+            return e.code, {"ok": False, "error": "relay_http_%d" % e.code}
+    except Exception as e:
+        return 502, {"ok": False, "error": "relay_unreachable", "message": str(e)[:160]}
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "Design07/1.0"
 
@@ -1059,7 +1077,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Play-Pass")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Play-Pass, X-Expert-Owner")
 
     def _play_authorized(self):
         supplied = (self.headers.get("X-Play-Pass") or "").strip()
@@ -1084,6 +1102,12 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        path = urlparse(self.path).path.rstrip("/") or "/"
+        if path in ("/api/relay/status", "/api/relay/owner/expert/requests") or path.startswith("/api/relay/jobs/"):
+            owner = (self.headers.get("X-Expert-Owner") or "").strip() if "/owner/" in path else ""
+            code, obj = _relay_proxy("GET", self.path, owner_pin=owner)
+            self._json(code, obj)
+            return
         if self.path.split("?")[0] in ("/api/play/health", "/api/editorial-play/health"):
             if not self._play_authorized():
                 self._json(401, {"ok": False, "error": "需要新玩法访问密码"})
@@ -1098,6 +1122,21 @@ class Handler(BaseHTTPRequestHandler):
         self._json(404, {"ok": False, "error": "not found"})
 
     def do_POST(self):
+        path = urlparse(self.path).path.rstrip("/") or "/"
+        if path in ("/api/relay/jobs", "/api/value/refresh") or (path.startswith("/api/relay/owner/expert/requests/") and path.endswith(("/accept", "/reject"))):
+            try:
+                n = int(self.headers.get("Content-Length", "0"))
+                raw = self.rfile.read(n) if 0 < n <= MAX_BODY else b""
+                body = json.loads(raw.decode("utf-8")) if raw else {}
+                if not isinstance(body, dict):
+                    raise ValueError("invalid json object")
+            except Exception as e:
+                self._json(400, {"ok": False, "error": "请求格式错误：%s" % e})
+                return
+            owner = (self.headers.get("X-Expert-Owner") or "").strip() if "/owner/" in path else ""
+            code, obj = _relay_proxy("POST", self.path, body=body, owner_pin=owner, with_client=(path == "/api/relay/jobs"))
+            self._json(code, obj)
+            return
         path = self.path.split("?")[0]
         if path not in ("/api/consult", "/api/reference-image", "/api/play/brief", "/api/play/script", "/api/play/cover", "/api/director-review", "/api/director-review/vision", "/api/director-review/roles"):
             self._json(404, {"ok": False, "error": "not found"})

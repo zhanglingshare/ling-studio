@@ -17,6 +17,7 @@
 | 方法 | 路径 | 作用 |
 | --- | --- | --- |
 | GET | `/api/health` | 返回服务与模型在线状态 |
+| GET/POST | `/api/relay/status`、`/api/relay/jobs*`、`/api/value/refresh`、`/api/relay/owner/expert/requests*` | 服务端内部转发到 yutai-relay；前端只访问 design07 网关，不暴露旧网关与客户端标识 |
 | POST | `/api/consult` | 输入 `role/target/request/url/image/html`；有截图时先由方舟视觉模型识别构图与层级，再由文本模型生成完整即插即用提示词 |
 | POST | `/api/reference-image` | 按需调用 Seedream 生成一张视觉参考图（默认 `doubao-seedream-5-0-flash-260915`） |
 | POST | `/api/director-review/vision` | 每日巡检·第 1 步：方舟视觉模型真实读取 4 张巡检截图 + 确定性巡检摘要，输出 AI 廉价感 0–2 分与逐图文前哨；按巡检指纹缓存 |
@@ -52,6 +53,8 @@ window.DESIGN07_API = "https://<你的-design07-函数地址>";
 - `DESIGN07_TEXT_MODEL` / `DESIGN07_VISION_MODEL`：默认 `doubao-seed-2-1-pro-260628`
 - `DESIGN07_IMAGE_MODEL`：默认 `doubao-seedream-5-0-flash-260915`（平台按量；`doubao-seedream-5-0-pro-260628` 亦可按需配置）
 - `ALLOWED_ORIGINS`：允许跨域的前端来源，默认包含 `https://zhanglingshare.github.io`
+- `LING_RELAY_BASE`：旧中转（yutai-relay）网关，仅在服务端内部转发，供 02 实时更新、03 专家接单、3D 工坊队列使用
+- `LING_RELAY_CLIENT_KEY`：服务端转发 3D 工坊队列任务时附带的客户端标识，前端不再硬编码
 - `PORT`：默认 `8787`
 
 部署为 veFaaS 函数时：运行时选 Python 3.12，启动命令 `python3 api/server.py`，配置 `ARK_API_KEY` 与 `ALLOWED_ORIGINS`，开放 HTTP 触发器并把函数地址写入 `config.js`。函数需要允许跨域（后端已内置 CORS 与 204 预检）。
