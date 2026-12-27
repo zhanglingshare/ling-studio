@@ -2,87 +2,1115 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>01C 生涯 · 博士凌哥｜判断力工程</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>01C 断点是什么 · 博士凌哥｜判断力工程</title>
+<meta name="description" content="01C 断点是什么：把系统、能力与证据放进同一张关系网。SNA 结构洞扫描，亮线是已成立的通路，橙色断口是下一手的位置。">
+<meta name="theme-color" content="#04090e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090e0c'/%3E%3Crect x='20' y='20' width='24' height='24' fill='%23ff6a2b'/%3E%3Crect x='28' y='28' width='8' height='8' fill='%23090e0c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./assets/profile/01pc/pc.css">
+<link rel="preload" as="image" href="./assets/profile/01c-sna/sna-bg.webp">
+<style>
+@font-face{font-family:'Inter';src:url("./assets/profile/01c-sna/fonts/Inter-Regular.woff2") format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url("./assets/profile/01c-sna/fonts/Inter-Medium.woff2") format('woff2');font-weight:500 700;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url("./assets/profile/01c-sna/fonts/IBM-Plex-Mono-Regular.woff2") format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url("./assets/profile/01c-sna/fonts/IBM-Plex-Mono-Medium.woff2") format('woff2');font-weight:500 700;font-display:swap}
+
+:root{
+  --bg:#04090e; --ink:#f4f8f6; --muted:rgba(226,237,242,.62); --dim:rgba(212,226,234,.42);
+  --orange:#ff6a2b; --amber:#ffb16f; --line:rgba(206,226,240,.15);
+  --sans:'Inter','PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;
+  --mono:'IBM Plex Mono','Noto Sans Mono CJK SC',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --sans-cn:'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03070b;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page-bleed{position:fixed;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(46px) brightness(.42) saturate(1.05);opacity:.9;z-index:0;pointer-events:none}
+#frame{position:absolute;left:50%;top:50%;width:1600px;height:1000px;transform:translate(-50%,-50%);transform-origin:center center;overflow:hidden;background:#04090e url("./assets/profile/01c-sna/sna-bg.webp") center/cover no-repeat;z-index:2}
+canvas#snaStage{position:absolute;inset:0;width:1600px;height:1000px;z-index:1;display:block}
+.bg-veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(90deg,rgba(3,7,11,.985) 0%,rgba(3,8,12,.95) 22%,rgba(4,10,15,.78) 34%,rgba(4,10,15,.28) 45%,rgba(4,10,15,0) 56%),
+  linear-gradient(180deg,rgba(3,7,11,.82) 0%,rgba(3,8,12,.2) 10%,rgba(4,9,13,0) 22%,rgba(4,9,13,0) 80%,rgba(2,6,10,.78) 100%),
+  radial-gradient(42% 58% at 70% 50%, rgba(70,130,180,.08), transparent 72%)}
+.shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:
+  radial-gradient(46% 62% at 84% 48%, rgba(255,108,44,.075), transparent 72%)}
+.shade:after{content:"";position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>");mix-blend-mode:overlay}
+
+.top{position:absolute;left:0;right:0;top:0;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;z-index:5;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(3,8,12,.74),rgba(4,9,14,.06))}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;white-space:nowrap}
+.mark{width:21px;height:21px;border-radius:5px;background:var(--orange);color:#120802;display:grid;place-items:center;font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:0}
+.brand-name{color:#fff;font-weight:500}
+.crumb{color:var(--dim);letter-spacing:.06em}
+.nav{display:flex;align-items:center;gap:34px;font-family:var(--sans-cn);font-size:13px;letter-spacing:.02em}
+.nav a{color:rgba(222,235,242,.55);padding:24px 2px 22px;position:relative;white-space:nowrap;transition:color .25s ease}
+.nav a:hover{color:#fff}
+.nav a.on{color:#fff;font-weight:500}
+.nav a.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange);box-shadow:0 0 12px rgba(255,106,43,.6)}
+.date{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim);white-space:nowrap}
+.date i{width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+
+.graph-hud{position:absolute;right:48px;top:86px;z-index:4;text-align:right;font-family:var(--mono);pointer-events:none}
+.graph-hud .k{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:10px;letter-spacing:.16em;color:rgba(255,176,118,.86)}
+.graph-hud .k i{width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.graph-hud .v{margin-top:7px;font-size:10px;letter-spacing:.09em;color:rgba(207,224,235,.46)}
+.graph-hud .v b{font-weight:500;color:rgba(238,246,249,.84)}
+
+.copy{position:absolute;z-index:4;left:56px;top:116px;width:520px;pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:rgba(255,167,112,.88);margin-bottom:22px}
+.eyebrow .tick{width:30px;height:1px;background:linear-gradient(90deg,var(--orange),rgba(255,106,43,.2))}
+h1{margin:0;font-family:var(--sans-cn);font-weight:600;letter-spacing:-.038em;line-height:1.11;font-size:58px;color:#f6faf8;text-shadow:0 4px 34px rgba(0,0,0,.45)}
+h1 span{display:block;font-family:var(--sans-cn);font-size:21px;letter-spacing:.015em;font-weight:400;color:#bccbd3;margin-bottom:14px;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+h1 em{font-style:normal;background:linear-gradient(180deg,#ffbd82 0%,#ff6a2b 78%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(255,106,43,.3))}
+.lede{margin:25px 0 0;font-family:var(--sans-cn);font-size:14.5px;line-height:1.92;color:rgba(224,235,242,.74);letter-spacing:.005em;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+
+.gaps{margin:30px 0 0;padding:0;list-style:none;width:470px;border-top:1px solid rgba(206,226,240,.15)}
+.gaps li{display:flex;align-items:center;height:40px;border-bottom:1px solid rgba(206,226,240,.11);font-size:13px;color:rgba(223,234,241,.64);position:relative}
+.gaps .idx{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--amber);width:52px;flex:none}
+.gaps .name{flex:1;white-space:nowrap;color:rgba(244,249,250,.9)}
+.gaps .tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--orange);white-space:nowrap}
+.gaps li:before{content:"";position:absolute;left:-16px;top:16px;width:6px;height:6px;border:1px solid var(--orange);transform:rotate(45deg);box-shadow:0 0 10px rgba(255,106,43,.5)}
+.gaps li.on:before{background:var(--orange)}
+.fine{margin:16px 0 0;font-size:10.5px;line-height:1.78;color:rgba(205,222,232,.42);letter-spacing:.02em}
+
+.rail{position:absolute;z-index:4;left:0;right:0;bottom:0;height:54px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);background:linear-gradient(0deg,rgba(2,7,11,.94),rgba(3,8,13,.3));font-family:var(--mono);font-size:10px;letter-spacing:.035em;color:rgba(206,223,233,.46);white-space:nowrap}
+.rail b{font-weight:500;color:rgba(236,244,248,.78);margin-right:5px}
+.rail-left{display:flex;gap:26px}
+.rail-right{color:rgba(210,226,235,.42)}
+.rail-right b{color:var(--amber)}
+
+/* ---------- mobile ---------- */
+#mobileApp{display:none}
+@media (max-width:760px), (max-aspect-ratio: 1/1) and (max-width:900px), (max-height:500px) and (max-width:900px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;background:#03070b}
+  #frame{display:none}
+  #mobileApp{display:flex;position:relative;z-index:2;width:100%;max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;flex-direction:column;overflow:hidden;background:#04090e}
+}
+.m-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 40%;opacity:.75;filter:saturate(1.05);z-index:0;pointer-events:none}
+.m-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(180deg,rgba(3,7,11,.82) 0%,rgba(3,8,12,.88) 22%,rgba(3,8,12,.45) 38%,rgba(3,8,12,.25) 55%,rgba(3,8,12,.78) 76%,#03070b 100%),
+  radial-gradient(66% 26% at 60% 48%, rgba(255,108,44,.10), transparent 72%)}
+.m-top{position:relative;z-index:5;flex:none;height:56px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(206,226,240,.13);background:rgba(3,8,12,.6);backdrop-filter:blur(10px)}
+.m-top .brand{gap:8px;font-size:10.5px}
+.m-top .mark{width:18px;height:18px;font-size:10px;border-radius:4px}
+.m-nav{display:flex;align-items:center;gap:15px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em}
+.m-nav a{color:rgba(222,235,242,.48);padding:7px 0;position:relative;white-space:nowrap}
+.m-nav a.on{color:#fff}
+.m-nav a.on:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:var(--orange);box-shadow:0 0 8px rgba(255,106,43,.65)}
+.m-copy{position:relative;z-index:5;flex:none;padding:22px 22px 14px}
+.m-copy .eyebrow{font-size:9.5px;letter-spacing:.14em;margin-bottom:13px;gap:8px}
+.m-copy .eyebrow .tick{width:22px}
+.m-copy h1{font-size:clamp(31px,8.6vw,37px);line-height:1.12;letter-spacing:-.035em}
+.m-copy h1 span{font-size:clamp(13px,3.37vw,14.5px);margin-bottom:9px;color:#becdd5}
+.m-copy .lede{font-size:12px;line-height:1.76;margin-top:14px;max-width:350px;color:rgba(224,235,242,.74)}
+.m-graph{position:relative;z-index:3;flex:none;width:100%;aspect-ratio:430/390;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
+.m-graph canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.m-gaps{position:relative;z-index:5;flex:none;margin:10px 22px 0;padding:0;list-style:none;border-top:1px solid rgba(206,226,240,.16)}
+.m-gaps li{display:flex;align-items:center;height:32px;border-bottom:1px solid rgba(206,226,240,.10);font-size:12px;color:rgba(240,247,250,.84);position:relative}
+.m-gaps .idx{font-family:var(--mono);font-size:9px;width:44px;color:var(--amber);letter-spacing:.05em;flex:none}
+.m-gaps .name{flex:1;white-space:nowrap}
+.m-gaps .tag{font-family:var(--mono);font-size:9px;color:var(--orange);white-space:nowrap}
+.m-gaps li:before{content:"";position:absolute;left:-10px;top:12px;width:5px;height:5px;border:1px solid var(--orange);transform:rotate(45deg)}
+.m-gaps li.on:before{background:var(--orange);box-shadow:0 0 9px rgba(255,106,43,.6)}
+.m-fine{position:relative;z-index:5;flex:none;margin:14px 22px 24px;font-size:9px;line-height:1.65;color:rgba(205,222,232,.4);letter-spacing:.02em}
+.m-rail{position:relative;z-index:5;flex:none;margin-top:auto;min-height:48px;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(206,226,240,.14);background:rgba(2,7,11,.9);font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:rgba(208,225,235,.46);white-space:nowrap}
+.m-rail b{color:var(--amber);font-weight:500;margin-right:4px}
+.m-rail .dot{color:rgba(255,106,43,.7)}
+@media (max-width:760px) and (max-height:880px), (max-aspect-ratio:1/1) and (max-width:900px) and (max-height:1000px){
+  .m-copy{padding-top:18px;padding-bottom:10px}
+  .m-gaps{margin-top:8px}
+  .m-gaps li{height:31px}
+  .m-fine{margin-top:12px;margin-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nav a,.m-nav a{transition:none}
+}
+</style>
 </head>
-<body class="p1c">
-<div id="app">
-  <div class="gridbg"></div>
-  <div class="big01">01</div>
+<body>
+<img class="page-bleed" src="./assets/profile/01c-sna/sna-bg.webp" alt="" aria-hidden="true">
+
+<div id="frame">
+  <canvas id="snaStage" width="1600" height="1000" role="img" aria-label="SNA 结构洞关系图：判断力工程核心连接区域经济、企业工作台、3D 工坊、数学世界四套系统，三处橙色断口是尚未接通的可复用判断资产、可检验证据与更早看见"></canvas>
+  <div class="bg-veil"></div>
+  <div class="shade"></div>
+
   <header class="top">
-    <a class="brand" href="./000.html" style="text-decoration:none"><i></i><b>VANO</b><span>/ 01 个人画像</span></a>
-    <nav class="nav"><a href="./000.html">← 00</a><a href="./01.html">01A 出场</a><a href="./01b.html">01B 属性</a><a class="on" href="./01c.html">01C 生涯</a></nav>
-    <div class="meta">2026 Q4 · SEASON</div>
+    <a class="brand" href="./000.html" aria-label="返回 VANO 00 首页"><span class="mark">D</span><span class="brand-name">VANO</span><span class="crumb">/ 01 个人画像</span></a>
+    <nav class="nav" aria-label="01 子页">
+      <a href="./01.html">01A 我是谁</a>
+      <a href="./01b.html">01B 我做了什么</a>
+      <a class="on" href="./01c.html" aria-current="page">01C 断点是什么</a>
+    </nav>
+    <div class="date"><i></i>2026 12 · 结构洞扫描</div>
   </header>
 
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="eyebrow"><i></i>01C · 生涯与下一场 / SEASON &amp; NEXT</div>
-        <h1>已落地的坐标，<span>才是履历。</span></h1>
-      </div>
-      <p class="lede">四张已解锁的成就卡，每一张都对应真实作品与边界；<br>三场下一公里，是路线，不是缺口清单。</p>
-    </div>
-
-    <div class="grid">
-      <section class="season">
-        <div class="season-head"><span>2026 Q4 · 已解锁成就</span><b>4 / 4 LANDED</b></div>
-        <div class="cards">
-          <article class="ach">
-            <div class="ach-top"><span class="code">C-01</span><span class="st">已抵达</span></div>
-            <h2>区域经济</h2>
-            <div class="sub">INDUSTRIAL DECISION SIMULATOR</div>
-            <p>三家公开运行，授权版本不展开；把县域结构做成可运行、可比较的判断推演。</p>
-            <div class="meta"><span>G-01 洞察</span><span>G-02 建模</span></div>
-            <span class="ghost">C-01</span>
-          </article>
-          <article class="ach">
-            <div class="ach-top"><span class="code">C-02</span><span class="st">已抵达</span></div>
-            <h2>企业工作台</h2>
-            <div class="sub">20260002 · CLIENT INSTANCE</div>
-            <p>客户实例，内网闭环；从经营数据到可拍板的判断，不展示客户真实界面与数据。</p>
-            <div class="meta"><span>G-04 交付</span><span>G-06 整合</span></div>
-            <span class="ghost">C-02</span>
-          </article>
-          <article class="ach">
-            <div class="ach-top"><span class="code">C-03</span><span class="st">已抵达</span></div>
-            <h2>3D 工坊</h2>
-            <div class="sub">DIGITAL CREATION STUDIO</div>
-            <p>真实作品档案与可运行生产链路；从想法到可打开的成品，而不是停在概念图。</p>
-            <div class="meta"><span>G-03 创造</span><span>G-02 建模</span></div>
-            <span class="ghost">C-03</span>
-          </article>
-          <article class="ach">
-            <div class="ach-top"><span class="code">C-04</span><span class="st">已抵达</span></div>
-            <h2>数学世界</h2>
-            <div class="sub">MATH WORLD · 6 CHAPTERS</div>
-            <p>六章一条线，两款完整游戏与存档读档；把抽象推演交到学习者手里。</p>
-            <div class="meta"><span>G-05 学习</span><span>G-01 洞察</span></div>
-            <span class="ghost">C-04</span>
-          </article>
-        </div>
-      </section>
-
-      <aside class="next">
-        <div class="next-head"><span>NEXT FIXTURES / 下一场</span><b>3 OPEN</b></div>
-        <div class="fix">
-          <div class="fx"><div class="n">N-01</div><div><div class="t">可复用判断资产</div><div class="d">把一次判断沉淀成下一次可调用的资产</div></div><div class="ring"></div></div>
-          <div class="fx"><div class="n">N-02</div><div><div class="t">可检验证据</div><div class="d">让结论能被真实反馈复核，而不是自说自话</div></div><div class="ring"></div></div>
-          <div class="fx"><div class="n">N-03</div><div><div class="t">更早看见</div><div class="d">在复杂局面里，比共识更早看见下一步</div></div><div class="ring"></div></div>
-        </div>
-        <div class="next-note"><b>下一公里</b>不是待办清单，是把已抵达的坐标连成下一条路线。</div>
-        <div class="disc">实心徽记 = 已抵达坐标 · 空心铜环与虚线 = 下一公里路线<br>不展示客户真实界面与数据 · 不编造赛事、排名或未验证数据</div>
-      </aside>
-    </div>
+  <div class="graph-hud" aria-hidden="true">
+    <div class="k"><i></i>SNA · STRUCTURAL HOLES</div>
+    <div class="v"><b id="hudNodes">25</b> NODES　<b id="hudEdges">32</b> LINKS　<b>3</b> GAPS</div>
   </div>
 
-  <div class="grain"></div>
+  <main class="copy">
+    <div class="eyebrow"><span class="tick"></span>01C · 断点是什么 / 结构洞扫描</div>
+    <h1><span>博士凌哥 · 判断力工程</span>真正的断点，<br>是<em>没连上的关系</em>。</h1>
+    <p class="lede">不是罗列还缺什么。把系统、能力与证据放进同一张关系网：<br>亮线已经成立，断口就是下一手的位置。</p>
+    <ul class="gaps">
+      <li class="on"><span class="idx">N-01</span><span class="name">可复用判断资产</span><span class="tag">未接通</span></li>
+      <li><span class="idx">N-02</span><span class="name">可检验证据</span><span class="tag">未接通</span></li>
+      <li><span class="idx">N-03</span><span class="name">更早看见</span><span class="tag">未接通</span></li>
+    </ul>
+    <p class="fine">SNA · 结构洞扫描 · 关系图为概念示意，不替代量化测评<br>不展示客户真实界面与数据 · 企业工作台 20260002 客户实例 · 内网闭环</p>
+  </main>
+
   <footer class="rail">
-    <div><b class="orange">SEASON 2026 Q4</b> · 用已落地的坐标，回答“凭什么”</div>
-    <div>LOOP　发现 <span class="orange">→</span> 判断 <span class="orange">→</span> 行动 <span class="orange">→</span> 反馈 <span class="orange">→</span> 再认识</div>
+    <div class="rail-left">
+      <span><b>V-01</b> 亮线 · 已成立的通路</span>
+      <span><b>V-02</b> 断口 · 尚未接上的关系</span>
+      <span><b>V-03</b> 读数 · 三个结构洞</span>
+    </div>
+    <div class="rail-right"><b>READING</b> 资产 → 证据 → 系统 → 反馈 → 下一手</div>
   </footer>
 </div>
+
+<div id="mobileApp">
+  <img class="m-bg" src="./assets/profile/01c-sna/sna-bg.webp" alt="" aria-hidden="true">
+  <div class="m-shade"></div>
+
+  <header class="m-top">
+    <a class="brand" href="./000.html" aria-label="返回 VANO 00 首页"><span class="mark">D</span><span class="brand-name">VANO</span><span class="crumb">/ 01 个人画像</span></a>
+    <nav class="m-nav" aria-label="01 子页">
+      <a href="./01.html" aria-label="01A 我是谁">01A</a>
+      <a href="./01b.html" aria-label="01B 我做了什么">01B</a>
+      <a class="on" href="./01c.html" aria-current="page" aria-label="01C 断点是什么">01C</a>
+    </nav>
+  </header>
+
+  <main class="m-copy">
+    <div class="eyebrow"><span class="tick"></span>01C · 断点是什么 / 结构洞扫描</div>
+    <h1><span>博士凌哥 · 判断力工程</span>真正的断点，<br>是<em>没连上的关系</em>。</h1>
+    <p class="lede">不是罗列还缺什么。把系统、能力与证据放进同一张关系网：亮线已经成立，断口就是下一手的位置。</p>
+  </main>
+
+  <div class="m-graph">
+    <canvas id="snaMobile" width="860" height="780" role="img" aria-label="SNA 结构洞关系图：判断力工程核心连接四套系统，三处橙色断口是尚未接通的关系"></canvas>
+  </div>
+
+  <ul class="m-gaps">
+    <li class="on"><span class="idx">N-01</span><span class="name">可复用判断资产</span><span class="tag">未接通</span></li>
+    <li><span class="idx">N-02</span><span class="name">可检验证据</span><span class="tag">未接通</span></li>
+    <li><span class="idx">N-03</span><span class="name">更早看见</span><span class="tag">未接通</span></li>
+  </ul>
+  <p class="m-fine">SNA · 结构洞扫描 · 关系图为概念示意，不替代量化测评<br>不展示客户真实界面与数据 · 企业工作台 20260002 客户实例</p>
+
+  <footer class="m-rail">
+    <span><b>READING</b> 资产 <span class="dot">→</span> 证据 <span class="dot">→</span> 系统 <span class="dot">→</span> 反馈 <span class="dot">→</span> 下一手</span>
+  </footer>
+</div>
+
+<script>
+// 01C 断点是什么 · 高级版 SNA 结构洞图谱（概念示意）
+// Canvas 2D：22 个真实项目节点 + 3 个结构洞（悬空端点），32 条已成立关系 + 6 条未接通弧
+function createDesktopRenderer(ctx) {
+  'use strict';
+  const W = 1600, H = 1000;
+
+  const FONT_CN = "'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif";
+  const FONT_MONO = "'IBM Plex Mono',ui-monospace,monospace";
+  const FONT_SANS = "'Inter','PingFang SC','Noto Sans CJK SC',sans-serif";
+
+  const NODES = {
+    core: { x: 1115, y: 505, r: 35, kind: 'core', label: '判断力工程' },
+
+    A:  { x: 842,  y: 285, r: 15, kind: 'hub', tag: 'A-01', label: '区域经济', lp: 'top' },
+    B:  { x: 1332, y: 330, r: 15, kind: 'hub', tag: 'A-02', label: '企业工作台', lp: 'top' },
+    C:  { x: 1358, y: 690, r: 15, kind: 'hub', tag: 'A-03', label: '3D 工坊', lp: 'bottom' },
+    D:  { x: 882,  y: 715, r: 15, kind: 'hub', tag: 'A-04', label: '数学世界', lp: 'top' },
+
+    A1: { x: 728, y: 170, r: 4.5, label: '县域结构模型', dx: 0,  dy: -15, align: 'center' },
+    A2: { x: 692, y: 328, r: 4.5, label: '政策情景',     dx: 0,  dy: -15, align: 'center' },
+    A3: { x: 938, y: 146, r: 4.5, label: '公开运行 ×3',  dx: 0,  dy: -15, align: 'center' },
+    A4: { x: 965, y: 292, r: 4.5, label: '路径比较',     dx: 10, dy: -11, align: 'left' },
+
+    B1: { x: 1170, y: 215, r: 4.5, label: '晨报',           dx: 0, dy: -15, align: 'center' },
+    B2: { x: 1300, y: 185, r: 4.5, label: '研判',           dx: 0, dy: -15, align: 'center' },
+    B3: { x: 1472, y: 285, r: 4.5, label: '今日拍板',       dx: 8, dy: -13, align: 'left' },
+    B4: { x: 1420, y: 412, r: 4.5, label: 'R01–R05 规则',   dx: 0, dy: 19,  align: 'center' },
+    B5: { x: 1245, y: 408, r: 4.5, label: '内网 AI × 复核', dx: 0, dy: 19,  align: 'center' },
+
+    C1: { x: 1490, y: 598, r: 4.5, label: '作品档案',     dx: 0, dy: -15, align: 'center' },
+    C2: { x: 1245, y: 662, r: 4.5, label: '生产链路',     dx: 0, dy: -15, align: 'center' },
+    C3: { x: 1455, y: 800, r: 4.5, label: '可打开成品',   dx: 0, dy: 19,  align: 'center' },
+    C4: { x: 1270, y: 808, r: 4.5, label: '3D 资产',      dx: 0, dy: 19,  align: 'center' },
+
+    D1: { x: 742,  y: 618, r: 4.5, label: '六章知识线',   dx: 0, dy: -15, align: 'center' },
+    D2: { x: 770,  y: 808, r: 4.5, label: '两款游戏',     dx: 0, dy: 19,  align: 'center' },
+    D3: { x: 925,  y: 835, r: 4.5, label: '存档 / 读档',  dx: 0, dy: 19,  align: 'center' },
+    D4: { x: 1005, y: 655, r: 4.5, label: '抽象推演',     dx: 0, dy: -15, align: 'center' }
+  };
+
+  // 已成立的关系：from → to，curve 为控制点垂直偏移
+  const EDGES = [
+    ['core', 'A', 18], ['core', 'B', 46], ['core', 'C', 20], ['core', 'D', -18],
+
+    ['A', 'A1', -8], ['A', 'A2', 8], ['A', 'A3', -8], ['A', 'A4', 8],
+    ['B', 'B1', -8], ['B', 'B2', 6], ['B', 'B3', -8], ['B', 'B4', 10], ['B', 'B5', -10],
+    ['C', 'C1', -8], ['C', 'C2', 8], ['C', 'C3', -8], ['C', 'C4', 8],
+    ['D', 'D1', -8], ['D', 'D2', 8], ['D', 'D3', -8], ['D', 'D4', 8],
+
+    ['A1', 'A4', 12], ['A2', 'A1', -10],
+    ['B1', 'B2', 10], ['B2', 'B3', 12], ['B4', 'B3', -14], ['B5', 'B3', 20],
+    ['C1', 'C3', 12], ['C2', 'C3', -12], ['C4', 'C1', -10],
+    ['D1', 'D4', 12], ['D2', 'D3', -10]
+  ];
+
+  // 三个结构洞：未接通端点的位置、标签与悬空弧线
+  const GAPS = [
+    { id: 'G1', x: 1100, y: 128, code: 'N-01', name: '可复用判断资产', align: 'left',   lx: 1120, ly: 128,
+      arcs: [['A', 24, 0.00], ['B', -26, 0.36]] },
+    { id: 'G2', x: 1532, y: 520, code: 'N-02', name: '可检验证据', align: 'right',  lx: 1552, ly: 558,
+      arcs: [['B3', 22, 0.18], ['C3', -24, 0.52]] },
+    { id: 'G3', x: 1135, y: 858, code: 'N-03', name: '更早看见', align: 'center', lx: 1135, ly: 896,
+      arcs: [['core', 46, 0.30], ['D', -26, 0.66]] }
+  ];
+
+  function node(id) {
+    if (id === 'G1') return GAPS[0];
+    if (id === 'G2') return GAPS[1];
+    if (id === 'G3') return GAPS[2];
+    return NODES[id];
+  }
+
+  function controlPoint(p0, p1, curve) {
+    const mx = (p0.x + p1.x) / 2, my = (p0.y + p1.y) / 2;
+    const dx = p1.x - p0.x, dy = p1.y - p0.y;
+    const len = Math.hypot(dx, dy) || 1;
+    return { x: mx + (-dy / len) * curve, y: my + (dx / len) * curve };
+  }
+
+  function quadPoint(p0, c, p1, t) {
+    const u = 1 - t;
+    return {
+      x: u * u * p0.x + 2 * u * t * c.x + t * t * p1.x,
+      y: u * u * p0.y + 2 * u * t * c.y + t * t * p1.y
+    };
+  }
+
+  // 预计算全部弧线，并分配脉冲相位
+  let seed = 20261228;
+  function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+
+  const edges = EDGES.map((e, i) => {
+    const p0 = node(e[0]), p1 = node(e[1]);
+    const c = controlPoint(p0, p1, e[2]);
+    const strong = e[0] === 'core' || e[1] === 'core';
+    return { p0, p1, c, strong, speed: 0.085 + rnd() * 0.06, phase: rnd(), idx: i };
+  });
+
+  const gapArcs = [];
+  GAPS.forEach((gap, gi) => {
+    gap.arcs.forEach((a) => {
+      const p0 = node(a[0]);
+      const p1 = { x: gap.x, y: gap.y };
+      const c = controlPoint(p0, p1, a[1]);
+      gapArcs.push({ p0, p1, c, speed: 0.16 + rnd() * 0.05, phase: a[2], gap: gap.id });
+    });
+  });
+
+  // 微尘
+  const motes = [];
+  for (let i = 0; i < 110; i++) {
+    motes.push({
+      x: 620 + rnd() * 960, y: 80 + rnd() * 850,
+      r: 0.35 + rnd() * 1.1, sp: 1.3 + rnd() * 3.5,
+      ph: rnd() * 6.28, a: 0.06 + rnd() * 0.2
+    });
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r);
+    c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r);
+    c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function drawDust(c, t, front) {
+    for (let i = 0; i < motes.length; i++) {
+      const m = motes[i];
+      const y = ((m.y - t * m.sp) % 860 + 860) % 860 + 70;
+      const x = m.x + Math.sin(t * 0.22 + m.ph) * 9;
+      const tw = 0.55 + 0.45 * Math.sin(t * 0.7 + m.ph);
+      c.fillStyle = 'rgba(176,214,240,' + (m.a * tw * (front ? 1.25 : 0.85)).toFixed(3) + ')';
+      c.beginPath();
+      c.arc(x, y, m.r, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
+
+  function drawAmbient(c, t) {
+    const core = NODES.core;
+    c.save();
+    c.globalCompositeOperation = 'screen';
+    let g = c.createRadialGradient(core.x, core.y, 20, core.x, core.y, 430);
+    g.addColorStop(0, 'rgba(255,116,48,0.075)');
+    g.addColorStop(0.35, 'rgba(255,110,44,0.032)');
+    g.addColorStop(1, 'rgba(255,110,44,0)');
+    c.fillStyle = g;
+    c.beginPath(); c.arc(core.x, core.y, 430, 0, Math.PI * 2); c.fill();
+
+    let g2 = c.createRadialGradient(1120, 470, 10, 1120, 470, 560);
+    g2.addColorStop(0, 'rgba(72,132,182,0.07)');
+    g2.addColorStop(0.6, 'rgba(52,100,146,0.025)');
+    g2.addColorStop(1, 'rgba(52,100,146,0)');
+    c.fillStyle = g2;
+    c.beginPath(); c.arc(1120, 470, 560, 0, Math.PI * 2); c.fill();
+    c.restore();
+
+    // 观测仪器式同心轨道
+    c.save();
+    c.translate(core.x, core.y);
+    c.strokeStyle = 'rgba(150,198,230,0.065)';
+    c.lineWidth = 1;
+    c.setLineDash([2, 9]);
+    c.beginPath(); c.arc(0, 0, 168, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(0, 0, 292, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([1, 14]);
+    c.strokeStyle = 'rgba(255,150,86,0.07)';
+    c.beginPath(); c.arc(0, 0, 228, 0, Math.PI * 2); c.stroke();
+    c.restore();
+
+    // 核心外圈刻度
+    c.save();
+    c.translate(core.x, core.y);
+    c.rotate(t * 0.035);
+    for (let i = 0; i < 48; i++) {
+      const a = (i / 48) * Math.PI * 2;
+      const long = i % 4 === 0;
+      c.strokeStyle = long ? 'rgba(255,176,118,0.34)' : 'rgba(255,176,118,0.13)';
+      c.lineWidth = long ? 1.3 : 0.8;
+      c.beginPath();
+      c.moveTo(Math.cos(a) * 50, Math.sin(a) * 50);
+      c.lineTo(Math.cos(a) * (long ? 60 : 55), Math.sin(a) * (long ? 60 : 55));
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  function drawEdgeBase(c, e) {
+    c.save();
+    c.strokeStyle = e.strong ? 'rgba(255,181,128,0.30)' : 'rgba(154,198,228,0.25)';
+    c.lineWidth = e.strong ? 1.5 : 1.0;
+    c.shadowColor = e.strong ? 'rgba(255,140,72,0.38)' : 'rgba(80,152,205,0.34)';
+    c.shadowBlur = e.strong ? 10 : 6;
+    c.beginPath();
+    c.moveTo(e.p0.x, e.p0.y);
+    c.quadraticCurveTo(e.c.x, e.c.y, e.p1.x, e.p1.y);
+    c.stroke();
+    c.restore();
+  }
+
+  function drawEdgePulse(c, e, t) {
+    const u0 = ((t * e.speed + e.phase) % 1 + 1) % 1;
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 3; k++) {
+      const u = u0 - k * 0.012;
+      if (u < 0) continue;
+      const p = quadPoint(e.p0, e.c, e.p1, u);
+      const alpha = (k === 0 ? 0.9 : k === 1 ? 0.35 : 0.14);
+      c.fillStyle = e.strong
+        ? 'rgba(255,196,146,' + alpha + ')'
+        : 'rgba(176,224,255,' + alpha + ')';
+      c.shadowColor = e.strong ? 'rgba(255,154,86,0.9)' : 'rgba(120,196,244,0.85)';
+      c.shadowBlur = k === 0 ? 11 : 5;
+      c.beginPath();
+      c.arc(p.x, p.y, k === 0 ? 2.1 : 1.4, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.restore();
+  }
+
+  function drawGapArc(c, a, t) {
+    c.save();
+    c.lineCap = 'round';
+    c.strokeStyle = 'rgba(255,122,60,0.55)';
+    c.lineWidth = 1.45;
+    c.shadowColor = 'rgba(255,106,43,0.55)';
+    c.shadowBlur = 9;
+    c.setLineDash([4, 7]);
+    c.lineDashOffset = -(t * 13) % 11;
+    c.beginPath();
+    c.moveTo(a.p0.x, a.p0.y);
+    c.quadraticCurveTo(a.c.x, a.c.y, a.p1.x, a.p1.y);
+    c.stroke();
+    c.restore();
+
+    // 接近断点的脉冲：到 86% 处淡出，表示信号尚未接通
+    const u = ((t * a.speed + a.phase) % 1 + 1) % 1;
+    if (u < 0.88) {
+      const p = quadPoint(a.p0, a.c, a.p1, u);
+      const fade = u < 0.72 ? 1 : Math.max(0, 1 - (u - 0.72) / 0.16);
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.fillStyle = 'rgba(255,150,88,' + (0.9 * fade).toFixed(3) + ')';
+      c.shadowColor = 'rgba(255,106,43,0.95)';
+      c.shadowBlur = 12;
+      c.beginPath(); c.arc(p.x, p.y, 2.3, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
+    // 断口中段：两条短截线
+    const pm = quadPoint(a.p0, a.c, a.p1, 0.56);
+    const pn = quadPoint(a.p0, a.c, a.p1, 0.58);
+    const dx = pn.x - pm.x, dy = pn.y - pm.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    const pulse = 0.55 + 0.35 * Math.sin(t * 1.8 + a.phase * 6.28);
+    c.save();
+    c.strokeStyle = 'rgba(255,139,73,' + pulse.toFixed(3) + ')';
+    c.lineWidth = 1.6;
+    c.shadowColor = 'rgba(255,106,43,0.8)';
+    c.shadowBlur = 8;
+    c.beginPath();
+    c.moveTo(pm.x + nx * 5, pm.y + ny * 5);
+    c.lineTo(pm.x - nx * 5, pm.y - ny * 5);
+    c.moveTo(pn.x + nx * 5, pn.y + ny * 5);
+    c.lineTo(pn.x - nx * 5, pn.y - ny * 5);
+    c.stroke();
+    c.restore();
+  }
+
+  function drawLeaf(c, n) {
+    c.save();
+    const g = c.createRadialGradient(n.x, n.y, 0, n.x, n.y, 16);
+    g.addColorStop(0, 'rgba(133,198,240,0.32)');
+    g.addColorStop(1, 'rgba(133,198,240,0)');
+    c.fillStyle = g;
+    c.beginPath(); c.arc(n.x, n.y, 16, 0, Math.PI * 2); c.fill();
+
+    c.fillStyle = 'rgba(6,14,21,0.9)';
+    c.strokeStyle = 'rgba(172,214,242,0.62)';
+    c.lineWidth = 1;
+    c.beginPath(); c.arc(n.x, n.y, 5.4, 0, Math.PI * 2); c.fill(); c.stroke();
+
+    c.fillStyle = 'rgba(216,237,250,0.95)';
+    c.beginPath(); c.arc(n.x, n.y, 2.3, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+
+  function drawHub(c, n, t) {
+    c.save();
+    const g = c.createRadialGradient(n.x, n.y, 2, n.x, n.y, 58);
+    g.addColorStop(0, 'rgba(100,174,224,0.26)');
+    g.addColorStop(0.45, 'rgba(74,140,190,0.10)');
+    g.addColorStop(1, 'rgba(74,140,190,0)');
+    c.fillStyle = g;
+    c.beginPath(); c.arc(n.x, n.y, 58, 0, Math.PI * 2); c.fill();
+
+    c.strokeStyle = 'rgba(150,200,232,0.16)';
+    c.lineWidth = 1;
+    c.beginPath(); c.arc(n.x, n.y, 25, 0, Math.PI * 2); c.stroke();
+
+    // 缓慢转动的高亮弧
+    const a0 = t * 0.22 + (n.x * 0.01);
+    c.strokeStyle = 'rgba(178,223,250,0.62)';
+    c.lineWidth = 1.5;
+    c.beginPath(); c.arc(n.x, n.y, 25, a0, a0 + 0.85); c.stroke();
+
+    c.fillStyle = 'rgba(5,13,20,0.96)';
+    c.strokeStyle = 'rgba(188,224,246,0.88)';
+    c.lineWidth = 1.6;
+    c.shadowColor = 'rgba(104,178,228,0.7)';
+    c.shadowBlur = 14;
+    c.beginPath(); c.arc(n.x, n.y, n.r, 0, Math.PI * 2); c.fill(); c.stroke();
+
+    c.shadowBlur = 0;
+    const g2 = c.createRadialGradient(n.x - 3, n.y - 3, 0, n.x, n.y, 10);
+    g2.addColorStop(0, 'rgba(206,238,255,0.82)');
+    g2.addColorStop(0.5, 'rgba(92,164,215,0.35)');
+    g2.addColorStop(1, 'rgba(40,90,130,0.05)');
+    c.fillStyle = g2;
+    c.beginPath(); c.arc(n.x, n.y, 8.5, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+
+  function drawCore(c, n, t) {
+    c.save();
+    const pulse = 0.5 + 0.5 * Math.sin(t * 1.55);
+    const g = c.createRadialGradient(n.x, n.y, 4, n.x, n.y, 128 + pulse * 12);
+    g.addColorStop(0, 'rgba(255,164,88,' + (0.26 + 0.08 * pulse).toFixed(3) + ')');
+    g.addColorStop(0.38, 'rgba(255,112,44,' + (0.11 + 0.04 * pulse).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(255,104,40,0)');
+    c.fillStyle = g;
+    c.beginPath(); c.arc(n.x, n.y, 135, 0, Math.PI * 2); c.fill();
+
+    c.strokeStyle = 'rgba(255,170,108,0.28)';
+    c.lineWidth = 1;
+    c.beginPath(); c.arc(n.x, n.y, 44, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([3, 5]);
+    c.strokeStyle = 'rgba(255,170,108,0.34)';
+    c.beginPath(); c.arc(n.x, n.y, 40, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
+
+    c.shadowColor = 'rgba(255,112,44,0.85)';
+    c.shadowBlur = 28;
+    const coreG = c.createRadialGradient(n.x - 8, n.y - 10, 2, n.x, n.y, n.r);
+    coreG.addColorStop(0, '#ffd9b6');
+    coreG.addColorStop(0.42, '#ff914d');
+    coreG.addColorStop(0.82, '#c94f1e');
+    coreG.addColorStop(1, '#7e2a0d');
+    c.fillStyle = coreG;
+    c.beginPath(); c.arc(n.x, n.y, n.r, 0, Math.PI * 2); c.fill();
+    c.shadowBlur = 0;
+
+    c.strokeStyle = 'rgba(255,213,180,0.55)';
+    c.lineWidth = 1;
+    c.beginPath(); c.arc(n.x, n.y, n.r - 4, 0, Math.PI * 2); c.stroke();
+
+    // 中心十字与内环
+    c.strokeStyle = 'rgba(255,238,222,0.55)';
+    c.beginPath();
+    c.moveTo(n.x - 10, n.y); c.lineTo(n.x + 10, n.y);
+    c.moveTo(n.x, n.y - 10); c.lineTo(n.x, n.y + 10);
+    c.stroke();
+    c.restore();
+  }
+
+  function drawGapNode(c, g, t) {
+    c.save();
+    const pulse = 0.5 + 0.5 * Math.sin(t * 1.7 + g.x * 0.01);
+    const rg = c.createRadialGradient(g.x, g.y, 1, g.x, g.y, 34);
+    rg.addColorStop(0, 'rgba(255,112,46,' + (0.24 + 0.10 * pulse).toFixed(3) + ')');
+    rg.addColorStop(1, 'rgba(255,106,43,0)');
+    c.fillStyle = rg;
+    c.beginPath(); c.arc(g.x, g.y, 34, 0, Math.PI * 2); c.fill();
+
+    c.translate(g.x, g.y);
+    c.rotate(t * 0.25);
+    c.strokeStyle = 'rgba(255,142,82,0.92)';
+    c.lineWidth = 1.5;
+    c.setLineDash([5, 4]);
+    c.shadowColor = 'rgba(255,106,43,0.8)';
+    c.shadowBlur = 10;
+    c.beginPath(); c.arc(0, 0, 12.5, 0.18, Math.PI * 2 - 0.18); c.stroke();
+    c.setLineDash([]);
+    c.shadowBlur = 0;
+    c.fillStyle = 'rgba(6,10,15,0.95)';
+    c.strokeStyle = 'rgba(255,160,104,0.72)';
+    c.lineWidth = 1;
+    c.beginPath(); c.arc(0, 0, 4.4, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+  }
+
+  function plate(c, x, y, text, opts) {
+    c.save();
+    c.font = opts.font;
+    const w = c.measureText(text).width;
+    const padX = opts.padX == null ? 6 : opts.padX;
+    const h = opts.h == null ? 19 : opts.h;
+    let left = x - w / 2;
+    if (opts.align === 'left') left = x;
+    else if (opts.align === 'right') left = x - w;
+
+    roundRect(c, left - padX, y - h / 2, w + padX * 2, h, 4);
+    c.fillStyle = opts.bg || 'rgba(5,11,16,0.64)';
+    c.fill();
+    if (opts.border) {
+      c.strokeStyle = opts.border;
+      c.lineWidth = 1;
+      c.stroke();
+    }
+    c.fillStyle = opts.color || 'rgba(220,234,243,0.86)';
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    c.fillText(text, left, y + 0.6);
+    c.restore();
+    return { left, right: left + w, width: w };
+  }
+
+  function drawHubLabel(c, n) {
+    const nameFont = "500 13px " + FONT_CN;
+    c.save();
+    c.font = nameFont;
+    const tw = c.measureText(n.label).width;
+    c.restore();
+    if (n.lp === 'top') {
+      plate(c, n.x, n.y - 34, n.label, {
+        font: nameFont, align: 'center', h: 23, padX: 8,
+        bg: 'rgba(5,12,18,0.78)', border: 'rgba(160,204,232,0.20)', color: 'rgba(240,247,250,0.95)'
+      });
+      plate(c, n.x, n.y - 52, n.tag, {
+        font: "500 9.5px " + FONT_MONO, align: 'center', h: 16, padX: 3,
+        bg: 'rgba(5,11,16,0.35)', color: 'rgba(255,174,116,0.78)'
+      });
+    } else {
+      plate(c, n.x, n.y + 36, n.label, {
+        font: nameFont, align: 'center', h: 23, padX: 8,
+        bg: 'rgba(5,12,18,0.78)', border: 'rgba(160,204,232,0.20)', color: 'rgba(240,247,250,0.95)'
+      });
+      plate(c, n.x, n.y + 54, n.tag, {
+        font: "500 9.5px " + FONT_MONO, align: 'center', h: 16, padX: 3,
+        bg: 'rgba(5,11,16,0.35)', color: 'rgba(255,174,116,0.78)'
+      });
+    }
+  }
+
+  function drawGapLabel(c, g) {
+    c.save();
+    const fontCode = "500 9.5px " + FONT_MONO;
+    const fontName = "500 11.5px " + FONT_CN;
+    c.font = fontCode;
+    const wc = c.measureText(g.code).width;
+    c.font = fontName;
+    const wn = c.measureText(g.name).width;
+    const gap = 6, padX = 9, h = 23;
+    const total = wc + gap + wn;
+    let left = g.lx - total / 2;
+    if (g.align === 'left') left = g.lx;
+    else if (g.align === 'right') left = g.lx - total;
+
+    roundRect(c, left - padX, g.ly - h / 2, total + padX * 2, h, 5);
+    c.fillStyle = 'rgba(13,9,8,0.88)';
+    c.fill();
+    c.strokeStyle = 'rgba(255,126,64,0.42)';
+    c.lineWidth = 1;
+    c.stroke();
+
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    c.font = fontCode;
+    c.fillStyle = 'rgba(255,146,86,0.96)';
+    c.fillText(g.code, left, g.ly + 0.6);
+    c.font = fontName;
+    c.fillStyle = 'rgba(255,226,207,0.94)';
+    c.fillText(g.name, left + wc + gap, g.ly + 0.6);
+    c.restore();
+  }
+
+  function drawLeafLabel(c, n) {
+    plate(c, n.x + n.dx, n.y + n.dy, n.label, {
+      font: "400 11.5px " + FONT_CN,
+      align: n.align, h: 18, padX: 5,
+      bg: 'rgba(5,11,16,0.58)',
+      color: 'rgba(219,233,243,0.84)'
+    });
+  }
+
+  function drawCoreLabel(c, n) {
+    plate(c, n.x, n.y + 63, n.label, {
+      font: "600 16.5px " + FONT_CN, align: 'center', h: 29, padX: 11,
+      bg: 'rgba(8,10,14,0.88)', border: 'rgba(255,155,96,0.32)', color: 'rgba(255,244,235,0.98)'
+    });
+    plate(c, n.x, n.y - 58, 'C-00 · CORE', {
+      font: "500 9px " + FONT_MONO, align: 'center', h: 16, padX: 3,
+      bg: 'rgba(5,11,16,0.30)', color: 'rgba(255,176,118,0.72)'
+    });
+  }
+
+  function renderAt(t) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    drawAmbient(ctx, t);
+    drawDust(ctx, t, false);
+
+    // 已成立关系
+    for (const e of edges) drawEdgeBase(ctx, e);
+    // 未接通弧
+    for (const a of gapArcs) drawGapArc(ctx, a, t);
+    // 沿已成立关系流动的信号
+    for (const e of edges) drawEdgePulse(ctx, e, t);
+
+    // 节点
+    for (const id of Object.keys(NODES)) {
+      const n = NODES[id];
+      if (n.kind === 'hub') drawHub(ctx, n, t);
+      else if (n.kind === 'core') drawCore(ctx, n, t);
+      else drawLeaf(ctx, n);
+    }
+    for (const g of GAPS) drawGapNode(ctx, g, t);
+
+    // 标签
+    for (const id of Object.keys(NODES)) {
+      const n = NODES[id];
+      if (n.kind === 'hub') drawHubLabel(ctx, n);
+      else if (n.kind === 'core') drawCoreLabel(ctx, n);
+      else drawLeafLabel(ctx, n);
+    }
+    for (const g of GAPS) drawGapLabel(ctx, g);
+
+    drawDust(ctx, t, true);
+
+    document.getElementById('hudNodes').textContent = String(Object.keys(NODES).length + GAPS.length);
+    document.getElementById('hudEdges').textContent = String(edges.length);
+    window.__ready = true;
+  }
+
+  return {
+    render: renderAt,
+    nodes: Object.keys(NODES).length + GAPS.length,
+    edges: edges.length
+  };
+}
+
+// 01C 断点是什么 · 手机 SNA 结构洞图谱（概念示意）
+function createMobileRenderer(ctx) {
+  'use strict';
+  const W = 430, H = 390, DPR = 2;
+  const FONT_CN = "'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif";
+  const FONT_MONO = "'IBM Plex Mono',ui-monospace,monospace";
+
+  const NODES = {
+    core: { x: 215, y: 197, r: 23, kind: 'core', label: '判断力工程' },
+
+    A: { x: 92, y: 108, r: 10, kind: 'hub', tag: 'A-01', label: '区域经济', lp: 'top' },
+    B: { x: 338, y: 108, r: 10, kind: 'hub', tag: 'A-02', label: '企业工作台', lp: 'top' },
+    C: { x: 338, y: 300, r: 10, kind: 'hub', tag: 'A-03', label: '3D 工坊', lp: 'top' },
+    D: { x: 92, y: 300, r: 10, kind: 'hub', tag: 'A-04', label: '数学世界', lp: 'top' },
+
+    A1: { x: 46, y: 64, r: 3.4, label: '结构模型', dx: 0, dy: -12, align: 'center' },
+    A2: { x: 48, y: 156, r: 3.4, label: '政策情景', dx: 0, dy: 15, align: 'center' },
+    B1: { x: 384, y: 64, r: 3.4, label: '晨报', dx: 0, dy: -12, align: 'center' },
+    B2: { x: 390, y: 158, r: 3.4, label: '今日拍板', dx: 0, dy: 16, align: 'center' },
+    C1: { x: 388, y: 344, r: 3.4, label: '可打开成品', dx: 0, dy: -13, align: 'center' },
+    C2: { x: 288, y: 348, r: 3.4, label: '生产链路', dx: 0, dy: -13, align: 'center' },
+    D1: { x: 48, y: 344, r: 3.4, label: '两款游戏', dx: 0, dy: -13, align: 'center' },
+    D2: { x: 150, y: 348, r: 3.4, label: '存档 / 读档', dx: 0, dy: -13, align: 'center' }
+  };
+
+  const EDGES = [
+    ['core', 'A', 12], ['core', 'B', -14], ['core', 'C', 12], ['core', 'D', -12],
+    ['A', 'A1', -6], ['A', 'A2', 6], ['B', 'B1', -6], ['B', 'B2', 6],
+    ['C', 'C1', -6], ['C', 'C2', 6], ['D', 'D1', -6], ['D', 'D2', 6],
+    ['A1', 'A2', -8], ['B1', 'B2', -8], ['C2', 'C1', -8], ['D1', 'D2', -6]
+  ];
+
+  const GAPS = [
+    { id: 'G1', x: 215, y: 39, code: 'N-01', name: '可复用判断资产', align: 'center', lx: 215, ly: 15,
+      arcs: [['A', 16, 0.0], ['B', -16, 0.4]] },
+    { id: 'G2', x: 404, y: 205, code: 'N-02', name: '可检验证据', align: 'right', lx: 420, ly: 231,
+      arcs: [['B2', 10, 0.2], ['C1', -10, 0.55]] },
+    { id: 'G3', x: 212, y: 337, code: 'N-03', name: '更早看见', align: 'center', lx: 206, ly: 373,
+      arcs: [['core', 26, 0.3], ['D', -18, 0.66]] }
+  ];
+
+  function node(id) {
+    if (id === 'G1') return GAPS[0];
+    if (id === 'G2') return GAPS[1];
+    if (id === 'G3') return GAPS[2];
+    return NODES[id];
+  }
+  function controlPoint(p0, p1, curve) {
+    const mx = (p0.x + p1.x) / 2, my = (p0.y + p1.y) / 2;
+    const dx = p1.x - p0.x, dy = p1.y - p0.y;
+    const len = Math.hypot(dx, dy) || 1;
+    return { x: mx + (-dy / len) * curve, y: my + (dx / len) * curve };
+  }
+  function quadPoint(p0, c, p1, t) {
+    const u = 1 - t;
+    return { x: u * u * p0.x + 2 * u * t * c.x + t * t * p1.x, y: u * u * p0.y + 2 * u * t * c.y + t * t * p1.y };
+  }
+
+  let seed = 20261229;
+  function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  const edges = EDGES.map((e, i) => {
+    const p0 = node(e[0]), p1 = node(e[1]), c = controlPoint(p0, p1, e[2]);
+    return { p0, p1, c, strong: e[0] === 'core' || e[1] === 'core', speed: 0.085 + rnd() * 0.06, phase: rnd(), idx: i };
+  });
+  const gapArcs = [];
+  GAPS.forEach((g) => g.arcs.forEach((a) => {
+    const p0 = node(a[0]), p1 = { x: g.x, y: g.y };
+    gapArcs.push({ p0, p1, c: controlPoint(p0, p1, a[1]), speed: 0.16 + rnd() * 0.05, phase: a[2] });
+  }));
+  const motes = [];
+  for (let i = 0; i < 55; i++) motes.push({ x: rnd() * W, y: rnd() * H, r: 0.3 + rnd() * 0.8, sp: 0.8 + rnd() * 2, ph: rnd() * 6.28, a: 0.06 + rnd() * 0.18 });
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+  }
+  function plate(c, x, y, text, opts) {
+    c.save(); c.font = opts.font;
+    const w = c.measureText(text).width;
+    const padX = opts.padX == null ? 4 : opts.padX, h = opts.h == null ? 14 : opts.h;
+    let left = x - w / 2;
+    if (opts.align === 'left') left = x; else if (opts.align === 'right') left = x - w;
+    roundRect(c, left - padX, y - h / 2, w + padX * 2, h, 3.5);
+    c.fillStyle = opts.bg || 'rgba(5,11,16,0.68)'; c.fill();
+    if (opts.border) { c.strokeStyle = opts.border; c.lineWidth = 0.8; c.stroke(); }
+    c.fillStyle = opts.color || 'rgba(220,234,243,0.86)';
+    c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(text, left, y + 0.4);
+    c.restore();
+  }
+  function drawDust(c, t) {
+    for (const m of motes) {
+      const y = ((m.y - t * m.sp) % H + H) % H;
+      const x = m.x + Math.sin(t * 0.2 + m.ph) * 4;
+      const tw = 0.55 + 0.45 * Math.sin(t * 0.7 + m.ph);
+      c.fillStyle = 'rgba(176,214,240,' + (m.a * tw).toFixed(3) + ')';
+      c.beginPath(); c.arc(x, y, m.r, 0, Math.PI * 2); c.fill();
+    }
+  }
+  function drawAmbient(c, t) {
+    const core = NODES.core;
+    c.save(); c.globalCompositeOperation = 'screen';
+    let g = c.createRadialGradient(core.x, core.y, 4, core.x, core.y, 170);
+    g.addColorStop(0, 'rgba(255,116,48,0.10)'); g.addColorStop(0.4, 'rgba(255,110,44,0.035)'); g.addColorStop(1, 'rgba(255,110,44,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(core.x, core.y, 170, 0, Math.PI * 2); c.fill();
+    c.restore();
+    c.save(); c.translate(core.x, core.y);
+    c.strokeStyle = 'rgba(150,198,230,0.075)'; c.lineWidth = 0.7; c.setLineDash([1.5, 6]);
+    c.beginPath(); c.arc(0, 0, 72, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(0, 0, 132, 0, Math.PI * 2); c.stroke();
+    c.restore();
+    c.save(); c.translate(core.x, core.y); c.rotate(t * 0.035);
+    for (let i = 0; i < 36; i++) {
+      const a = i / 36 * Math.PI * 2, long = i % 4 === 0;
+      c.strokeStyle = long ? 'rgba(255,176,118,0.32)' : 'rgba(255,176,118,0.12)';
+      c.lineWidth = long ? 0.9 : 0.6;
+      c.beginPath(); c.moveTo(Math.cos(a) * 32, Math.sin(a) * 32); c.lineTo(Math.cos(a) * (long ? 38 : 35), Math.sin(a) * (long ? 38 : 35)); c.stroke();
+    }
+    c.restore();
+  }
+  function drawEdge(c, e) {
+    c.save();
+    c.strokeStyle = e.strong ? 'rgba(255,181,128,0.32)' : 'rgba(154,198,228,0.26)';
+    c.lineWidth = e.strong ? 1.1 : 0.75;
+    c.shadowColor = e.strong ? 'rgba(255,140,72,0.35)' : 'rgba(80,152,205,0.3)';
+    c.shadowBlur = 5;
+    c.beginPath(); c.moveTo(e.p0.x, e.p0.y); c.quadraticCurveTo(e.c.x, e.c.y, e.p1.x, e.p1.y); c.stroke();
+    c.restore();
+  }
+  function drawPulse(c, e, t) {
+    const u0 = ((t * e.speed + e.phase) % 1 + 1) % 1;
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 2; k++) {
+      const u = u0 - k * 0.018; if (u < 0) continue;
+      const p = quadPoint(e.p0, e.c, e.p1, u);
+      c.fillStyle = e.strong ? 'rgba(255,196,146,' + (k ? 0.3 : 0.9) + ')' : 'rgba(176,224,255,' + (k ? 0.3 : 0.9) + ')';
+      c.shadowColor = e.strong ? 'rgba(255,154,86,0.9)' : 'rgba(120,196,244,0.85)';
+      c.shadowBlur = 7;
+      c.beginPath(); c.arc(p.x, p.y, k ? 1.0 : 1.5, 0, Math.PI * 2); c.fill();
+    }
+    c.restore();
+  }
+  function drawGapArc(c, a, t) {
+    c.save();
+    c.strokeStyle = 'rgba(255,122,60,0.56)'; c.lineWidth = 1; c.lineCap = 'round';
+    c.shadowColor = 'rgba(255,106,43,0.55)'; c.shadowBlur = 5;
+    c.setLineDash([2.6, 4.8]); c.lineDashOffset = -(t * 9) % 7.4;
+    c.beginPath(); c.moveTo(a.p0.x, a.p0.y); c.quadraticCurveTo(a.c.x, a.c.y, a.p1.x, a.p1.y); c.stroke();
+    c.restore();
+    const u = ((t * a.speed + a.phase) % 1 + 1) % 1;
+    if (u < 0.88) {
+      const p = quadPoint(a.p0, a.c, a.p1, u);
+      const fade = u < 0.72 ? 1 : Math.max(0, 1 - (u - 0.72) / 0.16);
+      c.save(); c.globalCompositeOperation = 'lighter';
+      c.fillStyle = 'rgba(255,150,88,' + (0.9 * fade).toFixed(3) + ')';
+      c.shadowColor = 'rgba(255,106,43,0.95)'; c.shadowBlur = 7;
+      c.beginPath(); c.arc(p.x, p.y, 1.5, 0, Math.PI * 2); c.fill(); c.restore();
+    }
+    // 断口截线
+    const pm = quadPoint(a.p0, a.c, a.p1, 0.55), pn = quadPoint(a.p0, a.c, a.p1, 0.585);
+    const dx = pn.x - pm.x, dy = pn.y - pm.y, len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    c.save(); c.strokeStyle = 'rgba(255,139,73,0.7)'; c.lineWidth = 1.1;
+    c.beginPath();
+    c.moveTo(pm.x + nx * 3, pm.y + ny * 3); c.lineTo(pm.x - nx * 3, pm.y - ny * 3);
+    c.moveTo(pn.x + nx * 3, pn.y + ny * 3); c.lineTo(pn.x - nx * 3, pn.y - ny * 3);
+    c.stroke(); c.restore();
+  }
+  function drawLeaf(c, n) {
+    c.save();
+    c.fillStyle = 'rgba(6,14,21,0.92)'; c.strokeStyle = 'rgba(172,214,242,0.62)'; c.lineWidth = 0.8;
+    c.beginPath(); c.arc(n.x, n.y, 3.7, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = 'rgba(216,237,250,0.95)';
+    c.beginPath(); c.arc(n.x, n.y, 1.5, 0, Math.PI * 2); c.fill(); c.restore();
+  }
+  function drawHub(c, n, t) {
+    c.save();
+    const g = c.createRadialGradient(n.x, n.y, 1, n.x, n.y, 36);
+    g.addColorStop(0, 'rgba(100,174,224,0.28)'); g.addColorStop(1, 'rgba(74,140,190,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(n.x, n.y, 36, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(150,200,232,0.16)'; c.lineWidth = 0.7; c.beginPath(); c.arc(n.x, n.y, 16, 0, Math.PI * 2); c.stroke();
+    const a0 = t * 0.22 + n.x * 0.01;
+    c.strokeStyle = 'rgba(178,223,250,0.6)'; c.lineWidth = 1; c.beginPath(); c.arc(n.x, n.y, 16, a0, a0 + 0.85); c.stroke();
+    c.fillStyle = 'rgba(5,13,20,0.96)'; c.strokeStyle = 'rgba(188,224,246,0.88)'; c.lineWidth = 1.1;
+    c.shadowColor = 'rgba(104,178,228,0.7)'; c.shadowBlur = 8;
+    c.beginPath(); c.arc(n.x, n.y, n.r, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.shadowBlur = 0;
+    const g2 = c.createRadialGradient(n.x - 2, n.y - 2, 0, n.x, n.y, 7);
+    g2.addColorStop(0, 'rgba(206,238,255,0.82)'); g2.addColorStop(0.5, 'rgba(92,164,215,0.35)'); g2.addColorStop(1, 'rgba(40,90,130,0.05)');
+    c.fillStyle = g2; c.beginPath(); c.arc(n.x, n.y, 5.8, 0, Math.PI * 2); c.fill(); c.restore();
+  }
+  function drawCore(c, n, t) {
+    c.save();
+    const pulse = 0.5 + 0.5 * Math.sin(t * 1.55);
+    const g = c.createRadialGradient(n.x, n.y, 2, n.x, n.y, 82 + pulse * 8);
+    g.addColorStop(0, 'rgba(255,164,88,' + (0.26 + 0.08 * pulse).toFixed(3) + ')');
+    g.addColorStop(0.4, 'rgba(255,112,44,' + (0.11 + 0.04 * pulse).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(255,104,40,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(n.x, n.y, 88, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = 'rgba(255,170,108,0.28)'; c.lineWidth = 0.8; c.beginPath(); c.arc(n.x, n.y, 29, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([2, 4]); c.strokeStyle = 'rgba(255,170,108,0.34)'; c.beginPath(); c.arc(n.x, n.y, 26, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+    c.shadowColor = 'rgba(255,112,44,0.85)'; c.shadowBlur = 18;
+    const cg = c.createRadialGradient(n.x - 5, n.y - 6, 1, n.x, n.y, n.r);
+    cg.addColorStop(0, '#ffd9b6'); cg.addColorStop(0.42, '#ff914d'); cg.addColorStop(0.82, '#c94f1e'); cg.addColorStop(1, '#7e2a0d');
+    c.fillStyle = cg; c.beginPath(); c.arc(n.x, n.y, n.r, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
+    c.strokeStyle = 'rgba(255,213,180,0.55)'; c.lineWidth = 0.7; c.beginPath(); c.arc(n.x, n.y, n.r - 3, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = 'rgba(255,238,222,0.55)'; c.lineWidth = 0.8;
+    c.beginPath(); c.moveTo(n.x - 7, n.y); c.lineTo(n.x + 7, n.y); c.moveTo(n.x, n.y - 7); c.lineTo(n.x, n.y + 7); c.stroke();
+    c.restore();
+  }
+  function drawGapNode(c, g, t) {
+    c.save();
+    const pulse = 0.5 + 0.5 * Math.sin(t * 1.7 + g.x * 0.01);
+    const rg = c.createRadialGradient(g.x, g.y, 1, g.x, g.y, 22);
+    rg.addColorStop(0, 'rgba(255,112,46,' + (0.24 + 0.1 * pulse).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(255,106,43,0)');
+    c.fillStyle = rg; c.beginPath(); c.arc(g.x, g.y, 22, 0, Math.PI * 2); c.fill();
+    c.translate(g.x, g.y); c.rotate(t * 0.25);
+    c.strokeStyle = 'rgba(255,142,82,0.92)'; c.lineWidth = 1.1; c.setLineDash([3, 3]);
+    c.shadowColor = 'rgba(255,106,43,0.8)'; c.shadowBlur = 6;
+    c.beginPath(); c.arc(0, 0, 8.2, 0.18, Math.PI * 2 - 0.18); c.stroke(); c.setLineDash([]); c.shadowBlur = 0;
+    c.fillStyle = 'rgba(6,10,15,0.95)'; c.strokeStyle = 'rgba(255,160,104,0.72)'; c.lineWidth = 0.7;
+    c.beginPath(); c.arc(0, 0, 2.9, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore();
+  }
+  function drawHubLabel(c, n) {
+    const f = "500 10.5px " + FONT_CN;
+    if (n.lp === 'top') {
+      plate(c, n.x, n.y - 24, n.label, { font: f, align: 'center', h: 17, padX: 5, bg: 'rgba(5,12,18,0.82)', border: 'rgba(160,204,232,0.22)', color: 'rgba(240,247,250,0.95)' });
+      plate(c, n.x, n.y - 37, n.tag, { font: "500 7.5px " + FONT_MONO, align: 'center', h: 11, padX: 2, bg: 'rgba(5,11,16,0.3)', color: 'rgba(255,174,116,0.8)' });
+    } else {
+      plate(c, n.x, n.y + 25, n.label, { font: f, align: 'center', h: 17, padX: 5, bg: 'rgba(5,12,18,0.82)', border: 'rgba(160,204,232,0.22)', color: 'rgba(240,247,250,0.95)' });
+      plate(c, n.x, n.y + 38, n.tag, { font: "500 7.5px " + FONT_MONO, align: 'center', h: 11, padX: 2, bg: 'rgba(5,11,16,0.3)', color: 'rgba(255,174,116,0.8)' });
+    }
+  }
+  function drawGapLabel(c, g) {
+    c.save();
+    const fc = "500 7.5px " + FONT_MONO, fn = "500 9.5px " + FONT_CN;
+    c.font = fc; const wc = c.measureText(g.code).width;
+    c.font = fn; const wn = c.measureText(g.name).width;
+    const gap = 4.5, padX = 6.5, h = 18, total = wc + gap + wn;
+    let left = g.lx - total / 2;
+    if (g.align === 'left') left = g.lx; else if (g.align === 'right') left = g.lx - total;
+    roundRect(c, left - padX, g.ly - h / 2, total + padX * 2, h, 4);
+    c.fillStyle = 'rgba(13,9,8,0.9)'; c.fill(); c.strokeStyle = 'rgba(255,126,64,0.44)'; c.lineWidth = 0.8; c.stroke();
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.font = fc; c.fillStyle = 'rgba(255,146,86,0.96)'; c.fillText(g.code, left, g.ly + 0.4);
+    c.font = fn; c.fillStyle = 'rgba(255,226,207,0.95)'; c.fillText(g.name, left + wc + gap, g.ly + 0.4);
+    c.restore();
+  }
+  function drawCoreLabel(c, n) {
+    plate(c, n.x, n.y + 41, n.label, { font: "600 12px " + FONT_CN, align: 'center', h: 21, padX: 8, bg: 'rgba(8,10,14,0.9)', border: 'rgba(255,155,96,0.34)', color: 'rgba(255,244,235,0.98)' });
+    plate(c, n.x, n.y - 38, 'C-00 · CORE', { font: "500 7px " + FONT_MONO, align: 'center', h: 11, padX: 2, bg: 'rgba(5,11,16,0.3)', color: 'rgba(255,176,118,0.72)' });
+  }
+  function drawLeafLabel(c, n) {
+    plate(c, n.x + n.dx, n.y + n.dy, n.label, { font: "400 9px " + FONT_CN, align: n.align, h: 14, padX: 4, bg: 'rgba(5,11,16,0.62)', color: 'rgba(219,233,243,0.86)' });
+  }
+
+  function renderAt(t) {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    drawAmbient(ctx, t);
+    drawDust(ctx, t);
+    for (const e of edges) drawEdge(ctx, e);
+    for (const a of gapArcs) drawGapArc(ctx, a, t);
+    for (const e of edges) drawPulse(ctx, e, t);
+    for (const id of Object.keys(NODES)) {
+      const n = NODES[id];
+      if (n.kind === 'hub') drawHub(ctx, n, t);
+      else if (n.kind === 'core') drawCore(ctx, n, t);
+      else drawLeaf(ctx, n);
+    }
+    for (const g of GAPS) drawGapNode(ctx, g, t);
+    for (const id of Object.keys(NODES)) {
+      const n = NODES[id];
+      if (n.kind === 'hub') drawHubLabel(ctx, n);
+      else if (n.kind === 'core') drawCoreLabel(ctx, n);
+      else drawLeafLabel(ctx, n);
+    }
+    for (const g of GAPS) drawGapLabel(ctx, g);
+    window.__ready = true;
+  }
+
+  return renderAt;
+}
+
+(function () {
+  'use strict';
+  var W = 1600, H = 1000;
+  var MOBILE_MQ = '(max-width:760px), (max-aspect-ratio: 1/1) and (max-width:900px), (max-height:500px) and (max-width:900px)';
+  var frame = document.getElementById('frame');
+  var desktopRenderer = createDesktopRenderer(document.getElementById('snaStage').getContext('2d'));
+  var mobileRenderer = createMobileRenderer(document.getElementById('snaMobile').getContext('2d'));
+  var hudNodes = document.getElementById('hudNodes');
+  var hudEdges = document.getElementById('hudEdges');
+  if (hudNodes) hudNodes.textContent = String(desktopRenderer.nodes);
+  if (hudEdges) hudEdges.textContent = String(desktopRenderer.edges);
+
+  function isMobile() {
+    return !!(window.matchMedia && window.matchMedia(MOBILE_MQ).matches);
+  }
+
+  function fit() {
+    if (!frame || isMobile()) return;
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    frame.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+
+  function paint(t) {
+    if (isMobile()) mobileRenderer(t);
+    else desktopRenderer.render(t);
+    window.__ready = true;
+  }
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var params = new URLSearchParams(location.search);
+  var forceStill = params.get('still') === '1';
+  var stillT = parseFloat(params.get('t') || '2.6');
+  if (!isFinite(stillT)) stillT = 2.6;
+
+  function start() {
+    fit();
+    if (forceStill || reduceMotion) {
+      paint(stillT);
+      requestAnimationFrame(function () { paint(stillT); });
+      return;
+    }
+    var t0 = performance.now();
+    function loop(now) {
+      paint((now - t0) / 1000);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+  else start();
+
+  var resizeTimer = null;
+  function onResize() {
+    if (resizeTimer) cancelAnimationFrame(resizeTimer);
+    resizeTimer = requestAnimationFrame(function () {
+      resizeTimer = null;
+      fit();
+      if (forceStill || reduceMotion) paint(stillT);
+    });
+  }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', function () { setTimeout(onResize, 120); });
+
+  window.renderAt = function (t) { paint(parseFloat(t) || 0); };
+})();
+</script>
 </body>
 </html>
