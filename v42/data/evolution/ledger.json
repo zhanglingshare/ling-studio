@@ -4,7 +4,7 @@
     "name": "Ling Evolution Core",
     "version": "1.0.0",
     "mode": "manual",
-    "generated_at": "2026-12-27T22:50:56+08:00"
+    "generated_at": "2026-12-28T04:39:47+08:00"
   },
   "summary": {
     "pages_total": 1,
@@ -181,8 +181,8 @@
       "status_label": "降级：方舟未接入",
       "freshness": {
         "latest": "2026-12-27",
-        "days": 0,
-        "generated_at": "2026-12-27T22:50:56.180258+08:00"
+        "days": 1,
+        "generated_at": "2026-12-28T04:39:47.263267+08:00"
       },
       "metrics": {
         "repos_seen": 25,
@@ -191,14 +191,14 @@
         "analysis_model": null,
         "image_source": "fallback",
         "image_model": "本地数据海报",
-        "video_source": "local"
+        "video_source": null
       },
       "checks": [
         {
           "key": "data_fresh",
           "ok": true,
           "label": "数据新鲜度",
-          "detail": "最新 2026-12-27，距今 0 天"
+          "detail": "最新 2026-12-27，距今 1 天"
         },
         {
           "key": "ark_connected",
@@ -706,6 +706,23 @@
     {
       "run_id": "20261227T225056",
       "generated_at": "2026-12-27T22:50:56+08:00",
+      "mode": "manual",
+      "scope": [
+        "02"
+      ],
+      "page_status": {
+        "02": "degraded"
+      },
+      "candidates": 2,
+      "model_calls": 0,
+      "tokens": 0,
+      "images": 0,
+      "cash": 0,
+      "note": "进化核心首轮体检：只读真实数据/额度，不调用模型、不出图、不自动改页面"
+    },
+    {
+      "run_id": "20261228T043947",
+      "generated_at": "2026-12-28T04:39:47+08:00",
       "mode": "manual",
       "scope": [
         "02"

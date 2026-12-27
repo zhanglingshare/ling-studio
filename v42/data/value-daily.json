@@ -1,8 +1,8 @@
 {
   "schema": "ling-studio.value-daily.v1",
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T22:50:56.180258+08:00",
-  "generated_at_display": "2026-12-27 22:50",
+  "generated_at": "2026-12-28T04:39:47.263267+08:00",
+  "generated_at_display": "2026-12-28 04:39",
   "timezone": "Asia/Shanghai",
   "scan": {
     "scan_at": "2026-12-27T14:16:59+00:00",
@@ -251,24 +251,16 @@
     "model": "本地数据海报",
     "engine": "本地渲染",
     "quota": null,
-    "generated_at": "2026-12-27T22:50:52.231324+08:00",
+    "generated_at": "2026-12-28T04:39:47.263247+08:00",
     "elapsed_ms": 0,
     "prompt": "fallback poster",
     "source": "fallback"
   },
-  "video": {
-    "src": "./data/value-daily/2026-12-27.mp4",
-    "poster": "./data/value-daily/2026-12-27-video-poster.jpg",
-    "file": "2026-12-27.mp4",
-    "duration": 7.5,
-    "engine": "程序生成数据短片",
-    "generated_at": "2026-12-27T22:50:56.179848+08:00",
-    "source": "local"
-  },
+  "video": null,
   "function": {
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 3992
+    "elapsed_ms": 35
   }
 }
