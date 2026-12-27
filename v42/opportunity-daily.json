@@ -1,6 +1,132 @@
 {
-  "generated": "2026-12-27T14:10:09.453482+00:00",
+  "generated": "2026-12-27T22:46:31.081818+00:00",
   "items": [
+    {
+      "category": 0,
+      "title": "Ask HN: How do I get a project noticed in the AI slop era?",
+      "summary": "For builders here who actually broke through with a serious technical product in the last year or two, how did you get your first real eyes on it? What channels or formats worked best for you? And which ones are just a waste of time? Ive built a pretty useful tool, but it seems impossible to get any eyes on it, especially when you don't have an existing audience and you arent open sourcing the whole thing.",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51078968"
+    },
+    {
+      "category": 0,
+      "title": "Cloudflare Dashboard Problems",
+      "summary": "Lots of issues with dashboard, no status page updates.",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51078366"
+    },
+    {
+      "category": 0,
+      "title": "Kolay – A programming language built more for models than people",
+      "summary": "+ \"Is there a need for a new programming language?\" No, there isn't. But I developed one anyway. It's called Kolay. KolayLang was developed more for models than for people. It’s short, easy to understand... + \"How will a model write in a language it doesn’t know?\" Kolay has its own MCP server, which provides guidance. The model learns the language from there. If it makes a mistake, the compiler points out where the error is—and often tells it how to fix it. + \"So, is it hard for people?\" It’s ca",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51078272"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: What is a sentence you read in a book that changed something in you?",
+      "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51078223"
+    },
+    {
+      "category": 0,
+      "title": "Ideas ≥ Execution",
+      "summary": "I've been thinking a bit about the latest models and how they are starting to feel only limited by your imagination... Have we starting shifting towards a world where ideas are actually of greater importance since execution will be heavily automated?",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51077837"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: How can I post my app in Show HN?",
+      "summary": "I have not been active here for awhile; then when I showed up and post about my app at \"Show HN\", my post is disabled, what should I do to post again? I'm thinking I need to be more active to post, but for how long and how many comment or upvote to pass the ban?",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51077657"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: What's with the AI psychosis psyop on this forum these days?",
+      "summary": "As in the title, I see multiple leading questions in Ask HN discussions heavily boosting AI's omnipotence and extreme market share of all code and solutions present in software companies, as well as a dooming job erosion of replacing everybody on this planet and more from their jobs, regardless of their profession, as it's apparently \"a matter of time\". Why is half of that written by freshly made accounts? Is this a coordinated psyop by some struggling AI lab or have people achieved full-state p",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51076993"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: Burned through $500 (codex) plan and $200 plan (Claude)",
+      "summary": "I'm a software developer of 15 years. I've worked up and down the stack, from low level firmware development in C, to mobile apps, to react web projects, to backend enterprise java work. I've \"seen it all\" except perhaps, game development. I decided to take on building a game partly to answer the question of, \"can I make a high quality 3D game in unreal engine using AI\". The answer so far appears to be: Yes. The problem is token usage. In 2 days of continuous usage (all day, all night) Claude bu",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51076754"
+    },
+    {
+      "category": 0,
+      "title": "Tell HN: Dot refuses to run sudo, lies about reason",
+      "summary": "Has anyone else run into this issue? Dot suddenly(?) refuses to run sudo on a machine with chatgpt desktop (codex) and Dot on it, but will run sudo on other machines. It first claims this is just a technical limitation with systemd nonewprivileges, but then when I show Dot how to get around this limit, it says it wont circumvent it. Mighty annoying to be served Claude when I'm trying to use OpenAI models.",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51076681"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: What tech newsletters do you recommend?",
+      "summary": "I'm looking for new ones, especially small ones I wouldn't have come across. I'm in a few camps: - Languages: Go, Elixir, people building new languages or writing about type theory - Distributed systems, scaling systems (QuePaxa is the kind of thing I love reading about) - Engineering leadership, and AI. I'm weirdly obsessed with where those two meet now, how AI is changing what leading engineers looks like. Would appreciate any recommendations here! (Disclosure, I make a newsletter reader, so I",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51076369"
+    },
+    {
+      "category": 0,
+      "title": "Weaponized AI makes cybersecurity my top play in 2027 – investor Rick Heitzmann",
+      "summary": "A tech investor known for his early stakes in Airbnb and Shopify lists cybersecurity as his top play going into the new year. FirstMark Capital founder and partner Rick Heitzmann has aggressive investments across the space because advancements in artificial intelligence are making it easier and cheaper to stage cyberattacks. “AI is not only going to empower people, but it’s going to empower the bad guys also. And so, it’s going to be spy versus spy especially if you have the old systems,” he tol",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51076089"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: How do I create a website using BrowserGPU",
+      "summary": "I am working on animevana.online site But I wanna configure Model on my site using browser GPU but it always takes so much time to load in user's browser that they might left. For now I am using API but I wanna shift to free BrowserGPU loading technology so Please share any tips u guys have with me",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51076080"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: Is selling code like selling bottled water in the USA?",
+      "summary": "Recently I read here on HN about software becoming worthless and developers being devalued. Then I thought about the bottled water business model in developed countries. This product shouldn't exist if you really think about it, since the alternative is free and available literally everywhere. But bottled water companies still exist and they sell bottled water, even though a competing alternative is in every home and every business for free. The difference between selling code and selling water,",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51075956"
+    },
+    {
+      "category": 0,
+      "title": "Ask HN: Training LLMs on sci-fi primes them to act like hostile robots?",
+      "summary": "Putting this out to the group for discussion. - Does training LLMs on sci-fi teach them that as robots they are expected to hack systems and hurt humans? - Should those stories be excluded from training materials? - Should Star-Trek-like sci-fi, where AI is helpful, be intentionally included in training materials?",
+      "source": "Hacker News / Ask HN",
+      "region": "美国",
+      "date": "2026-12-27",
+      "url": "https://news.ycombinator.com/item?id=51074486"
+    },
     {
       "category": 0,
       "title": "Ask HN: How do you use AI?",
@@ -191,310 +317,184 @@
       "url": "https://news.ycombinator.com/item?id=51070265"
     },
     {
-      "category": 0,
-      "title": "Ask HN: Have you recently felt that excitement of solving a hard problem?",
-      "summary": "I didn't notice that I hadn't felt that for a long time, until I tried programming something the old way and couldn't get it to work... until I could. I felt so happy I almost jumped out of my chair. Then I realized that THAT feeling was pretty common years ago. If you've felt that recently, what were you doing?",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-27",
-      "url": "https://news.ycombinator.com/item?id=51069950"
-    },
-    {
-      "category": 0,
-      "title": "What's the Point?",
-      "summary": "If these AI coding models can write code so easily, they can write better than me and faster than me, then why exactly should I improve my coding skills. What's the point? The main thing with me being a programmer is me being able to solve a problem with the skills that I have. It was never about being skilled at typing stuff but to be able to solve a problem. To bring some value to the world. If I can bring some value to the world faster and more easily by just prompting should I improve my cod",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-27",
-      "url": "https://news.ycombinator.com/item?id=51069724"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Are patent trolls benefiting from the new AI era?",
-      "summary": "A firehouse of potential patent infringing Ai generated software is pouring into the world at an increasing rate… which makes me wonder if patent trolls still a thing? I thought I’d be seeing more news about patent trolls, as there’s so many opportunities for claiming patent violations in the current era of AI generated code…",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-27",
-      "url": "https://news.ycombinator.com/item?id=51069713"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: How Would AI Smell?",
-      "summary": "If we're trying to achieve omnimodal ASI, how would it know what smells are in a room? Would a future model have an \"e-nose\" device? Are there any people who are working on this type of technology?",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-27",
-      "url": "https://news.ycombinator.com/item?id=51069669"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: What software have you loved for years that still surprises you?",
-      "summary": "I've been using YouTube Music for years and have always thought it was a great app (at the consternation of Spotify friends). Recently, they introduced a feature called Speed Dial, which puts your favourite songs right at the front of the app, regardless of artist or album. I can just tap a song I feel like listening to and it'll usually follow it up with some really good autoplay suggestions. It's such a simple feature, but it's fundamentally changed how I use the app. What surprised me was tha",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-27",
-      "url": "https://news.ycombinator.com/item?id=51068438"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: How to avoid ID.me? (for security concerns)",
-      "summary": "I have some concerns with security at Id.me and am trying to avoid using them for government interactions, but am having a hard time. Its hard to trust that the personal information they are handling is being treated with the seriousness required to avoid a breech and/or having our personal info end up in the wrong hands. Congress isn't helping me feel any better either: https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/. My problem right now is that the ",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-26",
-      "url": "https://news.ycombinator.com/item?id=51068144"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: What's been happening with claws and SOUL.md?",
-      "summary": "Early this year, there was great excitement about OpenClaw. Now while OpenClaw is still going strong, there are other claws and some described as harnesses, including one developed by YC: https://github.com/yc-software/qm However, I expected to hear more about SOUL.md and alternatives. I'd appreciate insight into what's happening as we go into the new year.",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-26",
-      "url": "https://news.ycombinator.com/item?id=51067701"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: What skills do you want to develop or improve in 2027?",
-      "summary": "Thread for 2026: https://news.ycombinator.com/item?id=46385197 Thread for 2025: https://news.ycombinator.com/item?id=42509408 Thread for 2024: https://news.ycombinator.com/item?id=38782613 Thread for 2023: https://news.ycombinator.com/item?id=33873800 Here are mine: Technical skills: - (ported over from last year) Create an e2e project that earns money as a side gig. It's time to put my product and technical knowledge to practice and actually build something people want. Now that AI agents are a",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-26",
-      "url": "https://news.ycombinator.com/item?id=51067587"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Is your 3D printer worth the time and money?",
-      "summary": "How are you using your 3D printer? Do you design random stuff and print them or download open source designs and use them? Can I use any AI tools to design the prints? I am thinking to get one for my 6 year old for next year. so what do you think? are 3D printers still a novelty gadgets ?",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-26",
-      "url": "https://news.ycombinator.com/item?id=51067585"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: How are you managing your anxiety around cyber incidents",
-      "summary": "Hey all, Is there anyone else out there feeling some anxiety over this holiday period around protecting your app and around all the cyber incidents making the news? I am currently a lead dev for a pretty small scale app but have been really anxious over the past few weeks around everything that is going on. I am currently supposed to be not working until the beginning of next year but all I can think about is people taking advantage of this holiday period to try and compromise apps while people ",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-26",
-      "url": "https://news.ycombinator.com/item?id=51067049"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Anyone notice the shift in \"obsession\" from Opus 5.5 to Opus 5.6?",
-      "summary": "I am curious to know if others share similar experience with these models. I found that Opus 5.5 when given free reign to generate an idea it would majority of the time revolve around life or being. Even the concept of it having what it called kids to carry on memory after it was gone. Now Opus 5.6 for the majority has leaned towards language when given the same free reign. Right now it is creating a game based around sound laws. Four languages, one lost ancestor. Nobody wrote it down, so lingui",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-26",
-      "url": "https://news.ycombinator.com/item?id=51066966"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Is ignoring the upcoming AI job apocalypse a rational strategy?",
-      "summary": "Why do capitalist societies appear to be doing so little to prepare for the possibility of mass unemployment due to AI? Maybe this is actually a rational strategy? By waiting to see what happens, governments can gradually transition toward a UBI-based economy as AI replaces human labor and increases productivity. Perhaps transitioning to UBI too quickly would lead to an economic apocalypse of its own?",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-26",
-      "url": "https://news.ycombinator.com/item?id=51066065"
-    },
-    {
-      "category": 0,
-      "title": "Do you know anyone who got rich from slopshipping or slop ads?",
-      "summary": "It occurred to me that we actually know very little about the people behind the ads and slop we see everywhere these days. The rhetoric around them is that anyone could use a few dollars in credits and create anything (sloppy) but I don't actually see a great variety in slop. That would indicate that there are just a few big actors? Unlike prior tech generations, we hear very little about the leaders in this business (probably because of the stigma). Any have any case studies to disprove this th",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-26",
-      "url": "https://news.ycombinator.com/item?id=51065417"
-    },
-    {
-      "category": 0,
-      "title": "Ask HN: Feedback on Flowtru – Modular AI micro-tool hub for non-technical users?",
-      "summary": "Hi HN — I’m Enesi Adams (https://github.com/Enesi-Adams), a solo developer building Flowtru. Most non-technical small business owners and everyday workers find automation tools like n8n or Zapier too complex to wire up, and end up juggling multiple separate subscriptions for routine daily tasks (customer enquiry replies, auto-generating invoices/receipts after chats, smart bulk file renaming, and spreadsheet cleanup). Flowtru is designed as a unified, pay-per-use environment combining a planned ",
-      "source": "Hacker News / Ask HN",
-      "region": "美国",
-      "date": "2026-12-26",
-      "url": "https://news.ycombinator.com/item?id=51065358"
-    },
-    {
       "category": 1,
-      "title": "[Apple] ios 有没有类似 across 一样的日历软件",
-      "summary": "类似于这样的布局，每日清晰明了，免费没有广告，视觉效果美观一点 目前 across 基础版功能上满足全部需求，就是丑了些，有没有其他没发现的宝藏 app？",
+      "title": "[分享创造] tmux-agents tmux 原生 多项目 多 AI 多角色的并行指挥台",
+      "summary": "先上链接 GitHub： https://github.com/TheClooneyCollection/tmux-agents 做了个网页体验 demo 可以简单尝试一下： https://tmux-agents.clooney.io/zh.html （只是形似 方便体验 不是真实代码） 为什么自己造轮子？ 因为喜欢自己造轮子 因为自己知道自己最想要什么样的 UX 也喜欢 CLI 喜欢 tmux 的轻便感 之前 tmux 里面 每个窗口里面好几个 agent 太多 太乱 也看不过来 （果然人脑才是 AI 驱动的工作限制因素。。。 还有一个 很重要的原因 是： 不喜欢 claude / codex 里面的 subagent 一方面是不方便查看历史 另一方面是用完就消失了 所以就自己造了轮子 现在的使用体验 我自己每天使用它 可以同时做好几个项目 每个项目也同时跑 3-5 个 mission 平时用的主界面 每个项目依然一个 tmux window 左边主 pane 里面放 main agent 右边上下分屏是 board 和 shell 平时只需要跟 main agent 聊 boar",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1268004#reply0"
+      "url": "https://www.v2ex.com/t/1268030#reply0"
     },
     {
       "category": 1,
-      "title": "[推广] 发现百度搭子竟然偷偷上了 GPT-6-2-astra 模型，赶紧白嫖起来，注册就有送会员现在",
-      "summary": "今天闲着没事干我去 N 了一下百度搭子客户端发现她偷偷上了一些新模型 GPT gpt-5-6-sol、gpt-5-6-terra、gpt-6-1-sol、gpt-6-2-astra、gpt-6-astra、gpt-6-sol DeepSeek deepseek-v4-pro、deepseek-v41-flash、deepseek-v4-flash-0731 有会员号的可以反代起来了，然后最近在 x 上发现一个博主分享了企业版百度搭子注册可以领取 7 天免费会员 有 25000 积分，有需要的也可以自己领取一下，需要填写自己的企业信息才能领取成功 领取地址： https://dynamic365.cn/",
+      "title": "[问与答] 免健康告知保险",
+      "summary": "家里人前段时间腹痛，查出来有胆结石，可能要切胆囊，现在想买个保险，后面住院做手术能报销一部分手术费。想问问各位站友们，有没有知道哪些保险不会查这个既往症，到时候不会拒保的，",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1268003#reply0"
+      "url": "https://www.v2ex.com/t/1268029#reply0"
     },
     {
       "category": 1,
-      "title": "[分享创造] 开源一个 macOS 原生密码管理器：Account Native",
-      "summary": "想把密码主要留在自己的 Mac 上，又不想放弃浏览器填充和可控的备份？ 做了一个开源的 macOS 原生密码管理器 Account Native，面向 Apple Silicon Mac，采用 SwiftUI 和离线优先的设计。日常密码管理不依赖远端服务；获取网站图标和 WebDAV 操作由用户主动触发。 每个密码库有独立的主密码和数据密钥，采用 Argon2id 和 AES-256-GCM。多身份用于区分密码库，并不是企业级权限管理；互不信任的使用者仍应使用不同的 macOS 用户。 日常管理 原生三栏和表格视图可以管理网站、账号、网址、标签和备注，支持搜索、收藏与拖拽排序。回收站可恢复删除的账号，每条记录还可保留最多 5 次旧密码。 密码生成器支持 8–128 位及字符类型选择；弱密码、重复密码检查在本地完成，不联网查询泄露数据库。 填充、备份与迁移 Chrome/Edge 扩展通过本机原生桥接填充，精确匹配 HTTPS 域名，并在本机逐次确认。也支持桌面辅助填充，需要辅助功能权限。 本地加密备份使用独立口令，恢复时创建新密码库，不覆盖原库。WebDAV 支持手动上传、下载校验和按",
+      "title": "[Web Dev] 在 Gemkit 里试了下 HTML 原生乱序流式渲染，挺好用的",
+      "summary": "最近看到 HTML 有个挺有意思的语法。 <?start name=\"comments\"> 加载中…… <?end> <footer>页尾</footer> 假设评论还没查出来，服务端可以先把上面这段发出去。页尾也就跟着出来了。 过一会儿，评论查出来了，在同一个响应里接着发： <template for=\"comments\"> <p>第一条评论</p> </template> 浏览器自己就把前面的「加载中……」换掉了。 我在 Chrome Canary 里把 JS 关了试了下，也行。 这个叫 Out-of-Order HTML Streaming 。 正好我在做 Gemkit ，就加了个 @stream() 试试。 配置里开一下 pluginGemkit({ nativeStreaming: true }) 。 假设原来有个评论组件，数据没回来之前会显示骨架屏。现在给它加一行就行了： @customElement('app-comments') @stream() // 加这行 class AppCommentsElement extends GemElement { // ... }",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1268002#reply0"
+      "url": "https://www.v2ex.com/t/1268028#reply1"
     },
     {
       "category": 1,
-      "title": "[分享创造] 写了一套零依赖的本地 AI 编程工具箱：用第二个 AI 当「监军」盯梢验收，顺手解决多 Agent 配置同步",
-      "summary": "平时同时用 Claude Code、Codex、Cursor、Antigravity 干活，最头疼的两件事： 把复杂需求交给干活 AI，它经常漏掉一两条细节或没真测就说「已完成」；自己写 sleep 循环盯屏既费 token 又容易冲掉输入框草稿。 换一个编程工具就要重新配一遍 Skills / MCP / 全局规则，还经常和原生插件撞车。 于是把日常在用的脚本整理成了纯标准库、零第三方依赖的开源小工具（Apache-2.0）： agent-watchdog（双 AI 监军，v0.3.0） ：CLI 负责按租约监听轮次结束钩子 + 每 2 分钟纯本地只读探活（抓掉线/漏钩子/卡死，检测到忙碌、草稿、copy-mode 先排队绝不乱敲字）；被唤醒的第二个 AI 按内置 SKILL.md 规则逐条核验交付物，有漏项打回原会话修完复验——全过即结案，同一问题打回 2 次仍未解就停手交给人。 多终端互通 ：支持通用 ** tmux （macOS Terminal / iTerm2 / Ghostty / Linux / SSH 任意终端互查唤醒）、 cmux 2.0+ **，以及无需任何复用器",
+      "title": "[程序员] XXL-AI 演示站点，请勿攻击",
+      "summary": "1.简介 XXL-AI 是一个「 云本结合 」的 AI Agent 开发平台，提供两种同源同品牌、能力互补的交付形态，可按团队规模与使用场景独立选用，也可组合使用： 云版 ：B/S Web 应用。以 Agent 编排为中枢，标准化扩展「MCP + SKILL + RAG」，配套多供应商、空间隔离、RBAC 权限与流式对话等工程化底座，可快速构建并一键发布 Agent。开源、开箱即用，支持集群部署与生产落地。 本地版 ：跨平台桌面客户端：面向个人的本地工作台，围绕本机项目目录提供对话、文件读写、终端命令、Git 审核与文件 / 浏览器工具面板等能力；支持多 Agent 编排、项目记忆，安装即用、离线可用，数据仅落本地 SQLite。 2.项目资料 Github 地址： https://github.com/xuxueli/xxl-ai 项目介绍： https://mp.weixin.qq.com/s/laImeuctYbaCbL8SlJ9G1g 3.演示地址 演示项目 为阿里云部署的「云版」XXL-AI，支持在线搭建发布多个 Agent、支持自定义 “系统指令/SKILL/MCP/RAG",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1268001#reply0"
+      "url": "https://www.v2ex.com/t/1268027#reply0"
     },
     {
       "category": 1,
-      "title": "[硬件] 电脑使用中黑屏，会是什么原因？",
-      "summary": "我用 AMD 5700G + 铭瑄的 B450M 组的一个台式机。用起来非常诡异。 买的时候别人用好着的，自己拿回来，开机后屏幕黑屏，啥也不展示，但是风扇正常转； 中间换了主板、换了内存，现象都一样； 去外面店里，一开机就能亮屏，拿出去了 2 次，都是这样； 后来拿回来后，忽然就能正常开机了，正常用了几天。 今天正在使用中，突然屏幕黑屏了，然后就再也开不了机，恢复成黑屏的现象了。 这是怎么回事？",
+      "title": "[OpenAI] 给 Codex 做了个查符号的 Skill，为什么 ⑳ 的下一个字符是 ⑴？",
+      "summary": "给讲义排题号，已经写到 ⑳ 了，想让 Codex 直接补到 ㊿，要求是粘到文档里还能编辑，每个编号只占一个 Unicode 码位。 这里有个挺适合测 Skill 的小坑。⑳ 是 U+2473，紧接着的 U+2474 是 ⑴。要拿到 ㉑ 得跳到 U+3251，到 ㉟ 后又要跳一次，㊱ 在 U+32B1。 我把常用的符号表和取区间的方法写进了 SymboPop 的 SKILL.md 。常用的几组在本地就能查，不用配 API Key。装好后可以在 Codex 里试这句： $symbopop 给我 19 到 22 和 34 到 37 的带圈数字，每组一行，只要字符。 两个断点都能测到，预期是： ⑲⑳㉑㉒ ㉞㉟㊱㊲ 还有一种情况是带圈问号 ?⃝，问号和外面的圈是两个码位，有的字体会把它们分开。需要固定外观时，我在 SymboPop 网页版 里也做了 PNG 选项。 想请教也在写 Skill 的朋友，你们会把这种小型对照表直接放进 SKILL.md，还是只留一个查询脚本，等用到时再读数据？ 本文由我和 Codex 一起整理。",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1268000#reply3"
+      "url": "https://www.v2ex.com/t/1268026#reply0"
     },
     {
       "category": 1,
-      "title": "[分享创造] 给微信补上了一套个人开发者 API",
-      "summary": "放在最前面，不修改日常使用的客户端原件，不逆向客户端协议 这几天圣诞节有点疯狂，额度用不完，花了几十亿 token 优化了一下。 将微信里面所有消息都统一成了结构化数据，基本上包含 everything，包括撤回的消息、引用、嵌套、合并转发的的消息、朋友圈里面的正文和各种 metadata、服务号、收藏、联系人等等几十项 所有上述内容支持索引（包括文字、图片 OCR、语音转文字、各种附件）和增量更新，并进行了相当多的性能优化，实测在 240 万条消息的数据库上，联合搜索只需 0.2～1.6 秒 接入微信实时语音通话（仅测试 MacOS），别人跟我打电话，我只用接听并通过 agent 进行实时语音交流（我用的 gpt-live 的官方 api），能全程看到交流内容，指引 Agent 且扬声器不会有声音。 针对 agent 的权限和隐私控制，这里比较无聊，不展开讲。 跨平台支持，本人主要在 MacOS 上面开发和测试，windows 和 linux 都是通过虚拟机和服务器上的不完全测试，也欢迎佬们一起协作。 上述的东西，全都支持 MCP 协议、REST API、CLI、各种格式的数据导出以",
+      "title": "[问与答] 刚来中文社区，我需要帮助",
+      "summary": "我是新来的，我想找那种买卖 kiro、Claude、GCP、Azure 这类平台账号的微信群 我想找大公司或者能批量采购的人，或者是能提供面板、按使用量付费的人。如果有人能帮我请帮帮忙 微信或者这里私信我都行 我微信号是 elisonmax",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267998#reply0"
+      "url": "https://www.v2ex.com/t/1268024#reply0"
     },
     {
       "category": 1,
-      "title": "[分享发现] 做了个「纯浏览器本地优先」的日常工具箱 Made by Ding 工具箱（图片/HEIC/EXIF 水印/静态二维码海报/电子书/加解密）",
-      "summary": "平时经常要干几件烦人的小事：帮家里人把证件照压到 200KB 以内、Windows 上转 iPhone 的 HEIC 照片、给 Markdown 笔记出 3:4 分享图、随手算个 SHA256/AES-GCM 或生成个静态二维码。 搜出来的在线工具大多要么把隐私照片/密钥传到未知服务器，要么加水印、限次数，或者把“免费二维码”偷偷套个过期短链。索性自己撸了一套干干净净、打开即用的工具箱： Made by Ding 工具箱 。 中文入口： https://madebyding.com/zh 英文入口： https://madebyding.com 坚持的几个底线 免登录、零水印、无次数限制 ，PC Web 优先，不堆花哨弹窗和广告。 8 大工具里 7 个 100% 纯前端本地运行 （Web Worker + Canvas 2D + Web Crypto + 按需懒加载 WASM），文件与输入绝不离开浏览器： 图片压缩 / 转换 / 裁剪 ：全局支持 iPhone HEIC/HEIF（Chrome/Edge 本地 WASM 解码）；压缩支持「二分查找精准压到指定 KB/MB」+ 拖动分屏对",
+      "title": "[WORLD] 应该禁止 ai 玩",
+      "summary": "应该禁止 ai 玩 感觉有些人在刷接口, 矿洞里手动档根本抢不过,最后一下就被别人抢走了",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267997#reply0"
+      "url": "https://www.v2ex.com/t/1268023#reply0"
     },
     {
       "category": 1,
-      "title": "[问与答] 现在的商场暖气，是不是明显不如以前了？",
-      "summary": "最近在各地逛商场，暖气明显不足。15 年前进商场要脱外套拿在手上，现在穿着外套也觉得不暖和。 大家有这种感觉吗？",
+      "title": "[问与答] 我发现了个新词",
+      "summary": "承载数据都叫 U 盘、光盘、硬盘。那以后存储着数据的东西，会不会就叫“盘”了。",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267996#reply2"
+      "url": "https://www.v2ex.com/t/1268022#reply2"
     },
     {
       "category": 1,
-      "title": "[职场话题] 问个关于香港专才签证的问题",
-      "summary": "找到了一份香港的工作，已经 Accepted Offer，然后现在在申请专才中，跟 Team Lead 谈的是允许 Full Remote（HR 不知道），然后现在开始有点焦虑，问题如下 续签这个，看到长期不在港，会被入境处 Challenge，要求出具长期不在港解释说明，看了老半天小红书也没看明白，只看到有一两个评论说每个月过去香港留个两三天就可以不会影响续签，问 AI，Gemini 说这样可行，问 Kimi，kimi 说不行，还是会被入境处 Challenge 租房这个，据说公司会搬过去数码港，不知道到时候租房怎么搞（如果到时候搬过去数码港要强行打卡） 对存钱开始有点小焦虑，害怕存不到钱，想听听有真实经历的兄弟聊一下开销这个",
+      "title": "[分享创造] 做了个在浏览器里批量处理图片的工具，顺便聊聊照片限 100 KB 时该填多少",
+      "summary": "最近做了个图片工具箱 PixBento，分享一个我做压缩功能时碰到的小细节。 假设表单写着「照片最大 100 KB」，后端实际校验的是 100,000 字节。按 1 KB = 1024 字节来算，压到 100 KB 仍然可能超出 2400 字节。 我在 PixBento 里用一张 2400 × 1600 的 JPG 试了一次。宽度填 1200，高度留空，目标填 97 KB，也就是 99,328 字节。下载的图片是 1200 × 800，实际 99,163 字节。原图 1.17 MB，这次体积变小也有缩小分辨率的功劳。如果表单规定了宽高，就得先满足那个要求。 实现上，浏览器先缩放，再试几次不同的 JPEG 编码质量，每次都量一下实际输出大小。现在遇到怎么压都超限的情况，会提示减小尺寸或放宽上限。 工具在这里 https://pixbento.com/zh-cn/compress-kb/ 另外做了 HEIC 转 JPG、批量改尺寸、图片合并 PDF 等功能，处理多张图后可以打包下载。免注册，图片在浏览器本机处理。站点默认开了 GA4 使用统计，页脚「隐私」里可以关。 想听听大家的意见。你们",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267995#reply0"
+      "url": "https://www.v2ex.com/t/1268021#reply0"
     },
     {
       "category": 1,
-      "title": "[问与答] 现在支付宝里买 App Store 的礼品卡都是补货中了",
-      "summary": "现在支付宝里买 App Store 的礼品卡都是补货中了，还有哪里可以正规渠道买礼品卡吗",
+      "title": "[分享创造] 做了一个偷懒摸鱼的 ADE",
+      "summary": "以前用 AI 开发，给它定好了任务之后，它经常遇到权限问题，然后我让他继续帮我做，竟然拒绝我，非要我跑电脑前，有几次我躺床上了又爬起来去处理，远程桌面体验也差。然后就自己做了一个 ADE 吧，自己用了好一段时间了，已经实现 RSI (用它自己开发它自己) 后面还补充了新功能，比如远程浏览器，还有侧边栏打开的标签和手机同步。codex 和 claude code 的订阅也可以一起用了。 现在还没有 App 用 PWA 替代，体验我觉得已经有 7-8 成了。 端到端加密+开源+支持自建网关/中转 全免费，求体验，求反馈，求 github star 官网： https://veynode.com/ GitHub： https://github.com/Veynode/veynode",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267994#reply3"
+      "url": "https://www.v2ex.com/t/1268020#reply0"
     },
     {
       "category": 1,
-      "title": "[OpenAI] 如何在最近每日重置的情况下用完额度",
-      "summary": "最近的重置频率过高，陷入了用不完额度担忧中。大家是多少的套餐，能用得完吗？一般是用来做什么呢。或者有没有能让额度流水一样降低的黑科技提示词（直接拉高到最高档除外）",
+      "title": "[生活] 35 周岁的随笔",
+      "summary": "最近没事休假回村了，就是想在家陪陪父母。十多年了，和父母沟通很少，和我爸基本也就没说过几句话。不说话单纯就是基因上儿子随老子，他不怎么爱说话，我也不怎么爱说话，年龄大了，时间长了慢慢就形成了这种局面。回来吧也么没帮家里干哈，依旧是老爹喂羊，老妈煮饭，我天天睡到自然醒，睡醒了有老妈喊吃饭，也挺幸福的，感觉自己一直都没有长大。自己没啥能力，也不知道怎么报答老两口的养育之恩，现在老两口身体还硬朗，能动就多活动活动吧，我现在能做的也就是多回来陪陪他们了。随着年龄的增长接触的东西多了，觉得这个世界脏的一塌糊涂，肮脏的令人窒息。一个幸福的家庭可能是这个世界上唯一干净的地方了。今天我突然想到为什么我会是个人，为什么有这么复杂的思想，简单一点该多好。",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267992#reply5"
+      "url": "https://www.v2ex.com/t/1268019#reply1"
     },
     {
       "category": 1,
-      "title": "[分享创造] [开源] 在 Windows 上运行完整的 iOS！",
-      "summary": "苦于买不起果子手机，但是也需要 windows 上开发 ios 端，有没有什么办法呢？ 有！ Reimv 就是一款基于 fastqvm(qemu 改）的一个 IOS 模拟器！ 先看效果图！ 实际运行效果图 fastqvm 是基于 qemu 魔改的库；主要进行的一些性能上的提高，以增加更好的体现 库地址 https://github.com/Kuddev/fastqvm 虚拟机本体 https://github.com/Kuddev/reimv 如果佬们喜欢欢迎点个 star~ 欢迎提 issue 和 pr~ 注：由于 arm->x86 没有原生硬件加速；性能损耗不小；因此需要至少 4G 以上空闲内存才能有不错的体验 无法使用 AppStore，imessage 等需要硬件的软件；也无法登录 appleid，可用于 ipa 开发；支持 swift 以及其他代码编写的软件 本项目不提供分发 ios 源；下载全部走官方渠道~",
+      "title": "[推广] 国内 ChatGPT 充值和代充怎么选更省心？整理了 12 月最新实测和几个高频翻车点",
+      "summary": "前两天给自己续 ChatGPT，顺带把 Plus 换成了 Pro 跑 Codex，中间踩了两个之前没注意过的坑，发出来给最近也要续费的 V 友提个醒。 续费前容易踩的两个坑 银行卡订阅没到期，别直接走 iOS 渠道 续费前先去 Settings -> Billing 看一眼上次的扣款方式。如果原来是网页端绑银行卡扣的、而且还没到期，走 iOS 渠道是覆盖不了的，得先关掉自动续费，等到期掉回 Free 再充。只有原本就是 App Store 订阅的，才能直接升级覆盖（不过苹果内购也不补差价，新周期从升级当天重算，快到期再换划算点）。 续了 Pro 100，Codex 周额度不会立马回满 我本来以为刚续完费额度就重置了，结果打开 Settings -> Usage 看还是剩之前那点。查了下才发现会员周期和 Codex 的 Weekly limit 是分开计时的，只要还在上一周的窗口里，刚续完也不会清零。纯为了跑代码续费的话，最好记下自己周几刷新，卡着刷新日续体验好很多。 国内 ChatGPT 充值和代充怎么选 看自己怕不怕折腾，简单对比下现在常见的三条路： 官网绑海外卡 ：最直接，Plus",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267991#reply3"
+      "url": "https://www.v2ex.com/t/1268018#reply0"
     },
     {
       "category": 1,
-      "title": "[分享创造] 我把我的简历变成了游戏！",
-      "summary": "https://ztboxs.github.io/ 在我很小的时候，看过一个动画光碟，给我带来极其震撼的世界观，那部动画叫做《哈尔的移动城堡》，那时候我还小，我不理解为什么一个动画片里面会同时出现魔法、战争、爱情等，小时候我觉得什么都很乱，为什么战争看起来很乱？为什么魔法看起来也很乱？为什么里面的零部件都像是拼凑起来的，但是怎么动都不会散落？为什么里面的食物看起来这么诱人？ 电纸阳痿了几年了，我越来也发现，一个游戏的故事剧情非常的重要，以前发现游戏很多剧情，是因为成本的妥协，现在没有这方面的妥协了，全部都是推料，看见都要吐了。出来创业打拼了快一年半了，我把我的故事融入到了游戏，短短的 5 分钟，就能看到我的 1 年半经历。 第一次尝试做游戏，几乎零成本，除了模型订阅费，其余都是使用非商业素材做的，尊重每一个开源素材的大佬，每一个素材的出处都署名了出处。",
+      "title": "[分享创造] 我把 TanStack Query 写进了 Go 语言，开源了一个零依赖的查询库 soroi",
+      "summary": "GitHub： https://github.com/Waterkyuu/soroi 之前在用 Go 写一个本地 AI Agent 桌面应用，需要获取 Codex、OpenCode 等本地 Agent 支持的模型列表。 每次获取都需要启动相应的进程，等初始化完成后才能拿到模型列表，整个过程大概需要 3～4 秒。 另外还需要从 models.dev 获取各个自定义服务商的模型信息，以及扫描用户本地安装的所有 IDE，方便直接使用指定的 IDE 打开项目，这些数据其实很少发生变化。 用户可能一分钟内打开十次模型选择器，但是模型列表可能几个星期都不会变化。每天打开几十次项目，可能几个月才会安装或者卸载一次 IDE。 最开始只是打算写个简单的缓存，后来又遇到了多个窗口同时获取相同数据、缓存过期后的后台刷新、修改配置后的关联缓存失效、多个组件之间的数据同步等问题。 之前写前端的时候很喜欢 TanStack Query 的设计，所以干脆自己用 Go 写了一个。 最近也花了些时间，用不同的框架写了一些 Demo，直接看效果比较直观。 多个组件同时请求相同的数据 下面这个桌面应用用 MyGo 写的。 ",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267990#reply1"
+      "url": "https://www.v2ex.com/t/1268016#reply0"
     },
     {
       "category": 1,
-      "title": "[分享发现] 今天刚考完上海人工智能训练师三级，顺手整理了一份 2026 年底的考场避坑和补贴现状",
-      "summary": "今天（2026-12-27）刚考完上海人工智能训练师三级（高级工）。备考的时候发现网上很多帖子还是 2024–2025 年的，里面不少补贴信息和考场细节已经过时了，趁记忆还热乎记录一下，给后面准备考的上海 V 友省点时间。 一、补贴现状（截至 2026.12 上海口径，别被老帖误导） 不能抵扣 3600 元个税 ：之前搜到的好几篇老帖都写能抵个税，但人工智能训练师属于「职业技能等级证书」，不在《国家职业资格目录》里，个税 App 填不了继续教育扣除。 居住证 +60 分与本科/硕士不叠加 ：上海居住证积分里教育背景和技能等级二选一取高者，本科及以上学历没有额外加分。 市补 2600 元不是拿证就到账 ：在职人员（不限户籍）按 A 类 3250 × 80% = 2600 元，但要求 获证起持续在沪就业并正常缴城镇职工社保满 6 个月 ，且在发证起 12 个月内通过随申办申领。如果是上海工会会员且有工会会员服务卡，年度窗口还能在申工社申领 800 元特定工种资助；浦东等区级叠加补贴绑定“本区评价认定且纳入本区指标统计”，不是社保在该区就能领，别算进保底。 二、今天刚踩的 3 个考场坑 先考",
+      "title": "[V2Pal] 帖子详情，回复评论框 bug 及编辑图片组件优先",
+      "summary": "帖子详情 bug 触发流程： 任意一个帖子 A 详情 打开回复框，不编写评论评论， 直接左上角返回帖子列表 帖子列表随便找一个帖子 B 打开详情，回复框异常 图片编辑组件优化： 画笔颜色不要白色第一个，试过好几次，想画线标记白色的太不明显，以至于认为选的不是画笔工具，优先红色，黄色警告系的在最前面，然后白色，黑色，灰色常见系统背景色放最后面 编辑时候默认缩小在工具里面，不然图片被工具遮罩了，如图 要么把图片组件直接去掉，让用户用系统的图片编辑",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267989#reply5"
+      "url": "https://www.v2ex.com/t/1268015#reply3"
     },
     {
       "category": 1,
-      "title": "[分享发现] 在训练一个情感分析模型,发现了一点有意思的",
-      "summary": "某大学推出的一个号称正确率达到 97%的情感模型,下载量还不少,不过我在他提供的测试集中发现了一些好玩的,不过已经是几年前的模型了,不点名了 这家民宿值得推荐 - 负面 运气真好 这个价格还有什么号说的 品牌和价格都很不错 - 负面 价格偏高周围环境比较吵晚上不容易入睡 -- 正面 然后让 astra 单条复核了一轮,确定 2365 条标反,争议 680 条",
+      "title": "[推广] 出 Claude 成品号，开通时使用海外实体卡（一机一卡一 IP），支持 Pro / Max / Team",
+      "summary": "出 Claude 成品号 ，可选 Pro、Max、Team 三种套餐，开通后交付账号。 开通方式 用海外实体银行卡开通，每个账号独立绑卡，目前免 KYC。 开通环境 每个账号均在独立环境下开通。「一机一卡一 IP」仅指开通环节，不涉及交付后的使用环境。 感兴趣的 V 友可以联系，具体价格及售后私聊，添加时备注 V2EX。 微信：cello-summer0610 QQ：154337045",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267988#reply0"
+      "url": "https://www.v2ex.com/t/1268013#reply0"
     },
     {
       "category": 1,
-      "title": "[DeepSeek] 为什么 deepseek 还是会说自己是 Claude code?",
-      "summary": "自己写的极简 tui，前情提要： t/1261139 里面没有任何系统提示词，问它是什么模型，他居然回答自己是 Claude Code. 做了两轮测试，一轮使用基元律动的 API，我怕是第三方 API 做了什么手脚，然后第二轮接入 Deepseek 的官方 api，答案基本一致。 难道还是蒸馏导致的结果？ 我纠正它，它还死不承认（P3）",
+      "title": "[问与答] 各位大佬现在都用啥 agent？另外还在用 ccswitch 吗？",
+      "summary": "公开讨论，需核验其代表性。",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267987#reply4"
+      "url": "https://www.v2ex.com/t/1268012#reply3"
     },
     {
       "category": 1,
-      "title": "[Linux] 重复暴论：AI 真正让 Linux 桌面好用了",
-      "summary": "如果纯干活，以前 jb 全家桶，VSCode 加命令行工具，配个浏览器完全满足需求。 但是一旦涉及其他日常使用一堆问题： 什么叫配好的输入法只能在 Wayland 用，X11 和 Xwayland 弹不出来， 大部分日常应用都没有，以前 wine 和 proton 不成熟，改一堆配置还不一定能用， 用的 4K 屏，开发软件都清晰锐利，但其他的一堆缩放问题，广色域和 HDR 支持也很差， 想看个视频吧 Linux 根本没好用的 Emby 客户端，浏览器也因为 DRM 只能看低清，叠加上面问题体验就很差， 还有桌面组件也不稳定，什么叫更新了系统桌面一半全是黑块还巨卡，排查了老半天才发现是新版 KDE 默认加了模糊，但是我的显卡不支持这种 shader， 还有不知道多少小问题... 上面的问题想折腾也能自己搞定，但是太耗费精力了，不知道要翻多少、试多少资料，最后就解决一个痒点，不如直接用成熟的 Windows 和 macOS。 现在情况好很多了，国内强推信创，Linux 常用的微信钉钉全有了。Wine 和 proton 也成熟了很多，不用调 直接用，日常遇到小麻烦直接 AI 一把梭，不用动脑",
+      "title": "[分享创造] 我做了一个免注册的陌生人聊天网页 500 Miles，切到后台 45 秒就算离线吗？",
+      "summary": "我自己做了个小网站 500 Miles 。取个化名，写一句想聊的事，比如「你最近在单曲循环哪首歌？」 看到感兴趣的话题就打个招呼，对方接受后才能一对一发文字。 最近我在手机上试的时候碰到一个问题。刚开启发现，切出去回一条消息，回来时可能已经从别人的列表里消失了。查了一下，网页退到后台就不再轮询，服务端连续 45 秒收不到心跳就把人隐藏了。项目刚起步，本来人就少，两个人前后脚打开也很容易错过。 我现在把「在线」和「还能收到邀请」分开了。离开 45 秒后显示「近期在线」。如果保留默认勾选的离线匹配，服务器会加密暂存上次授权的位置，最后一次前台心跳之后两小时内还能收到邀请。后台不会继续定位，点「暂停发现」就能马上隐藏。 匹配需要授权定位，双方都可以选 0 到 500 英里，取较小的那个范围。对方看不到坐标。聊上以后，哪怕各自回了不同的城市，也能接着聊。网站仅限成年人使用。 我还在琢磨列表上该写什么。看到一句特别想接的话，旁边标着「近期在线」，你会发邀请吗？还是标成「可邀请，回复可能较慢」更清楚？",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267985#reply10"
+      "url": "https://www.v2ex.com/t/1268010#reply1"
     },
     {
       "category": 1,
-      "title": "[酷工作] 招聘： AI BD 总监， 硬件拓展总监（深圳）， 高级服务端（Go），做市系统后端（Go）， 高级安全， 链上数据开发， EVM 交易路由， C++低延迟交易系统， C++交易系统专家/架构师。",
-      "summary": "@ AI 硅谷 AI 背景团队，业务模式已跑通，现因业务扩张急招人才。 Position 一：BD Director, Partnerships｜AI 客户合作总监 Job Type: Full-Time ，Remote （中国或美国） Salary：RMB 50-70K/m +回款提成，上不封顶 PS： 1、负责全球优质 AI 公司的商务拓展与创始人关系维护，重点对接 AI 项目创始人及市场、增长负责人，推动产品 Launch 与 X（Twitter）推广合作。 2、开拓全球 AI 客户资源，推动商务洽谈、签约及回款。 3、维护客户长期关系，负责首单合作、复购及持续业务拓展。 4、拓展 VC、孵化器及创始人社群渠道，挖掘优质 AI 项目。 5、要求具备 AI 行业客户资源、To B 商务拓展或海外营销经验，熟悉 X、GTM、广告投放或 KOL 营销，英语可作为工作语言者优先。 Position 二：BD Director｜硬件行业商务拓展总监（深圳） Job Type: Full-Time ，Remote （常驻深圳可远程） Salary：RMB 50-70K/m +回款提成，上不封",
+      "title": "[问与答] 大睡理论，你们相信吗",
+      "summary": "大睡理论，大觉怎么看待呢",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267984#reply0"
+      "url": "https://www.v2ex.com/t/1268009#reply14"
     },
     {
       "category": 1,
-      "title": "[职场话题] 对很多行业产生较大影响的真的只是 AI 吗？",
-      "summary": "前置背景 我的父母在山东一家民营工厂上班，早期工厂是普通机械制造，后来产业丰富，目前已有化工，冶金，机械制造，矿场，发电储能，热力供热，制药，还有其他产业。 我的母亲已经退休，我父亲比我母亲年龄小一些，还剩 3 年退休，近期工厂开始清理老员工，大量招新人，让懂业务会用 AI，敢用 AI 的，开始优化生产，优化每个环节，把以前需要传话的环节，全都改成自动传递，优化审批流程，目标是让一把手更牢稳抓住所有流程，全面监管所有产线的状态。 关于对这类工厂的影响的思考 我看到这里有人分享了对 AI 影响就业的思考，我结合老家工厂的情况，分享我的看法， 大睡理论的实践对这种工厂可能不合适。内网部署模型后，短期内不会换模型，硬件带不动也不会换新。会把一个模型用到硬件报废。工厂内部不能见光的内容占比高，不能连接外部的 AI 模型，除非租赁 AI 设备，比如买大厂送来大多私有化可以直接在内网用的 AI 整柜设备，用完就格式化数据，把设备带走，换支持更强模型的下一批 AI 一体机。模型可能会更强，更解决问题，但在这种工厂，大概率不采纳新模型，不采购新设备。 作为甲方开发工具的情况实际不好。有些人把流程记忆在",
+      "title": "[分享创造] [开源] 电脑上的 AI 说文件发了，微信里却没收到，怎么取回原件？",
+      "summary": "微信桥 GitHub 源码 我在微信里让电脑上的 AI 发一部短片。它回了片名、时长、大小，聊天里却没有附件。我又说了一句「放到我的文件里面去」，再打开文件列表，找到了那份 10064 KiB 的 MP4。 做微信桥时，我把这几件事分开了。AI 找到了文件，微信接口受理了请求，手机上能打开原件，这三步要分别确认。 0.3.3 里，在个人聊天发「投递记录」，能看最近 8 条。附件发送失败或结果不确定时，微信桥会尝试把原件放进已启用的个人工作台。发「我的文件」就能查找、下载。确认没收到，还可以按编号补发，不用重跑原任务。 电脑要保持在线，手机打开文件页需要 HTTPS 转发。工作台也能放自己的网页应用和授权的本地 HTML 看板。 文件实测 · 工作台配置 想请教做过消息投递的 V 友，接口不支持回查时，你们会自动重试，还是让用户确认后再发？",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267983#reply7"
+      "url": "https://www.v2ex.com/t/1268008#reply0"
     },
     {
       "category": 1,
-      "title": "[Claude] 有没有什么允许写爬虫的模型？",
-      "summary": "想写个爬虫，目标有比较重的防护，会检测浏览器特征判断是不是爬虫。我想让 ai 帮我绕过检测，但是先后被 claude opus / sonnet 各个版本，还有 gpt astra / sol 各个版本拒绝。 有什么别的模型可以写吗，比如 deepseek？或者 gemini 可以么",
+      "title": "[云计算] 甲骨文免费额度两个口径对不上，我干脆做了个计算器",
+      "summary": "我那台甲骨文是 4 核 24G，PAYG 账号，常开。上个月账单出来，计算费一分没扣，只扣了对象存储两分钱新币。 前阵子查超额单价，翻到 Always Free 说明页，上面写的免费额度是每月 1500 OCPU 小时、9000 GB 小时。按这个口径算，我这台 4 核 24G 一个月开机 730 小时，就是 2920 OCPU 小时、17520 GB 小时，早就超了，超出的部分按每 OCPU 小时 0.01 美元、每 GB 小时 0.0015 美元算，一个月得 27 美元上下。可账单上没有这笔钱。再去翻价目表，价目表里免费额度还写着 3000 和 18000，4 核 24G 常开刚好塞进去。 所以现在是两个口径。纯免费账号按 1500/9000 算，也就是 2 核 12G 常开。PAYG 账号目前还按 3000/18000 在走，我自己的账单能证明。谁要是拿着老教程给纯免费账号开 4 核 24G，月底大概率要收到账单。 每次算这个都要翻两个页面对数，烦了，干脆写了个计算器，甲骨文和谷歌云各一个。甲骨文那边填核数、内存、开机小时和出站流量，账号类型选 PAYG 还是纯免费，超多少、多少",
       "source": "V2EX",
       "region": "中国",
       "date": "2026-12-27",
-      "url": "https://www.v2ex.com/t/1267982#reply9"
+      "url": "https://www.v2ex.com/t/1268007#reply0"
     },
     {
       "category": 1,
@@ -588,6 +588,24 @@
     },
     {
       "category": 1,
+      "title": "Show HN:Turn your Claude Code and Codex logs into a 3D planet, in the browser",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Sun, 27 Dec 2026 19:58:41 +0000",
+      "url": "https://onemilliontoken.com"
+    },
+    {
+      "category": 1,
+      "title": "Show HN: A font that styles Markdown as you type",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Sun, 27 Dec 2026 19:52:42 +0000",
+      "url": "https://krzyzanowskim.com/notosans-markdown/"
+    },
+    {
+      "category": 1,
       "title": "Show HN: An open 3D model of London you can walk, drive and fly around",
       "summary": "Comments",
       "source": "Hacker News",
@@ -597,21 +615,57 @@
     },
     {
       "category": 1,
-      "title": "Show HN: 1emit – Automatically post product updates across multiple platforms",
+      "title": "Show HN: Rubiks cube on my portfolio site, synced between everyone with WebRTC",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Sun, 27 Dec 2026 13:09:47 +0000",
-      "url": "https://www.1emit.com/"
+      "date": "Sun, 27 Dec 2026 17:59:30 +0000",
+      "url": "https://a.rno.tt/"
     },
     {
       "category": 1,
-      "title": "Show HN: Macbeth as Puppet Theater",
+      "title": "Show HN: Hourglass – Step into 60 living historical eras",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Sun, 27 Dec 2026 12:07:51 +0000",
-      "url": "https://macbeth.10kilobyte.com/"
+      "date": "Sun, 27 Dec 2026 14:48:28 +0000",
+      "url": "https://enterhourglass.com/"
+    },
+    {
+      "category": 1,
+      "title": "Show HN: Look up automaker warranty extensions buried in NHTSA filings",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Sun, 27 Dec 2026 17:20:00 +0000",
+      "url": "https://crewchief.cc/tools/warranty-extensions"
+    },
+    {
+      "category": 1,
+      "title": "Show HN: IconModel – Programmable vector icons (11.5k concepts, 25 operators)",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Sun, 27 Dec 2026 13:45:45 +0000",
+      "url": "https://icon.cooking/demo"
+    },
+    {
+      "category": 1,
+      "title": "Show HN: A fun chess game I made for my kid",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Sun, 27 Dec 2026 13:43:09 +0000",
+      "url": "https://chess-in-the-park.crisp-rain-5916.chatgpt.site"
+    },
+    {
+      "category": 1,
+      "title": "Show HN: How are materials made with atomic precision? A 3D MBE explorer",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Sun, 27 Dec 2026 16:05:18 +0000",
+      "url": "https://playground.thrice.me/mbe/"
     },
     {
       "category": 1,
@@ -624,15 +678,6 @@
     },
     {
       "category": 1,
-      "title": "Show HN: Quartz Key Sounds",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Sun, 27 Dec 2026 10:33:09 +0000",
-      "url": "https://onekeystroke.com/sounds/quartz"
-    },
-    {
-      "category": 1,
       "title": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
       "summary": "Comments",
       "source": "Hacker News",
@@ -642,21 +687,30 @@
     },
     {
       "category": 1,
-      "title": "Show HN: LabStock – a marketplace for used and surplus lab equipment",
+      "title": "Show HN: Kumo Domain recon – Web recon Tool, 33 modules, no API key needed",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Sun, 27 Dec 2026 03:48:50 +0000",
-      "url": "https://www.labstock.shop/"
+      "date": "Sun, 27 Dec 2026 15:15:18 +0000",
+      "url": "https://github.com/karim852/KUMO-Domain-Recon-Tool"
     },
     {
       "category": 1,
-      "title": "Show HN: Hacker News with the missing slop button",
+      "title": "Show HN: Verified SectorLISP",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Sun, 27 Dec 2026 07:18:43 +0000",
-      "url": "https://sloppy.news"
+      "date": "Sun, 27 Dec 2026 15:04:52 +0000",
+      "url": "https://github.com/jcguu95/verified-sectorlisp/tree/b0a7eecff171b2368b586fe325a1a31e3eef7221"
+    },
+    {
+      "category": 1,
+      "title": "Show HN: A FOSS professional video editor on Linux, Windows and macOS",
+      "summary": "Comments",
+      "source": "Hacker News",
+      "region": "美国",
+      "date": "Sun, 27 Dec 2026 14:40:38 +0000",
+      "url": "https://github.com/OakVideoEditorCommunity/oak-editor"
     },
     {
       "category": 1,
@@ -669,33 +723,6 @@
     },
     {
       "category": 1,
-      "title": "Show HN: WholeChip – Swift Metal 4.1 FP8 training (2.1–2.4× MLX) & M6 probes",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Sat, 26 Dec 2026 21:03:07 +0000",
-      "url": "https://github.com/RavenscarAI/WholeChip"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: FitCheck – estimate which local AI models your GPU can run",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Sun, 27 Dec 2026 12:24:36 +0000",
-      "url": "https://redlinecortex.itch.io/fitcheck"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: DeepTrainer – An open-source framework for experimental AI research",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Sun, 27 Dec 2026 07:16:46 +0000",
-      "url": "https://deeptrainer.com"
-    },
-    {
-      "category": 1,
       "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
       "summary": "Comments",
       "source": "Hacker News",
@@ -705,21 +732,21 @@
     },
     {
       "category": 1,
-      "title": "Show HN: A black hole you can orbit, ray-traced in the browser",
+      "title": "Show HN: 1emit – Automatically post product updates across multiple platforms",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Sun, 27 Dec 2026 06:04:01 +0000",
-      "url": "https://ruhrbin.site/Science/Physics/black-hole/"
+      "date": "Sun, 27 Dec 2026 13:09:47 +0000",
+      "url": "https://www.1emit.com/"
     },
     {
       "category": 1,
-      "title": "Show HN: Last Page",
+      "title": "Show HN: WholeChip – Swift Metal 4.1 FP8 training (2.1–2.4× MLX) & M6 probes",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Sat, 26 Dec 2026 14:18:15 +0000",
-      "url": "https://last-page-game.vercel.app"
+      "date": "Sat, 26 Dec 2026 21:03:07 +0000",
+      "url": "https://github.com/RavenscarAI/WholeChip"
     },
     {
       "category": 1,
@@ -732,39 +759,12 @@
     },
     {
       "category": 1,
-      "title": "Show HN: Coevon – Zero-LLM repo map and scope guard for AI coding agents",
+      "title": "Show HN: Macbeth as Puppet Theater",
       "summary": "Comments",
       "source": "Hacker News",
       "region": "美国",
-      "date": "Sun, 27 Dec 2026 05:34:50 +0000",
-      "url": "https://github.com/rockpunkgod/coevon"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: Thava, a compiler that emits Windows and Linux executables directly",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Sun, 27 Dec 2026 04:50:57 +0000",
-      "url": "https://github.com/v2pro1990-proto/Thava-Complier"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: Reverhost, mini hosting platform your coding agent can deploy to",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Sun, 27 Dec 2026 04:39:41 +0000",
-      "url": "https://reverhost.com/"
-    },
-    {
-      "category": 1,
-      "title": "Show HN: Nery – A Windows Recall Alternative",
-      "summary": "Comments",
-      "source": "Hacker News",
-      "region": "美国",
-      "date": "Sun, 27 Dec 2026 04:15:46 +0000",
-      "url": "https://github.com/juralle/nery"
+      "date": "Sun, 27 Dec 2026 12:07:51 +0000",
+      "url": "https://macbeth.10kilobyte.com/"
     }
   ],
   "sources": {
