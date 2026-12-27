@@ -1,8 +1,8 @@
 {
   "schema": "ling-studio.value-daily.v1",
   "date": "2026-12-27",
-  "generated_at": "2026-12-28T04:39:47.263267+08:00",
-  "generated_at_display": "2026-12-28 04:39",
+  "generated_at": "2026-12-28T07:03:05.722669+08:00",
+  "generated_at_display": "2026-12-28 07:03",
   "timezone": "Asia/Shanghai",
   "scan": {
     "scan_at": "2026-12-27T14:16:59+00:00",
@@ -148,7 +148,7 @@
   },
   "signals": {
     "total": 85,
-    "generated": "2026-12-27T14:10:09.453482+00:00",
+    "generated": "2026-12-27T22:46:31.081818+00:00",
     "sources": {
       "HN求助": {
         "ok": true,
@@ -169,46 +169,46 @@
     },
     "top": [
       {
-        "title": "Ask HN: How do you use AI?",
+        "title": "Ask HN: How do I get a project noticed in the AI slop era?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51073956",
-        "summary": "I was catching up with a friend of mine and we both remarked how we use AI quite differently. He almost never uses voice while I use voice the majority of time,"
+        "url": "https://news.ycombinator.com/item?id=51078968",
+        "summary": "For builders here who actually broke through with a serious technical product in the last year or two, how did you get your first real eyes on it? What channels"
       },
       {
-        "title": "Ask HN: What software is made by humans?",
+        "title": "Cloudflare Dashboard Problems",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51073954",
-        "summary": "I can't find a list of software made entirely without the help of AI. All I can find are lists of software that doesn't integrate AI features, but when you chec"
+        "url": "https://news.ycombinator.com/item?id=51078366",
+        "summary": "Lots of issues with dashboard, no status page updates."
       },
       {
-        "title": "Ask HN: How do you decide what not to build?",
+        "title": "Kolay – A programming language built more for models than people",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51073523",
-        "summary": "I'm building a product on my own with AI agents, and I feel that a lot of things are different compared to my 23 years in software coaching 20+ different softwa"
+        "url": "https://news.ycombinator.com/item?id=51078272",
+        "summary": "+ \"Is there a need for a new programming language?\" No, there isn't. But I developed one anyway. It's called Kolay. KolayLang was developed more for models than"
       },
       {
-        "title": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?",
+        "title": "Ask HN: What is a sentence you read in a book that changed something in you?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51073273",
-        "summary": "Intro: Every once in a while, you encounter an explanation that fundamentally changes how you see something. A seemingly complicated phenomenon suddenly makes s"
-      },
-      {
-        "title": "Ranking S A B C is the new AI slop?",
-        "source": "Hacker News / Ask HN",
-        "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51073202",
+        "url": "https://news.ycombinator.com/item?id=51078223",
         "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
       },
       {
-        "title": "Ask HN: How do you keep your community updated as a FOSS maintainer?",
+        "title": "Ideas ≥ Execution",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51073179",
-        "summary": "A few years ago Twitter was the go-to place for tech people to post about their projects. After it all went down, new platforms emerged. But still, it feels lik"
+        "url": "https://news.ycombinator.com/item?id=51077837",
+        "summary": "I've been thinking a bit about the latest models and how they are starting to feel only limited by your imagination... Have we starting shifting towards a world"
+      },
+      {
+        "title": "Ask HN: How can I post my app in Show HN?",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51077657",
+        "summary": "I have not been active here for awhile; then when I showed up and post about my app at \"Show HN\", my post is disabled, what should I do to post again? I'm think"
       }
     ]
   },
@@ -261,6 +261,6 @@
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 35
+    "elapsed_ms": 13
   }
 }
