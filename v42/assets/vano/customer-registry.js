@@ -26,7 +26,7 @@
         instance: '凌哥工作台',
         service_direction: '个人认知、科学决策、创造、学习与能力演化',
         data_scope: '凌哥本人授权数据与本机资料',
-        model_boundary: '本机推理；禁止调用宇泰内网 AI（172.21.11.22 等宇泰专属服务），上传材料也不得送往外部云端。',
+        model_boundary: '本机推理；可按需调用宇泰内网通用模型能力（172.21.11.22，如 GLM-4.5-Air，张凌已授权「随时访问，只要需要」）；不共享宇泰数据、规则与专属服务，上传材料也不得送往外部云端。',
         note_channel: '张凌直接读取宇泰李国强工作台界面上的纸条；只读界面摘要，不是接口推送，不共享模型调用链路。',
         exclusive_assets: ['研判室研究版：证据链、可检验假设、模型参数控制台、敏感性/蒙特卡洛与反证清单', '凌哥核心思维、研究逻辑与方法论'],
         surfaces: ['个人画像', '价值势能', '探索空间', '精准表达与传播', '产业决策', '数学馆', '创意设计局', '调度中心', '研判室']
@@ -67,8 +67,16 @@
       mode: 'manual-opt-in',
       rule_source: '张凌在系统设置中设定或勾选',
       executor: '调度中心',
-      description: '默认不调用任何模型；只有在系统设置由张凌设定/勾选，并由调度中心对具体任务确认后才可调用。',
-      hard_deny: ['宇泰内网 AI（172.21.11.22 及宇泰专属服务）']
+      description: '默认不调用任何模型；只有在系统设置由张凌设定/勾选，并由调度中心对具体任务确认后才可调用。凌哥工作台按需访问宇泰内网通用模型能力属张凌单独授权，不受默认 deny 拦截。',
+      hard_deny: ['宇泰客户数据、内部资料、客户规则与专属业务服务（不因模型调用授权而共享）'],
+      internal_ai_access: {
+        customer: '20260001',
+        provider: '宇泰内网 AI 通用模型能力（172.21.11.22，如 GLM-4.5-Air）',
+        mode: 'on-demand',
+        authorized_by: '张凌',
+        rule: '随时访问，只要需要；无需逐次请示，须按任务需要调用并在账本留痕，不得后台静默批量调用。',
+        boundary: '仅限通用模型调用；不共享宇泰客户数据、规则、索引与专属业务服务，宇泰内部资料与真实数据不得进入凌哥工作台。'
+      }
     },
     interface_visibility: {
       customer_registry_panel: {
@@ -233,7 +241,7 @@
       '<div class="vr-policy"><div class="vr-policy-title">MODEL INVOCATION / 模型调用规矩</div>' +
       '<label class="vr-toggle"><input type="checkbox" id="vanoAllowCalls"' + (allowCalls ? ' checked' : '') + '> <span>允许调度中心按任务调用模型</span></label>' +
       '<p class="vr-meta">' + esc(REGISTRY.invocation_policy.description) + ' 规矩由' + esc(REGISTRY.invocation_policy.rule_source) + '，由' + esc(REGISTRY.invocation_policy.executor) + '逐任务决定。</p>' +
-      '<p class="vr-meta" style="color:#ffb1a6">宇泰内网 AI：永久禁止在凌哥工作台调用（不可勾选）。</p></div>' +
+      '<p class="vr-meta" style="color:#a7f3e8">宇泰内网 AI：张凌已授权凌哥工作台' + esc(REGISTRY.invocation_policy.internal_ai_access.rule) + ' ' + esc(REGISTRY.invocation_policy.internal_ai_access.boundary) + '</p></div>' +
       '<p class="vr-note">' + esc(REGISTRY.public_display.selling) + esc(REGISTRY.public_display.registration) + esc(REGISTRY.public_display.yutai_data) + '</p>' +
       '<p class="vr-meta" style="margin-top:8px">界面边界：客户注册表只在 VANO 000 公共门户与凌哥工作台系统设置显示；不在宇泰李国强工作台界面显示。</p>' +
       '<details class="vr-check"><summary>开发前必须回答的四问（验收闸门）</summary><ol>' + questions + '</ol></details>' +

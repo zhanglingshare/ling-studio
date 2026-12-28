@@ -28,14 +28,16 @@ if (VANO) {
   check(c2 && /企业观察/.test(c2.service_direction) && /园区运行/.test(c2.service_direction) && /异常研判/.test(c2.service_direction) && /辅助决策/.test(c2.service_direction), '20260002 service direction mismatch');
   check(VANO.registry.shared_capabilities.length >= 8, 'shared capabilities incomplete');
   check(VANO.registry.pre_dev_questions.length === 4, 'must contain 4 pre-development questions');
-  check(c1 && /禁止调用宇泰内网 AI/.test(c1.model_boundary || ''), '20260001 must forbid Yutai intranet AI');
+  check(c1 && /可按需.*宇泰内网/.test(c1.model_boundary || '') && /随时访问，只要需要/.test(c1.model_boundary || ''), '20260001 must allow on-demand Yutai intranet AI by Zhang Ling authorization');
   check(c1 && /读取宇泰李国强工作台界面/.test(c1.note_channel || ''), '20260001 must read Yutai workbench UI notes');
   check(c2 && /界面展示纸条给张凌读取/.test(c2.note_channel || ''), '20260002 must show notes in UI for Zhang Ling');
   const policy = VANO.registry.invocation_policy || {};
   check(policy.default === 'deny', 'model invocation must default to deny');
   check(policy.mode === 'manual-opt-in', 'model invocation must be manual opt-in');
   check(policy.executor === '调度中心', 'model invocation must be decided by dispatch center');
-  check(Array.isArray(policy.hard_deny) && policy.hard_deny.some(x => /宇泰内网 AI/.test(x)), 'Yutai intranet AI must be hard-denied');
+  const intranetAccess = policy.internal_ai_access || {};
+  check(intranetAccess.customer === '20260001' && intranetAccess.mode === 'on-demand' && /随时访问，只要需要/.test(intranetAccess.rule || ''), '20260001 intranet AI on-demand authorization must be recorded');
+  check(Array.isArray(policy.hard_deny) && policy.hard_deny.some(x => /宇泰客户数据/.test(x)), 'Yutai customer data / services must remain isolated even when intranet AI calls are allowed');
   check(typeof VANO.allowsModelCalls === 'function' && VANO.allowsModelCalls() === false, 'model calls must be off by default');
   const vis = (VANO.registry.interface_visibility || {}).customer_registry_panel || {};
   check(Array.isArray(vis.visible_in) && vis.visible_in.join('|').includes('凌哥工作台'), 'registry visible only in Ling workbench / VANO 000');

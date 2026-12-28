@@ -658,7 +658,7 @@
           <span class="panel-sub">2 DOCS</span>
         </div>
         <div class="panel-body">
-          <div class="dropzone" role="button" tabindex="0" data-demo="上传入口示意：正式版仅在本机解析，文本只发本机 AI；不调用宇泰内网 AI，也不出外部云端。">
+          <div class="dropzone" role="button" tabindex="0" data-demo="上传入口示意：正式版仅在本机解析，文本只发本机或已授权的内网 AI，不出外部云端。">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V5m0 0L7.8 9.2M12 5l4.2 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.5v2.2A1.8 1.8 0 006.8 19.5h10.4a1.8 1.8 0 001.8-1.8v-2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             <b>拖入报告 / 纪要 / 数据表</b>
             <span>PDF · DOCX · XLSX · PPTX · TXT · MD<br>单文件 ≤ 40MB · 仅本机解析</span>
@@ -781,7 +781,7 @@
             <div class="param-group">
               <div class="param-group-title">MODEL / 模型与采样</div>
               <div class="prow wide"><label>主模型</label><span class="ptext">待张凌锁定 · 演示占位</span></div>
-              <div class="prow wide"><label>推理位置</label><span class="ptext">本机推理 · 不调用宇泰内网 AI</span></div>
+              <div class="prow wide"><label>推理位置</label><span class="ptext">本机 / 按需内网 AI · 不出外部云端</span></div>
               <div class="prow"><label for="pTemp">temperature</label><input id="pTemp" type="range" min="0" max="1" step="0.05" value="0.20" disabled><output class="pval" id="vTemp">0.20</output></div>
               <div class="prow"><label for="pTop">top_p</label><input id="pTop" type="range" min="0" max="1" step="0.05" value="0.90" disabled><output class="pval" id="vTop">0.90</output></div>
               <div class="prow"><label for="pSeed">seed</label><input id="pSeed" type="number" value="42" min="0" step="1" disabled><output class="pval">固定</output></div>
@@ -834,7 +834,7 @@
           </div>
           <div class="panel-body">
             <div class="boundary-list">
-              <div class="boundary-item"><i></i><span><b>上传文件与内部材料只在本机处理。</b>不调用宇泰内网 AI，失败或超时也不向外部云端兜底。</span></div>
+              <div class="boundary-item"><i></i><span><b>上传文件与内部材料只在本机或内网 AI 处理。</b>不上传外部云端，失败或超时也不向外部云端兜底。</span></div>
               <div class="boundary-item"><i></i><span><b>数值不由模型心算。</b>蒙特卡洛、敏感性、加权评分全部由代码按锁定参数计算。</span></div>
               <div class="boundary-item"><i></i><span><b>结论保留不确定性。</b>证据不足时标为“待验证”，不润色成确定性判断。</span></div>
               <div class="boundary-item"><i></i><span><b>模型复杂度不超过证据支撑。</b>样本不足就不上高阶模型，只降级为观察清单。</span></div>
