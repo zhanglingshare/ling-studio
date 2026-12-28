@@ -230,16 +230,16 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(
       <div class="lane">
         <div class="l-label">
           <div class="l-name"><span class="l-num" style="background:rgba(53,217,154,.16);color:#58e8b0">04</span>配音与字幕 · 声音轨</div>
-          <div class="l-eng">内网 AI 克隆音色 · 本地对齐<br>内网克隆音色 · CosyVoice2</div>
+          <div class="l-eng">内网 AI 克隆音色 · 先盲测再上线<br>SoulX-Podcast 1.7B · 词级对齐</div>
         </div>
         <div class="flow">
-          <div class="node done"><div class="nt">✓ 24 段分句音色生成</div><div class="ns"><span>内网 GPU7 · 凌哥克隆音色</span><span class="st ok">已完成</span></div></div>
+          <div class="node todo"><div class="nt">○ 硬闸 1：20 秒 A/B 盲测</div><div class="ns"><span>SoulX vs CosyVoice2 · 同文本同参考音</span><span class="st wait">模型未锁定</span></div></div>
           <div class="arrow"></div>
-          <div class="node done"><div class="nt">✓ 本机响度归一与拼接</div><div class="ns"><span>本地 ffmpeg 零模型调用</span><span class="st ok">已完成</span></div></div>
+          <div class="node todo"><div class="nt">○ 硬闸 2：内网 AI 严审</div><div class="ns"><span>禁啊/嗯/呃；查错读、连贯性、ASR 置信度</span><span class="st wait">待审核</span></div></div>
           <div class="arrow"></div>
-          <div class="node done"><div class="nt">✓ 按实际音频对齐字幕</div><div class="ns"><span>字幕基准是配音，不是字数</span><span class="st ok">已完成</span></div></div>
+          <div class="node todo"><div class="nt">○ 胜出模型整段配音</div><div class="ns"><span>谁好谁第一 · 数字先转中文 · 保留回退</span><span class="st wait">过闸后执行</span></div></div>
           <div class="arrow"></div>
-          <div class="node done" style="opacity:.78"><div class="nt">✓ 声音轨已备好（提前交付）</div><div class="ns"><span>此泳道提前 3分20秒完成</span><span class="st ok">并行完成</span></div></div>
+          <div class="node todo"><div class="nt">○ 字幕按真实音频词级对齐</div><div class="ns"><span>faster-whisper 词级时间戳 · 禁按字数估算</span><span class="st wait">过闸后执行</span></div></div>
         </div>
       </div>
       <!-- lane 5 -->
@@ -288,7 +288,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(
     </div>
     <div class="bcard">
       <h3><span style="color:#ff8b3d">③</span>边界与费用清清楚楚</h3>
-      <p>内网 AI + 本机软件承担主要生产；凌哥克隆音色已在内网本地生成，不再走云端付费配音。仅大额生图、视频在触发前列用量与费用等你点头。服务端与提示词双硬拦带货及禁谈话题。</p>
+      <p>内网 AI + 本机软件承担主要生产；凌哥克隆音色已在内网本地生成，不再走云端付费配音；配音模型必须先过 20 秒 A/B 盲测与内网 AI 严审，谁好谁第一，字幕按真实音频词级时间戳对齐。仅大额生图、视频在触发前列用量与费用等你点头。服务端与提示词双硬拦带货及禁谈话题。</p>
     </div>
     <div class="bcard">
       <h3>复用现有底座 · 不碰已在跑的服务</h3>
