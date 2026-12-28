@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060b13">
+<title>表达口令台 · 别再问 AI 能不能替你写</title>
+<style>
+:root{
+  --bg:#060b13; --panel:#0b1626; --panel2:#0f1d30; --line:rgba(157,183,214,.17);
+  --text:#eef4ff; --muted:#9db1c9; --dim:#6f839d; --cyan:#58d7f2; --orange:#ff9d42;
+  --green:#63d8a5; --red:#ff7a83; --gold:#f2c879; --violet:#bca8ff;
+  --sans:"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background:
+ radial-gradient(ellipse 58% 34% at 0% -8%,rgba(38,112,178,.28),transparent 68%),
+ radial-gradient(ellipse 42% 30% at 100% 0%,rgba(255,157,66,.10),transparent 64%),
+ linear-gradient(180deg,#07101c 0%,#060b13 46%,#050910 100%);
+}
+a{color:var(--cyan);text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 22px 64px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit}
+.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#08101d;background:linear-gradient(135deg,#ffb05c,#ff713d);box-shadow:0 10px 28px rgba(255,139,61,.25)}
+.brand b{display:block;font-size:15px;letter-spacing:.4px}
+.brand small{display:block;color:var(--dim);font-size:10.5px;letter-spacing:1.4px;margin-top:2px}
+.back{font-size:12.5px;color:var(--muted);border:1px solid var(--line);padding:9px 12px;border-radius:999px;background:rgba(11,22,38,.7)}
+.hero{border:1px solid var(--line);border-radius:24px;padding:28px 30px;background:linear-gradient(150deg,rgba(17,34,58,.92),rgba(8,15,27,.94));box-shadow:0 24px 70px rgba(0,0,0,.28);margin-bottom:18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(88,215,242,.13),transparent 68%);pointer-events:none}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;color:var(--cyan);text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-size:clamp(25px,3.4vw,42px);line-height:1.18;margin:0 0 12px;letter-spacing:-.6px;max-width:980px}
+.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.8;max-width:820px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{font-size:11.5px;color:#cfe2f7;border:1px solid var(--line);background:rgba(7,14,25,.58);border-radius:999px;padding:6px 10px}
+.badge.orange{color:#ffd2a6;border-color:rgba(255,157,66,.34);background:rgba(255,157,66,.09)}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,.85fr);gap:18px;align-items:start}
+.article,.console{border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(13,25,43,.9),rgba(8,15,27,.94));box-shadow:0 18px 54px rgba(0,0,0,.22)}
+.article{padding:30px 34px;min-width:0}
+.article h1{display:none}
+.article h2{font-size:21px;line-height:1.4;margin:34px 0 14px;padding-left:12px;border-left:3px solid var(--orange);letter-spacing:-.2px}
+.article h3{font-size:16.5px;margin:24px 0 10px;color:#e7f1ff}
+.article p{font-size:15px;line-height:1.92;color:#cdd9e8;margin:13px 0}
+.article strong{color:#fff;font-weight:800}
+.article blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid var(--cyan);background:rgba(88,215,242,.07);border-radius:0 12px 12px 0;color:#e6f8ff;font-size:15px;line-height:1.85}
+.article ul,.article ol{padding-left:23px;color:#cdd9e8;line-height:1.9;font-size:14.5px}
+.article li{margin:7px 0}
+.article code{font-family:var(--mono);font-size:.88em;background:rgba(120,160,210,.13);border:1px solid rgba(120,160,210,.14);padding:2px 5px;border-radius:6px;color:#dff6ff}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-all}
+.console{padding:20px;position:sticky;top:16px}
+.console h2{font-size:17px;margin:0 0 4px}
+.console .sub{font-size:12px;color:var(--dim);line-height:1.6;margin-bottom:16px}
+.field-label{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#b9c9dc;margin:14px 0 8px;font-weight:700}
+.field-label span{font-weight:400;color:var(--dim)}
+textarea{width:100%;min-height:178px;resize:vertical;border:1px solid rgba(157,183,214,.2);border-radius:14px;background:rgba(4,9,17,.72);color:var(--text);padding:13px 14px;font:13.5px/1.75 var(--sans);outline:none}
+textarea:focus{border-color:rgba(88,215,242,.58);box-shadow:0 0 0 3px rgba(88,215,242,.09)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg button{border:1px solid rgba(157,183,214,.18);background:rgba(5,11,20,.62);color:#9db1c9;border-radius:10px;padding:9px 4px;font-size:12px;cursor:pointer;font-family:var(--sans)}
+.seg button.on{color:#eaffff;border-color:rgba(88,215,242,.55);background:rgba(88,215,242,.16);box-shadow:inset 0 0 16px rgba(88,215,242,.08)}
+.seg.three button.on{border-color:rgba(255,157,66,.55);background:rgba(255,157,66,.16);color:#ffe3c7;box-shadow:inset 0 0 16px rgba(255,157,66,.08)}
+.parse{margin-top:12px;font-size:11.5px;line-height:1.6;color:var(--dim);border:1px dashed rgba(157,183,214,.2);border-radius:12px;padding:9px 10px;background:rgba(255,255,255,.018)}
+.parse b{color:var(--green);font-weight:700}
+.actions{display:grid;gap:9px;margin-top:16px}
+.primary,.secondary{border-radius:13px;padding:13px 14px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:var(--sans)}
+.primary{border:0;color:#08101d;background:linear-gradient(135deg,#ffb05c,#ff783d);box-shadow:0 12px 28px rgba(255,139,61,.24)}
+.secondary{border:1px solid rgba(157,183,214,.22);color:#d7e6f8;background:rgba(15,29,48,.72)}
+.queue{margin-top:15px;border-top:1px solid var(--line);padding-top:13px;font-size:11.5px;color:var(--dim);line-height:1.7}
+.queue code{color:#bfefff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#10233a;border:1px solid rgba(99,216,165,.4);color:#dffcf0;padding:11px 16px;border-radius:999px;font-size:13px;box-shadow:0 16px 40px rgba(0,0,0,.35);transition:.22s ease;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 20%,rgba(20,55,90,.72),rgba(3,7,13,.97));backdrop-filter:blur(10px)}
+.gate.hidden{display:none}
+.gate-card{width:min(420px,100%);border:1px solid var(--line);border-radius:24px;padding:30px;background:linear-gradient(160deg,rgba(15,31,52,.96),rgba(7,13,24,.98));box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.gate-logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#08101d;background:linear-gradient(135deg,#ffb05c,#ff713d);margin-bottom:18px}
+.gate h2{margin:0 0 8px;font-size:23px}
+.gate p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.7}
+.gate input{width:100%;border:1px solid rgba(157,183,214,.24);background:rgba(3,8,15,.75);color:#fff;border-radius:13px;padding:13px 14px;font-size:15px;outline:none;letter-spacing:2px}
+.gate input:focus{border-color:rgba(255,157,66,.6);box-shadow:0 0 0 3px rgba(255,157,66,.1)}
+.gate button{width:100%;margin-top:12px;border:0;border-radius:13px;padding:13px;font-weight:900;color:#08101d;background:linear-gradient(135deg,#ffb05c,#ff783d);cursor:pointer}
+.gate .err{color:var(--red);font-size:12px;margin-top:10px;min-height:16px}
+.gate .note{margin-top:16px;font-size:11px;color:var(--dim);line-height:1.6}
+@media(max-width:980px){
+ .wrap{padding:14px 13px 44px}
+ .hero{padding:22px 19px;border-radius:19px}
+ .layout{grid-template-columns:1fr}
+ .console{position:relative;top:auto;order:-1}
+ .article{padding:22px 19px;border-radius:19px}
+ .article h2{font-size:19px}
+ .topbar{margin-bottom:12px}
+ .back{padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <form class="gate-card" id="gateForm">
+    <div class="gate-logo">凌</div>
+    <h2>表达页临时口令</h2>
+    <p>请输入口令进入「AI 管理税」表达页与文案指令台。</p>
+    <input id="pwd" type="password" autocomplete="current-password" inputmode="text" placeholder="输入口令" autofocus>
+    <button type="submit">进入页面</button>
+    <div class="err" id="gateErr"></div>
+    <div class="note">静态 GitHub Pages 口令仅用于防误开，不是服务端加密；请勿在此页放置真实机密数据。</div>
+  </form>
+</div>
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../04-command.html">
+      <span class="mark">凌</span>
+      <span><b>精准表达与传播</b><small>LING EXPRESSION STUDIO</small></span>
+    </a>
+    <a class="back" href="../04-command.html">← 返回 04 传播总控</a>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">EXPRESSION SUBPAGE · 普通量化 · 临时部署</div>
+    <h1>别再问 AI 能不能替你写，先看你的流程敢不敢画出来</h1>
+    <p>面向企业家与创业者的表达稿。本页支持粘贴文案、识别量化口令，并在当前浏览器生成可复制的生产任务包；尚未接通 HCY02 本机中转时，不会伪装成已下发执行。</p>
+    <div class="badges">
+      <span class="badge orange">量化深度：普通量化</span>
+      <span class="badge">图表：自动按需</span>
+      <span class="badge">4 个量化镜头</span>
+      <span class="badge">外部数据均附来源</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <article class="article" id="article">
+<h1 id="ai">别再问 AI 能不能替你写，先看你的流程敢不敢画出来（普通量化版）</h1>
+<blockquote>
+<p>量化档位：普通量化。外部数据来自麦肯锡、微软 2025 年公开报告；团队工时为明确标注的示意测算，不冒充行业平均值，后续应替换成本机真实账本。</p>
+</blockquote>
+<p>“AI 能不能替我把文案写了？”</p>
+<p>这两年，我几乎每周都会被企业家或创业者问类似的问题。有人想省掉市场部，有人想一个人干十个人的活，有人直接问：现在买哪个工具，能让公司效率翻倍？</p>
+<p>我的回答通常不是推荐工具，而是反问一句：</p>
+<p><strong>“你能不能先把公司里最赚钱、最重复的那条流程，完整画出来？”</strong></p>
+<p>很多人当场沉默。</p>
+<p>不是因为不会画图，而是因为画不出来。一件事从谁开始、交给谁、做到什么程度算好、谁有权拍板、出了问题谁返工，这些平时藏在微信、会议和老板脑子里的东西，一旦要落到一张纸上，立刻漏洞百出。</p>
+<p>这就是今天企业面对 AI 最真实的瓶颈：<strong>不是 AI 不会写，而是你的流程根本不可计算。</strong></p>
+<h2 id="88-ai-39">一、88% 的公司已经用上 AI，为什么只有 39% 看到利润影响？</h2>
+<p>麦肯锡 2025 年全球 AI 调查显示，88% 的受访者表示所在组织至少在一个业务职能中常规使用 AI；但只有 39% 的受访者表示 AI 对企业层面的 EBIT 产生了某种程度影响，而且其中多数企业报告的影响幅度低于 EBIT 的 5%。</p>
+<p>这组数字说明一件事：<strong>AI 的普及速度，远快于它变成利润的速度。</strong></p>
+<p>工具进入公司，并不等于流程被重构。员工可能都在用 AI 写初稿、做表格、查资料，但如果审批、返工、交接、验收和责任边界没有变，AI 省下的时间就会在别的环节重新漏掉。</p>
+<p>所以，老板真正该问的不是“哪个模型更强”，而是：</p>
+<blockquote>
+<p>AI 省下的时间，最后卡在了哪一道交接、哪一次返工、哪一个只有老板能按的确认键上？</p>
+</blockquote>
+<h2 id="ai_1">二、老板为什么反而更忙：AI 管理税</h2>
+<p>微软《2025 工作趋势指数》调查了 31 个国家和地区的 31000 名工作者。报告显示，80% 的全球员工和领导者表示自己缺少足够的时间或精力完成工作；同时，53% 的领导者表示生产率必须提高。</p>
+<p>一边是人已经很累，一边是效率要求还在提高。AI 本来应该缓解这个缺口，但如果没有流程承接，它会先制造一类新成本：<strong>AI 管理税。</strong></p>
+<p>每引入一个 AI 工具，就可能多出一次提示词调试、一次版本挑选、一次事实核查、一次口径统一、一次人工返工。AI 出稿越快，老板桌上的版本可能越多。</p>
+<p>我们可以用一个简单公式算清楚：</p>
+<blockquote>
+<p><strong>净节省时间 = 初稿节省时间 − 新增挑选/核查/返工时间 − 交接等待与上下文切换成本。</strong></p>
+</blockquote>
+<p>举一个明确的示意测算。假设一个内容团队过去写一条视频初稿需要 120 分钟，用 AI 辅助后降到 20 分钟，初稿环节节省 100 分钟。但新增了：</p>
+<ul>
+<li>提示词调整和多版本挑选：10 分钟；</li>
+<li>数字、事实和口径核查：15 分钟；</li>
+<li>返工、统一风格和对接剪辑：25 分钟。</li>
+</ul>
+<p>新增人工时间合计 50 分钟。那么这条内容的净节省约为：</p>
+<p>[
+100-50=50\text{ 分钟}
+]</p>
+<p>如果每周生产 5 条，一周约节省：</p>
+<p>[
+50\times5=250\text{ 分钟}\approx4.2\text{ 小时}
+]</p>
+<p>这个数字不是行业平均值，只是一个用来填自己公司数据的示例。它还给出一个盈亏边界：<strong>只要每条内容新增的核查、挑选和返工时间接近 100 分钟，初稿环节省下的时间就会被全部吃掉。</strong></p>
+<p>这就是“AI 越强，人反而越忙”的量化解释：生成成本下降了，但判断、校验和协同成本没有下降，甚至可能上升。</p>
+<h2 id="_1">三、我自己的内容生产台，只留三个“人”的闸门</h2>
+<p>前段时间，我把自己做内容的生产流程重新画了一遍。</p>
+<p>过去我以为，做一条视频就是“写文案、配音、剪出来”。画完才发现，中间藏着一整条链：选题判断、拆稿、镜头设计、数据可视化、素材检索、配音、字幕对齐、渲染、合成、质检、包装、发布。</p>
+<p>现在我的内容生产台有六条泳道：</p>
+<ol>
+<li>凌哥的三个动作：粘贴定稿、确认包装、终审发布；</li>
+<li>内网 AI 总编负责拆稿，把长文拆成镜头任务单；</li>
+<li>视觉生产：数据镜头由代码模板生成，叙事镜头调用已有素材和少量 3D 插入；</li>
+<li>配音与字幕：内网克隆音色生成，本地完成响度归一和字幕对齐；</li>
+<li>本机渲染：Playwright 录屏、FFmpeg 合成、原创短音效；</li>
+<li>本机硬校验与交付：脚本检查音轨、黑帧、音画差，通过即放行，异常才找人。</li>
+</ol>
+<p>这里最关键的不是“六条泳道”，而是<strong>只保留三个必须由人按的闸门</strong>：</p>
+<ul>
+<li>值不值得做；</li>
+<li>包装和方向对不对；</li>
+<li>成片能不能发、责任谁担。</li>
+</ul>
+<p>框架稳定后，常规检查交给零模型脚本，豆包不再逐项复检；只有异常样本、最终验收和需要价值判断的地方才介入。检查不是越多越安全，如果每一步都要人盯着，只说明流程还没有设计好。</p>
+<h2 id="25">四、麦肯锡测试了 25 项动作，为什么“重构流程”排在前面？</h2>
+<p>麦肯锡 2025 年 3 月的 AI 现状调查发现，在其测试的 25 项组织属性中，<strong>工作流重构与组织从生成式 AI 中获得 EBIT 影响的能力关联最强</strong>。但报告同时显示，只有 21% 使用生成式 AI 的受访者表示，其组织已经从根本上重新设计了至少部分工作流。</p>
+<p>换句话说，多数公司还在“旧流程里加 AI 工具”，而不是围绕 AI 重新设计流程。</p>
+<p>这两者差别很大。</p>
+<p>旧流程是：员工写初稿 → 主管改稿 → 老板终审 → 设计配图 → 剪辑制作 → 反复返工。AI 只替换了第一格，后面的等待、审批和返工仍然存在。</p>
+<p>新流程应该是：</p>
+<ol>
+<li>输入标准化：文案、素材、目标受众、验收标准一次给清；</li>
+<li>任务拆分：拆稿、数据、视觉、配音、字幕、渲染并行；</li>
+<li>机器硬校验：格式、数字、音轨、字幕、黑帧、时长自动检查；</li>
+<li>异常才升级：只有不达标或需要判断的节点找人；</li>
+<li>最终人工拍板：方向、风险、发布和责任不交给模型。</li>
+</ol>
+<p>AI 不是被塞进旧流水线的一个新员工，它更像电力。电力真正改变工厂，不是因为每台旧机器旁边放了一台发电机，而是因为整个工厂的布局、传动和分工都被重新设计。</p>
+<h2 id="ai_2">五、一张白纸，六步画出你的 AI 流水线</h2>
+<p>如果你是真想把 AI 变成生产力，不要先买工具。先拿一张白纸，按下面六步画。</p>
+<p><strong>第一步，画真实流程，不画组织架构图。</strong><br>
+写清楚一件事实际怎么走：线索从哪里来，谁整理，谁判断，谁出方案，谁报价，谁跟进，最后沉淀成什么文件。</p>
+<p><strong>第二步，每个节点必须有输出物。</strong><br>
+会议要有结论，判断要有记录，修改要有版本，交付要有文件。画不出输出物的节点，就是黑洞。</p>
+<p><strong>第三步，把节点分成判断、加工和检查。</strong><br>
+“这个客户值不值得跟”“这篇稿子能不能发”是判断；写初稿、做图、配音、转格式是加工；错别字、金额、音轨、时长、数据一致性是检查。有明确标准的检查交给脚本，没有标准的先补标准。</p>
+<p><strong>第四步，数交接次数，不要只数工时。</strong><br>
+一件事每换一个人，就多一次信息损耗；每换一个工具，就多一次复制粘贴。很多公司不是活太多，而是交接太多。</p>
+<p><strong>第五步，只选一件每周重复的事跑通闭环。</strong><br>
+例如客户方案、经营分析、公众号、短视频或报价单。给它配齐固定输入模板、标准任务单、自动检查脚本和最终拍板人。</p>
+<p><strong>第六步，定下三个只有人能按的闸门：方向、风险、责任。</strong><br>
+值不值得投入，谁定方向；能不能对外承诺，谁看风险；出了问题谁负责，谁按最终按钮。</p>
+<h2 id="ai_3">六、三个问题，测出你是不是在交 AI 管理税</h2>
+<p>第一，如果你离开公司七天，哪条流程会停？停下来的地方，就是最需要产品化的判断节点。</p>
+<p>第二，你能不能写出三个“只有人能拍板”的节点？写不出来，说明责任边界还不清楚。</p>
+<p>第三，哪些检查能用一句话或一个脚本说清楚？能说清楚的，就不要让人反复看；说不清楚的，不要假装它是质检，那其实是拍脑袋。</p>
+<h2 id="_2">七、最后，只做一件事</h2>
+<p>别再问 AI 能不能替你写。</p>
+<p>今晚拿一张 A4 纸，把公司里最赚钱、最重复的那条流程画出来。画到每个节点都有输出物，每次检查都有标准，每个拍板都有名字。</p>
+<p>画完只问三句话：</p>
+<ul>
+<li>哪一步只有我能做？</li>
+<li>哪一步可以按标准交给机器？</li>
+<li>哪一步根本不该存在？</li>
+</ul>
+<p>画得出来，AI 就是工厂里的电；画不出来，AI 只是办公室里又一个需要老板伺候的“超级员工”。</p>
+<hr>
+<h2 id="4">普通量化版建议的 4 个动态镜头</h2>
+<ol>
+<li><strong>普及与利润落差</strong>：88% 使用 AI vs 39% 报告 EBIT 影响；主结论“工具普及了，利润还没跟上”。</li>
+<li><strong>人与效率的剪刀差</strong>：80% 感到时间精力不足 vs 53% 要求提高生产率；主结论“人已经累了，效率要求还在提高”。</li>
+<li><strong>一条内容的时间桥</strong>：120 分钟初稿 → AI 辅助 20 分钟，节省 100 分钟；新增核查返工 50 分钟，净节省 50 分钟；每周 5 条约省 4.2 小时。画面必须标注“示意测算，需替换为真实账本”。</li>
+<li><strong>流程重构优先级</strong>：25 项组织动作中工作流重构与 EBIT 影响关联最强，仅 21% 企业重构过部分流程；主结论“AI 的红利在流程重排，不在多买账号”。</li>
+</ol>
+<h2 id="_3">资料来源</h2>
+<ol>
+<li>McKinsey, <em>The state of AI in 2025: Agents, innovation, and transformation</em>, 2025-11.</li>
+<li>McKinsey, <em>The state of AI: How organizations are rewiring to capture value</em>, 2025-03.</li>
+<li>Microsoft, <em>2025 Work Trend Index Annual Report: The Frontier Firm is born</em>, 2025-04.</li>
+</ol>
+    </article>
+
+    <aside class="console" aria-label="文案指令台">
+      <h2>开工指令台</h2>
+      <div class="sub">粘贴文案或直接写口令；页面会同步量化档位与图表开关。</div>
+
+      <label class="field-label" for="copyInput">文案 <span>支持开头口令</span></label>
+      <textarea id="copyInput" placeholder="示例：&#10;【普通量化｜自动图表】&#10;把文案粘贴到这里……"></textarea>
+
+      <div class="field-label">量化深度</div>
+      <div class="seg" id="levelSeg">
+        <button type="button" data-value="none">不要</button>
+        <button type="button" data-value="simple">简单</button>
+        <button type="button" class="on" data-value="normal">普通</button>
+        <button type="button" data-value="complex">复杂</button>
+      </div>
+
+      <div class="field-label">图表开关</div>
+      <div class="seg three" id="chartSeg">
+        <button type="button" class="on" data-value="auto">自动</button>
+        <button type="button" data-value="yes">要图</button>
+        <button type="button" data-value="no">不要图</button>
+      </div>
+
+      <div class="parse" id="parseStatus">当前指令：<b>普通量化 / 图表自动</b>。未识别到粘贴口令时使用页面选择。</div>
+
+      <div class="actions">
+        <button class="primary" id="publishBtn" type="button">生成并复制口令包</button>
+        <button class="secondary" id="downloadBtn" type="button">下载任务 JSON</button>
+        <button class="secondary" id="clearBtn" type="button">清空文案</button>
+      </div>
+
+      <div class="queue" id="queueBox">本浏览器任务箱：读取中……</div>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PWD_HASH = '53b041daec408324d69ffa5390857ca5b46fbae2f73dee5d6756c8ebbc0cf816';
+const AUTH_KEY = 'ling_expression_gate_v1';
+const QUEUE_KEY = 'ling_expression_tasks_v1';
+const $ = (s) => document.querySelector(s);
+const levelNames = {none:'不要量化',simple:'简单量化',normal:'普通量化',complex:'复杂量化'};
+const chartNames = {auto:'图表自动',yes:'需要图表',no:'不要图表'};
+const state = {level:'normal', chart:'auto', text:''};
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+function unlock() {
+  $('#gate').classList.add('hidden');
+  sessionStorage.setItem(AUTH_KEY, '1');
+}
+if (sessionStorage.getItem(AUTH_KEY) === '1') unlock();
+$('#gateForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const hash = await sha256($('#pwd').value.trim());
+  if (hash === PWD_HASH) {
+    $('#gateErr').textContent = '';
+    unlock();
+  } else {
+    $('#gateErr').textContent = '口令不正确，请重新输入。';
+  }
+});
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function setLevel(v, silent) {
+  if (!levelNames[v]) return;
+  state.level = v;
+  document.querySelectorAll('#levelSeg button').forEach(b => b.classList.toggle('on', b.dataset.value === v));
+  renderParse(silent ? '' : '已切换为页面指令。');
+}
+function setChart(v, silent) {
+  if (!chartNames[v]) return;
+  state.chart = v;
+  document.querySelectorAll('#chartSeg button').forEach(b => b.classList.toggle('on', b.dataset.value === v));
+  renderParse(silent ? '' : '已切换图表开关。');
+}
+function renderParse(extra) {
+  const prefix = detectCommand(state.text) || '';
+  $('#parseStatus').innerHTML = `当前指令：<b>${levelNames[state.level]} / ${chartNames[state.chart]}</b>${prefix ? '<br>已识别开头口令：' + prefix : ''}${extra ? '<br>' + extra : ''}`;
+}
+function detectCommand(text) {
+  const head = (text || '').slice(0, 120);
+  const m = head.match(/【([^】]*(?:量化|图表|图)[^】]*)】/);
+  return m ? m[1] : '';
+}
+function parseText(text) {
+  const head = (text || '').slice(0, 160);
+  if (/不要量化|无量化|不量化/.test(head)) setLevel('none', true);
+  else if (/简单量化/.test(head)) setLevel('simple', true);
+  else if (/复杂量化/.test(head)) setLevel('complex', true);
+  else if (/普通量化/.test(head)) setLevel('normal', true);
+
+  if (/不要图|无图表|不用图/.test(head)) setChart('no', true);
+  else if (/要图|动态图|需要图表/.test(head)) setChart('yes', true);
+  else if (/自动图表|图表自动|按需/.test(head)) setChart('auto', true);
+  renderParse();
+}
+document.querySelectorAll('#levelSeg button').forEach(b => b.addEventListener('click', () => setLevel(b.dataset.value)));
+document.querySelectorAll('#chartSeg button').forEach(b => b.addEventListener('click', () => setChart(b.dataset.value)));
+$('#copyInput').addEventListener('input', (e) => { state.text = e.target.value; parseText(state.text); });
+$('#clearBtn').addEventListener('click', () => {
+  $('#copyInput').value = ''; state.text=''; renderParse('文案已清空。'); $('#copyInput').focus();
+});
+
+function getTitle(text) {
+  const line = (text || '').split(/\n/).map(x => x.trim()).find(Boolean) || '未命名表达任务';
+  return line.replace(/^【[^】]*】/, '').replace(/^#+\s*/, '').slice(0, 60);
+}
+function makeTask() {
+  const now = new Date();
+  const id = 'EXP-' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '-' + String(now.getTime()).slice(-6);
+  return {
+    id,
+    status: 'pending_local_relay',
+    source: 'ling-studio/v42/expression',
+    createdAt: now.toISOString(),
+    title: getTitle(state.text),
+    command: {quantization: state.level, chartMode: state.chart},
+    humanInstruction: `${levelNames[state.level]}；${chartNames[state.chart]}；讲人话，一镜一个结论，按需要使用数据可视化。`,
+    text: state.text,
+    delivery: {targets: ['抖音','YouTube Shorts','微信视频号'], note: '发布前需独立封面、音轨检查与人工最终确认。'}
+  };
+}
+function getQueue() {
+  try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveTask(task) {
+  const q = getQueue();
+  q.unshift(task);
+  localStorage.setItem(QUEUE_KEY, JSON.stringify(q.slice(0, 30)));
+  renderQueue();
+}
+function renderQueue(last) {
+  const q = getQueue();
+  $('#queueBox').innerHTML = q.length
+    ? `本浏览器任务箱：<b>${q.length}</b> 条；最近 <code>${q[0].id}</code><br>状态：待本机中转/复制给总控领取。静态 GitHub 页面不能直接写 HCY02 文件。`
+    : '本浏览器任务箱：暂无任务。生成后可复制给豆包/本机总控，或下载 JSON 交给中转服务。';
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch(e) {
+    const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy'); ta.remove(); return ok;
+  }
+}
+$('#publishBtn').addEventListener('click', async () => {
+  if (!state.text.trim()) { toast('请先粘贴文案'); $('#copyInput').focus(); return; }
+  const task = makeTask();
+  saveTask(task);
+  const packet = `【凌哥表达任务单】\n任务ID：${task.id}\n指令：${task.humanInstruction}\n标题：${task.title}\n\n${task.text}\n\n请按该量化档位生成分镜、配音、字幕、动态数据镜头与发布包；对外发布前等待凌哥最终确认。`;
+  const ok = await copyText(packet);
+  toast(ok ? '口令包已复制，并存入本浏览器任务箱' : '已生成任务，请手动复制');
+});
+$('#downloadBtn').addEventListener('click', () => {
+  if (!state.text.trim()) { toast('请先粘贴文案'); return; }
+  const task = makeTask();
+  saveTask(task);
+  const blob = new Blob([JSON.stringify(task, null, 2)], {type:'application/json;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = task.id + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('任务 JSON 已下载');
+});
+renderQueue();
+</script>
+</body>
+</html>
