@@ -1,17 +1,17 @@
 {
   "schema": "ling-studio.value-daily.v1",
-  "date": "2026-12-27",
-  "generated_at": "2026-12-28T07:03:05.722669+08:00",
-  "generated_at_display": "2026-12-28 07:03",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T02:22:57.756267+08:00",
+  "generated_at_display": "2026-12-29 02:22",
   "timezone": "Asia/Shanghai",
   "scan": {
-    "scan_at": "2026-12-27T14:16:59+00:00",
-    "scan_time": "22:16",
-    "scans_total": 26,
+    "scan_at": "2026-12-28T17:34:24+00:00",
+    "scan_time": "01:34",
+    "scans_total": 27,
     "repos_seen": 25,
-    "changes_today": 3,
-    "changes_recorded": 3,
-    "unchanged": 22,
+    "changes_today": 4,
+    "changes_recorded": 4,
+    "unchanged": 21,
     "active": [
       {
         "repo": "grade7-math-visualized",
@@ -20,7 +20,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:16",
+        "time": "01:34",
         "url": "https://github.com/zhanglingshare/grade7-math-visualized"
       },
       {
@@ -30,7 +30,7 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:16",
+        "time": "01:34",
         "url": "https://github.com/zhanglingshare/huizhou-radar"
       },
       {
@@ -40,18 +40,21 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "22:16",
+        "time": "01:34",
         "url": "https://github.com/zhanglingshare/ling-studio"
+      },
+      {
+        "repo": "yutai-chairman-workbench",
+        "name": "yutai-chairman-workbench",
+        "desc": "公开仓库",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
+        "grade": "A",
+        "time": "01:34",
+        "url": "https://github.com/zhanglingshare/yutai-chairman-workbench"
       }
     ],
     "history": [
-      {
-        "date": "2026-12-15",
-        "label": "12.15",
-        "changes": 3,
-        "repos": 24,
-        "at": "11:19"
-      },
       {
         "date": "2026-12-16",
         "label": "12.16",
@@ -142,13 +145,20 @@
         "changes": 3,
         "repos": 25,
         "at": "22:16"
+      },
+      {
+        "date": "2026-12-29",
+        "label": "12.29",
+        "changes": 4,
+        "repos": 25,
+        "at": "01:34"
       }
     ],
-    "pushes_today": 2
+    "pushes_today": 0
   },
   "signals": {
     "total": 85,
-    "generated": "2026-12-27T22:46:31.081818+00:00",
+    "generated": "2026-12-28T17:26:36.735727+00:00",
     "sources": {
       "HN求助": {
         "ok": true,
@@ -169,52 +179,52 @@
     },
     "top": [
       {
-        "title": "Ask HN: How do I get a project noticed in the AI slop era?",
+        "title": "Ask HN: What tool did you try and love this xmas",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51078968",
-        "summary": "For builders here who actually broke through with a serious technical product in the last year or two, how did you get your first real eyes on it? What channels"
-      },
-      {
-        "title": "Cloudflare Dashboard Problems",
-        "source": "Hacker News / Ask HN",
-        "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51078366",
-        "summary": "Lots of issues with dashboard, no status page updates."
-      },
-      {
-        "title": "Kolay – A programming language built more for models than people",
-        "source": "Hacker News / Ask HN",
-        "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51078272",
-        "summary": "+ \"Is there a need for a new programming language?\" No, there isn't. But I developed one anyway. It's called Kolay. KolayLang was developed more for models than"
-      },
-      {
-        "title": "Ask HN: What is a sentence you read in a book that changed something in you?",
-        "source": "Hacker News / Ask HN",
-        "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51078223",
+        "url": "https://news.ycombinator.com/item?id=51090453",
         "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
       },
       {
-        "title": "Ideas ≥ Execution",
+        "title": "SHaaS (Shit-as-a-Service)",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51077837",
-        "summary": "I've been thinking a bit about the latest models and how they are starting to feel only limited by your imagination... Have we starting shifting towards a world"
+        "url": "https://news.ycombinator.com/item?id=51090146",
+        "summary": "We’ve entered an era where thousands upon thousands of tiny apps are created every day, and their creators push them onto the market and into app stores hoping "
       },
       {
-        "title": "Ask HN: How can I post my app in Show HN?",
+        "title": "Ask HN: What important infrastructure have you discovered nobody is building?",
         "source": "Hacker News / Ask HN",
         "region": "美国",
-        "url": "https://news.ycombinator.com/item?id=51077657",
-        "summary": "I have not been active here for awhile; then when I showed up and post about my app at \"Show HN\", my post is disabled, what should I do to post again? I'm think"
+        "url": "https://news.ycombinator.com/item?id=51089989",
+        "summary": "公开求助或讨论标题；是否代表普遍痛点尚待核验。"
+      },
+      {
+        "title": "Doomerism is more exhausting than AI",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51089986",
+        "summary": "Over the last week the HN frontpage has been absolutely full to the brim with negativity. People mourning the perceived loss of their careers, people giving up "
+      },
+      {
+        "title": "Erie Insurance Cyberattack",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51089923",
+        "summary": "Erie Insurance, a large national insurance company has undergone a cyberattack. Currently, their website is down and customers have to call in to make payments "
+      },
+      {
+        "title": "Rant HN: The company that's coming for your car",
+        "source": "Hacker News / Ask HN",
+        "region": "美国",
+        "url": "https://news.ycombinator.com/item?id=51089830",
+        "summary": "If you live in a community with private, communal parking that has worked without issue and on the basis of simple community rules and the mutual consideration "
       }
     ]
   },
   "analysis": {
-    "headline": "3 个项目今天都有新动作",
-    "summary": "25 个公开仓库完成扫描，3 个出现新提交：林老师数学教室、惠州情报雷达、凌哥工作台。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
+    "headline": "4 个项目今天都有新动作",
+    "summary": "25 个公开仓库完成扫描，4 个出现新提交：林老师数学教室、惠州情报雷达、凌哥工作台等。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
     "moves": [
       {
         "repo": "林老师数学教室",
@@ -246,12 +256,12 @@
     "elapsed_ms": 0
   },
   "image": {
-    "src": "./data/value-daily/2026-12-27-poster.jpg",
-    "file": "2026-12-27-poster.jpg",
+    "src": "./data/value-daily/2026-12-29-poster.jpg",
+    "file": "2026-12-29-poster.jpg",
     "model": "本地数据海报",
     "engine": "本地渲染",
     "quota": null,
-    "generated_at": "2026-12-28T04:39:47.263247+08:00",
+    "generated_at": "2026-12-29T02:22:57.756232+08:00",
     "elapsed_ms": 0,
     "prompt": "fallback poster",
     "source": "fallback"
@@ -261,6 +271,6 @@
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 13
+    "elapsed_ms": 35
   }
 }

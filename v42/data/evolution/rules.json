@@ -6,18 +6,13 @@
   "model_router": [
     {
       "order": 1,
-      "tier": "Agent Plan / AFP",
-      "policy": "套餐内优先；读真实额度快照，额度不足不硬调"
+      "tier": "火山方舟 · 平台按量 /api/v3",
+      "policy": "服务端统一读 ARK_API_KEY；文本类小额按量直接调用，记录模型、耗时、Tokens"
     },
     {
       "order": 2,
-      "tier": "免费额度",
-      "policy": "只选 state=Available 且 remaining>0 的模型；调用前复核，调用后对账"
-    },
-    {
-      "order": 3,
-      "tier": "停止",
-      "policy": "没有可用额度就停，保留上一版并写原因；现金调用必须凌哥明确授权"
+      "tier": "失败显式降级",
+      "policy": "模型或网关失败时保留上一版并写明原因，不静默伪造成功"
     }
   ],
   "image_policy": "Seedream 只做场景/隐喻/封面底图；文字、数值、图表必须代码绘制；每次出图须报计划张数/实际张数/模型/耗时",
@@ -54,5 +49,5 @@
       "detail": "候选区 → 凌哥确认 → 发布；能力层先概念图再代码"
     }
   ],
-  "quota_snapshot_note": "额度快照来自只读 arkcli；TTS/ASR 不在 usage stats 支持范围，需按单次响应或控制台另记；不估算费用/能耗"
+  "quota_snapshot_note": "历史额度快照仅作留档；服务器脚本已切平台按量 /api/v3，费用以火山控制台账单为准；不估算费用/能耗"
 }

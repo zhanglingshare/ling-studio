@@ -4,7 +4,7 @@
     "name": "Ling Evolution Core",
     "version": "1.0.0",
     "mode": "manual",
-    "generated_at": "2026-12-28T04:39:47+08:00"
+    "generated_at": "2026-12-29T02:22:57+08:00"
   },
   "summary": {
     "pages_total": 1,
@@ -180,13 +180,13 @@
       "status": "degraded",
       "status_label": "降级：方舟未接入",
       "freshness": {
-        "latest": "2026-12-27",
-        "days": 1,
-        "generated_at": "2026-12-28T04:39:47.263267+08:00"
+        "latest": "2026-12-29",
+        "days": 0,
+        "generated_at": "2026-12-29T02:22:57.756267+08:00"
       },
       "metrics": {
         "repos_seen": 25,
-        "changes_today": 3,
+        "changes_today": 4,
         "analysis_source": "fallback",
         "analysis_model": null,
         "image_source": "fallback",
@@ -198,7 +198,7 @@
           "key": "data_fresh",
           "ok": true,
           "label": "数据新鲜度",
-          "detail": "最新 2026-12-27，距今 1 天"
+          "detail": "最新 2026-12-29，距今 0 天"
         },
         {
           "key": "ark_connected",
@@ -214,14 +214,14 @@
         },
         {
           "key": "page_snapshot",
-          "ok": true,
+          "ok": false,
           "label": "页面快照对齐",
-          "detail": "02-editorial.html 含当前日期文本"
+          "detail": "页面快照未含当前数据日期"
         }
       ],
       "issues": [
         "日报已降级为本地规则：analysis.source=fallback，文本判断不是 AI 产出",
-        "海报降级为本地渲染：本轮没有使用 Plan 内 Seedream"
+        "海报降级为本地渲染：本轮没有使用平台按量 Seedream"
       ],
       "next_action": "先修真实方舟接入，并把“降级”显示出来；其余候选等接入恢复后再排。",
       "candidates": [
@@ -229,10 +229,10 @@
           "id": "02-reconnect-ark",
           "layer": "数据层",
           "title": "把 02 从本地兜底切回真实方舟链路",
-          "action": "查清 GitHub Actions 未接入原因（ARK_API_KEY / ARK_FREE_ONLY_CONFIRMED / 模型名），修复后只跑一次手动刷新；失败时页面明确显示“降级”，不再静默。",
-          "why": "2026-12-27 analysis.source=fallback，文本判断不是 AI 产出。",
+          "action": "查清 GitHub Actions 未接入原因（ARK_API_KEY / 平台模型名），修复后只跑一次手动刷新；失败时页面明确显示“降级”，不再静默。",
+          "why": "2026-12-29 analysis.source=fallback，文本判断不是 AI 产出。",
           "evidence": [
-            "value-daily.2026-12-27.analysis.source=fallback",
+            "value-daily.2026-12-29.analysis.source=fallback",
             "image.model=本地数据海报",
             "audit in repo history"
           ],
@@ -245,8 +245,8 @@
           "id": "02-seedream-hybrid",
           "layer": "能力层",
           "title": "Seedream 背景 + 代码数据层（保留现有页面与导出影片）",
-          "action": "恢复 Plan 内 doubao-seedream-5.0-flash 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
-          "why": "2026-12-27 image.model=本地数据海报，海报降级为本地渲染。",
+          "action": "恢复平台按量 doubao-seedream-5-0-flash-260915 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
+          "why": "2026-12-29 image.model=本地数据海报，海报降级为本地渲染。",
           "evidence": [
             "image.source=fallback",
             "quota.plan_details.images_within_plan>0"
@@ -259,7 +259,7 @@
       ],
       "evidence_files": [
         "v42/data/value-daily.json",
-        "v42/data/value-daily/2026-12-27.json",
+        "v42/data/value-daily/2026-12-29.json",
         "scripts/value_daily.py"
       ],
       "status_rank": 0
@@ -270,10 +270,10 @@
       "id": "02-reconnect-ark",
       "layer": "数据层",
       "title": "把 02 从本地兜底切回真实方舟链路",
-      "action": "查清 GitHub Actions 未接入原因（ARK_API_KEY / ARK_FREE_ONLY_CONFIRMED / 模型名），修复后只跑一次手动刷新；失败时页面明确显示“降级”，不再静默。",
-      "why": "2026-12-27 analysis.source=fallback，文本判断不是 AI 产出。",
+      "action": "查清 GitHub Actions 未接入原因（ARK_API_KEY / 平台模型名），修复后只跑一次手动刷新；失败时页面明确显示“降级”，不再静默。",
+      "why": "2026-12-29 analysis.source=fallback，文本判断不是 AI 产出。",
       "evidence": [
-        "value-daily.2026-12-27.analysis.source=fallback",
+        "value-daily.2026-12-29.analysis.source=fallback",
         "image.model=本地数据海报",
         "audit in repo history"
       ],
@@ -288,8 +288,8 @@
       "id": "02-seedream-hybrid",
       "layer": "能力层",
       "title": "Seedream 背景 + 代码数据层（保留现有页面与导出影片）",
-      "action": "恢复 Plan 内 doubao-seedream-5.0-flash 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
-      "why": "2026-12-27 image.model=本地数据海报，海报降级为本地渲染。",
+      "action": "恢复平台按量 doubao-seedream-5-0-flash-260915 生成无字背景；标题、KPI、数据条继续用代码绘制。每期最多 1 张，失败即保留上一版并标红。",
+      "why": "2026-12-29 image.model=本地数据海报，海报降级为本地渲染。",
       "evidence": [
         "image.source=fallback",
         "quota.plan_details.images_within_plan>0"
@@ -310,18 +310,13 @@
     "model_router": [
       {
         "order": 1,
-        "tier": "Agent Plan / AFP",
-        "policy": "套餐内优先；读真实额度快照，额度不足不硬调"
+        "tier": "火山方舟 · 平台按量 /api/v3",
+        "policy": "服务端统一读 ARK_API_KEY；文本类小额按量直接调用，记录模型、耗时、Tokens"
       },
       {
         "order": 2,
-        "tier": "免费额度",
-        "policy": "只选 state=Available 且 remaining>0 的模型；调用前复核，调用后对账"
-      },
-      {
-        "order": 3,
-        "tier": "停止",
-        "policy": "没有可用额度就停，保留上一版并写原因；现金调用必须凌哥明确授权"
+        "tier": "失败显式降级",
+        "policy": "模型或网关失败时保留上一版并写明原因，不静默伪造成功"
       }
     ],
     "image_policy": "Seedream 只做场景/隐喻/封面底图；文字、数值、图表必须代码绘制；每次出图须报计划张数/实际张数/模型/耗时",
@@ -358,7 +353,7 @@
         "detail": "候选区 → 凌哥确认 → 发布；能力层先概念图再代码"
       }
     ],
-    "quota_snapshot_note": "额度快照来自只读 arkcli；TTS/ASR 不在 usage stats 支持范围，需按单次响应或控制台另记；不估算费用/能耗"
+    "quota_snapshot_note": "历史额度快照仅作留档；服务器脚本已切平台按量 /api/v3，费用以火山控制台账单为准；不估算费用/能耗"
   },
   "history": [
     {
@@ -736,13 +731,30 @@
       "images": 0,
       "cash": 0,
       "note": "进化核心首轮体检：只读真实数据/额度，不调用模型、不出图、不自动改页面"
+    },
+    {
+      "run_id": "20261229T022257",
+      "generated_at": "2026-12-29T02:22:57+08:00",
+      "mode": "manual",
+      "scope": [
+        "02"
+      ],
+      "page_status": {
+        "02": "degraded"
+      },
+      "candidates": 2,
+      "model_calls": 0,
+      "tokens": 0,
+      "images": 0,
+      "cash": 0,
+      "note": "进化核心首轮体检：只读真实数据/额度，不调用模型、不出图、不自动改页面"
     }
   ],
   "capabilities": [
     "每页健康检查（数据日期 / 是否真 AI / 降级 / 铁律 / 函数在线）",
     "三本账：事实账、成本账（真实额度快照）、质量账（检查项+候选评分）",
     "候选区：数据层 / 规则层 / 能力层，默认不执行",
-    "模型路由规则：Plan → 免费额度 → 停",
+    "模型路由规则：火山方舟平台按量 /api/v3 → 失败显式降级",
     "页面只读桥接：evolution-bridge.js（不改视觉与导出）",
     "手动触发 workflow：.github/workflows/evolve-manual.yml（无 schedule）"
   ]
