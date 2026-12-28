@@ -122,7 +122,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(
     <div class="pills">
       <span class="pill"><i></i>HCY02 本地总控 · 内网 AI 优先</span>
       <span class="pill amber"><i></i>04 每日自动出刊已暂停（仅手动）</span>
-      <span class="pill concept"><i></i>示意画面 · 非真实运行数据</span>
+      <span class="pill" id="relayPill"><i></i><span id="relayPillText">中转连接中</span></span>
     </div>
   </header>
 
@@ -140,9 +140,12 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(
             <span class="cmd-hint">也可在文案开头写【普通量化】</span>
           </div>
         </div>
-        <div>
+        <div class="action-col">
           <button class="btn-primary" id="runBtn" type="button">生成口令包 · 复制 →</button>
-          <button class="btn-sub" id="editBtn" type="button">粘贴 / 展开全文</button>
+          <div class="action-row">
+            <button class="btn-mini" id="editBtn" type="button">粘贴 / 展开</button>
+            <button class="btn-mini primary" id="dispatchBtn" type="button">派活 HCY02 →</button>
+          </div>
         </div>
       </div>
     </div>
@@ -150,15 +153,15 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(
       <div class="ring">
         <svg width="114" height="114" viewBox="0 0 114 114">
           <circle cx="57" cy="57" r="49" fill="none" stroke="rgba(120,160,210,.15)" stroke-width="9"/>
-          <circle cx="57" cy="57" r="49" fill="none" stroke="#3ec8ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="307.9" stroke-dashoffset="166.2" style="filter:drop-shadow(0 0 6px rgba(62,200,255,.6))"/>
+          <circle id="etaRing" cx="57" cy="57" r="49" fill="none" stroke="#3ec8ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="307.9" stroke-dashoffset="307.9" style="filter:drop-shadow(0 0 6px rgba(62,200,255,.6));transition:stroke-dashoffset .5s ease"/>
         </svg>
-        <div class="c"><b class="mono">46%</b><span>总进度</span></div>
+        <div class="c"><b class="mono" id="etaPct">0%</b><span>总进度</span></div>
       </div>
       <div class="eta-info">
-        <div class="eta-label">预计剩余时间 <span style="color:#5b6e8d;font-size:11px">（首跑先验区间）</span></div>
-        <div class="eta-val mono">08<small>分</small>40<small>秒</small></div>
-        <div class="eta-range">合理区间 06–13 分钟 · 随本机实测耗时动态修正</div>
-        <div class="eta-sub"><span>当前：视觉装配 12 / 16 代码镜头</span><span style="color:#f5cf74">下次找你：终审 5 分钟</span></div>
+        <div class="eta-label">HCY02 本机执行进度 <span style="color:#5b6e8d;font-size:11px">（中转轮询）</span></div>
+        <div class="eta-val mono" id="etaVal" style="font-size:30px">等待派活</div>
+        <div class="eta-range" id="etaRange">粘贴文案 → 派活到 HCY02 → 实时看进度</div>
+        <div class="eta-sub"><span id="etaNow">当前：尚未派活</span><span style="color:#f5cf74"><button class="live-btn" id="liveBtn" type="button">实时进度</button></span></div>
       </div>
     </div>
   </section>
@@ -299,6 +302,28 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(
 </div>
 
 <style>
+
+/* ===== live expression relay ===== */
+.action-col{flex:none;width:210px;display:flex;flex-direction:column}
+.action-row{display:flex;gap:7px;margin-top:8px}
+.btn-mini{flex:1;border:1px solid rgba(120,160,210,.28);color:#c8d7f0;font-size:11px;border-radius:9px;padding:8px 6px;background:rgba(12,20,36,.6);cursor:pointer;font-family:inherit;text-align:center;line-height:1.2}
+.btn-mini.primary{border-color:rgba(255,139,61,.42);background:rgba(255,139,61,.14);color:#ffd0a2;font-weight:800}
+.live-btn{border:1px solid rgba(62,200,255,.35);background:rgba(62,200,255,.12);color:#bfeaff;font-size:10.5px;padding:4px 9px;border-radius:999px;cursor:pointer;font-family:inherit}
+.live-btn.on{border-color:rgba(53,217,154,.5);background:rgba(53,217,154,.16);color:#c8ffe7}
+.job-mask{position:fixed;z-index:110;inset:0;background:rgba(3,7,14,.72);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center}
+.job-mask.show{display:flex}
+.job-modal{width:760px;max-width:92vw;max-height:82vh;overflow:auto;background:linear-gradient(160deg,#101b2f,#080f1c);border:1px solid rgba(120,160,210,.28);border-radius:22px;padding:26px 30px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.job-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:16px}
+.job-kicker{font-size:11px;letter-spacing:1.2px;color:#6fd6ff;font-weight:800}
+.job-head h2{font-size:24px;margin-top:6px;color:#fff}
+.job-close{border:1px solid rgba(120,160,210,.28);background:rgba(12,20,36,.7);color:#c8d7f0;border-radius:10px;padding:9px 14px;cursor:pointer;font-family:inherit;white-space:nowrap;flex:none}
+.job-summary{font-size:15px;color:#dcecff;line-height:1.6;margin-bottom:14px}
+.job-scenes{display:flex;flex-direction:column;gap:8px}
+.job-scene{display:flex;gap:12px;border:1px solid rgba(120,160,210,.16);background:rgba(8,15,27,.72);border-radius:12px;padding:11px 14px}
+.job-scene b{color:#ffb483;font-size:12px;white-space:nowrap}
+.job-scene div{font-size:13px;color:#dbe8fb;line-height:1.55}
+.job-scene small{display:block;color:#8fa3c2;font-size:11px;margin-top:3px}
+
 /* ===== expression runtime overlay ===== */
 .btn-primary,.btn-sub{font-family:inherit;cursor:pointer;width:100%;border:0}
 .btn-primary{line-height:1.2}
@@ -502,6 +527,16 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(
     </footer>
   </section>
 </div>
+<div class="job-mask" id="jobMask" aria-hidden="true">
+  <section class="job-modal" role="dialog" aria-modal="true" aria-labelledby="jobTitle">
+    <div class="job-head">
+      <div><div class="job-kicker">HCY02 本机执行器 · 真实回执</div><h2 id="jobTitle">表达任务已完成</h2></div>
+      <button class="job-close" id="jobClose" type="button">关闭</button>
+    </div>
+    <div class="job-summary" id="jobSummary"></div>
+    <div class="job-scenes" id="jobScenes"></div>
+  </section>
+</div>
 <div class="toast" id="toast"></div>
 
 <script id="articleData" type="application/json">{"markdown": "# 别再问 AI 能不能替你写，先看你的流程敢不敢画出来（普通量化版）\n\n> 量化档位：普通量化。外部数据来自麦肯锡、微软 2025 年公开报告；团队工时为明确标注的示意测算，不冒充行业平均值，后续应替换成本机真实账本。\n\n“AI 能不能替我把文案写了？”\n\n这两年，我几乎每周都会被企业家或创业者问类似的问题。有人想省掉市场部，有人想一个人干十个人的活，有人直接问：现在买哪个工具，能让公司效率翻倍？\n\n我的回答通常不是推荐工具，而是反问一句：\n\n**“你能不能先把公司里最赚钱、最重复的那条流程，完整画出来？”**\n\n很多人当场沉默。\n\n不是因为不会画图，而是因为画不出来。一件事从谁开始、交给谁、做到什么程度算好、谁有权拍板、出了问题谁返工，这些平时藏在微信、会议和老板脑子里的东西，一旦要落到一张纸上，立刻漏洞百出。\n\n这就是今天企业面对 AI 最真实的瓶颈：**不是 AI 不会写，而是你的流程根本不可计算。**\n\n## 一、88% 的公司已经用上 AI，为什么只有 39% 看到利润影响？\n\n麦肯锡 2025 年全球 AI 调查显示，88% 的受访者表示所在组织至少在一个业务职能中常规使用 AI；但只有 39% 的受访者表示 AI 对企业层面的 EBIT 产生了某种程度影响，而且其中多数企业报告的影响幅度低于 EBIT 的 5%。\n\n这组数字说明一件事：**AI 的普及速度，远快于它变成利润的速度。**\n\n工具进入公司，并不等于流程被重构。员工可能都在用 AI 写初稿、做表格、查资料，但如果审批、返工、交接、验收和责任边界没有变，AI 省下的时间就会在别的环节重新漏掉。\n\n所以，老板真正该问的不是“哪个模型更强”，而是：\n\n> AI 省下的时间，最后卡在了哪一道交接、哪一次返工、哪一个只有老板能按的确认键上？\n\n## 二、老板为什么反而更忙：AI 管理税\n\n微软《2025 工作趋势指数》调查了 31 个国家和地区的 31000 名工作者。报告显示，80% 的全球员工和领导者表示自己缺少足够的时间或精力完成工作；同时，53% 的领导者表示生产率必须提高。\n\n一边是人已经很累，一边是效率要求还在提高。AI 本来应该缓解这个缺口，但如果没有流程承接，它会先制造一类新成本：**AI 管理税。**\n\n每引入一个 AI 工具，就可能多出一次提示词调试、一次版本挑选、一次事实核查、一次口径统一、一次人工返工。AI 出稿越快，老板桌上的版本可能越多。\n\n我们可以用一个简单公式算清楚：\n\n> **净节省时间 = 初稿节省时间 − 新增挑选/核查/返工时间 − 交接等待与上下文切换成本。**\n\n举一个明确的示意测算。假设一个内容团队过去写一条视频初稿需要 120 分钟，用 AI 辅助后降到 20 分钟，初稿环节节省 100 分钟。但新增了：\n\n- 提示词调整和多版本挑选：10 分钟；\n- 数字、事实和口径核查：15 分钟；\n- 返工、统一风格和对接剪辑：25 分钟。\n\n新增人工时间合计 50 分钟。那么这条内容的净节省约为：\n\n\\[\n100-50=50\\text{ 分钟}\n\\]\n\n如果每周生产 5 条，一周约节省：\n\n\\[\n50\\times5=250\\text{ 分钟}\\approx4.2\\text{ 小时}\n\\]\n\n这个数字不是行业平均值，只是一个用来填自己公司数据的示例。它还给出一个盈亏边界：**只要每条内容新增的核查、挑选和返工时间接近 100 分钟，初稿环节省下的时间就会被全部吃掉。**\n\n这就是“AI 越强，人反而越忙”的量化解释：生成成本下降了，但判断、校验和协同成本没有下降，甚至可能上升。\n\n## 三、我自己的内容生产台，只留三个“人”的闸门\n\n前段时间，我把自己做内容的生产流程重新画了一遍。\n\n过去我以为，做一条视频就是“写文案、配音、剪出来”。画完才发现，中间藏着一整条链：选题判断、拆稿、镜头设计、数据可视化、素材检索、配音、字幕对齐、渲染、合成、质检、包装、发布。\n\n现在我的内容生产台有六条泳道：\n\n1. 凌哥的三个动作：粘贴定稿、确认包装、终审发布；\n2. 内网 AI 总编负责拆稿，把长文拆成镜头任务单；\n3. 视觉生产：数据镜头由代码模板生成，叙事镜头调用已有素材和少量 3D 插入；\n4. 配音与字幕：内网克隆音色生成，本地完成响度归一和字幕对齐；\n5. 本机渲染：Playwright 录屏、FFmpeg 合成、原创短音效；\n6. 本机硬校验与交付：脚本检查音轨、黑帧、音画差，通过即放行，异常才找人。\n\n这里最关键的不是“六条泳道”，而是**只保留三个必须由人按的闸门**：\n\n- 值不值得做；\n- 包装和方向对不对；\n- 成片能不能发、责任谁担。\n\n框架稳定后，常规检查交给零模型脚本，豆包不再逐项复检；只有异常样本、最终验收和需要价值判断的地方才介入。检查不是越多越安全，如果每一步都要人盯着，只说明流程还没有设计好。\n\n## 四、麦肯锡测试了 25 项动作，为什么“重构流程”排在前面？\n\n麦肯锡 2025 年 3 月的 AI 现状调查发现，在其测试的 25 项组织属性中，**工作流重构与组织从生成式 AI 中获得 EBIT 影响的能力关联最强**。但报告同时显示，只有 21% 使用生成式 AI 的受访者表示，其组织已经从根本上重新设计了至少部分工作流。\n\n换句话说，多数公司还在“旧流程里加 AI 工具”，而不是围绕 AI 重新设计流程。\n\n这两者差别很大。\n\n旧流程是：员工写初稿 → 主管改稿 → 老板终审 → 设计配图 → 剪辑制作 → 反复返工。AI 只替换了第一格，后面的等待、审批和返工仍然存在。\n\n新流程应该是：\n\n1. 输入标准化：文案、素材、目标受众、验收标准一次给清；\n2. 任务拆分：拆稿、数据、视觉、配音、字幕、渲染并行；\n3. 机器硬校验：格式、数字、音轨、字幕、黑帧、时长自动检查；\n4. 异常才升级：只有不达标或需要判断的节点找人；\n5. 最终人工拍板：方向、风险、发布和责任不交给模型。\n\nAI 不是被塞进旧流水线的一个新员工，它更像电力。电力真正改变工厂，不是因为每台旧机器旁边放了一台发电机，而是因为整个工厂的布局、传动和分工都被重新设计。\n\n## 五、一张白纸，六步画出你的 AI 流水线\n\n如果你是真想把 AI 变成生产力，不要先买工具。先拿一张白纸，按下面六步画。\n\n**第一步，画真实流程，不画组织架构图。**  \n写清楚一件事实际怎么走：线索从哪里来，谁整理，谁判断，谁出方案，谁报价，谁跟进，最后沉淀成什么文件。\n\n**第二步，每个节点必须有输出物。**  \n会议要有结论，判断要有记录，修改要有版本，交付要有文件。画不出输出物的节点，就是黑洞。\n\n**第三步，把节点分成判断、加工和检查。**  \n“这个客户值不值得跟”“这篇稿子能不能发”是判断；写初稿、做图、配音、转格式是加工；错别字、金额、音轨、时长、数据一致性是检查。有明确标准的检查交给脚本，没有标准的先补标准。\n\n**第四步，数交接次数，不要只数工时。**  \n一件事每换一个人，就多一次信息损耗；每换一个工具，就多一次复制粘贴。很多公司不是活太多，而是交接太多。\n\n**第五步，只选一件每周重复的事跑通闭环。**  \n例如客户方案、经营分析、公众号、短视频或报价单。给它配齐固定输入模板、标准任务单、自动检查脚本和最终拍板人。\n\n**第六步，定下三个只有人能按的闸门：方向、风险、责任。**  \n值不值得投入，谁定方向；能不能对外承诺，谁看风险；出了问题谁负责，谁按最终按钮。\n\n## 六、三个问题，测出你是不是在交 AI 管理税\n\n第一，如果你离开公司七天，哪条流程会停？停下来的地方，就是最需要产品化的判断节点。\n\n第二，你能不能写出三个“只有人能拍板”的节点？写不出来，说明责任边界还不清楚。\n\n第三，哪些检查能用一句话或一个脚本说清楚？能说清楚的，就不要让人反复看；说不清楚的，不要假装它是质检，那其实是拍脑袋。\n\n## 七、最后，只做一件事\n\n别再问 AI 能不能替你写。\n\n今晚拿一张 A4 纸，把公司里最赚钱、最重复的那条流程画出来。画到每个节点都有输出物，每次检查都有标准，每个拍板都有名字。\n\n画完只问三句话：\n\n- 哪一步只有我能做？\n- 哪一步可以按标准交给机器？\n- 哪一步根本不该存在？\n\n画得出来，AI 就是工厂里的电；画不出来，AI 只是办公室里又一个需要老板伺候的“超级员工”。\n\n---\n\n## 普通量化版建议的 4 个动态镜头\n\n1. **普及与利润落差**：88% 使用 AI vs 39% 报告 EBIT 影响；主结论“工具普及了，利润还没跟上”。\n2. **人与效率的剪刀差**：80% 感到时间精力不足 vs 53% 要求提高生产率；主结论“人已经累了，效率要求还在提高”。\n3. **一条内容的时间桥**：120 分钟初稿 → AI 辅助 20 分钟，节省 100 分钟；新增核查返工 50 分钟，净节省 50 分钟；每周 5 条约省 4.2 小时。画面必须标注“示意测算，需替换为真实账本”。\n4. **流程重构优先级**：25 项组织动作中工作流重构与 EBIT 影响关联最强，仅 21% 企业重构过部分流程；主结论“AI 的红利在流程重排，不在多买账号”。\n\n## 资料来源\n\n1. McKinsey, *The state of AI in 2025: Agents, innovation, and transformation*, 2025-11.\n2. McKinsey, *The state of AI: How organizations are rewiring to capture value*, 2025-03.\n3. Microsoft, *2025 Work Trend Index Annual Report: The Frontier Firm is born*, 2025-04.\n"}</script>
@@ -654,6 +689,141 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(
     toast('任务 JSON 已下载');
   });
 
+
+  /* ===== 真实中转：GitHub Pages → design07 网关 → yutai-relay → HCY02 连接器 ===== */
+  const RELAY_URL = 'https://submvbje5gbsmunmfopf1.apigateway-cn-beijing.volceapi.com';
+  const JOB_KEY = 'ling_expression_job_v1';
+  const stageNames = {queued:'排队中',claimed:'已接单',received:'已接收',brief:'拆稿中',storyboard:'分镜中',done:'已完成',error:'执行失败'};
+  const stagePct = {queued:0,claimed:4,received:8,brief:30,storyboard:65,done:100,error:0};
+  let activeJobId = null, liveMode = false, pollTimer = null, shownResultJob = null, statusTimer = null;
+
+  function refreshRelayStatus(){
+    const pill = $('#relayPillText');
+    if(!pill) return;
+    fetch(RELAY_URL + '/api/relay/status', {cache:'no-store'})
+      .then(r=>r.json())
+      .then(d=>{
+        if(d && d.ok){
+          pill.textContent = d.agent_online ? 'HCY02 在线 · 可派活' : 'HCY02 离线 · 指令会排队';
+          const p = $('#relayPill'); if(p) p.style.color = d.agent_online ? '#bfeaff' : '#ffc46b';
+        } else { pill.textContent = '中转状态未知 · 仍可派活排队'; }
+      }).catch(()=>{ pill.textContent = '中转连接中 · HCY02 本机执行'; });
+  }
+  function submitExpressionJob(){
+    return fetch(RELAY_URL + '/api/relay/jobs', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        kind:'expression',
+        title: titleOf(state.text),
+        copy: state.text,
+        quantization: state.level,
+        chartMode: state.chart,
+        humanInstruction: levelNames[state.level]+'；'+chartNames[state.chart]+'；讲人话，一镜一个结论，按需要使用动态数据可视化。',
+        delivery:{targets:['抖音','YouTube Shorts','微信视频号'],note:'发布前检查独立封面、音轨、字幕与人工最终确认。'}
+      })
+    }).then(r=>r.json().catch(()=>({})).then(d=>{
+      if(!r.ok || !d.ok) throw new Error((d && d.error) || ('提交失败 HTTP '+r.status));
+      return d;
+    }));
+  }
+  function setRingPct(pct){
+    pct = Math.max(0, Math.min(100, Number(pct)||0));
+    const ring = $('#etaRing'); if(ring) ring.setAttribute('stroke-dashoffset', String((307.9*(1-pct/100)).toFixed(1)));
+    const el = $('#etaPct'); if(el) el.textContent = Math.round(pct) + '%';
+  }
+  function updateJobUI(job, online){
+    if(!job) return;
+    const stage = (job.progress && job.progress.stage) || job.status || 'queued';
+    const note = (job.progress && job.progress.note) || '';
+    let pct = (job.progress && typeof job.progress.pct === 'number') ? job.progress.pct : (stagePct[stage] != null ? stagePct[stage] : 0);
+    if(job.status === 'done') pct = 100;
+    setRingPct(pct);
+    const val = $('#etaVal'), range = $('#etaRange'), now = $('#etaNow');
+    if(val){
+      val.textContent = job.status === 'done' ? '已完成' : job.status === 'error' ? '执行失败' : (job.status === 'queued' ? '排队中' : '执行中');
+      val.style.fontSize = job.status === 'done' || job.status === 'error' ? '30px' : '34px';
+    }
+    if(range) range.textContent = note || (stageNames[stage] || stage);
+    if(now) now.textContent = '当前：' + (stageNames[stage] || stage) + ' · ' + (online ? 'HCY02 在线' : '等待本机接单');
+    if(job.status === 'done' && shownResultJob !== job.id){ shownResultJob = job.id; showJobResult(job); }
+    if(job.status === 'error'){ toast('执行失败：' + (job.error || note || '未知错误')); }
+  }
+  function showJobResult(job){
+    const res = job.result || {};
+    const sb = res.storyboard || {};
+    const title = res.title || sb.title || '表达任务已完成';
+    const sum = $('#jobSummary'), scenesEl = $('#jobScenes'), mask = $('#jobMask');
+    if(!mask) return;
+    $('#jobTitle').textContent = '任务已完成 · ' + title;
+    sum.textContent = res.summary || '任务包已落盘 HCY02';
+    scenesEl.innerHTML = (sb.scenes || []).map(sc =>
+      '<div class="job-scene"><b>'+sc.time+' · '+sc.type+'</b><div>'+sc.headline+
+      (sc.sub ? '<small>'+sc.sub+'</small>' : '') +
+      (sc.visual ? '<small>画面：'+sc.visual+'</small>' : '') +
+      (sc.note ? '<small>人话结论：'+sc.note+'</small>' : '') + '</div></div>'
+    ).join('');
+    mask.classList.add('show'); mask.setAttribute('aria-hidden','false');
+  }
+  function closeJobModal(){ const m=$('#jobMask'); if(m){m.classList.remove('show');m.setAttribute('aria-hidden','true');} }
+  function schedulePoll(jobId, delay){
+    if(pollTimer) clearTimeout(pollTimer);
+    pollTimer = setTimeout(()=>pollJobOnce(jobId), delay);
+  }
+  function pollJobOnce(jobId){
+    if(!jobId) return;
+    fetch(RELAY_URL + '/api/relay/jobs/' + encodeURIComponent(jobId), {cache:'no-store'})
+      .then(r=>r.json().then(d=>{ if(!r.ok || !d.ok) throw new Error((d&&d.error)||('HTTP '+r.status)); return d; }))
+      .then(d=>{
+        const job = d.job || {};
+        updateJobUI(job, d.agent_online);
+        if(job.status === 'done' || job.status === 'error'){
+          liveMode = false; paintLiveBtn();
+          try{ localStorage.removeItem(JOB_KEY); }catch(e){}
+          return;
+        }
+        schedulePoll(jobId, liveMode ? 1500 : 8000);
+      })
+      .catch(err=>{
+        if(liveMode) toast('刷新失败：' + (err.message || err));
+        schedulePoll(jobId, liveMode ? 2500 : 10000);
+      });
+  }
+  function paintLiveBtn(){
+    const b = $('#liveBtn'); if(!b) return;
+    b.classList.toggle('on', liveMode);
+    b.textContent = liveMode ? '实时刷新中 · 点击暂停' : '实时进度';
+  }
+  $('#dispatchBtn').addEventListener('click', ()=>{
+    if(!state.text.trim()){ toast('请先粘贴文案'); openModal('edit'); return; }
+    const btn = $('#dispatchBtn');
+    btn.disabled = true; btn.textContent = '派活中…';
+    $('#etaVal').textContent = '派活中';
+    $('#etaRange').textContent = '正在把任务送入中转队列…';
+    $('#etaNow').textContent = '当前：提交到中转';
+    submitExpressionJob().then(d=>{
+      const jobId = d.job_id || (d.job && d.job.id);
+      if(!jobId) throw new Error('回执里没有任务ID');
+      activeJobId = jobId; shownResultJob = null;
+      try{ localStorage.setItem(JOB_KEY, jobId); }catch(e){}
+      toast('已派活到 HCY02 队列：' + jobId);
+      const task = makeTask(); task.status='relay_queued'; task.jobId=jobId; saveTask(task);
+      liveMode = false; paintLiveBtn();
+      pollJobOnce(jobId);
+    }).catch(err=>{
+      $('#etaVal').textContent = '派活失败'; $('#etaRange').textContent = err.message || String(err);
+      toast('派活失败：' + (err.message || err));
+    }).finally(()=>{ btn.disabled = false; btn.textContent = '派活 HCY02 →'; });
+  });
+  $('#liveBtn').addEventListener('click', ()=>{
+    if(!activeJobId){ toast('还没有派活任务，先点「派活 HCY02 →」'); return; }
+    liveMode = !liveMode; paintLiveBtn();
+    if(liveMode){ toast('已开启实时刷新（每 1.5 秒）'); pollJobOnce(activeJobId); }
+    else { toast('已切回后台低频刷新，完成后会自动显示'); schedulePoll(activeJobId, 8000); }
+  });
+  $('#jobClose').addEventListener('click', closeJobModal);
+  $('#jobMask').addEventListener('click', e=>{ if(e.target === $('#jobMask')) closeJobModal(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeJobModal(); });
+
   function fitStage(){
     const wrap=$('.wrap'); if(!wrap)return;
     const s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
@@ -665,6 +835,9 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:radial-gradient(
   }
   window.addEventListener('resize',fitStage);
   updateCard();
+  refreshRelayStatus();
+  statusTimer = setInterval(refreshRelayStatus, 15000);
+  try{ const saved=localStorage.getItem(JOB_KEY); if(saved){ activeJobId=saved; pollJobOnce(saved); } }catch(e){}
   if(sessionStorage.getItem(AUTH_KEY)==='1') fitStage();
 })();
 </script>
