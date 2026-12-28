@@ -22,11 +22,11 @@
 
 | 01 个人能力画像 | 02 价值势能 |
 |---|---|
-| [![01 个人能力画像操作录屏](docs/showcase/01-profile.jpg)](docs/showcase/01-profile.mp4) | [![02 价值势能操作录屏](docs/showcase/02-value.jpg)](docs/showcase/02-value.mp4) |
-| [▶ 播放「01 个人能力画像」](docs/showcase/01-profile.mp4) | [▶ 播放「02 价值势能」](docs/showcase/02-value.mp4) |
+| [![01 个人能力画像操作录屏](docs/showcase/01-profile.jpg)](https://zhanglingshare.github.io/ling-studio/docs/showcase/01-profile.mp4) | [![02 价值势能操作录屏](docs/showcase/02-value.jpg)](https://zhanglingshare.github.io/ling-studio/docs/showcase/02-value.mp4) |
+| [▶ 播放「01 个人能力画像」](https://zhanglingshare.github.io/ling-studio/docs/showcase/01-profile.mp4) | [▶ 播放「02 价值势能」](https://zhanglingshare.github.io/ling-studio/docs/showcase/02-value.mp4) |
 | **04 精准表达与传播** | **07 认知武器库** |
-| [![04 精准表达与传播操作录屏](docs/showcase/04-command.jpg)](docs/showcase/04-command.mp4) | [![07 认知武器库操作录屏](docs/showcase/07-methods.jpg)](docs/showcase/07-methods.mp4) |
-| [▶ 播放「04 精准表达与传播」](docs/showcase/04-command.mp4) | [▶ 播放「07 认知武器库」](docs/showcase/07-methods.mp4) |
+| [![04 精准表达与传播操作录屏](docs/showcase/04-command.jpg)](https://zhanglingshare.github.io/ling-studio/docs/showcase/04-command.mp4) | [![07 认知武器库操作录屏](docs/showcase/07-methods.jpg)](https://zhanglingshare.github.io/ling-studio/docs/showcase/07-methods.mp4) |
+| [▶ 播放「04 精准表达与传播」](https://zhanglingshare.github.io/ling-studio/docs/showcase/04-command.mp4) | [▶ 播放「07 认知武器库」](https://zhanglingshare.github.io/ling-studio/docs/showcase/07-methods.mp4) |
 
 ## 产品边界
 
