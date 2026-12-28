@@ -3,8 +3,6 @@
 name: Daily value pulse (page 02)
 
 on:
-  schedule:
-    - cron: "50 7 * * *"
   workflow_dispatch:
 
 permissions:

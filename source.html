@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>源码获取 · VANO 凌哥工作台</title>
+<style>
+:root{
+  --bg:#04070d; --ink:#edf2f9; --muted:#93a4ba; --faint:#5f7189;
+  --line:rgba(140,175,220,.16); --line2:rgba(255,138,58,.34);
+  --acc:#ff8a3a; --acc2:#ffb066;
+  --sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(1100px 620px at 78% -10%, rgba(255,138,58,.13), transparent 62%),
+    radial-gradient(900px 520px at 8% 108%, rgba(52,104,190,.16), transparent 60%),
+    var(--bg);
+  color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px clamp(20px,4vw,48px);
+}
+.brand{display:flex; align-items:baseline; gap:10px; letter-spacing:.08em}
+.brand b{font-size:16px; font-weight:800}
+.brand span{color:var(--acc); font-family:var(--mono); font-weight:700}
+.brand small{color:var(--faint); font-size:11px; letter-spacing:.18em}
+.back{font-size:13px; color:var(--muted); border-bottom:1px solid transparent; transition:.18s}
+.back:hover{color:var(--acc2); border-color:var(--acc2)}
+main{flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px 70px}
+.card{
+  width:min(640px,100%);
+  background:linear-gradient(160deg, rgba(15,25,42,.88), rgba(6,12,22,.94));
+  border:1px solid var(--line); border-radius:22px;
+  padding:clamp(28px,4.6vw,54px);
+  box-shadow:0 34px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.kicker{
+  margin:0 0 18px; font-family:var(--mono); font-size:11px; letter-spacing:.22em;
+  color:var(--acc); text-transform:uppercase;
+}
+h1{margin:0; font-size:clamp(30px,4.6vw,46px); line-height:1.16; font-weight:800; letter-spacing:-.01em}
+h1 em{font-style:normal; color:var(--acc); }
+.lede{margin:18px 0 0; color:var(--muted); font-size:15px; line-height:1.85}
+form{display:flex; gap:10px; margin-top:30px}
+input[type=password]{
+  flex:1; min-width:0; height:52px; padding:0 18px;
+  border-radius:12px; border:1px solid var(--line);
+  background:rgba(4,9,17,.72); color:var(--ink);
+  font-size:15px; letter-spacing:.04em; outline:none; transition:.18s;
+}
+input[type=password]:focus{border-color:var(--line2); box-shadow:0 0 0 3px rgba(255,138,58,.12)}
+button,.dl{
+  height:52px; padding:0 24px; border-radius:12px; border:1px solid transparent;
+  background:linear-gradient(135deg,var(--acc),#ff9d4d); color:#160d04;
+  font-size:14px; font-weight:800; letter-spacing:.04em; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  transition:.18s; white-space:nowrap; font-family:var(--sans);
+}
+button:hover,.dl:hover{filter:brightness(1.08); transform:translateY(-1px)}
+.msg{margin:14px 0 0; min-height:20px; font-size:13px; color:#ff7a6a}
+.msg.ok{color:#7fe0a8}
+.hint{margin:22px 0 0; font-size:12px; color:var(--faint); letter-spacing:.02em}
+.ok-card h1{font-size:clamp(28px,4.2vw,42px)}
+.dl{margin-top:26px; width:100%; box-sizing:border-box}
+.link{
+  margin-top:18px; background:none; border:none; color:var(--faint);
+  font-size:12px; text-decoration:underline; cursor:pointer; padding:0; height:auto;
+  font-weight:400;
+}
+.link:hover{color:var(--muted); transform:none; filter:none}
+.foot{padding:0 20px 26px; text-align:center; color:var(--faint); font-size:11px; letter-spacing:.08em}
+@media (max-width:520px){
+  form{flex-direction:column}
+  button{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="./v42/000.html"><b>VANO</b><span>//</span><small>凌哥工作台</small></a>
+  <a class="back" href="./v42/000.html">返回产品门户 ↗</a>
+</div>
+<main>
+  <section class="card" id="gate">
+    <p class="kicker">Source Access · 源码获取</p>
+    <h1>这份作品，<br><em>只展示结果。</em></h1>
+    <p class="lede">VANO 的源码与工程文件不提供公开下载。<br>作者本人设备可直接进入；其他设备需要授权密码。</p>
+    <form id="form" autocomplete="off">
+      <input id="pwd" type="password" placeholder="请输入授权密码" aria-label="授权密码" autocomplete="off">
+      <button type="submit" id="go">验证并进入 ↗</button>
+    </form>
+    <p class="msg" id="msg" role="alert"></p>
+    <p class="hint">授权仅限本人设备与已获授权的设备 · 请勿转发</p>
+  </section>
+
+  <section class="card ok-card" id="ok" hidden>
+    <p class="kicker">Source Access · 已授权</p>
+    <h1>欢迎回来，<em>凌哥。</em></h1>
+    <p class="lede">本设备已通过授权，可直接获取完整源码包。</p>
+    <a class="dl" id="dl" href="#" target="_blank" rel="noopener">获取源码包 · ZIP ↗</a>
+    <button class="link" id="out" type="button">退出本设备授权</button>
+    <p class="hint">授权仅限本人设备与已获授权的设备 · 请勿转发</p>
+  </section>
+</main>
+<div class="foot">© 张凌 · VANO 凌哥工作台</div>
+
+<script>
+function sha256(ascii) {
+  function rightRotate(value, amount) {
+    return (value >>> amount) | (value << (32 - amount));
+  }
+  var mathPow = Math.pow;
+  var maxWord = mathPow(2, 32);
+  var i, j;
+  var result = '';
+  var words = [];
+  var asciiBitLength = ascii.length * 8;
+  var hash = sha256.h = sha256.h || [];
+  var k = sha256.k = sha256.k || [];
+  var primeCounter = k.length;
+  var isComposite = {};
+  for (var candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += '\x80';
+  while (ascii.length % 64 - 56) ascii += '\x00';
+  for (i = 0; i < ascii.length; i++) {
+    j = ascii.charCodeAt(i);
+    if (j >> 8) return '';
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = ((asciiBitLength / maxWord) | 0);
+  words[words.length] = (asciiBitLength);
+  for (j = 0; j < words.length;) {
+    var w = words.slice(j, j += 16);
+    var oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      var w15 = w[i - 15], w2 = w[i - 2];
+      var a = hash[0], e = hash[4];
+      var temp1 = hash[7]
+        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+          w[i - 16]
+          + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+          + w[i - 7]
+          + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+        ) | 0);
+      var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      var b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? 0 : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+(function(){
+  var PWDH = '107bac38275cf8427011fddc0aa227ebf00b797d4b2c4c41b724f917fe3b6326';
+  var DEVH = '4f533c13b0812ec133482b76beee67577b79503d4711e3d082e3ebffbf040857';
+  var KEY = 'vano_src_ok_v1';
+  var CONTENT = 'https://github.com/zhanglingshare/ling-studio/archive/refs/heads/main.zip';
+  var gate = document.getElementById('gate');
+  var ok = document.getElementById('ok');
+  var msg = document.getElementById('msg');
+  var pwd = document.getElementById('pwd');
+  var form = document.getElementById('form');
+  var dl = document.getElementById('dl');
+
+  function granted(){ try{ return localStorage.getItem(KEY) === '1'; }catch(e){ return false; } }
+  function show(){
+    gate.hidden = true; ok.hidden = false;
+    dl.setAttribute('href', CONTENT);
+  }
+  function checkDeviceParam(){
+    try{
+      var k = new URLSearchParams(location.search).get('k');
+      if(!k) return;
+      if(sha256('vano-device:' + k) === DEVH){
+        localStorage.setItem(KEY, '1');
+        try{ history.replaceState(null, '', location.pathname); }catch(e){}
+      }
+    }catch(e){}
+  }
+  checkDeviceParam();
+  if(granted()) show();
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var v = pwd.value.trim();
+    if(!v){ msg.textContent = '请输入授权密码。'; return; }
+    if(sha256('vano-src:' + v) === PWDH){
+      try{ localStorage.setItem(KEY, '1'); }catch(e){}
+      msg.textContent = ''; show();
+    }else{
+      msg.textContent = '密码不正确，未通过验证。';
+      pwd.select();
+    }
+  });
+  document.getElementById('out').addEventListener('click', function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    ok.hidden = true; gate.hidden = false; pwd.value = ''; msg.textContent = '';
+  });
+})();
+</script>
+</body>
+</html>
