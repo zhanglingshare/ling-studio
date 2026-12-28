@@ -1,34 +1,40 @@
-# VANO · 公共产品门户
+# 凌哥工作台 · LING STUDIO
 
-VANO 是统一产品品牌。`000` 页是 VANO 公共产品门户，用于展示产品与客户实例。
+> **复杂交给系统，判断留给人。**
 
-## 客户实例
+凌哥工作台以“复杂交给系统，判断留给人”为理念，探索智能时代个人与组织更从容的协作方式。它把目标交办、资料研判、经营分析、成果复核和决策留痕汇聚为统一入口，让重要事项有依据、有过程、有结果。使用者不再被工具和流程牵着走，而能减少杂事干扰、提升判断质量，把时间还给真正重要的人和事。
 
-- **凌哥工作台**（客户编号 20260001）
-- **宇泰李国强工作室**（客户编号 20260002）
+**公网访问：** https://zhanglingshare.github.io/ling-studio/v42/index.html
 
-两个客户实例彼此独立；`000` 页仅展示李国强工作室，不提供其工作台入口。
+![凌哥工作台首页](docs/showcase/ling-home.jpg)
 
-## 页面地址
+## 关键页面
 
-- VANO 000 产品门户（根入口）：https://zhanglingshare.github.io/ling-studio/
-- VANO 000 产品门户（直达）：https://zhanglingshare.github.io/ling-studio/v42/000.html
-- 凌哥工作台（20260001）：https://zhanglingshare.github.io/ling-studio/v42/
+| 首页 · 你好，我是凌哥 | 01 个人能力画像 · 能力地形图 |
+|---|---|
+| ![首页](docs/showcase/ling-home.jpg) | ![个人能力画像](docs/showcase/01-profile.jpg) |
+| **02 价值势能 · 作品与实例** | **04 精准表达与传播 · 传播总控台** |
+| ![价值势能](docs/showcase/02-value.jpg) | ![精准表达与传播](docs/showcase/04-command.jpg) |
+| **07 认知武器库 · 方法与复用** | **更多页面** |
+| ![认知武器库](docs/showcase/07-methods.jpg) | 从首页进入工作台，查看个人画像、价值势能、探索空间、精准表达与传播、创意设计局、调度中心与研判室。 |
 
-## 本地运行
+## 操作录屏
 
-```bash
-npm install
-npm test
-npm run dev
-```
+| 01 个人能力画像 | 02 价值势能 |
+|---|---|
+| [![01 个人能力画像操作录屏](docs/showcase/01-profile.jpg)](docs/showcase/01-profile.mp4) | [![02 价值势能操作录屏](docs/showcase/02-value.jpg)](docs/showcase/02-value.mp4) |
+| [▶ 播放「01 个人能力画像」](docs/showcase/01-profile.mp4) | [▶ 播放「02 价值势能」](docs/showcase/02-value.mp4) |
+| **04 精准表达与传播** | **07 认知武器库** |
+| [![04 精准表达与传播操作录屏](docs/showcase/04-command.jpg)](docs/showcase/04-command.mp4) | [![07 认知武器库操作录屏](docs/showcase/07-methods.jpg)](docs/showcase/07-methods.mp4) |
+| [▶ 播放「04 精准表达与传播」](docs/showcase/04-command.mp4) | [▶ 播放「07 认知武器库」](docs/showcase/07-methods.mp4) |
 
-浏览器打开 http://127.0.0.1:43123 。
+## 产品边界
 
-## 发布
+- 对外只展示产品与公开体验，不提供源码下载；源码、部署资料与客户配置仅面向授权设备和管理员。
+- 页面中的能力分数、作品与实例均为产品演示与作品记录，不是独立测评结果。
+- 公开体验入口仅包含产品展示内容，不包含客户私有数据。
 
-当前仓库的 GitHub Pages 从 `main` 根目录读取。发布前运行：
+## 关联入口
 
-```bash
-npm run pages:publish
-```
+- VANO 公共产品门户：https://zhanglingshare.github.io/ling-studio/
+- 李国强工作台（宇泰）：https://github.com/zhanglingshare/yutai-chairman-workbench
