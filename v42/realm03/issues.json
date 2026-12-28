@@ -1,5 +1,44 @@
 [
   {
+    "date": "2026-12-27",
+    "folder": "weeks/2026-12-27",
+    "master": "week.mp4",
+    "format": "720p · 30 fps",
+    "project": "recent",
+    "works": [
+      {
+        "title": "生日帽 · 帽沿去哪儿了",
+        "label": "生日帽",
+        "id": "hat",
+        "seconds": 13,
+        "desc": "沿金线剪开帽子，把纸慢慢铺平。猜猜扇形的哪条边会变成帽沿，再卷回去看。",
+        "action": "剪开看看",
+        "href": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/birthday-hat.html",
+        "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/d616734c2eb96ac692dc128044c5babd40778c65"
+      },
+      {
+        "title": "乒乓球筒 · 圆盖滚一圈",
+        "label": "乒乓球筒",
+        "id": "tube",
+        "seconds": 26,
+        "desc": "让圆盖贴着尺子滚一圈，再拉动滑杆裁纸。纸短了会留缝，长了会重叠，多少厘米刚好包住球筒？",
+        "action": "滚一圈",
+        "href": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/ball-tube.html",
+        "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/5078773c254a725a768c2b6f3cad1730ab809873"
+      },
+      {
+        "title": "山茶盒 · 有两片盖还会漏？",
+        "label": "山茶盒",
+        "id": "tea",
+        "seconds": 32,
+        "desc": "红花盖和金叶盖叠在了同一头。倒一倒，看茶叶从哪儿漏出来。只挪动金叶盖，折好再倒一次。",
+        "action": "动手修盒",
+        "href": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/tea-box.html",
+        "source": "https://github.com/zhanglingshare/grade7-math-visualized/commit/755d60f6b55298b0cb2bd15a65aa22a06529a96e"
+      }
+    ]
+  },
+  {
     "date": "2026-12-20",
     "folder": "weeks/2026-12-20",
     "master": "week.mp4",
