@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "scan_version": "design-audit-2.1",
-  "date": "2026-12-27",
-  "generated_at": "2026-12-27 09:54:28",
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28 10:23:13",
   "timezone": "Asia/Shanghai",
   "is_sample": false,
   "summary": {
     "pages_total": 9,
     "pages_scanned": 9,
     "views": 2,
-    "findings": 19,
+    "findings": 22,
     "counts": {
       "P0": 0,
       "P1": 8,
-      "P2": 11
+      "P2": 14
     },
-    "health": 89,
+    "health": 88,
     "status": "待修",
     "vision_review": {
       "enabled": false,
@@ -55,11 +55,11 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261227-01"
+        "AUD-261228-01"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-27/00-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-27/00-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-28/00-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-28/00-mobile.jpg"
       }
     },
     {
@@ -84,12 +84,12 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261227-02",
-        "AUD-261227-03"
+        "AUD-261228-02",
+        "AUD-261228-03"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-27/01-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-27/01-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-28/01-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-28/01-mobile.jpg"
       }
     },
     {
@@ -97,29 +97,32 @@
       "name": "价值势能",
       "route": "v42/02-editorial.html",
       "status": "待修",
-      "health": 89,
+      "health": 80,
       "counts": {
         "P0": 0,
         "P1": 1,
-        "P2": 1
+        "P2": 4
       },
       "dimensions": {
         "稳定性": 0,
         "布局": 0,
         "排版": 1,
-        "对比度": 0,
+        "对比度": 1,
         "移动触控": 1,
-        "可达性": 0,
-        "动效": 0,
+        "可达性": 1,
+        "动效": 1,
         "内容": 0
       },
       "findings": [
-        "AUD-261227-04",
-        "AUD-261227-05"
+        "AUD-261228-04",
+        "AUD-261228-05",
+        "AUD-261228-06",
+        "AUD-261228-07",
+        "AUD-261228-08"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-27/02-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-27/02-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-28/02-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-28/02-mobile.jpg"
       }
     },
     {
@@ -144,11 +147,11 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261227-06"
+        "AUD-261228-09"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-27/03-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-27/03-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-28/03-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-28/03-mobile.jpg"
       }
     },
     {
@@ -173,13 +176,13 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261227-07",
-        "AUD-261227-08",
-        "AUD-261227-09"
+        "AUD-261228-10",
+        "AUD-261228-11",
+        "AUD-261228-12"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-27/04-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-27/04-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-28/04-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-28/04-mobile.jpg"
       }
     },
     {
@@ -204,11 +207,11 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261227-10"
+        "AUD-261228-13"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-27/05-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-27/05-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-28/05-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-28/05-mobile.jpg"
       }
     },
     {
@@ -233,13 +236,13 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261227-11",
-        "AUD-261227-12",
-        "AUD-261227-13"
+        "AUD-261228-14",
+        "AUD-261228-15",
+        "AUD-261228-16"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-27/06-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-27/06-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-28/06-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-28/06-mobile.jpg"
       }
     },
     {
@@ -264,13 +267,13 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261227-14",
-        "AUD-261227-15",
-        "AUD-261227-16"
+        "AUD-261228-17",
+        "AUD-261228-18",
+        "AUD-261228-19"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-27/07-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-27/07-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-28/07-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-28/07-mobile.jpg"
       }
     },
     {
@@ -295,13 +298,13 @@
         "内容": 0
       },
       "findings": [
-        "AUD-261227-17",
-        "AUD-261227-18",
-        "AUD-261227-19"
+        "AUD-261228-20",
+        "AUD-261228-21",
+        "AUD-261228-22"
       ],
       "shots": {
-        "desktop": "audit-evidence/2026-12-27/home-desktop.jpg",
-        "mobile": "audit-evidence/2026-12-27/home-mobile.jpg"
+        "desktop": "audit-evidence/2026-12-28/home-desktop.jpg",
+        "mobile": "audit-evidence/2026-12-28/home-mobile.jpg"
       }
     }
   ],
@@ -317,12 +320,12 @@
       "viewport": "mobile",
       "selector": "#lgOpeningSound",
       "count": 7,
-      "screenshot": "audit-evidence/2026-12-27/00-mobile.jpg",
-      "id": "AUD-261227-01",
+      "screenshot": "audit-evidence/2026-12-28/00-mobile.jpg",
+      "id": "AUD-261228-01",
       "page_id": "00",
       "page_name": "门户首页",
       "route": "v42/index.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "small_primary_targets",
@@ -335,12 +338,12 @@
       "viewport": "mobile",
       "selector": "button.ling-menu-btn",
       "count": 10,
-      "screenshot": "audit-evidence/2026-12-27/01-mobile.jpg",
-      "id": "AUD-261227-02",
+      "screenshot": "audit-evidence/2026-12-28/01-mobile.jpg",
+      "id": "AUD-261228-02",
       "page_id": "01",
       "page_name": "个人画像",
       "route": "v42/01.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "tiny_text",
@@ -353,48 +356,102 @@
       "viewport": "desktop/mobile",
       "selector": "div.k",
       "count": 12,
-      "screenshot": "audit-evidence/2026-12-27/01-desktop.jpg",
-      "id": "AUD-261227-03",
+      "screenshot": "audit-evidence/2026-12-28/01-desktop.jpg",
+      "id": "AUD-261228-03",
       "page_id": "01",
       "page_name": "个人画像",
       "route": "v42/01.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "small_primary_targets",
       "severity": "P1",
       "dimension": "移动触控",
       "title": "手机端核心控件热区低于 44px",
-      "detail": "手机 390：1 个核心控件 <44×44px · button「打开工作台导航」40×40",
+      "detail": "手机 390：1 个核心控件 <44×44px · button「⟳ 实时更新」73×25",
       "suggestion": "保持视觉尺寸可不变，用 padding / 伪元素 / 外层 label 把核心可点击热区补到 ≥44×44px。",
       "acceptance": "复测手机 390：主要按钮/输入/切换热区均 ≥44×44px，且不互相重叠。",
       "viewport": "mobile",
-      "selector": "button.ling-menu-btn",
+      "selector": "button.lb-btn",
       "count": 1,
-      "screenshot": "audit-evidence/2026-12-27/02-mobile.jpg",
-      "id": "AUD-261227-04",
+      "screenshot": "audit-evidence/2026-12-28/02-mobile.jpg",
+      "id": "AUD-261228-04",
       "page_id": "02",
       "page_name": "价值势能",
       "route": "v42/02-editorial.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "tiny_text",
       "severity": "P2",
       "dimension": "排版",
       "title": "存在小于 10px 的辅助文字",
-      "detail": "桌面 1440：21 处文字 <10px · 「区间」9.5px; 「MONTHLY」9.5px; 「2026-12-28 00…」9.5px ｜ 手机 390：34 处文字 <10px · 「02 VALUE MOME…」9.5px; 「/」9.5px; 「12.25 – 12.27」9.5px",
+      "detail": "桌面 1440：38 处文字 <10px · 「AI 只提候选，按钮在人手里」9.5px; 「经营数据留自己机房」9.5px; 「三道闸门先过滤再放行」9.5px ｜ 手机 390：68 处文字 <10px · 「2026-12-28 07…」9.5px; 「·」9.5px; 「25 仓库」9.5px",
       "suggestion": "辅助标签不低于 10px；优先精简文案或提高层级，而不是继续缩小字。",
       "acceptance": "复测 桌面 1440：需阅读的文字 ≥10px（装饰性微型标记单独标注）。",
       "viewport": "desktop/mobile",
-      "selector": "span.rl",
-      "count": 55,
-      "screenshot": "audit-evidence/2026-12-27/02-desktop.jpg",
-      "id": "AUD-261227-05",
+      "selector": "small",
+      "count": 106,
+      "screenshot": "audit-evidence/2026-12-28/02-desktop.jpg",
+      "id": "AUD-261228-05",
       "page_id": "02",
       "page_name": "价值势能",
       "route": "v42/02-editorial.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
+    },
+    {
+      "rule": "contrast",
+      "severity": "P2",
+      "dimension": "对比度",
+      "title": "首屏文字对比度不足",
+      "detail": "桌面 1440：3 处低于 WCAG AA · 「LING STUDIO / 02」3.96:1 (需 4.5:1); 「LIVE · 真实运行」3.96:1 (需 4.5:1); 「真实录屏 / 视频 · 自动轮…」3.96:1 (需 4.5:1)",
+      "suggestion": "提升文字/背景明度差至正文 ≥4.5:1、辅助说明 ≥3:1；不要只加粗或换更亮装饰。",
+      "acceptance": "复测 桌面 1440：核心文本对比度 ≥4.5:1，辅助说明 ≥3:1。",
+      "viewport": "desktop",
+      "selector": "small",
+      "count": 3,
+      "screenshot": "audit-evidence/2026-12-28/02-desktop.jpg",
+      "id": "AUD-261228-06",
+      "page_id": "02",
+      "page_name": "价值势能",
+      "route": "v42/02-editorial.html",
+      "date": "2026-12-28"
+    },
+    {
+      "rule": "focus_visible",
+      "severity": "P2",
+      "dimension": "可达性",
+      "title": "未检测到 focus-visible 焦点样式",
+      "detail": "桌面 1440：样式表中 :focus-visible 规则 = 0（共 308 条规则） ｜ 手机 390：样式表中 :focus-visible 规则 = 0（共 308 条规则）",
+      "suggestion": "为按钮、链接、输入补统一的 :focus-visible 外轮廓；不要移除键盘焦点。",
+      "acceptance": "复测 桌面 1440：:focus-visible 规则存在，键盘 Tab 焦点可见。",
+      "viewport": "desktop/mobile",
+      "selector": "button,a,input",
+      "count": 2,
+      "screenshot": "audit-evidence/2026-12-28/02-desktop.jpg",
+      "id": "AUD-261228-07",
+      "page_id": "02",
+      "page_name": "价值势能",
+      "route": "v42/02-editorial.html",
+      "date": "2026-12-28"
+    },
+    {
+      "rule": "reduced_motion",
+      "severity": "P2",
+      "dimension": "动效",
+      "title": "未检测到 reduced-motion 降级",
+      "detail": "桌面 1440：样式表中 prefers-reduced-motion 规则 = 0 ｜ 手机 390：样式表中 prefers-reduced-motion 规则 = 0",
+      "suggestion": "为非必要动画补 @media(prefers-reduced-motion:reduce){animation:none;transition:none}，保留静态最终态。",
+      "acceptance": "复测 桌面 1440：开启减少动态效果后无持续动画且内容完整。",
+      "viewport": "desktop/mobile",
+      "selector": "@media (prefers-reduced-motion)",
+      "count": 2,
+      "screenshot": "audit-evidence/2026-12-28/02-desktop.jpg",
+      "id": "AUD-261228-08",
+      "page_id": "02",
+      "page_name": "价值势能",
+      "route": "v42/02-editorial.html",
+      "date": "2026-12-28"
     },
     {
       "rule": "small_primary_targets",
@@ -407,12 +464,12 @@
       "viewport": "mobile",
       "selector": "#wbNavBtn",
       "count": 1,
-      "screenshot": "audit-evidence/2026-12-27/03-mobile.jpg",
-      "id": "AUD-261227-06",
+      "screenshot": "audit-evidence/2026-12-28/03-mobile.jpg",
+      "id": "AUD-261228-09",
       "page_id": "03",
       "page_name": "探索空间",
       "route": "v42/index.html#explore",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "small_primary_targets",
@@ -425,12 +482,12 @@
       "viewport": "mobile",
       "selector": "button.ling-menu-btn",
       "count": 1,
-      "screenshot": "audit-evidence/2026-12-27/04-mobile.jpg",
-      "id": "AUD-261227-07",
+      "screenshot": "audit-evidence/2026-12-28/04-mobile.jpg",
+      "id": "AUD-261228-10",
       "page_id": "04",
       "page_name": "精准表达",
       "route": "v42/04-observe.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "tiny_text",
@@ -443,12 +500,12 @@
       "viewport": "desktop/mobile",
       "selector": "div.review-kicker",
       "count": 59,
-      "screenshot": "audit-evidence/2026-12-27/04-desktop.jpg",
-      "id": "AUD-261227-08",
+      "screenshot": "audit-evidence/2026-12-28/04-desktop.jpg",
+      "id": "AUD-261228-11",
       "page_id": "04",
       "page_name": "精准表达",
       "route": "v42/04-observe.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "contrast",
@@ -461,12 +518,12 @@
       "viewport": "desktop",
       "selector": "span.slash",
       "count": 6,
-      "screenshot": "audit-evidence/2026-12-27/04-desktop.jpg",
-      "id": "AUD-261227-09",
+      "screenshot": "audit-evidence/2026-12-28/04-desktop.jpg",
+      "id": "AUD-261228-12",
       "page_id": "04",
       "page_name": "精准表达",
       "route": "v42/04-observe.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "tiny_text",
@@ -479,12 +536,12 @@
       "viewport": "desktop/mobile",
       "selector": "span.mlabel",
       "count": 41,
-      "screenshot": "audit-evidence/2026-12-27/05-desktop.jpg",
-      "id": "AUD-261227-10",
+      "screenshot": "audit-evidence/2026-12-28/05-desktop.jpg",
+      "id": "AUD-261228-13",
       "page_id": "05",
       "page_name": "产业决策推演",
       "route": "v42/research/05.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "small_primary_targets",
@@ -497,12 +554,12 @@
       "viewport": "mobile",
       "selector": "#liveBtn",
       "count": 2,
-      "screenshot": "audit-evidence/2026-12-27/06-mobile.jpg",
-      "id": "AUD-261227-11",
+      "screenshot": "audit-evidence/2026-12-28/06-mobile.jpg",
+      "id": "AUD-261228-14",
       "page_id": "06",
       "page_name": "数学馆",
       "route": "v42/research/06.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "tiny_text",
@@ -515,12 +572,12 @@
       "viewport": "desktop/mobile",
       "selector": "span.mlabel",
       "count": 256,
-      "screenshot": "audit-evidence/2026-12-27/06-desktop.jpg",
-      "id": "AUD-261227-12",
+      "screenshot": "audit-evidence/2026-12-28/06-desktop.jpg",
+      "id": "AUD-261228-15",
       "page_id": "06",
       "page_name": "数学馆",
       "route": "v42/research/06.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "focus_visible",
@@ -533,12 +590,12 @@
       "viewport": "desktop/mobile",
       "selector": "button,a,input",
       "count": 2,
-      "screenshot": "audit-evidence/2026-12-27/06-desktop.jpg",
-      "id": "AUD-261227-13",
+      "screenshot": "audit-evidence/2026-12-28/06-desktop.jpg",
+      "id": "AUD-261228-16",
       "page_id": "06",
       "page_name": "数学馆",
       "route": "v42/research/06.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "small_primary_targets",
@@ -551,12 +608,12 @@
       "viewport": "mobile",
       "selector": "button.ling-menu-btn",
       "count": 1,
-      "screenshot": "audit-evidence/2026-12-27/07-mobile.jpg",
-      "id": "AUD-261227-14",
+      "screenshot": "audit-evidence/2026-12-28/07-mobile.jpg",
+      "id": "AUD-261228-17",
       "page_id": "07",
       "page_name": "创意设计局",
       "route": "v42/design07/index.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "tiny_text",
@@ -569,12 +626,12 @@
       "viewport": "desktop/mobile",
       "selector": "div.m00-duo-label",
       "count": 498,
-      "screenshot": "audit-evidence/2026-12-27/07-desktop.jpg",
-      "id": "AUD-261227-15",
+      "screenshot": "audit-evidence/2026-12-28/07-desktop.jpg",
+      "id": "AUD-261228-18",
       "page_id": "07",
       "page_name": "创意设计局",
       "route": "v42/design07/index.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "contrast",
@@ -587,12 +644,12 @@
       "viewport": "desktop",
       "selector": "span.tag",
       "count": 2,
-      "screenshot": "audit-evidence/2026-12-27/07-desktop.jpg",
-      "id": "AUD-261227-16",
+      "screenshot": "audit-evidence/2026-12-28/07-desktop.jpg",
+      "id": "AUD-261228-19",
       "page_id": "07",
       "page_name": "创意设计局",
       "route": "v42/design07/index.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "small_primary_targets",
@@ -605,12 +662,12 @@
       "viewport": "mobile",
       "selector": "button.admin-chip",
       "count": 2,
-      "screenshot": "audit-evidence/2026-12-27/home-mobile.jpg",
-      "id": "AUD-261227-17",
+      "screenshot": "audit-evidence/2026-12-28/home-mobile.jpg",
+      "id": "AUD-261228-20",
       "page_id": "总",
       "page_name": "调度中心",
       "route": "v42/dispatch.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "tiny_text",
@@ -623,12 +680,12 @@
       "viewport": "desktop/mobile",
       "selector": "span",
       "count": 132,
-      "screenshot": "audit-evidence/2026-12-27/home-desktop.jpg",
-      "id": "AUD-261227-18",
+      "screenshot": "audit-evidence/2026-12-28/home-desktop.jpg",
+      "id": "AUD-261228-21",
       "page_id": "总",
       "page_name": "调度中心",
       "route": "v42/dispatch.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     },
     {
       "rule": "contrast",
@@ -641,12 +698,12 @@
       "viewport": "mobile",
       "selector": "em",
       "count": 7,
-      "screenshot": "audit-evidence/2026-12-27/home-mobile.jpg",
-      "id": "AUD-261227-19",
+      "screenshot": "audit-evidence/2026-12-28/home-mobile.jpg",
+      "id": "AUD-261228-22",
       "page_id": "总",
       "page_name": "调度中心",
       "route": "v42/dispatch.html",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
     }
   ]
 }
