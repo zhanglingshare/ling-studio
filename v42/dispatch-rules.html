@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04080d">
+<link rel="icon" href="data:,">
+<title>规矩与实时流程 · 调度中心子页 · 凌哥工作台</title>
+<meta name="description" content="调度中心子页：规矩是活的（版本化、按证据升级），流程是实的（实时亮灯、打回有因）。">
+<style>
+  :root{
+    --bg:#04080d; --panel:#0a121c; --panel-2:#0d1826; --line:rgba(154,188,224,.16); --line-strong:rgba(166,199,233,.30);
+    --text:#f2f7fc; --text-2:#b3c4d5; --text-3:#7b90a5;
+    --amber:#ff9f43; --cyan:#7bd1fa; --mint:#6fe3b6; --red:#ff8d7e; --violet:#a99cff;
+    --sans:"Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:"DejaVu Sans Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 620px at 12% -8%,#102135 0%,transparent 58%),radial-gradient(900px 560px at 96% 0%,#171a33 0%,transparent 55%),var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button,select,input{font:inherit;color:inherit}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .wrap{max-width:1480px;margin:0 auto;padding:22px 26px 64px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff9f43,#ff6a3d);display:grid;place-items:center;font-weight:900;color:#08101d;font-size:15px;box-shadow:0 0 22px rgba(255,159,67,.35)}
+  .crumb{font-size:12px;color:var(--text-3);letter-spacing:.06em}
+  .crumb b{color:var(--cyan);font-weight:600}
+  .title{font-size:21px;font-weight:800;letter-spacing:.02em;margin-top:2px}
+  .title small{font-size:12px;color:var(--amber);font-weight:600;margin-left:10px;letter-spacing:.08em}
+  .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav a,.nav span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--text-2);background:rgba(10,18,28,.7)}
+  .nav a:hover{border-color:var(--line-strong);color:#fff}
+  .nav .on{color:#ffd9b0;border-color:rgba(255,159,67,.5);background:rgba(255,159,67,.1)}
+  .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:18px}
+  @media(max-width:960px){.hero{grid-template-columns:1fr}}
+  .card{background:linear-gradient(160deg,rgba(13,24,38,.92),rgba(8,14,23,.96));border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--text-3)}
+  .hero h1{font-size:26px;line-height:1.35;margin:8px 0 8px;letter-spacing:.01em}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.85}
+  .principle{display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .principle .line{font-size:13px;color:var(--text-2);line-height:1.7;padding-left:12px;border-left:2px solid rgba(123,209,250,.5)}
+  .principle .line b{color:#fff}
+  .sec{margin-top:26px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .sec-head h2{font-size:18px;margin:0;letter-spacing:.02em}
+  .sec-head h2 small{font-size:12px;color:var(--text-3);font-weight:500;margin-left:10px}
+  .sec-head .meta{font-size:12px;color:var(--text-3)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .btn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(12,22,36,.85);color:var(--text-2);font-size:12.5px;cursor:pointer}
+  .btn:hover{border-color:var(--line-strong);color:#fff}
+  .btn.primary{border-color:rgba(255,159,67,.55);color:#ffe0bd;background:rgba(255,159,67,.12)}
+  .field{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-3)}
+  .field input,.field select{background:rgba(7,13,21,.9);border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--text);font-size:12.5px;outline:none}
+  .field input{width:260px}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);background:rgba(9,16,26,.8)}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--text-3);display:inline-block}
+  .pill.ok{border-color:rgba(111,227,182,.45);color:#bff3e2}.pill.ok i{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+  .pill.bad{border-color:rgba(255,141,126,.45);color:#ffc9c1}.pill.bad i{background:var(--red);box-shadow:0 0 8px var(--red)}
+  .pill.warn{border-color:rgba(255,159,67,.45);color:#ffd9b0}.pill.warn i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  /* pipeline */
+  .rail{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px}
+  .node{flex:0 0 auto;min-width:112px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(9,17,28,.9);cursor:pointer;position:relative;transition:.18s}
+  .node:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .node.sel{border-color:rgba(255,159,67,.7);box-shadow:0 8px 26px rgba(255,159,67,.14)}
+  .node .id{font-family:var(--mono);font-size:10.5px;color:var(--text-3);letter-spacing:.08em}
+  .node .nm{font-size:12.5px;font-weight:700;margin-top:3px;line-height:1.35;white-space:normal;max-width:130px}
+  .node .st{font-size:11px;margin-top:7px;display:flex;align-items:center;gap:6px;color:var(--text-3)}
+  .node .st i{width:7px;height:7px;border-radius:50%;background:var(--text-3)}
+  .node[data-state="done"]{border-color:rgba(111,227,182,.34)} .node[data-state="done"] .st i{background:var(--mint);box-shadow:0 0 7px var(--mint)}
+  .node[data-state="running"]{border-color:rgba(255,159,67,.6);animation:pulse 1.8s ease-in-out infinite} .node[data-state="running"] .st i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  .node[data-state="failed"],.node[data-state="blocked"]{border-color:rgba(255,141,126,.6)} .node[data-state="failed"] .st i,.node[data-state="blocked"] .st i{background:var(--red);box-shadow:0 0 8px var(--red)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(255,159,67,0)}50%{box-shadow:0 0 22px rgba(255,159,67,.22)}}
+  .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+  @media(max-width:960px){.grid2{grid-template-columns:1fr}}
+  .kv{font-size:12.5px;color:var(--text-2);line-height:1.8}
+  .kv b{color:#fff}
+  .detail h3{margin:0 0 4px;font-size:15px}
+  .detail .note{margin-top:10px;font-size:13px;color:#ffe0bd;background:rgba(255,159,67,.08);border:1px solid rgba(255,159,67,.25);border-radius:10px;padding:10px 12px;line-height:1.7}
+  .events{max-height:250px;overflow:auto;font-size:12px;line-height:1.75;color:var(--text-2)}
+  .events .ev{padding:6px 0;border-bottom:1px dashed rgba(154,188,224,.1);display:flex;gap:10px}
+  .events .ev time{font-family:var(--mono);color:var(--text-3);flex:0 0 auto}
+  .empty{font-size:12.5px;color:var(--text-3);padding:16px 0}
+  /* rules */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--text-2);cursor:pointer;background:rgba(10,18,28,.7)}
+  .tab.on{color:#ffd9b0;border-color:rgba(255,159,67,.5);background:rgba(255,159,67,.1)}
+  .pack{display:none}.pack.on{display:block}
+  .pack-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .pack-head .pn{font-size:14px;font-weight:700}
+  .pack-head .po{font-size:12px;color:var(--text-3)}
+  .rule{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:rgba(9,16,26,.78)}
+  .rule .rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .rule .rid{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.06em}
+  .rule .rt{font-size:14px;font-weight:700}
+  .badge{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--text-3)}
+  .badge.on{color:#bff3e2;border-color:rgba(111,227,182,.4)}
+  .badge.watch{color:#ffd9b0;border-color:rgba(255,159,67,.45)}
+  .badge.off{color:var(--text-3);text-decoration:line-through}
+  .rule .rows{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;margin-top:10px;font-size:12.5px;line-height:1.75;color:var(--text-2)}
+  .rule .rows .k{color:var(--text-3);font-size:12px}
+  .rule .rows .chg{color:#ffd9b0}
+  .foot{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--text-3);line-height:1.9;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">凌</div>
+      <div>
+        <div class="crumb">凌哥工作台 · <b>调度中心</b> / 规矩与实时流程</div>
+        <div class="title">规矩与流程<small id="regVer">REG v1.15</small></div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="调度中心子页导航">
+      <a href="./dispatch.html">← 调度中心</a>
+      <a href="./dispatch.html#gate">总闸</a>
+      <a href="./dispatch.html#rules">规矩总闸</a>
+      <span class="on">规矩 · 实时流程</span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="card">
+      <div class="kicker">RULES ARE ALIVE · FLOW IS REAL</div>
+      <h1>规矩不是死的，<em>按证据升级</em>；<br>流程不是画的，<em>实时亮灯</em>。</h1>
+      <p>本页是调度中心的子页：上半页看正在跑的流程（拉本机总控 8791 的真实任务账本），下半页看规矩包（版本、状态、防什么风险、最近怎么改）。规矩只写后台真源；04 / 07 前台只引用版本号与结果。</p>
+      <div class="chips">
+        <span class="chip">万物皆为插件</span><span class="chip">一切为目标服务</span><span class="chip">规矩可升级 · 可回退</span><span class="chip">不虚构实时状态</span>
+      </div>
+    </div>
+    <div class="card principle" id="principleBox">
+      <div class="kicker">WHY THIS PAGE</div>
+      <div class="line"><b>规矩归口：</b>md / 提示词 / 页面小字里各写一份，就会互相打架。</div>
+      <div class="line"><b>实时归位：</b>谁在跑、卡在哪、为什么打回，只看这条链路。</div>
+      <div class="line"><b>灵活升级：</b>每条规矩带版本与状态，凌哥一句话就能改，改完记一笔。</div>
+    </div>
+  </section>
+
+  <section class="sec" id="flow">
+    <div class="sec-head">
+      <h2>实时流程 <small>本机总控 8791 · 任务账本（每 5 秒刷新）</small></h2>
+      <div class="meta" id="flowMeta">未连接</div>
+    </div>
+    <div class="toolbar">
+      <span class="pill" id="connPill"><i></i><span id="connText">检测中…</span></span>
+      <label class="field">数据源 <input id="apiInput" placeholder="http://127.0.0.1:8791" spellcheck="false"></label>
+      <label class="field">任务 <select id="taskSel"><option value="">—</option></select></label>
+      <button class="btn" id="btnRefresh" type="button">立即刷新</button>
+      <button class="btn" id="btnSaveApi" type="button">保存数据源</button>
+      <span class="meta" id="lastRefresh" style="font-size:12px;color:var(--text-3)"></span>
+    </div>
+    <div class="rail" id="rail"><div class="empty">连接后显示 J01–J22 节点。</div></div>
+    <div class="grid2">
+      <div class="card detail" id="detailCard">
+        <div class="kicker">NODE DETAIL</div>
+        <div class="empty">点选上方任一节点，查看它的真实状态、备注与回执。</div>
+      </div>
+      <div class="card">
+        <div class="kicker">EVENT STREAM · 最近事件</div>
+        <div class="events" id="events"><div class="empty">尚无事件。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="rules">
+    <div class="sec-head">
+      <h2>规矩库 <small>数据插件 · data/rules/registry.js</small></h2>
+      <div class="meta" id="rulesMeta"></div>
+    </div>
+    <div class="tabs" id="packTabs"></div>
+    <div id="packHost"></div>
+  </section>
+
+  <footer class="foot">
+    <span>规则真源：<span class="mono">v42/data/rules/registry.js</span> · 文字真源：《凌哥工作台_永久技术分工规则》v1.15</span>
+    <span>实时数据：HCY02 本机总控 · 未连接时不显示任何伪造状态</span>
+  </footer>
+</div>
+
+<script src="./assets/vano/customer-registry.js"></script>
+<script src="./data/rules/registry.js"></script>
+<script>
+(function(){
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- 规矩包（静态数据插件） ---------- */
+  const REG = window.LING_RULES_REGISTRY || {version:'—',updated:'—',packs:[]};
+  $('#regVer').textContent = 'REG ' + REG.version;
+  $('#rulesMeta').textContent = '版本 ' + REG.version + ' · 更新 ' + REG.updated + ' · ' + REG.packs.reduce((n,p)=>n+p.rules.length,0) + ' 条';
+  const tabs = $('#packTabs'), host = $('#packHost');
+  REG.packs.forEach((p,i)=>{
+    const b = document.createElement('button');
+    b.className = 'tab' + (i===0?' on':''); b.type='button'; b.dataset.pack = p.id;
+    b.textContent = p.name + ' · ' + p.rules.length;
+    b.onclick = ()=>{ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t===b)); document.querySelectorAll('.pack').forEach(x=>x.classList.toggle('on', x.dataset.pack===p.id)); };
+    tabs.appendChild(b);
+    const badge = s => s==='生效' ? '<span class="badge on">生效</span>' : (s==='停用' ? '<span class="badge off">停用</span>' : '<span class="badge watch">'+esc(s)+'</span>');
+    const div = document.createElement('div');
+    div.className = 'pack' + (i===0?' on':''); div.dataset.pack = p.id;
+    div.innerHTML = '<div class="pack-head"><div><span class="pn">'+esc(p.name)+'</span> <span class="badge watch">'+esc(p.version)+'</span></div><div class="po">归属：'+esc(p.owner)+'</div></div>' +
+      p.rules.map(r=>'<div class="rule"><div class="rh"><span class="rid">'+esc(r.id)+'</span><span class="rt">'+esc(r.title)+'</span>'+badge(r.status)+'<span class="badge">'+esc(r.rev)+'</span></div><div class="rows">' +
+        '<div class="k">防什么风险</div><div>'+esc(r.risk)+'</div>' +
+        '<div class="k">怎么检</div><div>'+esc(r.check)+'</div>' +
+        '<div class="k chg">变更</div><div class="chg">'+esc(r.change)+'</div></div></div>').join('');
+    host.appendChild(div);
+  });
+
+  /* ---------- 实时流程（本机总控 8791） ---------- */
+  const KEY = 'ling.dispatch.rules.api';
+  const defaultApi = (location.protocol==='http:'||location.protocol==='https:') && /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname) ? 'http://127.0.0.1:8791' : '';
+  const qsApi = new URLSearchParams(location.search).get('api');
+  let api = (qsApi || localStorage.getItem(KEY) || defaultApi || '').replace(/\/+$/,'');
+  $('#apiInput').value = api;
+  let tasks = [], curTaskId = '', detail = null, timer = null;
+
+  function setConn(state, text){
+    const pill = $('#connPill'); pill.className = 'pill ' + state; $('#connText').textContent = text;
+  }
+  function stateLabel(s){
+    return ({done:'完成', running:'进行中', pending:'待执行', queued:'排队', failed:'失败', blocked:'阻塞', waiting:'等待', skipped:'跳过'}[s] || s || '未知');
+  }
+  async function getJSON(url, ms=4000){
+    const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), ms);
+    try { const r = await fetch(url, {signal: ctl.signal, cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }
+    finally { clearTimeout(t); }
+  }
+  async function refresh(){
+    if(!api){ setConn('bad','未配置数据源'); $('#flowMeta').textContent='未配置'; return; }
+    try {
+      const list = await getJSON(api + '/api/tasks');
+      tasks = Array.isArray(list) ? list : (list.tasks || list.items || []);
+      setConn('ok','实时连接 · ' + api);
+      const sel = $('#taskSel');
+      if(!curTaskId && tasks.length) curTaskId = tasks[0].id;
+      sel.innerHTML = tasks.length ? tasks.map(t=>'<option value="'+esc(t.id)+'"'+(t.id===curTaskId?' selected':'')+'>'+esc(t.id)+' · '+(esc(t.state||t.status||''))+' · '+esc(t.title||t.name||'')+'</option>').join('') : '<option value="">暂无任务</option>';
+      if(curTaskId){
+        detail = await getJSON(api + '/api/tasks/' + encodeURIComponent(curTaskId));
+        renderFlow();
+        $('#flowMeta').textContent = '任务 ' + curTaskId + ' · ' + (detail.task && detail.task.state || '—');
+      }
+      $('#lastRefresh').textContent = '最后刷新 ' + new Date().toLocaleTimeString('zh-CN',{hour12:false});
+    } catch(e){
+      setConn('bad','实时服务未连接（' + (e && e.name==='AbortError' ? '超时' : (e.message||'失败')) + '）');
+      $('#flowMeta').textContent = '未连接 · 不显示快照冒充实时';
+    }
+  }
+  function renderFlow(){
+    if(!detail) return;
+    const jobs = detail.jobs || [];
+    const rail = $('#rail');
+    rail.innerHTML = jobs.map(j=>{
+      const st = (j.state||'pending').toLowerCase();
+      return '<div class="node'+(j.id===window.__selNode?' sel':'')+'" data-id="'+esc(j.id)+'" data-state="'+esc(st)+'"><div class="id">'+esc(j.id)+'</div><div class="nm">'+esc(j.title||'')+'</div><div class="st"><i></i>'+esc(stateLabel(st))+'</div></div>';
+    }).join('') || '<div class="empty">该任务没有节点。</div>';
+    rail.querySelectorAll('.node').forEach(n=>n.onclick=()=>{ window.__selNode = n.dataset.id; renderFlow(); renderDetail(n.dataset.id); });
+    retitle();
+    const ev = detail.events || [];
+    $('#events').innerHTML = ev.length ? ev.slice(-30).reverse().map(e=>'<div class="ev"><time>'+esc((e.ts||'').replace('T',' ').slice(5,19))+'</time><div>['+esc(e.kind||'')+'] '+esc(e.job_id||'')+' '+esc(e.message||'')+'</div></div>').join('') : '<div class="empty">尚无事件。</div>';
+    if(window.__selNode) renderDetail(window.__selNode);
+  }
+  function retitle(){}
+  function renderDetail(jid){
+    const j = (detail.jobs||[]).find(x=>x.id===jid);
+    const card = $('#detailCard');
+    if(!j){ card.innerHTML='<div class="empty">未找到节点。</div>'; return; }
+    const st = (j.state||'pending').toLowerCase();
+    const arts = (detail.artifacts||[]).filter(a=>a.job_id===jid);
+    const appr = (detail.approvals||[]).filter(a=>String(a.job_id||'')===String(jid));
+    card.innerHTML = '<div class="kicker">NODE DETAIL · '+esc(j.id)+'</div><h3>'+esc(j.title||'')+' <span class="badge '+(st==='done'?'on':(st==='failed'||st==='blocked'?'off':'watch'))+'">'+esc(stateLabel(st))+'</span></h3>'+
+      '<div class="kv" style="margin-top:8px"><b>真实备注：</b>'+esc(j.note||'无')+'</div>'+
+      (arts.length?'<div class="kv" style="margin-top:8px"><b>回执文件：</b><br>'+arts.map(a=>esc(a.label||a.kind||'')+' · <span class="mono">'+esc(a.path||'')+'</span>').join('<br>')+'</div>':'')+
+      (appr.length?'<div class="kv" style="margin-top:8px"><b>拍板记录：</b><br>'+appr.map(a=>esc(a.title||a.type||'')+' · '+esc(a.status||'')+' · '+esc(a.decided_at||'')).join('<br>')+'</div>':'')+
+      '<div class="note">节点状态只来自账本；若与成片实际不符（例如 J13–J21 停在 v2 而线上已发 v3），以规则 R-04-01 / R-WS-02 记为打回项，不在本页篡改。</div>';
+    document.querySelectorAll('.node').forEach(n=>n.classList.toggle('sel', n.dataset.id===jid));
+  }
+  $('#btnSaveApi').onclick = ()=>{ api = $('#apiInput').value.trim().replace(/\/+$/,''); localStorage.setItem(KEY, api); curTaskId=''; refresh(); };
+  $('#btnRefresh').onclick = ()=>refresh();
+  $('#taskSel').onchange = e=>{ curTaskId = e.target.value; window.__selNode=''; refresh(); };
+  refresh();
+  timer = setInterval(()=>{ if(document.visibilityState==='visible') refresh(); }, 5000);
+  window.addEventListener('beforeunload', ()=>clearInterval(timer));
+})();
+</script>
+<script src="./assets/fluent/ling-fluent.js?v=20261226-g1" defer></script>
+</body>
+</html>
