@@ -1,18 +1,38 @@
 {
   "schema": "ling-studio.value-daily.v1",
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T02:22:57.756267+08:00",
-  "generated_at_display": "2026-12-29 02:22",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T07:05:46.065972+08:00",
+  "generated_at_display": "2026-12-31 07:05",
   "timezone": "Asia/Shanghai",
   "scan": {
-    "scan_at": "2026-12-28T17:34:24+00:00",
-    "scan_time": "01:34",
-    "scans_total": 27,
+    "scan_at": "2026-12-30T23:05:23+00:00",
+    "scan_time": "07:05",
+    "scans_total": 28,
     "repos_seen": 25,
-    "changes_today": 4,
-    "changes_recorded": 4,
-    "unchanged": 21,
+    "changes_today": 10,
+    "changes_recorded": 10,
+    "unchanged": 15,
     "active": [
+      {
+        "repo": "boluo-lab",
+        "name": "boluo-lab",
+        "desc": "公开仓库",
+        "kind": "pushed_at_changed",
+        "label": "仓库有新推送",
+        "grade": "A",
+        "time": "07:05",
+        "url": "https://github.com/zhanglingshare/boluo-lab"
+      },
+      {
+        "repo": "boluo-simulator",
+        "name": "博罗产业风洞",
+        "desc": "博罗决策模拟",
+        "kind": "pushed_at_changed",
+        "label": "仓库有新推送",
+        "grade": "A",
+        "time": "07:05",
+        "url": "https://github.com/zhanglingshare/boluo-simulator"
+      },
       {
         "repo": "grade7-math-visualized",
         "name": "林老师数学教室",
@@ -20,48 +40,81 @@
         "kind": "sha_changed",
         "label": "默认分支有新提交",
         "grade": "A",
-        "time": "01:34",
+        "time": "07:05",
         "url": "https://github.com/zhanglingshare/grade7-math-visualized"
+      },
+      {
+        "repo": "huicheng-simulator",
+        "name": "惠城产业风洞",
+        "desc": "惠城决策模拟",
+        "kind": "pushed_at_changed",
+        "label": "仓库有新推送",
+        "grade": "A",
+        "time": "07:05",
+        "url": "https://github.com/zhanglingshare/huicheng-simulator"
       },
       {
         "repo": "huizhou-radar",
         "name": "惠州情报雷达",
         "desc": "八区数据总控",
-        "kind": "sha_changed",
-        "label": "默认分支有新提交",
+        "kind": "pushed_at_changed",
+        "label": "仓库有新推送",
         "grade": "A",
-        "time": "01:34",
+        "time": "07:05",
         "url": "https://github.com/zhanglingshare/huizhou-radar"
       },
       {
         "repo": "ling-studio",
         "name": "凌哥工作台",
         "desc": "工作台与页面系统",
-        "kind": "sha_changed",
-        "label": "默认分支有新提交",
+        "kind": "pushed_at_changed",
+        "label": "仓库有新推送",
         "grade": "A",
-        "time": "01:34",
+        "time": "07:05",
         "url": "https://github.com/zhanglingshare/ling-studio"
+      },
+      {
+        "repo": "longmen-simulator",
+        "name": "龙门产业沙盘",
+        "desc": "龙门决策模拟",
+        "kind": "pushed_at_changed",
+        "label": "仓库有新推送",
+        "grade": "A",
+        "time": "07:05",
+        "url": "https://github.com/zhanglingshare/longmen-simulator"
+      },
+      {
+        "repo": "newzk-simulator",
+        "name": "仲恺云实验室",
+        "desc": "仲恺沙盘云版",
+        "kind": "pushed_at_changed",
+        "label": "仓库有新推送",
+        "grade": "A",
+        "time": "07:05",
+        "url": "https://github.com/zhanglingshare/newzk-simulator"
       },
       {
         "repo": "yutai-chairman-workbench",
         "name": "yutai-chairman-workbench",
-        "desc": "公开仓库",
-        "kind": "sha_changed",
-        "label": "默认分支有新提交",
+        "desc": "李国强工作台 · 宇泰｜先看懂事实，再听人话结论，最后由",
+        "kind": "pushed_at_changed",
+        "label": "仓库有新推送",
         "grade": "A",
-        "time": "01:34",
+        "time": "07:05",
         "url": "https://github.com/zhanglingshare/yutai-chairman-workbench"
+      },
+      {
+        "repo": "zhongkai-simulator",
+        "name": "仲恺区域沙盘",
+        "desc": "仲恺离线沙盘",
+        "kind": "pushed_at_changed",
+        "label": "仓库有新推送",
+        "grade": "A",
+        "time": "07:05",
+        "url": "https://github.com/zhanglingshare/zhongkai-simulator"
       }
     ],
     "history": [
-      {
-        "date": "2026-12-16",
-        "label": "12.16",
-        "changes": 8,
-        "repos": 24,
-        "at": "10:51"
-      },
       {
         "date": "2026-12-17",
         "label": "12.17",
@@ -152,6 +205,13 @@
         "changes": 4,
         "repos": 25,
         "at": "01:34"
+      },
+      {
+        "date": "2026-12-31",
+        "label": "12.31",
+        "changes": 10,
+        "repos": 25,
+        "at": "07:05"
       }
     ],
     "pushes_today": 0
@@ -223,23 +283,23 @@
     ]
   },
   "analysis": {
-    "headline": "4 个项目今天都有新动作",
-    "summary": "25 个公开仓库完成扫描，4 个出现新提交：林老师数学教室、惠州情报雷达、凌哥工作台等。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
+    "headline": "10 个项目今天都有新动作",
+    "summary": "25 个公开仓库完成扫描，10 个出现新提交：boluo-lab、博罗产业风洞、林老师数学教室等。说明手上的作品还在往前推；但代码更新只代表在动手，不等于已经产生实际效果。",
     "moves": [
+      {
+        "repo": "boluo-lab",
+        "label": "仓库有新推送",
+        "meaning": "公开仓库，今天往前推进了一步"
+      },
+      {
+        "repo": "博罗产业风洞",
+        "label": "仓库有新推送",
+        "meaning": "博罗决策模拟，今天往前推进了一步"
+      },
       {
         "repo": "林老师数学教室",
         "label": "默认分支有新提交",
         "meaning": "初一数学可视化，今天往前推进了一步"
-      },
-      {
-        "repo": "惠州情报雷达",
-        "label": "默认分支有新提交",
-        "meaning": "八区数据总控，今天往前推进了一步"
-      },
-      {
-        "repo": "凌哥工作台",
-        "label": "默认分支有新提交",
-        "meaning": "工作台与页面系统，今天往前推进了一步"
       }
     ],
     "watch": [
@@ -256,12 +316,12 @@
     "elapsed_ms": 0
   },
   "image": {
-    "src": "./data/value-daily/2026-12-29-poster.jpg",
-    "file": "2026-12-29-poster.jpg",
+    "src": "./data/value-daily/2026-12-31-poster.jpg",
+    "file": "2026-12-31-poster.jpg",
     "model": "本地数据海报",
     "engine": "本地渲染",
     "quota": null,
-    "generated_at": "2026-12-29T02:22:57.756232+08:00",
+    "generated_at": "2026-12-31T07:05:46.065798+08:00",
     "elapsed_ms": 0,
     "prompt": "fallback poster",
     "source": "fallback"
@@ -271,6 +331,6 @@
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 35
+    "elapsed_ms": 842
   }
 }
