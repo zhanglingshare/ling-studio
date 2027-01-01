@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>07 选题侦察局 · 多学科拆解链</title>
+<link rel="preconnect" href="https://fastly.jsdelivr.net">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<style>
+:root{
+  --bg:#04090d;--bg2:#071218;--panel:rgba(10,23,30,.78);--panel2:rgba(7,17,22,.92);
+  --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.15);
+  --txt:#e7f2f2;--muted:#85a2aa;--dim:#5f7c84;
+  --mint:#5eead4;--gold:#f6c56b;--rose:#fb7185;--sky:#7dd3fc;--violet:#a78bfa;--orange:#ff9a52;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --r:24px;--shadow:0 26px 70px rgba(0,0,0,.46);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;font-size:15px;line-height:1.65}
+::selection{background:rgba(94,234,212,.28);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.bg{position:fixed;inset:0;z-index:-4;background:
+  radial-gradient(900px 620px at 78% 4%,rgba(246,197,107,.13),transparent 62%),
+  radial-gradient(1100px 780px at 4% 18%,rgba(94,234,212,.11),transparent 62%),
+  radial-gradient(900px 820px at 55% 102%,rgba(125,211,252,.09),transparent 64%),#04090d}
+.bg-grid{position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;-webkit-mask-image:radial-gradient(circle at 50% 26%,#000 10%,rgba(0,0,0,.55) 48%,transparent 82%);mask-image:radial-gradient(circle at 50% 26%,#000 10%,rgba(0,0,0,.55) 48%,transparent 82%)}
+.aurora{position:fixed;z-index:-2;border-radius:50%;filter:blur(110px);opacity:.34;pointer-events:none;will-change:transform}
+.aurora.a{width:560px;height:560px;left:-160px;top:12%;background:radial-gradient(circle,#1d9a91,transparent 68%);animation:drift 22s ease-in-out infinite alternate}
+.aurora.b{width:500px;height:500px;right:-140px;top:38%;background:radial-gradient(circle,#8b6425,transparent 68%);animation:drift 26s ease-in-out -8s infinite alternate-reverse}
+.aurora.c{width:540px;height:540px;left:32%;bottom:-220px;background:radial-gradient(circle,#235b7a,transparent 68%);animation:drift 30s ease-in-out -14s infinite alternate}
+@keyframes drift{from{transform:translate3d(-24px,-18px,0) scale(1)}to{transform:translate3d(34px,26px,0) scale(1.12)}}
+.frame{width:min(1320px,calc(100% - 56px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:80;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:linear-gradient(180deg,rgba(4,9,13,.94),rgba(4,9,13,.64));border-bottom:1px solid rgba(255,255,255,.055)}
+.topbar .frame{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:34px;height:34px;position:relative;flex:0 0 auto;transform:rotate(45deg);border-radius:9px;background:conic-gradient(from 140deg,var(--mint),var(--sky),var(--gold),var(--mint));box-shadow:0 0 26px rgba(94,234,212,.28)}
+.brand-mark::after{content:"";position:absolute;inset:7px;border-radius:4px;background:#061116;border:1px solid rgba(255,255,255,.18)}
+.brand-mark::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--mint);z-index:2;box-shadow:0 0 10px var(--mint)}
+.brand-copy{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+.brand-name{font-weight:900;letter-spacing:.1em;font-size:15px;white-space:nowrap}
+.brand-sub{font-size:10px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.topnav{display:flex;align-items:center;gap:6px}
+.topnav a{font-size:12.5px;color:var(--muted);padding:8px 13px;border-radius:999px;transition:.25s;white-space:nowrap}
+.topnav a:hover{color:#fff;background:rgba(255,255,255,.055)}
+.top-right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.live-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(94,234,212,.2);background:rgba(94,234,212,.065);font-size:11.5px;color:#b9f5ed;white-space:nowrap}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.55)}70%{box-shadow:0 0 0 7px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+main{position:relative;z-index:1}
+.hero{padding:70px 0 24px}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:40px;align-items:center}
+.eyebrow{font-size:11.5px;letter-spacing:.22em;color:var(--mint);font-weight:700;text-transform:uppercase}
+.eyebrow.gold{color:var(--gold)}
+h1{font-size:clamp(42px,5.55vw,78px);line-height:1.05;letter-spacing:-.035em;margin:16px 0 20px;font-weight:900}
+h1 .teal{color:var(--mint);text-shadow:0 0 38px rgba(94,234,212,.22)}
+h1 .gold{color:var(--gold);text-shadow:0 0 38px rgba(246,197,107,.2)}
+h1 .line{display:block}
+.lead{font-size:17px;line-height:1.8;color:#c6d9dc;max-width:620px;margin:0 0 18px}
+.lead b{color:var(--gold);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#cfe2e4;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);padding:7px 12px;border-radius:999px}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
+.chip.g i{background:var(--gold)}.chip.v i{background:var(--violet)}.chip.r i{background:var(--rose)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);font-size:13px;font-weight:700;cursor:pointer;transition:.2s;min-height:44px}
+.btn:hover{transform:translateY(-1px);border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.08)}
+.btn.primary{background:linear-gradient(135deg,#5eead4,#b8f5e9);color:#041012;border-color:transparent;box-shadow:0 12px 32px rgba(94,234,212,.18)}
+.tech-note{font-size:11.5px;color:var(--dim);letter-spacing:.06em}
+.viz-card{position:relative;border:1px solid rgba(255,255,255,.1);border-radius:28px;background:linear-gradient(155deg,rgba(12,30,38,.9),rgba(4,12,17,.94));box-shadow:var(--shadow);overflow:hidden;min-height:520px}
+.viz-card::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 20%,rgba(94,234,212,.14),transparent 65%);pointer-events:none}
+.viz-top{position:absolute;left:20px;right:20px;top:18px;display:flex;justify-content:space-between;gap:12px;z-index:3;font-size:11.5px;color:var(--dim);letter-spacing:.08em}
+.viz-top b{color:#d8eeee;font-size:12px;font-weight:700}
+#stack3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;cursor:grab;touch-action:none}
+#stack3d:active{cursor:grabbing}
+.stack-fallback{position:absolute;inset:70px 24px 70px;display:none;flex-direction:column;justify-content:center;gap:10px;z-index:2}
+.stack-fallback.show{display:flex}
+.fb-slab{height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:13px;font-weight:700;background:rgba(255,255,255,.035)}
+.fb-slab span{font-size:11px;color:var(--dim);font-weight:400}
+.fb-funnel{margin:4px auto 0;width:60%;height:54px;clip-path:polygon(0 0,100% 0,70% 100%,30% 100%);background:linear-gradient(180deg,rgba(246,197,107,.6),rgba(246,197,107,.08));border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:700}
+.viz-bottom{position:absolute;left:20px;right:20px;bottom:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:3;font-size:11px;color:var(--dim)}
+.viz-bottom b{color:var(--gold);font-weight:700}
+.viz-legend{position:absolute;left:20px;top:60px;z-index:3;display:flex;flex-direction:column;gap:5px;font-size:10.5px;color:var(--muted)}
+.viz-legend span{display:flex;align-items:center;gap:6px}
+.viz-legend i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.stats{padding:18px 0 10px}
+.stats-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:18px;background:rgba(9,22,28,.62);padding:16px 16px 15px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:14px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--mint);opacity:.85}
+.stat:nth-child(2):after{background:var(--sky)}.stat:nth-child(3):after{background:var(--rose)}.stat:nth-child(4):after{background:var(--gold)}.stat:nth-child(5):after{background:var(--violet)}.stat:nth-child(6):after{background:var(--orange)}
+.stat small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-bottom:7px}
+.stat b{display:block;font-size:28px;line-height:1.05;font-weight:900;letter-spacing:-.02em;color:#f1fbfb}
+.stat b span{font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.stat p{margin:7px 0 0;color:var(--dim);font-size:11px;line-height:1.45}
+section.block{padding:64px 0 10px}
+.section-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:22px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(30px,4.2vw,48px);line-height:1.12;letter-spacing:-.03em;margin:8px 0 8px;font-weight:900}
+.section-head h2 span{color:var(--gold)}
+.section-head p{margin:0;color:var(--muted);max-width:780px;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted);justify-content:flex-end}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:16px;height:2px;display:inline-block;background:var(--mint)}
+.legend i.g{background:var(--gold)}.legend i.r{background:var(--rose);border-top:1px dashed var(--rose);background:transparent}
+.flow-layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(320px,.72fr);gap:18px;align-items:stretch}
+.flow-card,.node-panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(10,24,31,.8),rgba(4,11,16,.9));box-shadow:0 20px 60px rgba(0,0,0,.24);position:relative;overflow:hidden}
+.flow-card{min-height:600px;padding:20px 20px 16px}
+.flow-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:4px}
+.flow-card-head b{font-size:14px}
+.flow-card-head small{display:block;color:var(--dim);font-size:11px;margin-top:3px}
+.tour-controls{display:flex;gap:6px;align-items:center}
+.tour-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);cursor:pointer;display:grid;place-items:center;font-size:18px;line-height:1}
+.tour-btn:hover{border-color:rgba(94,234,212,.5);background:rgba(94,234,212,.08)}
+.tour-btn.play{width:auto;border-radius:999px;padding:0 13px;font-size:11.5px;font-weight:700;gap:6px;display:inline-flex;align-items:center;height:36px}
+.key-graph{height:470px;width:100%}
+.graph-fallback{display:none;padding:20px 0;gap:8px;flex-direction:column}
+.graph-fallback.show{display:flex}
+.gf-node{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);font-size:12px}
+.gf-node b{color:var(--mint)}.gf-node span{color:var(--muted)}
+.flow-progress{height:2px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden;margin-top:6px}
+.flow-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .35s linear}
+.node-panel{padding:26px 24px 22px;min-height:600px}
+.node-watermark{position:absolute;right:10px;top:18px;font-size:150px;line-height:1;font-weight:900;color:rgba(255,255,255,.035);letter-spacing:-.08em;pointer-events:none;user-select:none}
+.node-kicker{font-size:11px;letter-spacing:.18em;color:var(--mint);font-weight:700;position:relative;z-index:1}
+.node-title{font-size:30px;line-height:1.15;letter-spacing:-.03em;margin:8px 0 8px;font-weight:900;position:relative;z-index:1}
+.node-q{color:var(--gold);font-size:14px;margin:0 0 14px;position:relative;z-index:1}
+.node-body{color:#c7dadd;font-size:13.5px;line-height:1.8;margin:0 0 16px;position:relative;z-index:1}
+.node-metric{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 14px;position:relative;z-index:1}
+.node-metric b{font-size:40px;line-height:1;font-weight:900;color:var(--gold);letter-spacing:-.04em}
+.node-metric span{font-size:12px;color:var(--muted)}
+.node-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:relative;z-index:1}
+.tag{font-size:10.5px;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted);background:rgba(255,255,255,.03)}
+.tag.fact{color:var(--mint);border-color:rgba(94,234,212,.3);background:rgba(94,234,212,.06)}
+.tag.hyp{color:var(--gold);border-color:rgba(246,197,107,.3);background:rgba(246,197,107,.06)}
+.tag.unknown{color:var(--rose);border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.06)}
+.node-points{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.node-points li{position:relative;padding-left:16px;color:#bfd2d5;font-size:12.5px;line-height:1.65}
+.node-points li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(94,234,212,.5)}
+.node-status{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--dim);position:relative;z-index:1}
+.funnel-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
+.funnel-card,.final-card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(10,24,31,.8),rgba(4,11,16,.9));box-shadow:0 20px 60px rgba(0,0,0,.24)}
+.funnel-card{padding:18px 18px 10px;min-height:460px}
+#funnelChart{width:100%;height:400px}
+.final-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.final-card{padding:20px;position:relative;overflow:hidden}
+.final-card:before{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(246,197,107,.14),transparent 70%)}
+.final-card.backup:before{background:radial-gradient(circle,rgba(125,211,252,.1),transparent 70%)}
+.final-card small{font-size:11px;letter-spacing:.12em;color:var(--dim)}
+.final-card h3{font-size:22px;line-height:1.3;margin:8px 0 8px;letter-spacing:-.02em}
+.final-card p{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0}
+.final-card .pill{display:inline-block;font-size:10.5px;padding:4px 8px;border-radius:999px;margin-top:12px;color:var(--gold);border:1px solid rgba(246,197,107,.3);background:rgba(246,197,107,.06)}
+.final-card.backup .pill{color:var(--sky);border-color:rgba(125,211,252,.3);background:rgba(125,211,252,.06)}
+.sources-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.source-card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(10,24,31,.8),rgba(4,11,16,.9));padding:24px}
+.source-card h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.source-card p{margin:0;color:var(--muted);font-size:13px}
+.source-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.source-pill{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid rgba(94,234,212,.3);color:var(--mint);background:rgba(94,234,212,.06)}
+.source-pill.gold{color:var(--gold);border-color:rgba(246,197,107,.3);background:rgba(246,197,107,.06)}
+.source-pill.rose{color:var(--rose);border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.06)}
+.source-list{display:flex;flex-direction:column;gap:10px}
+.source-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(90px,.55fr) minmax(0,1.15fr);gap:8px 12px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:rgba(0,0,0,.18);font-size:12px}
+.source-row b{font-weight:700;color:#e9f6f6}.source-row .role{color:var(--muted)}.source-row .supports{color:var(--muted)}
+.badge{display:inline-block;font-size:10px;padding:2px 6px;border-radius:4px;border:1px solid rgba(255,255,255,.12);color:var(--muted);margin-left:5px;white-space:nowrap}
+.badge.indep{color:var(--mint);border-color:rgba(94,234,212,.3)}.badge.same{color:var(--orange);border-color:rgba(255,154,82,.3)}
+.audit-note{font-size:12px;color:var(--gold);margin:0 0 14px;line-height:1.7}
+.audit-boundary{margin-top:14px;border-top:1px solid var(--line);padding-top:13px;color:var(--dim);font-size:11.5px;line-height:1.7}
+.footer{padding:48px 0 56px;color:var(--dim);font-size:11.5px}
+.footer .frame{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .viz-card{min-height:480px}
+  .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow-layout,.funnel-layout,.sources-layout{grid-template-columns:1fr}
+  .flow-card{min-height:0}
+  .key-graph{height:440px}
+  .node-panel{min-height:0}
+}
+@media(max-width:720px){
+  .frame{width:min(100% - 30px,1320px)}
+  .topnav{display:none}
+  .topbar .frame{height:60px;gap:8px}
+  .brand-sub{display:none}
+  .brand-name{font-size:13px;letter-spacing:.06em}
+  .live-pill{font-size:10px;padding:6px 8px;gap:6px}
+  .hero{padding-top:44px}
+  .hero-grid{min-width:0;gap:22px}
+  .hero-grid > div{min-width:0}
+  h1{font-size:clamp(32px,9.6vw,48px);letter-spacing:-.04em;overflow-wrap:anywhere}
+  h1 .line{max-width:100%}
+  .lead{font-size:14.5px;line-height:1.75}
+  .chips{gap:6px}
+  .chip{font-size:10.5px;padding:6px 9px}
+  .cta-row{gap:6px}
+  .btn{padding:10px 13px;font-size:11.5px;min-height:40px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat b{font-size:23px}
+  .final-wrap{grid-template-columns:1fr}
+  .key-graph{height:390px}
+  .source-row{grid-template-columns:1fr;gap:3px}
+  .viz-card{min-height:420px}
+  .viz-legend{display:none}
+  .section-head{margin-bottom:16px}
+  .flow-layout,.funnel-layout,.sources-layout{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.embed .topbar,html.embed .hero,html.embed .stats,html.embed #funnel,html.embed #sources,html.embed .footer{display:none}
+html.embed #flow{padding-top:18px}
+html.embed .section-head{margin-bottom:14px}
+html.embed .section-head h2{font-size:34px}
+html.embed .section-head p{font-size:12.5px;max-width:900px}
+html.embed .flow-card,html.embed .node-panel{min-height:0}
+.embed-open{display:none!important}
+html.embed .embed-open{display:inline-flex!important;padding:9px 14px;min-height:36px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="bg-grid"></div><div class="aurora a"></div><div class="aurora b"></div><div class="aurora c"></div>
+
+<header class="topbar">
+  <div class="frame">
+    <a class="brand" href="#top" aria-label="07 选题侦察局">
+      <span class="brand-mark"></span>
+      <span class="brand-copy"><span class="brand-name">LING · 07 DECODE</span><span class="brand-sub">MULTI-DISCIPLINARY EXPLAINER</span></span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#flow">关键节点</a><a href="#funnel">漏斗</a><a href="#sources">来源审计</a><a href="./index.html">07 选题侦察局 ↗</a>
+    </nav>
+    <div class="top-right"><span class="live-pill"><i class="live-dot"></i>R3 · 7/7 gate pass</span></div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="frame hero-grid">
+    <div>
+      <div class="eyebrow">07 · TOPIC RECON · R3 MULTI-DISCIPLINARY DECODE</div>
+      <h1><span class="line">不是<span class="teal">漏斗</span>先选，</span><span class="line">是<span class="gold">五层解释</span>先成立。</span></h1>
+      <p class="lead">把“燃油车退出国补”拆成一条可审计的链：<b>心理学 → 社会学 → 传播学 → 政治经济学 → 证据与系统</b>，最后才让漏斗上场。关键节点只有 8 个，每个都能被追问、被证伪、被回看。</p>
+      <div class="chips">
+        <span class="chip"><i></i>五层解释栈</span>
+        <span class="chip g"><i></i>1 手 PDF + 2 转述 + 1 行业</span>
+        <span class="chip v"><i></i>416 → 2 的漏斗</span>
+        <span class="chip r"><i></i>3 个提醒保留</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="#flow" id="heroTour">▶ 观看自动巡游</a>
+        <a class="btn" href="#sources">看来源审计 ↗</a>
+        <a class="btn" href="./index.html">回到 07 选题侦察局 ↗</a>
+      </div>
+      <div class="tech-note">ECharts 5.5 关系图 · Three.js 3D 五层栈 · 自动巡游 6.2 秒 / 节点 · 1440 宽实测</div>
+    </div>
+    <div class="viz-card" aria-label="五层解释栈 3D 示意">
+      <div class="viz-top"><b>EXPLANATION STACK</b><span>拖拽旋转</span></div>
+      <div class="viz-legend">
+        <span><i style="background:#7dd3fc"></i>心理学</span>
+        <span><i style="background:#a78bfa"></i>社会学</span>
+        <span><i style="background:#5eead4"></i>传播学</span>
+        <span><i style="background:#f6c56b"></i>政治经济学</span>
+        <span><i style="background:#fb7185"></i>证据与系统</span>
+      </div>
+      <canvas id="stack3d"></canvas>
+      <div class="stack-fallback" id="stackFallback">
+        <div class="fb-slab" style="border-color:rgba(125,211,252,.45)"><span>心理学</span><span>损失厌恶 / 反事实</span></div>
+        <div class="fb-slab" style="border-color:rgba(167,139,250,.45)"><span>社会学</span><span>资格群体 / 相对剥夺</span></div>
+        <div class="fb-slab" style="border-color:rgba(94,234,212,.45)"><span>传播学</span><span>零和框架 / 信息缺口</span></div>
+        <div class="fb-slab" style="border-color:rgba(246,197,107,.45)"><span>政治经济学</span><span>门槛折点 / 转嫁</span></div>
+        <div class="fb-slab" style="border-color:rgba(251,113,133,.45)"><span>证据与系统</span><span>1手 + 2转述 + 1行业</span></div>
+        <div class="fb-funnel">最后才是漏斗</div>
+      </div>
+      <div class="viz-bottom"><span><b>5 层解释</b> + 1 层漏斗</span><span>point · line · surface</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="frame stats-grid">
+    <div class="stat"><small>巡检源 / 核心簇</small><b>416</b><p>457 原始条目 · 429 簇 · 13 红线剔除</p></div>
+    <div class="stat"><small>五层解释</small><b>5<span> 层</span></b><p>心理 / 社会 / 传播 / 政治经济 / 证据</p></div>
+    <div class="stat"><small>来源角色</small><b>1+2+1</b><p>1 手 PDF · 2 同源转述 · 1 行业背景</p></div>
+    <div class="stat"><small>Gate 结果</small><b>7<span> / 7</span></b><p>PASS · 3 个提醒保留</p></div>
+    <div class="stat"><small>进决赛</small><b>2<span> 条</span></b><p>c090 主推 · c303 备选待补证</p></div>
+    <div class="stat"><small>大标题</small><b>4<span> 字</span></b><p>“2万给谁” · 200px glance test</p></div>
+  </div>
+</section>
+
+<section class="block" id="flow">
+  <div class="frame">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow gold">01 · KEY NODES</div>
+        <h2>一条拆解链，<span>8 个关键节点</span>。</h2>
+        <p>不是全量日志，也不是把所有字段倒出来。只保留能改变判断的节点：从巡检源到五层解释，再到证据审计、漏斗和包装。点击任一节点，或让它自动巡游。</p>
+      </div>
+      <div class="legend"><span><i></i>主链</span><span><i class="g"></i>包装映射</span><span><i class="r"></i>证据约束</span><a class="btn embed-open" href="process_viz.html" target="_blank" rel="noopener">打开完整 3D 拆解链 ↗</a></div>
+    </div>
+    <div class="flow-layout">
+      <div class="flow-card">
+        <div class="flow-card-head">
+          <div><b>拆解主链 · 8 / 8</b><small>节点位置手工编排 · 连线可追溯</small></div>
+          <div class="tour-controls">
+            <button class="tour-btn" id="btnPrev" type="button" aria-label="上一个节点">‹</button>
+            <button class="tour-btn play" id="btnPlay" type="button" aria-label="暂停或继续自动巡游">⏸ 自动巡游</button>
+            <button class="tour-btn" id="btnNext" type="button" aria-label="下一个节点">›</button>
+          </div>
+        </div>
+        <div id="keyGraph" class="key-graph" role="img" aria-label="07 选题侦察 8 个关键节点关系图"></div>
+        <div id="graphFallback" class="graph-fallback"></div>
+        <div class="flow-progress"><i id="flowProgress"></i></div>
+      </div>
+      <aside class="node-panel" id="nodePanel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="funnel">
+  <div class="frame">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">02 · THE FUNNEL</div>
+        <h2>最后才是<span>漏斗</span>。</h2>
+        <p>漏斗只做筛选与排序，不负责解释。先把五层解释走完，再用 416 → 18 → 36 → 10 → 8 → 6 → 2 把候选压到决赛。</p>
+      </div>
+    </div>
+    <div class="funnel-layout">
+      <div class="funnel-card"><div id="funnelChart" role="img" aria-label="416 到 2 的选题漏斗"></div></div>
+      <div class="final-wrap">
+        <div class="final-card">
+          <small>MAIN · c090</small>
+          <h3>燃油车退出国补<br>汽车大省面临大考</h3>
+          <p>核心重述：2 万补贴不是新能源折扣，是旧车的第二份报价；同一辆车因旧车处置资格变成不同价格。</p>
+          <span class="pill">主推 · 有一手 PDF</span>
+        </div>
+        <div class="final-card backup">
+          <small>BACKUP · c303</small>
+          <h3>AI 会让程序员<br>大规模失业吗</h3>
+          <p>核心重述：不是“AI 会不会取代程序员”，而是“哪些技能溢价下降、哪些责任能力仍稀缺”。</p>
+          <span class="pill">备选 · 100/60 待补证</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sources">
+  <div class="frame">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">03 · SOURCE AUDIT</div>
+        <h2>4 个来源，<span>不是 4 份独立证据</span>。</h2>
+        <p>来源独立性审计是 R3 的硬闸：一手官方、同源转述、独立行业背景，角色必须分清；同一个官方发布的多家转述，不重复计为独立验证。</p>
+      </div>
+    </div>
+    <div class="sources-layout">
+      <div class="source-card">
+        <h3>来源角色图</h3>
+        <p>政策条款以发改委 PDF 为准；财新 / 每经是转述；乘联会只能支持市场背景。</p>
+        <div class="source-summary"><span class="source-pill">1 手官方 PDF</span><span class="source-pill gold">2 同源转述</span><span class="source-pill rose">1 独立行业背景</span></div>
+        <div class="source-list" id="sourceList"></div>
+      </div>
+      <div class="source-card">
+        <h3>审计结论</h3>
+        <p class="audit-note">R2 原表述：“4 个独立证据来源”。<br>R3 纠正：4 个来源 = 1 个一手官方文件 + 2 个同源转述 + 1 个独立行业数据（只用于背景）。</p>
+        <ul class="node-points">
+          <li>政策条款：发改委 PDF 是唯一一手；财新、每经均围绕同一通知，不重复计独立。</li>
+          <li>乘联会 67.0%：支持“2026年9月新能源乘用车零售渗透率”，不支持补贴条款。</li>
+          <li>R3 新增复算：封顶门槛价 16.67 万 / 18.75 万 / 21.67 万（2万/12%、1.5万/8%、1.3万/6%，计算值）。</li>
+        </ul>
+        <div class="audit-boundary">仍未做：受众 A/B、终端成交价面板、网页存档 / 哈希。未接入 1of10 / ViewStats，没有频道历史曝光基线；不编造离群倍数。心理 / 传播 / 转嫁层仍明确标注为假设。</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="frame">
+    <span>07 选题侦察局 · R3 多学科解释试跑 · 规则已写入 DSH v1.19 / 07 pack v1.16 · 本页为关键节点试跑可视化</span>
+    <span>数据：multidisciplinary_stack.json · gate_report.json · trial_job.json</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
+  var DATA = {
+    nodes: [
+      {id:'source', no:'01', kicker:'INPUT', title:'巡检源', color:'#9fb4c8', x:110, y:300, size:40,
+       q:'原始条目怎么变成 416 个核心候选？', metric:'416', unit:'核心簇',
+       body:'20270101-2200 快照：457 条原始条目 → 429 个簇 → 416 个核心簇；13 条红线先剔。来源链可重建，不从旧任务单补故事。',
+       points:['原始 457 条 / 429 簇','红线剔除 13 条','run_id：20270101-2200'],
+       tags:[['事实','fact'],['可复算','fact']], status:'事实 / 可追溯'},
+      {id:'psych', no:'02', kicker:'LAYER 01 / 05', title:'心理学', color:'#7dd3fc', x:285, y:150, size:46,
+       q:'为什么有人停下来，算出自己的损失？', metric:'2万', unit:'给谁',
+       body:'把“买什么车”改写成“我家旧车还能换回多少”：损失厌恶、反事实比较、控制感被同时触发。',
+       points:['机制：损失厌恶 / 反事实 / 信息缺口','可证伪：旧车第二报价是否比三档表更愿计算？','政策数字为事实，心理反应为假设'],
+       tags:[['机制','fact'],['假设待测','hyp']], status:'mixed：数字事实 / 反应假设'},
+      {id:'society', no:'03', kicker:'LAYER 02 / 05', title:'社会学', color:'#a78bfa', x:285, y:450, size:46,
+       q:'为什么是旧车车主，为什么现在？', metric:'3', unit:'种资格群体',
+       body:'报废、置换、直购三种资格把车主分成不同待遇群体；相对剥夺让“2万给谁”从价格问题变成资格公平问题。',
+       points:['机制：资格分档 / 相对剥夺 / 参照群体','可证伪：讨论是否出现“凭什么他 1.8 万我 0.9 万”？','状态：分档为事实，群体反应待评语抽样'],
+       tags:[['机制','fact'],['待评语','hyp']], status:'mixed：分档事实 / 反应假设'},
+      {id:'comm', no:'04', kicker:'LAYER 03 / 05', title:'传播学', color:'#5eead4', x:490, y:150, size:46,
+       q:'为什么可讲、可转、可争？', metric:'1', unit:'句冲突',
+       body:'把三档补贴表压缩成零和分配框架：“2万给谁”。一个数字、一辆旧车、两类对象，形成信息缺口与自算入口。',
+       points:['机制：零和框架 / 信息缺口 / 可自算','可证伪：“2万给谁”是否比“三档说明”更高停留？','设计产出为事实，传播效果为假设'],
+       tags:[['机制','fact'],['无 CTR','unknown']], status:'mixed：设计事实 / 效果假设'},
+      {id:'econ', no:'05', kicker:'LAYER 04 / 05', title:'政治经济学', color:'#f6c56b', x:490, y:450, size:46,
+       q:'钱最后落在谁手里？', metric:'16.67', unit:'万 · 2万门槛价',
+       body:'补贴是附资格转移支付：报废 12% 上限 2 万、置换 8% 上限 1.5 万、直购 6% 上限 1.3 万；15 万价位三档 1.8 / 1.2 / 0.9 万。',
+       points:['门槛价：16.67 / 18.75 / 21.67 万（计算值）','转嫁率 θ∈(0,1)：终端折扣可能吸收补贴差（假设）','边界：置换与直购不叠加；地方配套 ≠ 重复补贴'],
+       tags:[['事实+计算','fact'],['转嫁假设','hyp']], status:'mixed：规则事实 / 转嫁假设'},
+      {id:'evidence', no:'06', kicker:'LAYER 05 / 05', title:'证据与系统', color:'#fb7185', x:700, y:300, size:46,
+       q:'凭什么信？哪些只是假设？', metric:'1+2+1', unit:'手 / 转述 / 行业',
+       body:'发改委 PDF 是 1 手；财新、每经是同一官方发布的 2 篇转述；乘联会 67% 是 1 个独立行业背景。4 个来源 ≠ 4 份独立证据。',
+       points:['一手：发改委 PDF（政策条款）','转述：财新、每经（同源，不重复计独立）','背景：乘联会 67%（不支持补贴条款）'],
+       tags:[['已纠正','fact'],['事实/推断','hyp']], status:'审计：1 手 + 2 转述 + 1 行业'},
+      {id:'funnel', no:'07', kicker:'FILTER / LAST', title:'漏斗', color:'#ff9a52', x:850, y:450, size:42,
+       q:'什么时候才该用漏斗？', metric:'2', unit:'条进决赛',
+       body:'416 → 18 → 36 → 10 → 8 → 6 → 2。漏斗最后上场，只做筛选与排序，不承担解释。',
+       points:['416 核心 → 18 种子 → 36 三线','10 送锁证据 → 8 证据卡 → 6 过 G3 → 2 决赛','原 run duel_valid_games=0；R2 重跑 1v1'],
+       tags:[['筛选器','fact'],['不是理论','fact']], status:'只做筛选与排序'},
+      {id:'pack', no:'08', kicker:'OUTPUT', title:'one-page / 包装', color:'#f7d9a8', x:880, y:130, size:42,
+       q:'怎么压缩成一句话和一个画面？', metric:'4', unit:'字主标题',
+       body:'one-page：粗标题“2万给谁”、logline、evidence anchor；封面 C1：旧车钥匙 + 无字金票券 + 虚化新能源车；无人物、无数据面板、无水印。',
+       points:['标题：2万补贴，给车还是给旧车？','封面 C1：暗场单束光；200px 宽 glance test','边界：不写口播稿、不发布、不派 04'],
+       tags:[['包装','fact'],['可审核','fact']], status:'封面沿用 R2，不重出图'}
+    ],
+    links: [
+      {source:'source',target:'psych',kind:'main'},
+      {source:'psych',target:'society',kind:'main'},
+      {source:'society',target:'comm',kind:'main'},
+      {source:'comm',target:'econ',kind:'main'},
+      {source:'econ',target:'evidence',kind:'main'},
+      {source:'evidence',target:'funnel',kind:'main'},
+      {source:'funnel',target:'pack',kind:'main'},
+      {source:'comm',target:'pack',kind:'gold'},
+      {source:'evidence',target:'psych',kind:'rose'},
+      {source:'evidence',target:'econ',kind:'rose'}
+    ],
+    sourceList: [
+      {name:'国家发改委《2027年消费品以旧换新支持内容和补助标准》PDF', role:'primary · 一手官方原文', supports:'2027三档补贴比例/上限；燃油车不在支持范围', indep:true, tag:'独立于政策文本'},
+      {name:'财新 2026-12-29', role:'secondary · 转述媒体报道', supports:'转述12月29日发改委、财政部通知；报废/置换上限2万/1.5万', indep:false, tag:'同源转述'},
+      {name:'每日经济新闻 2026-12-29 专访国家信息中心袁剑琴', role:'secondary · 转述+专家解读', supports:'转述三档补贴；置换与直购不叠加；地方配套≠重复补贴', indep:false, tag:'同源转述'},
+      {name:'中国汽车流通协会乘联分会 2026年9月市场分析', role:'market · 独立行业数据（背景）', supports:'2026年9月新能源乘用车零售渗透率67.0%；不支持补贴条款', indep:true, tag:'独立于政策文本'}
+    ]
+  };
+  var order = DATA.nodes.map(function(n){return n.id;});
+  var names = {}; DATA.nodes.forEach(function(n){names[n.id]=n.title;});
+  var nameToId = {}; DATA.nodes.forEach(function(n){nameToId[n.title]=n.id;});
+  var byId = {}; DATA.nodes.forEach(function(n){byId[n.id]=n;});
+  var state = {current:'source', playing:true, timer:null, chart:null, started:false};
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function renderPanel(id){
+    var n = byId[id]; if(!n) return;
+    var p = document.getElementById('nodePanel');
+    p.innerHTML = ''
+      + '<div class="node-watermark">'+esc(n.no)+'</div>'
+      + '<div class="node-kicker">NODE '+esc(n.no)+' / 08 · '+esc(n.kicker)+'</div>'
+      + '<h3 class="node-title">'+esc(n.title)+'</h3>'
+      + '<p class="node-q">'+esc(n.q)+'</p>'
+      + '<p class="node-body">'+esc(n.body)+'</p>'
+      + '<div class="node-metric"><b>'+esc(n.metric)+'</b><span>'+esc(n.unit)+'</span></div>'
+      + '<div class="node-tags">'+n.tags.map(function(t){return '<span class="tag '+t[1]+'">'+esc(t[0])+'</span>';}).join('')+'</div>'
+      + '<ul class="node-points">'+n.points.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+      + '<div class="node-status">证据状态：'+esc(n.status)+'</div>';
+  }
+
+  function graphOption(){
+    return {
+      animationDuration:600,
+      animationDurationUpdate:350,
+      grid:{left:10,right:10,top:8,bottom:8,containLabel:false},
+      xAxis:{type:'value',min:0,max:1000,show:false},
+      yAxis:{type:'value',min:0,max:600,inverse:true,show:false},
+      tooltip:{trigger:'item',backgroundColor:'rgba(5,14,19,.95)',borderColor:'rgba(94,234,212,.3)',textStyle:{color:'#e7f2f2',fontSize:12},formatter:function(p){ if(p.dataType==='node'){var n=byId[nameToId[p.name]]; return n?('<b>'+n.title+'</b><br/>'+n.q+'<br/><span style="color:#f6c56b">'+n.metric+' '+n.unit+'</span>'):'';} return ''; }},
+      series:[{
+        type:'graph', coordinateSystem:'cartesian2d', layout:'none',
+        edgeSymbol:['none','arrow'], edgeSymbolSize:6, draggable:false,
+        label:{show:true,position:'bottom',distance:8,color:'#d8eeee',fontSize:12,fontWeight:700},
+        emphasis:{focus:'adjacency',lineStyle:{opacity:1,width:3},label:{color:'#fff'}},
+        data:DATA.nodes.map(function(n){
+          var on = n.id===state.current;
+          return {
+            name:n.title, value:[n.x,n.y], symbolSize:n.size,
+            itemStyle:{color:n.color,opacity:on?1:.72,borderColor:on?'#ffffff':n.color,borderWidth:on?3:1.5,shadowBlur:on?24:8,shadowColor:n.color},
+            label:{show:true,position:'bottom',distance:8,color:on?'#ffffff':'#d8eeee',fontSize:12,fontWeight:on?900:700}
+          };
+        }),
+        links:DATA.links.map(function(l){
+          var color = l.kind==='gold'?'#f6c56b':(l.kind==='rose'?'#fb7185':'#5eead4');
+          return {source:names[l.source],target:names[l.target],lineStyle:{color:color,width:l.kind==='main'?1.8:1.2,opacity:l.kind==='main'?.62:.44,type:l.kind==='rose'?'dashed':'solid',curveness:l.kind==='main'?.1:.18}};
+        })
+      }]
+    };
+  }
+
+  function initGraph(){
+    var el = document.getElementById('keyGraph');
+    if(!window.echarts){
+      el.style.display='none';
+      var fb = document.getElementById('graphFallback'); fb.classList.add('show');
+      fb.innerHTML = DATA.nodes.map(function(n){return '<div class="gf-node"><b>'+esc(n.no)+' · '+esc(n.title)+'</b><span>'+esc(n.metric)+' '+esc(n.unit)+'</span></div>';}).join('');
+      return;
+    }
+    state.chart = echarts.init(el, null, {renderer:'canvas'});
+    state.chart.setOption(graphOption());
+    state.chart.on('click', function(p){ if(p.dataType==='node'){ selectById(nameToId[p.name], false); } });
+    window.addEventListener('resize', function(){ if(state.chart) state.chart.resize(); });
+    if(window.ResizeObserver){ new ResizeObserver(function(){ if(state.chart) state.chart.resize(); }).observe(el); }
+  }
+
+  function updateGraph(){
+    if(!state.chart) return;
+    state.chart.setOption(graphOption(), true);
+  }
+
+  function updateProgress(){
+    var el = document.getElementById('flowProgress'); if(!el) return;
+    el.style.transition='none'; el.style.width='0%';
+    if(!state.playing) return;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.style.transition='width 6.2s linear'; el.style.width='100%'; }); });
+  }
+
+  function schedule(){
+    if(state.timer) clearTimeout(state.timer);
+    if(!state.playing) return;
+    state.timer = setTimeout(function(){ go(1, true); }, 6200);
+  }
+
+  function selectById(id, fromTour){
+    if(!byId[id]) return;
+    state.current = id;
+    renderPanel(id);
+    updateGraph();
+    updateProgress();
+    if(!fromTour) schedule();
+  }
+
+  function go(step, fromTour){
+    var i = order.indexOf(state.current);
+    var ni = (i + step + order.length) % order.length;
+    selectById(order[ni], fromTour);
+    if(fromTour) schedule();
+  }
+
+  function initControls(){
+    document.getElementById('btnPrev').addEventListener('click', function(){ go(-1, false); });
+    document.getElementById('btnNext').addEventListener('click', function(){ go(1, false); });
+    var playBtn = document.getElementById('btnPlay');
+    playBtn.addEventListener('click', function(){
+      state.playing = !state.playing;
+      playBtn.textContent = state.playing ? '⏸ 自动巡游' : '▶ 继续巡游';
+      if(state.playing){ schedule(); updateProgress(); } else { if(state.timer) clearTimeout(state.timer); updateProgress(); }
+    });
+    document.getElementById('heroTour').addEventListener('click', function(){
+      if(!state.playing){ state.playing = true; playBtn.textContent = '⏸ 自动巡游'; }
+      schedule(); updateProgress();
+    });
+  }
+
+  function initFunnel(){
+    var el = document.getElementById('funnelChart'); if(!el) return;
+    if(!window.echarts){ el.innerHTML='<div style="padding:30px;color:#85a2aa">漏斗：416 → 18 → 36 → 10 → 8 → 6 → 2</div>'; return; }
+    var chart = echarts.init(el, null, {renderer:'canvas'});
+    var data = [
+      {value:416,name:'核心簇',color:'#5eead4'},
+      {value:18,name:'种子',color:'#7dd3fc'},
+      {value:36,name:'三线候选',color:'#a78bfa'},
+      {value:10,name:'送锁证据',color:'#f6c56b'},
+      {value:8,name:'证据卡',color:'#ffb765'},
+      {value:6,name:'过 G3',color:'#ff9a52'},
+      {value:2,name:'进决赛',color:'#f7d9a8'}
+    ];
+    chart.setOption({
+      animationDuration:900,
+      tooltip:{trigger:'item',backgroundColor:'rgba(5,14,19,.95)',borderColor:'rgba(246,197,107,.35)',textStyle:{color:'#e7f2f2'}},
+      series:[{
+        type:'funnel', left:'6%', right:'6%', top:12, bottom:12, minSize:'14%', maxSize:'98%', sort:'descending', gap:4,
+        label:{show:true,position:'inside',formatter:'{b}  {c}',color:'#041012',fontWeight:900,fontSize:12},
+        labelLine:{show:false}, itemStyle:{borderWidth:0,borderRadius:3},
+        emphasis:{label:{fontSize:13},itemStyle:{shadowBlur:20,shadowColor:'rgba(246,197,107,.35)'}},
+        data:data.map(function(d){ return {value:d.value,name:d.name,itemStyle:{color:d.color}}; })
+      }]
+    });
+    window.addEventListener('resize', function(){ chart.resize(); });
+  }
+
+  function initSources(){
+    var box = document.getElementById('sourceList'); if(!box) return;
+    box.innerHTML = DATA.sourceList.map(function(s){
+      return '<div class="source-row"><div><b>'+esc(s.name)+'</b></div><div class="role">'+esc(s.role)+'</div><div class="supports">'+esc(s.supports)+'<span class="badge '+(s.indep?'indep':'same')+'">'+esc(s.tag)+'</span></div></div>';
+    }).join('');
+  }
+
+  function init3D(){
+    var canvas = document.getElementById('stack3d');
+    var fallback = document.getElementById('stackFallback');
+    if(!canvas || !window.THREE){ if(fallback) fallback.classList.add('show'); if(canvas) canvas.style.display='none'; return; }
+    var renderer, scene, camera, group, particles, slabs = [], targetRotX = 0.08, targetRotY = -0.35, dragging=false, lastX=0, lastY=0;
+    try{
+      renderer = new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+    }catch(e){ if(fallback) fallback.classList.add('show'); canvas.style.display='none'; return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.setClearColor(0x000000, 0);
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    camera.position.set(0, 3.7, 10.4);
+    camera.lookAt(0, -0.1, 0);
+
+    scene.add(new THREE.AmbientLight(0x8fb8c0, 0.7));
+    var l1 = new THREE.PointLight(0x5eead4, 2.2, 30); l1.position.set(-4, 4, 5); scene.add(l1);
+    var l2 = new THREE.PointLight(0xf6c56b, 2.1, 30); l2.position.set(4, 2, 5); scene.add(l2);
+    var l3 = new THREE.PointLight(0xffffff, 0.75, 30); l3.position.set(0, 7, -3); scene.add(l3);
+
+    group = new THREE.Group(); scene.add(group);
+
+    var colors = [0x7dd3fc, 0xa78bfa, 0x5eead4, 0xf6c56b, 0xfb7185];
+    function addSlab(y, radius, color, i){
+      var geo = new THREE.CylinderGeometry(radius, radius, 0.10, 8, 1, false);
+      var mat = new THREE.MeshStandardMaterial({color:color, transparent:true, opacity:.34, emissive:color, emissiveIntensity:.55, roughness:.32, metalness:.38, side:THREE.DoubleSide});
+      var mesh = new THREE.Mesh(geo, mat); mesh.position.y = y; group.add(mesh); slabs.push({mesh:mesh, baseY:y, i:i});
+      var edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({color:color, transparent:true, opacity:.9})); edges.position.y = y; group.add(edges); slabs[slabs.length-1].edges = edges;
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(radius+0.05, 0.012, 6, 64), new THREE.MeshBasicMaterial({color:color, transparent:true, opacity:.48})); ring.rotation.x = Math.PI/2; ring.position.y = y + 0.065; group.add(ring); slabs[slabs.length-1].ring = ring;
+    }
+    colors.forEach(function(c,i){ addSlab(1.55 - i*0.56, 1.55 - i*0.055, c, i); });
+
+    var fgeo = new THREE.CylinderGeometry(1.42, 0.24, 1.35, 8, 1, true);
+    var fmat = new THREE.MeshStandardMaterial({color:0xf6c56b, transparent:true, opacity:.17, emissive:0xf6c56b, emissiveIntensity:.55, side:THREE.DoubleSide, roughness:.3, metalness:.2});
+    var funnel = new THREE.Mesh(fgeo, fmat); funnel.position.y = -1.37; group.add(funnel);
+    var fedges = new THREE.LineSegments(new THREE.EdgesGeometry(fgeo), new THREE.LineBasicMaterial({color:0xf6c56b, transparent:true, opacity:.72})); fedges.position.y = -1.37; group.add(fedges);
+    var core = new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,4.3,8), new THREE.MeshBasicMaterial({color:0xf6c56b, transparent:true, opacity:.22})); core.position.y = 0.25; group.add(core);
+    var disc = new THREE.Mesh(new THREE.CircleGeometry(0.28, 32), new THREE.MeshBasicMaterial({color:0xf7d9a8, transparent:true, opacity:.8, side:THREE.DoubleSide})); disc.rotation.x = -Math.PI/2; disc.position.y = -2.05; group.add(disc);
+
+    var grid = new THREE.GridHelper(14, 24, 0x1c8a84, 0x0a2b2f); grid.position.y = -2.08; grid.material.transparent = true; grid.material.opacity = 0.33; scene.add(grid);
+
+    var pcount = 220, pos = new Float32Array(pcount*3);
+    for(var j=0;j<pcount;j++){
+      var a = Math.random()*Math.PI*2, r = 1.1 + Math.random()*3.8, yy = -2.1 + Math.random()*5.1;
+      pos[j*3] = Math.cos(a)*r; pos[j*3+1] = yy; pos[j*3+2] = Math.sin(a)*r;
+    }
+    var pgeo = new THREE.BufferGeometry(); pgeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+    var pmat = new THREE.PointsMaterial({color:0x9ff5e9, size:0.032, transparent:true, opacity:.65, blending:THREE.AdditiveBlending, depthWrite:false});
+    particles = new THREE.Points(pgeo, pmat); scene.add(particles);
+
+    function resize(){
+      var w = canvas.clientWidth || canvas.parentElement.clientWidth, h = canvas.clientHeight || canvas.parentElement.clientHeight;
+      if(!w || !h) return;
+      renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix();
+    }
+    resize(); window.addEventListener('resize', resize);
+
+    canvas.addEventListener('pointerdown', function(e){ dragging=true; lastX=e.clientX; lastY=e.clientY; canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', function(e){ if(!dragging) return; var dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY; targetRotY += dx*0.006; targetRotX = Math.max(-0.35, Math.min(0.5, targetRotX + dy*0.004)); });
+    canvas.addEventListener('pointerup', function(){ dragging=false; });
+    canvas.addEventListener('pointercancel', function(){ dragging=false; });
+
+    var clock = new THREE.Clock();
+    function animate(){
+      requestAnimationFrame(animate);
+      var t = clock.getElapsedTime();
+      if(!dragging) targetRotY += 0.0012;
+      group.rotation.y += (targetRotY - group.rotation.y)*0.06;
+      group.rotation.x += (targetRotX - group.rotation.x)*0.05;
+      slabs.forEach(function(s){ var yy = s.baseY + Math.sin(t*0.65 + s.i)*0.022; s.mesh.position.y=yy; s.edges.position.y=yy; s.ring.position.y=yy+0.065; });
+      if(particles) particles.rotation.y = t*0.025;
+      renderer.render(scene,camera);
+    }
+    animate();
+    if(fallback) fallback.style.display='none';
+  }
+
+  function init(){
+    initGraph(); renderPanel(state.current); updateGraph(); initControls(); initFunnel(); initSources(); init3D();
+    if(state.playing){ schedule(); updateProgress(); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
