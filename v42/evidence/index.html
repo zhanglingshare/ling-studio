@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全链路档案 · 凌哥工作台</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fastly.jsdelivr.net">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#050a12;--bg2:#08111b;--panel:rgba(10,20,31,.82);--panel2:rgba(7,14,23,.92);
+  --line:rgba(160,195,231,.14);--line2:rgba(160,195,231,.24);
+  --txt:#e9f2fb;--muted:#91a8be;--dim:#647c93;
+  --amber:#ff9f43;--gold:#f6c56b;--mint:#5eead4;--sky:#7dd3fc;--rose:#fb7185;--violet:#a78bfa;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(900px 560px at 82% -4%,rgba(255,159,67,.13),transparent 62%),
+  radial-gradient(900px 680px at 0% 18%,rgba(123,209,250,.1),transparent 64%),
+  radial-gradient(800px 680px at 55% 108%,rgba(94,234,212,.07),transparent 66%),#050a12}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.55;
+  background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 8%,transparent 72%);mask-image:radial-gradient(circle at 50% 0%,#000 8%,transparent 72%)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+::selection{background:rgba(255,159,67,.3);color:#fff}
+.frame{width:min(1320px,calc(100% - 48px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(5,10,18,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.topbar .frame{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:32px;height:32px;border-radius:9px;flex:none;position:relative;transform:rotate(45deg);background:conic-gradient(from 140deg,var(--amber),var(--gold) 45%,var(--sky) 80%,var(--amber));box-shadow:0 0 24px rgba(255,159,67,.25)}
+.brand-mark::after{content:"";position:absolute;inset:7px;border-radius:4px;background:#08111b;border:1px solid rgba(255,255,255,.16)}
+.brand-name{font-size:14.5px;font-weight:900;letter-spacing:.07em;white-space:nowrap}
+.brand-sub{font-size:9.5px;letter-spacing:.19em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.topnav{display:flex;align-items:center;gap:6px}
+.topnav a{font-size:12px;color:var(--muted);padding:7px 12px;border-radius:999px;white-space:nowrap;transition:.2s}
+.topnav a:hover{color:#fff;background:rgba(255,255,255,.055)}
+.topnav a.gold{color:#ffd89e;border:1px solid rgba(255,159,67,.25);background:rgba(255,159,67,.07)}
+.topnav a.gold:hover{background:rgba(255,159,67,.14);color:#fff}
+.hero{padding:58px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.eyebrow::before{content:"";width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--amber))}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4.5vw,58px);line-height:1.1;letter-spacing:-.035em;margin:16px 0 14px}
+h1 em{font-style:normal;background:linear-gradient(105deg,#fff 4%,var(--gold) 42%,var(--amber) 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-desc{max-width:720px;color:#a8bfd2;font-size:15px;line-height:1.85;margin:0 0 24px}
+.hero-desc b{color:#eef7ff;font-weight:700}
+.stat-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.stat{position:relative;padding:15px 17px;border-radius:13px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(15,28,42,.72),rgba(7,14,23,.82));overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c,var(--amber));opacity:.85}
+.stat-k{font:600 9px var(--mono);letter-spacing:.13em;color:var(--dim);text-transform:uppercase}
+.stat-v{font-size:28px;font-weight:900;line-height:1.1;margin:6px 0 4px;letter-spacing:-.03em;color:#f7fbff}
+.stat-s{font-size:10.5px;color:var(--muted)}
+.section{padding:20px 0 64px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(8,17,27,.78);margin-bottom:22px}
+.search-box{flex:1 1 240px;min-width:190px;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(4,9,15,.6)}
+.search-box svg{flex:none;color:var(--dim)}
+.search-box input{width:100%;background:transparent;border:0;outline:0;color:var(--txt);font-size:12.5px}
+.search-box input::placeholder{color:#5c7389}
+.filter-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.filter-label{font:600 9px var(--mono);letter-spacing:.1em;color:var(--dim);margin-right:2px;white-space:nowrap}
+.pill{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#a9bfd2;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.18s}
+.pill:hover{border-color:var(--line2);color:#fff}
+.pill.on{color:#1d1205;border-color:transparent;background:linear-gradient(120deg,#ffc470,var(--amber));box-shadow:0 6px 20px rgba(255,159,67,.18)}
+.day-block{margin-bottom:30px}
+.day-head{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:0 2px}
+.day-date{font:700 12px var(--mono);letter-spacing:.08em;color:#dbe9f6}
+.day-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,159,67,.35),rgba(160,195,231,.12),transparent)}
+.day-count{font-size:10.5px;color:var(--dim)}
+.case-list{display:grid;grid-template-columns:1fr;gap:16px}
+.case-card{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:26px;padding:24px 26px 22px 29px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(132deg,rgba(15,27,40,.9),rgba(7,14,23,.92) 56%,rgba(9,22,26,.88));box-shadow:0 20px 56px rgba(0,0,0,.28);overflow:hidden;isolation:isolate;transition:transform .22s,border-color .22s,box-shadow .22s}
+.case-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--gold) 50%,var(--mint));z-index:2}
+.case-card::after{content:"";position:absolute;right:-140px;top:-180px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,159,67,.13),transparent 68%);z-index:-1;pointer-events:none}
+.case-card:hover{transform:translateY(-2px);border-color:rgba(255,159,67,.35);box-shadow:0 28px 70px rgba(0,0,0,.4)}
+.case-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:11px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;border:1px solid rgba(94,234,212,.28);background:rgba(94,234,212,.08);color:#b7f4e9;font:700 9.5px var(--mono);letter-spacing:.05em;white-space:nowrap}
+.badge.amber{border-color:rgba(255,159,67,.35);background:rgba(255,159,67,.085);color:#ffd29c}
+.badge.rose{border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.08);color:#ffc0c8}
+.badge.sky{border-color:rgba(125,211,252,.3);background:rgba(125,211,252,.07);color:#bfeaff}
+.badge i{width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block}
+.case-title{font-family:var(--serif);font-size:clamp(23px,2.2vw,31px);font-weight:900;line-height:1.22;letter-spacing:-.02em;margin:0 0 5px;color:#f8fcff}
+.case-sub{font-size:12.5px;color:#9eb7cb;margin:0 0 11px}
+.case-summary{margin:0 0 16px;max-width:760px;color:#b9cddd;font-size:13.5px;line-height:1.8}
+.case-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px;max-width:760px}
+.ck{padding:9px 11px;border-radius:10px;border:1px solid rgba(160,195,231,.11);background:rgba(255,255,255,.025)}
+.ck-v{font-size:19px;font-weight:900;letter-spacing:-.02em;color:#f3fbff;line-height:1.2}
+.ck-l{font-size:9.8px;color:#849eb5;margin-top:2px}
+.ck-s{font-size:9.2px;color:#60798f;margin-top:1px}
+.case-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tag{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:6px;border:1px solid rgba(160,195,231,.12);background:rgba(255,255,255,.025);font-size:10px;color:#8fa8bd;white-space:nowrap}
+.case-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.btn-open{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:11px;border:1px solid transparent;background:linear-gradient(120deg,#ffd18a,var(--amber));color:#1d1205;font-size:12.5px;font-weight:900;letter-spacing:.02em;box-shadow:0 10px 28px rgba(255,159,67,.2);transition:.2s;white-space:nowrap}
+.btn-open:hover{filter:brightness(1.06);transform:translateX(2px)}
+.case-meta-line{font-size:10.5px;color:var(--dim);line-height:1.7}
+.case-side{display:flex;flex-direction:column;justify-content:space-between;gap:14px;border-left:1px solid rgba(160,195,231,.1);padding-left:22px}
+.side-k{font:600 9px var(--mono);letter-spacing:.13em;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+.side-title{font-size:13px;font-weight:800;color:#edf6ff;margin:0 0 4px}
+.side-note{font-size:11px;color:#8fa7bc;line-height:1.66;margin:0}
+.side-receipt{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(94,234,212,.16);background:rgba(94,234,212,.045);font:600 10px var(--mono);color:#a9e8df;line-height:1.6;word-break:break-all}
+.side-decisions{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.side-dec{display:flex;gap:7px;align-items:flex-start;font-size:11px;color:#c0d4e4;line-height:1.55}
+.side-dec b{flex:none;font:700 9px var(--mono);color:#ffcc8a}
+.side-foot{font-size:10px;color:#667e94;line-height:1.6}
+.empty{padding:42px 18px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--dim);font-size:13px;background:rgba(8,17,27,.45)}
+.foot{border-top:1px solid rgba(255,255,255,.07);padding:24px 0 34px;color:#5f778d;font-size:10.5px;line-height:1.8}
+.foot b{color:#8ea9bf;font-weight:700}
+.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+  .topnav a:not(.gold){display:none}
+  .case-card{grid-template-columns:1fr;gap:18px;padding:22px 18px 20px 22px}
+  .case-side{border-left:0;border-top:1px solid rgba(160,195,231,.1);padding-left:0;padding-top:16px}
+  .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .frame{width:calc(100% - 32px)}
+  .topbar .frame{height:58px}
+  .brand-sub{display:none}
+  .brand-name{font-size:13px}
+  .hero{padding:38px 0 20px}
+  .hero-desc{font-size:13.5px}
+  .stat-v{font-size:23px}
+  .case-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-title{font-size:23px}
+  .toolbar{padding:11px}
+  .pill{height:30px;padding:0 10px;font-size:10.5px}
+  .btn-open{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="frame">
+    <a class="brand" href="../index.html" aria-label="回到凌哥工作台">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>
+        <span class="brand-name">凌哥工作台 · 全链路档案</span><br>
+        <span class="brand-sub">Evidence Archive · 只读投影</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="../dispatch.html">调度中心</a>
+      <a href="../research/06.html">数学馆 06</a>
+      <a href="../index.html">工作台首页</a>
+      <a class="gold" href="./M-20270101-002/index.html">当前旗舰案卷 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="frame">
+      <div class="eyebrow">Evidence Archive · 全链路档案</div>
+      <h1>每条业务，<em>都有一条可追溯的链。</em></h1>
+      <p class="hero-desc">这里只做一件事：<b>把每件案子的老板视图收进同一个档案</b>。单案页负责从头到尾讲清“发生了什么、证据在哪、还缺什么”；当日聚合页只挑出需要你拍板的几件。页面是持久化账本与规则门禁的只读投影，不是账本，不是展厅。</p>
+      <div class="stat-strip" id="statStrip" aria-label="档案统计"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="frame">
+      <div class="toolbar" aria-label="筛选">
+        <label class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="搜任务号 / 标题 / 关键词…" autocomplete="off">
+        </label>
+        <div class="filter-group" id="projectFilters" aria-label="业务线筛选"></div>
+        <div class="filter-group" id="statusFilters" aria-label="状态筛选"></div>
+      </div>
+      <div id="caseList" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="frame foot-row">
+    <div><b>生成方式：</b>本页由 <span style="font-family:var(--mono)">scripts/evidence_build.py</span> 从各案卷 <span style="font-family:var(--mono)">case.json</span> 生成。<br><b>数据口径：</b>唯一账本在业务账本；规则在规则门禁；本页不存副本、不写账本。</div>
+    <div style="text-align:right"><b>公开展示版 · 只读投影</b><br>最近生成：<span id="generatedAt">—</span></div>
+  </div>
+</footer>
+
+<script>
+window.EVIDENCE_INDEX = {"schema": "ling-evidence-index/v1", "generated_at": "2027-01-01T23:50:26+08:00", "latest_date": "2027-01-01", "today_count": 1, "count": 1, "cases": [{"id": "M-20270101-002", "date": "2027-01-01", "project": "math", "project_label": "数学馆 · 让儿子爱上数学", "title": "初一数学 3D 题组 v2", "subtitle": "课标与 7 套真实期末卷校准后的 L1 / L2 / L3 梯度", "summary": "19,683 次穷举、17 个合法解、双路 AI 独立盲解、持久化账本与规则门禁，全部收进同一条流程。真实学生实测 n=0，3 项待拍板，不冒充已校准。", "status": "verified", "status_label": "已通过", "decision_state": "pending", "decision_count": 3, "owner": "豆包 × 规则门禁 × 账本 × AI", "receipt": "M-20270101-002 · receipt #5 · 已核验", "updated_at": "2027-01-01", "page": "./M-20270101-002/index.html", "page_type": "flagship", "tags": ["初一数学", "3D题组", "课标", "真实期末卷", "规则门禁", "AI 盲解"], "kpis": [{"value": "19,683", "label": "穷举高度矩阵", "sub": "3⁹ 全部走完"}, {"value": "17", "label": "合法解", "sub": "满足主/左视图 3,1,3"}, {"value": "62 cm²", "label": "最大表面积", "sub": "唯一矩阵 · 17 块"}, {"value": "25/28", "label": "AI 模拟学生均分", "sub": "非真实学生"}, {"value": "#5", "label": "持久化回执", "sub": "回执 #2 / #4 / #5"}, {"value": "0", "label": "真实学生实测", "sub": "证据缺口 · 建议 6–10 人"}], "decisions": [{"no": "01", "priority": "P0", "status": "待拍板", "title": "L3 是否作为期末压轴候选？", "desc": "L3 为自编题，非真题；三视图约束 17 解，Smax 62。"}, {"no": "02", "priority": "P0", "status": "待安排", "title": "是否安排 6–10 名真实学生实测？", "desc": "实测卷、评分表、统计脚本、方案已备齐；当前 n=0。"}, {"no": "03", "priority": "P1", "status": "建议", "title": "是否补一道真实卷式压轴？", "desc": "按真实卷趋势：数轴动点 / 角旋转 / 新定义 / 任务型应用。"}]}]};
+(function(){
+  'use strict';
+  var DATA = window.EVIDENCE_INDEX || {cases:[]};
+  var CASES = Array.isArray(DATA.cases) ? DATA.cases : [];
+  var state = {q:'', project:'all', status:'all'};
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function $(id){ return document.getElementById(id); }
+  function unique(key){ var out=[]; CASES.forEach(function(c){ if(out.indexOf(c[key])<0) out.push(c[key]); }); return out; }
+  function fmtDate(d){
+    if(!d) return '—';
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+    return m ? (m[1]+' 年 '+(+m[2])+' 月 '+(+m[3])+' 日') : d;
+  }
+  function renderStats(){
+    var total=CASES.length;
+    var open=0; CASES.forEach(function(c){ open += Number(c.decision_count||0); });
+    var projects=unique('project').length;
+    var verified=CASES.filter(function(c){ return c.status==='verified'; }).length;
+    var items=[
+      {k:'TODAY / 今日新增',v:String(DATA.today_count==null?total:DATA.today_count),s:'按 case.json 的日期聚合',c:'var(--amber)'},
+      {k:'ARCHIVE / 累计案卷',v:String(total),s:'一任务一页 · 一个正式入口',c:'var(--sky)'},
+      {k:'OPEN DECISIONS / 待拍板',v:String(open),s:'只在卡片里露出，不代拍板',c:'var(--rose)'},
+      {k:'VERIFIED / 已通过',v:String(verified),s:projects+' 条业务线 · 只读投影',c:'var(--mint)'}
+    ];
+    $('statStrip').innerHTML=items.map(function(it){
+      return '<div class="stat" style="--c:'+it.c+'"><div class="stat-k">'+esc(it.k)+'</div><div class="stat-v">'+esc(it.v)+'</div><div class="stat-s">'+esc(it.s)+'</div></div>';
+    }).join('');
+    $('generatedAt').textContent=DATA.generated_at||'—';
+  }
+  function renderFilters(){
+    var projects=[{key:'all',label:'全部业务线'}].concat(unique('project').map(function(p){
+      var c=CASES.filter(function(x){ return x.project===p; })[0]||{};
+      return {key:p,label:c.project_label||p};
+    }));
+    $('projectFilters').innerHTML='<span class="filter-label">业务线</span>'+projects.map(function(p){
+      return '<button type="button" class="pill '+(state.project===p.key?'on':'')+'" data-project="'+esc(p.key)+'">'+esc(p.label)+'</button>';
+    }).join('');
+    var status=[{key:'all',label:'全部状态'}].concat(unique('status').map(function(s){
+      var label=s==='verified'?'已通过':s;
+      return {key:s,label:label};
+    }));
+    $('statusFilters').innerHTML='<span class="filter-label">状态</span>'+status.map(function(s){
+      return '<button type="button" class="pill '+(state.status===s.key?'on':'')+'" data-status="'+esc(s.key)+'">'+esc(s.label)+'</button>';
+    }).join('');
+  }
+  function matches(c){
+    if(state.project!=='all' && c.project!==state.project) return false;
+    if(state.status!=='all' && c.status!==state.status) return false;
+    if(state.q){
+      var hay=[c.id,c.title,c.subtitle,c.summary,c.project_label,(c.tags||[]).join(' ')].join(' ').toLowerCase();
+      if(hay.indexOf(state.q.toLowerCase())<0) return false;
+    }
+    return true;
+  }
+  function cardHTML(c){
+    var kpis=(c.kpis||[]).slice(0,6).map(function(k){
+      return '<div class="ck"><div class="ck-v">'+esc(k.value)+'</div><div class="ck-l">'+esc(k.label)+'</div>'+(k.sub?'<div class="ck-s">'+esc(k.sub)+'</div>':'')+'</div>';
+    }).join('');
+    var tags=(c.tags||[]).map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join('');
+    var decisions=(c.decisions||[]).map(function(d){ return '<div class="side-dec"><b>'+esc(d.priority||d.no||'')+'</b><span>'+esc(d.title)+'</span></div>'; }).join('');
+    var statusClass=c.status==='verified'?'':(c.status==='needs_human'?'rose':'amber');
+    var statusLabel=c.status_label||(c.status==='verified'?'已通过':c.status);
+    var openCount=Number(c.decision_count||(c.decisions||[]).length||0);
+    return '<article class="case-card" data-id="'+esc(c.id)+'">'+
+      '<div>'+
+        '<div class="case-top">'+
+          '<span class="badge '+(statusClass==='rose'?'rose':'')+'"><i></i>'+esc(statusLabel)+'</span>'+
+          '<span class="badge sky">'+esc(c.id)+'</span>'+
+          (openCount?'<span class="badge amber">待拍板 '+openCount+' 项</span>':'')+
+          '<span class="badge amber">'+esc(c.project_label||c.project)+'</span>'+
+        '</div>'+
+        '<h2 class="case-title">'+esc(c.title)+'</h2>'+
+        '<p class="case-sub">'+esc(c.subtitle||'')+'</p>'+
+        '<p class="case-summary">'+esc(c.summary||'')+'</p>'+
+        '<div class="case-kpis">'+kpis+'</div>'+
+        '<div class="case-tags">'+tags+'</div>'+
+        '<div class="case-actions">'+
+          '<a class="btn-open" href="'+esc(c.page||'#')+'">打开全链路 <span aria-hidden="true">→</span></a>'+
+          '<span class="case-meta-line">'+esc(c.owner||'')+'<br>'+esc(c.updated_at||c.date||'')+'</span>'+
+        '</div>'+
+      '</div>'+
+      '<aside class="case-side">'+
+        '<div>'+
+          '<div class="side-k">Receipt / 账本</div>'+
+          '<div class="side-receipt">'+esc(c.receipt||'—')+'</div>'+
+          '<div class="side-k" style="margin-top:16px">Decisions / 待老板拍板</div>'+
+          (decisions||'<p class="side-note">当前没有待拍板事项。</p>')+
+        '</div>'+
+        '<p class="side-foot">页面只读 · 不回写账本 · 不替代规则门禁 · 不编造标准或学情</p>'+
+      '</aside>'+
+    '</article>';
+  }
+  function render(){
+    renderFilters();
+    var list=CASES.filter(matches);
+    if(!list.length){
+      $('caseList').innerHTML='<div class="empty">没有符合条件的案卷。调整搜索或筛选再试。</div>';
+      return;
+    }
+    var byDate={}; var order=[];
+    list.forEach(function(c){ var d=c.date||'未定日期'; if(!byDate[d]){ byDate[d]=[]; order.push(d); } byDate[d].push(c); });
+    order.sort(function(a,b){ return b.localeCompare(a); });
+    $('caseList').innerHTML=order.map(function(d){
+      var cards=byDate[d].sort(function(a,b){ return String(b.updated_at||'').localeCompare(String(a.updated_at||'')); }).map(cardHTML).join('');
+      return '<section class="day-block"><div class="day-head"><span class="day-date">'+esc(d)+'</span><span class="day-count">'+esc(fmtDate(d))+' · '+byDate[d].length+' 份案卷</span><span class="day-line"></span></div><div class="case-list">'+cards+'</div></section>';
+    }).join('');
+  }
+  $('searchInput').addEventListener('input', function(e){ state.q=e.target.value.trim(); render(); });
+  document.addEventListener('click', function(e){
+    var p=e.target.closest('[data-project]');
+    if(p){ state.project=p.getAttribute('data-project'); render(); return; }
+    var s=e.target.closest('[data-status]');
+    if(s){ state.status=s.getAttribute('data-status'); render(); }
+  });
+  renderStats();
+  render();
+})();
+</script>
+</body>
+</html>

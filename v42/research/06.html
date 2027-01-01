@@ -544,6 +544,31 @@ html,body{background:#060b14!important}
 <link rel="stylesheet" href="../assets/obsidian/ling-obsidian.css?v=20261226b">
 <script src="../assets/obsidian/ling-obsidian.js?v=20261226b" defer></script>
 <link rel="stylesheet" href="../entrance/ling-master/ling-master.css?v=20270101-math2">
+<style id="m06-evidence-entry">
+.m06-evidence-entry{width:min(1472px,calc(100% - 48px));margin:0 auto;padding:4px 0 18px;position:relative;z-index:18}
+.m06-evidence-card{display:flex;align-items:center;gap:18px;padding:15px 20px;border-radius:15px;border:1px solid rgba(255,154,82,.26);background:linear-gradient(120deg,rgba(25,18,12,.9),rgba(8,15,24,.92) 52%,rgba(8,24,27,.9));box-shadow:0 18px 46px rgba(0,0,0,.3);text-decoration:none;color:#eaf3fb;position:relative;overflow:hidden;isolation:isolate}
+.m06-evidence-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#ff9f43,#f6c56b 55%,#5eead4);z-index:2}
+.m06-evidence-card::after{content:"";position:absolute;right:-80px;top:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(246,197,107,.16),transparent 68%);pointer-events:none;z-index:-1}
+.m06-evidence-kicker{flex:none;display:inline-flex;align-items:center;gap:8px;font:700 9.5px var(--m00-mono,monospace);letter-spacing:.13em;color:#ffb24f;white-space:nowrap}
+.m06-evidence-kicker i{width:6px;height:6px;border-radius:50%;background:#5eead4;box-shadow:0 0 0 4px rgba(94,234,212,.12)}
+.m06-evidence-main{min-width:0;flex:1}
+.m06-evidence-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:16px;font-weight:800;color:#f5f9fd;letter-spacing:.01em;line-height:1.35}
+.m06-evidence-title em{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.06em;color:#7f96ae;font-family:var(--m00-mono,monospace)}
+.m06-evidence-meta{display:flex;flex-wrap:wrap;gap:5px 13px;margin-top:5px;font-size:11.5px;color:#9fb2c7;line-height:1.6}
+.m06-evidence-meta b{color:#e8f4f5;font-weight:700}
+.m06-evidence-meta .warn{color:#ffc57d}
+.m06-evidence-go{flex:none;display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 15px;border-radius:10px;border:1px solid rgba(255,154,82,.38);background:rgba(255,154,82,.11);color:#ffe0b8;font-size:12.5px;font-weight:800;white-space:nowrap;transition:.2s}
+.m06-evidence-card:hover{border-color:rgba(255,154,82,.55);box-shadow:0 22px 56px rgba(0,0,0,.4)}
+.m06-evidence-card:hover .m06-evidence-go{background:rgba(255,154,82,.2);color:#fff}
+@media(max-width:760px){
+  .m06-evidence-entry{width:calc(100% - 40px);padding:0 0 16px}
+  .m06-evidence-card{flex-wrap:wrap;gap:10px 12px;padding:14px 15px 14px 17px}
+  .m06-evidence-kicker{width:100%}
+  .m06-evidence-main{flex:1 1 100%}
+  .m06-evidence-title{font-size:15px}
+  .m06-evidence-go{width:100%;justify-content:center}
+}
+</style>
 </head>
 <body class="m00-06">
 <div id="scrollBar" aria-hidden="true"></div>
@@ -661,6 +686,17 @@ html,body{background:#060b14!important}
       </div>
     </section>
   </section>
+
+  <div class="m06-evidence-entry" aria-label="最新全链路证据链">
+    <a class="m06-evidence-card" href="../evidence/M-20270101-002/index.html">
+      <span class="m06-evidence-kicker"><i></i>EVIDENCE CHAIN · 全链路</span>
+      <span class="m06-evidence-main">
+        <span class="m06-evidence-title">初一数学 3D 题组 v2 · 老板视角 <em>M-20270101-002</em></span>
+        <span class="m06-evidence-meta"><span>状态 <b>verified</b> · 回执 <b>#5</b></span><span>19,683 穷举 → <b>17 解</b> · Smax <b>62</b></span><span class="warn">3 项待拍板</span><span>真实学生实测 <b>n = 0</b></span></span>
+      </span>
+      <span class="m06-evidence-go">看全链路 <span aria-hidden="true">↗</span></span>
+    </a>
+  </div>
 
   <section class="sec" id="showcase">
     <div class="wrap">

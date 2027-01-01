@@ -243,6 +243,9 @@
   .btn-ins.more:hover{border-color:rgba(160,195,231,.5);color:#fff}
   .btn-ins.ghost{padding:0 14px;color:#cbd9e6;border:1px solid rgba(160,195,231,.25);background:rgba(113,148,181,.08);font-weight:500}
   .btn-ins.ghost:hover{border-color:rgba(255,159,67,.5);color:#fff}
+  a.btn-ins{text-decoration:none}
+  .btn-ins.evidence{padding:0 15px;color:#06191b;background:linear-gradient(120deg,#b9fff4,#5eead4 52%,#f6c56b);border:1px solid transparent;box-shadow:0 8px 24px rgba(94,234,212,.18)}
+  .btn-ins.evidence:hover{filter:brightness(1.06)}
   .done-stamp{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 4px;font-size:11px;font-weight:700;color:#b9efdc;letter-spacing:.04em}
   .done-stamp.red{color:#ffc0b7}
   .dec-note{font-size:8.5px;color:#7d92a7;text-align:right;margin-top:7px;letter-spacing:.02em}
@@ -301,6 +304,10 @@
   .led-row{width:100%;text-align:left;display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:start;padding:14px 2px;border-bottom:1px solid rgba(154,188,224,.1);transition:background .18s}
   .led-row:hover{background:rgba(123,209,250,.035)}
   .led-row.current{background:linear-gradient(90deg,rgba(255,159,67,.07),transparent 62%);box-shadow:inset 2px 0 0 rgba(255,159,67,.8)}
+  .led-wrap{display:flex;align-items:stretch;border-bottom:1px solid rgba(154,188,224,.1)}
+  .led-wrap .led-row{flex:1;min-width:0;border-bottom:0}
+  .led-ev-link{flex:none;align-self:center;display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 8px;margin-left:4px;border-radius:8px;border:1px solid rgba(246,197,107,.28);color:#ffd89e;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap;transition:.18s}
+  .led-ev-link:hover{background:rgba(246,197,107,.12);color:#fff;border-color:rgba(246,197,107,.55)}
   .led-wf{font-family:var(--mono);font-size:9px;color:#72bfe5;letter-spacing:.03em;padding-top:2px}
   .led-wf.amber{color:#ffb561}
   .led-title{font-size:12.5px;font-weight:700;color:#eaf4fe;letter-spacing:.025em;line-height:1.4}
@@ -654,6 +661,7 @@
       <a href="#nodes" data-panel="nodes">节点</a>
       <a href="#settings" data-panel="settings">设置</a>
       <a href="./dispatch-rules.html" title="规矩与实时流程（调度中心子页）">规矩 · 实时流程 ↗</a>
+      <a href="./evidence/index.html" title="全链路档案（只读投影）">全链路档案 ↗</a>
     </nav>
     <div class="top-right">
       <div class="date" id="topDate"><b>12月21日</b> 周一</div>
@@ -914,6 +922,7 @@
     <a href="#nodes" data-panel="nodes">节点</a>
     <a href="#settings" data-panel="settings">设置</a>
     <a href="./dispatch-rules.html" title="规矩与实时流程（调度中心子页）">规矩 · 实时流程 ↗</a>
+    <a href="./evidence/index.html" title="全链路档案（只读投影）">全链路档案 ↗</a>
   </nav>
   <section class="m-hero">
     <div class="hero-kicker"><b>SCHEDULING CONTROL</b> · 传导网络 · <span data-today-short>12.21</span></div>
@@ -1066,6 +1075,25 @@ const RULE_DEFAULT=[
   {id:'r3',name:'付费调用须批准',scope:'全局 · 成本红线',note:'套餐内额度优先；产生按量付费前必须经过凌哥批准。',enabled:true}
 ];
 
+const EVIDENCE_TASKS=[
+  {
+    id:'M-20270101-002', wf:'06', title:'初一数学 3D 题组 v2', status:'已通过',
+    trigger:'数学账本', sourceLabel:'数学馆 · 全链路证据',
+    created:'2027-01-01', sealed:'2027-01-01',
+    duration:null, aiCalls:null, cost:0, rulesPassed:3, rulesTotal:3,
+    phase:'证据链验收', readout:{dur:'穷举 + 盲解 + 模拟实测', ai:'双路 AI 盲解', fee:'未发生按量付费', ok:true},
+    note:'v2 题组已 verified；回执 #2 / #4 / #5 均过规则门禁；真实学生实测 n=0；3 项待拍板。',
+    evidence_url:'./evidence/M-20270101-002/index.html',
+    trace:[
+      {tm:'入账',tx:'M-20270101-002 v2 题组进入数学账本',meta:'入账'},
+      {tm:'穷举',tx:'3⁹ = 19,683 个高度矩阵 → 17 个合法解；Smax = 62',meta:'验算'},
+      {tm:'盲解',tx:'模型 A 全对；模型 B L3 最大表面积答 58，复核仍 58',meta:'交叉'},
+      {tm:'gate',tx:'持久化回执 #2 / #4 / #5 实跑规则门禁均 PASS',meta:'闸门'},
+      {tm:'待拍板',tx:'L3 定位 / 6–10 名真实学生 / 补真题式压轴',meta:'待拍板'}
+    ]
+  }
+];
+
 function seedState(){
   const b=dateBits();
   const tasks=[
@@ -1105,11 +1133,18 @@ function seedState(){
       ]
     }
   ];
+  EVIDENCE_TASKS.forEach(function(seed){ if(!tasks.some(t=>t.id===seed.id)) tasks.push(clone(seed)); });
   tasks.forEach(function(t){ if(!t.customerId) t.customerId='20260001'; });
   return {version:1, tasks, rules:clone(RULE_DEFAULT), selectedTaskId:tasks[0].id, panel:'gate', ledgerFilter:'全部'};
 }
 
 let state=loadState();
+EVIDENCE_TASKS.forEach(function(seed){
+  if(!state.tasks.some(t=>t.id===seed.id)){
+    state.tasks.push(clone(seed));
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+});
 const auditImported=importAuditHandoff();
 function importAuditHandoff(){
   let list=[];
@@ -1370,16 +1405,17 @@ function readoutHTML(t){
   }).join(' ')+'</div>').join('');
 
   let actions='';
+  const evLink = t.evidence_url ? '<a class="btn-ins evidence" href="'+esc(t.evidence_url)+'" target="_blank" rel="noopener">看全链路 ↗</a>' : '';
   if(t.status==='待验收'){
-    actions='<button class="btn-ins approve" type="button" data-action="approve" data-task="'+esc(t.id)+'">通过验收</button>'+
+    actions=evLink+'<button class="btn-ins approve" type="button" data-action="approve" data-task="'+esc(t.id)+'">通过验收</button>'+
       '<button class="btn-ins reject" type="button" data-action="reject" data-task="'+esc(t.id)+'">退回修改</button>'+
       '<button class="btn-ins more" type="button" data-action="open-panel" data-panel="ledger" aria-label="打开回执账本">···</button>';
   }else if(t.status==='待执行'){
-    actions='<button class="btn-ins ghost" type="button" data-action="withdraw" data-task="'+esc(t.id)+'">撤回派活</button>'+
+    actions=evLink+'<button class="btn-ins ghost" type="button" data-action="withdraw" data-task="'+esc(t.id)+'">撤回派活</button>'+
       '<button class="btn-ins more" type="button" data-action="open-panel" data-panel="ledger" aria-label="打开回执账本">···</button>';
   }else{
     const good=t.status==='已封存'||t.status==='已通过';
-    actions='<span class="done-stamp '+(good?'':'red')+'">'+(good?'✓ ':'↩ ')+esc(t.status)+'</span>';
+    actions=evLink+'<span class="done-stamp '+(good?'':'red')+'">'+(good?'✓ ':'↩ ')+esc(t.status)+'</span>';
   }
   const dur = t.duration==null?'—':t.duration;
   const ai = t.aiCalls==null?'—':(t.aiCalls+'<small>次</small>');
@@ -1681,7 +1717,7 @@ function renderLedgerPanel(body){
   const cf=state.ledgerFilter||'全部';
   const list=state.tasks.filter(t=>cf==='全部'||t.status===cf);
   let html=drawerHead('<b>LEDGER</b> / 回执账本','回执账本','每一次派活、过闸、执行与验收都在这里留痕。点击任一条回执，回到总闸网络查看它的链路。');
-  html+='<div class="dr-tool"><div class="dr-tool-meta">共 <b>'+state.tasks.length+'</b> 条回执 · 当前显示 '+list.length+' 条</div><button class="mini-btn ghost" type="button" data-action="dispatch">＋ 派活</button></div>';
+  html+='<div class="dr-tool"><div class="dr-tool-meta">共 <b>'+state.tasks.length+'</b> 条回执 · 当前显示 '+list.length+' 条</div><a class="mini-btn ghost" href="./evidence/index.html" style="text-decoration:none;display:inline-flex;align-items:center">全链路档案 ↗</a><button class="mini-btn ghost" type="button" data-action="dispatch">＋ 派活</button></div>';
   html+='<div class="ledger-tabs">'+filters.map(f=>{
     const n=f==='全部'?state.tasks.length:state.tasks.filter(t=>t.status===f).length;
     return '<button class="ledger-tab '+(f===cf?'on':'')+'" type="button" data-action="ledger-filter" data-filter="'+f+'">'+f+' '+n+'</button>';
@@ -1689,11 +1725,16 @@ function renderLedgerPanel(body){
   if(!list.length) html+='<div class="dr-sub" style="padding:20px 0">这个状态下还没有回执。</div>';
   list.forEach(t=>{
     const wf=WF[t.wf]||{name:t.wf};
-    html+='<button class="led-row '+(t.id===state.selectedTaskId?'current':'')+'" type="button" data-action="select-task" data-task="'+esc(t.id)+'">'+
+    const rowHTML='<button class="led-row '+(t.id===state.selectedTaskId?'current':'')+'" type="button" data-action="select-task" data-task="'+esc(t.id)+'">'+
       '<div class="led-wf '+(t.wf==='06'?'amber':'')+'">'+esc(t.wf)+'<br><span style="font-family:var(--sans);color:#7d92a7">'+esc(wf.name)+'</span></div>'+
       '<div><div class="led-title">'+esc(t.title)+'</div><div class="led-sub">'+esc(t.trigger)+' · '+esc((t.sealed||t.created||'').split(' ')[0]||'')+'</div></div>'+
       '<div class="led-side"><span class="led-status '+statusClass(t.status)+'">'+esc(t.status)+'</span><span class="led-id">#'+esc(t.id)+'</span></div>'+
     '</button>';
+    if(t.evidence_url){
+      html+='<div class="led-wrap">'+rowHTML+'<a class="led-ev-link" href="'+esc(t.evidence_url)+'" target="_blank" rel="noopener" title="打开该任务的老板视角全链路">全链路 ↗</a></div>';
+    }else{
+      html+=rowHTML;
+    }
   });
   html+='<p class="note-small">回执是调度层的索引，不是页面内容的副本；点开回执只存储摘要与指向原页面的跳转。</p>';
   body.innerHTML=html;

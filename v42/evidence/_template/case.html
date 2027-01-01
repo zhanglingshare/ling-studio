@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__ · 全链路案卷</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fastly.jsdelivr.net">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+:root{
+  --bg:#050a12;--panel:rgba(10,20,31,.84);--line:rgba(160,195,231,.14);--line2:rgba(160,195,231,.26);
+  --txt:#e9f2fb;--muted:#91a8be;--dim:#647c93;--amber:#ff9f43;--gold:#f6c56b;--mint:#5eead4;--sky:#7dd3fc;--rose:#fb7185;--violet:#a78bfa;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Noto Serif SC","Songti SC","SimSun",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--txt);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:
+  radial-gradient(900px 560px at 86% -6%,rgba(255,159,67,.12),transparent 62%),radial-gradient(800px 620px at 0 16%,rgba(125,211,252,.09),transparent 64%),#050a12}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.frame{width:min(1240px,calc(100% - 48px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:80;background:rgba(5,10,18,.84);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.topbar .frame{height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.brand i{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 140deg,var(--amber),var(--gold) 45%,var(--sky) 80%,var(--amber));position:relative;transform:rotate(45deg);flex:none}
+.brand i::after{content:"";position:absolute;inset:6px;border-radius:3px;background:#08111b}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{font-size:11.5px;padding:7px 12px;border-radius:999px;color:#b6c9da;white-space:nowrap;transition:.18s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav a.back{border:1px solid rgba(255,159,67,.3);color:#ffd69e;background:rgba(255,159,67,.07)}
+.hero{padding:46px 0 26px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:25px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font:700 9.5px var(--mono);letter-spacing:.05em;color:#b5c9da;white-space:nowrap}
+.chip.ok{border-color:rgba(94,234,212,.3);color:#b7f4e9;background:rgba(94,234,212,.06)}
+.chip.am{border-color:rgba(255,159,67,.35);color:#ffd39e;background:rgba(255,159,67,.07)}
+.chip.rose{border-color:rgba(251,113,133,.35);color:#ffc0c8;background:rgba(251,113,133,.06)}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,4.2vw,54px);line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}
+h1 small{display:block;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.02em;color:#ffc98c;margin-bottom:8px}
+.subtitle{font-size:14px;color:#b6cadb;margin:0 0 10px}
+.summary{max-width:860px;font-size:14.5px;line-height:1.85;color:#9fb8cc;margin:0 0 16px}
+.headline{font-family:var(--serif);font-size:clamp(17px,1.7vw,22px);font-weight:700;color:#f2f8ff;margin:0 0 12px}
+.meta-line{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:11px;color:var(--dim)}
+.meta-line b{color:#b8ccdc;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:24px}
+.kpi{padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(15,28,42,.72),rgba(7,14,23,.84));position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c,var(--amber))}
+.kpi-v{font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1.15;color:#f6fbff}
+.kpi-l{font-size:10.5px;color:#9ab3c8;margin-top:3px}
+.kpi-s{font-size:9.5px;color:#617a91;margin-top:2px}
+.sec{padding:28px 0 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.kicker{font:700 10px var(--mono);letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(22px,2.3vw,31px);letter-spacing:-.02em;line-height:1.2;margin:4px 0 0}
+.sec-note{font-size:11.5px;color:var(--dim);max-width:520px;line-height:1.6}
+.panel{border:1px solid var(--line);border-radius:17px;background:linear-gradient(135deg,rgba(13,25,38,.86),rgba(7,14,23,.9));box-shadow:0 20px 54px rgba(0,0,0,.22);overflow:hidden}
+.flow-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:480px}
+.flow-chart{position:relative;min-height:480px;background:radial-gradient(circle at 50% 50%,rgba(255,159,67,.055),transparent 66%)}
+#flowChart{width:100%;height:480px}
+.flow-tools{position:absolute;left:14px;top:13px;display:flex;align-items:center;gap:7px;z-index:4;flex-wrap:wrap}
+.mini{height:27px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:rgba(5,12,20,.72);color:#bdd0e1;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mini:hover{border-color:rgba(255,159,67,.5);color:#fff}
+.flow-side{border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:rgba(4,10,17,.5)}
+.fs-k{font:700 9px var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.fs-title{font-family:var(--serif);font-size:23px;font-weight:900;line-height:1.25;margin:7px 0 5px;color:#f7fbff}
+.fs-tag{font-size:10.5px;color:#ffca8c;font-weight:700;margin-bottom:14px}
+.fs-block{margin-top:13px}
+.fs-label{font:700 8.5px var(--mono);letter-spacing:.12em;color:var(--dim);margin-bottom:5px}
+.fs-text{font-size:12.5px;line-height:1.75;color:#b8ccdb}
+.fs-edges{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.fs-edge{font-size:10.5px;color:#8fa9be;line-height:1.55}
+.fs-edge b{color:#dcebf7;font-weight:700}
+.fs-nav{display:flex;gap:6px;margin-top:16px}
+.fs-nav button{flex:1;height:32px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#c3d4e3;font-size:11px;font-weight:700;cursor:pointer}
+.fs-nav button:hover{border-color:rgba(255,159,67,.5);color:#fff}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:12px 14px;border-top:1px solid var(--line);background:rgba(4,9,16,.55)}
+.step{flex:none;display:flex;align-items:center;gap:6px;height:29px;padding:0 10px;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.026);color:#849fb5;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.step b{font:700 8.5px var(--mono);color:#ffba6e}
+.step.on{border-color:rgba(255,159,67,.45);color:#fff;background:rgba(255,159,67,.1)}
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ins{padding:17px;border-radius:14px;border:1px solid var(--line);background:rgba(9,18,29,.75)}
+.ins .t{font-size:14px;font-weight:800;color:#f1f8ff;margin:8px 0 5px;line-height:1.45}
+.ins .x{font-size:12.5px;line-height:1.75;color:#a3bbcf;margin:0}
+.ins .chip{margin-bottom:2px}
+.decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dec{padding:16px 17px;border-radius:14px;border:1px solid var(--line);background:rgba(9,18,29,.75);position:relative;overflow:hidden}
+.dec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--c,var(--amber))}
+.dec-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.dec-no{font:700 9px var(--mono);color:var(--dim);letter-spacing:.1em}
+.dec-t{font-size:14px;font-weight:800;line-height:1.5;color:#f2f8ff;margin:0 0 5px}
+.dec-d{font-size:12px;line-height:1.72;color:#9db5c9;margin:0}
+.src-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.src-box{padding:17px;border-radius:14px;border:1px solid var(--line);background:rgba(9,18,29,.72)}
+.src-k{font:700 9px var(--mono);letter-spacing:.13em;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+.src-list{display:flex;flex-direction:column;gap:7px}
+.src-list a{font-size:12px;color:#a9d9ff;line-height:1.55;word-break:break-word}
+.src-list a:hover{text-decoration:underline}
+.src-p{font-size:12px;color:#a7bfd3;line-height:1.75;margin:0 0 8px}
+.boundary{margin-top:14px;padding:14px 17px;border-radius:14px;border:1px solid rgba(255,159,67,.22);background:rgba(255,159,67,.055);font-size:12.5px;color:#d9c3a5;line-height:1.75}
+.boundary b{color:#ffd39d}
+.foot{margin-top:44px;padding:22px 0 34px;border-top:1px solid rgba(255,255,255,.07);color:#60788e;font-size:10.5px;line-height:1.8}
+.foot-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:1040px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.flow-grid{grid-template-columns:1fr}.flow-side{border-left:0;border-top:1px solid var(--line)}.insights,.decisions{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .frame{width:calc(100% - 32px)}.topbar .frame{height:56px}.nav a:not(.back){display:none}
+  .hero{padding:32px 0 18px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi-v{font-size:21px}.flow-chart{min-height:410px}#flowChart{height:410px}
+  .src-grid{grid-template-columns:1fr}.steps{padding:10px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="frame">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>全链路案卷 · <span id="brandId">—</span></a>
+    <nav class="nav" aria-label="案卷导航">
+      <a class="back" href="../index.html">← 全链路档案</a>
+      <a href="../dispatch.html">调度中心</a>
+      <a href="../index.html">工作台首页</a>
+    </nav>
+  </div>
+</header>
+<main class="frame">
+  <section class="hero">
+    <div class="hero-tags" id="heroTags"></div>
+    <h1><small id="headline"></small><span id="title"></span></h1>
+    <p class="subtitle" id="subtitle"></p>
+    <p class="summary" id="summary"></p>
+    <div class="meta-line" id="metaLine"></div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="sec" id="flowSec">
+    <div class="sec-head">
+      <div><div class="kicker">01 / Evidence Flow</div><h2>全链路</h2></div>
+      <div class="sec-note">点击节点看详情；自动巡游会按顺序带你看完整条链。所有节点来自案卷 <span style="font-family:var(--mono)">case.json</span>。</div>
+    </div>
+    <div class="panel">
+      <div class="flow-grid">
+        <div class="flow-chart">
+          <div class="flow-tools">
+            <button class="mini" type="button" id="tourBtn">暂停巡游</button>
+            <button class="mini" type="button" id="resetBtn">回到起点</button>
+          </div>
+          <div id="flowChart" role="img" aria-label="案卷全链路关系图"></div>
+        </div>
+        <aside class="flow-side" id="flowSide"></aside>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="insightsSec">
+    <div class="sec-head"><div><div class="kicker">02 / Insights</div><h2>AI 洞察</h2></div><div class="sec-note">只陈述证据与缺口，不替老板拍板。</div></div>
+    <div class="insights" id="insights"></div>
+  </section>
+
+  <section class="sec" id="decisionsSec">
+    <div class="sec-head"><div><div class="kicker">03 / Decisions</div><h2>待老板拍板</h2></div><div class="sec-note">页面只记录问题与建议，不代替用户作决定。</div></div>
+    <div class="decisions" id="decisions"></div>
+  </section>
+
+  <section class="sec" id="sourcesSec">
+    <div class="sec-head"><div><div class="kicker">04 / Sources</div><h2>标准与来源</h2></div><div class="sec-note">不杜撰标准、不冒充真题；来源逐条可核。</div></div>
+    <div class="src-grid" id="srcGrid"></div>
+    <div class="boundary" id="boundary"></div>
+  </section>
+</main>
+<footer class="foot"><div class="frame foot-row"><div><b>只读投影：</b>由 <span style="font-family:var(--mono)">scripts/evidence_render_case.py</span> 从 <span style="font-family:var(--mono)">case.json</span> 生成；不回写账本，不替代规则门禁。</div><div>公开展示版 · 只读投影</div></div></footer>
+
+<script>
+window.EVIDENCE_CASE = __EVIDENCE_CASE_JSON__;
+(function(){
+  'use strict';
+  var C = window.EVIDENCE_CASE || {};
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  var COLORS = ['#ffb15c','#5eead4','#7dd3fc','#f6c56b','#a78bfa','#fb7185','#34d399','#f59e0b','#38bdf8','#c084fc','#fda4af'];
+  function nodeColor(n,i){
+    var t=(n.tag||'');
+    if(/待拍板|缺口/.test(t)) return '#fb7185';
+    if(/门禁|裁决|验算/.test(t)) return '#5eead4';
+    if(/盲解|交叉/.test(t)) return '#7dd3fc';
+    if(/账本|回执/.test(t)) return '#f6c56b';
+    return COLORS[i%COLORS.length];
+  }
+  function renderHero(){
+    $('brandId').textContent = C.id || '—';
+    document.title = (C.title||'全链路案卷') + ' · 全链路案卷';
+    $('headline').textContent = C.headline || '';
+    $('title').textContent = C.title || '';
+    $('subtitle').textContent = C.subtitle || '';
+    $('summary').textContent = C.summary || '';
+    var statusCls = C.status==='verified' ? 'ok' : (C.status==='needs_human' ? 'rose' : 'am');
+    var tags = '';
+    tags += '<span class="chip '+statusCls+'"><i></i>'+esc(C.status_label||C.status)+'</span>';
+    tags += '<span class="chip">'+esc(C.id)+'</span>';
+    tags += '<span class="chip">'+esc(C.date||'')+'</span>';
+    tags += '<span class="chip am">'+esc(C.project_label||C.project||'')+'</span>';
+    if(C.decision_count) tags += '<span class="chip am">待拍板 '+esc(C.decision_count)+' 项</span>';
+    $('heroTags').innerHTML = tags;
+    $('metaLine').innerHTML = '<span>责任链 <b>'+esc(C.owner||'—')+'</b></span><span>账本 <b>'+esc(C.receipt||'—')+'</b></span><span>更新 <b>'+esc(C.updated_at||C.date||'—')+'</b></span>';
+    var kp = (C.kpis||[]).map(function(k,i){
+      var cs=['var(--amber)','var(--mint)','var(--gold)','var(--violet)','var(--sky)','var(--rose)'];
+      return '<div class="kpi" style="--c:'+cs[i%cs.length]+'"><div class="kpi-v">'+esc(k.value)+'</div><div class="kpi-l">'+esc(k.label)+'</div>'+(k.sub?'<div class="kpi-s">'+esc(k.sub)+'</div>':'')+'</div>';
+    }).join('');
+    $('kpis').innerHTML = kp;
+  }
+
+  var chart=null, curIdx=0, tourTimer=null, tourOn=true;
+  function nodes(){ return (C.flow&&C.flow.nodes)||[]; }
+  function edges(){ return (C.flow&&C.flow.edges)||[]; }
+  function byId(id){ return nodes().filter(function(n){return n.id===id;})[0]; }
+
+  function renderDetail(id){
+    var list=nodes(); var n=byId(id)||list[0]; if(!n) return;
+    curIdx=list.findIndex(function(x){return x.id===n.id;});
+    var inc=edges().filter(function(e){return e.to===n.id;});
+    var out=edges().filter(function(e){return e.from===n.id;});
+    function edgeLine(e,dir){
+      var other=dir==='in'?byId(e.from):byId(e.to);
+      return '<div class="fs-edge">'+(dir==='in'?'← ':'→ ')+'<b>'+esc(other?other.short:e.from)+'</b> · '+esc(e.label||'')+'</div>';
+    }
+    var html='<div><div class="fs-k">Node '+esc(n.id)+' / '+esc(list.length)+'</div><div class="fs-title">'+esc(n.title||n.short)+'</div><div class="fs-tag">'+esc(n.tag||'')+'</div>'+
+      (n.detail?'<div class="fs-block"><div class="fs-label">DETAIL</div><div class="fs-text">'+esc(n.detail)+'</div></div>':'')+
+      (inc.length?'<div class="fs-block"><div class="fs-label">IN / 上游</div><div class="fs-edges">'+inc.map(function(e){return edgeLine(e,'in');}).join('')+'</div></div>':'')+
+      (out.length?'<div class="fs-block"><div class="fs-label">OUT / 下游</div><div class="fs-edges">'+out.map(function(e){return edgeLine(e,'out');}).join('')+'</div></div>':'')+
+      '</div><div class="fs-nav"><button type="button" id="prevNode">← 上一步</button><button type="button" id="nextNode">下一步 →</button></div>';
+    $('flowSide').innerHTML=html;
+    var pb=$('prevNode'), nb=$('nextNode');
+    if(pb) pb.onclick=function(){ select((curIdx-1+list.length)%list.length,true); };
+    if(nb) nb.onclick=function(){ select((curIdx+1)%list.length,true); };
+    Array.prototype.forEach.call(document.querySelectorAll('.step'),function(el){ el.classList.toggle('on', el.getAttribute('data-id')===n.id); });
+    if(chart && chart.setOption){
+      chart.setOption({series:[{data:list.map(function(x,i){return {name:x.short||x.id, value:i, itemStyle:{borderWidth:x.id===n.id?3:1.5, shadowBlur:x.id===n.id?22:8, shadowColor:x.id===n.id?'#ffb15c':'rgba(0,0,0,.35)'}};})}]});
+    }
+  }
+  function select(idx,focusTour){
+    var list=nodes(); if(!list.length) return;
+    idx=(idx+list.length)%list.length;
+    renderDetail(list[idx].id);
+    if(focusTour){ tourOn=false; updateTourBtn(); }
+  }
+  function updateTourBtn(){ var b=$('tourBtn'); if(b) b.textContent = tourOn?'暂停巡游':'自动巡游'; }
+  function startTour(){
+    stopTour();
+    tourTimer=setInterval(function(){ if(!tourOn) return; select((curIdx+1)%nodes().length,false); }, 3600);
+  }
+  function stopTour(){ if(tourTimer){ clearInterval(tourTimer); tourTimer=null; } }
+  function initFlow(){
+    var list=nodes(); if(!list.length){ $('flowSec').style.display='none'; return; }
+    var stepHtml=list.map(function(n,i){ return '<button type="button" class="step" data-id="'+esc(n.id)+'" data-i="'+i+'"><b>'+esc(n.id)+'</b>'+esc(n.short||n.title)+'</button>'; }).join('');
+    $('steps').innerHTML=stepHtml;
+    $('steps').addEventListener('click',function(e){ var b=e.target.closest('.step'); if(b) select(Number(b.getAttribute('data-i')),true); });
+    $('tourBtn').onclick=function(){ tourOn=!tourOn; updateTourBtn(); };
+    $('resetBtn').onclick=function(){ select(0,true); };
+    renderDetail(list[0].id);
+    if(window.echarts){
+      chart=echarts.init($('flowChart'));
+      var types=['main','cross','pending'];
+      var nameById={}; list.forEach(function(n){ nameById[n.id]=n.short||n.id; });
+      var seriesData=list.map(function(n,i){ return {name:n.short||n.id, value:i, symbolSize:52, itemStyle:{color:nodeColor(n,i), borderColor:'rgba(255,255,255,.35)', shadowBlur:10, shadowColor:'rgba(0,0,0,.4)'}}; });
+      var links=edges().map(function(e){
+        var s=nameById[e.from], t=nameById[e.to];
+        if(!s||!t) return null;
+        var col=e.type==='pending'?'rgba(251,113,133,.65)':(e.type==='cross'?'rgba(125,211,252,.5)':'rgba(255,159,67,.55)');
+        return {source:s, target:t, value:e.label||'', lineStyle:{color:col,width:e.type==='main'?1.8:1.3,type:e.type==='pending'?'dashed':'solid',curveness:e.type==='cross'?0.2:0.06,opacity:.95}};
+      }).filter(Boolean);
+      var cats={}; list.forEach(function(n,i){ var c=n.tag||'节点'; if(!cats[c]) cats[c]={name:c,itemStyle:{color:nodeColor(n,i)}}; });
+      chart.setOption({
+        backgroundColor:'transparent',
+        tooltip:{trigger:'item',backgroundColor:'rgba(6,14,24,.95)',borderColor:'rgba(255,159,67,.4)',textStyle:{color:'#eaf3fc',fontSize:11},formatter:function(p){
+          if(p.dataType==='node'){ var n=list[p.data.value]; return '<b>'+esc(n.title||n.short)+'</b><br>'+esc(n.tag||''); }
+          return esc(p.data.value||'');
+        }},
+        series:[{
+          type:'graph', layout:'circular', circular:{rotateLabel:false}, roam:false, draggable:false,
+          data:seriesData, links:links,
+          edgeSymbol:['none','arrow'], edgeSymbolSize:5,
+          label:{show:true,position:'bottom',distance:8,fontSize:10.5,fontWeight:700,color:'#dcebf8',formatter:function(p){ return p.name; }},
+          edgeLabel:{show:false},
+          emphasis:{focus:'adjacency',lineStyle:{width:2.4,opacity:1},label:{color:'#fff'}},
+          lineStyle:{opacity:.85},
+          animationDuration:700, animationEasingUpdate:'quinticInOut'
+        }]
+      });
+      chart.on('click',function(p){ if(p.dataType==='node') select(Number(p.data.value),true); });
+      window.addEventListener('resize',function(){ if(chart) chart.resize(); });
+      startTour();
+      if(window.IntersectionObserver){
+        var sec=$('flowSec');
+        var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ if(!tourTimer) startTour(); } else { stopTour(); } }); },{threshold:.15});
+        io.observe(sec);
+      }
+    }else{
+      $('flowChart').innerHTML='<div style="padding:60px 20px;color:#7f97ad;font-size:12px">关系图库未加载；可用下方时间线逐步查看。</div>';
+    }
+    updateTourBtn();
+  }
+
+  function renderInsights(){
+    var list=C.insights||[]; if(!list.length){ $('insightsSec').style.display='none'; return; }
+    $('insights').innerHTML=list.map(function(it){
+      var cls=it.tone==='red'?'rose':(it.tone==='green'?'ok':'am');
+      return '<article class="ins"><span class="chip '+cls+'">'+esc(it.tag||'洞察')+'</span><div class="t">'+esc(it.title||'')+'</div><p class="x">'+esc(it.text||'')+'</p></article>';
+    }).join('');
+  }
+  function renderDecisions(){
+    var list=C.decisions||[]; if(!list.length){ $('decisionsSec').style.display='none'; return; }
+    $('decisions').innerHTML=list.map(function(d){
+      var c=d.priority==='P1'?'var(--sky)':'var(--amber)';
+      return '<article class="dec" style="--c:'+c+'"><div class="dec-top"><span class="dec-no">'+esc(d.no||'')+' · '+esc(d.priority||'')+'</span><span class="chip am">'+esc(d.status||'待拍板')+'</span></div><h3 class="dec-t">'+esc(d.title||'')+'</h3><p class="dec-d">'+esc(d.desc||'')+'</p></article>';
+    }).join('');
+  }
+  function renderSources(){
+    var s=C.sources||{}; var st=s.standards||[];
+    var html='';
+    if(st.length){
+      html+='<div class="src-box"><div class="src-k">Standards / 标准依据</div><div class="src-list">'+st.map(function(x){ return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label)+' ↗</a>'; }).join('')+'</div></div>';
+    }
+    html+='<div class="src-box"><div class="src-k">Papers & Artifacts / 试卷与产物</div>'+
+      (s.papers_count?'<p class="src-p"><b>真实期末卷 '+esc(s.papers_count)+' 套：</b>'+esc(s.papers_note||'')+'</p>':'')+
+      (s.artifacts_note?'<p class="src-p"><b>产物：</b>'+esc(s.artifacts_note)+'</p>':'')+
+      '</div>';
+    $('srcGrid').innerHTML=html;
+    $('boundary').innerHTML=C.boundary?'<b>边界声明：</b>'+esc(C.boundary):'';
+    if(!C.boundary) $('boundary').style.display='none';
+  }
+  renderHero(); initFlow(); renderInsights(); renderDecisions(); renderSources();
+})();
+</script>
+</body>
+</html>

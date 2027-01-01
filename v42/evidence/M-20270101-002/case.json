@@ -1,0 +1,81 @@
+{
+  "schema": "ling-evidence-case/v1",
+  "id": "M-20270101-002",
+  "date": "2027-01-01",
+  "project": "math",
+  "project_label": "数学馆 · 让儿子爱上数学",
+  "title": "初一数学 3D 题组 v2",
+  "subtitle": "课标与 7 套真实期末卷校准后的 L1 / L2 / L3 梯度",
+  "headline": "从一道 3D 压轴题，到一条可审计的证据链",
+  "summary": "19,683 次穷举、17 个合法解、双路 AI 独立盲解、持久化账本与规则门禁，全部收进同一条流程。真实学生实测 n=0，3 项待拍板，不冒充已校准。",
+  "status": "verified",
+  "status_label": "已通过",
+  "decision_state": "pending",
+  "decision_count": 3,
+  "owner": "豆包 × 规则门禁 × 账本 × AI",
+  "receipt": "M-20270101-002 · receipt #5 · 已核验",
+  "updated_at": "2027-01-01",
+  "sensitivity": "internal",
+  "page": "./M-20270101-002/index.html",
+  "page_type": "flagship",
+  "tags": ["初一数学", "3D题组", "课标", "真实期末卷", "规则门禁", "AI 盲解"],
+  "kpis": [
+    {"value": "19,683", "label": "穷举高度矩阵", "sub": "3⁹ 全部走完"},
+    {"value": "17", "label": "合法解", "sub": "满足主/左视图 3,1,3"},
+    {"value": "62 cm²", "label": "最大表面积", "sub": "唯一矩阵 · 17 块"},
+    {"value": "25/28", "label": "AI 模拟学生均分", "sub": "非真实学生"},
+    {"value": "#5", "label": "持久化回执", "sub": "回执 #2 / #4 / #5"},
+    {"value": "0", "label": "真实学生实测", "sub": "证据缺口 · 建议 6–10 人"}
+  ],
+  "decisions": [
+    {"no": "01", "priority": "P0", "status": "待拍板", "title": "L3 是否作为期末压轴候选？", "desc": "L3 为自编题，非真题；三视图约束 17 解，Smax 62。"},
+    {"no": "02", "priority": "P0", "status": "待安排", "title": "是否安排 6–10 名真实学生实测？", "desc": "实测卷、评分表、统计脚本、方案已备齐；当前 n=0。"},
+    {"no": "03", "priority": "P1", "status": "建议", "title": "是否补一道真实卷式压轴？", "desc": "按真实卷趋势：数轴动点 / 角旋转 / 新定义 / 任务型应用。"}
+  ],
+  "flow": {
+    "nodes": [
+      {"id": "01", "short": "需求起盘", "tag": "业务输入", "title": "从一句“3D 压轴题”开始"},
+      {"id": "02", "short": "首版 v1", "tag": "初稿", "title": "两道原创 + 三道变式"},
+      {"id": "03", "short": "标准+真题", "tag": "标准校准", "title": "先查标准，再看真实期末卷"},
+      {"id": "04", "short": "v2 三题", "tag": "题组重排", "title": "L1 / L2 / L3 分层题组"},
+      {"id": "05", "short": "穷举验算", "tag": "穷举裁决", "title": "把 19,683 种可能全部走一遍"},
+      {"id": "06", "short": "双路盲解", "tag": "交叉证据", "title": "两路模型，不见答案独立做"},
+      {"id": "07", "short": "持久化账本", "tag": "数学账本", "title": "任务、对齐、回执都有账"},
+      {"id": "08", "short": "规则门禁", "tag": "规则门禁", "title": "回执必须过脚本，不靠口头"},
+      {"id": "09", "short": "AI 模拟学生", "tag": "压力测试", "title": "三个角色，全部 25/28"},
+      {"id": "10", "short": "真实学生", "tag": "证据缺口", "title": "n = 0：真实学情还没开始"},
+      {"id": "11", "short": "难度校准·目标门", "tag": "待拍板", "title": "把决定权留给老板"}
+    ],
+    "edges": [
+      {"from": "01", "to": "02", "label": "起盘", "type": "main"},
+      {"from": "02", "to": "03", "label": "校准", "type": "main"},
+      {"from": "03", "to": "04", "label": "重排", "type": "main"},
+      {"from": "04", "to": "05", "label": "提交验算", "type": "main"},
+      {"from": "05", "to": "06", "label": "穷举裁决", "type": "main"},
+      {"from": "06", "to": "07", "label": "回执 #4", "type": "main"},
+      {"from": "07", "to": "08", "label": "持久化回执", "type": "main"},
+      {"from": "08", "to": "09", "label": "允许下一步", "type": "main"},
+      {"from": "09", "to": "10", "label": "证据缺口", "type": "pending"},
+      {"from": "10", "to": "11", "label": "待校准", "type": "pending"},
+      {"from": "04", "to": "06", "label": "双路盲解", "type": "cross"},
+      {"from": "04", "to": "07", "label": "入账 M-002", "type": "cross"},
+      {"from": "09", "to": "07", "label": "回执 #5", "type": "cross"}
+    ]
+  },
+  "insights": [
+    {"title": "穷举修正压轴答案", "text": "盲解误算 58，穷举 62。需拍板 L3 是否作为期末压轴候选。", "tone": "amber", "tag": "待拍板"},
+    {"title": "AI 模拟仅压力测试", "text": "AI 三角色均错 L3 表面积，未拉开差异。需安排 6–10 名真实学生实测。", "tone": "amber", "tag": "证据缺口"},
+    {"title": "缺真实卷式压轴", "text": "L3 自编题非真题。需补一道真实卷式压轴，符合七上期末标准依据。", "tone": "red", "tag": "建议"}
+  ],
+  "sources": {
+    "standards": [
+      {"label": "义务教育数学课程标准（2022 年版）", "url": "https://www.gov.cn/zhengce/zhengceku/2022-04/21/5686535/files/38d69f3e08f34a568da15fdc9d56f2fc.pdf"},
+      {"label": "教育部：2021 年考试管理通知", "url": "http://www.moe.gov.cn/srcsite/A06/s3321/202108/t20210830_555640.html"},
+      {"label": "教育部：2025 年考试管理通知", "url": "http://www.moe.gov.cn/srcsite/A06/s3321/202512/t20251216_1423634.html"}
+    ],
+    "papers_count": 7,
+    "papers_note": "2024—2025 学年七上期末：北京海淀 / 西城 / 朝阳，武汉东湖高新，温州苍南，南京鼓楼，临沂沂水",
+    "artifacts_note": "verify_v2.py 与 19,683 穷举输出、双路盲解复核报告、学生实测卷 + 评分表 CSV + 统计脚本、持久化回执 #2 / #4 / #5；均已留存"
+  },
+  "boundary": "不编造标准、不冒充真题、不把 AI 模拟学生当真实学情；真实学生实测目前 n=0，因此不宣称“难度已校准”。"
+}
