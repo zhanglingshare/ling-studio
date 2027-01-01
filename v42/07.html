@@ -205,6 +205,137 @@ h2 em{font-style:normal;color:var(--gold)}
   .btn{padding:10px 12px;font-size:12.5px}
   .foot{padding-bottom:18px}
 }
+/* ===== kinetic typography & proactive motion ===== */
+@keyframes gradientSlide{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes tapeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pushSwap{0%{opacity:0;transform:translateY(14px) scale(.97);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(255,142,125,.6)}70%{box-shadow:0 0 0 9px rgba(255,142,125,0)}100%{box-shadow:0 0 0 0 rgba(255,142,125,0)}}
+@keyframes liveBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fIn{0%{opacity:0;transform:translateY(12px) scale(.96);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes gradText{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes statGlow{0%,100%{text-shadow:0 0 0 rgba(244,207,143,0)}50%{text-shadow:0 0 22px rgba(244,207,143,.32)}}
+
+/* kinetic chars */
+.kinetic .kchar{display:inline-block;opacity:0;transform:translateY(.68em) scale(1.12) rotateX(-48deg);filter:blur(7px);transition:opacity .5s ease,transform .78s cubic-bezier(.16,1.08,.3,1),filter .55s ease;transition-delay:calc(var(--i,0) * 24ms);will-change:transform,opacity,filter}
+.kinetic.in .kchar{opacity:1;transform:none;filter:none}
+.kinetic-reset .kchar{transition:none!important;opacity:0!important;transform:translateY(.68em) scale(1.12) rotateX(-48deg)!important;filter:blur(7px)!important}
+.g .kchar{display:inline-block;background:linear-gradient(100deg,#f7dfb3 0%,var(--gold) 45%,#ca8f45 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:gradText 4.6s ease-in-out infinite alternate}
+.g.split-grad{background:none!important;-webkit-text-fill-color:initial!important;background-clip:border-box!important;-webkit-background-clip:border-box!important}
+.thesis strong,.verdict-main,.mini-quote b{text-shadow:0 0 0 rgba(244,207,143,0)}
+.thesis.in strong{animation:statGlow 3.4s ease-in-out infinite}
+.mini-quote.in b{animation:statGlow 3.4s ease-in-out infinite}
+
+/* ticker tape */
+.tape{margin:0 0 22px;border-top:1px solid rgba(244,207,143,.24);border-bottom:1px solid rgba(244,207,143,.24);background:linear-gradient(90deg,rgba(244,207,143,.08),rgba(124,216,238,.05) 50%,rgba(244,207,143,.08));overflow:hidden;position:relative;border-radius:10px}
+.tape::before,.tape::after{content:"";position:absolute;top:0;bottom:0;width:46px;z-index:2;pointer-events:none}
+.tape::before{left:0;background:linear-gradient(90deg,#060b12,transparent)}
+.tape::after{right:0;background:linear-gradient(270deg,#060b12,transparent)}
+.tape-track{display:flex;align-items:center;gap:0;width:max-content;animation:tapeScroll var(--tape-dur,34s) linear infinite;padding:10px 0}
+.tape:hover .tape-track{animation-play-state:paused}
+.tape-item{display:inline-flex;align-items:center;gap:8px;padding:0 20px;white-space:nowrap;font-size:12.5px;font-weight:700;color:#dbe7f2;letter-spacing:.01em}
+.tape-item b{color:var(--gold);font-weight:900}
+.tape-item .tdot{color:var(--coral);font-size:9px;opacity:.8}
+.tape-item.c2 b{color:var(--coral)}
+
+/* hero side live push */
+.side-live{margin:14px 0 14px;padding:11px 12px 10px;border:1px solid rgba(255,142,125,.28);border-radius:11px;background:rgba(255,142,125,.05);position:relative;overflow:hidden}
+.side-live-head{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#ffb4a8;margin-bottom:7px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:livePulse 1.8s infinite}
+.side-live-idx{margin-left:auto;color:var(--dim)}
+.side-live-line{font-size:13.5px;line-height:1.55;font-weight:800;color:#f5f9fd;min-height:42px;display:flex;align-items:center}
+.side-live-line b{color:var(--gold);font-weight:900}
+.side-live-line.swap{animation:pushSwap .55s cubic-bezier(.16,1,.3,1) both}
+.side-live-progress{height:2px;margin-top:9px;background:rgba(255,255,255,.09);border-radius:2px;overflow:hidden}
+.side-live-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--coral),var(--gold));transform-origin:left center;animation:liveBar 3.6s linear both}
+.hero-side.alt{border-color:rgba(255,142,125,.35);background:linear-gradient(155deg,rgba(32,22,25,.9),rgba(8,14,22,.9))}
+.hero-side.alt .side-label,.hero-side.alt .side-main span,.hero-side.alt .side-link{color:var(--coral)}
+.hero-side.alt .side-link{border-bottom-color:rgba(255,142,125,.45)}
+
+/* flip stat cards */
+.stat{background:none;border:0;padding:0;position:relative;overflow:visible;perspective:1200px;display:flex;min-height:148px}
+.stat::after{display:none}
+.flip-inner{position:relative;flex:1;min-height:100%;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.82,.25,1)}
+.stat.is-flipped .flip-inner{transform:rotateY(180deg)}
+.stat-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:13px;padding:15px 16px 13px;overflow:hidden;background:rgba(11,19,30,.82);position:relative}
+.stat-front{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:flex-start}
+.stat-front::before{content:"";position:absolute;right:-24px;bottom:-32px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(124,216,238,.12),transparent 70%);pointer-events:none}
+.stat-front::after{content:"↻";position:absolute;right:11px;top:9px;font-size:14px;color:rgba(244,207,143,.55);font-weight:400}
+.stat-back{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(155deg,rgba(36,30,20,.97),rgba(9,16,25,.98));border-color:rgba(244,207,143,.52);display:flex;flex-direction:column;justify-content:center;gap:6px;box-shadow:inset 0 0 0 1px rgba(244,207,143,.07)}
+.report[data-cand="2"] .stat-back{background:linear-gradient(155deg,rgba(39,23,25,.97),rgba(9,16,25,.98));border-color:rgba(255,142,125,.55)}
+.stat-back-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--gold);font-weight:700}
+.report[data-cand="2"] .stat-back-tag{color:var(--coral)}
+.stat-back-main{font-size:clamp(16px,1.55vw,20px);font-weight:900;color:var(--gold);line-height:1.3;letter-spacing:-.02em}
+.report[data-cand="2"] .stat-back-main{color:#ffc0b7}
+.stat-back-sub{font-size:11.5px;color:var(--mut);line-height:1.55}
+.stat-v{animation:statGlow 4s ease-in-out infinite}
+
+/* ===== math lab: math that grows ===== */
+.math-lab{margin-top:14px;border:1px solid rgba(124,216,238,.26);border-radius:16px;padding:18px;background:linear-gradient(150deg,rgba(12,26,38,.95),rgba(8,14,23,.97));display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;position:relative;overflow:hidden}
+.math-lab::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),transparent);opacity:.75}
+.math-kicker{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--cyan);margin-bottom:7px}
+.math-title{font-size:clamp(20px,2.2vw,28px);font-weight:900;line-height:1.2;letter-spacing:-.03em;margin-bottom:6px}
+.math-title span{color:var(--gold);white-space:nowrap}
+.math-sub{font-size:12.5px;color:var(--mut);line-height:1.65;margin:0 0 12px}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;padding:11px 13px;border:1px solid rgba(244,207,143,.25);border-radius:10px;background:rgba(0,0,0,.22);font-family:var(--mono);font-size:clamp(14px,1.55vw,19px);font-weight:800;letter-spacing:-.02em;line-height:1.5;min-height:54px}
+.formula .f-part,.formula .f-op{opacity:0;display:inline-block}
+.math-lab.in .formula .f-part,.math-lab.in .formula .f-op{animation:fIn .62s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 95ms)}
+.formula .f-op{color:var(--dim);font-weight:600}
+.formula .f-part{color:#e9f2fa}
+.formula .f-part b{font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums}
+.formula .f-result{color:var(--gold)!important;padding:2px 7px;border-radius:7px;background:rgba(244,207,143,.12);border:1px solid rgba(244,207,143,.25)}
+.formula .f-result b{color:var(--gold)}
+.math-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.mr{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:rgba(255,255,255,.018)}
+.mr span{display:block;font-size:10.5px;color:var(--dim);line-height:1.4;margin-bottom:3px}
+.mr b{display:block;font-size:clamp(15px,1.5vw,19px);font-weight:900;letter-spacing:-.02em;color:var(--cyan);font-variant-numeric:tabular-nums}
+.mr.delta{border-color:rgba(244,207,143,.28);background:rgba(244,207,143,.05)}
+.mr.delta b{color:var(--gold)}
+.mr.delta.neg b{color:var(--cyan)}
+.mr.delta.pos b{color:var(--coral)}
+.math-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.math-controls label{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.math-controls input[type=range]{flex:1;min-width:130px;accent-color:var(--gold);height:22px;cursor:pointer}
+.math-controls output{font-family:var(--mono);font-size:12.5px;color:var(--gold);font-weight:800;min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+.math-controls button{appearance:none;border:1px solid rgba(244,207,143,.38);background:rgba(244,207,143,.08);color:var(--gold);border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.math-controls button:hover{background:rgba(244,207,143,.16);color:#fff}
+.math-status{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:6px 11px;border-radius:999px;border:1px solid rgba(244,207,143,.3);background:rgba(244,207,143,.07);font-size:12.5px;font-weight:800;color:var(--gold);transition:color .2s,border-color .2s,background .2s}
+.math-status .status-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.math-status.neg{color:var(--cyan);border-color:rgba(124,216,238,.35);background:rgba(124,216,238,.07)}
+.math-status.pos{color:var(--coral);border-color:rgba(255,142,125,.38);background:rgba(255,142,125,.07)}
+.math-chart-wrap{display:flex;flex-direction:column;min-width:0}
+.math-chart-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--dim);margin-bottom:2px}
+.math-chart-legend span{display:inline-flex;align-items:center;gap:5px}
+.math-chart-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.math-chart-legend .up i{background:var(--coral)} .math-chart-legend .down i{background:var(--cyan)} .math-chart-legend .zero i{background:var(--gold)}
+.chart-delta{height:245px}
+.math-lab .formula .f-op,.math-lab .formula .f-part{will-change:transform,opacity,filter}
+
+/* candidate 2 equation */
+.equation{font-family:var(--mono);font-size:clamp(16px,1.9vw,23px);font-weight:900;letter-spacing:-.02em;line-height:1.5;color:#e9f2fa;border:1px dashed rgba(255,142,125,.32);border-radius:10px;padding:10px 12px;margin:10px 0 0;background:rgba(255,142,125,.04);text-align:center}
+.equation b{color:var(--coral)} .equation i{font-style:normal;color:var(--dim);font-weight:600}
+
+/* reveal blocks */
+.reveal-block{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s ease,transform .85s cubic-bezier(.16,1,.3,1)}
+.reveal-block.in{opacity:1;transform:none}
+
+/* responsive additions */
+@media(max-width:1020px){
+  .math-lab{grid-template-columns:1fr}
+  .chart-delta{height:230px}
+}
+@media(max-width:700px){
+  .stat{padding:0!important;min-height:154px}
+  .stat-face{padding:12px 12px 10px!important}
+  .stat-back-main{font-size:16px}
+  .math-lab{padding:14px 12px}
+  .math-readouts{grid-template-columns:1fr 1fr}
+  .mr.delta{grid-column:1 / -1}
+  .formula{font-size:13.5px;gap:3px 5px}
+  .tape-item{font-size:11.5px;padding:0 14px}
+  .side-live-line{font-size:13px}
+  .chart-delta{height:215px}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -236,16 +367,34 @@ h2 em{font-style:normal;color:var(--gold)}
   <section class="hero" aria-labelledby="page-title">
     <div>
       <div class="kicker"><span class="pulse-dot"></span> 07 选题侦察局 / 今日核心报告</div>
-      <h1 id="page-title">先看数。<span class="g">再拍板。</span></h1>
+      <h1 id="page-title" data-kinetic="chars">先看数。<span class="g">再拍板。</span></h1>
       <p class="lede">两条候选，一份选题组核心报告。<strong>三张图讲清为什么</strong>，关键点直给结论；不堆证据，只给拍板依据。</p>
     </div>
-    <aside class="hero-side" aria-label="今日主推摘要">
-      <div class="side-label">TODAY'S CALL / 01</div>
-      <div class="side-main"><span>#01</span> 主推</div>
-      <div class="side-title">燃油车退出国补，<br>买车多花多少</div>
-      <a class="side-link" href="#report-1" data-jump-cand="1">先看主推 ↓</a>
+    <aside class="hero-side" id="hero-side" aria-label="今日主推摘要与实时播报">
+      <div class="side-label" id="side-label">TODAY'S CALL / 01</div>
+      <div class="side-main" id="side-main"><span>#01</span> 主推</div>
+      <div class="side-title" id="side-title">燃油车退出国补，<br>买车多花多少</div>
+      <div class="side-live" aria-live="polite">
+        <div class="side-live-head"><span class="live-dot"></span><span>LIVE 主动播报</span><span class="side-live-idx" id="side-live-idx">01 / 04</span></div>
+        <div class="side-live-line" id="side-live-line">15 万新能源：报废补 <b>1.8 万</b>，直购只补 <b>0.9 万</b>。</div>
+        <div class="side-live-progress"><i id="side-live-bar"></i></div>
+      </div>
+      <a class="side-link" id="side-link" href="#report-1" data-jump-cand="1">先看主推 ↓</a>
     </aside>
   </section>
+
+  <div class="tape" aria-label="今日关键数字滚动播报">
+    <div class="tape-track" id="tape-track">
+      <span class="tape-item"><b>2027-01-01</b> 燃油车退出国补 <span class="tdot">◆</span></span>
+      <span class="tape-item">新能源报废旧车补 <b>12% · 封顶 2 万</b> <span class="tdot">◆</span></span>
+      <span class="tape-item">15 万新能源：报废 <b>1.8 万</b> vs 直购 <b>0.9 万</b> <span class="tdot">◆</span></span>
+      <span class="tape-item">2026.09 新能源渗透率 <b>67%</b> <span class="tdot">◆</span></span>
+      <span class="tape-item">2027-01-01 燃油车退出国补 <span class="tdot">◆</span></span>
+      <span class="tape-item">新能源报废旧车补 <b>12% · 封顶 2 万</b> <span class="tdot">◆</span></span>
+      <span class="tape-item">15 万新能源：报废 <b>1.8 万</b> vs 直购 <b>0.9 万</b> <span class="tdot">◆</span></span>
+      <span class="tape-item">2026.09 新能源渗透率 <b>67%</b> <span class="tdot">◆</span></span>
+    </div>
+  </div>
 
   <nav class="candidate-tabs" aria-label="候选切换">
     <button class="cand-tab active" type="button" data-cand="1" aria-pressed="true">
@@ -275,14 +424,14 @@ h2 em{font-style:normal;color:var(--gold)}
           <span class="badge">财经消费</span>
           <span class="badge">购车家庭</span>
         </div>
-        <h2>燃油车退出国补，<br><em>买车多花多少</em></h2>
-        <p class="thesis">别急着算油车贵多少。<br>先算你那辆旧车，还能替你换回多少。</p>
+        <h2 data-kinetic="chars">燃油车退出国补，<br><em>买车多花多少</em></h2>
+        <p class="thesis" data-kinetic="chars">别急着算油车贵多少。<br>先算你那辆旧车，还能替你换回多少。</p>
         <p class="thesis-sub">同样买 15 万的新能源：报废旧车补 <strong>1.8 万</strong>，置换补 <strong>1.2 万</strong>，直接买只补 <strong>0.9 万</strong>。差的 <strong>0.9 万</strong>，不是车价，是你家旧车的“资格价”。</p>
       </div>
       <aside class="verdict-card" aria-label="选题组结论">
         <div>
           <div class="verdict-kicker">选题组结论 / VERDICT</div>
-          <div class="verdict-main">值得拍</div>
+          <div class="verdict-main" data-kinetic="chars">值得拍</div>
           <p>时效强：政策 2027-01-01 已生效；数字可复算；与凌哥“把补贴条款折算家庭净支出”的角度直接匹配。</p>
         </div>
         <div class="cta-row">
@@ -292,37 +441,73 @@ h2 em{font-style:normal;color:var(--gold)}
       </aside>
     </div>
 
-    <div class="stats" aria-label="关键数字">
-      <div class="stat">
-        <div class="stat-k">2026.09</div>
-        <div class="stat-v"><span data-count="67" data-decimals="0">0</span>%</div>
-        <div class="stat-l">新能源乘用车零售渗透率</div>
-        <div class="stat-note">政策转向与市场选择同步</div>
+    <div class="stats" aria-label="关键数字（自动翻面，点击可翻）">
+      <div class="stat" tabindex="0" role="button" aria-label="关键数字 67%，点击翻面">
+        <div class="flip-inner">
+          <div class="stat-face stat-front">
+            <div class="stat-k">2026.09</div>
+            <div class="stat-v"><span data-count="67" data-decimals="0">0</span>%</div>
+            <div class="stat-l">新能源乘用车零售渗透率</div>
+            <div class="stat-note">政策转向与市场选择同步</div>
+          </div>
+          <div class="stat-face stat-back">
+            <div class="stat-back-tag">翻面 / WHY NOW</div>
+            <div class="stat-back-main">市场先投票，政策再踩油门。</div>
+            <div class="stat-back-sub">新能源乘用车零售渗透率已达 67%；燃油车零售占比同期首次跌破 1/3。</div>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <div class="stat-k">2026.09 · 首次</div>
-        <div class="stat-v cyan">&lt;1/3</div>
-        <div class="stat-l">燃油车零售占比跌破</div>
-        <div class="stat-note">市场自己先投了票</div>
+      <div class="stat" tabindex="0" role="button" aria-label="关键数字 燃油车占比跌破三分之一，点击翻面">
+        <div class="flip-inner">
+          <div class="stat-face stat-front">
+            <div class="stat-k">2026.09 · 首次</div>
+            <div class="stat-v cyan">&lt;1/3</div>
+            <div class="stat-l">燃油车零售占比跌破</div>
+            <div class="stat-note">市场自己先投了票</div>
+          </div>
+          <div class="stat-face stat-back">
+            <div class="stat-back-tag">翻面 / 份额</div>
+            <div class="stat-back-main">燃油车的 1/3，守不住了。</div>
+            <div class="stat-back-sub">2026 年 9 月首次跌破；政策 2027-01-01 起落地，市场选择走在了前面。</div>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <div class="stat-k">2027.01.01 起</div>
-        <div class="stat-v coral">0</div>
-        <div class="stat-l">燃油车中央以旧换新补贴</div>
-        <div class="stat-note">彻底退出中央补贴范围</div>
+      <div class="stat" tabindex="0" role="button" aria-label="关键数字 燃油车中央补贴为零，点击翻面">
+        <div class="flip-inner">
+          <div class="stat-face stat-front">
+            <div class="stat-k">2027.01.01 起</div>
+            <div class="stat-v coral">0</div>
+            <div class="stat-l">燃油车中央以旧换新补贴</div>
+            <div class="stat-note">彻底退出中央补贴范围</div>
+          </div>
+          <div class="stat-face stat-back">
+            <div class="stat-back-tag">翻面 / 政策</div>
+            <div class="stat-back-main">燃油车：中央补贴清零。</div>
+            <div class="stat-back-sub">2027 年起，以旧换新资金聚焦新能源乘用车及皮卡。</div>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <div class="stat-k">15 万新能源 · 报废旧车</div>
-        <div class="stat-v">1.8<span style="font-size:.5em;letter-spacing:0">万</span></div>
-        <div class="stat-l">最高可拿 2 万元，需车价 ≥16.67 万</div>
-        <div class="stat-note">置换 1.2 万 · 直购 0.9 万</div>
+      <div class="stat" tabindex="0" role="button" aria-label="关键数字 15 万新能源报废补贴 1.8 万，点击翻面">
+        <div class="flip-inner">
+          <div class="stat-face stat-front">
+            <div class="stat-k">15 万新能源 · 报废旧车</div>
+            <div class="stat-v"><span data-count="1.8" data-decimals="1">0.0</span><span style="font-size:.5em;letter-spacing:0">万</span></div>
+            <div class="stat-l">最高可拿 2 万元，需车价 ≥16.67 万</div>
+            <div class="stat-note">置换 1.2 万 · 直购 0.9 万</div>
+          </div>
+          <div class="stat-face stat-back">
+            <div class="stat-back-tag">翻面 / 差价</div>
+            <div class="stat-back-main">差的 0.9 万，是旧车资格价。</div>
+            <div class="stat-back-sub">同一辆 15 万新能源：报废 1.8 万 / 置换 1.2 万 / 直购 0.9 万。</div>
+          </div>
+        </div>
       </div>
     </div>
 
     <section class="section" aria-labelledby="why1">
       <div class="sec-head">
         <span class="sec-num">01 / 02 / 03</span>
-        <h3 id="why1">为什么是这条？让图表先开口。</h3>
+        <h3 id="why1" data-kinetic="chars">为什么是这条？让图表先开口。</h3>
         <p>每张图只回答一个“为什么”。</p>
       </div>
 
@@ -356,6 +541,42 @@ h2 em{font-style:normal;color:var(--gold)}
         </div>
       </div>
 
+      <div class="math-lab reveal-block" id="math-lab" aria-label="净支出临界模型推演">
+        <div class="math-copy">
+          <div class="math-kicker"><span class="pulse-dot" style="background:var(--cyan)"></span> 模型生长 / 临界点推演</div>
+          <div class="math-title">把公式跑起来：<span>ΔC = D<sub>油车</sub> − 1.8</span></div>
+          <p class="math-sub">同价位同配置、暂不计油费/残值；15 万新能源按报废档补 1.8 万。自动推演中，拖动滑杆可随时接管。</p>
+          <div class="formula" id="formula-line" aria-label="净支出临界模型">
+            <span class="f-part" style="--i:0">ΔC</span>
+            <span class="f-op" style="--i:1">=</span>
+            <span class="f-part" style="--i:2">(15 − 1.8)</span>
+            <span class="f-op" style="--i:3">−</span>
+            <span class="f-part" style="--i:4">(15 − <b id="formula-d">1.80</b>)</span>
+            <span class="f-op" style="--i:5">=</span>
+            <span class="f-part f-result" style="--i:6"><b id="formula-delta">0.00</b> 万</span>
+          </div>
+          <div class="math-readouts">
+            <div class="mr"><span>新能源净支出</span><b>13.20 万</b></div>
+            <div class="mr"><span>燃油车净支出 = 15 − D</span><b id="math-fuel-net">13.20 万</b></div>
+            <div class="mr delta" id="math-delta-box"><span>ΔC = 新能源 − 油车</span><b id="math-delta">0.00 万</b></div>
+          </div>
+          <div class="math-controls">
+            <label for="math-slider">油车终端降幅 D</label>
+            <input id="math-slider" type="range" min="0" max="3" step="0.01" value="1.8" aria-label="油车终端降幅，单位万元">
+            <output id="math-slider-out" for="math-slider">1.80 万</output>
+            <button type="button" id="math-play">暂停推演</button>
+          </div>
+          <div class="math-status" id="math-status"><span class="status-dot"></span><span id="math-status-text">临界点 · 打平</span></div>
+        </div>
+        <div class="math-chart-wrap">
+          <div class="math-chart-legend"><span class="up"><i></i>ΔC &gt; 0：油车反超</span><span class="down"><i></i>ΔC &lt; 0：新能源更便宜</span><span class="zero"><i></i>ΔC = 0：打平</span></div>
+          <div id="chart-delta" class="chart chart-delta" role="img" aria-label="净支出差随油车终端降幅变化的临界线，D等于1.8时打平">
+            <div class="fallback">ΔC = D − 1.8；D = 1.8 万时打平</div>
+          </div>
+          <p class="chart-note">模型：ΔC =（15 − 1.8）−（15 − D）= D − 1.8。D &lt; 1.8 → 新能源净支出更低；D = 1.8 → 打平；D &gt; 1.8 → 油车反超。单位：万元。</p>
+        </div>
+      </div>
+
       <div class="keypoints" aria-label="三条关键点">
         <div class="kp"><span class="kp-n">01</span><p><strong>政策账上，燃油车归零。</strong>2027 年起中央以旧换新资金聚焦新能源乘用车及皮卡；燃油车彻底退出中央补贴范围。</p></div>
         <div class="kp"><span class="kp-n">02</span><p><strong>同一辆 15 万新能源，补贴差出 0.9 万。</strong>报废旧车 <em>1.8 万</em>、置换 <em>1.2 万</em>、直接买 <em>0.9 万</em>——差在哪，取决于你家旧车怎么处理。</p></div>
@@ -378,14 +599,14 @@ h2 em{font-style:normal;color:var(--gold)}
           <span class="badge">科技数码</span>
           <span class="badge">在职程序员</span>
         </div>
-        <h2>程序员的 <span style="color:var(--coral)">60 项技能</span><br>突然不值钱了</h2>
-        <p class="thesis">60 项技能突然不稀缺，<br>不代表程序员不值钱。</p>
+        <h2 data-kinetic="chars">程序员的 <span style="color:var(--coral)">60 项技能</span><br>突然不值钱了</h2>
+        <p class="thesis" data-kinetic="chars">60 项技能突然不稀缺，<br>不代表程序员不值钱。</p>
         <p class="thesis-sub">但这组数字，目前只来自 <span class="coral">1 篇文章</span>。有认知冲击，证据还没坐实——<strong>能做观点题，不能当事实题。</strong></p>
       </div>
       <aside class="verdict-card" aria-label="选题组结论">
         <div>
           <div class="verdict-kicker">选题组结论 / VERDICT</div>
-          <div class="verdict-main">只作备选</div>
+          <div class="verdict-main" data-kinetic="chars">只作备选</div>
           <p>有传播潜力，但核心数字缺第一手数据。想拍，先补招聘数据或企业样本；否则只能做观点输出。</p>
         </div>
         <div class="cta-row">
@@ -395,37 +616,73 @@ h2 em{font-style:normal;color:var(--gold)}
       </aside>
     </div>
 
-    <div class="stats" aria-label="关键数字">
-      <div class="stat">
-        <div class="stat-k">100 → 60</div>
-        <div class="stat-v coral">60<span style="font-size:.48em;letter-spacing:0"> / 100</span></div>
-        <div class="stat-l">原本 100 项技能里，60 项不再稀缺</div>
-        <div class="stat-note">来源：单篇掘金文章，属作者叙述</div>
+    <div class="stats" aria-label="关键数字（自动翻面，点击可翻）">
+      <div class="stat" tabindex="0" role="button" aria-label="关键数字 100 项技能里 60 项不再稀缺，点击翻面">
+        <div class="flip-inner">
+          <div class="stat-face stat-front">
+            <div class="stat-k">100 → 60</div>
+            <div class="stat-v coral"><span data-count="60" data-decimals="0">0</span><span style="font-size:.48em;letter-spacing:0"> / 100</span></div>
+            <div class="stat-l">原本 100 项技能里，60 项不再稀缺</div>
+            <div class="stat-note">来源：单篇掘金文章，属作者叙述</div>
+          </div>
+          <div class="stat-face stat-back">
+            <div class="stat-back-tag">翻面 / 算式</div>
+            <div class="stat-back-main">100 − 60 = 40 项仍稀缺</div>
+            <div class="stat-back-sub">但“60 项不稀缺”只有单篇文章叙述，不是统计事实。</div>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <div class="stat-k">过去招人价</div>
-        <div class="stat-v"><span style="font-size:.6em;vertical-align:.12em">¥</span><span data-count="20" data-decimals="0">0</span>万</div>
-        <div class="stat-l">公司买的是稳定的交付能力</div>
-        <div class="stat-note">不只是买“会写代码”</div>
+      <div class="stat" tabindex="0" role="button" aria-label="关键数字 过去招人价 20 万，点击翻面">
+        <div class="flip-inner">
+          <div class="stat-face stat-front">
+            <div class="stat-k">过去招人价</div>
+            <div class="stat-v"><span style="font-size:.6em;vertical-align:.12em">¥</span><span data-count="20" data-decimals="0">0</span>万</div>
+            <div class="stat-l">公司买的是稳定的交付能力</div>
+            <div class="stat-note">不只是买“会写代码”</div>
+          </div>
+          <div class="stat-face stat-back">
+            <div class="stat-back-tag">翻面 / 定价</div>
+            <div class="stat-back-main">买的是稳定交付，不只是写代码。</div>
+            <div class="stat-back-sub">过去 20 万招一个程序员，买的是把需求稳定变成软件的能力。</div>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <div class="stat-k">产能变化</div>
-        <div class="stat-v cyan" style="font-size:clamp(22px,2.3vw,31px);line-height:1.15">1 人 + AI</div>
-        <div class="stat-l">= 一个小型软件生产团队</div>
-        <div class="stat-note">纯执行环节更容易被压缩</div>
+      <div class="stat" tabindex="0" role="button" aria-label="关键数字 1 人加 AI 等于小型团队，点击翻面">
+        <div class="flip-inner">
+          <div class="stat-face stat-front">
+            <div class="stat-k">产能变化</div>
+            <div class="stat-v cyan" style="font-size:clamp(22px,2.3vw,31px);line-height:1.15">1 人 + AI</div>
+            <div class="stat-l">= 一个小型软件生产团队</div>
+            <div class="stat-note">纯执行环节更容易被压缩</div>
+          </div>
+          <div class="stat-face stat-back">
+            <div class="stat-back-tag">翻面 / 产能</div>
+            <div class="stat-back-main">1 人 + AI = 一个小型软件生产团队</div>
+            <div class="stat-back-sub">纯执行环节更易被压缩；能对结果负责的人反而更值钱。</div>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <div class="stat-k">可核独立来源</div>
-        <div class="stat-v">1<span style="font-size:.5em;letter-spacing:0"> 篇</span></div>
-        <div class="stat-l">待补第一手招聘数据 / 企业样本</div>
-        <div class="stat-note">当前不足以做事实题</div>
+      <div class="stat" tabindex="0" role="button" aria-label="关键数字 可核独立来源 1 篇，点击翻面">
+        <div class="flip-inner">
+          <div class="stat-face stat-front">
+            <div class="stat-k">可核独立来源</div>
+            <div class="stat-v">1<span style="font-size:.5em;letter-spacing:0"> 篇</span></div>
+            <div class="stat-l">待补第一手招聘数据 / 企业样本</div>
+            <div class="stat-note">当前不足以做事实题</div>
+          </div>
+          <div class="stat-face stat-back">
+            <div class="stat-back-tag">翻面 / 风险</div>
+            <div class="stat-back-main">先拍观点，不拍数字。</div>
+            <div class="stat-back-sub">补到第一手招聘数据 / 企业样本，再把 #02 升主推。</div>
+          </div>
+        </div>
       </div>
     </div>
 
     <section class="section" aria-labelledby="why2">
       <div class="sec-head">
         <span class="sec-num">02 / 02</span>
-        <h3 id="why2">为什么只能备选？让风险先说话。</h3>
+        <h3 id="why2" data-kinetic="chars">为什么只能备选？让风险先说话。</h3>
         <p>有冲击力，但先看数字的底子。</p>
       </div>
 
@@ -437,6 +694,7 @@ h2 em{font-style:normal;color:var(--gold)}
             <div class="fallback">60 / 100 项技能不再稀缺（单篇来源，待补证）</div>
           </div>
           <div class="warn-strip"><span class="wtag">待补证</span><span>核心数字只来自 <b>1 篇文章</b>：能当观点题，不能当事实题。</span></div>
+          <div class="equation" data-kinetic="chars">100 <i>项技能</i> − <b>60</b> <i>项不再稀缺</i> = <b>40</b> <i>项仍稀缺</i></div>
           <p class="chart-note">可核来源仅 <strong>1</strong> 篇；其余报道只能支撑“AI 改变招聘标准”的趋势，不能验证 <strong>100 / 60</strong> 这组数字。</p>
         </div>
 
@@ -452,7 +710,7 @@ h2 em{font-style:normal;color:var(--gold)}
             <div class="kp"><span class="kp-n">02</span><p><strong>变化：</strong>100 项技能里 60 项不再稀缺，岗位不是整体消失，而是<em>部分技能的溢价被抹平</em>。</p></div>
             <div class="kp"><span class="kp-n">03</span><p><strong>现在：</strong>1 个程序员 + AI = 一个小型软件生产团队；<em>纯执行环节更易被压缩</em>，能对结果负责的人反而更值钱。</p></div>
           </div>
-          <div class="mini-quote"><b>先拍观点，不拍数字。</b><span>补到第一手招聘数据 / 企业样本，再把 #02 升主推。</span></div>
+          <div class="mini-quote"><b data-kinetic="chars">先拍观点，不拍数字。</b><span>补到第一手招聘数据 / 企业样本，再把 #02 升主推。</span></div>
         </div>
       </div>
 
@@ -486,6 +744,41 @@ h2 em{font-style:normal;color:var(--gold)}
   var SUBSIDY = { scrap:[1.2,1.8,2.0,2.0], replace:[0.8,1.2,1.5,1.5], fresh:[0.6,0.9,1.2,1.3] };
   var TIE = [1.2,1.8,2.0,2.0];
   var FONT = 'system-ui,"Microsoft YaHei","PingFang SC",sans-serif';
+
+  var CAND_INFO = {
+    1: {
+      label: "TODAY'S CALL / 01", tag: '#01', role: '主推', link: '先看主推 ↓',
+      title: '燃油车退出国补，<br>买车多花多少',
+      tape: [
+        '<b>2027-01-01</b> 燃油车退出国补',
+        '新能源报废旧车补 <b>12% · 封顶 2 万</b>',
+        '15 万新能源：报废 <b>1.8 万</b> vs 直购 <b>0.9 万</b>',
+        '2026.09 新能源渗透率 <b>67%</b>'
+      ],
+      push: [
+        '15 万新能源：报废补 <b>1.8 万</b>，直购只补 <b>0.9 万</b>。',
+        '差的 <b>0.9 万</b>，不是车价，是你家旧车的“资格价”。',
+        '油车终端要让出 <b>1.8 万</b>，才在购置价上追平。',
+        '2026.09 新能源渗透率 <b>67%</b>；燃油车零售占比跌破 <b>1/3</b>。'
+      ]
+    },
+    2: {
+      label: 'NOW VIEWING / 02', tag: '#02', role: '备选', link: '先看备选 ↓',
+      title: '程序员的 <span style="color:var(--coral)">60 项技能</span><br>突然不值钱了',
+      tape: [
+        '100 项技能：<b>60 项</b>不再稀缺',
+        '可核独立来源：<b>1 篇</b>（掘金文章）',
+        '过去花 <b>20 万</b>招程序员，买稳定交付',
+        '<b>1 人 + AI</b> = 一个小型软件生产团队'
+      ],
+      push: [
+        '100 项技能里，<b>60 项</b>突然不再稀缺。',
+        '但核心数字目前只来自 <b>1 篇文章</b>。',
+        '先拍观点，不拍数字：补证后再升主推。',
+        '过去 20 万招人，买的是<b>稳定交付</b>，不只是写代码。'
+      ]
+    }
+  };
 
   function hasEcharts(){ return typeof window.echarts !== 'undefined' && window.echarts && typeof window.echarts.init === 'function'; }
 
@@ -732,38 +1025,488 @@ h2 em{font-style:normal;color:var(--gold)}
   function animateCounts(scope){
     var els = (scope || document).querySelectorAll('[data-count]');
     Array.prototype.forEach.call(els, function(el){
-      if(el.getAttribute('data-done') === '1') return;
       var target = parseFloat(el.getAttribute('data-count'));
       var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
       var suffix = el.getAttribute('data-suffix') || '';
       if(reduced || !isFinite(target)){
         el.textContent = target.toFixed(decimals) + suffix;
-        el.setAttribute('data-done', '1');
         return;
       }
-      var start = null, dur = 1250;
+      el.textContent = (0).toFixed(decimals) + suffix;
+      var start = null, dur = 1400;
       function tick(now){
         if(start === null) start = now;
         var p = Math.min(1, (now - start) / dur);
         var eased = 1 - Math.pow(1 - p, 3);
         el.textContent = (target * eased).toFixed(decimals) + suffix;
         if(p < 1) requestAnimationFrame(tick);
-        else { el.textContent = target.toFixed(decimals) + suffix; el.setAttribute('data-done', '1'); }
+        else el.textContent = target.toFixed(decimals) + suffix;
       }
       requestAnimationFrame(tick);
     });
   }
 
-  function initReport1(){
-    if(!hasEcharts()) return;
-    if(!charts['chart-penetration']) initChart('chart-penetration', gaugeOption());
-    if(!charts['chart-subsidy']){
-      initChart('chart-subsidy', subsidyOption(subsidy.mode));
-      bindSubsidyChart();
-      updateSubsidyCallout(subsidy.idx, subsidy.mode);
-    } else {
-      try { charts['chart-subsidy'].setOption(subsidyOption(subsidy.mode), true); } catch(err){}
+  /* ===== kinetic typography ===== */
+  var kineticObserver = null;
+  function splitKinetic(el){
+    if(el.getAttribute('data-kinetic-done') === '1') return;
+    var label = el.textContent.replace(/\s+/g, ' ').trim();
+    el.setAttribute('aria-label', label);
+    el.classList.add('kinetic');
+    var idx = 0;
+    function walk(node, inGrad){
+      var children = Array.prototype.slice.call(node.childNodes);
+      children.forEach(function(child){
+        if(child.nodeType === 3){
+          var text = child.nodeValue;
+          if(!text || !text.trim()) return;
+          var frag = document.createDocumentFragment();
+          Array.from(text).forEach(function(ch){
+            if(/\s/.test(ch)){ frag.appendChild(document.createTextNode(ch)); return; }
+            var sp = document.createElement('span');
+            sp.className = 'kchar' + (inGrad ? ' grad' : '');
+            sp.setAttribute('aria-hidden', 'true');
+            sp.style.setProperty('--i', idx++);
+            sp.textContent = ch;
+            frag.appendChild(sp);
+          });
+          node.replaceChild(frag, child);
+        } else if(child.nodeType === 1 && child.tagName !== 'BR'){
+          var isGrad = inGrad || child.classList.contains('g');
+          if(isGrad && child.classList.contains('g')) child.classList.add('split-grad');
+          walk(child, isGrad);
+        }
+      });
     }
+    var rootGrad = el.classList.contains('g');
+    if(rootGrad) el.classList.add('split-grad');
+    walk(el, rootGrad);
+    el.setAttribute('data-kinetic-done', '1');
+  }
+  function prepareKinetic(){
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-kinetic="chars"]'));
+    if(!els.length) return;
+    if(reduced){
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    els.forEach(splitKinetic);
+    if('IntersectionObserver' in window){
+      kineticObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            en.target.classList.add('in');
+            kineticObserver.unobserve(en.target);
+          }
+        });
+      }, {threshold:0.08, rootMargin:'0px 0px -4% 0px'});
+      els.forEach(function(el){ kineticObserver.observe(el); });
+    } else {
+      els.forEach(function(el){ el.classList.add('in'); });
+    }
+  }
+  function replayKinetic(root){
+    if(reduced || !root) return;
+    var els = Array.prototype.slice.call(root.querySelectorAll('[data-kinetic="chars"]'));
+    els.forEach(function(el){
+      el.classList.add('kinetic-reset');
+      el.classList.remove('in');
+      void el.offsetWidth;
+      el.classList.remove('kinetic-reset');
+    });
+    requestAnimationFrame(function(){
+      els.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        var visible = r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight * 0.98;
+        if(visible){
+          el.classList.add('in');
+          if(kineticObserver) kineticObserver.unobserve(el);
+        } else if(kineticObserver){
+          kineticObserver.unobserve(el);
+          kineticObserver.observe(el);
+        }
+      });
+    });
+  }
+
+  /* ===== reveal blocks (math lab) ===== */
+  var revealObserver = null;
+  function prepareReveals(){
+    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal-block'));
+    if(!els.length) return;
+    if(reduced){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+    if('IntersectionObserver' in window){
+      revealObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            en.target.classList.add('in');
+            revealObserver.unobserve(en.target);
+          }
+        });
+      }, {threshold:0.08});
+      els.forEach(function(el){ revealObserver.observe(el); });
+    } else {
+      els.forEach(function(el){ el.classList.add('in'); });
+    }
+  }
+  function replayReveals(root){
+    if(reduced || !root) return;
+    var els = Array.prototype.slice.call(root.querySelectorAll('.reveal-block'));
+    els.forEach(function(el){
+      el.classList.remove('in');
+      void el.offsetWidth;
+      if(revealObserver){
+        revealObserver.unobserve(el);
+        revealObserver.observe(el);
+      }
+    });
+    requestAnimationFrame(function(){
+      els.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight * 0.98){
+          el.classList.add('in');
+          if(revealObserver) revealObserver.unobserve(el);
+        }
+      });
+    });
+  }
+
+  /* ===== tape + live push line ===== */
+  function buildTape(n, restart){
+    var track = document.getElementById('tape-track');
+    if(!track) return;
+    var info = CAND_INFO[n] || CAND_INFO[1];
+    var html = info.tape.map(function(t){
+      var cls = 'tape-item' + (n === 2 ? ' c2' : '');
+      return '<span class="' + cls + '">' + t + ' <span class="tdot">◆</span></span>';
+    }).join('');
+    track.innerHTML = html + html;
+    track.style.setProperty('--tape-dur', Math.max(26, info.tape.length * 7) + 's');
+    if(restart && !reduced){
+      track.style.animation = 'none';
+      void track.offsetWidth;
+      track.style.animation = '';
+    }
+  }
+  var pushState = { idx:0, cand:1, timer:null, paused:false };
+  function renderPushLine(animate){
+    var info = CAND_INFO[pushState.cand] || CAND_INFO[1];
+    var line = document.getElementById('side-live-line');
+    var idxEl = document.getElementById('side-live-idx');
+    var bar = document.getElementById('side-live-bar');
+    if(!line) return;
+    line.innerHTML = info.push[pushState.idx] || info.push[0];
+    if(idxEl){
+      var pad = function(v){ return (v < 10 ? '0' : '') + v; };
+      idxEl.textContent = pad(pushState.idx + 1) + ' / ' + pad(info.push.length);
+    }
+    if(bar){
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      if(!reduced) bar.style.animation = '';
+    }
+    if(animate && !reduced){
+      line.classList.remove('swap');
+      void line.offsetWidth;
+      line.classList.add('swap');
+    }
+  }
+  function resetPush(n){
+    pushState.cand = n;
+    pushState.idx = 0;
+    renderPushLine(false);
+  }
+  function startPush(){
+    if(pushState.timer){ clearInterval(pushState.timer); pushState.timer = null; }
+    if(reduced) return;
+    pushState.timer = setInterval(function(){
+      if(pushState.paused || document.hidden) return;
+      var info = CAND_INFO[pushState.cand] || CAND_INFO[1];
+      pushState.idx = (pushState.idx + 1) % info.push.length;
+      renderPushLine(true);
+    }, 3600);
+  }
+  function updateHeroSide(n){
+    var info = CAND_INFO[n] || CAND_INFO[1];
+    var side = document.getElementById('hero-side');
+    if(!side) return;
+    side.classList.toggle('alt', n === 2);
+    var label = document.getElementById('side-label');
+    var main = document.getElementById('side-main');
+    var title = document.getElementById('side-title');
+    var link = document.getElementById('side-link');
+    if(label) label.textContent = info.label;
+    if(main) main.innerHTML = '<span>' + info.tag + '</span> ' + info.role;
+    if(title) title.innerHTML = info.title;
+    if(link){
+      link.textContent = info.link;
+      link.setAttribute('href', '#report-' + n);
+      link.setAttribute('data-jump-cand', String(n));
+    }
+  }
+
+  /* ===== auto-flip stat cards ===== */
+  var statTour = { timer:null, idx:-1, cand:1, paused:false, pauseTimer:null };
+  function initStatCards(){
+    Array.prototype.forEach.call(document.querySelectorAll('.stat'), function(card){
+      card.setAttribute('aria-pressed', 'false');
+      card.addEventListener('click', function(){
+        toggleStatCard(card);
+        pauseStatAuto();
+      });
+      card.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          toggleStatCard(card);
+          pauseStatAuto();
+        }
+      });
+    });
+  }
+  function toggleStatCard(card){
+    var flipped = card.classList.toggle('is-flipped');
+    card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+  }
+  function pauseStatAuto(){
+    statTour.paused = true;
+    if(statTour.pauseTimer) clearTimeout(statTour.pauseTimer);
+    statTour.pauseTimer = setTimeout(function(){
+      statTour.paused = false;
+      resetStatCards(document.getElementById('report-' + activeCand));
+      startStatTour(activeCand);
+    }, 7000);
+  }
+  function resetStatCards(scope){
+    if(!scope) return;
+    Array.prototype.forEach.call(scope.querySelectorAll('.stat.is-flipped'), function(card){
+      card.classList.remove('is-flipped');
+      card.setAttribute('aria-pressed', 'false');
+    });
+    statTour.idx = -1;
+  }
+  function stopStatTour(){
+    if(statTour.timer){ clearInterval(statTour.timer); statTour.timer = null; }
+  }
+  function startStatTour(n){
+    stopStatTour();
+    statTour.cand = n;
+    if(reduced) return;
+    var report = document.getElementById('report-' + n);
+    if(!report) return;
+    var cards = Array.prototype.slice.call(report.querySelectorAll('.stat'));
+    if(!cards.length) return;
+    statTour.timer = setInterval(function(){
+      if(statTour.paused || document.hidden || activeCand !== statTour.cand) return;
+      if(statTour.idx >= 0 && cards[statTour.idx]){
+        cards[statTour.idx].classList.remove('is-flipped');
+        cards[statTour.idx].setAttribute('aria-pressed', 'false');
+      }
+      statTour.idx = (statTour.idx + 1) % cards.length;
+      cards[statTour.idx].classList.add('is-flipped');
+      cards[statTour.idx].setAttribute('aria-pressed', 'true');
+    }, 3200);
+  }
+
+  /* ===== math lab: ΔC = D - 1.8 grows in real time ===== */
+  var math = { value:1.8, dir:1, auto:true, raf:null, last:0, lastChart:0, visible:false, observer:null, inited:false };
+
+  function deltaOption(){
+    var d = math.value;
+    var y = d - 1.8;
+    var color = Math.abs(y) < 0.005 ? '#f4cf8f' : (y > 0 ? '#ff8e7d' : '#7cd8ee');
+    var line = [];
+    for(var i = 0; i <= 60; i++){
+      var x = i / 20;
+      line.push([x, +(x - 1.8).toFixed(2)]);
+    }
+    return {
+      animationDuration: reduced ? 0 : 1500,
+      animationEasing: 'cubicOut',
+      grid: { left: 8, right: 16, top: 26, bottom: 46, containLabel: true },
+      tooltip: {
+        trigger: 'item', confine: true,
+        backgroundColor: 'rgba(8,14,22,.97)', borderColor: 'rgba(244,207,143,.35)', borderWidth: 1, padding: [9, 11],
+        textStyle: { color: '#eef4fa', fontSize: 12, fontFamily: FONT },
+        formatter: function(p){
+          if(!p || !p.value) return '';
+          var xv = Number(p.value[0]).toFixed(2), yv = Number(p.value[1]).toFixed(2);
+          return 'D = ' + xv + ' 万\nΔC = ' + (Number(p.value[1]) > 0 ? '+' : '') + yv + ' 万';
+        }
+      },
+      xAxis: {
+        type: 'value', min: 0, max: 3, interval: 0.5,
+        name: '油车终端降幅 D（万）', nameLocation: 'middle', nameGap: 26,
+        nameTextStyle: { color: '#7f93a6', fontSize: 11, fontFamily: FONT },
+        axisLine: { lineStyle: { color: 'rgba(255,255,255,.16)' } }, axisTick: { show: false },
+        axisLabel: { color: '#9db0c2', fontSize: 11, formatter: function(v){ return v + '万'; } },
+        splitLine: { show: false }
+      },
+      yAxis: {
+        type: 'value', min: -2, max: 1.5, interval: 0.5, name: 'ΔC',
+        nameTextStyle: { color: '#7f93a6', fontSize: 11, fontFamily: FONT },
+        axisLine: { show: false }, axisTick: { show: false },
+        axisLabel: { color: '#9db0c2', fontSize: 11, formatter: function(v){ return (v > 0 ? '+' : '') + v + '万'; } },
+        splitLine: { lineStyle: { color: 'rgba(255,255,255,.06)' } }
+      },
+      series: [
+        {
+          id: 'delta-line', type: 'line', data: line, showSymbol: false, smooth: false,
+          lineStyle: { width: 3, color: '#f4cf8f' },
+          areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            {offset: 0, color: 'rgba(244,207,143,.15)'}, {offset: 1, color: 'rgba(244,207,143,0)'}
+          ])},
+          markLine: {
+            silent: true, symbol: 'none',
+            lineStyle: { color: 'rgba(255,255,255,.36)', type: 'dashed', width: 1.2 },
+            label: { formatter: 'ΔC = 0 打平线', color: '#f4cf8f', fontSize: 11, position: 'insideEndTop' },
+            data: [{ yAxis: 0 }]
+          }
+        },
+        {
+          id: 'delta-live', type: 'scatter', data: [[d, +y.toFixed(2)]], symbolSize: 14, z: 10,
+          itemStyle: { color: color, borderColor: '#fff', borderWidth: 2, shadowBlur: 16, shadowColor: 'rgba(244,207,143,.55)' },
+          animationDurationUpdate: 0
+        }
+      ]
+    };
+  }
+  function updateMathChart(d, y){
+    var c = charts['chart-delta'];
+    if(!c) return;
+    var color = Math.abs(y) < 0.005 ? '#f4cf8f' : (y > 0 ? '#ff8e7d' : '#7cd8ee');
+    var shadow = Math.abs(y) < 0.005 ? 'rgba(244,207,143,.55)' : (y > 0 ? 'rgba(255,142,125,.55)' : 'rgba(124,216,238,.55)');
+    try {
+      c.setOption({
+        series: [{
+          id: 'delta-live',
+          data: [[+d.toFixed(2), +y.toFixed(2)]],
+          itemStyle: { color: color, shadowColor: shadow }
+        }]
+      }, { lazyUpdate: true });
+    } catch(err){}
+  }
+  function updateMath(d, chartToo){
+    d = Math.max(0, Math.min(3, d));
+    math.value = d;
+    var y = d - 1.8;
+    var formulaD = document.getElementById('formula-d');
+    var formulaDelta = document.getElementById('formula-delta');
+    var fuelNet = document.getElementById('math-fuel-net');
+    var deltaEl = document.getElementById('math-delta');
+    var deltaBox = document.getElementById('math-delta-box');
+    var slider = document.getElementById('math-slider');
+    var sliderOut = document.getElementById('math-slider-out');
+    var status = document.getElementById('math-status');
+    var statusText = document.getElementById('math-status-text');
+    var sign = function(v){ return (v > 0.005 ? '+' : (v < -0.005 ? '-' : '')) + Math.abs(v).toFixed(2); };
+    if(formulaD) formulaD.textContent = d.toFixed(2);
+    if(formulaDelta) formulaDelta.textContent = sign(y);
+    if(fuelNet) fuelNet.textContent = (15 - d).toFixed(2) + ' 万';
+    if(deltaEl) deltaEl.textContent = (y > 0.005 ? '+' : (y < -0.005 ? '-' : '')) + Math.abs(y).toFixed(2) + ' 万';
+    if(slider && document.activeElement !== slider) slider.value = d.toFixed(2);
+    else if(slider && document.activeElement === slider) slider.value = d.toFixed(2);
+    if(sliderOut) sliderOut.textContent = d.toFixed(2) + ' 万';
+    if(deltaBox){
+      deltaBox.classList.toggle('neg', y < -0.005);
+      deltaBox.classList.toggle('pos', y > 0.005);
+    }
+    if(status && statusText){
+      var cls = 'math-status';
+      var txt = '临界点 · 打平';
+      if(y < -0.005){ cls += ' neg'; txt = '新能源仍便宜 ' + Math.abs(y).toFixed(2) + ' 万'; }
+      else if(y > 0.005){ cls += ' pos'; txt = '油车反超 ' + y.toFixed(2) + ' 万'; }
+      status.className = cls;
+      statusText.textContent = txt;
+    }
+    if(chartToo !== false) updateMathChart(d, y);
+  }
+  function mathTick(ts){
+    if(!math.auto || reduced || activeCand !== 1 || !math.visible || document.hidden){
+      math.raf = null;
+      return;
+    }
+    if(!math.last) math.last = ts;
+    var dt = Math.min(0.05, (ts - math.last) / 1000);
+    math.last = ts;
+    var v = math.value + math.dir * 0.55 * dt;
+    if(v >= 3){ v = 3; math.dir = -1; }
+    if(v <= 0){ v = 0; math.dir = 1; }
+    updateMath(v, false);
+    if(ts - math.lastChart > 90){
+      math.lastChart = ts;
+      updateMathChart(v, v - 1.8);
+    }
+    math.raf = requestAnimationFrame(mathTick);
+  }
+  function stopMathLoop(){
+    if(math.raf){ cancelAnimationFrame(math.raf); math.raf = null; }
+  }
+  function startMathLoop(){
+    if(reduced || !math.auto || activeCand !== 1 || !math.visible) return;
+    if(math.raf) cancelAnimationFrame(math.raf);
+    math.last = 0;
+    math.raf = requestAnimationFrame(mathTick);
+  }
+  function ensureMathObserver(){
+    if(!math.observer && 'IntersectionObserver' in window){
+      math.observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          math.visible = en.isIntersecting;
+          if(math.visible && activeCand === 1 && math.auto) startMathLoop();
+          else if(!math.visible) stopMathLoop();
+        });
+      }, {threshold:0.12});
+      var lab = document.getElementById('math-lab');
+      if(lab) math.observer.observe(lab);
+    } else if(!('IntersectionObserver' in window)){
+      math.visible = true;
+    }
+  }
+  function initMathLab(){
+    if(!math.inited){
+      math.inited = true;
+      math.value = reduced ? 1.8 : 0;
+      math.dir = 1;
+      var slider = document.getElementById('math-slider');
+      var play = document.getElementById('math-play');
+      if(slider){
+        slider.value = math.value.toFixed(2);
+        slider.addEventListener('input', function(){
+          math.auto = false;
+          stopMathLoop();
+          updateMath(parseFloat(slider.value), true);
+          if(play) play.textContent = '继续推演';
+        });
+      }
+      if(play){
+        if(reduced) play.style.display = 'none';
+        play.addEventListener('click', function(){
+          math.auto = !math.auto;
+          play.textContent = math.auto ? '暂停推演' : '继续推演';
+          if(math.auto){
+            math.last = 0;
+            startMathLoop();
+          } else stopMathLoop();
+        });
+      }
+      ensureMathObserver();
+      if(hasEcharts() && !charts['chart-delta']) initChart('chart-delta', deltaOption());
+    }
+    updateMath(math.value, true);
+  }
+
+  function initReport1(){
+    if(hasEcharts()){
+      if(!charts['chart-penetration']) initChart('chart-penetration', gaugeOption());
+      if(!charts['chart-subsidy']){
+        initChart('chart-subsidy', subsidyOption(subsidy.mode));
+        bindSubsidyChart();
+        updateSubsidyCallout(subsidy.idx, subsidy.mode);
+      } else {
+        try { charts['chart-subsidy'].setOption(subsidyOption(subsidy.mode), true); } catch(err){}
+      }
+    }
+    initMathLab();
   }
 
   function initReport2(){
@@ -791,14 +1534,41 @@ h2 em{font-style:normal;color:var(--gold)}
       var on = r.getAttribute('data-cand') === String(n);
       r.classList.toggle('active', on);
     });
+    stopMathLoop();
+    stopStatTour();
+    buildTape(n, true);
+    updateHeroSide(n);
+    resetPush(n);
+    startPush();
+    var activeReport = document.getElementById('report-' + n);
+    resetStatCards(activeReport);
+    replayKinetic(activeReport);
+    replayReveals(activeReport);
     if(n === 1){
       initReport1();
       animateCounts(document.getElementById('report-1'));
+      if(reduced){
+        updateMath(1.8, true);
+      } else if(math.auto){
+        math.value = 0; math.dir = 1; math.last = 0;
+        updateMath(0, true);
+      }
       requestAnimationFrame(function(){
         resizeAll();
-        if(!charts['chart-subsidy']){ initReport1(); bindSubsidyChart(); }
+        if(!charts['chart-subsidy'] && hasEcharts()){ initReport1(); bindSubsidyChart(); }
         if(!fromHash && !reduced) replayReport1();
         startSubsidyTour();
+        startStatTour(1);
+        if(!reduced && math.auto){
+          var ml = document.getElementById('math-lab');
+          if(ml){
+            var r = ml.getBoundingClientRect();
+            if(r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight * 0.98){
+              math.visible = true;
+              startMathLoop();
+            }
+          }
+        }
       });
     } else {
       stopSubsidyTour();
@@ -809,6 +1579,7 @@ h2 em{font-style:normal;color:var(--gold)}
         if(!fromHash && !reduced && charts['chart-skills']){
           try { charts['chart-skills'].clear(); charts['chart-skills'].setOption(donutOption()); } catch(err){}
         }
+        startStatTour(2);
       });
     }
     try { history.replaceState(null, '', '#' + (n === 1 ? 'c1' : 'c2')); } catch(err){}
@@ -841,9 +1612,18 @@ h2 em{font-style:normal;color:var(--gold)}
         }
       });
     });
+    prepareKinetic();
+    prepareReveals();
+    initStatCards();
+    var side = document.getElementById('hero-side');
+    if(side){
+      side.addEventListener('mouseenter', function(){ pushState.paused = true; });
+      side.addEventListener('mouseleave', function(){ pushState.paused = false; });
+    }
     updateSubsidyCallout(subsidy.idx, subsidy.mode);
     var initial = (location.hash === '#c2') ? 2 : 1;
     setActiveCandidate(initial, true);
+    startPush();
     setTimeout(function(){
       if(activeCand === 1) startSubsidyTour();
     }, 450);
