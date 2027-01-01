@@ -1,11 +1,11 @@
 {
   "schema": "ling-studio.value-daily.v1",
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T07:05:46.065972+08:00",
-  "generated_at_display": "2026-12-31 07:05",
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T07:06:34.866581+08:00",
+  "generated_at_display": "2027-01-02 07:06",
   "timezone": "Asia/Shanghai",
   "scan": {
-    "scan_at": "2026-12-30T23:05:23+00:00",
+    "scan_at": "2027-01-01T23:05:50+00:00",
     "scan_time": "07:05",
     "scans_total": 28,
     "repos_seen": 25,
@@ -17,8 +17,8 @@
         "repo": "boluo-lab",
         "name": "boluo-lab",
         "desc": "公开仓库",
-        "kind": "pushed_at_changed",
-        "label": "仓库有新推送",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
         "grade": "A",
         "time": "07:05",
         "url": "https://github.com/zhanglingshare/boluo-lab"
@@ -27,8 +27,8 @@
         "repo": "boluo-simulator",
         "name": "博罗产业风洞",
         "desc": "博罗决策模拟",
-        "kind": "pushed_at_changed",
-        "label": "仓库有新推送",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
         "grade": "A",
         "time": "07:05",
         "url": "https://github.com/zhanglingshare/boluo-simulator"
@@ -47,8 +47,8 @@
         "repo": "huicheng-simulator",
         "name": "惠城产业风洞",
         "desc": "惠城决策模拟",
-        "kind": "pushed_at_changed",
-        "label": "仓库有新推送",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
         "grade": "A",
         "time": "07:05",
         "url": "https://github.com/zhanglingshare/huicheng-simulator"
@@ -57,8 +57,8 @@
         "repo": "huizhou-radar",
         "name": "惠州情报雷达",
         "desc": "八区数据总控",
-        "kind": "pushed_at_changed",
-        "label": "仓库有新推送",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
         "grade": "A",
         "time": "07:05",
         "url": "https://github.com/zhanglingshare/huizhou-radar"
@@ -67,8 +67,8 @@
         "repo": "ling-studio",
         "name": "凌哥工作台",
         "desc": "工作台与页面系统",
-        "kind": "pushed_at_changed",
-        "label": "仓库有新推送",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
         "grade": "A",
         "time": "07:05",
         "url": "https://github.com/zhanglingshare/ling-studio"
@@ -77,8 +77,8 @@
         "repo": "longmen-simulator",
         "name": "龙门产业沙盘",
         "desc": "龙门决策模拟",
-        "kind": "pushed_at_changed",
-        "label": "仓库有新推送",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
         "grade": "A",
         "time": "07:05",
         "url": "https://github.com/zhanglingshare/longmen-simulator"
@@ -87,8 +87,8 @@
         "repo": "newzk-simulator",
         "name": "仲恺云实验室",
         "desc": "仲恺沙盘云版",
-        "kind": "pushed_at_changed",
-        "label": "仓库有新推送",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
         "grade": "A",
         "time": "07:05",
         "url": "https://github.com/zhanglingshare/newzk-simulator"
@@ -97,8 +97,8 @@
         "repo": "yutai-chairman-workbench",
         "name": "yutai-chairman-workbench",
         "desc": "李国强工作台 · 宇泰｜先看懂事实，再听人话结论，最后由",
-        "kind": "pushed_at_changed",
-        "label": "仓库有新推送",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
         "grade": "A",
         "time": "07:05",
         "url": "https://github.com/zhanglingshare/yutai-chairman-workbench"
@@ -107,8 +107,8 @@
         "repo": "zhongkai-simulator",
         "name": "仲恺区域沙盘",
         "desc": "仲恺离线沙盘",
-        "kind": "pushed_at_changed",
-        "label": "仓库有新推送",
+        "kind": "sha_changed",
+        "label": "默认分支有新提交",
         "grade": "A",
         "time": "07:05",
         "url": "https://github.com/zhanglingshare/zhongkai-simulator"
@@ -207,8 +207,8 @@
         "at": "01:34"
       },
       {
-        "date": "2026-12-31",
-        "label": "12.31",
+        "date": "2027-01-02",
+        "label": "01.02",
         "changes": 10,
         "repos": 25,
         "at": "07:05"
@@ -288,12 +288,12 @@
     "moves": [
       {
         "repo": "boluo-lab",
-        "label": "仓库有新推送",
+        "label": "默认分支有新提交",
         "meaning": "公开仓库，今天往前推进了一步"
       },
       {
         "repo": "博罗产业风洞",
-        "label": "仓库有新推送",
+        "label": "默认分支有新提交",
         "meaning": "博罗决策模拟，今天往前推进了一步"
       },
       {
@@ -316,12 +316,12 @@
     "elapsed_ms": 0
   },
   "image": {
-    "src": "./data/value-daily/2026-12-31-poster.jpg",
-    "file": "2026-12-31-poster.jpg",
+    "src": "./data/value-daily/2027-01-02-poster.jpg",
+    "file": "2027-01-02-poster.jpg",
     "model": "本地数据海报",
     "engine": "本地渲染",
     "quota": null,
-    "generated_at": "2026-12-31T07:05:46.065798+08:00",
+    "generated_at": "2027-01-02T07:06:34.866562+08:00",
     "elapsed_ms": 0,
     "prompt": "fallback poster",
     "source": "fallback"
@@ -331,6 +331,6 @@
     "name": "scripts/value_daily.py",
     "engine": "GitHub Actions · 每日 15:50",
     "status": "ok",
-    "elapsed_ms": 842
+    "elapsed_ms": 526
   }
 }

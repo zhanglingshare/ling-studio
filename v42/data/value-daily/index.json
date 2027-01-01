@@ -1,7 +1,18 @@
 {
   "schema": "ling-studio.value-daily.index.v1",
-  "updated_at": "2026-12-31T07:05:46.065972+08:00",
+  "updated_at": "2027-01-02T07:06:34.866581+08:00",
   "days": [
+    {
+      "date": "2027-01-02",
+      "headline": "10 个项目今天都有新动作",
+      "verdict": "势能信号：持续推进",
+      "changes": 10,
+      "repos": 25,
+      "signals": 85,
+      "image": "./data/value-daily/2027-01-02-poster.jpg",
+      "video": null,
+      "file": "2027-01-02.json"
+    },
     {
       "date": "2026-12-31",
       "headline": "10 个项目今天都有新动作",
