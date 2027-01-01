@@ -491,10 +491,59 @@ html,body{background:#060b14!important}
   .m00-06 .m06-peek .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
   .m00-06 .m06-peek .shot:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(3,6,11,.55) 100%);pointer-events:none}
 }
+
+/* ===== 数学项目最新更新 · 第六章 / 第五章 ===== */
+.m06-latest{position:relative;z-index:4;padding:26px 0 4px!important;background:linear-gradient(180deg,#07111c 0%,#050b13 100%)}
+.m06-latest .wrap{width:min(1240px,calc(100% - 40px))!important;margin:0 auto}
+.m06-latest-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.m06-latest-kicker{font:700 10.5px var(--mono);letter-spacing:.14em;color:#ff9a52;margin-bottom:8px}
+.m06-latest h2{margin:0;font:900 clamp(24px,3.2vw,38px)/1.18 var(--sans);letter-spacing:-.035em;color:#f7fbff}
+.m06-latest h2 em{font-style:normal;color:#ffb15e}
+.m06-latest-sub{margin:8px 0 0;max-width:860px;color:#9fb2c7;font-size:12.5px;line-height:1.7}
+.m06-latest-sub b{color:#e8f4fc;font-weight:700}
+.m06-latest-all{display:inline-flex;align-items:center;gap:7px;flex:none;padding:10px 15px;border:1px solid rgba(255,154,82,.5);border-radius:999px;background:rgba(255,154,82,.08);color:#ffc27d;font:700 12px var(--sans);text-decoration:none;white-space:nowrap}
+.m06-latest-all:hover{background:rgba(255,154,82,.16)}
+.m06-latest-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.m06-lcard{position:relative;display:flex;flex-direction:column;gap:9px;min-width:0;max-width:100%;padding:20px 20px 18px 24px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:linear-gradient(145deg,rgba(15,32,48,.96),rgba(7,15,25,.94));overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.m06-lcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,#ff9a52)}
+.m06-lcard--ch6{--accent:#ff9a52;--accent-soft:rgba(255,154,82,.14)}
+.m06-lcard--ch5{--accent:#65e6f5;--accent-soft:rgba(101,230,245,.12)}
+.m06-lcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.m06-ltag{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 10px var(--mono);letter-spacing:.08em}
+.m06-lnum{font:900 46px/1 var(--sans);letter-spacing:-.06em;color:var(--accent);opacity:.22}
+.m06-lcard h3{margin:0;font:900 25px/1.25 var(--sans);letter-spacing:-.03em;color:#f7fbff}
+.m06-lcard>p{margin:0;color:#aebed0;font-size:12.5px;line-height:1.65}
+.m06-lcard ul{margin:4px 0 2px;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;min-width:0}
+.m06-lcard li{position:relative;padding-left:16px;color:#c5d4e3;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.m06-lcard li:before{content:"";position:absolute;left:1px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.m06-lcard li b{color:#fff;font-weight:800}
+.m06-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.m06-links a{display:inline-flex;align-items:center;gap:4px;max-width:100%;white-space:normal;padding:8px 11px;border:1px solid rgba(255,255,255,.17);border-radius:8px;color:#e8f2fb;font:700 11.5px var(--sans);text-decoration:none;background:rgba(255,255,255,.04)}
+.m06-links a:first-child{border-color:var(--accent);color:#06101a;background:var(--accent)}
+.m06-links a:hover{filter:brightness(1.08)}
+.m06-entry-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:13px;padding:11px 14px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(8,18,29,.68)}
+.m06-entry-label{flex:none;font:700 10px var(--mono);letter-spacing:.12em;color:#ff9a52;margin-right:4px}
+.m06-entry-row a{display:inline-flex;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.055);color:#cbdbea;font-size:11px;text-decoration:none;white-space:nowrap}
+.m06-entry-row a:hover{background:rgba(255,154,82,.16);color:#fff}
+@media(max-width:820px){
+  .m06-latest{padding:16px 0 0!important}
+  .m06-latest .wrap{width:calc(100% - 24px)!important}
+  .m06-latest-head{align-items:flex-start;gap:10px;margin-bottom:11px}
+  .m06-latest h2{font-size:23px}
+  .m06-latest-sub{font-size:11.5px;margin-top:6px}
+  .m06-latest-all{padding:8px 12px;font-size:11px}
+  .m06-latest-grid{grid-template-columns:1fr;gap:10px}
+  .m06-lcard{padding:16px 14px 14px 19px;gap:7px}
+  .m06-lcard h3{font-size:21px}
+  .m06-lnum{font-size:38px}
+  .m06-entry-row{padding:9px 10px;gap:6px}
+  .m06-entry-row a{font-size:10px;padding:4px 8px}
+}
+
 </style>
 <link rel="stylesheet" href="../assets/obsidian/ling-obsidian.css?v=20261226b">
 <script src="../assets/obsidian/ling-obsidian.js?v=20261226b" defer></script>
-<link rel="stylesheet" href="../entrance/ling-master/ling-master.css?v=20270101-master1">
+<link rel="stylesheet" href="../entrance/ling-master/ling-master.css?v=20270101-math2">
 </head>
 <body class="m00-06">
 <div id="scrollBar" aria-hidden="true"></div>
@@ -519,10 +568,66 @@ html,body{background:#060b14!important}
 </header>
 
 <main class="m00-06-main">
+  <section class="m06-latest" id="latest" aria-label="数学项目最新更新">
+    <div class="wrap">
+      <div class="m06-latest-head">
+        <div>
+          <div class="m06-latest-kicker">LATEST MATH UPDATE · 2027.01.01 · main 00714f6</div>
+          <h2>数学教室最新更新：<em>第六章</em> · <em>第五章</em></h2>
+          <p class="m06-latest-sub">数学项目最新提交已更新到 <b>00714f6</b>（2027-01-01 08:17）：第一至六章全部更新，<b>第六章 · 几何图形初步</b>与<b>第五章 · 一元一次方程</b>已按生活场景重做。下面是第六、第五章的最新内容，点按钮直接进入。</p>
+        </div>
+        <a class="m06-latest-all" href="https://zhanglingshare.github.io/grade7-math-visualized/hub.html" target="_blank" rel="noopener">打开数学教室总入口 ↗</a>
+      </div>
+      <div class="m06-latest-grid">
+        <article class="m06-lcard m06-lcard--ch6">
+          <div class="m06-lcard-top"><span class="m06-ltag">最新更新 · 01.01</span><span class="m06-lnum">06</span></div>
+          <h3>第六章 · 几何图形初步</h3>
+          <p>只保留认识几何体与三种学习方式：生活实验、易错题、期末考试。</p>
+          <ul>
+            <li><b>12 个生活实验</b>：折纸盒、转积木、打印零件、调灯架、选近路……拖一拖，看几何关系。</li>
+            <li><b>11 道易错题</b> + 两卷 <b>10 道几何讲题</b>。</li>
+            <li>第六章 <b>3D 压轴页</b>：8 组压轴，从章节首页、全章自查和三维实验室进入，保留原题与已有进度。</li>
+          </ul>
+          <div class="m06-links">
+            <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/" target="_blank" rel="noopener">进入第六章 ↗</a>
+            <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1217-chapter6-3d/" target="_blank" rel="noopener">3D 压轴页 ↗</a>
+            <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/everyday/?c=6" target="_blank" rel="noopener">生活里的数学 · 第六章 ↗</a>
+          </div>
+        </article>
+        <article class="m06-lcard m06-lcard--ch5">
+          <div class="m06-lcard-top"><span class="m06-ltag">第五章重做 · 12.31–01.01</span><span class="m06-lnum">05</span></div>
+          <h3>第五章 · 一元一次方程</h3>
+          <p>先在生活中看方程，再去实验室拖一拖、试一试，最后用易错题和模拟卷查漏补缺。</p>
+          <ul>
+            <li>解方程实验室 <b>19 关</b>：<b>12 个生活场景</b> + <b>7 个提升关</b>（概念辨析、方程的解、合并同类项、小数分母、分段方案、变号去括号、分数分子去分母）。</li>
+            <li>应用题实验室 <b>5 个生活场景</b>：配套、工程、销售盈亏、球赛积分、方案选择。</li>
+            <li>入口页 <b>7 个小节、48 条题目直达</b>；易错题 <b>11 条</b>（9 道动手拆 + 2 道期末原题讲解）+ 期末卷一 / 卷二。</li>
+          </ul>
+          <div class="m06-links">
+            <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5/" target="_blank" rel="noopener">进入第五章 ↗</a>
+            <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5/challenge.html" target="_blank" rel="noopener">第五章挑战页 ↗</a>
+            <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/everyday/?c=5" target="_blank" rel="noopener">生活里的数学 · 第五章 ↗</a>
+          </div>
+        </article>
+      </div>
+      <div class="m06-entry-row" aria-label="数学教室全部入口">
+        <span class="m06-entry-label">全部入口</span>
+        <a href="https://zhanglingshare.github.io/grade7-math-visualized/hub.html" target="_blank" rel="noopener">总入口 Hub</a>
+        <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5/" target="_blank" rel="noopener">第五章 · 一元一次方程</a>
+        <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5/challenge.html" target="_blank" rel="noopener">第五章挑战页</a>
+        <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/" target="_blank" rel="noopener">第六章 · 几何</a>
+        <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1217-chapter6-3d/" target="_blank" rel="noopener">第六章 3D 压轴页</a>
+        <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/semester1/" target="_blank" rel="noopener">期末卷一 / 卷二</a>
+        <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/mistakes/" target="_blank" rel="noopener">易错题复习 · 60 题</a>
+        <a href="https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/everyday/" target="_blank" rel="noopener">生活里的数学 · 七上六章</a>
+      </div>
+    </div>
+  </section>
+
   <section class="m00-hero" id="top" aria-label="06 让儿子爱上数学">
-    <div class="m00-hero-visual" aria-hidden="true"><img src="./06-assets/engine-home.jpg" alt=""></div>
+    <div class="m00-hero-visual" aria-hidden="true"><img src="./06-assets/hub-home.jpg" alt=""></div>
     <div class="m00-hero-copy">
-      <div class="m00-kicker"><span class="kbar"></span>06 MATH PROJECT<span class="cn">项目作战室</span><span class="slash">/</span><span class="en">2026.12.19 已同步</span></div>
+      <div class="m00-kicker"><span class="kbar"></span>06 MATH PROJECT<span class="cn">项目作战室</span><span class="slash">/</span><span class="en">2027.01.01 已同步</span></div>
       <h1 class="sm">让儿子<span class="accent">爱上数学</span><span class="m00-enddot">。</span></h1>
       <p class="m00-sub"><span class="l1">给爸爸看的项目作战室：真实上线实拍、研究证据、<br class="m06-br">玩法与成长信号。</span><span class="l2">孩子只进入三岛学习门户，不进入 06。</span></p>
       <div class="m00-ctarow">
@@ -530,29 +635,29 @@ html,body{background:#060b14!important}
         <button class="m00-btn m00-gh" id="heroMovieBtn" type="button">导出影片 <span aria-hidden="true">↗</span></button>
       </div>
       <div class="m00-metalline">
-        <span class="mlabel">PROJECT</span><span><b>26</b> 单人行动</span><span class="sep"></span><span><b>14</b> 第五章训练</span><span class="sep"></span><span><b>688</b> 题 / <b>180</b> 主题</span><span class="sep"></span><span>基线 <b id="baseCommit">10109015</b> · <b id="baseTime">2026-12-19 15:12</b></span>
+        <span class="mlabel">PROJECT</span><span><b>45</b> 关 第一至四章实验室</span><span class="sep"></span><span><b>19</b> 关 第五章解方程</span><span class="sep"></span><span><b>12</b> 个 第六章生活实验</span><span class="sep"></span><span>基线 <b id="baseCommit">00714f6</b> · <b id="baseTime">2027-01-01 08:17</b></span>
       </div>
     </div>
-    <div class="m00-floating-tag"><i></i>LIVE FEED<span class="cn">· 第五章 14 行动</span></div>
+    <div class="m00-floating-tag"><i></i>LIVE FEED<span class="cn">· 第六章 + 第五章 最新</span></div>
     <div class="m00-hero-badge">静态快照 · <span id="snapTime">读取中…</span></div>
     <button class="m00-hero-play" type="button" data-lightbox="0" aria-label="查看最新实拍">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.6v12.8L16 10z"/></svg>
     </button>
-    <img id="heroShot" src="./06-assets/portal.jpg" alt="峰玮的数学世界最新三岛门户实拍" hidden>
+    <img id="heroShot" src="./06-assets/ch6-home.jpg" alt="第六章几何图形初步最新实拍" hidden>
     <div aria-label="项目动态" class="ticker m00-06-ticker">
       <div class="ticker-label">LIVE FEED</div>
       <div class="ticker-window"><div class="ticker-track" id="tickerTrack"></div></div>
     </div>
     <section class="m06-metrics" aria-label="项目数据">
-      <div class="met"><div class="mv"><span id="m06Actions">26</span><small>项</small></div><div class="ml">单人行动</div></div>
-      <div class="met"><div class="mv cyan"><span id="m06Chapter5">14</span><small>关</small></div><div class="ml">第五章训练</div></div>
-      <div class="met"><div class="mv"><span id="m06Exercises">688</span><small>题</small></div><div class="ml">题库 · 覆盖 <span id="m06Topics">180</span> 主题</div></div>
+      <div class="met"><div class="mv"><span id="m06Labs14">45</span><small>关</small></div><div class="ml">第一至四章 · 生活实验室</div></div>
+      <div class="met"><div class="mv cyan"><span id="m06Chapter5">19</span><small>关</small></div><div class="ml">第五章 · 解方程实验室</div></div>
+      <div class="met"><div class="mv"><span id="m06Chapter6">12</span><small>个</small></div><div class="ml">第六章 · 生活实验</div></div>
     </section>
     <section class="m06-peek" aria-label="线上实拍精选">
       <div class="showhead"><h2 class="showtitle"><i>//</i>上线即入馆，不是概念图</h2><span class="showmeta">LIVE SHOWCASE</span></div>
       <div class="rail">
-        <a class="shot" href="#showcase" aria-label="查看第五章训练大厅实拍"><img src="./06-assets/ch5-deck.jpg" alt="第五章训练大厅实拍"></a>
-        <a class="shot small" href="#showcase" aria-label="查看三岛学习门户实拍"><img src="./06-assets/portal.jpg" alt="三岛学习门户实拍"></a>
+        <a class="shot" href="#showcase" aria-label="查看第六章几何图形初步实拍"><img src="./06-assets/ch6-home.jpg" alt="第六章几何图形初步实拍"></a>
+        <a class="shot small" href="#showcase" aria-label="查看第五章一元一次方程实拍"><img src="./06-assets/ch5-home.jpg" alt="第五章一元一次方程实拍"></a>
       </div>
     </section>
   </section>
@@ -565,7 +670,7 @@ html,body{background:#060b14!important}
           <h2>上线即入馆，<span class="grad">不是概念图</span></h2>
           <p>每一次数学项目新提交，首屏自动更新真实缩略图、上线时间与验收状态。这里的每一张图都来自线上页面实拍；旧 124 关蓝图已移除，不再占主叙事。</p>
         </div>
-        <div class="sec-meta"><b>REAL SCREENS ONLY</b>2026-12-19 现场采集<br>数据源：线上页面 + main 分支</div>
+        <div class="sec-meta"><b>REAL SCREENS ONLY</b>2027-01-01 现场采集<br>数据源：线上页面 + main 分支</div>
       </div>
       <div class="showcase-grid" id="showcaseGrid"></div>
       <div class="showcase-foot reveal">
@@ -595,14 +700,14 @@ html,body{background:#060b14!important}
             <span class="pill-ok" id="radarState"><i></i><span>在线 · 已同步</span></span>
           </div>
           <div class="commit-hero">
-            <div class="hash"><b id="commitHash">10109015</b><span>· main</span></div>
-            <div class="title" id="commitTitle">第五章：修正风暴救援全程，五步解码改为手写等式，加入行动 26–31 与独立验算</div>
-            <div class="time"><span id="commitTime">2026-12-19 15:12</span><span id="commitSource">数据源：项目静态快照</span></div>
+            <div class="hash"><b id="commitHash">00714f6</b><span>· main</span></div>
+            <div class="title" id="commitTitle">第一至六章全部更新：第六章几何与第五章一元一次方程生活场景重做；第一章 12 关 3D 重渲</div>
+            <div class="time"><span id="commitTime">2027-01-01 08:17</span><span id="commitSource">数据源：项目静态快照</span></div>
           </div>
           <div class="console-grid">
-            <div class="console-cell"><small>CHAPTER 05</small><b>14 个训练行动</b></div>
-            <div class="console-cell"><small>COOP · 双轨同频</small><b>3 波合作工程</b></div>
-            <div class="console-cell"><small>LATEST RELEASE</small><b>行动 26–31</b></div>
+            <div class="console-cell"><small>CHAPTER 06</small><b>12 个生活实验</b></div>
+            <div class="console-cell"><small>CHAPTER 05</small><b>19 关解方程实验室</b></div>
+            <div class="console-cell"><small>LATEST COMMIT</small><b>00714f6 · 01.01 08:17</b></div>
           </div>
           <div class="console-actions">
             <button class="btn sm primary" id="radarRefresh" type="button">↻ 立即刷新快照</button>
@@ -616,15 +721,15 @@ html,body{background:#060b14!important}
           <div class="sync-log" id="syncLog" aria-live="polite"></div>
         </div>
         <div class="panel timeline-panel reveal">
-          <div class="panel-head"><h3>12.19 真实提交时间线</h3><span class="hint">来自 main · 实拍快照</span></div>
+          <div class="panel-head"><h3>01.01 真实提交时间线</h3><span class="hint">来自 main · 实拍快照</span></div>
           <div class="commit-list" id="commitList"></div>
         </div>
       </div>
       <div class="integrity-strip reveal">
-        <div class="integrity"><small>TRAIN ACCEPTANCE</small><b>259 / 259</b><span>verify_train · 13 行动 45 波</span></div>
-        <div class="integrity"><small>COOP ACCEPTANCE</small><b>78 / 78</b><span>verify_coop · 真实联机双端</span></div>
-        <div class="integrity"><small>AI TEACHER</small><b>58 / 58</b><span>verify_ai · 真实线上服务</span></div>
-        <div class="integrity"><small>VERIFIED SOURCE</small><b>main 10109015</b><span>2026-12-19 15:12 · 公开仓库</span></div>
+        <div class="integrity"><small>CHAPTER 06</small><b>12 个生活实验</b><span>11 道易错题 · 两卷 10 道几何讲题</span></div>
+        <div class="integrity"><small>CHAPTER 05</small><b>19 关解方程</b><span>12 个生活场景 + 7 个提升关 · 48 条题目直达</span></div>
+        <div class="integrity"><small>FIRST TO FOUR</small><b>45 关实验室</b><span>第一至四章生活场景实验室 · 七上六章</span></div>
+        <div class="integrity"><small>VERIFIED SOURCE</small><b>main 00714f6</b><span>2027-01-01 08:17 · 公开仓库</span></div>
       </div>
     </div>
   </section>
@@ -788,8 +893,8 @@ html,body{background:#060b14!important}
         <div class="console-headline"><span class="who"><i></i>已解锁 · 本会话有效</span><button class="btn sm" id="lockAgain" type="button">重新锁定</button></div>
         <div class="console-current">
           <small>当前页面基线 · MAIN</small>
-          <b id="consoleCommit">10109015 · 第五章：修正风暴救援全程，五步解码改为手写等式，加入行动 26–31 与独立验算</b>
-          <span id="consoleMeta">2026-12-19 15:12 · 静态快照</span>
+          <b id="consoleCommit">00714f6 · 第一至六章全部更新（第六章几何 · 第五章一元一次方程）</b>
+          <span id="consoleMeta">2027-01-01 08:17 · 静态快照</span>
         </div>
         <div class="console-btns">
           <button class="btn sm primary" id="githubFetch" type="button">↻ 读取 GitHub 最新提交</button>
@@ -805,11 +910,11 @@ html,body{background:#060b14!important}
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="../data/math-project/latest.js"></script>
+<script src="../data/math-project/latest.js?v=20270101-math2"></script>
 <script src="../movie-kit.js"></script>
-<script src="./06.js"></script>
+<script src="./06.js?v=20270101-math2"></script>
 <script src="../evolution-bridge.js" data-page="06" defer></script>
 
-<script src="../entrance/ling-master/ling-master.js?v=20270101-master1" defer data-lgm-page="research06"></script>
+<script src="../entrance/ling-master/ling-master.js?v=20270101-math2" defer data-lgm-page="research06"></script>
 </body>
 </html>

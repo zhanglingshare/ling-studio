@@ -538,7 +538,7 @@
       'design07':      { sel: 'body > header.m00-top',              mode: 'after' },
       '000':           { sel: 'header.site-head',                   mode: 'after' },
       'research05':    { sel: 'body > header.m00-top',              mode: 'after' },
-      'research06':    { sel: 'body > header.m00-top',              mode: 'after' }
+      'research06':    { sel: 'main.m00-06-main > section#growth', mode: 'after' }
     };
 
     if (PAGE === '02') {

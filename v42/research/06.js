@@ -12,31 +12,160 @@
   var SESSION_KEY = 'ling06.liveUnlocked.v1';
 
   var FALLBACK = {
-    schema:'ling.math.project.live.v1', project:'峰玮的数学世界',
-    repo:'zhanglingshare/grade7-math-visualized', branch:'main',
-    updated_at:'2026-12-19T22:51:49+08:00', source:'embedded_snapshot',
-    baseline:{commit:'10109015',title:'第五章：修正风暴救援全程，五步解码改为手写等式，加入行动 26–31 与独立验算；拆分原有配音和图片',time:'2026-12-19T15:12:00+08:00'},
-    stats:{actions:26,chapter5:14,chapter6:12,coopWaves:3,topics:180,exercises:688,checks:'verify_train 259/259 · verify_coop 78/78 · verify_ai 58/58'},
-    links:{portal:'https://zhanglingshare.github.io/grade7-math-visualized/',engine:'https://zhanglingshare.github.io/grade7-math-visualized/learning-engine-fengwei/',repo:'https://github.com/zhanglingshare/grade7-math-visualized'},
-    releases:[
-      {id:'portal',tag:'最新上线',title:'三岛学习门户',sub:'林老师的教室 · 数学造物工坊 · 数学冒险岛',note:'第五章优先 · 每日一题 · 错题复习 · 拍照求助',image:'./06-assets/portal.jpg',url:'https://zhanglingshare.github.io/grade7-math-visualized/',kind:'thumb',time:'2026-12-19'},
-      {id:'engine',tag:'实拍',title:'峰玮学习引擎 · 第五章主线',sub:'行动 06–31 · 第五章 14 个训练行动',note:'已通关 0/14 实测入口 · 实时 AI 林老师 · 邀请好友',image:'./06-assets/engine-home.jpg',url:'https://zhanglingshare.github.io/grade7-math-visualized/learning-engine-fengwei/',kind:'thumb',time:'2026-12-19'},
-      {id:'train',tag:'实拍 + 录屏位',title:'补完计划 · 第五章训练大厅',sub:'行动 13–20 · 行动 26–31',note:'五步解码手写等式 · 方程排雷 · 独立验算',image:'./06-assets/ch5-deck.jpg',url:'https://zhanglingshare.github.io/grade7-math-visualized/learning-engine-fengwei/',kind:'video',time:'2026-12-19'},
-      {id:'actions',tag:'今日新增',title:'苍穹行动 · 行动 26–31',sub:'双向会师 · 逆风返航 · 物资分配局 · 能量转移 · 方程排雷 · 深层解码',note:'新 6 关 · 18 波 · 手写方程 + 独立验算',image:'./06-assets/ch5-actions.jpg',url:'https://zhanglingshare.github.io/grade7-math-visualized/learning-engine-fengwei/',kind:'video',time:'2026-12-19'},
-      {id:'coop',tag:'真实联机',title:'好友世界 · 双轨同频',sub:'2 人实时联机 · 3 波合作工程',note:'角色轮换 · 服务器判分 · 断线重连',image:'./06-assets/coop.jpg',url:'https://zhanglingshare.github.io/grade7-math-visualized/learning-engine-fengwei/',kind:'thumb',time:'2026-12-19'}
-    ],
-    commits:[
-      {hash:'10109015',time:'2026-12-19T15:12:00+08:00',tag:'今日新增',msg:'第五章：修正风暴救援全程，五步解码改为手写等式，加入行动 26–31 与独立验算；拆分原有配音和图片'},
-      {hash:'f5e9adec',time:'2026-12-19T14:52:00+08:00',tag:'第五章主线',msg:'首页凸显第五章主线：主按钮直达第五章 8 个行动训练，顶栏显示第五章 n/8 进度'},
-      {hash:'a327f82a',time:'2026-12-19T14:36:00+08:00',tag:'第七阶段',msg:'第五章知识点加固：同乘与除数不为 0、负号去括号、电话计费方案，13 行动 45 波'},
-      {hash:'5175d280',time:'2026-12-19T14:31:00+08:00',tag:'门户改版',msg:'数学门户优先第五章一元一次方程，加入方程天平和每日练习，保留几何预习及旧错题'},
-      {hash:'97aeaaf6',time:'2026-12-19T14:24:00+08:00',tag:'移动适配',msg:'修正 320 像素高的小屏横屏布局，保留完整每日题入口'},
-      {hash:'170d1d65',time:'2026-12-19T14:23:00+08:00',tag:'三岛门户',msg:'把初一数学门户改为三岛地图，加入每日互动实验、本机错题复习和学习直达'},
-      {hash:'3e956cc1',time:'2026-12-19T05:35:00+08:00',tag:'第六阶段',msg:'补齐 13 个单人行动 / 42 波，新增行动 24 罗盘方位、25 等角锁链，双端背景与晓晓配音'},
-      {hash:'8de1279b',time:'2026-12-19T04:19:00+08:00',tag:'第五阶段',msg:'补完计划：全维补完训练中心，11 个单人行动 / 34 波训练，覆盖第五、六章剩余知识点'},
-      {hash:'97333247',time:'2026-12-19T03:02:00+08:00',tag:'第四阶段',msg:'真实联机：好友世界·双轨同频，签名房间 API + 双人三波合作工程 / 邀请链接 / 断线重连 / 补位'},
-      {hash:'bf38a1de',time:'2026-12-19T01:54:00+08:00',tag:'第三阶段',msg:'实时 AI 老师：林老师全息讲台，拍照识题 / 逐步引导 / 精确题意 SVG / 真实 TTS / 独立复测'}
-    ]
+      "schema": "ling.math.project.live.v1",
+      "project": "峰玮的数学世界",
+      "repo": "zhanglingshare/grade7-math-visualized",
+      "branch": "main",
+      "updated_at": "2027-01-01T09:40:00+08:00",
+      "source": "github_snapshot",
+      "baseline": {
+          "commit": "00714f6",
+          "title": "ch1: 第一章12关底图按CC0真实资产+HDRI新管线重渲，叠层统一为暖色卡片；第一至六章全部更新",
+          "time": "2027-01-01T08:17:50+08:00"
+      },
+      "stats": {
+          "labs14": 45,
+          "chapter5": 19,
+          "chapter5Scenes": 12,
+          "chapter5Links": 48,
+          "chapter6": 12,
+          "chapter6Mistakes": 11,
+          "chapter6Papers": 10,
+          "mistakes": 60,
+          "everydayChapters": 6
+      },
+      "links": {
+          "portal": "https://zhanglingshare.github.io/grade7-math-visualized/",
+          "hub": "https://zhanglingshare.github.io/grade7-math-visualized/hub.html",
+          "chapter5": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5/",
+          "chapter5Challenge": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5/challenge.html",
+          "chapter6": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/",
+          "chapter63d": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1217-chapter6-3d/",
+          "semester1": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/semester1/",
+          "mistakes": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/mistakes/",
+          "everyday": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/everyday/",
+          "engine": "https://zhanglingshare.github.io/grade7-math-visualized/learning-engine-fengwei/",
+          "repo": "https://github.com/zhanglingshare/grade7-math-visualized"
+      },
+      "releases": [
+          {
+              "id": "ch6",
+              "tag": "最新上线",
+              "title": "第六章 · 几何图形初步",
+              "sub": "12 个生活实验 · 11 道易错题 · 两卷 10 道几何讲题",
+              "note": "折纸盒 / 转积木 / 打印零件等生活场景，拖一拖看几何关系",
+              "image": "./06-assets/ch6-home.jpg",
+              "url": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1212-chapter6/",
+              "kind": "thumb",
+              "time": "2027-01-01"
+          },
+          {
+              "id": "ch5",
+              "tag": "第五章重做",
+              "title": "第五章 · 一元一次方程",
+              "sub": "解方程实验室 19 关 · 应用题实验室 5 个场景",
+              "note": "7 个小节 · 48 条题目直达 · 全章易错题与期末卷一/卷二",
+              "image": "./06-assets/ch5-home.jpg",
+              "url": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/ct1128-chapter5/",
+              "kind": "thumb",
+              "time": "2027-01-01"
+          },
+          {
+              "id": "hub",
+              "tag": "总入口",
+              "title": "峰玮的数学世界 · Hub",
+              "sub": "六章同步 · 期末讲题 · 易错复习 · 生活里的数学",
+              "note": "第五章 19 个真实场景 · 第六章从生活出发",
+              "image": "./06-assets/hub-home.jpg",
+              "url": "https://zhanglingshare.github.io/grade7-math-visualized/hub.html",
+              "kind": "thumb",
+              "time": "2027-01-01"
+          },
+          {
+              "id": "everyday6",
+              "tag": "生活数学",
+              "title": "生活里的数学 · 第六章",
+              "sub": "桌面上的钟：从 3 点拨到 3 点半，夹角为什么不是直角？",
+              "note": "七上六章 · 可拖动实物实验 · 同步板书 · 易错对照",
+              "image": "./06-assets/everyday6.jpg",
+              "url": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/everyday/?c=6",
+              "kind": "thumb",
+              "time": "2027-01-01"
+          },
+          {
+              "id": "mistakes",
+              "tag": "易错复习",
+              "title": "易错题复习 · 60 题",
+              "sub": "手动实操 + 原题讲解 + 情境试算",
+              "note": "动手拆箱、追分、算球费 · 覆盖六章 60 道易错题",
+              "image": "./06-assets/mistakes.jpg",
+              "url": "https://zhanglingshare.github.io/grade7-math-visualized/lin-classroom/mistakes/",
+              "kind": "thumb",
+              "time": "2027-01-01"
+          }
+      ],
+      "commits": [
+          {
+              "hash": "00714f6",
+              "time": "2027-01-01T08:17:50+08:00",
+              "tag": "第一章 · 3D重渲",
+              "msg": "第一章 12 关底图按 CC0 真实资产 + HDRI 新管线重渲，叠层统一为暖色卡片"
+          },
+          {
+              "hash": "b34497e",
+              "time": "2027-01-01T07:10:06+08:00",
+              "tag": "第二至四章 · 3D",
+              "msg": "第二至四章实验室共 33 关升级为本地 Blender 渲染真实 3D 生活/工程场景，叠加暖色读数卡与选项卡"
+          },
+          {
+              "hash": "9a27aae",
+              "time": "2027-01-01T04:42:46+08:00",
+              "tag": "第一章 · 3D",
+              "msg": "第一章有理数实验室 12 关升级为本地 Blender 渲染的真实 3D 生活场景，SVG 交互层叠加读数与数卡"
+          },
+          {
+              "hash": "12e5a09",
+              "time": "2027-01-01T03:36:17+08:00",
+              "tag": "第一章 · 场景化",
+              "msg": "第一章实验室 5 个抽象关卡重画为真实场景：超市冷冻柜、冷库大门、冷链车、湖盆剖面、教室猜数"
+          },
+          {
+              "hash": "1cf2dd0",
+              "time": "2027-01-01T02:41:35+08:00",
+              "tag": "第一至四章 · 重做",
+              "msg": "第一至四章按第五章暖色新形式重做：新增有理数/运算/代数式/整式四个生活场景实验室，共 45 关"
+          },
+          {
+              "hash": "a99bc4c",
+              "time": "2027-01-01T02:13:07+08:00",
+              "tag": "第六章 · 最新",
+              "msg": "第六章只保留认识几何体与三种学习方式：12 个生活实验、11 道易错题、两卷 10 道几何讲题"
+          },
+          {
+              "hash": "ddecd09",
+              "time": "2027-01-01T02:12:35+08:00",
+              "tag": "生活数学",
+              "msg": "生活里的数学按章节收口：带 ?c=N 进入时只用本章实验，第五章回本课改回新第五章首页"
+          },
+          {
+              "hash": "d4db7cc",
+              "time": "2027-01-01T02:05:49+08:00",
+              "tag": "第五章 · 新课表",
+              "msg": "第五章入口页补回小节与逐题导航：5.1.1–5.3 共 7 个小节、48 条题目直达"
+          },
+          {
+              "hash": "9a88bc9",
+              "time": "2027-01-01T01:51:50+08:00",
+              "tag": "第五章 · 19关",
+              "msg": "解方程实验室补 3 关到 19 关：概念辨析、合唱节括号前变号、零件车间分数分子去分母"
+          },
+          {
+              "hash": "486fab6",
+              "time": "2026-12-31T22:43:01+08:00",
+              "tag": "第五章 · 换新",
+              "msg": "第五章旧课堂彻底下线，入口改暖色新卡片页：生活里的数学·解方程实验室·应用题实验室·易错题·期末卷"
+          }
+      ]
   };
 
   var EV = [
@@ -287,11 +416,11 @@
     } else if(!opts.keepMetrics){
       setMetrics(s);
     }
-    var m06a=$('#m06Actions'),m06c=$('#m06Chapter5'),m06e=$('#m06Exercises'),m06t=$('#m06Topics');
+    var m06a=$('#m06Actions'),m06c=$('#m06Chapter5'),m06x=$('#m06Chapter6'),m06l=$('#m06Labs14');
     if(m06a&&s.actions!=null)m06a.textContent=s.actions;
     if(m06c&&s.chapter5!=null)m06c.textContent=s.chapter5;
-    if(m06e&&s.exercises!=null)m06e.textContent=s.exercises;
-    if(m06t&&s.topics!=null)m06t.textContent=s.topics;
+    if(m06x&&s.chapter6!=null)m06x.textContent=s.chapter6;
+    if(m06l&&s.labs14!=null)m06l.textContent=s.labs14;
 
     // integrity strip labels from stats where available
     var integ = $$('.integrity');
