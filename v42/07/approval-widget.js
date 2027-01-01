@@ -355,6 +355,26 @@
     if (pwd) pwd.value = '';
   }
 
+  var pendingOpenRank = null;
+
+  function openForRank(rank) {
+    if (!document.body.contains(modal)) {
+      pendingOpenRank = rank;
+      return false;
+    }
+    if (rank != null) {
+      var wanted = String(Number(rank));
+      var input = modal.querySelector('input[name="l07-rank"][value="' + wanted + '"]');
+      if (input) input.checked = true;
+    }
+    openModal();
+    return true;
+  }
+
+  window.Ling07Approval = {
+    open: function (rank) { return openForRank(rank); }
+  };
+
   function init() {
     document.body.appendChild(fab);
     document.body.appendChild(modal);
@@ -367,6 +387,11 @@
     if (readStore(STORE_KEY)) {
       fab.classList.add('is-approved');
       fab.textContent = '已拍板 · 查看';
+    }
+    if (pendingOpenRank !== null) {
+      var r = pendingOpenRank;
+      pendingOpenRank = null;
+      openForRank(r);
     }
   }
 
