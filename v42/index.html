@@ -338,7 +338,9 @@ if(sel){ctx.strokeStyle='#fff0c8';ctx.beginPath();ctx.arc(p[0],p[1],r*2,0,Math.P
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.006;pitch=Math.max(-.9,Math.min(.9,pitch+dy*.005));drag.x=e.clientX;drag.y=e.clientY});cv.addEventListener('pointerup',e=>{if(drag&&drag.m<7){let r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=hit.map(n=>({...n,d:Math.hypot(x-n.x,y-n.y)})).filter(n=>n.d<n.r+7).sort((a,b)=>a.d-b.d||b.depth-a.depth)[0];if(k)select(k.id);else{selected=null;card.hidden=true}}drag=null});cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(2.2,zoom-e.deltaY*.001))},{passive:false});
 document.getElementById('exReset').onclick=reset;[['exSceneToggle','scene'],['exMechanismToggle','mechanism'],['exThemeToggle','theme'],['exMethodToggle','method']].forEach(([id,type])=>document.getElementById(id).onclick=e=>{visible[type]=!visible[type];e.currentTarget.classList.toggle('active',visible[type]);if(selected&&!visible[byId(selected)[2]]){selected=null;card.hidden=true}});
 let running=true;document.addEventListener('visibilitychange',()=>{running=!document.hidden});function loop(t){if(!running){raf=requestAnimationFrame(loop);return}draw(t)}raf=requestAnimationFrame(loop);
-})();</script></html><script>
+})();</script>
+<script src="./entrance/ling-master/ling-master.js" defer data-lgm-page="index"></script>
+</html><script>
 document.documentElement.classList.toggle('portal29',!location.hash||location.hash==='#portal');
 </script><script>(()=>{const f=document.getElementById('ex32Flow'),d=document.getElementById('ex32CaseDetail');const a=['从 个人创造方法 的文章提取个人独特性、内容地图、模板化生产和角色分工。','凌哥明确提出，每次与 AI 交流都要重新交代；不同形式的作品之间也没有充分利用。','把内容地图扩展为作品生态：同一问题可以连接文章、视频、模拟器、课件和服务。','提出独立的拆解、地图、模板页面；这些是候选产品能力，尚未建成或验证。'];function show(i){f.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',String(j===i))});d.textContent=a[i]}f.addEventListener('click',e=>{let b=e.target.closest('button[data-case]');if(b)show(+b.dataset.case)});show(0)})();</script>
 <style id="lx678-nav-style">body>header nav a.lx-legacy-nav{display:none}body>header nav a.lx-legacy-nav.active{display:inline-flex}</style><script src="./frontstage678.js?v=20261216-garden1"></script><style id="potatoCss">
@@ -2136,4 +2138,5 @@ body.studio-scenes42:has(#cases:not(.hidden)) #cases{width:100%;max-width:none;m
   #cases .c38-content{padding:16px!important}
   #cases .c38-bottom{padding:12px 16px!important}
 }
-</style>
+</style><link rel="stylesheet" href="./entrance/ling-master/ling-master.css">
+
