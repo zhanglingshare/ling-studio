@@ -356,9 +356,9 @@
   }
 
   function init() {
-    renderCandidates(cfg.defaultRank);
     document.body.appendChild(fab);
     document.body.appendChild(modal);
+    renderCandidates(cfg.defaultRank);
     fab.addEventListener('click', openModal);
     document.getElementById('l07-close').addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
