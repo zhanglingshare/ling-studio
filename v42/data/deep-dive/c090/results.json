@@ -1,0 +1,335 @@
+{
+  "schema": "ling04.deep_results.v1",
+  "run_id": "04-deep-c090-20270102-s1s3",
+  "status": "formal_sample_v1",
+  "generated_by": "v42/data/deep-dive/c090/calc.py (stdlib only)",
+  "source_files": [
+    "model_card.json",
+    "params.csv"
+  ],
+  "input_param_count": 15,
+  "formula": {
+    "delta_C": "(P_e - P_f) + D_f - D_e - S_e - L - A",
+    "breakeven_Df": "S_e + D_e + L + A - (P_e - P_f)",
+    "baseline": {
+      "P_e_minus_P_f": 0,
+      "D_e": 0,
+      "L": 0,
+      "A": 0
+    },
+    "sign_convention": "delta_C > 0 => 新能源总成本更高；delta_C < 0 => 新能源更低；0=追平"
+  },
+  "subsidy_by_price": [
+    {
+      "price": 100000,
+      "scrap": 12000,
+      "scrap_formula": "min(12%*100000, 20000)",
+      "replace": 8000,
+      "replace_formula": "min(8%*100000, 15000)",
+      "direct": 6000,
+      "direct_formula": "min(6%*100000, 13000)"
+    },
+    {
+      "price": 150000,
+      "scrap": 18000,
+      "scrap_formula": "min(12%*150000, 20000)",
+      "replace": 12000,
+      "replace_formula": "min(8%*150000, 15000)",
+      "direct": 9000,
+      "direct_formula": "min(6%*150000, 13000)"
+    },
+    {
+      "price": 200000,
+      "scrap": 20000,
+      "scrap_formula": "min(12%*200000, 20000)",
+      "replace": 15000,
+      "replace_formula": "min(8%*200000, 15000)",
+      "direct": 12000,
+      "direct_formula": "min(6%*200000, 13000)"
+    },
+    {
+      "price": 250000,
+      "scrap": 20000,
+      "scrap_formula": "min(12%*250000, 20000)",
+      "replace": 15000,
+      "replace_formula": "min(8%*250000, 15000)",
+      "direct": 13000,
+      "direct_formula": "min(6%*250000, 13000)"
+    }
+  ],
+  "break_even_fuel_discount_baseline": [
+    {
+      "price": 100000,
+      "scrap": 12000,
+      "replace": 8000,
+      "direct": 6000
+    },
+    {
+      "price": 150000,
+      "scrap": 18000,
+      "replace": 12000,
+      "direct": 9000
+    },
+    {
+      "price": 200000,
+      "scrap": 20000,
+      "replace": 15000,
+      "direct": 12000
+    },
+    {
+      "price": 250000,
+      "scrap": 20000,
+      "replace": 15000,
+      "direct": 13000
+    }
+  ],
+  "cap_binding_price_yuan": {
+    "scrap": 166666.6666666667,
+    "replace": 187500.0,
+    "direct": 216666.6666666667
+  },
+  "usage_advantage_sensitivity_15w_scrap": [
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": -20000,
+      "breakeven_fuel_discount": -2000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": -15000,
+      "breakeven_fuel_discount": 3000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": -10000,
+      "breakeven_fuel_discount": 8000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": -5000,
+      "breakeven_fuel_discount": 13000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": 0,
+      "breakeven_fuel_discount": 18000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": 5000,
+      "breakeven_fuel_discount": 23000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": 10000,
+      "breakeven_fuel_discount": 28000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": 15000,
+      "breakeven_fuel_discount": 33000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": 20000,
+      "breakeven_fuel_discount": 38000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": 25000,
+      "breakeven_fuel_discount": 43000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": 30000,
+      "breakeven_fuel_discount": 48000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": 35000,
+      "breakeven_fuel_discount": 53000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy": 18000,
+      "usage_advantage_A": 40000,
+      "breakeven_fuel_discount": 58000,
+      "note": "A<0：新能源持有期更吃亏；A>0：新能源全周期更省"
+    }
+  ],
+  "pass_through_sensitivity_15w_scrap": [
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy_difference_S": 18000,
+      "theta": 0.0,
+      "consumer_burden": 0.0,
+      "seller_burden": 18000.0,
+      "note": "theta 为外生情景，不是实测转嫁率"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy_difference_S": 18000,
+      "theta": 0.25,
+      "consumer_burden": 4500.0,
+      "seller_burden": 13500.0,
+      "note": "theta 为外生情景，不是实测转嫁率"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy_difference_S": 18000,
+      "theta": 0.5,
+      "consumer_burden": 9000.0,
+      "seller_burden": 9000.0,
+      "note": "theta 为外生情景，不是实测转嫁率"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy_difference_S": 18000,
+      "theta": 0.75,
+      "consumer_burden": 13500.0,
+      "seller_burden": 4500.0,
+      "note": "theta 为外生情景，不是实测转嫁率"
+    },
+    {
+      "price": 150000,
+      "tier": "scrap",
+      "subsidy_difference_S": 18000,
+      "theta": 1.0,
+      "consumer_burden": 18000.0,
+      "seller_burden": 0.0,
+      "note": "theta 为外生情景，不是实测转嫁率"
+    }
+  ],
+  "decision_grid_15w": [
+    {
+      "fuel_discount_Df": 0,
+      "scrap_subsidy": 18000,
+      "scrap_delta_C": -18000,
+      "scrap_status": "NEV更便宜",
+      "replace_subsidy": 12000,
+      "replace_delta_C": -12000,
+      "replace_status": "NEV更便宜",
+      "direct_subsidy": 9000,
+      "direct_delta_C": -9000,
+      "direct_status": "NEV更便宜"
+    },
+    {
+      "fuel_discount_Df": 5000,
+      "scrap_subsidy": 18000,
+      "scrap_delta_C": -13000,
+      "scrap_status": "NEV更便宜",
+      "replace_subsidy": 12000,
+      "replace_delta_C": -7000,
+      "replace_status": "NEV更便宜",
+      "direct_subsidy": 9000,
+      "direct_delta_C": -4000,
+      "direct_status": "NEV更便宜"
+    },
+    {
+      "fuel_discount_Df": 10000,
+      "scrap_subsidy": 18000,
+      "scrap_delta_C": -8000,
+      "scrap_status": "NEV更便宜",
+      "replace_subsidy": 12000,
+      "replace_delta_C": -2000,
+      "replace_status": "NEV更便宜",
+      "direct_subsidy": 9000,
+      "direct_delta_C": 1000,
+      "direct_status": "NEV更贵（燃油车更便宜）"
+    },
+    {
+      "fuel_discount_Df": 12000,
+      "scrap_subsidy": 18000,
+      "scrap_delta_C": -6000,
+      "scrap_status": "NEV更便宜",
+      "replace_subsidy": 12000,
+      "replace_delta_C": 0,
+      "replace_status": "追平",
+      "direct_subsidy": 9000,
+      "direct_delta_C": 3000,
+      "direct_status": "NEV更贵（燃油车更便宜）"
+    },
+    {
+      "fuel_discount_Df": 15000,
+      "scrap_subsidy": 18000,
+      "scrap_delta_C": -3000,
+      "scrap_status": "NEV更便宜",
+      "replace_subsidy": 12000,
+      "replace_delta_C": 3000,
+      "replace_status": "NEV更贵（燃油车更便宜）",
+      "direct_subsidy": 9000,
+      "direct_delta_C": 6000,
+      "direct_status": "NEV更贵（燃油车更便宜）"
+    },
+    {
+      "fuel_discount_Df": 18000,
+      "scrap_subsidy": 18000,
+      "scrap_delta_C": 0,
+      "scrap_status": "追平",
+      "replace_subsidy": 12000,
+      "replace_delta_C": 6000,
+      "replace_status": "NEV更贵（燃油车更便宜）",
+      "direct_subsidy": 9000,
+      "direct_delta_C": 9000,
+      "direct_status": "NEV更贵（燃油车更便宜）"
+    },
+    {
+      "fuel_discount_Df": 20000,
+      "scrap_subsidy": 18000,
+      "scrap_delta_C": 2000,
+      "scrap_status": "NEV更贵（燃油车更便宜）",
+      "replace_subsidy": 12000,
+      "replace_delta_C": 8000,
+      "replace_status": "NEV更贵（燃油车更便宜）",
+      "direct_subsidy": 9000,
+      "direct_delta_C": 11000,
+      "direct_status": "NEV更贵（燃油车更便宜）"
+    }
+  ],
+  "facts_vs_assumptions": {
+    "facts": "三档补贴比例/封顶/燃油车不纳入中央以旧换新范围，来自发改委 2027 PDF 与 07 R2 交叉核验",
+    "assumptions": "P_e=P_f=150000、D_e=0、L=0、基准 A=0；是情景，不是市场预测",
+    "unknowns": "P_e-P_f、D_f、A、theta、地方补贴、真实终端成交价与库存；未取得真实样本，不能下市场结论"
+  }
+}

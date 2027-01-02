@@ -1,0 +1,16 @@
+id,name,group,value,unit,status,source,note
+policy_scrap_rate,报废旧车购新能源补贴比例,政策,0.12,ratio,fact,国家发改委2027以旧换新PDF,与07 R2一致
+policy_scrap_cap,报废旧车购新能源补贴上限,政策,20000,CNY,fact,国家发改委2027以旧换新PDF,与07 R2一致
+policy_replace_rate,置换旧车购新能源补贴比例,政策,0.08,ratio,fact,国家发改委2027以旧换新PDF,与07 R2一致
+policy_replace_cap,置换旧车购新能源补贴上限,政策,15000,CNY,fact,国家发改委2027以旧换新PDF,与07 R2一致
+policy_direct_rate,直接新购新能源补贴比例,政策,0.06,ratio,fact,国家发改委2027以旧换新PDF,与07 R2一致
+policy_direct_cap,直接新购新能源补贴上限,政策,13000,CNY,fact,国家发改委2027以旧换新PDF,与07 R2一致
+policy_fuel_excluded,燃油乘用车不再纳入中央以旧换新支持范围,政策,true,bool,fact,发改委PDF+财新+每经,与07 R2一致
+ref_price,比较基准指导价,情景,150000,CNY,assumption,本样板设定,同价位同配置参照；非市场预测
+price_gap,两车同配置指导价差P_e-P_f,情景,0,CNY,assumption,本样板基准,基准按同价位；不同价必须加回价差项
+nev_discount,新能源终端折扣D_e,情景,0,CNY,assumption,本样板基准,基准简化；真实值待样本
+local_subsidy_diff,地方补贴差L,情景,0,CNY,assumption,本样板基准,地方政策待逐地核查
+usage_advantage_base,新能源持有期净优势A基准,情景,0,CNY,assumption,本样板基准,仅看购置价；正值表示全周期更省
+fuel_discount_Df,燃油车终端折扣D_f,待补,0-20000,CNY,unknown,经销商报价/成交样本,只做情景扫描；不作事实断言
+usage_advantage_range,新能源持有期净优势A范围,待补,-20000~40000,CNY,unknown,年里程/油电价/保险/残值样本,情景敏感性用；非事实
+pass_through_theta,补贴转嫁率theta,待补,0-1,ratio,unknown,需求/供给弹性与库存样本,只做情景表；不作事实断言
