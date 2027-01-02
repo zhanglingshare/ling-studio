@@ -99,12 +99,26 @@
   .badge.on{color:#bff3e2;border-color:rgba(111,227,182,.4)}
   .badge.watch{color:#ffd9b0;border-color:rgba(255,159,67,.45)}
   .badge.off{color:var(--text-3);text-decoration:line-through}
-  .rule .rows{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;margin-top:10px;font-size:12.5px;line-height:1.75;color:var(--text-2)}
+  .rule .rows{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 12px;margin-top:10px;font-size:12.5px;line-height:1.75;color:var(--text-2)}
+  .rule .rows>*{min-width:0;overflow-wrap:anywhere}
   .rule .rows .k{color:var(--text-3);font-size:12px}
   .rule .rows .chg{color:#ffd9b0}
   .foot{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--text-3);line-height:1.9;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .chip{font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text-2)}
+  /* mainline */
+  .mainline{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:4px}
+  @media(max-width:1180px){.mainline{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.mainline{grid-template-columns:repeat(2,1fr)}}
+  .mstep{border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(9,17,28,.72);min-width:0}
+  .mstep span{font-family:var(--mono);font-size:10px;color:var(--cyan);letter-spacing:.08em}
+  .mstep b{display:block;font-size:12.5px;margin-top:4px;line-height:1.35}
+  .mstep i{display:block;font-style:normal;font-size:11px;color:var(--text-3);margin-top:5px;line-height:1.5}
+  .mstep.gate{border-color:rgba(255,159,67,.38);background:rgba(255,159,67,.055)}
+  .mnotes{display:grid;grid-template-columns:1.08fr .92fr;gap:12px;margin-top:12px}
+  @media(max-width:900px){.mnotes{grid-template-columns:1fr}}
+  .mnote{border-left:2px solid rgba(255,159,67,.55);padding:8px 12px;background:rgba(255,159,67,.05);border-radius:0 10px 10px 0;font-size:12px;line-height:1.75;color:var(--text-2)}
+  .mnote b{color:#fff}
 </style>
 </head>
 <body>
@@ -114,7 +128,7 @@
       <div class="logo">凌</div>
       <div>
         <div class="crumb">凌哥工作台 · <b>调度中心</b> / 规矩与实时流程</div>
-        <div class="title">规矩与流程<small id="regVer">REG v1.15</small></div>
+        <div class="title">规矩与流程<small id="regVer">REG v1.24</small></div>
       </div>
     </div>
     <nav class="nav" aria-label="调度中心子页导航">
@@ -129,7 +143,7 @@
     <div class="card">
       <div class="kicker">RULES ARE ALIVE · FLOW IS REAL</div>
       <h1>规矩不是死的，<em>按证据升级</em>；<br>流程不是画的，<em>实时亮灯</em>。</h1>
-      <p>本页是调度中心的子页：上半页看正在跑的流程（拉本机总控 8791 的真实任务账本），下半页看规矩包（版本、状态、防什么风险、最近怎么改）。规矩只写后台真源；04 / 07 前台只引用版本号与结果。</p>
+      <p>本页是调度中心的子页：上半页看正在跑的流程（拉本机总控 8791 的真实任务账本），中间是「选题到成片」S0–S8 主链与四个确认点，下半页看规矩包（版本、状态、防什么风险、最近怎么改）。规矩只写后台真源；04 / 07 前台只引用版本号与结果。</p>
       <div class="chips">
         <span class="chip">万物皆为插件</span><span class="chip">一切为目标服务</span><span class="chip">规矩可升级 · 可回退</span><span class="chip">不虚构实时状态</span>
       </div>
@@ -168,6 +182,30 @@
     </div>
   </section>
 
+  <section class="sec" id="mainline">
+    <div class="sec-head">
+      <h2>选题到成片 · 主链 <small>S0–S8 九段 · 四个确认点 · 一条账本</small></h2>
+      <div class="meta">pipeline v1.1 · delivery v1.1 · 规矩 v1.24</div>
+    </div>
+    <div class="card">
+      <div class="mainline" aria-label="选题到成片主链">
+        <div class="mstep"><span>S0</span><b>选题侦察</b><i>07 gate<br>期页按 run_id 归档</i></div>
+        <div class="mstep gate"><span>S1</span><b>选题拍板</b><i>凌哥明确选候选<br>拍板即自动接 S2</i></div>
+        <div class="mstep"><span>S2</span><b>文案锁稿</b><i>只拆集/断句<br>数字限定语原样</i></div>
+        <div class="mstep gate"><span>S3</span><b>G1 方案</b><i>资产 + 额度 + 封面<br>+ 动效分段清单</i></div>
+        <div class="mstep gate"><span>S4</span><b>配音样片</b><i>凌哥音色优先<br>1 分钟先审</i></div>
+        <div class="mstep"><span>S5</span><b>分段制作</b><i>HyperFrames/GSAP<br>按段 QC 再合成</i></div>
+        <div class="mstep gate"><span>S6</span><b>审片</b><i>成片+审片单+封面<br>明确同意才算</i></div>
+        <div class="mstep gate"><span>S7</span><b>发布门禁</b><i>发布包 PASS<br>不先发后说</i></div>
+        <div class="mstep"><span>S8</span><b>回写复盘</b><i>07 job/页面<br>24h/72h/7d 数据</i></div>
+      </div>
+      <div class="mnotes">
+        <div class="mnote"><b>四个确认点：</b>S1 选题拍板 ≠ S3 G1 方案批准 ≠ S4 样片通过 ≠ S6/S7 审片同意 + 发布许可；前一道不能替代后一道。主链仍为九段，不因新工具新增阶段。</div>
+        <div class="mnote"><b>v1.24 新增：</b>R-FLOW-09 / R-DEL-13 动效分段（单段 10–60 秒、硬上限 ≤60 秒；10 分钟长片不建单个 HyperFrames 工程；段级 QC 后再合成）；R-DEL-14 字幕分层（口播段保留字幕轨；片头/片尾/章节/冲击字卡/数据卡/纯动效不叠传统字幕，同句不重复、不改数字限定语）。04 深挖不另起流程；火柴人/60 秒切片/动态封面为旁支、单独审片。</div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="rules">
     <div class="sec-head">
       <h2>规矩库 <small>数据插件 · data/rules/registry.js</small></h2>
@@ -178,7 +216,7 @@
   </section>
 
   <footer class="foot">
-    <span>规则真源：<span class="mono">v42/data/rules/registry.js</span> · 文字真源：《凌哥工作台_永久技术分工规则》v1.15</span>
+    <span>规则真源：<span class="mono">v42/data/rules/registry.js</span> · 规矩版本 v1.24（2027-01-02）</span>
     <span>实时数据：HCY02 本机总控 · 未连接时不显示任何伪造状态</span>
   </footer>
 </div>
