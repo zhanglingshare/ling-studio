@@ -614,7 +614,6 @@ body.play-gated .play-lock-tag{display:inline-flex}
     </nav>
     <div class="kb-right">
       <span class="kb-pill">LIVE · 真实模型实跑</span>
-      <a class="kb-link" href="./04-observe-full.html">完整档案 ↗</a>
     </div>
   </div>
 </header>
@@ -624,7 +623,7 @@ body.play-gated .play-lock-tag{display:inline-flex}
     <div class="hero-copy">
       <div class="kicker"><span class="bar"></span><span class="dot"></span>04 / 题眼工作台 · 凌哥说今天聊什么</div>
       <h1 class="hero-title" id="heroTitle" data-kinetic="chars">扔一个题眼，<br><span class="g">真开一场选题会。</span></h1>
-      <p class="lede">凌哥抛一个关键词，AI <strong>当场拆题、写成分发包、出 3:4 与 16:9 两张封面</strong>，红队立刻挑刺——<em>跑完落进真跑记录，可直接收入制作台。</em></p>
+      <p class="lede">凌哥抛一个关键词，AI <strong>当场拆题、写成分发包、出 3:4 与 16:9 两张封面</strong>，红队立刻挑刺——<em>跑完落进真跑记录，封面和制作包当场就能看。</em></p>
 
       <div class="ask-card" id="ask-card">
         <div class="ask-head">
@@ -683,9 +682,8 @@ body.play-gated .play-lock-tag{display:inline-flex}
       <div>
         <div class="sec-kicker"><i></i>01 / 今日值得拍</div>
         <h2 class="sec-title" id="todayTitle" data-kinetic="chars">今天，值得拍 <span class="em">3 个想法。</span></h2>
-        <p class="sec-sub" id="today-sub">只留结论、理由和封面。点开任意一张看选题拆解；完整 9 题、成片包、后台记录都在档案页。</p>
+        <p class="sec-sub" id="today-sub">只留结论、理由和封面。点开任意一张看选题拆解与下一步。</p>
       </div>
-      <a class="sec-link" href="./04-observe-full.html#slate">往期出刊 / 完整 9 题档案 ↗</a>
     </div>
     <div class="topic-grid" id="topic-grid" aria-live="polite">
       <div class="topic-card reveal seen"><div class="tc-cover"><div class="tc-rank">#01</div></div><div class="tc-body"><div class="tc-meta">正在读取今日出刊…</div><h3 class="tc-title">数据加载中</h3></div></div>
@@ -701,7 +699,6 @@ body.play-gated .play-lock-tag{display:inline-flex}
         <h2 class="sec-title" id="runTitle" data-kinetic="chars">刚跑完的一场，<span class="em">全流程留痕。</span></h2>
         <p class="sec-sub">真实模型跑完 4 步，不是示意图。点开制作包看完整结果；或者现在就再开一场。</p>
       </div>
-      <a class="sec-link" href="./04-observe-full.html#playLog">全部真跑记录 ↗</a>
     </div>
 
     <div class="run-card reveal" id="run-card">
@@ -760,12 +757,7 @@ body.play-gated .play-lock-tag{display:inline-flex}
   <footer class="foot">
     <div class="sec foot-in">
       <div class="foot-brand"><span>04</span>精准表达与传播 · 题眼即选题会</div>
-      <nav class="foot-links" aria-label="次级入口">
-        <a href="./04-observe-full.html#slate">往期出刊 / 完整 9 题 ↗</a>
-        <a href="./04-observe-full.html#backstage">编辑部后台 ↗</a>
-        <a href="./04-observe-full.html">我的制作台 ↗</a>
-      </nav>
-      <div class="foot-note">封面与选题来自最新一期出刊（数据期次 2026-12-26）；最近一次选题会为真实跑记录 run_mxuaa1wz。完整模型与调用日志、制作台在档案页。</div>
+      <div class="foot-note">封面与选题来自最新一期出刊（数据期次 2026-12-26）；最近一次选题会为真实跑记录 run_mxuaa1wz。页面只展示结果与入口。</div>
     </div>
   </footer>
 </main>
@@ -786,7 +778,6 @@ body.play-gated .play-lock-tag{display:inline-flex}
         <div class="td-kv"><span>下一步</span><p id="td-next"></p></div>
         <div class="td-actions">
           <a id="td-video" href="#" target="_blank" rel="noopener">打开原视频 ↗</a>
-          <a href="./04-observe-full.html#slate">去完整档案看全成片包 ↗</a>
         </div>
       </div>
     </div>
@@ -1220,9 +1211,9 @@ body.play-gated .play-lock-tag{display:inline-flex}
       var n = (payload.items||[]).length;
       var em = document.querySelector('#todayTitle .em');
       if(em){ em.textContent = n + ' 个想法。'; }
-      $('#today-sub').textContent = '只留结论、理由和封面。点开任意一张看选题拆解；完整 9 题、成片包、后台记录都在档案页。';
+      $('#today-sub').textContent = '只留结论、理由和封面。点开任意一张看选题拆解与下一步。';
       var note = document.querySelector('.foot-note');
-      if(note) note.textContent = '封面与选题来自最新一期出刊（数据期次 ' + (payload.date||'') + '）；最近一次选题会为真实跑记录 ' + ((run&&run.id)||'run_mxuaa1wz') + '。完整模型与调用日志、制作台在档案页。';
+      if(note) note.textContent = '封面与选题来自最新一期出刊（数据期次 ' + (payload.date||'') + '）；最近一次选题会为真实跑记录 ' + ((run&&run.id)||'run_mxuaa1wz') + '。页面只展示结果与入口。';
     }
     if(run){
       state.currentRun = run;
