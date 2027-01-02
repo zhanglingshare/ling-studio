@@ -1,0 +1,20 @@
+{
+  "schema": "ling04.deep-dive-index/v1",
+  "updated": "2027-01-02",
+  "note": "04 深挖档索引：只收录通过 R-04-09 四道闸的题；主页面 04-observe.html 只从最近一次选题会结果处挂入口，不新增首屏第四块。",
+  "items": [
+    {
+      "cluster": "c090",
+      "run_id": "04-deep-c090-20270102-s1s3",
+      "status": "formal_sample",
+      "date": "2027-01-02",
+      "upstream": {"task_type": "07-topic-precopy", "run_id": "2027-01-02-r2", "cluster": "c090"},
+      "title": "燃油车退出国补：15 万三档补贴差出 9,000 元",
+      "headline": "同样 15 万，有人补 1.8 万，有人只补 0.9 万",
+      "page": "04-deep-c090.html",
+      "data": "data/deep-dive/c090.json",
+      "key_metric": "9,000 元",
+      "status_label": "首个正式样例"
+    }
+  ]
+}

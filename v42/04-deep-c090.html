@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="04 深挖档首个正式样例 c090：15 万档新能源三档补贴差出 9,000 元，燃油车追平线 9,000–18,000 元；可复算、四道闸、红队边界。">
+<link rel="icon" href="data:,">
+<title>04 深挖档 · 同样 15 万，有人补 1.8 万，有人只补 0.9 万</title>
+<style>
+:root{
+  --bg:#050a11;--bg2:#07111d;--panel:#0a1420;--panel2:#0d1a29;
+  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.06);
+  --text:#eaf2fb;--dim:#90a4b9;--faint:#64788d;
+  --gold:#f4cf8f;--gold2:#f0b35f;--cyan:#7bd9ef;--mint:#7fe3b0;--rose:#ff8e7d;--violet:#b6a6ff;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 620px at 82% -6%,rgba(244,207,143,.13),transparent 62%),
+  radial-gradient(900px 520px at 4% 18%,rgba(123,217,239,.10),transparent 60%),
+  radial-gradient(700px 500px at 50% 112%,rgba(182,166,255,.08),transparent 62%),
+  var(--bg);
+  color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.024) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.024) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.28) 46%,transparent 92%);}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(5,10,17,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1260px;margin:0 auto;height:60px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+.bmark{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(244,207,143,.45);background:rgba(244,207,143,.08);color:var(--gold);font:900 11px var(--mono);letter-spacing:.08em}
+.brand em{font-style:normal;color:var(--dim);font-weight:600;font-size:12px}
+.topnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.topnav a{font-size:12px;font-weight:700;color:#b9c9da;padding:7px 11px;border-radius:9px;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.topnav a:hover{color:var(--gold);border-color:rgba(244,207,143,.28);background:rgba(244,207,143,.05)}
+.topnav a.back{color:#07111d;background:linear-gradient(135deg,#ffe2ad,#f4b65f);border-color:transparent;box-shadow:0 6px 18px rgba(244,182,95,.22)}
+.topnav a.back:hover{filter:brightness(1.05);color:#07111d}
+.version-pill{font:700 10px var(--mono);letter-spacing:.06em;color:var(--mint);border:1px solid rgba(127,227,176,.28);background:rgba(127,227,176,.07);padding:5px 8px;border-radius:999px;white-space:nowrap}
+main{position:relative;z-index:1}
+.wrap{max-width:1260px;margin:0 auto;padding:0 26px}
+.hero{padding:74px 0 38px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);gap:42px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;font:800 11px var(--mono);letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(244,207,143,.55);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,207,143,.5)}70%{box-shadow:0 0 0 9px rgba(244,207,143,0)}100%{box-shadow:0 0 0 0 rgba(244,207,143,0)}}
+h1{margin:18px 0 0;font-size:clamp(34px,5.1vw,68px);line-height:1.08;letter-spacing:-.045em;font-weight:900;color:#f8fbff;text-wrap:balance}
+.hl-gold{color:transparent;background:linear-gradient(135deg,#ffe8bc 0%,#f4b35f 68%,#e99a42 100%);-webkit-background-clip:text;background-clip:text}
+.hl-cyan{color:transparent;background:linear-gradient(135deg,#d7f8ff 0%,#7bd9ef 72%,#45b6d2 100%);-webkit-background-clip:text;background-clip:text}
+.hl-rose{color:transparent;background:linear-gradient(135deg,#ffe0da 0%,#ff8e7d 72%,#f06d5c 100%);-webkit-background-clip:text;background-clip:text}
+.hero-sub{margin:19px 0 0;font-size:clamp(17px,1.6vw,22px);font-weight:700;color:#dfeaf5;letter-spacing:-.01em}
+.hero-lead{margin:14px 0 0;max-width:680px;font-size:14.5px;line-height:1.85;color:#a9bbcd}
+.hero-lead b{color:#e5f0fb;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.028);font-size:11.5px;color:#b9c9da;white-space:nowrap}
+.chip b{font:800 9.5px var(--mono);letter-spacing:.07em;padding:2px 5px;border-radius:5px}
+.chip.fact b{color:#071a12;background:var(--mint)}
+.chip.assume b{color:#1b1306;background:var(--gold)}
+.chip.unknown b{color:#240b08;background:var(--rose)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:11px;font-size:13px;font-weight:800;cursor:pointer;border:1px solid transparent;transition:.2s;letter-spacing:.01em}
+.btn-primary{color:#1b1306;background:linear-gradient(135deg,#ffe2ad,#f4b65f);box-shadow:0 12px 30px rgba(244,182,95,.22),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn-ghost{color:#e5effa;border-color:rgba(255,255,255,.17);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:rgba(123,217,239,.6);color:var(--cyan);background:rgba(123,217,239,.06)}
+.threshold-card{position:relative;border-radius:18px;border:1px solid rgba(244,207,143,.26);background:linear-gradient(165deg,rgba(12,25,40,.96),rgba(6,13,22,.96));box-shadow:0 28px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);padding:22px 22px 20px;overflow:hidden}
+.threshold-card:before{content:"";position:absolute;left:-20%;top:-35%;width:78%;height:110%;background:radial-gradient(closest-side,rgba(244,207,143,.17),transparent);pointer-events:none}
+.tc-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.tc-top span{font:800 10px var(--mono);letter-spacing:.13em;color:var(--dim)}
+.tc-top b{font:800 11px var(--mono);color:var(--cyan);padding:4px 8px;border-radius:999px;border:1px solid rgba(123,217,239,.25);background:rgba(123,217,239,.06)}
+.th-row{position:relative;margin-top:13px}
+.th-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;color:#c5d4e3;margin-bottom:6px}
+.th-head span b{font:700 10px var(--mono);color:var(--dim);margin-left:5px}
+.th-head em{font-style:normal;font:900 19px var(--mono);letter-spacing:-.03em;color:#f8fbff}
+.th-track{height:10px;border-radius:999px;background:rgba(255,255,255,.065);overflow:hidden}
+.th-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,rgba(244,207,143,.35),var(--gold));box-shadow:0 0 18px rgba(244,207,143,.35);transition:width 1.15s cubic-bezier(.16,1,.3,1)}
+.th-row:nth-child(2){--d:.08s}.th-row:nth-child(3){--d:.2s}.th-row:nth-child(4){--d:.32s}
+.th-fill{transition-delay:var(--d,0s)}
+.th-row.r2 .th-fill{background:linear-gradient(90deg,rgba(123,217,239,.3),var(--cyan));box-shadow:0 0 18px rgba(123,217,239,.3)}
+.th-row.r3 .th-fill{background:linear-gradient(90deg,rgba(182,166,255,.3),var(--violet));box-shadow:0 0 18px rgba(182,166,255,.3)}
+.hero.in .th-fill{width:var(--w)}
+.th-gap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:12px 13px;border-radius:12px;background:rgba(255,142,125,.07);border:1px solid rgba(255,142,125,.22)}
+.th-gap span{font-size:12px;color:#c8d5e2}
+.th-gap b{font:900 21px var(--mono);color:var(--rose);white-space:nowrap}
+.th-formula{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px dashed rgba(244,207,143,.25);background:rgba(5,10,17,.55);font:700 11px/1.6 var(--mono);color:var(--gold);overflow-wrap:anywhere}
+.sec{padding:48px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:22px}
+.sec-kicker{font:800 10.5px var(--mono);letter-spacing:.14em;color:var(--gold)}
+.sec h2{margin:10px 0 0;font-size:clamp(25px,3vw,40px);line-height:1.16;letter-spacing:-.035em;font-weight:900;color:#f5f9fe;text-wrap:balance}
+.sec-sub{margin:10px 0 0;font-size:13.5px;line-height:1.8;color:var(--dim);max-width:760px}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+.gate{position:relative;padding:17px 16px 16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(13,26,41,.86),rgba(8,16,27,.86));overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s}
+.gate:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--mint),transparent 82%);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.gate.in:before{transform:scaleX(1)}
+.gate:hover{border-color:rgba(127,227,176,.4);transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.gate-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gate-no{font:800 10px var(--mono);color:var(--faint);letter-spacing:.1em}
+.gate-pass{font:900 9.5px var(--mono);letter-spacing:.08em;color:#071a12;background:var(--mint);padding:3px 6px;border-radius:5px}
+.gate h3{margin:10px 0 0;font-size:15px;font-weight:900;color:#f0f6fd}
+.gate p{margin:7px 0 0;font-size:12px;line-height:1.65;color:#9eb1c5}
+.gate small{display:block;margin-top:9px;font-size:10.5px;line-height:1.55;color:var(--faint)}
+.split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:18px;align-items:stretch}
+.split.wide-left{grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr)}
+.split.rev{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+.card{position:relative;border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(11,23,37,.9),rgba(7,14,24,.9));box-shadow:0 18px 46px rgba(0,0,0,.28);overflow:hidden}
+.side-card{padding:22px 22px 20px;display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+.side-k{font:800 10px var(--mono);letter-spacing:.12em;color:var(--cyan)}
+.big-stat{display:flex;align-items:baseline;gap:7px;margin-top:8px;flex-wrap:wrap}
+.big-stat b{font:900 clamp(46px,5.2vw,76px)/.95 var(--mono);letter-spacing:-.06em;color:transparent;background:linear-gradient(135deg,#fff1d8,#f4b35f 64%,#ff8e7d);-webkit-background-clip:text;background-clip:text;font-variant-numeric:tabular-nums}
+.big-stat span{font:800 14px var(--sans);color:#c7d5e4}
+.side-card p{margin:11px 0 0;font-size:13px;line-height:1.78;color:#a8b9ca}
+.side-card p b{color:#e7f1fb}
+.mini-rows{margin-top:16px;border-top:1px solid var(--line2);padding-top:13px;display:grid;gap:8px}
+.mini-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#aebfd0}
+.mini-row b{font:800 12.5px var(--mono);color:#eef5fc;white-space:nowrap}
+.mini-row i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.side-note{margin-top:13px;padding:9px 10px;border-radius:9px;border:1px dashed rgba(255,255,255,.13);font-size:10.5px;line-height:1.6;color:var(--faint)}
+.chart-card{padding:16px 16px 12px;display:flex;flex-direction:column}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 4px}
+.chart-title{font-size:12.5px;font-weight:800;color:#d9e6f2;letter-spacing:.01em}
+.chart-tag{font:800 9.5px var(--mono);letter-spacing:.06em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.chart{width:100%;height:366px;min-height:280px}
+.chart.tall{height:390px}
+.chart.is-fallback{height:auto;min-height:0;padding:6px 2px 8px}
+.fallback-table{width:100%;border-collapse:collapse;font-size:12px;color:#c5d4e3}
+.fallback-table th,.fallback-table td{padding:7px 8px;border-bottom:1px solid var(--line2);text-align:right}
+.fallback-table th:first-child,.fallback-table td:first-child{text-align:left}
+.fallback-table th{color:var(--dim);font-weight:700}
+.chart-foot{display:flex;flex-wrap:wrap;gap:7px;padding:2px 4px 4px;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#b6c8da;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.pill b{font:800 11px var(--mono);color:#f2f7fd}
+.pill i{width:7px;height:7px;border-radius:2px;display:inline-block}
+.pill.gold i{background:var(--gold)}.pill.cyan i{background:var(--cyan)}.pill.violet i{background:var(--violet)}.pill.rose i{background:var(--rose)}
+.slider-card{padding:21px 20px 19px;display:flex;flex-direction:column}
+.slider-label{font:800 10px var(--mono);letter-spacing:.1em;color:var(--gold)}
+.slider-readout{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:10px}
+.slider-readout b{font:900 clamp(35px,4vw,52px)/1 var(--mono);letter-spacing:-.05em;color:#f8fbff;font-variant-numeric:tabular-nums}
+.slider-readout span{font-size:11.5px;color:var(--dim);font-weight:700}
+.slider-unit{font:800 10px var(--mono);color:var(--cyan);letter-spacing:.06em;margin-top:5px}
+.range-wrap{margin-top:18px}
+input[type=range].a-range{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;display:block}
+input[type=range].a-range::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold) 0%,var(--cyan) var(--p,50%),rgba(255,255,255,.12) var(--p,50%))}
+input[type=range].a-range::-moz-range-track{height:6px;border-radius:999px;background:rgba(255,255,255,.12)}
+input[type=range].a-range::-moz-range-progress{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--cyan))}
+input[type=range].a-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:19px;height:19px;margin-top:-6.5px;border-radius:50%;background:#f8fbff;border:3px solid var(--cyan);box-shadow:0 0 0 5px rgba(123,217,239,.16)}
+input[type=range].a-range::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#f8fbff;border:3px solid var(--cyan)}
+.range-scale{display:flex;justify-content:space-between;margin-top:3px;font:700 10px var(--mono);color:var(--faint)}
+.verdict{margin-top:14px;padding:10px 11px;border-radius:10px;border:1px solid rgba(123,217,239,.2);background:rgba(123,217,239,.055);font-size:12px;line-height:1.68;color:#c0d2e4;min-height:62px}
+.quick-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.quick-a button{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#b9c9da;border-radius:8px;padding:6px 8px;font:700 10.5px var(--mono);transition:.2s}
+.quick-a button:hover,.quick-a button.on{border-color:rgba(244,207,143,.55);color:var(--gold);background:rgba(244,207,143,.08)}
+.slider-foot{margin-top:12px;padding-top:11px;border-top:1px solid var(--line2);font:700 10.5px/1.65 var(--mono);color:var(--dim)}
+.slider-foot b{color:var(--gold)}
+.range-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px;padding:0 4px 4px}
+.range-cell{padding:10px 11px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.02)}
+.range-cell span{display:block;font-size:10.5px;color:var(--dim)}
+.range-cell b{display:block;margin-top:4px;font:900 17px var(--mono);letter-spacing:-.03em;color:#eef5fc}
+.range-cell small{display:block;margin-top:2px;font-size:10px;color:var(--faint);line-height:1.45}
+.zone-legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 4px}
+.zone{font-size:11px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.zone.below{color:var(--cyan);border-color:rgba(123,217,239,.28);background:rgba(123,217,239,.055)}
+.zone.above{color:var(--rose);border-color:rgba(255,142,125,.28);background:rgba(255,142,125,.055)}
+.theta-card{padding:18px 18px 16px}
+.theta-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.theta-head h3{margin:0;font-size:14px;font-weight:900;color:#eef5fc}
+.theta-head span{font:700 10px var(--mono);color:var(--dim)}
+.theta-bars{display:grid;gap:9px;margin-top:12px}
+.theta-row{display:grid;grid-template-columns:76px minmax(0,1fr) 190px;gap:11px;align-items:center}
+.theta-row>.th-label{font:800 11px var(--mono);color:#c4d4e4;white-space:nowrap}
+.theta-track{height:17px;border-radius:6px;overflow:hidden;display:flex;background:rgba(255,255,255,.05)}
+.theta-seg{height:100%;width:0;transition:width .95s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.theta-seg.c{background:linear-gradient(90deg,#f4b35f,#ffe2ad)}
+.theta-seg.s{background:linear-gradient(90deg,#3ca9c6,#7bd9ef)}
+.theta-bars.in .theta-seg.c{width:var(--cw)}
+.theta-bars.in .theta-seg.s{width:var(--sw)}
+.theta-val{font:700 10.5px var(--mono);color:#b3c5d7;text-align:right;white-space:nowrap}
+.theta-val b{color:#f0f6fd}
+.theta-row.hot .th-label{color:var(--gold)}
+.theta-row.hot .theta-val b{color:var(--gold)}
+.theta-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.theta-m2{margin-top:13px;padding:10px 11px;border-radius:10px;border:1px dashed rgba(255,255,255,.13);font-size:11px;line-height:1.7;color:var(--dim)}
+.theta-m2 b{color:#dce8f4}
+.boundary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.bcard{position:relative;padding:16px 16px 15px;border-radius:14px;border:1px solid var(--line);background:rgba(10,20,32,.82);overflow:hidden;transition:.25s}
+.bcard:hover{border-color:rgba(255,142,125,.35);transform:translateY(-2px)}
+.bcard.wide{grid-column:1/-1;border-color:rgba(255,142,125,.28);background:linear-gradient(120deg,rgba(255,142,125,.08),rgba(10,20,32,.82))}
+.bcard-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bcard-no{font:800 10px var(--mono);letter-spacing:.1em;color:var(--rose)}
+.btag{font:700 9.5px var(--mono);color:var(--dim);border:1px solid var(--line);padding:3px 7px;border-radius:999px;white-space:nowrap}
+.bcard h3{margin:9px 0 0;font-size:14.5px;font-weight:900;color:#eef5fc}
+.bcard p{margin:6px 0 0;font-size:12px;line-height:1.72;color:#a8b9ca}
+.bcard.wide h3{font-size:16px}
+.bcard.wide p{font-size:12.5px;max-width:960px}
+.titles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tcard{position:relative;padding:17px 16px 15px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(12,24,39,.9),rgba(7,14,24,.9));display:flex;flex-direction:column;transition:.25s}
+.tcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.18)}
+.tcard.pick{border-color:rgba(244,207,143,.52);box-shadow:0 0 0 1px rgba(244,207,143,.12),0 20px 46px rgba(0,0,0,.36);background:linear-gradient(165deg,rgba(33,26,15,.72),rgba(8,15,25,.92))}
+.tcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tcard-label{font:800 10px var(--mono);letter-spacing:.08em;color:var(--dim)}
+.tcard.pick .tcard-label{color:var(--gold)}
+.pick-badge{font:900 9.5px var(--mono);letter-spacing:.06em;color:#1b1306;background:linear-gradient(135deg,#ffe2ad,#f4b65f);padding:3px 7px;border-radius:5px}
+.tcard h3{margin:10px 0 0;font-size:17px;line-height:1.38;font-weight:900;letter-spacing:-.02em;color:#f8fbff}
+.tcard .hook{margin:9px 0 0;font-size:12px;line-height:1.65;color:#c3d3e2}
+.tcard .follow{margin:6px 0 0;font-size:11.5px;line-height:1.65;color:var(--dim)}
+.tcard .why{margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line2);font-size:11px;line-height:1.62;color:var(--faint)}
+.copy-btn{margin-top:12px;align-self:flex-start;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#c6d6e5;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;transition:.2s}
+.copy-btn:hover{border-color:rgba(244,207,143,.5);color:var(--gold)}
+.foot{margin-top:30px;border-top:1px solid var(--line);background:rgba(3,7,12,.62);padding:34px 0 42px}
+.foot-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.foot h3{margin:0;font-size:14px;font-weight:900;color:#e9f2fb}
+.foot p{margin:9px 0 0;font-size:11.5px;line-height:1.78;color:var(--dim)}
+.foot code{font:700 10.5px var(--mono);color:#c9d9e8;background:rgba(255,255,255,.045);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.foot-links a{font-size:11.5px;font-weight:700;padding:7px 10px;border-radius:8px;border:1px solid var(--line);color:#c4d4e3;transition:.2s}
+.foot-links a:hover{color:var(--gold);border-color:rgba(244,207,143,.4)}
+.foot-meta{margin-top:14px;font:700 10px/1.6 var(--mono);color:var(--faint)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.th-fill{width:var(--w)}.theta-seg.c{width:var(--cw)}.theta-seg.s{width:var(--sw)}}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}.hero{padding-top:46px}
+  .gates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split,.split.wide-left,.split.rev{grid-template-columns:1fr}
+  .titles-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .theta-row{grid-template-columns:64px minmax(0,1fr) 152px;gap:8px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 17px}.topbar-in{padding:0 17px;height:auto;min-height:58px;gap:8px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+  .brand em{display:none}.topnav a{padding:6px 8px;font-size:11px}.version-pill{display:none}
+  .hero{padding-top:32px}.hero-sub{font-size:16px}
+  .gates{grid-template-columns:1fr}.boundary-grid{grid-template-columns:1fr}
+  .range-strip{grid-template-columns:1fr}
+  .theta-row{grid-template-columns:62px minmax(0,1fr);gap:5px 9px}.theta-val{grid-column:2;text-align:left}
+  .chart{height:320px}.chart.tall{height:350px}
+  .sec{padding:36px 0}.sec-head{display:block}
+  .threshold-card{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./04-observe.html" aria-label="回 04 精准表达与传播">
+      <span class="bmark">04</span><span>深挖档</span><em>/ 精准表达与传播 · 题眼即选题会</em>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="./04-observe.html">← 回 04 选题会</a>
+      <a href="./04-archive.html">出刊记录</a>
+      <a href="./07.html">07 选题侦察局</a>
+      <span class="version-pill">R-04-08 / 09 · 正式样例</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy hero in">
+        <div class="kicker"><i></i>04 DEEP DIVE · C090 · 首个正式样例</div>
+        <h1>同样 <span class="hl-gold">15 万</span>，<br>有人补 <span class="hl-cyan">1.8 万</span>，<br>有人只补 <span class="hl-rose">0.9 万</span>。</h1>
+        <p class="hero-sub">差的不是车价，是你家旧车的资格价。</p>
+        <p class="hero-lead">2027 年中央以旧换新不再覆盖新购燃油乘用车后，我们把<b>政策补贴、终端让价与持有期优势</b>放进同一个等式，算出同价位燃油车的追平线。不是拍脑袋预测，而是<b>可复算的条件命题</b>：要让多少，才追平。</p>
+        <div class="chips" aria-label="三层数据边界">
+          <span class="chip fact"><b>事实</b>三档补贴 · 比例 + 封顶</span>
+          <span class="chip assume"><b>假设</b>P=15 万 · D_e=0 · L=0</span>
+          <span class="chip unknown"><b>未知</b>成交价 / 库存 / 残值</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#gates">先看四道闸 ↓</a>
+          <a class="btn btn-ghost" href="#boundary">直接看红队边界</a>
+        </div>
+      </div>
+
+      <div class="threshold-card hero" aria-label="15 万档三档补贴对比">
+        <div class="tc-top"><span>15 万档 · 三档补贴</span><b>国家发改委 2027 口径</b></div>
+        <div class="th-row r1"><div class="th-head"><span>报废旧车<b>12% · 封顶 2 万</b></span><em>¥18,000</em></div><div class="th-track"><i class="th-fill" style="--w:100%"></i></div></div>
+        <div class="th-row r2"><div class="th-head"><span>置换旧车<b>8% · 封顶 1.5 万</b></span><em>¥12,000</em></div><div class="th-track"><i class="th-fill" style="--w:66.67%"></i></div></div>
+        <div class="th-row r3"><div class="th-head"><span>直接新购<b>6% · 封顶 1.3 万</b></span><em>¥9,000</em></div><div class="th-track"><i class="th-fill" style="--w:50%"></i></div></div>
+        <div class="th-gap"><span>同一辆 15 万新能源车，仅因旧车处置方式不同</span><b>差 9,000 元</b></div>
+        <div class="th-formula">D_f* = S_e + D_e + L + A − (P_e − P_f)<br>基准 P_e=P_f=15 万，D_e=L=A=0 → D_f* = S_e</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GATES -->
+  <section class="sec wrap" id="gates">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">00 / 先过四道闸，再谈结论</div>
+        <h2>不是「写得好」，是<strong>每一数都能复算、每句话知道何时反转</strong>。</h2>
+      </div>
+      <p class="sec-sub">04 深挖档只做文案定稿前的深挖：不写口播、不配音、不出片，也不改 07 的选题结论。入口只挂 04 选题会结果，不新增首屏第四块。</p>
+    </div>
+    <div class="gates">
+      <article class="gate reveal" style="transition-delay:.02s">
+        <div class="gate-top"><span class="gate-no">GATE 01</span><span class="gate-pass">PASS</span></div>
+        <h3>可建模闸</h3>
+        <p>决策问题明确：同价位同配置，燃油车要让多少才追平？变量可量化，结论可证伪。</p>
+        <small>不是泛泛观点题；有公式、有基准、有反转条件。</small>
+      </article>
+      <article class="gate reveal" style="transition-delay:.08s">
+        <div class="gate-top"><span class="gate-no">GATE 02</span><span class="gate-pass">PASS</span></div>
+        <h3>事实 / 假设分离闸</h3>
+        <p>政策补贴是事实层；P=15 万、D_e=0、L=0、A=0 是情景假设；成交价、库存、残值是未知。</p>
+        <small>三层分栏，假设不写成事实，未知不装作已知。</small>
+      </article>
+      <article class="gate reveal" style="transition-delay:.14s">
+        <div class="gate-top"><span class="gate-no">GATE 03</span><span class="gate-pass">PASS</span></div>
+        <h3>本地复算闸</h3>
+        <p>补贴表、追平线、敏感性、决策网格全部由本地 <code>calc.py</code>（Python 标准库）算出。</p>
+        <small>大模型只拆题 / 抽参 / 翻译，不改数；run_id = 04-deep-c090-20270102-s1s3。</small>
+      </article>
+      <article class="gate reveal" style="transition-delay:.2s">
+        <div class="gate-top"><span class="gate-no">GATE 04</span><span class="gate-pass">PASS</span></div>
+        <h3>红队边界闸</h3>
+        <p>写清 4 条以上反转条件；门槛 D_f* 不是市场预测，没有边界不得进标题。</p>
+        <small>门槛回答「要让多少」，不回答「市场最终会让多少」。</small>
+      </article>
+    </div>
+  </section>
+
+  <!-- 01 SUBSIDY -->
+  <section class="sec wrap" id="s1">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">01 / 事实层 · 三档补贴</div>
+        <h2>三档补贴，<span class="hl-gold">不是同一个「2 万」</span></h2>
+        <p class="sec-sub">报废旧车 12%、置换 8%、直接新购 6%，各有封顶。15 万档刚好都未触顶，所以补贴差直接等于追平线差。</p>
+      </div>
+    </div>
+    <div class="split">
+      <div class="side-card card reveal">
+        <div>
+          <div class="side-k">核心发现 · 15 万档</div>
+          <div class="big-stat"><b data-count="9000">9,000</b><span>元 · 三档最大差</span></div>
+          <p>同一辆 15 万的新能源车，<b>报废旧车</b>补 18,000，<b>置换旧车</b>补 12,000，<b>直接新购</b>只补 9,000。差的不是车价，是你家旧车的资格价。</p>
+        </div>
+        <div>
+          <div class="mini-rows">
+            <div class="mini-row"><span><i style="background:var(--gold)"></i>报废旧车 · min(12%×车价, 2 万)</span><b>¥18,000</b></div>
+            <div class="mini-row"><span><i style="background:var(--cyan)"></i>置换旧车 · min(8%×车价, 1.5 万)</span><b>¥12,000</b></div>
+            <div class="mini-row"><span><i style="background:var(--violet)"></i>直接新购 · min(6%×车价, 1.3 万)</span><b>¥9,000</b></div>
+          </div>
+          <div class="side-note">封顶从 16.67 万 / 18.75 万 / 21.67 万开始生效；10 万档全部按比例算，25 万档三档全部触顶。</div>
+        </div>
+      </div>
+      <div class="card chart-card reveal" style="transition-delay:.06s">
+        <div class="chart-head">
+          <span class="chart-title">新能源车三档补贴 · 不同车价对比（元）</span>
+          <span class="chart-tag">事实层 · 数据可回溯</span>
+        </div>
+        <div class="chart" id="chart-subsidy" role="img" aria-label="不同车价下报废旧车、置换旧车、直接新购三档补贴柱状图"></div>
+        <div class="chart-foot">
+          <span class="pill gold"><i></i>报废旧车 <b>最高 2 万</b></span>
+          <span class="pill cyan"><i></i>置换旧车 <b>最高 1.5 万</b></span>
+          <span class="pill violet"><i></i>直接新购 <b>最高 1.3 万</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 BREAKEVEN -->
+  <section class="sec wrap" id="s2">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">02 / 模型层 · M1 追平线</div>
+        <h2>燃油车要让多少？一条线从 <span class="hl-cyan">−2,000</span> 扫到 <span class="hl-gold">58,000</span></h2>
+        <p class="sec-sub">基准 15 万、报废档、只看购置价：D_f* = 18,000 + A。拖动 A 看「新能源持有期净优势」一变，燃油车的追平门槛怎么跟着动。</p>
+      </div>
+    </div>
+    <div class="split wide-left">
+      <div class="card chart-card reveal">
+        <div class="chart-head">
+          <span class="chart-title">燃油车追平门槛 D_f* 随 A 变化（元）</span>
+          <span class="chart-tag">M1 · 15 万 · 报废档</span>
+        </div>
+        <div class="zone-legend">
+          <span class="zone below">线下方 D_f* &lt; 0：燃油车不降也便宜</span>
+          <span class="zone above">线上方 D_f* &gt; 0：燃油车要让价才追平</span>
+        </div>
+        <div class="chart tall" id="chart-breakeven" role="img" aria-label="燃油车追平门槛随新能源持有期净优势 A 变化的折线图"></div>
+        <div class="range-strip">
+          <div class="range-cell"><span>A = −2 万</span><b style="color:var(--cyan)">−2,000</b><small>新能源持有期净吃亏 2 万，燃油车不降也有 2,000 优势</small></div>
+          <div class="range-cell"><span>A = 0（基准）</span><b>18,000</b><small>燃油车要让 18,000 元，才在购置价追平</small></div>
+          <div class="range-cell"><span>A = +4 万</span><b style="color:var(--gold)">58,000</b><small>新能源全周期省 4 万，燃油车要让 58,000 元</small></div>
+        </div>
+      </div>
+
+      <div class="card slider-card reveal" style="transition-delay:.06s">
+        <div class="slider-label">假设 A · 新能源持有期净优势</div>
+        <div class="slider-readout"><b id="a-value">¥18,000</b><span>燃油车追平门槛 D_f*</span></div>
+        <div class="slider-unit">15 万 · 报废档 · 基准 A = 0</div>
+        <div class="range-wrap">
+          <input class="a-range" id="a-slider" type="range" min="-20000" max="40000" step="1000" value="0" aria-label="新能源持有期净优势 A">
+          <div class="range-scale"><span>−2 万</span><span>0</span><span>+4 万</span></div>
+        </div>
+        <div class="verdict" id="a-verdict">A = 0：新能源持有期与燃油车打平。燃油车要让 18,000 元，才在购置价追平 15 万新能源。</div>
+        <div class="quick-a" aria-label="快捷选择 A">
+          <button type="button" data-a="-20000">A = −2 万</button>
+          <button type="button" data-a="0" class="on">A = 0</button>
+          <button type="button" data-a="20000">A = +2 万</button>
+          <button type="button" data-a="40000">A = +4 万</button>
+        </div>
+        <div class="slider-foot">D_f* = S_e + A = 18,000 + A<br><b>A 是情景扫描，不是实测。</b>A &gt; 0：新能源全周期更省；A &lt; 0：新能源持有 / 残值更吃亏。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 GRID -->
+  <section class="sec wrap" id="s3">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">03 / 决策网格 · 一张图看反转</div>
+        <h2>燃油车让到哪，<span class="hl-rose">结论就翻</span></h2>
+        <p class="sec-sub">ΔC = 新能源总成本 − 燃油车总成本。0 线以下新能源更便宜，0 线以上燃油车更便宜。三条线穿过 0 线的位置，就是三档追平点。</p>
+      </div>
+    </div>
+    <div class="card chart-card reveal">
+      <div class="chart-head">
+        <span class="chart-title">15 万档 · 燃油车实际折扣 D_f 与三档净成本差 ΔC（元）</span>
+        <span class="chart-tag">决策网格 · 7 × 3 情景</span>
+      </div>
+      <div class="zone-legend">
+        <span class="zone below">0 线以下：新能源更便宜（ΔC &lt; 0）</span>
+        <span class="zone above">0 线以上：燃油车更便宜 → 主结论反转（ΔC &gt; 0）</span>
+      </div>
+      <div class="chart tall" id="chart-grid" role="img" aria-label="不同燃油车实际折扣下三档净成本差的折线图"></div>
+      <div class="chart-foot">
+        <span class="pill cyan"><i></i>直购档追平 <b>D_f = 9,000</b></span>
+        <span class="pill gold"><i></i>置换档追平 <b>D_f = 12,000</b></span>
+        <span class="pill rose"><i></i>报废档追平 <b>D_f = 18,000</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 M2 PASS-THROUGH -->
+  <section class="sec wrap" id="s4">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">04 / 备选模型 M2 · 补贴差最后谁买单？</div>
+        <h2>转嫁率 θ 一变，<span class="hl-cyan">结论不一定站得住</span></h2>
+        <p class="sec-sub">M2 是备选解释：补贴退坡后，消费者承担 θ×S，卖方吸收 (1−θ)×S。θ 是外生情景，不是实测转嫁率；没有终端价格 / 库存数据，不预测车价一定涨或一定不涨。</p>
+      </div>
+    </div>
+    <div class="card theta-card reveal">
+      <div class="theta-head">
+        <h3>假设 18,000 元补贴差 · 不同 θ 下的承担结构</h3>
+        <span>补贴退坡转嫁模型 · 部分均衡 · 情景推演</span>
+      </div>
+      <div class="theta-bars" id="theta-bars">
+        <div class="theta-row" style="--d:.02s"><span class="th-label">θ = 0</span><div class="theta-track"><i class="theta-seg c" style="--cw:0%"></i><i class="theta-seg s" style="--sw:100%"></i></div><span class="theta-val">消费者 <b>¥0</b> / 卖方 <b>¥18,000</b></span></div>
+        <div class="theta-row" style="--d:.1s"><span class="th-label">θ = 0.25</span><div class="theta-track"><i class="theta-seg c" style="--cw:25%"></i><i class="theta-seg s" style="--sw:75%"></i></div><span class="theta-val">消费者 <b>¥4,500</b> / 卖方 <b>¥13,500</b></span></div>
+        <div class="theta-row hot" style="--d:.18s"><span class="th-label">θ = 0.50</span><div class="theta-track"><i class="theta-seg c" style="--cw:50%"></i><i class="theta-seg s" style="--sw:50%"></i></div><span class="theta-val">消费者 <b>¥9,000</b> / 卖方 <b>¥9,000</b></span></div>
+        <div class="theta-row" style="--d:.26s"><span class="th-label">θ = 0.75</span><div class="theta-track"><i class="theta-seg c" style="--cw:75%"></i><i class="theta-seg s" style="--sw:25%"></i></div><span class="theta-val">消费者 <b>¥13,500</b> / 卖方 <b>¥4,500</b></span></div>
+        <div class="theta-row" style="--d:.34s"><span class="th-label">θ = 1.00</span><div class="theta-track"><i class="theta-seg c" style="--cw:100%"></i><i class="theta-seg s" style="--sw:0%"></i></div><span class="theta-val">消费者 <b>¥18,000</b> / 卖方 <b>¥0</b></span></div>
+      </div>
+      <div class="theta-legend">
+        <span class="pill gold"><i></i>消费者承担 = θ × S</span>
+        <span class="pill cyan"><i></i>卖方吸收 = (1 − θ) × S</span>
+      </div>
+      <div class="theta-m2"><b>读法：</b>M2 不替 M1 下结论。它只回答「如果补贴差全部由消费者承担（θ=1），15 万新能源的 18,000 优势会完整传导到价格；如果卖方全吸收（θ=0），指导价不动也可以发生」。真实的 θ 需要终端成交价 / 库存 / 竞品数据，当前列为未知。</div>
+    </div>
+  </section>
+
+  <!-- 05 BOUNDARY -->
+  <section class="sec wrap" id="boundary">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">05 / 红队边界 · GATE 04</div>
+        <h2>先说清楚：<span class="hl-rose">什么情况下，这个结论会翻</span></h2>
+        <p class="sec-sub">门槛不是预测。下面 5 条边界写进规则：没有这组边界，结论不得进标题、不得进封面。</p>
+      </div>
+    </div>
+    <div class="boundary-grid">
+      <article class="bcard reveal">
+        <div class="bcard-top"><span class="bcard-no">BOUNDARY 01</span><span class="btag">市场变量</span></div>
+        <h3>燃油车让价超过门槛</h3>
+        <p>若 D_f &gt; D_f*，燃油车总成本更便宜，主结论反转。15 万报废档的门槛是 18,000；置换档 12,000；直购档 9,000。</p>
+      </article>
+      <article class="bcard reveal" style="transition-delay:.05s">
+        <div class="bcard-top"><span class="bcard-no">BOUNDARY 02</span><span class="btag">情景变量</span></div>
+        <h3>新能源持有期反而吃亏</h3>
+        <p>若 A 为负且 |A| 超过补贴差，新能源的购置价优势被使用 / 残值劣势吞掉。A=−2 万时，15 万报废档追平线变成 −2,000。</p>
+      </article>
+      <article class="bcard reveal" style="transition-delay:.1s">
+        <div class="bcard-top"><span class="bcard-no">BOUNDARY 03</span><span class="btag">政策 + 终端</span></div>
+        <h3>地方补贴或新能源折扣加入</h3>
+        <p>若存在地方补贴差 L 或新能源终端折扣 D_e，燃油车需要让出的门槛相应抬高；反过来，燃油车自身折扣 D_f 会直接抵消门槛。D_f* = S_e + D_e + L + A。</p>
+      </article>
+      <article class="bcard reveal" style="transition-delay:.15s">
+        <div class="bcard-top"><span class="bcard-no">BOUNDARY 04</span><span class="btag">口径边界</span></div>
+        <h3>不同指导价 / 配置 / 时点</h3>
+        <p>若比较不同指导价车型，必须把 (P_e − P_f) 加回；不同配置或不同购置时点，模型不可直接套用。本页所有数字锁定在 15 万、同配置、同购置时点。</p>
+      </article>
+      <article class="bcard wide reveal" style="transition-delay:.2s">
+        <div class="bcard-top"><span class="bcard-no">BOUNDARY 05 · 结论边界</span><span class="btag" style="color:var(--rose);border-color:rgba(255,142,125,.3)">门槛 ≠ 预测</span></div>
+        <h3>没有成交价、库存与残值样本：只回答「要让多少才追平」，不回答「市场最终会让多少」。</h3>
+        <p>我们把「多少钱能追平」算出来，把「市场会不会让」留给真实成交价、库存与残值数据。任何把 D_f* 说成「必然降价」的表述，都违反 GATE 04。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 06 TITLES -->
+  <section class="sec wrap" id="titles">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-kicker">06 / S3 标题钩子 · 文案定稿前</div>
+        <h2>能拿去做标题的<span class="hl-gold">三句话</span></h2>
+        <p class="sec-sub">只给标题与钩子，不写口播稿。三句都带具体数字或条件命题，首选第 1 条：同价位对照 + 「旧车资格价」反转。</p>
+      </div>
+    </div>
+    <div class="titles-grid">
+      <article class="tcard pick reveal">
+        <div class="tcard-top"><span class="tcard-label">TITLE 01 · 资格差视角</span><span class="pick-badge">首选</span></div>
+        <h3>同样 15 万，为什么有人补 1.8 万，有人只补 0.9 万</h3>
+        <p class="hook">钩子：同样 15 万，有人补 1.8 万，有人只补 0.9 万。</p>
+        <p class="follow">接句：差的不是车价，是你家旧车的资格价。</p>
+        <p class="why">为什么是它：具体数字 + 同价位对照 + 把「车价」改写成「旧车资格价」，一句话给出认知反转。</p>
+        <button class="copy-btn" type="button" data-copy="同样 15 万，为什么有人补 1.8 万，有人只补 0.9 万">复制标题</button>
+      </article>
+      <article class="tcard reveal" style="transition-delay:.07s">
+        <div class="tcard-top"><span class="tcard-label">TITLE 02 · 补贴归属视角</span></div>
+        <h3>2 万补贴，给车还是给旧车？</h3>
+        <p class="hook">钩子：2 万补贴，到底给车还是给旧车？</p>
+        <p class="follow">接句：报废、置换、直购三档，15 万的车差出 9,000 块。</p>
+        <p class="why">为什么保留：延续 07 R2 的封面大字，标题问归属，封面给冲突；适合竖版封面。</p>
+        <button class="copy-btn" type="button" data-copy="2 万补贴，给车还是给旧车？">复制标题</button>
+      </article>
+      <article class="tcard reveal" style="transition-delay:.14s">
+        <div class="tcard-top"><span class="tcard-label">TITLE 03 · 追平线视角</span></div>
+        <h3>油车退补，一定要降 1.8 万吗？</h3>
+        <p class="hook">钩子：油车退补，一定要降 1.8 万才卖得动？</p>
+        <p class="follow">接句：15 万新能源报废补 1.8 万；油车让到这条线，购置价才追平。</p>
+        <p class="why">为什么保留：留给反方 / 边界段，把「一定降 1.8 万」改回条件命题，不把门槛当市场预测。</p>
+        <button class="copy-btn" type="button" data-copy="油车退补，一定要降 1.8 万吗？">复制标题</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <h3>04 深挖档 · c090「燃油车退出国补」</h3>
+        <p>首个正式样例。上游读自 07 R2 <code>c090</code>（topic：燃油车退出国补 汽车大省面临大考），只读模型口径与证据源，不改 07 结论；只做文案定稿前深挖，未写口播、未配音、未出片。</p>
+        <div class="foot-links">
+          <a href="./04-observe.html">← 回 04 选题会</a>
+          <a href="./04-archive.html">出刊记录</a>
+          <a href="./07.html">07 选题侦察局</a>
+        </div>
+      </div>
+      <div>
+        <h3>数据与规矩</h3>
+        <p>数据文件：<code>v42/data/deep-dive/c090.json</code> · 规则：<code>R-04-08</code> / <code>R-04-09</code>（规矩 v1.21） · run_id：<code>04-deep-c090-20270102-s1s3</code><br>本地复算：<code>calc.py</code>（Python 标准库） · 事实源：国家发改委《2027 年消费品以旧换新支持内容和补助标准》PDF；财新 / 每经交叉。</p>
+        <div class="foot-meta">04 DEEP DIVE / 首个正式样例 · 2027-01-02 · 门槛 ≠ 预测 · 假设 ≠ 事实</div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="./07/vendor/echarts.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var DEEP = {"schema":"ling04.deep-dive/v1","run_id":"04-deep-c090-20270102-s1s3","cluster":"c090","status":"formal_sample_v1","date":"2027-01-02","page":"04-deep-c090.html","rules":["R-04-08","R-04-09"],"upstream":{"task_type":"07-topic-precopy","run_id":"2027-01-02-r2","cluster":"c090","topic":"燃油车退出国补 汽车大省面临大考","note":"只读取 07 R2 的题、模型口径与证据源，不改 07 结论；只做文案定稿前深挖，不写口播、不配音、不出片。"},"headline":"同样 15 万，有人补 1.8 万，有人只补 0.9 万","subhead":"差的不是车价，是你家旧车的资格价。","question":"2027 年中央以旧换新补贴不再覆盖新购燃油乘用车后，同价位同配置的燃油车与新能源车，谁更贵？燃油车终端需要降多少，才能在购置价或持有总成本上追平？","conclusion":"在 15 万元档、同为燃油车/新能源车且只看购置价的基准下：报废旧车购新能源补 18,000 元，燃油车至少让 18,000 元才追平；置换旧车补 12,000 元、直购补 9,000 元。三档不是同一个「2 万」，同一辆车只因旧车处置方式不同就相差 9,000 元。","key_numbers":[{"label":"15 万 · 报废档","value":18000,"unit":"元","note":"燃油车追平门槛 D_f*"},{"label":"15 万 · 置换档","value":12000,"unit":"元","note":"燃油车追平门槛 D_f*"},{"label":"15 万 · 直购档","value":9000,"unit":"元","note":"燃油车追平门槛 D_f*"},{"label":"三档最大差","value":9000,"unit":"元","note":"18,000 − 9,000"},{"label":"A = +4 万时","value":58000,"unit":"元","note":"敏感性上沿 · 不是预测"}],"facts":{"label":"事实层 · 2027 年中央以旧换新补贴口径","source":"国家发改委《2027 年消费品以旧换新支持内容和补助标准》PDF；财新 / 每经交叉；燃油乘用车不再纳入中央以旧换新支持范围。","tiers":[{"id":"scrap","name":"报废旧车","rate":"12%","rate_num":0.12,"cap":20000,"formula":"min(12% × 车价, 20,000)"},{"id":"replace","name":"置换旧车","rate":"8%","rate_num":0.08,"cap":15000,"formula":"min(8% × 车价, 15,000)"},{"id":"direct","name":"直接新购","rate":"6%","rate_num":0.06,"cap":13000,"formula":"min(6% × 车价, 13,000)"}],"subsidy_by_price":[{"price":100000,"scrap":12000,"replace":8000,"direct":6000},{"price":150000,"scrap":18000,"replace":12000,"direct":9000},{"price":200000,"scrap":20000,"replace":15000,"direct":12000},{"price":250000,"scrap":20000,"replace":15000,"direct":13000}],"cap_binding_price_yuan":{"scrap":166666.67,"replace":187500,"direct":216666.67}},"model":{"main":{"id":"M1","name":"净支出临界 / 阈值模型（购置价基准 + 持有期扩展）","formula":"ΔC = (P_e − P_f) + D_f − D_e − S_e − L − A","breakeven":"D_f* = S_e + D_e + L + A − (P_e − P_f)","baseline":"P_e = P_f = 150,000；D_e = 0；L = 0；A = 0 → D_f* = S_e","sign":"ΔC > 0：新能源更贵；ΔC < 0：新能源更便宜；ΔC = 0：追平","interpretation":["阈值式：燃油车要让多少才追平","三档情景式：报废 / 置换 / 直购分开算","边界式：同价位同配置、D_e=0、L=0、A=0 才直接成立","敏感性式：A 与转嫁率 θ 一变，结论是否翻转"]},"backup":{"id":"M2","name":"补贴退坡转嫁模型（税收归宿 / 部分均衡）","formula":"消费者承担 = θ × S；卖方吸收 = (1 − θ) × S","note":"θ 为外生情景，不是实测转嫁率；没有终端价格 / 库存数据，不能说车价一定涨或一定不涨。"}},"assumptions":["同指导价、同配置、同购置时点比较：P_e = P_f = 150,000 元。","基准只看购置价：D_e = 0（新能源终端折扣）、L = 0（地方补贴差）、A = 0（持有期净优势）。","A 范围 −2 万 ~ +4 万为情景扫描，不是实测；A > 0 表示新能源全周期更省，A < 0 表示新能源持有 / 残值更吃亏。","θ 只做转嫁情景，不是实测转嫁率。"],"unknowns":["真实燃油车终端折扣 D_f 与新能源终端折扣 D_e","地方补贴差 L","真实持有期净优势 A：年里程、油电价、保险、保养、残值样本","真实终端成交价、库存、竞品与卖方定价权（θ）"],"gates":[{"id":"G1","name":"可建模闸","status":"PASS","claim":"决策问题明确：同价位同配置，燃油车要让多少才追平？","evidence":"有可量化变量（P、D、S、A、θ）与可证伪边界；不是泛泛观点题。"},{"id":"G2","name":"事实 / 假设分离闸","status":"PASS","claim":"政策补贴是事实层；P=15 万、D_e=0、L=0、A=0 是情景假设；成交价 / 库存 / 残值是未知。","evidence":"页面与数据文件按 facts / assumptions / unknowns 三层分栏，不把假设写成事实。"},{"id":"G3","name":"本地复算闸","status":"PASS","claim":"公式、补贴表、敏感性、决策网格全部由本地脚本算出，可重跑。","evidence":"calc.py（Python 标准库，无外部依赖）；run_id=04-deep-c090-20270102-s1s3；大模型只拆题 / 抽参 / 翻译，不改数。"},{"id":"G4","name":"红队边界闸","status":"PASS","claim":"写出 4 条以上反转条件；门槛 D_f* 不是市场预测。","evidence":"燃油车让价超过 D_f*、A 为负且绝对值超过补贴差、地方补贴 / 新能源折扣、不同指导价 / 配置 / 时点，均会改写结论。"}],"charts":{"usage_advantage":[{"A":-20000,"Df":-2000},{"A":-15000,"Df":3000},{"A":-10000,"Df":8000},{"A":-5000,"Df":13000},{"A":0,"Df":18000},{"A":5000,"Df":23000},{"A":10000,"Df":28000},{"A":15000,"Df":33000},{"A":20000,"Df":38000},{"A":25000,"Df":43000},{"A":30000,"Df":48000},{"A":35000,"Df":53000},{"A":40000,"Df":58000}],"decision_grid":[{"Df":0,"scrap":-18000,"replace":-12000,"direct":-9000},{"Df":5000,"scrap":-13000,"replace":-7000,"direct":-4000},{"Df":10000,"scrap":-8000,"replace":-2000,"direct":1000},{"Df":12000,"scrap":-6000,"replace":0,"direct":3000},{"Df":15000,"scrap":-3000,"replace":3000,"direct":6000},{"Df":18000,"scrap":0,"replace":6000,"direct":9000},{"Df":20000,"scrap":2000,"replace":8000,"direct":11000}],"pass_through":[{"theta":0,"consumer":0,"seller":18000},{"theta":0.25,"consumer":4500,"seller":13500},{"theta":0.5,"consumer":9000,"seller":9000},{"theta":0.75,"consumer":13500,"seller":4500},{"theta":1,"consumer":18000,"seller":0}]},"boundaries":[{"title":"燃油车让价超过门槛","detail":"若 D_f > D_f*，燃油车总成本更便宜，主结论反转。","tag":"市场变量"},{"title":"新能源持有期反而吃亏","detail":"若 A 为负且 |A| 超过补贴差，新能源的购置价优势被使用 / 残值劣势吞掉。","tag":"情景变量"},{"title":"地方补贴或新能源折扣加入","detail":"若存在地方补贴差 L 或新能源终端折扣 D_e，燃油车需要让出的门槛相应抬高；反过来，燃油车自身折扣 D_f 会直接抵消门槛。","tag":"政策 + 终端"},{"title":"不同指导价 / 配置 / 时点","detail":"若比较不同指导价车型，必须把 (P_e − P_f) 加回；不同配置或不同购置时点，模型不可直接套用。","tag":"口径边界"},{"title":"没有成交价与库存样本","detail":"本模型只回答「要让多少才追平」，不回答「市场最终会让多少」；D_f* 是门槛，不是预测。","tag":"结论边界"}],"titles":[{"id":1,"label":"资格差视角","title":"同样 15 万，为什么有人补 1.8 万，有人只补 0.9 万","hook":"同样 15 万，有人补 1.8 万，有人只补 0.9 万。","followup":"差的不是车价，是你家旧车的资格价。","pick":true,"why":"具体数字 + 同价位对照 + 「旧车资格价」反转，最贴合三档差。"},{"id":2,"label":"补贴归属视角","title":"2 万补贴，给车还是给旧车？","hook":"2 万补贴，到底给车还是给旧车？","followup":"报废、置换、直购三档，15 万的车差出 9,000 块。","pick":false,"why":"延续 07 R2 的封面大字，标题问归属，封面给冲突。"},{"id":3,"label":"追平线视角","title":"油车退补，一定要降 1.8 万吗？","hook":"油车退补，一定要降 1.8 万才卖得动？","followup":"15 万新能源报废补 1.8 万；油车让到这条线，购置价才追平。","pick":false,"why":"留给反方 / 边界段：把「一定降 1.8 万」改回条件命题，不把门槛当市场预测。"}],"source_files":["v42/data/deep-dive/c090.json","04-deep-c090.html"]};
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fmt = function(n){ n = Math.round(Number(n)||0); return Math.abs(n).toLocaleString('en-US'); };
+  var charts = {};
+
+  /* ---------- reveal + count up ---------- */
+  function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
+  function countUp(el){
+    if (reduced) { el.textContent = Number(el.getAttribute('data-count')).toLocaleString('en-US'); return; }
+    var target = Number(el.getAttribute('data-count')) || 0;
+    var start = null, dur = 1300;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      el.textContent = Math.round(target * easeOutCubic(p)).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var leaves = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    leaves.forEach(function(el){ el.classList.add('in'); });
+    document.querySelectorAll('[data-count]').forEach(countUp);
+  } else {
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        ro.unobserve(en.target);
+        en.target.querySelectorAll('[data-count]').forEach(countUp);
+        if (en.target.hasAttribute('data-count')) countUp(en.target);
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+    leaves.forEach(function(el){ ro.observe(el); });
+  }
+  /* hero threshold bars: trigger growth after first paint */
+  var thresholdCard = document.querySelector('.threshold-card');
+  if (thresholdCard) {
+    if (reduced) thresholdCard.classList.add('in');
+    else requestAnimationFrame(function(){ requestAnimationFrame(function(){ thresholdCard.classList.add('in'); }); });
+  }
+  /* sections themselves may hold charts; charts have own observer */
+  var thetaBars = document.getElementById('theta-bars');
+  if (thetaBars) {
+    if (reduced || !('IntersectionObserver' in window)) thetaBars.classList.add('in');
+    else {
+      var to = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ thetaBars.classList.add('in'); to.unobserve(thetaBars); } });
+      }, {threshold:.25});
+      to.observe(thetaBars);
+    }
+  }
+
+  /* ---------- shared chart theme ---------- */
+  var AXIS = '#8fa3b8', SPLIT = 'rgba(255,255,255,.075)', TIP_BG = 'rgba(7,16,28,.96)';
+  var tooltipBase = {
+    backgroundColor: TIP_BG, borderColor: 'rgba(244,207,143,.35)', borderWidth: 1,
+    textStyle: {color:'#eaf2fb', fontSize:12}, extraCssText:'border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.45);padding:10px 12px;'
+  };
+  function fallbackTable(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.classList.add('is-fallback');
+    var html = '';
+    if (id === 'chart-subsidy') {
+      html = '<table class="fallback-table"><thead><tr><th>车价</th><th>报废旧车</th><th>置换旧车</th><th>直接新购</th></tr></thead><tbody>' +
+        DEEP.facts.subsidy_by_price.map(function(r){ return '<tr><td>'+r.price/10000+' 万</td><td>¥'+fmt(r.scrap)+'</td><td>¥'+fmt(r.replace)+'</td><td>¥'+fmt(r.direct)+'</td></tr>'; }).join('') + '</tbody></table>';
+    } else if (id === 'chart-breakeven') {
+      html = '<table class="fallback-table"><thead><tr><th>A</th><th>D_f*</th></tr></thead><tbody>' +
+        DEEP.charts.usage_advantage.map(function(r){ return '<tr><td>'+fmt(r.A)+' 元</td><td>¥'+fmt(r.Df)+'</td></tr>'; }).join('') + '</tbody></table>';
+    } else if (id === 'chart-grid') {
+      html = '<table class="fallback-table"><thead><tr><th>D_f</th><th>报废档</th><th>置换档</th><th>直购档</th></tr></thead><tbody>' +
+        DEEP.charts.decision_grid.map(function(r){ return '<tr><td>¥'+fmt(r.Df)+'</td><td>¥'+fmt(r.scrap)+'</td><td>¥'+fmt(r.replace)+'</td><td>¥'+fmt(r.direct)+'</td></tr>'; }).join('') + '</tbody></table>';
+    }
+    el.innerHTML = html;
+  }
+
+  /* ---------- 01 subsidy chart ---------- */
+  function renderSubsidy(){
+    var el = document.getElementById('chart-subsidy'); if(!el || charts.subsidy) return;
+    if(!window.echarts){ fallbackTable('chart-subsidy'); return; }
+    var c = echarts.init(el); charts.subsidy = c;
+    var rows = DEEP.facts.subsidy_by_price;
+    var cats = rows.map(function(r){ return (r.price/10000) + '万'; });
+    var defs = [
+      {key:'scrap', name:'报废旧车 · 12% · 封顶2万', color:'#f4cf8f'},
+      {key:'replace', name:'置换旧车 · 8% · 封顶1.5万', color:'#7bd9ef'},
+      {key:'direct', name:'直接新购 · 6% · 封顶1.3万', color:'#b6a6ff'}
+    ];
+    var option = {
+      animationDuration: reduced ? 0 : 1250, animationEasing:'cubicOut',
+      grid:{left:56,right:22,top:48,bottom:38},
+      legend:{top:4,left:2,itemWidth:12,itemHeight:8,itemGap:14,icon:'roundRect',textStyle:{color:'#a8bbce',fontSize:11}},
+      tooltip: Object.assign({}, tooltipBase, {trigger:'axis', axisPointer:{type:'shadow', shadowStyle:{color:'rgba(255,255,255,.045)'}}, formatter:function(ps){
+        var s = '<b>'+ps[0].axisValue+' 车价</b><br>';
+        ps.forEach(function(p){ s += '<span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:'+p.color+';margin-right:6px"></span>'+p.seriesName.split(' · ')[0]+'：<b>¥'+fmt(p.value)+'</b><br>'; });
+        return s;
+      }}),
+      xAxis:{type:'category', data:cats, axisTick:{show:false}, axisLine:{lineStyle:{color:'rgba(255,255,255,.18)'}}, axisLabel:{color:AXIS,fontSize:12,margin:12}},
+      yAxis:{type:'value', min:0, max:22000, interval:5000, axisLabel:{color:AXIS,fontSize:11,formatter:function(v){ return v===0?'0':(v/10000)+'万'; }}, splitLine:{lineStyle:{color:SPLIT}}},
+      series: defs.map(function(d, si){
+        return { name:d.name, type:'bar', barWidth:17, barGap:'22%', data:rows.map(function(r){ return r[d.key]; }),
+          itemStyle:{color:d.color, borderRadius:[5,5,0,0], shadowBlur:12, shadowColor:d.color+'55'},
+          emphasis:{focus:'series', itemStyle:{shadowBlur:22, shadowColor:d.color}},
+          animationDelay: function(idx){ return reduced ? 0 : idx*80 + si*70; }
+        };
+      })
+    };
+    c.setOption(option);
+  }
+
+  /* ---------- 02 breakeven chart + slider ---------- */
+  var AState = { a: 0, progress: 0, timer: null, ready: false, chart: null, full: DEEP.charts.usage_advantage };
+  function breakevenOption(points, a){
+    var df = 18000 + a;
+    return {
+      animation: false,
+      grid:{left:62,right:28,top:26,bottom:40},
+      tooltip: Object.assign({}, tooltipBase, {trigger:'axis', axisPointer:{type:'line', lineStyle:{color:'rgba(255,255,255,.22)'}}, formatter:function(ps){
+        var p = ps[0]; if(!p) return '';
+        var A = p.value[0], D = p.value[1];
+        return '<b>A = '+(A/10000).toFixed(1)+' 万</b><br>燃油车追平门槛 D_f*：<b>¥'+fmt(D)+'</b><br><span style="color:#8fa3b8">'+(D > 0 ? '燃油车需让价 '+fmt(D)+' 元才追平' : (D === 0 ? '刚好追平：燃油车不降也不贵' : '燃油车不降也比新能源便宜 '+fmt(-D)+' 元'))+'</span>';
+      }}),
+      xAxis:{type:'value', min:-20000, max:40000, interval:10000, axisLine:{lineStyle:{color:'rgba(255,255,255,.18)'}}, axisTick:{show:false}, axisLabel:{color:AXIS,fontSize:11,formatter:function(v){ return v===0?'0':(v/10000)+'万'; }}, splitLine:{show:false}},
+      yAxis:{type:'value', min:-5000, max:60000, interval:10000, axisLabel:{color:AXIS,fontSize:11,formatter:function(v){ return v===0?'0':(v/10000)+'万'; }}, splitLine:{lineStyle:{color:SPLIT}}},
+      series:[{
+        type:'line', name:'燃油车追平门槛 D_f*', data:points.map(function(p){ return [p.A, p.Df]; }), smooth:false, showSymbol:true, symbol:'circle', symbolSize:5,
+        lineStyle:{width:3, color:'#f4cf8f', shadowBlur:16, shadowColor:'rgba(244,207,143,.42)'},
+        itemStyle:{color:'#f4cf8f', borderColor:'#0a1420', borderWidth:2},
+        areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(244,207,143,.25)'},{offset:1,color:'rgba(244,207,143,.01)'}])},
+        markLine:{silent:true, symbol:['none','none'], lineStyle:{color:'rgba(123,217,239,.7)', type:'dashed', width:1}, label:{show:true, position:'end', color:'#7bd9ef', fontSize:10, formatter:'A = '+(a===0?'0':(a>0?'+':'−')+Math.abs(a/10000)+'万')}, data:[{xAxis:a}]},
+        markPoint:{symbol:'circle', symbolSize:13, itemStyle:{color:'#7bd9ef', borderColor:'#f8fbff', borderWidth:2}, label:{show:true, position:a<0?'right':'left', distance:8, formatter:'¥'+fmt(df), color:'#f8fbff', fontWeight:800, fontSize:11, backgroundColor:'rgba(7,16,28,.92)', borderColor:'rgba(123,217,239,.4)', borderWidth:1, borderRadius:6, padding:[4,7]}, data:[{coord:[a, df]}]}
+      }]
+    };
+  }
+  function updateA(a, fromSlider){
+    a = Math.max(-20000, Math.min(40000, Number(a)||0));
+    AState.a = a;
+    var df = 18000 + a;
+    var out = document.getElementById('a-value');
+    if (out) out.textContent = (df < 0 ? '−¥' : '¥') + fmt(Math.abs(df));
+    var slider = document.getElementById('a-slider');
+    if (slider && !fromSlider) slider.value = a;
+    if (slider) { var p = (a + 20000) / 60000 * 100; slider.style.setProperty('--p', p + '%'); }
+    var v = document.getElementById('a-verdict');
+    if (v) {
+      var tag = a === 0 ? 'A = 0' : 'A = ' + (a > 0 ? '+' : '−') + Math.abs(a/10000) + ' 万';
+      if (df < 0) v.textContent = tag + '：新能源持有期净吃亏 ' + fmt(-a) + ' 元。燃油车不降价也比它便宜 ' + fmt(-df) + ' 元；追平线 D_f* = −' + fmt(-df) + '，门槛为负。';
+      else if (df === 0) v.textContent = tag + '：刚好追平。燃油车不需要让价，购置价就与新能源打平。';
+      else v.textContent = tag + '：燃油车要让 ' + fmt(df) + ' 元，才在购置价追平 15 万新能源（报废档）。';
+    }
+    document.querySelectorAll('.quick-a button').forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-a')) === a); });
+    if (AState.ready && AState.chart) {
+      AState.progress = AState.full.length;
+      AState.chart.setOption(breakevenOption(AState.full, a), {notMerge:true});
+    }
+  }
+  function renderBreakeven(){
+    var el = document.getElementById('chart-breakeven'); if(!el || AState.chart) return;
+    if(!window.echarts){ fallbackTable('chart-breakeven'); return; }
+    var c = echarts.init(el); AState.chart = c; charts.breakeven = c;
+    AState.ready = false;
+    if (reduced) { AState.progress = AState.full.length; AState.ready = true; c.setOption(breakevenOption(AState.full, AState.a)); return; }
+    AState.progress = 1;
+    function tick(){
+      c.setOption(breakevenOption(AState.full.slice(0, AState.progress), AState.a), {notMerge:true});
+      if (AState.progress >= AState.full.length) { AState.ready = true; AState.timer = null; return; }
+      AState.progress += 1;
+      AState.timer = setTimeout(tick, 70);
+    }
+    tick();
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var slider = document.getElementById('a-slider');
+    if (slider) {
+      slider.addEventListener('input', function(){ updateA(slider.value, true); });
+      updateA(0, true);
+    }
+    document.querySelectorAll('.quick-a button').forEach(function(b){
+      b.addEventListener('click', function(){ updateA(Number(b.getAttribute('data-a')), false); });
+    });
+  });
+
+  /* ---------- 03 grid chart ---------- */
+  function gridOption(points, showMarks){
+    var rows = DEEP.charts.decision_grid.slice(0, points);
+    var defs = [{key:'scrap', name:'报废档（补 18,000）', color:'#f4cf8f'}, {key:'replace', name:'置换档（补 12,000）', color:'#7bd9ef'}, {key:'direct', name:'直购档（补 9,000）', color:'#b6a6ff'}];
+    var series = defs.map(function(d){
+      return { name:d.name, type:'line', data:rows.map(function(g){ return [g.Df, g[d.key]]; }), symbol:'circle', symbolSize:6,
+        lineStyle:{width:3, color:d.color, shadowBlur:10, shadowColor:d.color+'55'}, itemStyle:{color:d.color, borderColor:'#08121e', borderWidth:2},
+        emphasis:{focus:'series'}, animation:false };
+    });
+    if (showMarks) {
+      series.push({ name:'追平点', type:'scatter', symbolSize:12, z:12,
+        itemStyle:{color:'#f8fbff', borderColor:'#7bd9ef', borderWidth:3, shadowBlur:14, shadowColor:'rgba(123,217,239,.6)'},
+        label:{show:true, position:'bottom', distance:10, color:'#eaf2fb', fontSize:11, fontWeight:700, backgroundColor:'rgba(7,16,28,.9)', padding:[3,6], borderRadius:5, formatter:function(p){ return p.data.label; }},
+        data:[
+          {value:[9000,0], label:'直购 9,000'},
+          {value:[12000,0], label:'置换 12,000'},
+          {value:[18000,0], label:'报废 18,000'}
+        ] });
+    }
+    return {
+      animation:false,
+      grid:{left:62,right:28,top:48,bottom:42},
+      legend:{top:4,left:2,itemWidth:14,itemHeight:8,itemGap:18,icon:'roundRect',textStyle:{color:'#a8bbce',fontSize:11}},
+      tooltip: Object.assign({}, tooltipBase, {trigger:'item', formatter:function(p){
+        if (p.seriesName === '追平点') return '<b>'+p.data.label+' 元</b><br>新能源与燃油车净成本差 = 0：刚好追平。';
+        var D = p.value[0], y = p.value[1];
+        return '<b>'+p.seriesName+'</b><br>燃油车实际折扣 D_f = ¥'+fmt(D)+'<br>ΔC = '+(y>0?'+':'')+'¥'+fmt(y)+'<br><span style="color:'+(y>0?'#ff8e7d':'#7bd9ef')+'">'+(y>0?'0 线以上：燃油车更便宜 → 结论反转':'0 线以下：新能源更便宜')+'</span>';
+      }}),
+      xAxis:{type:'value', min:0, max:20000, interval:5000, axisLine:{lineStyle:{color:'rgba(255,255,255,.18)'}}, axisTick:{show:false}, axisLabel:{color:AXIS,fontSize:11,formatter:function(v){ return v===0?'0':(v/10000)+'万'; }}, splitLine:{lineStyle:{color:SPLIT}}},
+      yAxis:{type:'value', min:-20000, max:15000, interval:5000, axisLabel:{color:AXIS,fontSize:11,formatter:function(v){ return v===0?'0':(v/10000)+'万'; }}, splitLine:{lineStyle:{color:SPLIT}}},
+      series: series,
+      graphic: showMarks ? [{type:'text', left:70, top:185, silent:true, style:{text:'0 线', fill:'#ff8e7d', font:'700 10px ui-monospace,monospace'}}] : []
+    };
+  }
+  var gridState = { progress:0, timer:null, chart:null };
+  function renderGrid(){
+    var el = document.getElementById('chart-grid'); if(!el || gridState.chart) return;
+    if(!window.echarts){ fallbackTable('chart-grid'); return; }
+    var c = echarts.init(el); gridState.chart = c; charts.grid = c;
+    var total = DEEP.charts.decision_grid.length;
+    if (reduced) { c.setOption(gridOption(total, true)); return; }
+    gridState.progress = 2;
+    function tick(){
+      var done = gridState.progress >= total;
+      c.setOption(gridOption(gridState.progress, done), {notMerge:true});
+      if (done) { gridState.timer = null; return; }
+      gridState.progress += 1;
+      gridState.timer = setTimeout(tick, 170);
+    }
+    tick();
+  }
+
+  /* ---------- chart observer ---------- */
+  function renderChart(id){
+    if (id === 'chart-subsidy') renderSubsidy();
+    else if (id === 'chart-breakeven') renderBreakeven();
+    else if (id === 'chart-grid') renderGrid();
+  }
+  var chartEls = document.querySelectorAll('.chart');
+  if (!('IntersectionObserver' in window) || reduced) {
+    chartEls.forEach(function(el){ renderChart(el.id); });
+  } else {
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ co.unobserve(en.target); renderChart(en.target.id); } });
+    }, {threshold:.12});
+    chartEls.forEach(function(el){ co.observe(el); });
+  }
+  window.addEventListener('resize', function(){
+    Object.keys(charts).forEach(function(k){ try{ charts[k].resize(); }catch(e){} });
+  });
+
+  /* ---------- copy title ---------- */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      var done = function(){ var old = btn.textContent; btn.textContent = '已复制 ✓'; setTimeout(function(){ btn.textContent = old; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+      } else fallbackCopy(text, done);
+    });
+  });
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta); cb();
+  }
+})();
+</script>
+</body>
+</html>

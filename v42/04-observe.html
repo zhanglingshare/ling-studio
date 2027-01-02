@@ -230,6 +230,14 @@ h1.hero-title .kchar{display:inline-block;opacity:0;transform:translateY(.55em) 
 .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .btn-ghost{color:#e5effa;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.03)}
 .btn-ghost:hover{border-color:rgba(244,207,143,.55);color:var(--gold);background:rgba(244,207,143,.06)}
+.deep-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:11px 13px;border-radius:12px;border:1px solid rgba(123,217,239,.24);background:linear-gradient(110deg,rgba(123,217,239,.075),rgba(244,207,143,.045));text-decoration:none;transition:border-color .25s,transform .25s,background .25s,box-shadow .25s}
+.deep-entry:hover{border-color:rgba(244,207,143,.55);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.3);background:linear-gradient(110deg,rgba(123,217,239,.11),rgba(244,207,143,.08))}
+.deep-entry-k{display:inline-flex;align-items:center;gap:6px;font:800 10px var(--mono);letter-spacing:.06em;color:var(--cyan);white-space:nowrap}
+.deep-entry-k i{width:5px;height:5px;border-radius:50%;background:var(--cyan);animation:dotPulse 1.8s ease-in-out infinite}
+.deep-entry-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 240px}
+.deep-entry-body b{font-size:12.5px;font-weight:800;color:#f2f8fe;line-height:1.45}
+.deep-entry-body em{font-style:normal;font-size:11.5px;line-height:1.5;color:#a8bbce}
+.deep-entry-arrow{font-size:11.5px;font-weight:800;color:var(--gold);white-space:nowrap}
 .run-visual{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
 .cover-deck{position:relative;width:min(100%,320px);aspect-ratio:3/4;border-radius:16px;perspective:1100px;overflow:hidden;cursor:pointer;border:1px solid rgba(244,207,143,.22);background:#07111d;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .deck-slide{position:absolute;inset:0;opacity:0;transform:rotateY(-9deg) scale(.96);transition:opacity .62s ease,transform .72s cubic-bezier(.18,.8,.2,1);backface-visibility:hidden;pointer-events:none;overflow:hidden}
@@ -729,6 +737,11 @@ body.play-gated .play-lock-tag{display:inline-flex}
           <button class="btn-primary" id="run-open" type="button">查看完整制作包 →</button>
           <button class="btn-ghost" id="run-again" type="button">再开一场</button>
         </div>
+        <a class="deep-entry" id="deep-entry-c090" href="./04-deep-c090.html" aria-label="打开 04 深挖档首个正式样例 c090">
+          <span class="deep-entry-k"><i></i>04 深挖档 · 首个正式样例</span>
+          <span class="deep-entry-body"><b>c090 燃油车退出国补 · 15 万档三档补贴差出 9,000 元</b><em>同样 15 万，有人补 1.8 万，有人只补 0.9 万 —— 看模型怎么算追平线</em></span>
+          <span class="deep-entry-arrow">看深挖页 ↗</span>
+        </a>
       </div>
 
       <div class="run-visual">
