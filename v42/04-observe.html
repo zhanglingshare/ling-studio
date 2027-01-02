@@ -614,6 +614,7 @@ body.play-gated .play-lock-tag{display:inline-flex}
     </nav>
     <div class="kb-right">
       <span class="kb-pill">LIVE · 真实模型实跑</span>
+      <a class="kb-link" href="#more">更多入口 ↓</a>
     </div>
   </div>
 </header>
@@ -754,10 +755,15 @@ body.play-gated .play-lock-tag{display:inline-flex}
     </div>
   </section>
 
-  <footer class="foot">
+  <footer class="foot" id="more">
     <div class="sec foot-in">
       <div class="foot-brand"><span>04</span>精准表达与传播 · 题眼即选题会</div>
-      <div class="foot-note">封面与选题来自最新一期出刊（数据期次 2026-12-26）；最近一次选题会为真实跑记录 run_mxuaa1wz。页面只展示结果与入口。</div>
+      <nav class="foot-links" aria-label="其余入口">
+        <a href="./04-archive.html">出刊记录 / 完整 9 题 ↗</a>
+        <a href="./04-backstage.html">编辑部后台 ↗</a>
+        <a href="./04-desk.html">我的制作台 ↗</a>
+      </nav>
+      <div class="foot-note">封面与选题来自最新一期出刊（数据期次 2026-12-26）；最近一次选题会为真实跑记录 run_mxuaa1wz。主页面只留三件事，其余内容在独立入口。</div>
     </div>
   </footer>
 </main>
@@ -1213,7 +1219,7 @@ body.play-gated .play-lock-tag{display:inline-flex}
       if(em){ em.textContent = n + ' 个想法。'; }
       $('#today-sub').textContent = '只留结论、理由和封面。点开任意一张看选题拆解与下一步。';
       var note = document.querySelector('.foot-note');
-      if(note) note.textContent = '封面与选题来自最新一期出刊（数据期次 ' + (payload.date||'') + '）；最近一次选题会为真实跑记录 ' + ((run&&run.id)||'run_mxuaa1wz') + '。页面只展示结果与入口。';
+      if(note) note.textContent = '封面与选题来自最新一期出刊（数据期次 ' + (payload.date||'') + '）；最近一次选题会为真实跑记录 ' + ((run&&run.id)||'run_mxuaa1wz') + '。主页面只留三件事，其余内容在独立入口。';
     }
     if(run){
       state.currentRun = run;
